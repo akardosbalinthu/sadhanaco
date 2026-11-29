@@ -2,7 +2,25 @@
 
 > 2026. november 25-től érvényes, az egyéni program koncepciójához igazítva (`docs/KONCEPCIO.md`). A korábbi, a Társaságra épülő arculati alapot felváltja.
 
-## 0. Acélidegek Mentorprogram (2026. november 28. – az alábbiak közül ez az irányadó)
+## 00. Sādhana Társaság (2026. november 29. – minden korábbi pontot felülír, ahol ütközik)
+
+A fő termék a **Sādhana Társaság**: havidíjas online közösség a **Skoolon**. Az egyéni (1:1) Acélidegek Mentorprogram megszűnt; a weboldalról lekerült az Egy Kedves Üzenet és a Cégeknek oldal, a Nyílt Est marad.
+
+- **Felépítés:** három szakasz – **Jelenlét → Tudatosság → Szabadság**. Mindegyikhez egy **tréning** (videómodul: a tudás) és egy **integrációs program** (8+1 hét: napi gyakorlás, heti beszámoló, a 9. hét a lezárás). Sorrend: Tréning 1 → IP 1 → Tréning 2 → IP 2 → Tréning 3 → IP 3. **Belépéskor csak az 1. szakasz (Jelenlét) nyitott**; a 2. és a 3. szakasz **egyszeri díjjal** (külön vásárlás a Skoolon) vagy **automatikusan, egy meghatározott Skool-szint elérésével** nyílik meg (2026. november 29.). A szakmai törzsanyag: `docs/tananyag.md`.
+- **Folyamatos elemek:** heti élő közös gyakorlás online; havi kérdezz-felelek (felvétellel); közösségi tapasztalatcsere („tapasztalat, nem tanácsadás”).
+- **Tagsági szintek** (a Skoolon dollárban; a weboldalon tájékoztató forintár „kb.”-bal):
+  - **Társasági tagság**, 27 USD/hó (kb. 9 000 Ft): az 1. szakasz (Jelenlét), közösség, heti élő gyakorlás, a havi kérdezz-felelek felvételei.
+  - **Belső Kör**, 89 USD/hó (kb. 29 500 Ft): minden + havi egy konzultációs nap (55 perces egyéni konzultációk foglalhatók) + élő részvétel és kérdezés a havi kérdezz-felelek alkalmon + kedvezményes feloldás (49 USD szakaszonként).
+  - **Mindkét szinten:** heti élő közös gyakorlás, jógás átmozgató videótár (Bálint reggeli és esti rutinja + 10, 15 és 30 perces átmozgató gyakorlások), egészséges recepttár.
+  - **Feloldás:** a 2. és a 3. szakasz egyenként 99 USD egyszeri díjjal (a Belső Körnek is meg kell vennie, kedvezményes áron: 49 USD), vagy automatikusan Skool-szinttel (javaslat: Tudatosság a 4., Szabadság az 5. szintnél).
+- **Az ár nyilvános.** 7 napos próbaidővel lehet csatlakozni; havonta megújul, bármikor lemondható. A díjfizetést és a számlázást a Skool intézi (Bálint döntése, 2026. november 29.).
+- **Fő cím marad:** „Vedd újra a kezedbe az életed irányítását. Az út az idegrendszered fejlesztésén át vezet.” Jelmondat: Jelenlét – Tudatosság – Szabadság. A „szádhana” jelentése: rendszeres, elkötelezett gyakorlás.
+- **Csatlakozás:** a „Csatlakozom” gomb a Skool-közösségre visz (`NEXT_PUBLIC_SKOOL_URL`); amíg nincs beállítva, értesítéskérő e-mail. Konfiguráció: `src/lib/community.ts`.
+- **Lábléc:** „A Sādhana Társaság életmód- és stresszkezelési közösség, nem orvosi vagy pszichológiai kezelés, és nem helyettesíti azt.”
+- **Menü:** a fejlécben a Társaság menüpontja egyszerűen „Skool”.
+- **ÁSZF és Adatkezelés:** a Társaságra átírva (2026. november 29., jóváhagyva). Teendő: a Skool csatlakozási kérdései közé felvenni az azonnali teljesítés kérését és az elállási jog elvesztésének tudomásulvételét.
+
+## 0. Acélidegek Mentorprogram (2026. november 28. – megszűnt 2026. november 29-én)
 
 A weboldal egyetlen célja a konzultációfoglalás az **Acélidegek Mentorprogramra**. Az oldal csak az eredményeket és az előnyöket adja el.
 
@@ -105,7 +123,7 @@ Havonta egy este Budapesten, legfeljebb 15 emberrel. Közös gyakorlás és szem
 ## 9. Bemutatkozás
 
 **Változatlan, szó szerint:**
-A nevem Kardos Bálint. Idegrendszer-fejlesztő mentor, légzés- és meditációoktató és holisztikus életmód-tanácsadó vagyok. (A „Babócsán, egy somogyi faluban nőttem fel.” mondat 2026. november 27-től nem része a bemutatkozásnak; a szülőfalu a Rólam oldal történetében szerepel.)
+A nevem Kardos Bálint. Jógaoktató és holisztikus életmód-tanácsadó vagyok. Fő témám a légzésszabályozáson és a meditáción keresztüli idegrendszer-fejlesztés. (Titulus 2026. november 29-től.) (A „Babócsán, egy somogyi faluban nőttem fel.” mondat 2026. november 27-től nem része a bemutatkozásnak; a szülőfalu a Rólam oldal történetében szerepel.)
 
 **A második bekezdésre javaslat, jóváhagyásra vár:**
 A jóga ősi gyakorlatait az életmód-orvostan keretrendszerével ötvözöm, hogy a meditáció ne csak a párnán, hanem a hétköznapokban is működjön: abban, ahogyan alszol, eszel, mozogsz, és ahogyan a többiekhez fordulsz.

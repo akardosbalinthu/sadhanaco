@@ -92,7 +92,7 @@ export default async function ResultPage({ searchParams }: { searchParams: SP })
               {T.laterCta} <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
             </Link>
           )}
-          <Link href="/#az-ut" className={buttonSecondary}>
+          <Link href="/" className={buttonSecondary}>
             Megismerem a módszert
           </Link>
         </div>

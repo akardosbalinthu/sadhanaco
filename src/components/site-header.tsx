@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { publicEnv } from "@/lib/env";
 import { SITE } from "@/lib/site";
+import { COMMUNITY } from "@/lib/community";
 import { CompassDivider } from "@/components/ornaments";
 import { ThemeToggle } from "@/components/theme";
 
@@ -8,8 +9,6 @@ const nav = [
   { href: "/", label: "Kezdőlap" },
   { href: "/rolam", label: "Rólam" },
   { href: "/nyilt-estek", label: "Nyílt Estek" },
-  { href: "/egy-kedves-uzenet", label: "Egy Kedves Üzenet" },
-  { href: "/cegeknek", label: "Cégeknek" },
 ];
 
 const navLink = "transition-colors duration-300 hover:text-gold";
@@ -27,15 +26,22 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <a href={`${publicEnv.NEXT_PUBLIC_TARSASAG_URL.replace(/\/$/, "")}/belepes`} className={navLink}>
-            Belépés
-          </a>
-          <Link
-            href="/jelentkezes"
-            className="rounded-md border border-forest bg-forest px-3 py-1 text-paper transition-all duration-300 hover:border-gold"
+          {/* A Sādhana Társaság menüpontja: a Skool-közösségre visz; amíg nincs link, a kezdőlap tagsági részére. */}
+          <a
+            href={COMMUNITY.skoolUrl ?? "/#tagsag"}
+            {...(COMMUNITY.skoolUrl ? { target: "_blank", rel: "noopener" } : {})}
+            aria-label="Skool – a Sādhana Társaság közössége"
+            className="rounded-md border border-line bg-white px-3 py-0.5 font-sans text-lg font-extrabold lowercase leading-tight tracking-tight transition-colors duration-300 hover:border-gold"
           >
-            Konzultáció
-          </Link>
+            {/* A Skool színes betűi, ahogy a platform saját logóján. */}
+            <span aria-hidden>
+              <span style={{ color: "#272B8F" }}>s</span>
+              <span style={{ color: "#D44B37" }}>k</span>
+              <span style={{ color: "#E2B05F" }}>o</span>
+              <span style={{ color: "#6BB4EB" }}>o</span>
+              <span style={{ color: "#C85640" }}>l</span>
+            </span>
+          </a>
           <ThemeToggle />
         </nav>
       </div>
@@ -51,12 +57,15 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-ink-soft">
         <div className="max-w-sm space-y-3">
-          <p className="text-xs uppercase leading-relaxed tracking-[0.18em] text-gold">Acélidegek Mentorprogram – nyugalom nyomás alatt</p>
+          <p className="text-xs uppercase leading-relaxed tracking-[0.18em] text-gold">Sādhana Társaság – Jelenlét, Tudatosság, Szabadság</p>
           <p className="text-xs leading-relaxed">
-            A program életmód- és stresszkezelési mentorálás, nem orvosi vagy pszichológiai kezelés, és nem helyettesíti azt.
+            A Sādhana Társaság életmód- és stresszkezelési közösség, nem orvosi vagy pszichológiai kezelés, és nem helyettesíti azt.
           </p>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
+          <a href={COMMUNITY.skoolUrl ?? "/#tagsag"} className={navLink}>
+            Sādhana Társaság a Skoolon
+          </a>
           <a href={`mailto:${SITE.email}`} className={navLink}>
             {SITE.email}
           </a>

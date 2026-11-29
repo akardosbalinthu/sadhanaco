@@ -1,9 +1,7 @@
 import { redirect } from "next/navigation";
+import { COMMUNITY } from "@/lib/community";
 
-/** A jelentkezés a kérdőívvel indul; a régi /konzultacio linkek oda vezetnek (a forrásjelöléssel együtt). */
-export default async function ConsultationRedirect({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const sp = await searchParams;
-  const raw = sp.utm_source ?? sp.forras;
-  const src = Array.isArray(raw) ? raw[0] : raw;
-  redirect(src ? `/jelentkezes?utm_source=${encodeURIComponent(src)}` : "/jelentkezes");
+/** Az egyéni program megszűnt (2026. november 29.); a régi /konzultacio linkek a Társaság tagsági részére vezetnek. */
+export default function ConsultationRedirect() {
+  redirect(COMMUNITY.skoolUrl ?? "/#tagsag");
 }

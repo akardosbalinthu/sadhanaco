@@ -1,30 +1,33 @@
 import Link from "next/link";
-import { LEGAL, SITE } from "@/lib/site";
+import { LEGAL, SITE, formatHuf } from "@/lib/site";
+import { approxHuf, COMMUNITY, formatUsd, innerCircleUnlockUsd, TIERS, UNLOCK } from "@/lib/community";
 import { LegalDoc, type LegalSection } from "@/components/legal-doc";
 
 export const metadata = {
   title: "Általános Szerződési Feltételek · Kardos Bálint",
-  description: "Az egyéni program, a Nyílt Meditációs Estek és az Egy Kedves Üzenet szerződési feltételei.",
+  description: "A Sādhana Társaság (havidíjas online közösség) és a Nyílt Meditációs Estek szerződési feltételei.",
 };
 
 /**
- * Jogásszal átnézendő. A szolgáltató adatai: LEGAL (src/lib/site.ts).
- * A szöveg verziója: app_settings.terms_version (a vásárláskor ezt rögzítjük a hozzájárulással).
+ * Jogásszal átnézendő. A szolgáltató adatai: LEGAL (src/lib/site.ts); a tagsági szintek és árak: src/lib/community.ts.
+ * 2026-11-29: a Sādhana Társaságra (Skool-közösség) átírt változat.
  */
+const [member, inner] = TIERS;
+
 const sections: LegalSection[] = [
   {
-    title: "A szolgáltató",
+    title: "A szolgáltató és a feltételek hatálya",
     body: (
       <>
         <p>
-          <strong>{LEGAL.fullName}</strong> (KATA, alanyi adómentes) · székhely: {LEGAL.address} ·
-          nyilvántartási szám: {LEGAL.registrationNumber} · adószám: {LEGAL.taxNumber} · e-mail: {SITE.email}. A további adatok az{" "}
+          <strong>{LEGAL.fullName}</strong> (KATA, alanyi adómentes) · székhely: {LEGAL.address} · nyilvántartási szám:{" "}
+          {LEGAL.registrationNumber} · adószám: {LEGAL.taxNumber} · e-mail: {SITE.email}. A további adatok az{" "}
           <Link href="/impresszum">impresszumban</Link> találhatók.
         </p>
         <p>
-          A jelen feltételek (ÁSZF) az akardosbalint.hu oldalon és a résztvevői felületen (tarsasag.akardosbalint.hu)
-          elérhető szolgáltatásokra vonatkoznak: az egyéni programra, a Nyílt Meditációs Estekre és az Egy Kedves
-          Üzenetre.
+          A jelen Általános Szerződési Feltételek (ÁSZF) a következő szolgáltatásokra vonatkoznak: a{" "}
+          <strong>{COMMUNITY.name}</strong> nevű havidíjas online közösség (a továbbiakban: Társaság), és a Nyílt
+          Meditációs Estek. A Társaság a Skool, Inc. által üzemeltetett skool.com közösségi platformon működik.
         </p>
       </>
     ),
@@ -34,79 +37,153 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Szolgáltatásaimat <strong>kizárólag magánszemélyek</strong> (fogyasztók) vehetik igénybe, a saját nevükben.
+          A szolgáltatásokat <strong>kizárólag magánszemélyek</strong> (fogyasztók) vehetik igénybe, a saját nevükben.
           Céges, adószámos megrendelésre és számlára nincs lehetőség. A szolgáltatások 18. életévüket betöltött
           személyeknek szólnak.
         </p>
-        <p>Bármely országból igénybe vehetők; minden ár magyar forintban értendő.</p>
+        <p>A Társasághoz bármely országból csatlakozni lehet.</p>
       </>
     ),
   },
   {
     title: "Fontos: nem egészségügyi szolgáltatás",
     body: (
+      <p>
+        A Társaság gyakorlatai (légző-, meditációs, figyelem-, testérzékelési és mozgásgyakorlatok), a receptek és az
+        életmódra vonatkozó tartalmak az egészséges életmódot és a stresszkezelést támogatják.{" "}
+        <strong>Nem minősülnek orvosi, pszichológiai vagy pszichoterápiás kezelésnek</strong>, és nem helyettesítik
+        azt. Ha bármilyen egészségügyi vagy lelki problémád van (például szív- és érrendszeri betegség, magas vérnyomás,
+        légzőszervi betegség, epilepszia, várandósság, mozgásszervi sérülés, pánikbetegség, trauma), a gyakorlás
+        megkezdése előtt egyeztess orvosoddal vagy terapeutáddal. A légzőgyakorlatokat és a mozgásgyakorlatokat a saját
+        határaid tiszteletben tartásával végezd; ha egy gyakorlat közben rosszul érzed magad, azonnal hagyd abba. A
+        közösség tagjai a saját tapasztalataikat osztják meg – ez sem szakmai tanács.
+      </p>
+    ),
+  },
+  {
+    title: "A Társaság tartalma",
+    body: (
       <>
         <p>
-          A gyakorlatok (meditáció, légzés-, figyelem- és testérzékelési gyakorlatok) és az életmódra vonatkozó
-          kísérés az egészséges életmódot és a stresszkezelést támogatják. <strong>Nem minősülnek orvosi,
-          pszichológiai vagy pszichoterápiás kezelésnek</strong>, és nem helyettesítik azt. Ha bármilyen egészségügyi
-          vagy lelki problémád van (például szív- és érrendszeri betegség, légzőszervi betegség, epilepszia,
-          várandósság, pánikbetegség, trauma), a gyakorlás megkezdése előtt egyeztess orvosoddal vagy terapeutáddal,
-          és jelezd az ismerkedő konzultáción is. Ha egy gyakorlat közben rosszul érzed magad, hagyd abba.
+          A Társaság törzsanyaga három egymásra épülő szakaszból áll: <strong>Jelenlét, Tudatosság, Szabadság</strong>.
+          Mindegyik szakasz egy tréningből (videós és hanganyagos tananyag) és egy 8+1 hetes integrációs programból
+          (napi gyakorlás, heti beszámoló a közösségben, a +1. hét a lezárás) áll. A sorrend kötött: előbb a tréning,
+          utána az integrációs program, és csak ezután a következő szakasz.
+        </p>
+        <p>
+          <strong>{member.name}</strong> (havidíjas):
+        </p>
+        <ul>
+          {member.items.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+        <p>
+          <strong>{inner.name}</strong> (havidíjas): a társasági tagság minden eleme, továbbá:
+        </p>
+        <ul>
+          {inner.items.slice(1).map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+        <p>
+          A tartalmak folyamatosan bővülnek. A szolgáltató a tartalmakat frissítheti és átrendezheti, a tagsági
+          szintek lényeges elemeit (a fenti felsorolást) azonban csak a 13. pont szerint, előzetes értesítéssel
+          változtatja meg.
         </p>
       </>
     ),
   },
   {
-    title: "Az egyéni program",
+    title: "A 2. és a 3. szakasz feloldása",
     body: (
       <>
         <p>
-          Az egyéni program 16 hetes, online kísérés: hetente egy 60 perces egyéni alkalom (Google Meeten),
-          személyre szabott gyakorlási tervvel, heti írásos beszámolóval és visszajelzéssel. A résztvevő a résztvevői
-          felületen lévő tananyaghoz (videós és hanganyagos modulok), a gyakorlási tervéhez, a gyakorlás-követéshez
-          és a naplóhoz a program alatt és a 16 hét lezárulta után is hozzáfér, a résztvevői felület működéséig. Az
-          egyéni alkalmak és a heti beszámoló a 16 hétre szólnak.
+          Csatlakozáskor mindkét tagsági szinten az <strong>1. szakasz (Jelenlét)</strong> érhető el. A{" "}
+          <strong>2. (Tudatosság)</strong> és a <strong>3. (Szabadság)</strong> szakasz kétféleképpen nyílik meg:
         </p>
+        <ul>
+          <li>
+            <strong>egyszeri díjjal</strong>, szakaszonként külön vásárlással a Skoolon. A díj szakaszonként{" "}
+            {formatUsd(UNLOCK.priceUsd)} (tájékoztatásul kb. {formatHuf(approxHuf(UNLOCK.priceUsd))}); a Belső Kör
+            tagjainak kedvezményes áron {formatUsd(innerCircleUnlockUsd())}. A feloldási díj a Belső Kör tagjait is terheli, a havidíj nem
+            tartalmazza;
+          </li>
+          <li>
+            <strong>automatikusan</strong>, ha a tag eléri a közösségben a meghatározott szintet (a Tudatosságnál a{" "}
+            {UNLOCK.levels.tudatossag}., a Szabadságnál az {UNLOCK.levels.szabadsag}. szintet). A szinteket a Skool a
+            közösségi aktivitás alapján számolja; a szintküszöböket a szolgáltató módosíthatja, a már megnyílt
+            szakaszokat ez nem érinti.
+          </li>
+        </ul>
         <p>
-          <strong>A program nem vásárolható meg közvetlenül.</strong> A jelentkezés egy kérdőívvel indul, amelyet egy
-          ismerkedő konzultáció követ. A konzultáció után a szolgáltató e-mailben
-          fizetési linket küld. A fizetési oldalon választható fizetési módok: egy összegben vagy négy havi
-          részletben. A szerződés a fizetési oldalon leadott megrendeléssel és a díj, illetve az első részlet
-          megfizetésével jön létre; a visszaigazolást e-mailben küldjük. Az ismerkedő konzultáció önmagában nem
-          keletkeztet fizetési kötelezettséget.
-        </p>
-        <p>
-          Az alkalmak időpontját közösen egyeztetjük. Az alkalmak áthelyezésére, az elmaradt alkalmakra és a program idő
-          előtti befejezésére a visszaigazolásban rögzített feltételek az irányadók.
-        </p>
-        <p>
-          A résztvevői hozzáférés a megadott e-mail-címhez kötődik, személyes és nem átruházható. A tananyagok
-          hozzáférési linkjei időkorlátosak; a belépési adatok és a tartalmak továbbadása nem megengedett.
+          A feloldott szakasz az aktív tagság ideje alatt érhető el. A feloldási díj egyszeri, a havidíjtól független
+          díj; a tagság megszűnése esetén sem jár vissza.
         </p>
       </>
     ),
   },
   {
-    title: "Díjak és számla",
+    title: "Csatlakozás és a szerződés létrejötte",
     body: (
       <>
         <p>
-          Az egyéni program díját és a választható fizetési módokat a konzultáció után küldött fizetési oldal
-          tartalmazza. A díj bankkártyával, a Stripe
-          biztonságos fizetési oldalán fizethető; a kártyaadatokat a szolgáltató nem látja és nem tárolja.
+          A csatlakozás a Társaság Skool-oldalán történik. Ehhez Skool-fiók szükséges, amelynek létrehozására és
+          használatára a Skool saját felhasználási feltételei és adatvédelmi szabályai is vonatkoznak. A szerződés a
+          szolgáltató és a tag között a csatlakozással jön létre; a szolgáltatás nyelve magyar.
         </p>
         <p>
-          Részletfizetésnél a további részleteket a Stripe havonta automatikusan terheli ugyanarra a kártyára; a kártya a
-          résztvevői felület Adataim oldalán bármikor frissíthető. A részletfizetés a teljes programdíj megosztott
-          megfizetése, nem havonta lemondható előfizetés. Sikertelen terhelés esetén e-mailben értesítünk, és a terhelést a
-          következő napokban újrapróbáljuk; ha 10 napon belül nem rendeződik, a résztvevői felület szünetel, amíg a fizetés
-          rendben nem lesz.
+          <strong>7 napos próbaidő:</strong> a Társasághoz 7 napos próbaidővel lehet csatlakozni. A próbaidő alatt a
+          tagsági szint tartalmai díj nélkül elérhetők. Ha a próbaidő végéig nem mondod le a tagságot a Skoolon, a
+          próbaidő leteltével megkezdődik a havidíj terhelése.
         </p>
         <p>
-          Minden fizetésről <strong>alanyi adómentes (AAM)</strong> elektronikus számla készül. A díjak egyike sem
-          adomány: mindegyik szolgáltatási díj. Az adomány alapúként jelölt alkalmak kivételt képeznek: ezeken a
-          részvétel díjmentes.
+          A tagsági hozzáférés személyes és nem átruházható. A belépési adatok és a tartalmak továbbadása nem
+          megengedett.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Díjak, fizetés és számla",
+    body: (
+      <>
+        <p>
+          A díjakat a Skool szedi be a szolgáltató nevében, bankkártyával, <strong>amerikai dollárban</strong>. A
+          havidíj a társasági tagságnál {member.priceUsd} USD, a Belső Körnél {inner.priceUsd} USD. A weboldalon
+          feltüntetett forintösszegek (kb. {formatHuf(approxHuf(member.priceUsd))}, illetve kb.{" "}
+          {formatHuf(approxHuf(inner.priceUsd))} havonta) tájékoztató jellegűek; a terhelt összeg forintban az aktuális árfolyamtól és
+          a kártyakibocsátó bank feltételeitől függ. A fizetéskor érvényes, dollárban megadott ár a Skoolon látható.
+        </p>
+        <p>
+          A havidíj havonta, a próbaidő lejártától számítva automatikusan megújul és terhelődik, amíg a tagságot le nem
+          mondod. Sikertelen terhelés esetén a Skool a saját szabályai szerint próbálja újra a terhelést; ha a fizetés
+          nem rendeződik, a hozzáférés megszűnhet.
+        </p>
+        <p>
+          A díjfizetést és a fizetésről szóló bizonylatot (számlát) a Skool intézi, a saját szabályai szerint. A díjak
+          egyike sem adomány, mindegyik szolgáltatási díj.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Lemondás és megszűnés",
+    body: (
+      <>
+        <p>
+          A tagságot bármikor lemondhatod a Skool-fiókod beállításaiban, a próbaidő alatt is. A próbaidő alatti lemondás
+          esetén díjat nem terhelünk. Egyébként a lemondás a már kifizetett havi időszak végén lép életbe; addig a hozzáférésed megmarad. A megkezdett hónap díját nem térítjük vissza, kivéve, ha jogszabály
+          (lásd a 9. pontot) másként rendelkezik.
+        </p>
+        <p>
+          Szintváltás (társasági tagság és Belső Kör között) a Skoolon lehetséges, a Skool által alkalmazott elszámolás
+          szerint.
+        </p>
+        <p>
+          A szolgáltató a tagságot a 10. pontban írt közösségi szabályok súlyos vagy ismételt megsértése esetén
+          megszüntetheti. Ilyenkor – súlyos esetet kivéve – előbb figyelmeztetést küldök. A megszüntetés napjától a
+          további havidíj terhelése megszűnik.
         </p>
       </>
     ),
@@ -116,14 +193,64 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          <strong>Egyéni program:</strong> a szerződés megkötésétől számított 14 napon belül indoklás nélkül elállhatsz.
-          Ha kifejezetten kéred, hogy a program már az elállási határidő alatt induljon, elálláskor az addig teljesített
-          szolgáltatás arányos díját kell megfizetned (45/2014. (II. 26.) Korm. rendelet 22. §). Az elállási szándékot
-          e-mailben jelezheted a {SITE.email} címen.
+          Fogyasztóként a szerződés megkötésétől számított 14 napon belül indoklás nélkül elállhatsz a szerződéstől
+          (45/2014. (II. 26.) Korm. rendelet). Az elállási szándékot egyértelmű nyilatkozattal, e-mailben jelezheted a{" "}
+          {SITE.email} címen.
+        </p>
+        <p>
+          <strong>Digitális tartalom:</strong> a Társaság tananyaga nem tárgyi adathordozón nyújtott digitális tartalom.
+          Ha a csatlakozáskor kifejezetten kéred, hogy a hozzáférés azonnal, az elállási határidő lejárta előtt
+          megnyíljon, és tudomásul veszed, hogy ezzel elveszíted az elállási jogodat, akkor a teljesítés megkezdésével az
+          elállási jog megszűnik (a rendelet 29. § (1) m) pontja). Ezt a nyilatkozatot a csatlakozáskor kérem, és
+          igazolható módon rögzítem.
+        </p>
+        <p>
+          <strong>Szolgáltatások:</strong> ha a nyilatkozat hiányában elállsz, az elállásig igénybe vett szolgáltatás
+          (például élő alkalmak, konzultáció) arányos díját kell megfizetned (a rendelet 22. §-a). A visszatérítés az
+          elállás közlésétől számított 14 napon belül, az eredeti fizetési móddal történik.
         </p>
         <p>
           <strong>Nyílt Meditációs Est:</strong> a részvétel díjmentes (adomány alapú), ezért díjfizetés és elállás nem
           merül fel.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Közösségi szabályok",
+    body: (
+      <ul>
+        <li>
+          <strong>Tapasztalat, nem tanácsadás:</strong> a tagok a saját tapasztalataikat osztják meg. Mások
+          diagnosztizálása, kezelési vagy gyógyszerezési tanács adása nem megengedett.
+        </li>
+        <li>Tiszteletteljes, kedves hangnem. Sértő, megalázó, gyűlöletkeltő vagy jogellenes tartalom nem megengedett.</li>
+        <li>Reklám, ügynöki tevékenység és kéretlen üzenetküldés a tagoknak nem megengedett.</li>
+        <li>
+          Más tagok személyes adatait, posztjait, a tananyagokat és a felvételeket a közösségen kívül megosztani tilos.
+        </li>
+        <li>
+          A szolgáltató a szabályokat sértő tartalmat törölheti, és a 8. pont szerint eljárhat.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    title: "Élő alkalmak és konzultációk",
+    body: (
+      <>
+        <p>
+          Az élő alkalmak (heti közös gyakorlás, havi kérdezz-felelek) online zajlanak; időpontjukat a Társaság naptárában
+          teszem közzé. Az alkalmakról felvétel készülhet, amelyet a közösség tagjai visszanézhetnek. Ha nem szeretnél a
+          felvételen szerepelni, kapcsold ki a kamerádat és a mikrofonodat, és kérdéseidet írásban tedd fel. Ha egy
+          alkalom elmarad, új időpontot hirdetek, vagy felvételt teszek közzé helyette; az elmaradás miatt díjcsökkentés
+          nem jár.
+        </p>
+        <p>
+          A Belső Kör konzultációs napján az 55 perces egyéni online konzultációkra a Társaság felületén közzétett módon,
+          a beérkezés sorrendjében lehet időpontot foglalni; a helyek száma az adott nap időkeretéhez igazodik. A
+          lefoglalt időpont legkésőbb 24 órával a kezdés előtt mondható le; a később lemondott vagy elmulasztott időpont
+          nem pótolható. A fel nem használt havi lehetőség nem vihető át a következő hónapra.
         </p>
       </>
     ),
@@ -141,29 +268,13 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    title: "Egy Kedves Üzenet",
-    body: (
-      <ul>
-        <li>
-          Bárki küldhet díjmentesen, e-mailes megerősítés után. Az üzeneteket a beérkezés sorrendjében dolgozzuk fel; ha
-          a címzettet három próbálkozásra sem érjük el, az üzenet lezárul.
-        </li>
-        <li>
-          A hívásról rövid videó készülhet. Az üzenet küldője szavatolja, hogy a címzett nevét és
-          telefonszámát jogszerűen adja meg. A szolgáltató megtagadhatja a sértő, jogellenes vagy más személy jogait
-          sértő üzenet kézbesítését.
-        </li>
-        <li>A címzett telefonszámát legfeljebb 180 napig őrizzük meg.</li>
-      </ul>
-    ),
-  },
-  {
-    title: "A korábbi Társaság-tagságok",
+    title: "Az ÁSZF és a szolgáltatás módosítása",
     body: (
       <p>
-        A Társaság tagsága 2026. november 25-én megszűnt; új tagság nem köthető. A korábban indított előfizetések a
-        résztvevői felület Adataim oldalán mondhatók le; a már kifizetett időszak végéig a hozzáférés megmarad. A
-        korábbi előfizetésekre a megkötésükkor hatályos feltételek irányadók.
+        A szolgáltató az ÁSZF-et, a díjakat és a tagsági szintek tartalmát módosíthatja. A tagokat érintő lényeges
+        változásról legalább 15 nappal a hatálybalépés előtt értesítést küldök a Társaság felületén vagy e-mailben. Ha
+        a változást nem fogadod el, a tagságodat a hatálybalépés előtt díjmentesen lemondhatod; a már kifizetett
+        időszakra a korábbi feltételek irányadók.
       </p>
     ),
   },
@@ -171,10 +282,9 @@ const sections: LegalSection[] = [
     title: "Szellemi tulajdon",
     body: (
       <p>
-        A tananyagok (szövegek, hang- és videóanyagok, gyakorlatleírások, gyakorlási tervek) a szolgáltató szellemi
-        tulajdonát képezik. Kizárólag személyes gyakorlásra használhatók; másolásuk, rögzítésük, továbbadásuk vagy
-        nyilvános felhasználásuk a szolgáltató írásos engedélye nélkül nem megengedett. Az egyéni alkalmakról
-        felvétel csak mindkét fél előzetes hozzájárulásával készülhet.
+        A Társaság tartalmai (szövegek, hang- és videóanyagok, gyakorlatleírások, receptek, felvételek) a szolgáltató
+        szellemi tulajdonát képezik. Kizárólag személyes gyakorlásra használhatók; másolásuk, letöltésük, rögzítésük,
+        továbbadásuk vagy nyilvános felhasználásuk a szolgáltató írásos engedélye nélkül nem megengedett.
       </p>
     ),
   },
@@ -182,24 +292,24 @@ const sections: LegalSection[] = [
     title: "Felelősség és elérhetőség",
     body: (
       <p>
-        Törekszünk a folyamatos elérhetőségre, de a karbantartás vagy külső szolgáltatók (tárhely, fizetés, média,
-        videóhívás) hibája miatti rövid kiesésekért nem vállalunk felelősséget. A gyakorlatok végzése a 3. pontban
-        leírtak szerint saját felelősségre történik. A szolgáltató felelőssége – a jogszabály által nem korlátozható
-        esetek kivételével – legfeljebb az érintett szolgáltatásért kifizetett díj összegéig terjed.
+        A Társaság a Skool platformján működik; a platform elérhetőségéért és működéséért a Skool felel. A szolgáltató
+        a platform vagy más külső szolgáltatók (fizetés, videóhívás) hibája miatti kiesésekért nem vállal felelősséget,
+        de a tartós kiesésről tájékoztatja a tagokat. A gyakorlatok végzése a 3. pontban leírtak szerint saját
+        felelősségre történik. A szolgáltató felelőssége – a jogszabály által nem korlátozható esetek kivételével –
+        legfeljebb az érintett szolgáltatásért az utolsó három hónapban kifizetett díj összegéig terjed.
       </p>
     ),
   },
   {
     title: "Panaszkezelés és jogorvoslat",
     body: (
-      <>
-        <p>
-          Panaszodat a {SITE.email} címre küldheted; 30 napon belül írásban válaszolunk. Ha a panasz rendezése nem
-          sikerül, a lakóhelyed szerint illetékes békéltető testülethez fordulhatsz – a szolgáltató székhelye szerint
-          a Budapesti Békéltető Testülethez (1016 Budapest, Krisztina krt. 99. III. em. 310.;
-          bekelteto.testulet@bkik.hu) –, illetve bírósághoz.
-        </p>
-      </>
+      <p>
+        Panaszodat a {SITE.email} címre küldheted; 30 napon belül írásban válaszolok. Ha a panasz rendezése nem sikerül,
+        a lakóhelyed szerint illetékes békéltető testülethez fordulhatsz – a szolgáltató székhelye szerint a Budapesti
+        Békéltető Testülethez (1016 Budapest, Krisztina krt. 99. III. em. 310.; bekelteto.testulet@bkik.hu) –, illetve
+        bírósághoz. A szerződésre a magyar jog irányadó; ez nem érinti a lakóhelyed szerinti ország kötelezően
+        alkalmazandó fogyasztóvédelmi szabályait.
+      </p>
     ),
   },
   {
@@ -211,11 +321,12 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    title: "Az ÁSZF módosítása",
+    title: "Korábbi szolgáltatások",
     body: (
       <p>
-        A szolgáltató az ÁSZF-et módosíthatja. A folyamatban lévő egyéni programokat a módosítás nem érinti; azokra a
-        szerződéskötéskor hatályos feltételek és a visszaigazolásban rögzítettek irányadók.
+        Az egyéni program, az Egy Kedves Üzenet és a korábbi Társaság-tagság 2026. november 29-ig, illetve korábban
+        megszűnt; ezekre új szerződés nem köthető. A már megkötött szerződésekre a megkötésükkor hatályos feltételek és
+        a visszaigazolásban rögzítettek irányadók.
       </p>
     ),
   },
@@ -228,12 +339,12 @@ export default function TermsPage() {
       title="Általános Szerződési Feltételek"
       intro={
         <p>
-          Igyekeztem érthetően fogalmazni. A legfontosabbak röviden: csak magánszemélyek vehetik igénybe; az egyéni
-          program feltételeit az ismerkedő konzultáción egyeztetjük, és írásban visszaigazoljuk; a gyakorlás nem
-          helyettesíti az orvosi kezelést.
+          Igyekeztem érthetően fogalmazni. A legfontosabbak röviden: csak magánszemélyek csatlakozhatnak; a tagság
+          7 napos próbaidővel indul, havonta megújul és bármikor lemondható; a 2. és a 3. szakasz egyszeri díjjal vagy közösségi szinttel nyílik; a
+          gyakorlás nem helyettesíti az orvosi kezelést.
         </p>
       }
-      meta={`Verzió: 2026-11-28 · Hatályos: ${LEGAL.effectiveFrom}`}
+      meta={`Verzió: 2026-11-29 · Hatályos: 2026. november 29.`}
       sections={sections}
     />
   );

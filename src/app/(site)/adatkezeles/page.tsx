@@ -4,7 +4,7 @@ import { LegalDoc, type LegalSection } from "@/components/legal-doc";
 
 export const metadata = {
   title: "Adatkezelési tájékoztató · Kardos Bálint",
-  description: "Milyen személyes adatokat kezelünk, miért, mennyi ideig, és milyen jogaid vannak.",
+  description: "Milyen személyes adatokat kezelünk a Sādhana Társaság és a Nyílt Estek kapcsán, miért, mennyi ideig, és milyen jogaid vannak.",
 };
 
 /** Jogásszal átnézendő. Az adatkezelő adatai: LEGAL (src/lib/site.ts). */
@@ -33,93 +33,110 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>Csak azt az adatot kérjük el, ami a szolgáltatáshoz tényleg kell.</li>
-        <li>Nem adunk el és nem adunk át adatot reklámcélra; nincs hirdetési vagy követő süti.</li>
-        <li>
-          A <strong>napló</strong> bejegyzéseit csak te látod – a rendszer úgy épül fel, hogy
-          az adminisztrátor felülete sem jeleníti meg őket.
-        </li>
-        <li>Bankkártyaadatot nem látunk és nem tárolunk; ezt a Stripe kezeli.</li>
+        <li>Nem adunk el és nem adunk át adatot reklámcélra; a weboldalon nincs hirdetési vagy követő süti.</li>
+        <li>Bankkártyaadatot nem látunk és nem tárolunk; ezt a fizetési szolgáltató kezeli.</li>
       </ul>
     ),
   },
   {
-    title: "Milyen adatokat, miért és meddig",
+    title: "A Sādhana Társaság és a Skool",
     body: (
       <>
-        <p id="jelentkezes" className="scroll-mt-24 font-serif text-lg text-forest">
-          <span id="konzultacio" className="scroll-mt-24" />
-          Jelentkezés konzultációra (kérdőív)
+        <p>
+          A Sādhana Társaság a <strong>Skool, Inc.</strong> (USA) által üzemeltetett skool.com platformon működik. A
+          Skool-fiókod létrehozásakor és használatakor, valamint a díjfizetéskor a Skool a saját adatvédelmi
+          tájékoztatója szerint, önálló adatkezelőként kezeli az adataidat (például a fiókod adatait, a fizetési adatokat
+          és a platform használatának adatait). Erről a Skool adatvédelmi tájékoztatójában tájékozódhatsz.
         </p>
+        <p>A közösség üzemeltetőjeként mi az alábbi adatokat kezeljük:</p>
         <ul>
-          <Row what="A kérdőív válaszai: az egészségedre és a közérzetedre vonatkozó adatok (megnyugvás, alvás, esti kikapcsolás, reakciók, figyelem, döntés nyomás alatt), a „Mi az, amin a legjobban szeretnél változtatni?” kérdésre adott válaszod, valamint a szándékaid. A korábbi kérdőív-változatoknál: táplálkozás, mozgás, szerhasználat és kapcsolatok is" why="az ismerkedő konzultáció előkészítése és – ha résztvevő leszel – a program személyre szabása" basis="kifejezett hozzájárulásod (GDPR 9. cikk (2) a) és 6. cikk (1) a)); a hozzájárulás a kérdőív beküldésekor, időbélyeggel és a szöveg változatával rögzül, és bármikor visszavonható egy e-maillel" until="ha nem leszel résztvevő, a kitöltéstől számított 180 nap, utána automatikusan töröljük; résztvevőnél a program végét követő 1 év" />
-          <Row what="Név, e-mail-cím, telefonszám, a lefoglalt konzultációs időpont" why="kapcsolattartás és a konzultáció megszervezése" basis="a szerződés megkötését megelőző lépések (GDPR 6. cikk (1) b))" until="ugyanaddig, mint a kérdőív válaszai" />
-          <Row what="Honnan hallottál rólam (nem kötelező válasz), illetve a link forrásjelölése, ha a kérdőívhez például egy YouTube-videó leírásából érkeztél" why="annak megértése, hogyan találnak rám az érdeklődők" basis="jogos érdek (GDPR 6. cikk (1) f))" until="ugyanaddig, mint a kérdőív válaszai" />
+          <Row what="Név, e-mail-cím, Skool-profil, a csatlakozáskor feltett kérdésekre adott válaszok, a tagsági szint és a tagság időtartama" why="a közösség működtetése, a tagok azonosítása és a kapcsolattartás" basis="szerződés teljesítése (GDPR 6. cikk (1) b))" until="a tagság megszűnése után 1 év" />
+          <Row what="A közösségben közzétett posztjaid, hozzászólásaid, heti beszámolóid, a közösségi szinted és a tananyagban elért haladásod" why="a közösségi tér, az integrációs programok és a szakaszok szint szerinti feloldása" basis="szerződés teljesítése; ha egészségi adatot is megosztasz, kifejezett hozzájárulásod (9. cikk (2) a)), amelyet a közzététellel adsz meg, és bármikor visszavonhatsz a tartalom törlésével" until="amíg nem törlöd, illetve a tagság megszűnése után a Skool szabályai szerint; kérésedre töröljük" />
+          <Row what="A szakaszok feloldására vonatkozó vásárlások" why="a feloldott tartalmakhoz való hozzáférés biztosítása" basis="szerződés teljesítése" until="a tagság megszűnése után 1 év (a számlaadatok 8 év)" />
+          <Row what="Az azonnali teljesítés kérésére és az elállási jog elvesztésének tudomásulvételére vonatkozó nyilatkozat és időpontja" why="annak igazolása, hogy a digitális tartalomhoz kifejezett kérésedre azonnal hozzáfértél" basis="jogi kötelezettség, illetve jogos érdek (6. cikk (1) c) és f))" until="5 év" />
         </ul>
         <p className="text-sm text-ink-soft">
-          A kérdőív válaszait csak én látom. Ha visszavonod a hozzájárulásodat, a válaszaidat töröljük; ez a visszavonás
-          előtti adatkezelés jogszerűségét nem érinti.
-        </p>
-
-        <p className="pt-3 font-serif text-lg text-forest">Az egyéni program</p>
-        <ul>
-          <Row what="A program kezdete és szakaszai, az alkalmak időpontja és megjegyzései, a heti beszámolóid és az azokra adott visszajelzés, a kipipált gyakorlások" why="a program lebonyolítása és a kísérés" basis="szerződés teljesítése (GDPR 6. cikk (1) b)); ha a beszámolóidban egészségi adatot is megosztasz, kifejezett hozzájárulásod alapján (9. cikk (2) a))" until="a program végét követő 1 év, utána automatikusan töröljük" />
-          <Row what="A személyre szabott gyakorlási terv" why="hogy a program után is visszatérhess hozzá" basis="szerződés teljesítése (GDPR 6. cikk (1) b))" until="a fiók megszűnéséig; kérésedre bármikor töröljük" />
-          <Row what="Belső jegyzet a programról" why="a kísérés előkészítése; csak én látom" basis="szerződés teljesítése" until="a program végét követő 1 év" />
-        </ul>
-
-        <p id="cegeknek" className="scroll-mt-24 pt-3 font-serif text-lg text-forest">Céges ajánlatkérés</p>
-        <ul>
-          <Row what="A cég neve, székhelye és mérete, a kapcsolattartó neve, beosztása, e-mail-címe és telefonszáma, valamint az igényre vonatkozó válaszok" why="a céges ajánlat elkészítése és a kapcsolattartás" basis="a szerződés megkötését megelőző lépések, illetve jogos érdek (GDPR 6. cikk (1) b) és f))" until="az ajánlatkéréstől számított 1 év, utána automatikusan töröljük; szerződés esetén a szerződésre vonatkozó szabályok szerint" />
-        </ul>
-
-        <p className="pt-3 font-serif text-lg text-forest">Fiók és belépés</p>
-        <ul>
-          <Row what="E-mail-cím, név" why="a résztvevői fiók, a belépés (belépő link) és a kapcsolattartás" basis="szerződés teljesítése (GDPR 6. cikk (1) b))" until="a fiók megszűnéséig: a tananyag és a napló a program után is elérhető marad; kérésedre a fiókot bármikor megszüntetjük" />
-          <Row what="Naplóbejegyzések" why="saját gyakorlási napló, csak neked" basis="szerződés teljesítése" until="amíg nem törlöd, legkésőbb a fiók megszűnéséig" />
-          <Row what="Értesítési beállítás (kérsz-e levelet az újdonságokról)" why="értesítő levél az új alkalmakról" basis="jogos érdek – bármikor leiratkozhatsz az Adataim oldalon vagy a levél alján" until="a fiók megszűnéséig" />
-          <Row what="A megszűnt Társaság korábbi tagsági adatai (tagsági szint, előfizetés, haladás, közösségi bejegyzések)" why="a korábbi előfizetések lezárása és a jogszabályi kötelezettségek teljesítése" basis="szerződés teljesítése, illetve jogi kötelezettség (6. cikk (1) b) és c))" until="a tagság megszűnése után 1 év; a számlázási adatok 8 év" />
-        </ul>
-
-        <p className="pt-3 font-serif text-lg text-forest">Fizetés és számlázás</p>
-        <ul>
-          <Row what="Számlázási név, cím, összeg, a tétel megnevezése" why="a számla kiállítása és megőrzése" basis="jogi kötelezettség (a számvitelről szóló 2000. évi C. törvény 169. §)" until="8 év" />
-        </ul>
-
-        <p className="pt-3 font-serif text-lg text-forest">Események</p>
-        <ul>
-          <Row what="Név, e-mail-cím, foglalás, jelenlét" why="a helyfoglalás és a részvétel szervezése" basis="szerződés teljesítése" until="az esemény után 1 év (a számlaadatok 8 év)" />
-          <Row what="Telefonszám" why="kapcsolattartás az eseménnyel kapcsolatban (pl. változás, elérhetőség a helyszínen)" basis="szerződés teljesítése" until="az esemény után 30 nap, utána automatikusan töröljük" />
-          <Row what="Biztonsági (egészségi) megjegyzés – amit a jelentkezéskor megadsz egészségi állapotról, sérülésről, várandósságról vagy érzékenységről" why="hogy a gyakorlást biztonságosan, rád figyelve vezethessük" basis="kifejezett hozzájárulásod (GDPR 9. cikk (2) a)); a hozzájárulás a jelentkezéskor, időbélyeggel rögzül, és bármikor visszavonható" until="az esemény után 30 nap, utána automatikusan töröljük; csak a szervező látja" />
-          <Row what="Az elállási jogról szóló nyilatkozat és időbélyege, az ÁSZF verziója" why="annak igazolása, hogy a foglaláskor tudomásul vetted az elállási jog hiányát" basis="jogi kötelezettség, illetve jogos érdek (6. cikk (1) c) és f))" until="5 év" />
-        </ul>
-
-        <p className="pt-3 font-serif text-lg text-forest">Egy Kedves Üzenet</p>
-        <ul>
-          <Row what="A küldő neve és e-mail-címe, valamint az, hogy névtelenséget kért-e" why="az üzenet megerősítése és a kapcsolattartás; névtelenségnél a nevet a hívásban nem mondjuk ki" basis="szerződés teljesítése" until="a kézbesítés után 1 év" />
-          <Row what="A címzett neve, telefonszáma és az üzenet szövege" why="a meglepetéshívás lebonyolítása" basis="jogos érdek (a küldő és a címzett érdeke az üzenet átadásában)" until="a telefonszámot legfeljebb 180 napig, utána automatikusan töröljük" />
-        </ul>
-        <p className="text-sm text-ink-soft">
-          A címzettet a hívás elején tájékoztatjuk arról, ki és miért keresi, és hogy kérheti adatai törlését. Élő adásba
-          vagy videóba csak a hozzájárulásával kerülhet.
+          A közösségben közzétett tartalmaidat a többi tag is látja. Kérlek, csak annyit ossz meg magadról – különösen az
+          egészségedről –, amennyit szívesen megosztasz egy zárt közösséggel.
         </p>
       </>
     ),
   },
   {
-    title: "Kik férnek hozzá az adatokhoz (adatfeldolgozók)",
+    title: "Élő alkalmak, felvételek és konzultációk",
+    body: (
+      <ul>
+        <Row what="Az élő online alkalmakon (heti gyakorlás, kérdezz-felelek) a képed, hangod és a kérdéseid, ha a kamerád vagy a mikrofonod be van kapcsolva" why="a felvétel, amelyet a közösség tagjai visszanézhetnek" basis="jogos érdek (6. cikk (1) f)) – tiltakozhatsz, és a kamerád, mikrofonod kikapcsolásával a felvételen való szereplést elkerülheted; kérésedre a felvételből kivágjuk a részedet" until="a Társaság működése alatt, amíg a felvétel elérhető" />
+        <Row what="Belső Kör konzultáció: név, e-mail-cím, a lefoglalt időpont és amit a konzultáción megosztasz" why="a konzultáció megszervezése és lebonyolítása" basis="szerződés teljesítése; az egészségi adatok esetén kifejezett hozzájárulásod (9. cikk (2) a)), amely bármikor visszavonható" until="a konzultációt követő 1 év" />
+      </ul>
+    ),
+  },
+  {
+    title: "Számlázás",
+    body: (
+      <ul>
+        <Row what="A Sādhana Társaság díjfizetése és számlázása" why="a díjak beszedése és a bizonylatok kiállítása" basis="ezt a Skool végzi, a saját adatvédelmi tájékoztatója szerint" until="a Skool szabályai szerint" />
+        <Row what="A korábbi szolgáltatások (egyéni program, Nyílt Est-díjak) számlázási adatai: név, cím, e-mail-cím, összeg, a tétel megnevezése" why="a kiállított számlák megőrzése" basis="jogi kötelezettség (a számvitelről szóló 2000. évi C. törvény 169. §)" until="8 év" />
+      </ul>
+    ),
+  },
+  {
+    title: "Nyílt Meditációs Estek",
+    body: (
+      <ul>
+        <Row what="Név, e-mail-cím, foglalás, jelenlét" why="a helyfoglalás és a részvétel szervezése" basis="szerződés teljesítése" until="az esemény után 1 év" />
+        <Row what="Telefonszám" why="kapcsolattartás az eseménnyel kapcsolatban (pl. változás, elérhetőség a helyszínen)" basis="szerződés teljesítése" until="az esemény után 30 nap, utána automatikusan töröljük" />
+        <Row what="Biztonsági (egészségi) megjegyzés – amit a jelentkezéskor megadsz egészségi állapotról, sérülésről, várandósságról vagy érzékenységről" why="hogy a gyakorlást biztonságosan, rád figyelve vezethessük" basis="kifejezett hozzájárulásod (GDPR 9. cikk (2) a)); a hozzájárulás a jelentkezéskor, időbélyeggel rögzül, és bármikor visszavonható" until="az esemény után 30 nap, utána automatikusan töröljük; csak a szervező látja" />
+      </ul>
+    ),
+  },
+  {
+    title: "A weboldal",
+    body: (
+      <ul>
+        <Row what="Ha e-mailben értesítést kérsz a Társaság indulásáról: az e-mail-címed és a neved" why="értesítés a csatlakozás lehetőségéről" basis="hozzájárulásod (6. cikk (1) a)), amely bármikor visszavonható" until="az értesítés elküldéséig, legkésőbb 1 évig" />
+        <Row what="Összesített, személyhez nem köthető látogatottsági adatok" why="annak megértése, hogyan használják a weboldalt" basis="jogos érdek (6. cikk (1) f))" until="a szolgáltató (Vercel) szabályai szerint" />
+      </ul>
+    ),
+  },
+  {
+    title: "Korábbi szolgáltatások adatai",
+    body: (
+      <>
+        <p>
+          Az alábbi, 2026. november 29-ig megszűnt szolgáltatások adatait a korábban közölt ideig őrizzük meg, utána
+          automatikusan töröljük:
+        </p>
+        <ul>
+          <Row what="Jelentkezés az egyéni programra (kérdőív válaszai, a „Mi az, amin a legjobban szeretnél változtatni?” válasz, név, e-mail-cím, telefonszám, a lefoglalt konzultáció, a link forrása)" why="a megkezdett ügyintézés lezárása" basis="kifejezett hozzájárulás (9. cikk (2) a)), illetve a szerződés megkötését megelőző lépések" until="a kitöltéstől számított 180 nap; résztvevőnél a program végét követő 1 év" />
+          <Row what="Az egyéni program adatai (alkalmak, heti beszámolók, gyakorlási terv, napló, belső jegyzet)" why="a program lezárása és a résztvevői felület működtetése" basis="szerződés teljesítése" until="a program végét követő 1 év; a gyakorlási terv és a napló a fiók megszűnéséig, kérésre bármikor töröljük" />
+          <Row what="Egy Kedves Üzenet (a küldő és a címzett neve, a címzett telefonszáma, az üzenet)" why="a megkezdett kézbesítések lezárása" basis="szerződés teljesítése, illetve jogos érdek" until="a telefonszám legfeljebb 180 nap, a többi adat a kézbesítés után 1 év" />
+          <Row what="Céges ajánlatkérés" why="a megkezdett egyeztetés lezárása" basis="jogos érdek" until="az ajánlatkéréstől számított 1 év" />
+          <Row what="A korábbi Társaság tagsági adatai" why="a korábbi előfizetések lezárása és jogszabályi kötelezettségek" basis="szerződés teljesítése, illetve jogi kötelezettség" until="a tagság megszűnése után 1 év; a számlázási adatok 8 év" />
+        </ul>
+      </>
+    ),
+  },
+  {
+    title: "Kik férnek hozzá az adatokhoz",
     body: (
       <>
         <p>A szolgáltatás működéséhez az alábbi partnerek szolgáltatásait használjuk; csak a feladatukhoz szükséges adatot kapják meg:</p>
         <ul>
-          <li><strong>Supabase</strong> (adatbázis és belépés; a szerver az EU-ban, Írországban van)</li>
+          <li><strong>Skool, Inc.</strong> (a közösségi platform és a díjfizetés, USA – önálló adatkezelőként is)</li>
+          <li><strong>Supabase</strong> (adatbázis; a szerver az EU-ban, Írországban van)</li>
           <li><strong>Vercel Inc.</strong> (tárhely és süti nélküli, összesített látogatottságmérés, USA – EU–USA adatvédelmi keretrendszer)</li>
-          <li><strong>Stripe Payments Europe Ltd.</strong> (bankkártyás fizetés, Írország)</li>
+          <li><strong>Stripe Payments Europe Ltd.</strong> (a korábbi szolgáltatások bankkártyás fizetése, Írország)</li>
           <li><strong>Resend</strong> (tranzakciós e-mailek, USA – EU–USA adatvédelmi keretrendszer)</li>
           <li><strong>BunnyWay d.o.o. (bunny.net)</strong> (hang- és videóanyagok, Szlovénia)</li>
-          <li><strong>Google Ireland Ltd.</strong> (Google Meet – az egyéni online alkalmak, Írország)</li>
+          <li><strong>Google Ireland Ltd.</strong> (Google Meet – élő online alkalmak és konzultációk, Írország)</li>
           <li><strong>Zoho</strong> (levelezés)</li>
-          <li><strong>Billingo</strong> (számlázás, amint bekapcsoljuk)</li>
+          <li><strong>Billingo</strong> (a korábbi szolgáltatások számlázása)</li>
         </ul>
+        <p className="text-sm text-ink-soft">
+          Az Egyesült Államokba irányuló adattovábbítás az EU–USA adatvédelmi keretrendszer vagy az Európai Bizottság
+          által elfogadott általános szerződési feltételek alapján történik.
+        </p>
       </>
     ),
   },
@@ -127,10 +144,11 @@ const sections: LegalSection[] = [
     title: "Sütik és helyi tárolás",
     body: (
       <p>
-        Csak a működéshez szükséges sütit használunk: a bejelentkezés munkamenetét. A sötét/világos mód választását a
-        böngésződ helyi tárhelyén (localStorage) jegyezzük meg. A látogatottságot süti nélkül, összesítve mérjük
-        (Vercel Web Analytics): látjuk például, hány látogatás érkezett egy oldalra és honnan, de téged nem azonosít, és
-        más oldalakon nem követ. Hirdetési, elemző vagy követő süti nincs, ezért nem kérünk hozzájárulást.
+        Ezen a weboldalon csak a működéshez szükséges sütit használjuk (az adminisztrációs felület bejelentkezése). A
+        sötét/világos mód választását a böngésződ helyi tárhelyén (localStorage) jegyezzük meg. A látogatottságot süti
+        nélkül, összesítve mérjük (Vercel Web Analytics): téged nem azonosít, és más oldalakon nem követ. Hirdetési,
+        elemző vagy követő süti nincs, ezért nem kérünk hozzájárulást. A skool.com oldal sütijeire a Skool saját
+        tájékoztatója vonatkozik.
       </p>
     ),
   },
@@ -138,9 +156,9 @@ const sections: LegalSection[] = [
     title: "Adatbiztonság",
     body: (
       <p>
-        Az adatbázisban minden táblán sorszintű jogosultság-ellenőrzés működik: mindenki csak a saját adatait éri el.
-        A kapcsolat titkosított (HTTPS), a belépés jelszó nélküli, egyszer használható linkkel történik, a hang- és
-        videóanyagok pedig rövid ideig érvényes, aláírt linken érhetők el.
+        Az adatbázisunkban minden táblán sorszintű jogosultság-ellenőrzés működik, a kapcsolat titkosított (HTTPS), a
+        hang- és videóanyagok rövid ideig érvényes, aláírt linken érhetők el. Az adatokhoz csak a feladatukhoz
+        szükséges mértékben férünk hozzá.
       </p>
     ),
   },
@@ -154,9 +172,11 @@ const sections: LegalSection[] = [
           <li><strong>Törlés:</strong> kérheted adataid törlését, kivéve, amit jogszabály miatt meg kell őriznünk (például a számlákat).</li>
           <li><strong>Korlátozás és tiltakozás:</strong> a jogos érdeken alapuló adatkezelés ellen tiltakozhatsz.</li>
           <li><strong>Adathordozhatóság:</strong> a megadott adataidat géppel olvasható formában kikérheted.</li>
+          <li><strong>A hozzájárulás visszavonása:</strong> a hozzájáruláson alapuló adatkezelést bármikor visszavonhatod; ez a visszavonás előtti adatkezelés jogszerűségét nem érinti.</li>
         </ul>
         <p>
-          Kérésedet a {SITE.email} címre küldd; legkésőbb egy hónapon belül válaszolunk. Ha úgy érzed, megsértettük a
+          Kérésedet a {SITE.email} címre küldd; legkésőbb egy hónapon belül válaszolunk. A Skool által önálló
+          adatkezelőként kezelt adatokkal kapcsolatban a Skoolhoz is fordulhatsz. Ha úgy érzed, megsértettük a
           jogaidat, panaszt tehetsz a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (NAIH, 1055 Budapest, Falk
           Miksa utca 9–11.; postacím: 1363 Budapest, Pf. 9.; ugyfelszolgalat@naih.hu; naih.hu), vagy bírósághoz
           fordulhatsz.
@@ -168,8 +188,8 @@ const sections: LegalSection[] = [
     title: "Módosítás",
     body: (
       <p>
-        A tájékoztatót a szolgáltatás változásával frissítjük; lényeges változásról a résztvevőket e-mailben értesítjük. Az{" "}
-        <Link href="/aszf">ÁSZF</Link> a szerződési feltételeket tartalmazza.
+        A tájékoztatót a szolgáltatás változásával frissítjük; lényeges változásról a tagokat a Társaság felületén vagy
+        e-mailben értesítjük. Az <Link href="/aszf">ÁSZF</Link> a szerződési feltételeket tartalmazza.
       </p>
     ),
   },
@@ -181,7 +201,7 @@ export default function PrivacyPage() {
       eyebrow="Jogi tudnivalók"
       title="Adatkezelési tájékoztató"
       intro={<p>Röviden: csak a szolgáltatáshoz szükséges adatokat kezeljük, nem adjuk el őket, és nincs követő süti.</p>}
-      meta={`Verzió: 2026-11 · Hatályos: ${LEGAL.effectiveFrom}`}
+      meta={`Verzió: 2026-11-29 · Hatályos: 2026. november 29.`}
       sections={sections}
     />
   );

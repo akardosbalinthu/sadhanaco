@@ -1,5 +1,5 @@
 import { LoginForm } from "./login-form";
-import { publicEnv } from "@/lib/env";
+import { skoolHref } from "@/components/skool-cta";
 import { GildedCard, linkClass } from "@/components/ornaments";
 
 export const metadata = { title: "Belépés · Programom" };
@@ -28,9 +28,9 @@ export default async function LoginPage({
         <LoginForm tovabb={tovabb} />
       </GildedCard>
       <p className="mt-6 text-center text-sm text-ink-soft">
-        Még nem vagy a program résztvevője?{" "}
-        <a href={`${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/jelentkezes`} className={linkClass}>
-          Konzultációt foglalok
+        A Sādhana Társaság a Skoolon működik:{" "}
+        <a href={skoolHref()} className={linkClass}>
+          csatlakozom
         </a>
       </p>
     </main>

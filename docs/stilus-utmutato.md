@@ -8,7 +8,7 @@
 - **Ki beszél:** Bálint, egyes szám első személyben („kísérlek”, „várlak”, „elküldöm”). Többes szám („szólíthatunk”, „küldünk”) csak a jogi szövegekben.
 - **Megszólítás:** tegezés mindenhol, a Cégeknek oldalon is. Ott a cégre többes számban utalunk („a csapatotok”, „nálatok”), a kitöltőhöz egyes számban szólunk („kitöltöd”, „bejelölheted”).
 - **Bemutatkozás:** „A nevem Kardos Bálint.” Soha nem „Kardos Bálint vagyok” vagy „Bálint vagyok”.
-- **Titulus (2026. november 27.):** „Idegrendszer-fejlesztő mentor, légzés- és meditációoktató, holisztikus életmód-tanácsadó”. Rövid alak (névjegy, közösségi profil): „idegrendszer-fejlesztő mentor”. Az „integratív” és a „tréner” szót nem használjuk.
+- **Titulus (2026. november 29.):** „Jógaoktató, holisztikus életmód-tanácsadó” (mondatban: „Jógaoktató és holisztikus életmód-tanácsadó vagyok.”). A korábbi „Idegrendszer-fejlesztő mentor, légzés- és meditációoktató, holisztikus életmód-tanácsadó” titulus megszűnt. Az „integratív” és a „tréner” szót nem használjuk.
 - **Levelek:** „Kedves [keresztnév]!” Ha nincs név: „Kedves Résztvevő!” (programnál), „Szia!” helyett is ez. A „Kedves Tagtárs!” megszűnt.
 
 ## 2. Egységes szóhasználat

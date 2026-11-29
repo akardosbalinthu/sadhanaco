@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { skoolHref } from "@/components/skool-cta";
 import { redirect } from "next/navigation";
-import { publicEnv } from "@/lib/env";
 import { tp } from "@/lib/site";
 import { buttonPrimary, buttonSecondary, GildedCard } from "@/components/ornaments";
 import { createClient } from "@/lib/supabase/server";
@@ -12,7 +12,6 @@ export default async function ProgramHome() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   if (data.user) redirect(tp("/program"));
-  const site = publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
   return (
     <main className="mx-auto max-w-xl px-6 py-24">
       <GildedCard className="p-8">
@@ -25,8 +24,8 @@ export default async function ProgramHome() {
           <Link href={tp("/belepes")} className={buttonPrimary}>
             Belépés
           </Link>
-          <a href={`${site}/jelentkezes`} className={buttonSecondary}>
-            Konzultációt foglalok
+          <a href={skoolHref()} className={buttonSecondary}>
+            A Sādhana Társaság a Skoolon
           </a>
         </div>
       </GildedCard>

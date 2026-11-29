@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { buttonPrimary, buttonSecondary, CompassDivider, CrestMagusok, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
+import { buttonSecondary, CompassDivider, CrestMagusok, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
 import { KindCall, Sprout, WindingPath } from "@/components/illustrations";
+import { SkoolCta } from "@/components/skool-cta";
 
 export const metadata = {
   title: "Rólam · Kardos Bálint",
@@ -144,11 +145,10 @@ const STATIONS: Station[] = [
 ];
 
 const CONVERGE = [
-  { from: "A százig számolás tizenkét évesen", to: "a meditáció, amely a program gerince" },
+  { from: "A százig számolás tizenkét évesen", to: "a meditáció, amely a Társaság gerince" },
   { from: "A rishikeshi jógaoktató-képzés", to: "a módszer belső oldala: a jóga nyolc ága, az értékektől a meditációig" },
   { from: "Az életmód-orvostan és az idegtudomány", to: "a módszer külső oldala: alvás, mozgás, étkezés, stresszkezelés és kapcsolatok – mindig a magyarázattal, hogy tudd, mit miért csinálsz" },
   { from: "A közösségszervezés", to: "a Nyílt Meditációs Estek, ahol személyesen is találkozunk" },
-  { from: "Egy kedves üzenet", to: "az Egy Kedves Üzenet, amely emlékeztet: valaki gondol ránk" },
 ];
 
 /** Az oklevelek képei (kattintásra nagyban nyílnak). A jógaoktatói oklevél a megérkezése után kerül ide. */
@@ -187,7 +187,8 @@ export default function AboutPage() {
       <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <PageHeader eyebrow="Rólam" title="A nevem Kardos Bálint.">
           <p className="font-serif text-xl text-ink">
-            Idegrendszer-fejlesztő mentor, légzés- és meditációoktató és holisztikus életmód-tanácsadó vagyok.
+            Jógaoktató és holisztikus életmód-tanácsadó vagyok. Fő témám a légzésszabályozáson és a meditáción keresztüli
+            idegrendszer-fejlesztés.
           </p>
           <p>
             A jóga ősi gyakorlatait az életmód-orvostan keretrendszerével ötvözöm, hogy a meditáció ne csak a párnán,
@@ -270,7 +271,7 @@ export default function AboutPage() {
       <CompassDivider className="my-20" />
 
       <section>
-        <SectionTitle eyebrow="Ahol minden összeér" title="Az Acélidegek Mentorprogram összeköti a múltamat a jelenemmel." />
+        <SectionTitle eyebrow="Ahol minden összeér" title="A Sādhana Társaság összeköti a múltamat a jelenemmel." />
         <p className="mt-4 max-w-2xl text-ink-soft">
           Komoly témában segít, tudományosan megalapozott eszközökkel – de nem veszi túl komolyan önmagát. Nem orvosi
           kezelés és nem vallás, hanem személyes út, amelyen végigkísérlek. Benne van minden, ami fontos nekem:
@@ -317,7 +318,7 @@ export default function AboutPage() {
           </p>
           <p>
             A jó hír az, hogy az idegrendszer nemcsak alkalmazkodik, hanem tanul is: a megnyugvás képessége gyakorlással
-            fejleszthető. Erre épül az Acélidegek Mentorprogram, két irányból.
+            fejleszthető. Erre épül a Sādhana Társaság, két irányból.
           </p>
           <p>
             <strong className="font-normal text-forest">Befelé</strong> a testünkkel, a légzésünkkel és a figyelmünkkel
@@ -329,9 +330,8 @@ export default function AboutPage() {
             tartósan, ahol a hétköznapjaid is támogatják.
           </p>
           <p className="rounded-lg border border-line bg-paper-deep/50 px-4 py-3 text-sm">
-            Fontos: a program nem orvosi kezelés, és nem helyettesíti azt. Ha diagnosztizált betegséggel élsz vagy
-            gyógyszert szedsz, a programot az orvosi kezelés mellett, azt kiegészítve érdemes végezni – a konzultáción ezt
-            is átbeszéljük.
+            Fontos: a Társaság nem orvosi kezelés, és nem helyettesíti azt. Ha diagnosztizált betegséggel élsz vagy
+            gyógyszert szedsz, a gyakorlást az orvosi kezelés mellett, azt kiegészítve érdemes végezni.
           </p>
         </div>
       </section>
@@ -341,7 +341,7 @@ export default function AboutPage() {
       <section>
         <SectionTitle eyebrow="A munkám alappillérei" title="Tanulságok Indiából" />
         <p className="mt-4 max-w-2xl text-ink-soft">
-          Ezek a gondolatok nemcsak az én utamat formálták: a munkám alappillérei. Ezek mentén kísérlek a programban
+          Ezek a gondolatok nemcsak az én utamat formálták: a munkám alappillérei. Ezek mentén vezetem a Társaságot
           is.
         </p>
         <ol className="mt-10 grid gap-x-10 gap-y-4 md:grid-cols-2">
@@ -398,13 +398,11 @@ export default function AboutPage() {
           Kezdjük el együtt.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
-          Ha magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, foglalj egy ingyenes, 55 perces
-          online konzultációt. Ha előbb személyesen ismerkednél, gyere el egy Nyílt Meditációs Estre – szeretettel várlak.
+          Ha magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, csatlakozz a Sādhana
+          Társasághoz. Ha előbb személyesen ismerkednél, gyere el egy Nyílt Meditációs Estre – szeretettel várlak.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/jelentkezes" className={buttonPrimary}>
-            Foglalj konzultációt
-          </Link>
+          <SkoolCta note={false} />
           <Link href="/nyilt-estek" className={buttonSecondary}>
             Közelgő Nyílt Estek
           </Link>

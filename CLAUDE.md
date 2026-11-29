@@ -3,7 +3,7 @@
 ## 1. Alapító, Számlázási Entitás és Szakmai Háttér
 - **Név:** Kardos Bálint
 - **Szakmai titulus és kompetenciák:**
-  - Idegrendszer-fejlesztő mentor, légzés- és meditációoktató, holisztikus életmód-tanácsadó (titulus, 2026. november 27.; rövid alak: idegrendszer-fejlesztő mentor; az „integratív” szó nem használható)
+  - Jógaoktató, holisztikus életmód-tanácsadó (titulus, 2026. november 29.; mondatban: „Jógaoktató és holisztikus életmód-tanácsadó vagyok.”; a korábbi „Idegrendszer-fejlesztő mentor…” titulus megszűnt; az „integratív” szó nem használható)
   - Életmód-orvostani konzulens (Lifestyle Medicine Consultant)
   - RYT-500 minősítésű jógaoktató (Rishikesh, India — 500 órás képzés)
   - Az *Egy Kedves Üzenet* (műsor és márka) házigazdája és az *Integrált meditációs és idegrendszer-fejlesztő podcast* alkotója
@@ -139,7 +139,9 @@ A tananyag négy egymásra épülő lépcsőből áll. A belépő tagok látják
 
 > **A program 16 hetes (2026. november 28.):** a 4+4 hónap helyett 16 hét, hetente egy 60 perces egyéni online alkalom (1–8. hét Jelenlét, 9–16. hét Tudatosság, a második modul a 9. héten nyílik). Fizetés: egy összeg vagy 4 havi részlet (a 8 részletes mód megszűnt); az ár még eldöntendő. A heti beszámoló csak a 16 hét alatt küldhető; a tananyag, a gyakorlási terv és a napló utána is elérhető marad (025-ös migráció).
 
-> **Acélidegek Mentorprogram (2026. november 28.):** a weboldal egyetlen célja a konzultációfoglalás az Acélidegek Mentorprogramra (fő ígéret: „Vedd újra a kezedbe az életed irányítását. Az út az idegrendszered fejlesztésén át vezet.”). Ár, programfelépítés, gyakorlatnév, mérőeszköz, létszám a nyilvános oldalon nem szerepel. Ingyenes, 55 perces konzultáció; a jelentkezés a kérdőívvel indul (4. változat, 14 kérdés, Idegrendszer-térkép; 027-es migráció, `submit_application_v4`), a `/konzultacio` oda irányít. Részletek: `docs/ARCULAT.md` 0. pont.
+> **Sādhana Társaság (2026. november 29.) – a legfrissebb, minden korábbit felülír:** a fő termék havidíjas Skool-közösség (Jelenlét → Tudatosság → Szabadság, mindegyikhez tréning + 8+1 hetes integrációs program; sorrend: T1 → IP1 → T2 → IP2 → T3 → IP3; belépéskor csak a Jelenlét nyitott, a 2. és 3. szakasz egyszeri díjjal vagy Skool-szint elérésével nyílik; szakmai törzsanyag: `docs/tananyag.md`). Két szint: Társasági tagság (27 USD/hó, kb. 9 000 Ft) és Belső Kör (89 USD/hó, kb. 29 500 Ft: + havi konzultációs nap 55 perces egyéni konzultációkkal, élő kérdezz-felelek kérdezési joggal, kedvezményes feloldás 49 USD-ért); a Skoolon USD-ben, 7 napos próbaidővel; a díjfizetést és a számlázást a Skool intézi. Feloldási díj: szakaszonként 99 USD (Belső Kör: 49 USD); javasolt szintküszöb: Tudatosság a 4., Szabadság az 5. Skool-szintnél. Mindkét szinten: heti élő közös gyakorlás, jógás átmozgató videótár (reggeli-esti rutin, 10–15–30 perces gyakorlások), egészséges recepttár. Az egyéni program, az Egy Kedves Üzenet és a Cégeknek oldal megszűnt, a Nyílt Est marad. Részletek: `docs/ARCULAT.md` 00. pont, `src/lib/community.ts`.
+
+> **Acélidegek Mentorprogram (2026. november 28., megszűnt 2026. november 29-én):** a weboldal egyetlen célja a konzultációfoglalás az Acélidegek Mentorprogramra (fő ígéret: „Vedd újra a kezedbe az életed irányítását. Az út az idegrendszered fejlesztésén át vezet.”). Ár, programfelépítés, gyakorlatnév, mérőeszköz, létszám a nyilvános oldalon nem szerepel. Ingyenes, 55 perces konzultáció; a jelentkezés a kérdőívvel indul (4. változat, 14 kérdés, Idegrendszer-térkép; 027-es migráció, `submit_application_v4`), a `/konzultacio` oda irányít. Részletek: `docs/ARCULAT.md` 0. pont.
 
 > **Nyílt Estek (2026. november 27.):** minden Nyílt Meditációs Est adomány alapú (díjmentes részvétel, a helyszínen belátás szerint támogatható); a 4 940 Ft-os részvételi díj és a „program résztvevőinek díjmentes” előny megszűnt. Az admin felületen új eseménynél az „Adomány alapú” alapból be van jelölve.
 

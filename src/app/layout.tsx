@@ -4,9 +4,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { themeInitScript } from "@/components/theme";
 import { resolvedSiteUrl } from "@/lib/site";
 
-const TITLE = "Kardos Bálint · Acélidegek Mentorprogram";
+const TITLE = "Kardos Bálint · Sādhana Társaság";
 const DESCRIPTION =
-  "Vedd újra a kezedbe az életed irányítását. 16 hetes, személyes online mentorálás szakértőknek és vezetőknek – nyugalom nyomás alatt.";
+  "Vedd újra a kezedbe az életed irányítását. Havidíjas online közösség: jelenlét, tudatosság, szabadság – tréningekkel, integrációs programokkal és élő gyakorlással.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(resolvedSiteUrl()),

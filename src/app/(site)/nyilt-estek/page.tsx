@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { SkoolCta } from "@/components/skool-cta";
 import { MapPin, Shirt, Sprout as SproutIcon, Ticket, Users } from "lucide-react";
 import { createPublicClient } from "@/lib/supabase/public";
 import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
-import { buttonPrimary, buttonSecondary, CompassDivider, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
+import { buttonPrimary, CompassDivider, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
 import { EveningLamp } from "@/components/illustrations";
 
 const FLOW = [
@@ -134,13 +135,11 @@ export default async function OpenEveningsPage() {
           Vidd haza a nyugalmat – és tartsd is meg.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
-          Az Acélidegek Mentorprogramban 16 héten át személyesen, online mentorállak, hogy a nyugalmad nyomás alatt is
-          megmaradjon. Az első lépés egy ingyenes, 55 perces konzultáció.
+          A Sādhana Társaságban hétről hétre együtt gyakorlunk online: tréningekkel, integrációs programokkal és élő közös
+          alkalmakkal, hogy a nyugalmad a hétköznapokban is megmaradjon.
         </p>
-        <div className="mt-8">
-          <Link href="/jelentkezes" className={buttonSecondary}>
-            Foglalj konzultációt
-          </Link>
+        <div className="mt-8 flex justify-center">
+          <SkoolCta variant="secondary" />
         </div>
       </section>
     </main>

@@ -5,6 +5,7 @@ import { googleCalendarUrl } from "@/lib/calendar";
 import { SITE } from "@/lib/site";
 import { buttonPrimary, buttonSecondary, GildedCard, PageHeader } from "@/components/ornaments";
 import { bookSlot } from "../actions";
+import { skoolHref } from "@/components/skool-cta";
 
 export const metadata = { title: "Időpontfoglalás · Kardos Bálint", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -26,10 +27,10 @@ export default async function BookingPage({ searchParams }: { searchParams: SP }
     return (
       <main className="py-16">
         <PageHeader eyebrow="Időpontfoglalás" title="Ez a link nem érvényes.">
-          <p>Lehet, hogy elírás történt, vagy a jelentkezés már nem érhető el. Kérlek, jelentkezz újra.</p>
+          <p>Lehet, hogy elírás történt, vagy a jelentkezés már nem érhető el.</p>
         </PageHeader>
-        <Link href="/jelentkezes" className={`${buttonPrimary} mt-8`}>
-          Foglalj konzultációt
+        <Link href="/" className={`${buttonPrimary} mt-8`}>
+          A kezdőlapra
         </Link>
       </main>
     );
@@ -42,13 +43,13 @@ export default async function BookingPage({ searchParams }: { searchParams: SP }
       <main className="py-16">
         <PageHeader eyebrow="Időpontfoglalás" title={`Üdvözöllek, ${first}!`}>
           <p>
-            Most még nem kezdenéd el a programot, ezért konzultációs időpontot ezen a linken nem lehet foglalni. Addig is
-            szeretettel várlak egy Nyílt Meditációs Esten. Ha eljött az ideje, töltsd ki újra a kérdőívet.
+            Konzultációs időpontot ezen a linken nem lehet foglalni. Szeretettel várlak egy Nyílt Meditációs Esten, vagy
+            nézd meg a Sādhana Társaságot, ahol hétről hétre együtt gyakorlunk.
           </p>
         </PageHeader>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/nyilt-estek" className={buttonPrimary}>Közelgő Nyílt Estek</Link>
-          <Link href="/jelentkezes" className={buttonSecondary}>Újra kitöltöm a kérdőívet</Link>
+          <a href={skoolHref()} className={buttonSecondary}>A Sādhana Társaság a Skoolon</a>
         </div>
       </main>
     );

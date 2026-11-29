@@ -1,4 +1,5 @@
 import { publicEnv } from "@/lib/env";
+import { skoolHref } from "@/components/skool-cta";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { buttonPrimary, buttonSecondary, PageHeader } from "@/components/ornaments";
 
@@ -18,14 +19,13 @@ export default function NotFound() {
           <a href={`${site}/`} className={buttonPrimary}>
             Vissza a kezdőlapra
           </a>
-          <a href={`${site}/jelentkezes`} className={buttonSecondary}>
-            Foglalj konzultációt
+          <a href={skoolHref()} className={buttonSecondary}>
+            A Sādhana Társaság a Skoolon
           </a>
         </div>
         <nav className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft" aria-label="További oldalak">
           {[
             ["/nyilt-estek", "Nyílt Estek"],
-            ["/egy-kedves-uzenet", "Egy Kedves Üzenet"],
             ["/rolam", "Rólam"],
           ].map(([path, label]) => (
             <a key={path} href={`${site}${path}`} className="underline decoration-gold/50 underline-offset-4 transition-colors duration-300 hover:text-gold">
