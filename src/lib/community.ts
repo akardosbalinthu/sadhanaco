@@ -27,17 +27,17 @@ export const STAGES = [
   {
     key: "jelenlet",
     n: 1,
-    access: "Belépéskor rögtön nyitva",
+    access: "Belépéskor azonnal elérhető",
     title: "Jelenlét",
     training: "Megérted, mi történik az idegrendszereddel stresszben – és megtanulod pár perc alatt megnyugtatni magad. Bárhol, bármikor.",
-    integration: "8 hét napi rövid gyakorlással és heti feladattal, hogy ne csak tudd, hanem élesben is működjön. A 9. hét a lezárás.",
+    integration: "8 hét napi rövid gyakorlással és heti feladattal, hogy ne csak értsd, hanem a mindennapokban is működjön. A 9. hét a lezárás.",
   },
   {
     key: "tudatossag",
     n: 2,
     access: "Egyszeri díjjal vagy közösségi aktivitással nyílik",
     title: "Tudatosság",
-    training: "A reakcióid, a figyelmed, a döntéseid. Hogyan maradsz tiszta fejjel akkor is, amikor körülötted minden pörög.",
+    training: "A reakcióid, a figyelmed, a döntéseid. Hogyan maradsz tiszta fejjel akkor is, amikor nagy a nyomás.",
     integration: "8 hét hosszabb gyakorlással és valódi helyzetekkel – a tárgyalóasztaltól az esti hazaérkezésig.",
   },
   {
@@ -68,10 +68,10 @@ export const TIERS = [
     name: "Társasági tagság",
     priceUsd: 27,
     items: [
-      "Az első szakasz rögtön: a Jelenlét tréning és integrációs program",
+      "Az első szakasz azonnal: a Jelenlét tréning és integrációs program",
       "A közösség: beszámolók, kérdések, tapasztalatcsere",
       "Heti élő közös gyakorlás online",
-      "Átmozgató ászana-gyakorlatok videótára: a reggeli és esti rutinom, plusz 10, 15 és 30 perces gyakorlások",
+      "Átmozgató ászana-gyakorlatok videótára: a reggeli és esti rutinom, valamint 10, 15 és 30 perces gyakorlások",
       "Egészséges recepttár",
       "A havi kérdezz-felelek felvételei",
     ],
@@ -82,8 +82,8 @@ export const TIERS = [
     priceUsd: 89,
     items: [
       "Minden, ami a társasági tagságban benne van",
-      "Havonta 1 konzultációs nap: 55 perces egyéni beszélgetésre foglalhatsz időpontot",
-      "Élőben ott lehetsz a havi kérdezz-feleleken, és kérdezhetsz is",
+      "Havonta 1 konzultációs nap: 55 perces egyéni konzultációra foglalhatsz időpontot",
+      "Élő részvétel a havi kérdezz-felelek alkalmon, kérdezési lehetőséggel",
       "A 2. és a 3. szakaszt egyenként $49-ért oldhatod fel",
     ],
   },
@@ -104,11 +104,11 @@ export const UNLOCK = {
 export const LIBRARY = [
   {
     title: "Heti élő közös gyakorlás",
-    text: "Hetente egyszer online leülünk, és együtt gyakorlunk. Ha épp nem érsz rá, a felvételt később is megnézheted.",
+    text: "Hetente egyszer online, közösen gyakorlunk. Ha nem tudsz élőben részt venni, a felvételt később is megnézheted.",
   },
   {
     title: "Átmozgató ászana-gyakorlatok videótára",
-    text: "A saját reggeli és esti rutinom, plusz 10, 15 és 30 perces átmozgató gyakorlások. Mert a nyugalom nem csak fejben dől el – a testednek is ott kell lennie.",
+    text: "A saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások. A nyugalom nemcsak fejben dől el: a test is része a gyakorlásnak.",
   },
   {
     title: "Egészséges recepttár",

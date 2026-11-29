@@ -14,13 +14,13 @@ const FLOW = [
 ];
 
 const GOOD_TO_KNOW = [
-  { Icon: Users, title: "Kis csoport", text: "Max 15 fő, hogy mindenkire jusson figyelem." },
-  { Icon: SproutIcon, title: "Nem kell tapasztalat", text: "Ha még sosem meditáltál, pont jó helyen vagy. Ha már gyakorolsz, itt elmélyítheted." },
+  { Icon: Users, title: "Kis csoport", text: "Legfeljebb 15 fő, hogy mindenkire jusson figyelem." },
+  { Icon: SproutIcon, title: "Nem kell tapasztalat", text: "Ha még sosem meditáltál, éppen jó helyen vagy. Ha már gyakorolsz, itt elmélyítheted." },
   { Icon: Shirt, title: "Kényelmes ruha", text: "Olyat vegyél fel, amiben nyugodtan tudsz ülni és szabadon lélegezni." },
   {
     Icon: Ticket,
     title: "Adomány alapú",
-    text: "A részvétel ingyenes. A helyszínen belátásod szerint támogathatod az estet.",
+    text: "A részvétel díjmentes. A helyszínen belátásod szerint támogathatod az estet.",
   },
 ];
 
@@ -45,7 +45,7 @@ export default async function OpenEveningsPage() {
             kis csoportban, telefon nélkül, vezetett légzés- és figyelemgyakorlással tapasztalod meg, milyen, amikor a
             tested a készenlétből visszavált nyugalomba.
           </p>
-          <p>Ha még sosem meditáltál, ennél jobb kezdőpontot nem tudok. Hazafelé pedig figyeld meg, mi változott benned.</p>
+          <p>Ha még sosem meditáltál, ez a legjobb kezdőpont. Hazafelé figyeld meg, mi változott benned.</p>
         </PageHeader>
         <EveningLamp className="mx-auto hidden h-44 w-44 lg:block" />
       </div>
@@ -58,7 +58,7 @@ export default async function OpenEveningsPage() {
           {error && <p className="text-ink-soft">Az alkalmak listája most nem érhető el. Kérlek, nézz vissza egy kicsit később.</p>}
           {!error && (events ?? []).length === 0 && (
             <GildedCard className="text-ink-soft">
-              Most épp nincs meghirdetett alkalom. Az új időpontok itt jelennek meg – nézz vissza hamarosan.
+              Most nincs meghirdetett alkalom. Az új időpontok itt jelennek meg – érdemes hamarosan visszanézni.
             </GildedCard>
           )}
           {(events ?? []).map((e) => {

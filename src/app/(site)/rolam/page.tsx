@@ -196,7 +196,7 @@ export default function AboutPage() {
           </p>
           <p>
             Évekig kerestem, hol a helyem. Szinte mindent kipróbáltam a gyári műszakoktól a szabadúszó online
-            marketingmenedzseri melóig. Ez az oldal arról szól, hogyan jutottam el idáig.
+            marketingmenedzseri munkáig. Ez az oldal arról szól, hogyan jutottam el idáig.
           </p>
         </PageHeader>
         <Image
@@ -317,7 +317,7 @@ export default function AboutPage() {
             egészségtelen étkezés mellett a tartós stressz is.
           </p>
           <p>
-            A jó hír? Az idegrendszer nemcsak alkalmazkodik, hanem tanul is. A megnyugvás képessége gyakorlással
+            A jó hír az, hogy az idegrendszer nemcsak alkalmazkodik, hanem tanul is. A megnyugvás képessége gyakorlással
             fejleszthető. Erre épül a Sādhana Társaság, két irányból.
           </p>
           <p>
@@ -399,7 +399,7 @@ export default function AboutPage() {
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
           Ha valamelyik történetben magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, gyere
-          a Sādhana Társaságba. Ha előbb élőben ismerkednél, nézz be egy Nyílt Meditációs Estre – szeretettel várlak.
+          a Sādhana Társaságba. Ha előbb személyesen ismerkednél, gyere el egy Nyílt Meditációs Estre – szeretettel várlak.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <SkoolCta note={false} />

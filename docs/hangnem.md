@@ -27,8 +27,10 @@
 - Tegezünk, Bálint egyes szám első személyben beszél.
 - Rövid bekezdések, rövid mondatok, egy-egy töredékkel vagy kérdéssel a ritmusért.
 - Konkrét helyzetek és számok általános állítások helyett.
-- Élő szavak igen („totál”, „pörög a fejed”, „nyugi”), **káromkodás és emoji nem** – a weboldalon a nyugodt,
-  papírszerű megjelenés marad. Csupa nagybetűs kiemelés csak nagyon ritkán.
+- **Professzionális és komoly regiszter (Bálint kérése, 2026. november 30.):** a hang a sajátja – rövid, világos
+  mondatok, konkrét helyzetek, nyugodt, személyes hangvétel –, de nem beszélt nyelvi. Kerülendő: „Hallod”, „nyugi”,
+  „meló”, „max”, „semmi gáz”, „fizetned se kell”, „ez nem jellemhiba / nem gyengeség” típusú, túl bizalmas
+  fordulatok, poénos címek. Káromkodás, emoji és csupa nagybetűs kiemelés nincs.
 - A tartalmi szabályok változatlanok: nincs kitalált vélemény, nincs hamis sürgetés, nincs gyógyulási ígéret,
   nincs gyakorlatnév a nyilvános oldalon.
 - Változatlan, szó szerinti szövegek: a fő ígéret („Vedd újra a kezedbe az életed irányítását. Az út az

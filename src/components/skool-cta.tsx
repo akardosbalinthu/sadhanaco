@@ -30,8 +30,8 @@ export function SkoolCta({
       {note && (
         <p className="mt-3 text-sm text-ink-soft">
           {j.open
-            ? "7 napig ingyen kipróbálhatod. Utána havonta megújul – és bármikor lemondhatod."
-            : `A ${COMMUNITY.name} hamarosan nyílik a Skoolon. Írj nekem, és szólok, amint bejöhetsz.`}
+            ? "7 napig díjmentesen kipróbálhatod. Utána havonta megújul, és bármikor lemondható."
+            : `A ${COMMUNITY.name} hamarosan nyílik a Skoolon. Írj nekem, és szólok, amint csatlakozhatsz.`}
         </p>
       )}
     </div>
