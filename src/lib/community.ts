@@ -27,26 +27,26 @@ export const STAGES = [
   {
     key: "jelenlet",
     n: 1,
-    access: "Belépéskor azonnal elérhető",
+    access: "Belépéskor rögtön nyitva",
     title: "Jelenlét",
-    training: "Megérted, hogyan működik az idegrendszered stresszben, és megtanulod néhány perc alatt megnyugtatni magad.",
-    integration: "Nyolc héten át napi rövid gyakorlás és heti feladat, hogy a megnyugvás a hétköznapjaidban is működjön. A kilencedik hét a lezárás.",
+    training: "Megérted, mi történik az idegrendszereddel stresszben – és megtanulod pár perc alatt megnyugtatni magad. Bárhol, bármikor.",
+    integration: "8 hét napi rövid gyakorlással és heti feladattal, hogy ne csak tudd, hanem élesben is működjön. A 9. hét a lezárás.",
   },
   {
     key: "tudatossag",
     n: 2,
-    access: "Egyszeri díjjal vagy közösségi szinttel nyílik",
+    access: "Egyszeri díjjal vagy közösségi aktivitással nyílik",
     title: "Tudatosság",
-    training: "A reakcióid, a figyelmed és a döntéseid: hogyan maradsz tiszta fejjel akkor is, amikor nagy a nyomás.",
-    integration: "Nyolc hét hosszabb gyakorlással és valós helyzetekkel – a munkahelyi tárgyalástól az esti hazaérkezésig.",
+    training: "A reakcióid, a figyelmed, a döntéseid. Hogyan maradsz tiszta fejjel akkor is, amikor körülötted minden pörög.",
+    integration: "8 hét hosszabb gyakorlással és valódi helyzetekkel – a tárgyalóasztaltól az esti hazaérkezésig.",
   },
   {
     key: "szabadsag",
     n: 3,
-    access: "Egyszeri díjjal vagy közösségi szinttel nyílik",
+    access: "Egyszeri díjjal vagy közösségi aktivitással nyílik",
     title: "Szabadság",
-    training: "A figyelem legfinomabb rétegei: hogyan figyeled meg a gondolataidat és az állapotaidat úgy, hogy ne ragadjanak magukkal, és mi áll a tiszta jelenlét útjában.",
-    integration: "Nyolc héten át a tréningen tanult technikákat gyakorlod, hogy a belső szabadság a hétköznapokban is a tiéd maradjon.",
+    training: "A figyelem legfinomabb rétegei. Megtanulod úgy figyelni a gondolataidat és az állapotaidat, hogy ne sodorjanak el – és meglátod, mi áll a tiszta jelenlét útjában.",
+    integration: "8 hét, amiben a tréningen tanultakat gyakorlod, hogy a belső szabadság ne csak egy jó élmény legyen, hanem a hétköznapjaid része.",
   },
 ] as const;
 
@@ -68,10 +68,10 @@ export const TIERS = [
     name: "Társasági tagság",
     priceUsd: 27,
     items: [
-      "Az első szakasz azonnal: a Jelenlét tréning és integrációs program",
+      "Az első szakasz rögtön: a Jelenlét tréning és integrációs program",
       "A közösség: beszámolók, kérdések, tapasztalatcsere",
       "Heti élő közös gyakorlás online",
-      "Jógás átmozgató videótár: a saját reggeli és esti rutinom, valamint 10, 15 és 30 perces gyakorlások",
+      "Átmozgató ászana-gyakorlatok videótára: a reggeli és esti rutinom, plusz 10, 15 és 30 perces gyakorlások",
       "Egészséges recepttár",
       "A havi kérdezz-felelek felvételei",
     ],
@@ -82,9 +82,9 @@ export const TIERS = [
     priceUsd: 89,
     items: [
       "Minden, ami a társasági tagságban benne van",
-      "Havonta egy konzultációs nap: 55 perces egyéni konzultációra foglalhatsz időpontot",
-      "Élő részvétel a havi kérdezz-felelek alkalmon, saját kérdésekkel",
-      "Kedvezményes feloldás: a 2. és a 3. szakasz egyenként $49",
+      "Havonta 1 konzultációs nap: 55 perces egyéni beszélgetésre foglalhatsz időpontot",
+      "Élőben ott lehetsz a havi kérdezz-feleleken, és kérdezhetsz is",
+      "A 2. és a 3. szakaszt egyenként $49-ért oldhatod fel",
     ],
   },
 ] as const;
@@ -104,19 +104,19 @@ export const UNLOCK = {
 export const LIBRARY = [
   {
     title: "Heti élő közös gyakorlás",
-    text: "Hetente egyszer online gyakorlunk együtt. Ha élőben nem érsz rá, a felvételt később is megnézheted.",
+    text: "Hetente egyszer online leülünk, és együtt gyakorlunk. Ha épp nem érsz rá, a felvételt később is megnézheted.",
   },
   {
-    title: "Jógás átmozgató videótár",
-    text: "A saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások, hogy a tested is ott legyen a gyakorlásban.",
+    title: "Átmozgató ászana-gyakorlatok videótára",
+    text: "A saját reggeli és esti rutinom, plusz 10, 15 és 30 perces átmozgató gyakorlások. Mert a nyugalom nem csak fejben dől el – a testednek is ott kell lennie.",
   },
   {
     title: "Egészséges recepttár",
-    text: "Egyszerű, tápláló ételek a hétköznapokra, mert a nyugodt idegrendszerhez az is hozzátartozik, amit eszel.",
+    text: "Egyszerű, tápláló ételek a hétköznapokra. A nyugodt idegrendszerhez az is hozzátartozik, mit eszel.",
   },
   {
     title: "Havi kérdezz-felelek",
-    text: "Havonta egy élő alkalom, ahol a gyakorlás közben felmerült kérdésekre válaszolok. A felvételt minden tag megkapja.",
+    text: "Havonta egyszer élőben válaszolok a gyakorlás közben felmerült kérdésekre. A felvételt minden tag megkapja.",
   },
 ] as const;
 

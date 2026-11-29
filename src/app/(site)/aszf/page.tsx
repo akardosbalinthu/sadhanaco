@@ -110,7 +110,7 @@ const sections: LegalSection[] = [
             tartalmazza;
           </li>
           <li>
-            <strong>automatikusan</strong>, ha a tag eléri a közösségben a meghatározott szintet (a Tudatosságnál a{" "}
+            <strong>automatikusan, közösségi aktivitással</strong>: ha a tag eléri a közösségben a meghatározott szintet (a Tudatosságnál a{" "}
             {UNLOCK.levels.tudatossag}., a Szabadságnál az {UNLOCK.levels.szabadsag}. szintet). A szinteket a Skool a
             közösségi aktivitás alapján számolja; a szintküszöböket a szolgáltató módosíthatja, a már megnyílt
             szakaszokat ez nem érinti.
@@ -340,7 +340,7 @@ export default function TermsPage() {
       intro={
         <p>
           Igyekeztem érthetően fogalmazni. A legfontosabbak röviden: csak magánszemélyek csatlakozhatnak; a tagság
-          7 napos próbaidővel indul, havonta megújul és bármikor lemondható; a 2. és a 3. szakasz egyszeri díjjal vagy közösségi szinttel nyílik; a
+          7 napos próbaidővel indul, havonta megújul és bármikor lemondható; a 2. és a 3. szakasz egyszeri díjjal vagy közösségi aktivitással nyílik; a
           gyakorlás nem helyettesíti az orvosi kezelést.
         </p>
       }

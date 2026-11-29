@@ -7,20 +7,20 @@ import { buttonPrimary, CompassDivider, GildedCard, PageHeader, SectionTitle } f
 import { EveningLamp } from "@/components/illustrations";
 
 const FLOW = [
-  { title: "Megérkezel", text: "Leülsz, és leteszed a napot. Senkinek nem kell bemutatkoznia, és semmit sem kell tudnod előre." },
-  { title: "Megérted, mi történik", text: "Néhány percben elmondom, mi zajlik a testben stressz alatt, és miért éppen a légzés a kulcs a megnyugváshoz." },
-  { title: "Együtt gyakorlunk", text: "Vezetett légzés, figyelem és testérzékelés, lépésről lépésre, a saját tempódban. Közben megérzed, milyen, amikor az idegrendszered visszavált nyugalomba." },
-  { title: "Csendben zárunk", text: "A végén egy kis csend, és aki szeretné, megoszthatja a tapasztalatát vagy kérdezhet." },
+  { title: "Megérkezel", text: "Leülsz, és leteszed a napot. Nem kell bemutatkoznod, és semmit nem kell tudnod előre." },
+  { title: "Megérted, mi történik", text: "Pár percben elmondom, mi zajlik a testedben stressz alatt – és miért pont a légzés a kulcs a megnyugváshoz." },
+  { title: "Együtt gyakorlunk", text: "Vezetett légzés, figyelem, testérzékelés. Lépésről lépésre, a saját tempódban. Közben megérzed, milyen az, amikor az idegrendszered visszavált nyugalomba." },
+  { title: "Csendben zárunk", text: "A végén egy kis csend. Aki szeretné, elmondhatja, mit tapasztalt, vagy kérdezhet." },
 ];
 
 const GOOD_TO_KNOW = [
-  { Icon: Users, title: "Kis csoport", text: "Legfeljebb 15 fő, hogy mindenkire jusson figyelem." },
-  { Icon: SproutIcon, title: "Nem kell tapasztalat", text: "Ha még sosem meditáltál, éppen jó helyen vagy. Ha már gyakorolsz, elmélyítheted." },
-  { Icon: Shirt, title: "Kényelmes ruha", text: "Olyat vegyél fel, amiben nyugodtan tudsz ülni és lélegezni." },
+  { Icon: Users, title: "Kis csoport", text: "Max 15 fő, hogy mindenkire jusson figyelem." },
+  { Icon: SproutIcon, title: "Nem kell tapasztalat", text: "Ha még sosem meditáltál, pont jó helyen vagy. Ha már gyakorolsz, itt elmélyítheted." },
+  { Icon: Shirt, title: "Kényelmes ruha", text: "Olyat vegyél fel, amiben nyugodtan tudsz ülni és szabadon lélegezni." },
   {
     Icon: Ticket,
     title: "Adomány alapú",
-    text: "A részvétel díjmentes, a helyszínen belátásod szerint támogathatod az estet.",
+    text: "A részvétel ingyenes. A helyszínen belátásod szerint támogathatod az estet.",
   },
 ];
 
@@ -39,13 +39,13 @@ export default async function OpenEveningsPage() {
     <main className="py-16">
       <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <PageHeader eyebrow="Havonta egyszer, Budapesten" title="Nyílt Meditációs Estek">
-          <p className="font-serif text-xl text-ink">Egy este, amikor nem kell megfelelned semminek – csak megérkezned és lélegezned.</p>
+          <p className="font-serif text-xl text-ink">Egy este, amikor nem kell megfelelned semminek. Csak megérkezel, és lélegzel.</p>
           <p>
             Egy hét rohanás után nehéz egyedül megállni: otthon mindig akad még egy üzenet, egy feladat, egy képernyő. Itt
             kis csoportban, telefon nélkül, vezetett légzés- és figyelemgyakorlással tapasztalod meg, milyen, amikor a
             tested a készenlétből visszavált nyugalomba.
           </p>
-          <p>Ha még sosem meditáltál, ez a legjobb kezdőpont. Hazafelé figyeld meg, mi változott.</p>
+          <p>Ha még sosem meditáltál, ennél jobb kezdőpontot nem tudok. Hazafelé pedig figyeld meg, mi változott benned.</p>
         </PageHeader>
         <EveningLamp className="mx-auto hidden h-44 w-44 lg:block" />
       </div>
@@ -58,7 +58,7 @@ export default async function OpenEveningsPage() {
           {error && <p className="text-ink-soft">Az alkalmak listája most nem érhető el. Kérlek, nézz vissza egy kicsit később.</p>}
           {!error && (events ?? []).length === 0 && (
             <GildedCard className="text-ink-soft">
-              Most nincs meghirdetett alkalom. Az új időpontok itt jelennek meg – érdemes hamarosan visszanézni.
+              Most épp nincs meghirdetett alkalom. Az új időpontok itt jelennek meg – nézz vissza hamarosan.
             </GildedCard>
           )}
           {(events ?? []).map((e) => {
@@ -135,8 +135,8 @@ export default async function OpenEveningsPage() {
           Vidd haza a nyugalmat – és tartsd is meg.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
-          A Sādhana Társaságban hétről hétre együtt gyakorlunk online: tréningekkel, integrációs programokkal és élő közös
-          alkalmakkal, hogy a nyugalmad a hétköznapokban is megmaradjon.
+          Egy este jó kezdet. De a nyugalom a hétköznapokban dől el. A Sādhana Társaságban hétről hétre együtt gyakorlunk
+          online – tréningekkel, integrációs programokkal és élő közös alkalmakkal.
         </p>
         <div className="mt-8 flex justify-center">
           <SkoolCta variant="secondary" />

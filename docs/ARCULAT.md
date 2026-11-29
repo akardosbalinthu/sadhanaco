@@ -11,7 +11,7 @@ A fő termék a **Sādhana Társaság**: havidíjas online közösség a **Skool
 - **Tagsági szintek** (a Skoolon dollárban; a weboldalon tájékoztató forintár „kb.”-bal):
   - **Társasági tagság**, 27 USD/hó (kb. 9 000 Ft): az 1. szakasz (Jelenlét), közösség, heti élő gyakorlás, a havi kérdezz-felelek felvételei.
   - **Belső Kör**, 89 USD/hó (kb. 29 500 Ft): minden + havi egy konzultációs nap (55 perces egyéni konzultációk foglalhatók) + élő részvétel és kérdezés a havi kérdezz-felelek alkalmon + kedvezményes feloldás (49 USD szakaszonként).
-  - **Mindkét szinten:** heti élő közös gyakorlás, jógás átmozgató videótár (Bálint reggeli és esti rutinja + 10, 15 és 30 perces átmozgató gyakorlások), egészséges recepttár.
+  - **Mindkét szinten:** heti élő közös gyakorlás, átmozgató ászana-gyakorlatok videótára (Bálint reggeli és esti rutinja + 10, 15 és 30 perces átmozgató gyakorlások), egészséges recepttár.
   - **Feloldás:** a 2. és a 3. szakasz egyenként 99 USD egyszeri díjjal (a Belső Körnek is meg kell vennie, kedvezményes áron: 49 USD), vagy automatikusan Skool-szinttel (javaslat: Tudatosság a 4., Szabadság az 5. szintnél).
 - **Az ár nyilvános.** 7 napos próbaidővel lehet csatlakozni; havonta megújul, bármikor lemondható. A díjfizetést és a számlázást a Skool intézi (Bálint döntése, 2026. november 29.).
 - **Fő cím marad:** „Vedd újra a kezedbe az életed irányítását. Az út az idegrendszered fejlesztésén át vezet.” Jelmondat: Jelenlét – Tudatosság – Szabadság. A „szádhana” jelentése: rendszeres, elkötelezett gyakorlás.

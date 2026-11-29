@@ -191,12 +191,12 @@ export default function AboutPage() {
             idegrendszer-fejlesztés.
           </p>
           <p>
-            A jóga ősi gyakorlatait az életmód-orvostan keretrendszerével ötvözöm, hogy a meditáció ne csak a párnán,
-            hanem a hétköznapokban is működjön: abban, ahogyan alszol, eszel, mozogsz, és ahogyan a többiekhez fordulsz.
+            A jóga ősi gyakorlatait az életmód-orvostannal ötvözöm. A cél egyszerű: hogy a meditáció ne csak a párnán
+            működjön, hanem a hétköznapokban is – abban, ahogy alszol, eszel, mozogsz, és ahogy a többiekhez fordulsz.
           </p>
           <p>
-            Évekig kerestem, hol a helyem, és szinte mindent kipróbáltam a gyári műszakoktól a szabadúszó online marketingmenedzseri munkáig. Ez az oldal
-            arról szól, hogyan jutottam idáig.
+            Évekig kerestem, hol a helyem. Szinte mindent kipróbáltam a gyári műszakoktól a szabadúszó online
+            marketingmenedzseri melóig. Ez az oldal arról szól, hogyan jutottam el idáig.
           </p>
         </PageHeader>
         <Image
@@ -273,8 +273,8 @@ export default function AboutPage() {
       <section>
         <SectionTitle eyebrow="Ahol minden összeér" title="A Sādhana Társaság összeköti a múltamat a jelenemmel." />
         <p className="mt-4 max-w-2xl text-ink-soft">
-          Komoly témában segít, tudományosan megalapozott eszközökkel – de nem veszi túl komolyan önmagát. Nem orvosi
-          kezelés és nem vallás, hanem személyes út, amelyen végigkísérlek. Benne van minden, ami fontos nekem:
+          Komoly témáról szól, tudományosan megalapozott eszközökkel – de nem veszi magát túl komolyan. Nem orvosi
+          kezelés, és nem vallás. Egy út, amin együtt megyünk. És benne van minden, ami fontos nekem:
         </p>
         <ul className="mt-10 grid gap-x-10 gap-y-6 md:grid-cols-2">
           {CONVERGE.map(({ from, to }) => (
@@ -317,17 +317,17 @@ export default function AboutPage() {
             egészségtelen étkezés mellett a tartós stressz is.
           </p>
           <p>
-            A jó hír az, hogy az idegrendszer nemcsak alkalmazkodik, hanem tanul is: a megnyugvás képessége gyakorlással
+            A jó hír? Az idegrendszer nemcsak alkalmazkodik, hanem tanul is. A megnyugvás képessége gyakorlással
             fejleszthető. Erre épül a Sādhana Társaság, két irányból.
           </p>
           <p>
             <strong className="font-normal text-forest">Befelé</strong> a testünkkel, a légzésünkkel és a figyelmünkkel
-            dolgozunk: ez a napi gyakorlás, amely segít, hogy stresszhelyzetben is hamarabb visszatalálj a nyugalomhoz.
+            dolgozunk. Ez a napi gyakorlás, ami segít, hogy stresszben is hamarabb visszatalálj a nyugalomhoz.
           </p>
           <p>
             <strong className="font-normal text-forest">Kifelé</strong> az életmódod kerül sorra: az alvás, a mozgás, az
-            étkezés, a stresszkezelés és a kapcsolataid – az életmód-orvostan hat alappillére. A nyugalom ott marad meg
-            tartósan, ahol a hétköznapjaid is támogatják.
+            étkezés, a stresszkezelés és a kapcsolataid – az életmód-orvostan hat alappillére. Mert a nyugalom ott marad
+            meg tartósan, ahol a hétköznapjaid is támogatják.
           </p>
           <p className="rounded-lg border border-line bg-paper-deep/50 px-4 py-3 text-sm">
             Fontos: a Társaság nem orvosi kezelés, és nem helyettesíti azt. Ha diagnosztizált betegséggel élsz vagy
@@ -341,8 +341,8 @@ export default function AboutPage() {
       <section>
         <SectionTitle eyebrow="A munkám alappillérei" title="Tanulságok Indiából" />
         <p className="mt-4 max-w-2xl text-ink-soft">
-          Ezek a gondolatok nemcsak az én utamat formálták: a munkám alappillérei. Ezek mentén vezetem a Társaságot
-          is.
+          Ezek a gondolatok nemcsak az én utamat formálták. Ezek a munkám alappillérei – és ezek mentén vezetem a
+          Társaságot is.
         </p>
         <ol className="mt-10 grid gap-x-10 gap-y-4 md:grid-cols-2">
           {LESSONS.map((l, i) => (
@@ -360,9 +360,9 @@ export default function AboutPage() {
         <div>
           <SectionTitle eyebrow="Amiben hiszek" title="Figyeljünk jobban arra, ami tényleg számít." />
           <p className="mt-4 text-ink-soft">
-            Szeretném, ha tudatosabbak lennénk, és jobban odafigyelnénk azokra a dolgokra, amelyek igazán fontosak –
-            például egymásra. Hiszem, hogy ez nem nagy fogadalmakkal kezdődik, hanem egy lassú kilégzéssel, egy kedves
-            mondattal, egy telefon nélküli reggellel. Napról napra.
+            Szeretném, ha tudatosabbak lennénk, és jobban odafigyelnénk arra, ami tényleg fontos. Például egymásra. És
+            hiszem, hogy ez nem nagy fogadalmakkal kezdődik. Hanem egy lassú kilégzéssel, egy kedves mondattal, egy
+            telefon nélküli reggellel. Napról napra.
           </p>
         </div>
         <GildedCard className="bg-paper-deep/60">
@@ -370,7 +370,7 @@ export default function AboutPage() {
           <ul className="mt-3 space-y-1.5 text-[15px] text-ink-soft">
             <li>Életmód-tanácsadó (Lifestyle Medicine Consultant, LifestylePro Academy)</li>
             <li>Jógaoktató (RYT-500, Rudra YogPeeth Yoga Ashram, Rishikesh)</li>
-            <li>Tizenkét éves korom óta meditálok, három és fél éve minden nap gyakorlom az ECO önismereti technikát</li>
+            <li>12 éves korom óta meditálok, és 3,5 éve minden nap gyakorlom az ECO önismereti technikát</li>
           </ul>
           <div className="mt-5 grid grid-cols-2 gap-3">
             {CERTIFICATES.map((c) => (
@@ -398,8 +398,8 @@ export default function AboutPage() {
           Kezdjük el együtt.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
-          Ha magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, csatlakozz a Sādhana
-          Társasághoz. Ha előbb személyesen ismerkednél, gyere el egy Nyílt Meditációs Estre – szeretettel várlak.
+          Ha valamelyik történetben magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, gyere
+          a Sādhana Társaságba. Ha előbb élőben ismerkednél, nézz be egy Nyílt Meditációs Estre – szeretettel várlak.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <SkoolCta note={false} />

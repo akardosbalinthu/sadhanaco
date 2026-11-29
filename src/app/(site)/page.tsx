@@ -22,48 +22,48 @@ const PROMISES = [
 ];
 
 const SITUATIONS = [
-  "Holnap fontos prezentációd van, és a feszültséget már ma este a gyomrodban érzed.",
-  "Egy tárgyalás vagy nehéz beszélgetés közben elönt a feszültség, és csak utólag jut eszedbe, mit kellett volna mondanod.",
-  "Este a kanapén ülsz, de a fejedben még mindig a munkanap pörög.",
-  "Hajnali háromkor felébredsz, és a teendőid listáján jár az eszed.",
+  "Holnap fontos prezentációd van, és már ma este görcsben van a gyomrod.",
+  "Tárgyalás közben elönt a feszültség. Aztán hazafelé jut eszedbe, mit kellett volna mondanod.",
+  "Este ott ülsz a kanapén, de fejben még mindig a melóban vagy.",
+  "Hajnali 3-kor felébredsz, és már pörög is a teendőlista.",
 ];
 
 const FAQ = [
   {
     q: "Mennyi időt kér naponta?",
-    a: "Az integrációs programokban napi rövid gyakorlással indulsz, amelyet fokozatosan mélyítünk. Úgy építettem fel, hogy egy zsúfolt hétbe is beleférjen.",
+    a: "Napi rövid gyakorlással indulsz, és ezt fokozatosan mélyítjük. Úgy raktam össze, hogy egy zsúfolt hétbe is beférjen.",
   },
   {
     q: "Hogyan nyílik meg a következő szakasz?",
-    a: `Belépéskor a Jelenlét – a tréning és az integrációs program – azonnal elérhető. A Tudatosságot és a Szabadságot kétféleképpen nyithatod meg: szakaszonként egyszeri ${formatUsd(UNLOCK.priceUsd)} díjjal (a Belső Kör tagjainak kedvezményes áron: ${formatUsd(innerCircleUnlockUsd())}), vagy automatikusan, amikor a közösségben aktív részvétellel eléred a ${UNLOCK.levels.tudatossag}., illetve az ${UNLOCK.levels.szabadsag}. szintet.`,
+    a: `Belépéskor a Jelenlét – a tréning és az integrációs program – rögtön nyitva van. A Tudatosságot és a Szabadságot kétféleképpen nyithatod meg: szakaszonként egyszeri ${formatUsd(UNLOCK.priceUsd)}-ért (Belső Kör tagként ${formatUsd(innerCircleUnlockUsd())}-ért), vagy automatikusan, közösségi aktivitással. És nyugi: ha rendszeresen ott vagy a közösségben, mire a tananyagban odaérsz, az aktivitásod már elég lesz ahhoz, hogy a következő szakasz magától kinyíljon. Fizetned se kell érte.`,
   },
   {
-    q: "Hogyan lehet szintet lépni a közösségben?",
-    a: "Szintet aktív részvétellel lehet lépni: amikor a beszámolóid, kérdéseid és hozzászólásaid hasznosak a többieknek, és erre visszajelzést kapsz. Nem kell hozzá versenyezni – elég, ha rendszeresen megosztod, mi működött, és min akadtál el.",
+    q: "Mit jelent a közösségi aktivitás?",
+    a: "Annyit, hogy ott vagy. Megírod, mi működött a héten, és min akadtál el. Kérdezel, hozzászólsz – és ha ez hasznos a többieknek, visszajelzést kapsz rá. Nem verseny. Csak részvétel.",
   },
   {
     q: "Mi a különbség a két tagsági szint között?",
-    a: "A társasági tagságban benne van az első szakasz, a közösség, a heti élő gyakorlás, a jógás átmozgató videótár, a recepttár és a havi kérdezz-felelek felvétele. A Belső Körben ezen felül havonta egy konzultációs napon 55 perces egyéni konzultációra foglalhatsz időpontot, élőben, saját kérdésekkel vehetsz részt a havi kérdezz-felelek alkalmon, és a további szakaszokat kedvezményes áron, egyenként $49-ért oldhatod fel.",
+    a: "A társasági tagságban benne van az első szakasz, a közösség, a heti élő gyakorlás, az ászana-videótár, a recepttár és a havi kérdezz-felelek felvétele. A Belső Körben ezen felül havonta 1 konzultációs napon 55 perces egyéni beszélgetésre foglalhatsz időpontot, élőben ott lehetsz a kérdezz-feleleken (és kérdezhetsz is), a további szakaszokat pedig egyenként $49-ért oldhatod fel.",
   },
   {
     q: "Miért dollárban fizetek?",
-    a: "A közösség a Skool nevű platformon működik, amely dollárban számláz. A weboldalon feltüntetett forintösszeg tájékoztató jellegű, a pontos összeg az aktuális árfolyamtól függ.",
+    a: "Mert a közösség a Skoolon van, és a Skool dollárban számláz. A forintos összeg csak tájékoztató – a pontos díj az aktuális árfolyamon múlik.",
   },
   {
     q: "Lemondhatom bármikor?",
-    a: "Igen. A tagság havonta megújul, és a Skoolon bármikor lemondhatod; a kifizetett hónap végéig a hozzáférésed megmarad.",
+    a: "Igen. A tagság havonta megújul, és a Skoolon bármikor lemondhatod. A kifizetett hónap végéig bent maradsz.",
   },
   {
     q: "Ki lehet próbálni?",
-    a: "Igen. A Társasághoz 7 napos próbaidővel csatlakozhatsz. Ha a próbaidő alatt lemondod, nem fizetsz semmit.",
+    a: "Igen, 7 napig ingyen. Ha ezalatt lemondod, nem fizetsz semmit.",
   },
   {
     q: "Kell hozzá előzetes tapasztalat?",
-    a: "Nem. A Jelenlét az alapoktól indul; ha már van tapasztalatod, arra is tudsz építeni.",
+    a: "Nem kell. A Jelenlét a nulláról indul. Ha már gyakorolsz, arra is szépen tudsz építeni.",
   },
   {
     q: "Terápia ez?",
-    a: "Nem. A Társaság életmód- és stresszkezelési közösség, nem orvosi vagy pszichológiai kezelés, és nem helyettesíti azt.",
+    a: "Nem. A Társaság életmód- és stresszkezelési közösség – nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt. Ha kezelés alatt állsz, a gyakorlást azzal együtt, kiegészítésként érdemes csinálni.",
   },
 ];
 
@@ -94,8 +94,8 @@ export default function HomePage() {
             ))}
           </ul>
           <p className="mt-8 max-w-xl leading-relaxed text-ink-soft">
-            Havidíjas online közösség a Skoolon, tréningekkel, integrációs programokkal és élő közös gyakorlással – azoknak,
-            akik nyomás alatt is nyugodtak szeretnének maradni.
+            Ez egy havidíjas online közösség a Skoolon. Tréningek, integrációs programok, heti élő közös gyakorlás – és
+            emberek, akik ugyanezen az úton járnak. Neked szól, ha nyomás alatt is nyugodt szeretnél maradni.
           </p>
           <JoinButton className="mt-8" />
         </div>
@@ -117,12 +117,12 @@ export default function HomePage() {
         </div>
         <div className="space-y-4 self-end text-lg leading-relaxed text-ink-soft">
           <p>
-            Ez nem jellemhiba, és nem is gyengeség. Az idegrendszered azt teszi, amire a tartós nyomás megtanította:
-            készenlétben marad akkor is, amikor már nem kellene.
+            Hallod, ez nem jellemhiba. És nem is gyengeség. Az idegrendszered pontosan azt csinálja, amire a tartós nyomás
+            megtanította: készenlétben marad. Akkor is, amikor már rég nem kellene.
           </p>
           <p className="text-ink">
-            Amit az idegrendszered megtanult, azt át is tudja tanulni. Ehhez rendszeres gyakorlás kell – és egy közösség,
-            amelyben nem egyedül csinálod.
+            A jó hír? Amit megtanult, azt át is tudja tanulni. Ehhez két dolog kell: rendszeres gyakorlás – és egy
+            közösség, amiben nem egyedül csinálod.
           </p>
         </div>
       </section>
@@ -134,9 +134,9 @@ export default function HomePage() {
         <SectionTitle eyebrow="Mi van benne" title="Három szakasz: jelenlét, tudatosság, szabadság." />
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">
           Mindegyik szakasznak két része van. A <strong className="font-normal text-forest">tréning</strong> adja a
-          tudást: rövid videók arról, mi történik benned, és mit tehetsz érte. Az{" "}
-          <strong className="font-normal text-forest">integrációs program</strong> segít beépíteni a hétköznapjaidba: nyolc
-          hét napi gyakorlással és heti beszámolóval, a kilencedik hét a lezárás.
+          tudást: rövid videók arról, mi zajlik benned, és mit tudsz tenni érte. Az{" "}
+          <strong className="font-normal text-forest">integrációs program</strong> pedig beépíti mindezt a
+          hétköznapjaidba – 8 hét napi gyakorlással és heti beszámolóval. A 9. hét a lezárás.
         </p>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {STAGES.map((s, i) => (
@@ -153,24 +153,23 @@ export default function HomePage() {
           ))}
         </div>
         <p className="mt-8 max-w-3xl text-ink-soft">
-          A sorrend mindig ugyanaz: előbb a tréning, utána az integrációs program, és csak ezután a következő szakasz.
-          A tagok a saját tapasztalataikat osztják meg, nem tanácsokat osztogatnak.
+          A sorrend mindig ugyanaz: előbb a tréning, aztán az integrációs program, és csak utána jön a következő szakasz.
+          A közösségben pedig tapasztalatot osztunk, nem tanácsot.
         </p>
         <div className="mt-8 grid max-w-3xl gap-5 sm:grid-cols-2">
           <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
             <p className="font-serif text-lg text-forest">Feloldás egyszeri díjjal</p>
             <p className="mt-1 text-[15px] text-ink-soft">
-              A Tudatosság és a Szabadság szakaszonként {formatUsd(UNLOCK.priceUsd)} (kb.{" "}
-              {formatHuf(approxHuf(UNLOCK.priceUsd))}). A Belső Kör tagjainak kedvezményes áron:{" "}
-              {formatUsd(innerCircleUnlockUsd())} (kb. {formatHuf(approxHuf(innerCircleUnlockUsd()))}).
+              A Tudatosság és a Szabadság egyenként {formatUsd(UNLOCK.priceUsd)} (kb.{" "}
+              {formatHuf(approxHuf(UNLOCK.priceUsd))}). Belső Kör tagként {formatUsd(innerCircleUnlockUsd())} (kb.{" "}
+              {formatHuf(approxHuf(innerCircleUnlockUsd()))}).
             </p>
           </div>
           <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
-            <p className="font-serif text-lg text-forest">Feloldás aktív részvétellel</p>
+            <p className="font-serif text-lg text-forest">Feloldás közösségi aktivitással</p>
             <p className="mt-1 text-[15px] text-ink-soft">
-              Ha a közösségben eléred a {UNLOCK.levels.tudatossag}. szintet, a Tudatosság magától megnyílik, az{" "}
-              {UNLOCK.levels.szabadsag}. szintnél pedig a Szabadság. Szintet akkor lépsz, ha a beszámolóid és
-              hozzászólásaid hasznosak a többieknek.
+              Nyugi: ha rendszeresen ott vagy a közösségben, mire a tananyagban odaérsz, az aktivitásod már elég lesz
+              ahhoz, hogy a következő szakasz magától kinyíljon. Fizetned se kell érte.
             </p>
           </div>
         </div>
@@ -195,7 +194,7 @@ export default function HomePage() {
 
       {/* Tagsági szintek */}
       <section id="tagsag" className="scroll-mt-24">
-        <SectionTitle eyebrow="Tagság" title="Két szint, nyilvános áron" />
+        <SectionTitle eyebrow="Tagság" title="Két szint. Nincs apró betű." />
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {TIERS.map((t, i) => (
             <GildedCard key={t.key} ornate={i === 1} className="flex flex-col p-8">
@@ -218,9 +217,9 @@ export default function HomePage() {
           ))}
         </div>
         <p className="mt-6 max-w-3xl text-sm text-ink-soft">
-          A Skoolon dollárban fizetsz; a forintösszegek tájékoztató jellegűek, a pontos összeg az aktuális árfolyamtól függ.
-          7 napos próbaidővel csatlakozhatsz; a tagság havonta megújul, és bármikor lemondható. A 2. és a 3. szakasz feloldása külön, egyszeri díjjal vagy
-          közösségi szinttel történik.
+          A Skoolon dollárban fizetsz, a forint csak tájékoztató – a pontos összeg az árfolyamon múlik. 7 napig ingyen
+          kipróbálhatod, utána havonta megújul, és bármikor lemondhatod. A 2. és a 3. szakasz külön nyílik: egyszeri
+          díjjal vagy közösségi aktivitással.
         </p>
         <JoinButton className="mt-8" />
       </section>
@@ -232,21 +231,21 @@ export default function HomePage() {
         <SectionTitle eyebrow="Az alap" title="Tudományos keret, ősi gyakorlatok" />
         <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-soft">
           <p>
-            A Társaság az idegtudományra és az életmód-orvostanra épül, és a jóga gyakorlati bölcsessége egészíti ki. Mindig
+            Az alap az idegtudomány és az életmód-orvostan. Ezt egészíti ki a jóga több ezer éves, gyakorlati tudása. Mindig
             tudod, mit miért csinálsz.
           </p>
           <p>
-            <strong className="font-normal text-forest">Miért Sādhana?</strong> A szádhana szanszkrit szó, rendszeres,
-            elkötelezett gyakorlást jelent. A nyugalom nem egyszeri élmény, hanem napról napra épül – ebben segít a
-            közösség.
+            <strong className="font-normal text-forest">Miért Sādhana?</strong> A szádhana szanszkrit szó, azt jelenti:
+            rendszeres, elkötelezett gyakorlás. Mert a nyugalom nem egy egyszeri nagy élmény. Napról napra épül, apró
+            lépésekből. Ebben segít a közösség.
           </p>
         </div>
         <div className="mt-8 rounded-lg bg-paper-deep/70 px-5 py-4">
           <p className="font-serif text-lg text-forest">Amit a kutatás mutat</p>
           <p className="mt-1 text-[15px] text-ink-soft">
-            Egy 2023-as Stanford-vizsgálatban a leghatékonyabbnak bizonyult légzőgyakorlat napi öt percben, egy hónapon át
-            végezve mérhetően javította a résztvevők hangulatát, és csökkentette a nyugalmi légzésszámukat. Nem csodaszer,
-            de jól mutatja: néhány perc rendszeres gyakorlás is számít.
+            Egy 2023-as Stanford-vizsgálatban a legjobban teljesítő légzőgyakorlat napi 5 percben, 1 hónapon át végezve
+            mérhetően javította a résztvevők hangulatát, és csökkentette a nyugalmi légzésszámukat. Nem csodaszer. De jól
+            mutatja: pár perc rendszeres gyakorlás is számít.
           </p>
         </div>
       </section>
@@ -271,10 +270,10 @@ export default function HomePage() {
             idegrendszer-fejlesztés.
           </p>
           <p className="mt-5 text-ink-soft">
-            Évekig dolgoztam nagy nyomás alatt: a gyári műszakoktól a szabadúszó online marketingmenedzseri munkáig.
-            Csapatokat vezettem, határidők és megtérülési számok között, és megtapasztaltam a kiégést is. Közben tizenkét
-            éves korom óta meditálok: ami gyerekként ösztönös menekülőút volt, abból mára tudatos, tudományosan
-            megalapozott eszköztár lett.
+            Évekig dolgoztam nagy nyomás alatt – a gyári műszakoktól a szabadúszó online marketingmenedzseri melóig.
+            Csapatokat vezettem, határidők és megtérülési számok között. A kiégés sem maradt ki. Közben 12 éves korom óta
+            meditálok. Ami gyerekként ösztönös menekülőút volt, abból mára tudatos, tudományosan megalapozott eszköztár
+            lett.
           </p>
           <div className="mt-5 rounded-lg bg-paper-deep/70 px-5 py-4">
             <p className="text-xs uppercase tracking-[0.16em] text-gold">Végzettségeim</p>
@@ -316,13 +315,14 @@ export default function HomePage() {
           Gyakoroljunk együtt.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
-          Nyugalom nyomás alatt, kipihent reggelek, tiszta fej a fontos döntéseknél – napról napra, egy közösségben.
+          Nem a nagy áttörésekben dől el. Hanem az apró, napi lépésekben – a nyugodtabb reggelekben, a tisztább
+          döntésekben, a jobb alvásban. Ezeken dolgozunk együtt, nap mint nap.
         </p>
         <div className="mt-8 flex justify-center">
           <JoinButton />
         </div>
         <p className="mx-auto mt-10 max-w-xl text-sm text-ink-soft">
-          Ha előbb személyesen ismerkednél, gyere el egy{" "}
+          Ha előbb élőben ismerkednél, gyere el egy{" "}
           <Link href="/nyilt-estek" className="text-forest underline decoration-gold/50 underline-offset-4">
             Nyílt Meditációs Estre
           </Link>{" "}
