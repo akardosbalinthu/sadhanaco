@@ -8,15 +8,15 @@ import { EveningLamp } from "@/components/illustrations";
 
 const FLOW = [
   { title: "Megérkezel", text: "Leülsz, és leteszed a napot. Nem kell bemutatkoznod, és semmit nem kell tudnod előre." },
-  { title: "Megérted, mi történik", text: "Pár percben elmondom, mi zajlik a testedben stressz alatt – és miért pont a légzés a kulcs a megnyugváshoz." },
+  { title: "Megérted, mi történik", text: "Néhány percben elmondom, mi zajlik a testedben stressz alatt – és miért éppen a légzés a kulcs a megnyugváshoz." },
   { title: "Együtt gyakorlunk", text: "Vezetett légzés, figyelem, testérzékelés. Lépésről lépésre, a saját tempódban. Közben megérzed, milyen az, amikor az idegrendszered visszavált nyugalomba." },
   { title: "Csendben zárunk", text: "A végén egy kis csend. Aki szeretné, elmondhatja, mit tapasztalt, vagy kérdezhet." },
 ];
 
 const GOOD_TO_KNOW = [
   { Icon: Users, title: "Kis csoport", text: "Legfeljebb 15 fő, hogy mindenkire jusson figyelem." },
-  { Icon: SproutIcon, title: "Nem kell tapasztalat", text: "Ha még sosem meditáltál, éppen jó helyen vagy. Ha már gyakorolsz, itt elmélyítheted." },
-  { Icon: Shirt, title: "Kényelmes ruha", text: "Olyat vegyél fel, amiben nyugodtan tudsz ülni és szabadon lélegezni." },
+  { Icon: SproutIcon, title: "Nem kell tapasztalat", text: "Ha még sosem meditáltál, éppen jó helyen vagy. Ha már gyakorolsz, itt elmélyítheted a gyakorlásodat." },
+  { Icon: Shirt, title: "Kényelmes ruha", text: "Olyat vegyél fel, amelyben nyugodtan tudsz ülni és szabadon lélegezni." },
   {
     Icon: Ticket,
     title: "Adomány alapú",
@@ -62,7 +62,6 @@ export default async function OpenEveningsPage() {
             </GildedCard>
           )}
           {(events ?? []).map((e) => {
-            const full = e.seats_left !== null && e.seats_left <= 0;
             return (
               <GildedCard key={e.id} className="flex flex-wrap items-center justify-between gap-5">
                 <div>
@@ -81,10 +80,9 @@ export default async function OpenEveningsPage() {
                     <span>
                       {e.donation_based ? "Adomány alapú" : e.price_external_huf === 0 ? "Díjmentes" : formatHuf(e.price_external_huf)}
                     </span>
-                    {e.seats_left !== null && <span>{full ? "Betelt" : `Még ${e.seats_left} szabad hely`}</span>}
                   </p>
                 </div>
-                {e.registration_open && !full && (
+                {e.registration_open && (
                   <Link href={`/nyilt-estek/${e.id}`} className={buttonPrimary}>
                     Lefoglalom a helyem
                   </Link>

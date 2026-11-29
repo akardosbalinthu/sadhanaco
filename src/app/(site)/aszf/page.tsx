@@ -26,7 +26,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           A jelen Általános Szerződési Feltételek (ÁSZF) a következő szolgáltatásokra vonatkoznak: a{" "}
-          <strong>{COMMUNITY.name}</strong> nevű havidíjas online közösség (a továbbiakban: Társaság), és a Nyílt
+          <strong>{COMMUNITY.name}</strong> nevű havidíjas online közösség (a továbbiakban: Társaság) és a Nyílt
           Meditációs Estek. A Társaság a Skool, Inc. által üzemeltetett skool.com közösségi platformon működik.
         </p>
       </>
@@ -100,20 +100,22 @@ const sections: LegalSection[] = [
       <>
         <p>
           Csatlakozáskor mindkét tagsági szinten az <strong>1. szakasz (Jelenlét)</strong> érhető el. A{" "}
-          <strong>2. (Tudatosság)</strong> és a <strong>3. (Szabadság)</strong> szakasz kétféleképpen nyílik meg:
+          <strong>2. (Tudatosság)</strong> és a <strong>3. (Szabadság)</strong> szakasz <strong>díj nélkül</strong> is
+          megnyílik:
         </p>
         <ul>
           <li>
-            <strong>egyszeri díjjal</strong>, szakaszonként külön vásárlással a Skoolon. A díj szakaszonként{" "}
-            {formatUsd(UNLOCK.priceUsd)} (tájékoztatásul kb. {formatHuf(approxHuf(UNLOCK.priceUsd))}); a Belső Kör
-            tagjainak kedvezményes áron {formatUsd(innerCircleUnlockUsd())}. A feloldási díj a Belső Kör tagjait is terheli, a havidíj nem
-            tartalmazza;
+            <strong>díj nélkül, automatikusan, közösségi aktivitással</strong>: ha a tag eléri a közösségben a meghatározott
+            szintet (a Tudatosságnál a {UNLOCK.levels.tudatossag}., a Szabadságnál az {UNLOCK.levels.szabadsag}. szintet). A
+            szinteket a Skool a közösségi aktivitás alapján számolja; a szintküszöböket a szolgáltató módosíthatja, a már
+            megnyílt szakaszokat ez nem érinti;
           </li>
           <li>
-            <strong>automatikusan, közösségi aktivitással</strong>: ha a tag eléri a közösségben a meghatározott szintet (a Tudatosságnál a{" "}
-            {UNLOCK.levels.tudatossag}., a Szabadságnál az {UNLOCK.levels.szabadsag}. szintet). A szinteket a Skool a
-            közösségi aktivitás alapján számolja; a szintküszöböket a szolgáltató módosíthatja, a már megnyílt
-            szakaszokat ez nem érinti.
+            <strong>egyszeri díjjal, választható módon</strong>, ha a tag nem kívánja megvárni a szükséges szint
+            elérését: szakaszonként külön vásárlással a Skoolon. A díj szakaszonként {formatUsd(UNLOCK.priceUsd)}{" "}
+            (tájékoztatásul kb. {formatHuf(approxHuf(UNLOCK.priceUsd))}); a Belső Kör tagjainak kedvezményes áron{" "}
+            {formatUsd(innerCircleUnlockUsd())}. A feloldási díj megfizetése nem feltétele a tananyag elérésének, és a
+            havidíj nem tartalmazza.
           </li>
         </ul>
         <p>
@@ -182,7 +184,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           A szolgáltató a tagságot a 10. pontban írt közösségi szabályok súlyos vagy ismételt megsértése esetén
-          megszüntetheti. Ilyenkor – súlyos esetet kivéve – előbb figyelmeztetést küldök. A megszüntetés napjától a
+          megszüntetheti. Ilyenkor – súlyos esetet kivéve – előbb figyelmeztetést küld. A megszüntetés napjától a
           további havidíj terhelése megszűnik.
         </p>
       </>
@@ -201,8 +203,8 @@ const sections: LegalSection[] = [
           <strong>Digitális tartalom:</strong> a Társaság tananyaga nem tárgyi adathordozón nyújtott digitális tartalom.
           Ha a csatlakozáskor kifejezetten kéred, hogy a hozzáférés azonnal, az elállási határidő lejárta előtt
           megnyíljon, és tudomásul veszed, hogy ezzel elveszíted az elállási jogodat, akkor a teljesítés megkezdésével az
-          elállási jog megszűnik (a rendelet 29. § (1) m) pontja). Ezt a nyilatkozatot a csatlakozáskor kérem, és
-          igazolható módon rögzítem.
+          elállási jog megszűnik (a rendelet 29. § (1) m) pontja). Ezt a nyilatkozatot a szolgáltató a csatlakozáskor kéri,
+          és igazolható módon rögzíti.
         </p>
         <p>
           <strong>Szolgáltatások:</strong> ha a nyilatkozat hiányában elállsz, az elállásig igénybe vett szolgáltatás
@@ -240,10 +242,10 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Az élő alkalmak (heti közös gyakorlás, havi kérdezz-felelek) online zajlanak; időpontjukat a Társaság naptárában
-          teszem közzé. Az alkalmakról felvétel készülhet, amelyet a közösség tagjai visszanézhetnek. Ha nem szeretnél a
+          Az élő alkalmak (heti közös gyakorlás, havi kérdezz-felelek) online zajlanak; időpontjukat a szolgáltató a Társaság
+          naptárában teszi közzé. Az alkalmakról felvétel készülhet, amelyet a közösség tagjai visszanézhetnek. Ha nem szeretnél a
           felvételen szerepelni, kapcsold ki a kamerádat és a mikrofonodat, és kérdéseidet írásban tedd fel. Ha egy
-          alkalom elmarad, új időpontot hirdetek, vagy felvételt teszek közzé helyette; az elmaradás miatt díjcsökkentés
+          alkalom elmarad, a szolgáltató új időpontot hirdet, vagy felvételt tesz közzé helyette; az elmaradás miatt díjcsökkentés
           nem jár.
         </p>
         <p>
@@ -272,7 +274,7 @@ const sections: LegalSection[] = [
     body: (
       <p>
         A szolgáltató az ÁSZF-et, a díjakat és a tagsági szintek tartalmát módosíthatja. A tagokat érintő lényeges
-        változásról legalább 15 nappal a hatálybalépés előtt értesítést küldök a Társaság felületén vagy e-mailben. Ha
+        változásról legalább 15 nappal a hatálybalépés előtt a szolgáltató értesítést küld a Társaság felületén vagy e-mailben. Ha
         a változást nem fogadod el, a tagságodat a hatálybalépés előtt díjmentesen lemondhatod; a már kifizetett
         időszakra a korábbi feltételek irányadók.
       </p>
@@ -304,7 +306,7 @@ const sections: LegalSection[] = [
     title: "Panaszkezelés és jogorvoslat",
     body: (
       <p>
-        Panaszodat a {SITE.email} címre küldheted; 30 napon belül írásban válaszolok. Ha a panasz rendezése nem sikerül,
+        Panaszodat a {SITE.email} címre küldheted; 30 napon belül írásban válaszolunk. Ha a panasz rendezése nem sikerül,
         a lakóhelyed szerint illetékes békéltető testülethez fordulhatsz – a szolgáltató székhelye szerint a Budapesti
         Békéltető Testülethez (1016 Budapest, Krisztina krt. 99. III. em. 310.; bekelteto.testulet@bkik.hu) –, illetve
         bírósághoz. A szerződésre a magyar jog irányadó; ez nem érinti a lakóhelyed szerinti ország kötelezően
@@ -340,7 +342,7 @@ export default function TermsPage() {
       intro={
         <p>
           Igyekeztem érthetően fogalmazni. A legfontosabbak röviden: csak magánszemélyek csatlakozhatnak; a tagság
-          7 napos próbaidővel indul, havonta megújul és bármikor lemondható; a 2. és a 3. szakasz egyszeri díjjal vagy közösségi aktivitással nyílik; a
+          7 napos próbaidővel indul, havonta megújul és bármikor lemondható; a 2. és a 3. szakasz közösségi aktivitással díj nélkül nyílik (egyszeri díjjal gyorsítható); a
           gyakorlás nem helyettesíti az orvosi kezelést.
         </p>
       }

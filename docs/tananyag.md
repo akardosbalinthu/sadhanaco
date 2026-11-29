@@ -17,10 +17,10 @@
 | 3. Szabadság | Tréning 3 – kritérium: IP 2 | IP 3 – kritérium: Tréning 3 |
 
 - **Belépéskor** minden tag csak az **1. szakaszhoz** (Tréning 1 + IP 1) fér hozzá.
-- A **2. és a 3. szakasz** kétféleképpen nyílik meg:
-  1. **egyszeri díjjal** (külön vásárlás a Skoolon), vagy
-  2. **automatikusan**, ha a tag elér egy meghatározott **szintet** a közösségben (Skool-szint).
-- **Feloldási díj:** szakaszonként 99 USD (kb. 32 900 Ft). A Belső Kör tagjainak is meg kell venniük, kedvezményes áron (49 USD).
+- A **2. és a 3. szakasz díj nélkül is megnyílik** – ez az alapút, és így is kommunikáljuk:
+  1. **díj nélkül, automatikusan**, ha a tag elér egy meghatározott **szintet** a közösségben (Skool-szint);
+  2. **egyszeri díjjal, választhatóan** (külön vásárlás a Skoolon) – csak gyorsítás annak, aki nem szeretne a közösségi aktivitásra várni.
+- **Feloldási díj (a gyorsításért):** szakaszonként 99 USD (kb. 32 900 Ft); a Belső Kör tagjainak kedvezményes áron 49 USD.
 - **Szintküszöb (javaslat):** a Tudatosság a 4. szintnél, a Szabadság az 5. szintnél nyílik. A Skool alapbeállítása szerint a 4. szint 65, az 5. szint 155 pontnál van; egy pont egy kapott kedvelés.
 - **Az elv:** minden tréning megtanítja a technikákat és az elméletet, a hozzá tartozó integrációs program pedig nyolc héten át ezeket gyakoroltatja. A +1. hét a lezárás, ahol egy új technika is érkezik, amely átvezet a következő szakaszba.
 

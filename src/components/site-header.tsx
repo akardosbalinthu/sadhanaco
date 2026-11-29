@@ -59,7 +59,7 @@ export function SiteFooter() {
         <div className="max-w-sm space-y-3">
           <p className="text-xs uppercase leading-relaxed tracking-[0.18em] text-gold">Sādhana Társaság – Jelenlét, Tudatosság, Szabadság</p>
           <p className="text-xs leading-relaxed">
-            A Sādhana Társaság életmód- és stresszkezelési közösség, nem orvosi vagy pszichológiai kezelés, és nem helyettesíti azt.
+            A Sādhana Társaság életmód- és stresszkezelési közösség; nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt.
           </p>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2">

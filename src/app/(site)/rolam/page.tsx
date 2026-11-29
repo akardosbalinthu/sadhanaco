@@ -8,7 +8,7 @@ import { SkoolCta } from "@/components/skool-cta";
 export const metadata = {
   title: "Rólam · Kardos Bálint",
   description:
-    "A gyári műszakoktól az online marketingen és a nagykonyhán át Rishikeshig: így lettem idegrendszer-fejlesztő mentor, és így született a módszerem.",
+    "A gyári műszakoktól az online marketingen és a nagykonyhán át Rishikeshig: így lettem jógaoktató és holisztikus életmód-tanácsadó, és így született a módszerem.",
 };
 
 type Photo = { src: string; alt: string; caption: string; width: number; height: number };
@@ -37,7 +37,7 @@ const STATIONS: Station[] = [
     Art: CrestMagusok,
     paras: [
       "Édesanyám később újraházasodott, és tízéves koromtól másfél éven belül megszületett a húgom és az öcsém (édesapám ágáról pedig van még egy húgom). Ma már nem hibáztatok érte senkit, de a világ közepéből hirtelen a legidősebb testvér lettem: egészen más szerep, más felelősséggel és jóval kevesebb figyelemmel, törődéssel.",
-      "Ekkor fordultam a fantáziavilágok felé. Nem csak olvastam őket – éltem bennük. A fejemben minden főszereplőhöz volt valamilyen viszonyom; én is a világ része voltam.",
+      "Ekkor fordultam a fantáziavilágok felé. Nemcsak olvastam őket – éltem is bennük. A fejemben minden főszereplőhöz volt valamilyen viszonyom; én is a világ része voltam.",
       "A Harry Potterrel kezdődött, aztán jött a Warcraft, a Gyűrűk Ura és a Magus, és onnan egyenes út vezetett a világok mélyére. Kamaszként a World of Warcraft online szerepjátékban éreztem először, hogy lehetek nagy, különleges és erős – szinte mindig mágussal játszottam.",
     ],
   },
@@ -59,7 +59,7 @@ const STATIONS: Station[] = [
   },
   {
     when: "2015",
-    title: "Budapest, és a legfiatalabb kolléga",
+    title: "Budapest és a legfiatalabb kolléga",
     paras: [
       "Felvettek egy budapesti egyetem gazdasági karára. Felköltöztem, és dolgoznom kellett, hogy fenntartsam magam: előbb egy gyorsétteremben, aztán gyakornokként egy rendezvényszervező cégnél, alig fél évvel a költözés után pedig egy nemzetközi telekommunikációs vállalat brit piacot támogató csapatában – a cég történetének legfiatalabb főállású munkatársaként.",
     ],
@@ -69,7 +69,7 @@ const STATIONS: Station[] = [
     title: "„Ez az élet?”",
     paras: [
       "A huszonegyedik születésnapom körül megfogalmazódott bennem egy kérdés: most akkor még kétszer annyi ideig, ahány éves vagyok, ezt kell csinálnom? Évente kétszer elmehetek egy rövid pihenésre, és ennyi? Szerettem volna azt hinni, hogy az élet ennél több.",
-      "Tanulni kezdtem – webfejlesztést, keresőoptimalizálást, közösségimédia-marketinget, projektmenedzsmentet –, pár év múlva pedig kiléptem, és szabadúszó online marketing- és projektmenedzserként dolgoztam tovább. Csapatokat vezettem, izgalmas projekteken, szinte bárhonnan dolgozhattam. Elértem az akkori álmomat.",
+      "Tanulni kezdtem – webfejlesztést, keresőoptimalizálást, közösségimédia-marketinget, projektmenedzsmentet –, pár év múlva pedig kiléptem, és szabadúszó online marketing- és projektmenedzserként dolgoztam tovább. Csapatokat vezettem izgalmas projekteken, és szinte bárhonnan dolgozhattam. Elértem az akkori álmomat.",
     ],
     photos: [{ src: "/images/rolam/eloadas.webp", alt: "Kardos Bálint előadást tart egy teremnyi hallgatóságnak", caption: "Előadás közben, a marketinges évek alatt", width: 1000, height: 1244 }],
   },
@@ -93,7 +93,7 @@ const STATIONS: Station[] = [
     when: "2020-tól",
     title: "Vacsoraestek egy tetőteraszon, aztán a nagykonyha",
     paras: [
-      "Egy barátommal kibéreltünk egy elképesztően szép, háromszintes belvárosi penthouse-t, harminc négyzetméteres saját tetőterasszal. Itt kezdődtek a vacsoraestek, amelyekből később jótékonysági vacsorák lettek. Egy kórházban fekvő gyerekeket támogató adománygyűjtő kampány nagyköveteként ezeken a vacsorákon valamivel több mint félmillió forintot gyűjtöttem, amivel a kampány második legtöbbet gyűjtő nagykövete lettem. A kampányt követő öt hónapban pedig további közel egymillió forintot gyűjtöttünk ugyanilyen vacsorákon. A csúcs egy 2021. márciusi jótékonysági fine dining gálavacsora volt: hét fogás, harmincöt vendég. Ez megnyugtatta a lelkemet, de tartós választ nem adott.",
+      "Egy barátommal kibéreltünk egy elképesztően szép, háromszintes belvárosi penthouse-t, harminc négyzetméteres saját tetőterasszal. Itt kezdődtek a vacsoraestek, amelyekből később jótékonysági vacsorák lettek. Egy kórházban fekvő gyerekeket támogató adománygyűjtő kampány nagyköveteként ezeken a vacsorákon valamivel több mint félmillió forintot gyűjtöttem, amellyel a kampány második legtöbbet gyűjtő nagykövete lettem. A kampányt követő öt hónapban pedig további közel egymillió forintot gyűjtöttünk ugyanilyen vacsorákon. A csúcs egy 2021. márciusi jótékonysági fine dining gálavacsora volt: hét fogás, harmincöt vendég. Ez megnyugtatta a lelkemet, de tartós választ nem adott.",
       "Ezután otthagytam a jól fizető marketingprojekteket, és elmentem szakácsnak. Kevesebb pénz, több és keményebb munka, alig szabadidő – mégis boldogabb voltam, mint addig bármikor. Végigjártam a konyhai ranglétrát a mosogatótól a konyhafőnökig. Néhány év után viszont azt éreztem: többre vagyok képes.",
     ],
     photos: [
@@ -117,7 +117,7 @@ const STATIONS: Station[] = [
   },
   {
     when: "2026 nyara",
-    title: "Egy mély pont, és egy felismerés",
+    title: "Egy mély pont és egy felismerés",
     paras: [
       "Egy szakítás után nagyon mélyre kerültem – annyira, hogy sürgősen beszélgetést kértem az egyik önismereti oktatómtól. Ott vált világossá, ami évek óta érlelődött bennem: semmi nem érdekel igazán, ami nem az emberi tudat fejlődéséről szól. Ezért tudtam kitartani az önismereti gyakorlás mellett – és ezért nem ment sokáig semmi más.",
       "Egy több százalékkal sikeresebb kampánytól nem csillan fel a szemem. Attól viszont igen, ha valaki egy önismereti folyamat végén felismer magában egy mintát, megdolgozik vele, és ettől kedvesebben szól a társához, ki meri mutatni a szeretetét a gyerekeinek, vagy önazonosabban húzza meg a határait. Szerintem ezek tesznek minket tartósan boldogabbá – nem a több pénz, a szebb autó vagy a két szobával nagyobb ház.",
@@ -187,8 +187,8 @@ export default function AboutPage() {
       <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <PageHeader eyebrow="Rólam" title="A nevem Kardos Bálint.">
           <p className="font-serif text-xl text-ink">
-            Jógaoktató és holisztikus életmód-tanácsadó vagyok. Fő témám a légzésszabályozáson és a meditáción keresztüli
-            idegrendszer-fejlesztés.
+            Jógaoktató és holisztikus életmód-tanácsadó vagyok. Fő témám az idegrendszer fejlesztése légzésszabályozással
+            és meditációval.
           </p>
           <p>
             A jóga ősi gyakorlatait az életmód-orvostannal ötvözöm. A cél egyszerű: hogy a meditáció ne csak a párnán
@@ -274,7 +274,7 @@ export default function AboutPage() {
         <SectionTitle eyebrow="Ahol minden összeér" title="A Sādhana Társaság összeköti a múltamat a jelenemmel." />
         <p className="mt-4 max-w-2xl text-ink-soft">
           Komoly témáról szól, tudományosan megalapozott eszközökkel – de nem veszi magát túl komolyan. Nem orvosi
-          kezelés, és nem vallás. Egy út, amin együtt megyünk. És benne van minden, ami fontos nekem:
+          kezelés, és nem vallás. Egy út, amelyen együtt haladunk. És benne van minden, ami fontos nekem:
         </p>
         <ul className="mt-10 grid gap-x-10 gap-y-6 md:grid-cols-2">
           {CONVERGE.map(({ from, to }) => (
@@ -322,11 +322,11 @@ export default function AboutPage() {
           </p>
           <p>
             <strong className="font-normal text-forest">Befelé</strong> a testünkkel, a légzésünkkel és a figyelmünkkel
-            dolgozunk. Ez a napi gyakorlás, ami segít, hogy stresszben is hamarabb visszatalálj a nyugalomhoz.
+            dolgozunk. Ez a napi gyakorlás, amely segít, hogy stresszhelyzetben is hamarabb visszatalálj a nyugalomhoz.
           </p>
           <p>
             <strong className="font-normal text-forest">Kifelé</strong> az életmódod kerül sorra: az alvás, a mozgás, az
-            étkezés, a stresszkezelés és a kapcsolataid – az életmód-orvostan hat alappillére. Mert a nyugalom ott marad
+            étkezés, a stresszkezelés és a kapcsolataid – az életmód-orvostan hat alappillére. A nyugalom ugyanis ott marad
             meg tartósan, ahol a hétköznapjaid is támogatják.
           </p>
           <p className="rounded-lg border border-line bg-paper-deep/50 px-4 py-3 text-sm">
@@ -360,8 +360,8 @@ export default function AboutPage() {
         <div>
           <SectionTitle eyebrow="Amiben hiszek" title="Figyeljünk jobban arra, ami tényleg számít." />
           <p className="mt-4 text-ink-soft">
-            Szeretném, ha tudatosabbak lennénk, és jobban odafigyelnénk arra, ami tényleg fontos. Például egymásra. És
-            hiszem, hogy ez nem nagy fogadalmakkal kezdődik. Hanem egy lassú kilégzéssel, egy kedves mondattal, egy
+            Szeretném, ha tudatosabbak lennénk, és jobban odafigyelnénk arra, ami tényleg fontos. Például egymásra.
+            Hiszem, hogy ez nem nagy fogadalmakkal kezdődik, hanem egy lassú kilégzéssel, egy kedves mondattal, egy
             telefon nélküli reggellel. Napról napra.
           </p>
         </div>
@@ -398,8 +398,8 @@ export default function AboutPage() {
           Kezdjük el együtt.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
-          Ha valamelyik történetben magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, gyere
-          a Sādhana Társaságba. Ha előbb személyesen ismerkednél, gyere el egy Nyílt Meditációs Estre – szeretettel várlak.
+          Ha valamelyik történetben magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, csatlakozz
+          a Sādhana Társasághoz. Ha előbb személyesen ismerkednél, gyere el egy Nyílt Meditációs Estre – szeretettel várlak.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <SkoolCta note={false} />

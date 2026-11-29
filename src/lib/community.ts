@@ -20,7 +20,8 @@ export function joinHref(): { href: string; open: boolean } {
 /**
  * A három szakasz (a törzsanyag: docs/tananyag.md): mindegyikhez egy tréning és egy 8+1 hetes integrációs program,
  * ebben a sorrendben: Tréning 1 → IP 1 → Tréning 2 → IP 2 → Tréning 3 → IP 3.
- * Belépéskor csak az 1. szakasz nyitott; a 2. és a 3. egyszeri díjjal vagy a közösségben elért szinttel nyílik meg.
+ * Belépéskor csak az 1. szakasz nyitott; a 2. és a 3. díj nélkül, a közösségben elért szinttel nyílik meg –
+ * egyszeri díjjal csak az fizet, aki nem szeretne addig várni.
  * A nyilvános szövegben gyakorlatnév nem szerepelhet.
  */
 export const STAGES = [
@@ -29,13 +30,13 @@ export const STAGES = [
     n: 1,
     access: "Belépéskor azonnal elérhető",
     title: "Jelenlét",
-    training: "Megérted, mi történik az idegrendszereddel stresszben – és megtanulod pár perc alatt megnyugtatni magad. Bárhol, bármikor.",
-    integration: "8 hét napi rövid gyakorlással és heti feladattal, hogy ne csak értsd, hanem a mindennapokban is működjön. A 9. hét a lezárás.",
+    training: "Megérted, mi történik az idegrendszereddel stresszhelyzetben – és megtanulod néhány perc alatt megnyugtatni magad. Bárhol, bármikor.",
+    integration: "8 hét napi rövid gyakorlással és heti feladattal, hogy amit megértettél, az a mindennapokban is működjön. A 9. hét a lezárás.",
   },
   {
     key: "tudatossag",
     n: 2,
-    access: "Egyszeri díjjal vagy közösségi aktivitással nyílik",
+    access: "Közösségi aktivitással díj nélkül nyílik",
     title: "Tudatosság",
     training: "A reakcióid, a figyelmed, a döntéseid. Hogyan maradsz tiszta fejjel akkor is, amikor nagy a nyomás.",
     integration: "8 hét hosszabb gyakorlással és valódi helyzetekkel – a tárgyalóasztaltól az esti hazaérkezésig.",
@@ -43,10 +44,10 @@ export const STAGES = [
   {
     key: "szabadsag",
     n: 3,
-    access: "Egyszeri díjjal vagy közösségi aktivitással nyílik",
+    access: "Közösségi aktivitással díj nélkül nyílik",
     title: "Szabadság",
-    training: "A figyelem legfinomabb rétegei. Megtanulod úgy figyelni a gondolataidat és az állapotaidat, hogy ne sodorjanak el – és meglátod, mi áll a tiszta jelenlét útjában.",
-    integration: "8 hét, amiben a tréningen tanultakat gyakorlod, hogy a belső szabadság ne csak egy jó élmény legyen, hanem a hétköznapjaid része.",
+    training: "A figyelem legfinomabb rétegei. Megtanulod úgy megfigyelni a gondolataidat és az állapotaidat, hogy ne sodorjanak el – és meglátod, mi áll a tiszta jelenlét útjában.",
+    integration: "8 hét, amely alatt a tréningen tanultakat gyakorlod, hogy a belső szabadság ne csak egy jó élmény legyen, hanem a hétköznapjaid része.",
   },
 ] as const;
 
@@ -69,6 +70,7 @@ export const TIERS = [
     priceUsd: 27,
     items: [
       "Az első szakasz azonnal: a Jelenlét tréning és integrációs program",
+      "A 2. és a 3. szakasz közösségi aktivitással díj nélkül nyílik meg",
       "A közösség: beszámolók, kérdések, tapasztalatcsere",
       "Heti élő közös gyakorlás online",
       "Átmozgató ászana-gyakorlatok videótára: a reggeli és esti rutinom, valamint 10, 15 és 30 perces gyakorlások",
@@ -82,9 +84,9 @@ export const TIERS = [
     priceUsd: 89,
     items: [
       "Minden, ami a társasági tagságban benne van",
-      "Havonta 1 konzultációs nap: 55 perces egyéni konzultációra foglalhatsz időpontot",
+      "Havonta egy konzultációs nap: 55 perces egyéni konzultációra foglalhatsz időpontot",
       "Élő részvétel a havi kérdezz-felelek alkalmon, kérdezési lehetőséggel",
-      "A 2. és a 3. szakaszt egyenként $49-ért oldhatod fel",
+      "Ha nem szeretnél várni, a 2. és a 3. szakaszt egyenként $49-ért azonnal megnyithatod",
     ],
   },
 ] as const;

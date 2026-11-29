@@ -10,7 +10,7 @@ import { formatHuf } from "@/lib/site";
 export const metadata = {
   title: "Sādhana Társaság · Kardos Bálint",
   description:
-    "Havidíjas online közösség a nyugalomért nyomás alatt: három szakasz – jelenlét, tudatosság, szabadság –, tréningekkel, integrációs programokkal és élő gyakorlással.",
+    "Havidíjas online közösség azoknak, akik nyomás alatt is nyugodtak szeretnének maradni: három szakasz – jelenlét, tudatosság, szabadság – tréningekkel, integrációs programokkal és élő gyakorlással.",
 };
 
 // A fő ígéret (2026. november 28-án jóváhagyott szöveg).
@@ -30,12 +30,12 @@ const SITUATIONS = [
 
 const FAQ = [
   {
-    q: "Mennyi időt kér naponta?",
+    q: "Mennyi időt igényel?",
     a: "Napi rövid gyakorlással indulsz, amelyet fokozatosan mélyítünk. Úgy építettem fel, hogy egy zsúfolt hétbe is beleférjen.",
   },
   {
     q: "Hogyan nyílik meg a következő szakasz?",
-    a: `Belépéskor a Jelenlét – a tréning és az integrációs program – azonnal elérhető. A Tudatosságot és a Szabadságot kétféleképpen nyithatod meg: szakaszonként egyszeri ${formatUsd(UNLOCK.priceUsd)} díjjal (a Belső Kör tagjainak ${formatUsd(innerCircleUnlockUsd())}), vagy automatikusan, közösségi aktivitással. Ha rendszeresen részt veszel a közösségben, mire a tananyagban odaérsz, az aktivitásod jellemzően már elég lesz ahhoz, hogy a következő szakasz külön díj nélkül megnyíljon.`,
+    a: `Belépéskor a Jelenlét – a tréning és az integrációs program – azonnal elérhető. A Tudatosság és a Szabadság is díj nélkül nyílik meg, a közösségi aktivitásod alapján, automatikusan. Ha rendszeresen részt veszel a közösségben, mire a tananyagban odaérsz, az aktivitásod jellemzően már elég lesz hozzá. Fizetni csak akkor kell, ha nem szeretnél addig várni: ilyenkor egy szakasz egyszeri ${formatUsd(UNLOCK.priceUsd)} díjjal azonnal megnyitható (a Belső Kör tagjainak ${formatUsd(innerCircleUnlockUsd())}).`,
   },
   {
     q: "Mit jelent a közösségi aktivitás?",
@@ -43,7 +43,7 @@ const FAQ = [
   },
   {
     q: "Mi a különbség a két tagsági szint között?",
-    a: "A társasági tagságban benne van az első szakasz, a közösség, a heti élő gyakorlás, az ászana-videótár, a recepttár és a havi kérdezz-felelek felvétele. A Belső Körben ezen felül havonta 1 konzultációs napon 55 perces egyéni konzultációra foglalhatsz időpontot, élőben részt vehetsz a kérdezz-felelek alkalmon, és kérdezhetsz is, a további szakaszokat pedig egyenként $49-ért oldhatod fel.",
+    a: "A társasági tagságban benne van az első szakasz, a közösség, a heti élő gyakorlás, az ászana-videótár, a recepttár és a havi kérdezz-felelek felvétele. A Belső Körben ezen felül havonta egy konzultációs napon 55 perces egyéni konzultációra foglalhatsz időpontot, és élőben részt vehetsz a kérdezz-felelek alkalmon, ahol kérdezhetsz is. Ha pedig nem szeretnél a közösségi aktivitásra várni, a további szakaszokat egyenként $49-ért azonnal megnyithatod.",
   },
   {
     q: "Miért dollárban fizetek?",
@@ -122,7 +122,7 @@ export default function HomePage() {
             lenne rá szükség.
           </p>
           <p className="text-ink">
-            A jó hír, hogy amit megtanult, azt át is tudja tanulni. Ehhez két dolog kell: rendszeres gyakorlás, és egy
+            A jó hír, hogy amit megtanult, azt át is tudja tanulni. Ehhez két dolog kell: rendszeres gyakorlás és egy
             közösség, amelyben nem egyedül haladsz.
           </p>
         </div>
@@ -136,7 +136,7 @@ export default function HomePage() {
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">
           Mindegyik szakasznak két része van. A <strong className="font-normal text-forest">tréning</strong> adja a
           tudást: rövid videók arról, mi zajlik benned, és mit tudsz tenni érte. Az{" "}
-          <strong className="font-normal text-forest">integrációs program</strong> pedig beépíti mindezt a
+          <strong className="font-normal text-forest">integrációs program</strong> pedig segít mindezt beépíteni a
           hétköznapjaidba – 8 hét napi gyakorlással és heti beszámolóval. A 9. hét a lezárás.
         </p>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -155,22 +155,23 @@ export default function HomePage() {
         </div>
         <p className="mt-8 max-w-3xl text-ink-soft">
           A sorrend mindig ugyanaz: előbb a tréning, aztán az integrációs program, és csak utána jön a következő szakasz.
-          A közösségben pedig tapasztalatot osztunk, nem tanácsot.
+          A közösségben pedig a tapasztalatainkat osztjuk meg egymással, nem tanácsokat.
         </p>
         <div className="mt-8 grid max-w-3xl gap-5 sm:grid-cols-2">
-          <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
-            <p className="font-serif text-lg text-forest">Feloldás egyszeri díjjal</p>
+          <div className="rounded-lg border border-gold/40 bg-paper-deep/70 px-5 py-4">
+            <p className="font-serif text-lg text-forest">Díj nélkül, közösségi aktivitással</p>
             <p className="mt-1 text-[15px] text-ink-soft">
-              A Tudatosság és a Szabadság egyenként {formatUsd(UNLOCK.priceUsd)} (kb.{" "}
-              {formatHuf(approxHuf(UNLOCK.priceUsd))}). A Belső Kör tagjainak {formatUsd(innerCircleUnlockUsd())} (kb.{" "}
-              {formatHuf(approxHuf(innerCircleUnlockUsd()))}).
+              A Tudatosság és a Szabadság is díj nélkül nyílik meg. Ha rendszeresen részt veszel a közösségben, mire a
+              tananyagban odaérsz, az aktivitásod jellemzően már elég lesz ahhoz, hogy a következő szakasz automatikusan
+              megnyíljon.
             </p>
           </div>
           <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
-            <p className="font-serif text-lg text-forest">Feloldás közösségi aktivitással</p>
+            <p className="font-serif text-lg text-forest">Ha nem szeretnél várni</p>
             <p className="mt-1 text-[15px] text-ink-soft">
-              Ha rendszeresen részt veszel a közösségben, mire a tananyagban odaérsz, az aktivitásod jellemzően már elég
-              lesz ahhoz, hogy a következő szakasz külön díj nélkül, automatikusan megnyíljon.
+              A szakaszt egyszeri díjjal azonnal megnyithatod: egyenként {formatUsd(UNLOCK.priceUsd)} (kb.{" "}
+              {formatHuf(approxHuf(UNLOCK.priceUsd))}), a Belső Kör tagjainak {formatUsd(innerCircleUnlockUsd())} (kb.{" "}
+              {formatHuf(approxHuf(innerCircleUnlockUsd()))}). Ez nem kötelező – csak gyorsítás.
             </p>
           </div>
         </div>
@@ -219,8 +220,8 @@ export default function HomePage() {
         </div>
         <p className="mt-6 max-w-3xl text-sm text-ink-soft">
           A Skoolon dollárban fizetsz; a forintösszeg tájékoztató jellegű, a pontos összeg az árfolyamtól függ. 7 napig
-          díjmentesen kipróbálhatod, utána havonta megújul, és bármikor lemondható. A 2. és a 3. szakasz külön nyílik meg:
-          egyszeri díjjal vagy közösségi aktivitással.
+          díjmentesen kipróbálhatod, utána havonta megújul, és bármikor lemondható. A 2. és a 3. szakasz közösségi
+          aktivitással díj nélkül nyílik meg; egyszeri díjjal csak akkor fizetsz, ha nem szeretnél addig várni.
         </p>
         <JoinButton className="mt-8" />
       </section>
@@ -236,15 +237,15 @@ export default function HomePage() {
             tudod, mit miért csinálsz.
           </p>
           <p>
-            <strong className="font-normal text-forest">Miért Sādhana?</strong> A szádhana szanszkrit szó, azt jelenti:
-            rendszeres, elkötelezett gyakorlás. Mert a nyugalom nem egy egyszeri nagy élmény. Napról napra épül, apró
-            lépésekből. Ebben segít a közösség.
+            <strong className="font-normal text-forest">Miért Sādhana?</strong> A szádhana szanszkrit szó, jelentése:
+            rendszeres, elkötelezett gyakorlás. A nyugalom ugyanis nem egyszeri nagy élmény, hanem napról napra, apró
+            lépésekből épül. Ebben segít a közösség.
           </p>
         </div>
         <div className="mt-8 rounded-lg bg-paper-deep/70 px-5 py-4">
           <p className="font-serif text-lg text-forest">Amit a kutatás mutat</p>
           <p className="mt-1 text-[15px] text-ink-soft">
-            Egy 2023-as Stanford-vizsgálatban a legjobban teljesítő légzőgyakorlat napi 5 percben, 1 hónapon át végezve
+            Egy 2023-as Stanford-vizsgálatban a legjobban teljesítő légzőgyakorlat napi 5 percben, egy hónapon át végezve
             mérhetően javította a résztvevők hangulatát, és csökkentette a nyugalmi légzésszámukat. Nem csodaszer, de jól
             mutatja: néhány perc rendszeres gyakorlás is számít.
           </p>
@@ -267,12 +268,12 @@ export default function HomePage() {
           <p className="text-xs uppercase tracking-[0.18em] text-gold">Aki vezeti</p>
           <h2 className="mt-3 font-serif text-2xl leading-snug text-forest sm:text-3xl">A nevem Kardos Bálint.</h2>
           <p className="mt-4 font-serif text-xl leading-relaxed text-ink">
-            Jógaoktató és holisztikus életmód-tanácsadó vagyok. Fő témám a légzésszabályozáson és a meditáción keresztüli
-            idegrendszer-fejlesztés.
+            Jógaoktató és holisztikus életmód-tanácsadó vagyok. Fő témám az idegrendszer fejlesztése légzésszabályozással
+            és meditációval.
           </p>
           <p className="mt-5 text-ink-soft">
             Évekig dolgoztam nagy nyomás alatt – a gyári műszakoktól a szabadúszó online marketingmenedzseri munkáig.
-            Csapatokat vezettem, határidők és megtérülési számok között, és a kiégést is megtapasztaltam. Közben 12 éves korom óta
+            Csapatokat vezettem határidők és megtérülési mutatók szorításában, és a kiégést is megtapasztaltam. Közben 12 éves korom óta
             meditálok. Ami gyerekként ösztönös menekülőút volt, abból mára tudatos, tudományosan megalapozott eszköztár
             lett.
           </p>
@@ -316,8 +317,8 @@ export default function HomePage() {
           Gyakoroljunk együtt.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
-          Nem a nagy áttörésekben dől el. Hanem az apró, napi lépésekben – a nyugodtabb reggelekben, a tisztább
-          döntésekben, a jobb alvásban. Ezeken dolgozunk együtt, nap mint nap.
+          A változás nem a nagy áttörésekben dől el, hanem az apró, napi lépésekben – a nyugodtabb reggelekben, a
+          tisztább döntésekben, a jobb alvásban. Ezeken dolgozunk együtt, nap mint nap.
         </p>
         <div className="mt-8 flex justify-center">
           <JoinButton />

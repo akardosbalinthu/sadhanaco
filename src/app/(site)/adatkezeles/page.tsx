@@ -32,7 +32,7 @@ const sections: LegalSection[] = [
     title: "Alapelveink",
     body: (
       <ul>
-        <li>Csak azt az adatot kérjük el, ami a szolgáltatáshoz tényleg kell.</li>
+        <li>Csak azt az adatot kérjük el, amelyre a szolgáltatáshoz valóban szükség van.</li>
         <li>Nem adunk el és nem adunk át adatot reklámcélra; a weboldalon nincs hirdetési vagy követő süti.</li>
         <li>Bankkártyaadatot nem látunk és nem tárolunk; ezt a fizetési szolgáltató kezeli.</li>
       </ul>
@@ -83,11 +83,17 @@ const sections: LegalSection[] = [
   {
     title: "Nyílt Meditációs Estek",
     body: (
-      <ul>
-        <Row what="Név, e-mail-cím, foglalás, jelenlét" why="a helyfoglalás és a részvétel szervezése" basis="szerződés teljesítése" until="az esemény után 1 év" />
-        <Row what="Telefonszám" why="kapcsolattartás az eseménnyel kapcsolatban (pl. változás, elérhetőség a helyszínen)" basis="szerződés teljesítése" until="az esemény után 30 nap, utána automatikusan töröljük" />
-        <Row what="Biztonsági (egészségi) megjegyzés – amit a jelentkezéskor megadsz egészségi állapotról, sérülésről, várandósságról vagy érzékenységről" why="hogy a gyakorlást biztonságosan, rád figyelve vezethessük" basis="kifejezett hozzájárulásod (GDPR 9. cikk (2) a)); a hozzájárulás a jelentkezéskor, időbélyeggel rögzül, és bármikor visszavonható" until="az esemény után 30 nap, utána automatikusan töröljük; csak a szervező látja" />
-      </ul>
+      <>
+        <p id="nyilt-est" className="scroll-mt-24">
+          A Nyílt Estekre a weboldal űrlapján lehet jelentkezni. A válaszokat egy Google-űrlapba (Google Forms) és a hozzá
+          tartozó táblázatba továbbítjuk; a weboldal adatbázisa ezeket nem tárolja.
+        </p>
+        <ul>
+          <Row what="Teljes név, e-mail-cím, a regisztrált létszám (1 vagy 2 fő) és a kísérő neve, a részvételi szándék megerősítése" why="a helyfoglalás és a részvétel szervezése, a visszaigazolás és az esemény előtti tájékoztatás" basis="szerződés teljesítése (GDPR 6. cikk (1) b))" until="az esemény után legfeljebb 1 évig, utána töröljük" />
+          <Row what="Telefonszám (nem kötelező)" why="gyors kapcsolatfelvétel, ha az utolsó pillanatban változás történik" basis="szerződés teljesítése" until="az esemény után 30 napon belül töröljük" />
+          <Row what="Az egészségi állapotodra vonatkozó válaszod (meglévő egészségügyi állapot, krónikus betegség, friss sérülés)" why="hogy a gyakorlást biztonságosan, rád figyelve vezethessük" basis="kifejezett hozzájárulásod (GDPR 9. cikk (2) a)), amelyet a jelentkezéskor adsz meg, és bármikor visszavonhatsz egy e-maillel" until="az esemény után 30 napon belül töröljük; csak a szervező látja" />
+        </ul>
+      </>
     ),
   },
   {
@@ -129,7 +135,7 @@ const sections: LegalSection[] = [
           <li><strong>Stripe Payments Europe Ltd.</strong> (a korábbi szolgáltatások bankkártyás fizetése, Írország)</li>
           <li><strong>Resend</strong> (tranzakciós e-mailek, USA – EU–USA adatvédelmi keretrendszer)</li>
           <li><strong>BunnyWay d.o.o. (bunny.net)</strong> (hang- és videóanyagok, Szlovénia)</li>
-          <li><strong>Google Ireland Ltd.</strong> (Google Meet – élő online alkalmak és konzultációk, Írország)</li>
+          <li><strong>Google Ireland Ltd.</strong> (Google Meet – élő online alkalmak és konzultációk; Google Forms és Táblázatok – a Nyílt Est jelentkezések, Írország)</li>
           <li><strong>Zoho</strong> (levelezés)</li>
           <li><strong>Billingo</strong> (a korábbi szolgáltatások számlázása)</li>
         </ul>

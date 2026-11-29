@@ -12,7 +12,7 @@ A fő termék a **Sādhana Társaság**: havidíjas online közösség a **Skool
   - **Társasági tagság**, 27 USD/hó (kb. 9 000 Ft): az 1. szakasz (Jelenlét), közösség, heti élő gyakorlás, a havi kérdezz-felelek felvételei.
   - **Belső Kör**, 89 USD/hó (kb. 29 500 Ft): minden + havi egy konzultációs nap (55 perces egyéni konzultációk foglalhatók) + élő részvétel és kérdezés a havi kérdezz-felelek alkalmon + kedvezményes feloldás (49 USD szakaszonként).
   - **Mindkét szinten:** heti élő közös gyakorlás, átmozgató ászana-gyakorlatok videótára (Bálint reggeli és esti rutinja + 10, 15 és 30 perces átmozgató gyakorlások), egészséges recepttár.
-  - **Feloldás:** a 2. és a 3. szakasz egyenként 99 USD egyszeri díjjal (a Belső Körnek is meg kell vennie, kedvezményes áron: 49 USD), vagy automatikusan Skool-szinttel (javaslat: Tudatosság a 4., Szabadság az 5. szintnél).
+  - **Feloldás (alapelv: díj nélkül is megnyílik, 2026. november 30.):** a 2. és a 3. szakasz közösségi aktivitással díj nélkül nyílik; egyszeri díj csak gyorsításként, ha a tag nem akar várni: egyenként 99 USD egyszeri díjjal (a Belső Körnek is meg kell vennie, kedvezményes áron: 49 USD), vagy automatikusan Skool-szinttel (javaslat: Tudatosság a 4., Szabadság az 5. szintnél).
 - **Az ár nyilvános.** 7 napos próbaidővel lehet csatlakozni; havonta megújul, bármikor lemondható. A díjfizetést és a számlázást a Skool intézi (Bálint döntése, 2026. november 29.).
 - **Fő cím marad:** „Vedd újra a kezedbe az életed irányítását. Az út az idegrendszered fejlesztésén át vezet.” Jelmondat: Jelenlét – Tudatosság – Szabadság. A „szádhana” jelentése: rendszeres, elkötelezett gyakorlás.
 - **Csatlakozás:** a „Csatlakozom” gomb a Skool-közösségre visz (`NEXT_PUBLIC_SKOOL_URL`); amíg nincs beállítva, értesítéskérő e-mail. Konfiguráció: `src/lib/community.ts`.
@@ -123,7 +123,7 @@ Havonta egy este Budapesten, legfeljebb 15 emberrel. Közös gyakorlás és szem
 ## 9. Bemutatkozás
 
 **Változatlan, szó szerint:**
-A nevem Kardos Bálint. Jógaoktató és holisztikus életmód-tanácsadó vagyok. Fő témám a légzésszabályozáson és a meditáción keresztüli idegrendszer-fejlesztés. (Titulus 2026. november 29-től.) (A „Babócsán, egy somogyi faluban nőttem fel.” mondat 2026. november 27-től nem része a bemutatkozásnak; a szülőfalu a Rólam oldal történetében szerepel.)
+A nevem Kardos Bálint. Jógaoktató és holisztikus életmód-tanácsadó vagyok. Fő témám az idegrendszer fejlesztése légzésszabályozással és meditációval. (Titulus 2026. november 29-től.) (A „Babócsán, egy somogyi faluban nőttem fel.” mondat 2026. november 27-től nem része a bemutatkozásnak; a szülőfalu a Rólam oldal történetében szerepel.)
 
 **A második bekezdésre javaslat, jóváhagyásra vár:**
 A jóga ősi gyakorlatait az életmód-orvostan keretrendszerével ötvözöm, hogy a meditáció ne csak a párnán, hanem a hétköznapokban is működjön: abban, ahogyan alszol, eszel, mozogsz, és ahogyan a többiekhez fordulsz.
