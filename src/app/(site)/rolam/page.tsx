@@ -275,8 +275,8 @@ export default function AboutPage() {
       <section data-reveal>
         <SectionTitle eyebrow="Ahol minden összeér" title="Az Upāya Társaság összeköti a múltamat a jelenemmel." />
         <p className="mt-4 max-w-2xl text-ink-soft">
-          Komoly témáról szól, tudományosan megalapozott eszközökkel, de nem veszi magát túl komolyan. Nem orvosi
-          kezelés, és nem vallás. Egy út, amelyen együtt haladunk. És benne van minden, ami fontos nekem:
+          Komoly téma, tudományos alapokon, mégis könnyed hangon. Nem orvosi kezelés és nem vallás: egy közös út,
+          amelyben összeér minden, ami fontos nekem:
         </p>
         <ul className="mt-10 grid gap-x-10 gap-y-6 md:grid-cols-2">
           {CONVERGE.map(({ from, to }) => (

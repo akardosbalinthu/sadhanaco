@@ -20,7 +20,11 @@ export function SiteHeader() {
         <Link href="/" className="font-serif text-lg text-forest">
           {SITE.name}
         </Link>
-        <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-soft">
+        {/* Mobilon a témaváltó a név mellett áll, hogy a menü egy sorban elférjen. */}
+        <div className="sm:hidden">
+          <ThemeToggle />
+        </div>
+        <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-soft sm:gap-x-5">
           {nav.map((item) => (
             <Link key={item.href} href={item.href} className={navLink}>
               {item.label}
@@ -42,7 +46,9 @@ export function SiteHeader() {
               <span style={{ color: "#C85640" }}>l</span>
             </span>
           </a>
-          <ThemeToggle />
+          <div className="hidden sm:block">
+            <ThemeToggle />
+          </div>
         </nav>
       </div>
     </header>
