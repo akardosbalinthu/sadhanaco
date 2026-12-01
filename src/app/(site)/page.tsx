@@ -119,8 +119,17 @@ export default function HomePage() {
             plafont bámulod, reggel kimerülten kelsz, és egyre rövidebb a türelmed. Ilyenkor a tested túl régóta működik
             riadóállapotban.
           </p>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
-            A jó hír, hogy van megoldás. Jógaoktatóként a jóga több ezer éves légző- és meditációs
+          <JoinButton className="mt-8" />
+        </div>
+        <Portrait priority className="max-w-[12rem] sm:max-w-[13rem] lg:max-w-[15rem]" sizes="(min-width: 1024px) 240px, 208px" />
+      </section>
+
+      {/* A megoldás */}
+      <section data-reveal className="pb-20">
+        <div className="max-w-3xl">
+          <h2 className="text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">A jó hír, hogy van megoldás.</h2>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
+            Jógaoktatóként a jóga több ezer éves légző- és meditációs
             gyakorlatait tanítom. Életmódorvoslás-alapú életmód-tanácsadóként a modern kutatások felől is megmutatom, mit
             tesznek ezek a testeddel, és hogyan épülnek be egy egészséges, kiteljesedett életbe. Így gyakorlás közben
             azt is érted, mi történik, és az életminőséged is javul.
@@ -139,13 +148,12 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 max-w-xl leading-relaxed text-ink-soft">
+          <p className="mt-8 max-w-2xl leading-relaxed text-ink-soft">
             Havidíjas online közösség a Skoolon: napi légzőgyakorlás és meditáció, tréningek, integrációs programok, heti
             élő közös gyakorlás. És emberek, akik ugyanezen az úton járnak.
           </p>
           <JoinButton className="mt-8" />
         </div>
-        <Portrait priority className="max-w-[18rem] sm:max-w-xs lg:max-w-sm" sizes="(min-width: 1024px) 384px, 288px" />
       </section>
 
       {/* Rövid szakmai bemutatkozás */}
