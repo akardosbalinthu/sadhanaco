@@ -9,7 +9,7 @@ import { resolvedSiteUrl } from "@/lib/site";
 
 const TITLE = "Kardos Bálint · Sādhana Társaság";
 const DESCRIPTION =
-  "Vedd újra a kezedbe az életed irányítását. Havidíjas online közösség: jelenlét, tudatosság, szabadság – tréningekkel, integrációs programokkal és élő gyakorlással.";
+  "Ősi légző- és meditációs gyakorlatok, az életmódorvoslás szemével. Havidíjas online közösség három szakasszal (jelenlét, tudatosság, szabadság), tréningekkel, integrációs programokkal és élő közös gyakorlással.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(resolvedSiteUrl()),
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "hu_HU",
     siteName: "Kardos Bálint",
-    title: "Vedd újra a kezedbe az életed irányítását.",
+    title: "Ősi jógikus gyakorlatok modern tudományos alapon · Sādhana Társaság",
     description: DESCRIPTION,
   },
   twitter: { card: "summary_large_image" },

@@ -8,7 +8,7 @@ import { EveningLamp } from "@/components/illustrations";
 
 const FLOW = [
   { title: "Megérkezel", text: "Leülsz, és leteszed a napot. Nem kell bemutatkoznod, és semmit nem kell tudnod előre." },
-  { title: "Megérted, mi történik", text: "Néhány percben elmondom, mi zajlik a testedben stressz alatt – és miért éppen a légzés a kulcs a megnyugváshoz." },
+  { title: "Megérted, mi történik", text: "Néhány percben elmondom, mi zajlik a testedben stressz alatt, és miért éppen a légzés a kulcs a megnyugváshoz." },
   { title: "Együtt gyakorlunk", text: "Vezetett légzés, figyelem, testérzékelés. Lépésről lépésre, a saját tempódban. Közben megérzed, milyen az, amikor az idegrendszered visszavált nyugalomba." },
   { title: "Csendben zárunk", text: "A végén egy kis csend. Aki szeretné, elmondhatja, mit tapasztalt, vagy kérdezhet." },
 ];
@@ -58,7 +58,7 @@ export default async function OpenEveningsPage() {
           {error && <p className="text-ink-soft">Az alkalmak listája most nem érhető el. Kérlek, nézz vissza egy kicsit később.</p>}
           {!error && (events ?? []).length === 0 && (
             <GildedCard className="text-ink-soft">
-              Most nincs meghirdetett alkalom. Az új időpontok itt jelennek meg – érdemes hamarosan visszanézni.
+              Most nincs meghirdetett alkalom. Az új időpontok itt jelennek meg, érdemes hamarosan visszanézni.
             </GildedCard>
           )}
           {(events ?? []).map((e) => {
@@ -67,7 +67,7 @@ export default async function OpenEveningsPage() {
                 <div>
                   <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">
                     {formatEventDate(e.starts_at)} · {formatTime(e.starts_at)}
-                    {e.ends_at ? `–${formatTime(e.ends_at)}` : ""}
+                    {e.ends_at ? ` és ${formatTime(e.ends_at)} között` : ""}
                   </p>
                   <h3 className="mt-2 font-serif text-2xl text-forest">{e.title}</h3>
                   <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-ink-soft">
@@ -130,11 +130,11 @@ export default async function OpenEveningsPage() {
       <section data-reveal className="text-center">
         <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha jólesett az este</p>
         <h2 className="mx-auto mt-4 max-w-2xl text-balance font-serif text-3xl leading-snug text-forest">
-          Vidd haza a nyugalmat – és tartsd is meg.
+          Vidd haza a nyugalmat, és tartsd is meg.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
           Egy este jó kezdet. De a nyugalom a hétköznapokban dől el. A Sādhana Társaságban hétről hétre együtt gyakorlunk
-          online – tréningekkel, integrációs programokkal és élő közös alkalmakkal.
+          online, tréningekkel, integrációs programokkal és élő közös alkalmakkal.
         </p>
         <div className="mt-8 flex justify-center">
           <SkoolCta variant="secondary" />

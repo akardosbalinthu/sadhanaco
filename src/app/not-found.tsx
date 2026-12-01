@@ -13,7 +13,7 @@ export default function NotFound() {
       <SiteHeader />
       <main className="mx-auto max-w-5xl px-6 py-24">
         <PageHeader eyebrow="404" title="Ez az oldal nem található.">
-          <p>Lehet, hogy elírás van a címben, vagy ez az oldal már nem létezik. Semmi baj – innen is könnyen továbbmehetsz.</p>
+          <p>Lehet, hogy elírás van a címben, vagy ez az oldal már nem létezik. Semmi baj, innen is könnyen továbbmehetsz.</p>
         </PageHeader>
         <div className="mt-10 flex flex-wrap gap-3">
           <a href={`${site}/`} className={buttonPrimary}>

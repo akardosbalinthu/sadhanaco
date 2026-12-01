@@ -56,7 +56,7 @@ const sections: LegalSection[] = [
         légzőszervi betegség, epilepszia, várandósság, mozgásszervi sérülés, pánikbetegség, trauma), a gyakorlás
         megkezdése előtt egyeztess orvosoddal vagy terapeutáddal. A légzőgyakorlatokat és a mozgásgyakorlatokat a saját
         határaid tiszteletben tartásával végezd; ha egy gyakorlat közben rosszul érzed magad, azonnal hagyd abba. A
-        közösség tagjai a saját tapasztalataikat osztják meg – ez sem szakmai tanács.
+        közösség tagjai a saját tapasztalataikat osztják meg, ez sem szakmai tanács.
       </p>
     ),
   },
@@ -184,7 +184,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           A szolgáltató a tagságot a 10. pontban írt közösségi szabályok súlyos vagy ismételt megsértése esetén
-          megszüntetheti. Ilyenkor – súlyos esetet kivéve – előbb figyelmeztetést küld. A megszüntetés napjától a
+          megszüntetheti. Ilyenkor, súlyos esetet kivéve, előbb figyelmeztetést küld. A megszüntetés napjától a
           további havidíj terhelése megszűnik.
         </p>
       </>
@@ -297,7 +297,7 @@ const sections: LegalSection[] = [
         A Társaság a Skool platformján működik; a platform elérhetőségéért és működéséért a Skool felel. A szolgáltató
         a platform vagy más külső szolgáltatók (fizetés, videóhívás) hibája miatti kiesésekért nem vállal felelősséget,
         de a tartós kiesésről tájékoztatja a tagokat. A gyakorlatok végzése a 3. pontban leírtak szerint saját
-        felelősségre történik. A szolgáltató felelőssége – a jogszabály által nem korlátozható esetek kivételével –
+        felelősségre történik. A szolgáltató felelőssége (a jogszabály által nem korlátozható esetek kivételével)
         legfeljebb az érintett szolgáltatásért az utolsó három hónapban kifizetett díj összegéig terjed.
       </p>
     ),
@@ -307,8 +307,8 @@ const sections: LegalSection[] = [
     body: (
       <p>
         Panaszodat a {SITE.email} címre küldheted; 30 napon belül írásban válaszolunk. Ha a panasz rendezése nem sikerül,
-        a lakóhelyed szerint illetékes békéltető testülethez fordulhatsz – a szolgáltató székhelye szerint a Budapesti
-        Békéltető Testülethez (1016 Budapest, Krisztina krt. 99. III. em. 310.; bekelteto.testulet@bkik.hu) –, illetve
+        a lakóhelyed szerint illetékes békéltető testülethez fordulhatsz (a szolgáltató székhelye szerint a Budapesti
+        Békéltető Testülethez: 1016 Budapest, Krisztina krt. 99. III. em. 310.; bekelteto.testulet@bkik.hu), illetve
         bírósághoz. A szerződésre a magyar jog irányadó; ez nem érinti a lakóhelyed szerinti ország kötelezően
         alkalmazandó fogyasztóvédelmi szabályait.
       </p>

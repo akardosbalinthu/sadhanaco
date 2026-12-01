@@ -12,7 +12,7 @@ import { formatHuf } from "@/lib/site";
 export const metadata = {
   title: "Sādhana Társaság · Kardos Bálint",
   description:
-    "Havidíjas online közösség azoknak, akik nyomás alatt is nyugodtak szeretnének maradni: három szakasz – jelenlét, tudatosság, szabadság – tréningekkel, integrációs programokkal és élő gyakorlással.",
+    "Ősi légző- és meditációs gyakorlatok, az életmódorvoslás szemével. Havidíjas online közösség három szakasszal (jelenlét, tudatosság, szabadság), tréningekkel, integrációs programokkal és élő közös gyakorlással.",
 };
 
 // A fő ígéret (2026. november 28-án jóváhagyott szöveg).
@@ -28,7 +28,7 @@ const PROMISES = [
   },
   {
     benefit: "este valóban ki tudj kapcsolni",
-    deeper: "így a szeretteiddel nemcsak egy térben vagy, hanem tényleg velük vagy.",
+    deeper: "így a szeretteiddel tényleg együtt vagy, fejben is.",
   },
   {
     benefit: "ritkábban reagálj túl",
@@ -74,11 +74,11 @@ const FAQ = [
   },
   {
     q: "Hogyan nyílik meg a következő szakasz?",
-    a: `Belépéskor a Jelenlét – a tréning és az integrációs program – azonnal elérhető. A Tudatosság és a Szabadság is díj nélkül nyílik meg, a közösségi aktivitásod alapján, automatikusan. Ha rendszeresen részt veszel a közösségben, mire a tananyagban odaérsz, az aktivitásod jellemzően már elég lesz hozzá. Fizetni csak akkor kell, ha nem szeretnél addig várni: ilyenkor egy szakasz egyszeri ${formatUsd(UNLOCK.priceUsd)} díjjal azonnal megnyitható (a Belső Kör tagjainak ${formatUsd(innerCircleUnlockUsd())}).`,
+    a: `Belépéskor a Jelenlét (a tréning és az integrációs program) azonnal elérhető. A Tudatosság és a Szabadság is díj nélkül nyílik meg, a közösségi aktivitásod alapján, automatikusan. Ha rendszeresen részt veszel a közösségben, mire a tananyagban odaérsz, az aktivitásod jellemzően már elég lesz hozzá. Fizetni csak akkor kell, ha nem szeretnél addig várni: ilyenkor egy szakasz egyszeri ${formatUsd(UNLOCK.priceUsd)} díjjal azonnal megnyitható (a Belső Kör tagjainak ${formatUsd(innerCircleUnlockUsd())}).`,
   },
   {
     q: "Mit jelent a közösségi aktivitás?",
-    a: "Azt, hogy aktívan részt veszel: megosztod, mi működött a héten és min akadtál el, kérdezel, hozzászólsz. Ha ez hasznos a többieknek, visszajelzést kapsz rá. Nem verseny – a részvétel számít.",
+    a: "Azt, hogy aktívan részt veszel: megosztod, mi működött a héten és min akadtál el, kérdezel, hozzászólsz. Ha ez hasznos a többieknek, visszajelzést kapsz rá. Nem verseny: a részvétel számít.",
   },
   {
     q: "Mi a különbség a két tagsági szint között?",
@@ -102,7 +102,7 @@ const FAQ = [
   },
   {
     q: "Terápia ez?",
-    a: "Nem. A Társaság életmód- és stresszkezelési közösség – nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt. Ha kezelés alatt állsz, a gyakorlást azzal együtt, kiegészítésként érdemes végezni.",
+    a: "Nem. A Társaság életmód- és stresszkezelési közösség, nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt. Ha kezelés alatt állsz, a gyakorlást azzal együtt, kiegészítésként érdemes végezni.",
   },
 ];
 
@@ -117,34 +117,40 @@ export default function HomePage() {
       <section className="grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <h1 className="text-balance font-serif text-4xl leading-tight text-forest sm:text-5xl">
-            Fáradt vagy, mégsem tudsz kikapcsolni?
+            Ősi jógikus gyakorlatok modern tudományos alapon.
           </h1>
           <p className="mt-5 max-w-xl font-serif text-2xl leading-snug text-ink">
-            Napközben bírod a nyomást. Aztán hajnali 3‑kor a plafont bámulod, reggel kimerülten kelsz, és egyre rövidebb a
-            türelmed – azokkal is, akiket a legjobban szeretsz.
+            Légző- és meditációs gyakorlatok a túlterhelt hétköznapokra. Úgy tanítom őket, hogy pontosan értsd, mi
+            történik közben a testedben.
           </p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink">
-            Kívülről minden rendben: döntesz, tárgyalsz, megoldod, amit kell. Belül viszont folyamatos a készenlét, és egy
-            fontos helyzetben hirtelen elönt a feszültség.
+            Mindenkiért helytállsz: a munkában, otthon, a családban. Napközben bírod a nyomást, aztán hajnali 3‑kor a
+            plafont bámulod, reggel kimerülten kelsz, és egyre rövidebb a türelmed. Ilyenkor a tested túl régóta működik
+            riadóállapotban.
           </p>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
-            Ilyenkor az idegrendszered túl régóta működik riadóállapotban. A jó hír, hogy van megoldás.
+            A jó hír, hogy van megoldás. Jógaoktatóként a jóga több ezer éves légző- és meditációs
+            gyakorlatait tanítom. Életmódorvoslás-alapú életmód-tanácsadóként a modern kutatások felől is megmutatom, mit
+            tesznek ezek a testeddel, és hogyan épülnek be egy egészséges, kiteljesedett életbe. Így gyakorlás közben
+            azt is érted, mi történik, és az életminőséged is javul.
           </p>
-          <p className="mt-8 font-serif text-xl text-ink">A Sādhana Társaságban lépésről lépésre eléred, hogy:</p>
+          <p className="mt-8 font-serif text-xl text-ink">
+            A Sādhana Társaságban napi légzőgyakorlással és meditációval lépésről lépésre eléred, hogy:
+          </p>
           <ul className="mt-4 space-y-3">
             {PROMISES.map((p) => (
               <li key={p.benefit} className="flex items-start gap-3 text-lg">
                 <Check className="mt-1.5 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden />
                 <span>
                   <span className="text-ink">{p.benefit}</span>
-                  <span className="text-ink-soft"> – {p.deeper}</span>
+                  <span className="text-ink-soft">, {p.deeper}</span>
                 </span>
               </li>
             ))}
           </ul>
           <p className="mt-8 max-w-xl leading-relaxed text-ink-soft">
-            Havidíjas online közösség a Skoolon – tréningekkel, integrációs programokkal, heti élő közös gyakorlással és
-            emberekkel, akik ugyanezen az úton járnak.
+            Havidíjas online közösség a Skoolon: napi légzőgyakorlás és meditáció, tréningek, integrációs programok, heti
+            élő közös gyakorlás. És emberek, akik ugyanezen az úton járnak.
           </p>
           <JoinButton className="mt-8" />
         </div>
@@ -166,13 +172,62 @@ export default function HomePage() {
         </div>
         <div className="space-y-4 self-end text-lg leading-relaxed text-ink-soft">
           <p>
-            Az idegrendszered azt teszi, amire a tartós nyomás megtanította: készenlétben marad – akkor is, amikor már nem
+            Az idegrendszered azt teszi, amire a tartós nyomás megtanította: készenlétben marad, akkor is, amikor már nem
             lenne rá szükség.
           </p>
           <p className="text-ink">
-            A jó hír, hogy amit megtanult, azt át is tudja tanulni. Ehhez két dolog kell: rendszeres gyakorlás és egy
-            közösség, amelyben nem egyedül haladsz.
+            Amit megtanult, azt át is tudja tanulni, és ennek a legközvetlenebb útja a légzés és a meditáció. Ehhez két
+            dolog kell: rendszeres gyakorlás és egy közösség, amelyben nem egyedül haladsz.
           </p>
+        </div>
+      </section>
+
+      {/* Ami megkülönböztet: Kelet és Nyugat */}
+      <section data-reveal className="mt-24">
+        <SectionTitle eyebrow="Ami megkülönböztet" title="Két irányból nézem ugyanazt" />
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">
+          A legtöbben vagy a jóga, vagy a tudomány felől közelítenek a légzéshez és a meditációhoz. Én mindkettő felől:
+          jógaoktatóként és életmódorvoslás-alapú életmód-tanácsadóként is.
+        </p>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <GildedCard ornate className="p-7">
+            <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">A jóga felől</p>
+            <h3 className="mt-3 font-serif text-2xl text-forest">Ősi, kipróbált gyakorlatok</h3>
+            <p className="mt-3 leading-relaxed text-ink-soft">
+              A légzés és a meditáció több ezer éves gyakorlatait Indiában, Rishikeshben tanultam (RYT-500). Egyszerű,
+              bárhol használható eszközök, amelyek generációk óta segítenek megnyugodni és összeszedetten jelen lenni.
+            </p>
+          </GildedCard>
+          <GildedCard className="p-7">
+            <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Az életmódorvoslás felől</p>
+            <h3 className="mt-3 font-serif text-2xl text-forest">Tudományos, holisztikus szemlélet</h3>
+            <p className="mt-3 leading-relaxed text-ink-soft">
+              Az életmódorvoslás hat pillére (a táplálkozás, a mozgás, az alvás, a stresszkezelés, a kapcsolatok és a
+              káros szerek kerülése) mentén segítek egészséges, kiteljesedett életet élni. Megmutatom, mi történik
+              gyakorlás közben a testedben, és hogyan erősíti a légzés és a meditáció a többi pillért.
+            </p>
+          </GildedCard>
+        </div>
+        <p className="mt-8 max-w-3xl font-serif text-xl leading-relaxed text-ink">
+          A kettő együtt adja a módszert: ősi gyakorlatok misztifikálás nélkül, tudományos magyarázattal. Nem kell hinned
+          semmiben: megérted, miért működik, és a saját testeden érzed.
+        </p>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
+            <p className="font-serif text-lg text-forest">Amit a kutatás mutat</p>
+            <p className="mt-1 text-[15px] text-ink-soft">
+              Egy 2023-as Stanford-vizsgálatban a legjobban teljesítő légzőgyakorlat napi 5 percben, egy hónapon át végezve
+              mérhetően javította a résztvevők hangulatát, és csökkentette a nyugalmi légzésszámukat. Nem csodaszer, de jól
+              mutatja: néhány perc rendszeres gyakorlás is számít.
+            </p>
+          </div>
+          <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
+            <p className="font-serif text-lg text-forest">Miért Sādhana?</p>
+            <p className="mt-1 text-[15px] text-ink-soft">
+              A szádhana szanszkrit szó, jelentése: rendszeres, elkötelezett gyakorlás. A nyugalom ugyanis nem egyszeri nagy
+              élmény, hanem napról napra, apró lépésekből épül. Ebben segít a közösség.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -196,7 +251,7 @@ export default function HomePage() {
           Mindegyik szakasznak két része van. A <strong className="font-normal text-forest">tréning</strong> adja a
           tudást: rövid videók arról, mi zajlik benned, és mit tudsz tenni érte. Az{" "}
           <strong className="font-normal text-forest">integrációs program</strong> pedig segít mindezt beépíteni a
-          hétköznapjaidba – 8 hét napi gyakorlással és heti beszámolóval. A 9. hét a lezárás.
+          hétköznapjaidba: 8 hét napi gyakorlással és heti beszámolóval. A 9. hét a lezárás.
         </p>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {STAGES.map((s, i) => (
@@ -230,7 +285,7 @@ export default function HomePage() {
             <p className="mt-1 text-[15px] text-ink-soft">
               A szakaszt egyszeri díjjal azonnal megnyithatod: egyenként {formatUsd(UNLOCK.priceUsd)} (kb.{" "}
               {formatHuf(approxHuf(UNLOCK.priceUsd))}), a Belső Kör tagjainak {formatUsd(innerCircleUnlockUsd())} (kb.{" "}
-              {formatHuf(approxHuf(innerCircleUnlockUsd()))}). Ez nem kötelező – csak gyorsítás.
+              {formatHuf(approxHuf(innerCircleUnlockUsd()))}). Ez nem kötelező, csak gyorsítás.
             </p>
           </div>
         </div>
@@ -302,32 +357,6 @@ export default function HomePage() {
 
       <CompassDivider className="my-20" />
 
-      {/* Az alap */}
-      <section data-reveal className="max-w-3xl">
-        <SectionTitle eyebrow="Az alap" title="Tudományos keret, ősi gyakorlatok" />
-        <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-soft">
-          <p>
-            Az alap az idegtudomány és az életmód-orvostan. Ezt egészíti ki a jóga több ezer éves, gyakorlati tudása. Mindig
-            tudod, mit miért csinálsz.
-          </p>
-          <p>
-            <strong className="font-normal text-forest">Miért Sādhana?</strong> A szádhana szanszkrit szó, jelentése:
-            rendszeres, elkötelezett gyakorlás. A nyugalom ugyanis nem egyszeri nagy élmény, hanem napról napra, apró
-            lépésekből épül. Ebben segít a közösség.
-          </p>
-        </div>
-        <div className="mt-8 rounded-lg bg-paper-deep/70 px-5 py-4">
-          <p className="font-serif text-lg text-forest">Amit a kutatás mutat</p>
-          <p className="mt-1 text-[15px] text-ink-soft">
-            Egy 2023-as Stanford-vizsgálatban a legjobban teljesítő légzőgyakorlat napi 5 percben, egy hónapon át végezve
-            mérhetően javította a résztvevők hangulatát, és csökkentette a nyugalmi légzésszámukat. Nem csodaszer, de jól
-            mutatja: néhány perc rendszeres gyakorlás is számít.
-          </p>
-        </div>
-      </section>
-
-      <CompassDivider className="my-20" />
-
       {/* Rólam */}
       <section data-reveal className="grid max-w-3xl items-start gap-8 sm:grid-cols-[auto_1fr]">
         <Image
@@ -342,11 +371,11 @@ export default function HomePage() {
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Aki vezeti</p>
           <h2 className="mt-3 font-serif text-2xl leading-snug text-forest sm:text-3xl">A nevem Kardos Bálint.</h2>
           <p className="mt-4 font-serif text-xl leading-relaxed text-ink">
-            Jógaoktató és holisztikus életmód-tanácsadó vagyok. Fő témám az idegrendszer fejlesztése légzésszabályozással
-            és meditációval.
+            Jógaoktató és holisztikus életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
+            és a modern életmódorvoslás szemével egyszerre.
           </p>
           <p className="mt-5 text-ink-soft">
-            Évekig dolgoztam nagy nyomás alatt – a gyári műszakoktól a szabadúszó online marketingmenedzseri munkáig.
+            Évekig dolgoztam nagy nyomás alatt, a gyári műszakoktól a szabadúszó online marketingmenedzseri munkáig.
             Csapatokat vezettem határidők és megtérülési mutatók szorításában, és a kiégést is megtapasztaltam. Közben 12 éves korom óta
             meditálok. Ami gyerekként ösztönös menekülőút volt, abból mára tudatos, tudományosan megalapozott eszköztár
             lett.
@@ -354,7 +383,7 @@ export default function HomePage() {
           <div className="mt-5 rounded-lg bg-paper-deep/70 px-5 py-4">
             <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Végzettségeim</p>
             <ul className="mt-2 space-y-1 text-[15px] text-ink-soft">
-              <li>Életmód-tanácsadó (Lifestyle Medicine Consultant, LifestylePro Academy)</li>
+              <li>Életmódorvoslás-alapú életmód-tanácsadó (LifestylePro Academy)</li>
               <li>Jógaoktató (RYT-500, Rudra YogPeeth Yoga Ashram, Rishikesh)</li>
             </ul>
           </div>
@@ -391,7 +420,7 @@ export default function HomePage() {
           Gyakoroljunk együtt.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
-          A változás nem a nagy áttörésekben dől el, hanem az apró, napi lépésekben – a nyugodtabb reggelekben, a
+          A változás nem a nagy áttörésekben dől el, hanem az apró, napi lépésekben: a nyugodtabb reggelekben, a
           tisztább döntésekben, a jobb alvásban. Ezeken dolgozunk együtt, nap mint nap.
         </p>
         <div className="mt-8 flex justify-center">

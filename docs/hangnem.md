@@ -3,6 +3,14 @@
 > 2026. november 30. Bálint saját írásai (közösségi posztjai) alapján. A weboldal és a levelek szövegeit
 > ehhez igazítjuk. A jogi szövegek (ÁSZF, Adatkezelés) kivételek: ott a pontosság az első.
 
+## Tiltólista (2026. december 1., Bálint döntése, kötelező)
+
+- **Gondolatjel és változatai** (–, —, a mondatban gondolatjelként használt -) **nem szerepelhet** a weboldal és
+  a levelek szövegében. Helyette vessző, kettőspont, zárójel vagy új mondat. Időtartam: „2016-tól 2018-ig”,
+  „18:00 és 20:00 között”. Elválasztójelként a középső pont (·) használható. A helyesírás szerinti kötőjel
+  (pl. életmód-tanácsadó, légző- és meditációs, 3-kor) marad.
+- **„Nemcsak X, hanem Y”** (és a „ne csak…, hanem” változat) **nem használható.**
+
 ## Ahogy Bálint ír
 
 - **Beszélgetés, nem prospektus.** Úgy ír, mintha egy barátjának mesélne: „Tudod…”, „Hallod…”, „Szóval…”.

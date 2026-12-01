@@ -12,7 +12,7 @@ export const metadata = {
 function Row({ what, why, basis, until }: { what: string; why: string; basis: string; until: string }) {
   return (
     <li>
-      <strong>{what}</strong> – {why}. <span className="text-ink-soft">Jogalap: {basis}. Időtartam: {until}.</span>
+      <strong>{what}</strong>: {why}. <span className="text-ink-soft">Jogalap: {basis}. Időtartam: {until}.</span>
     </li>
   );
 }
@@ -56,8 +56,8 @@ const sections: LegalSection[] = [
           <Row what="Az azonnali teljesítés kérésére és az elállási jog elvesztésének tudomásulvételére vonatkozó nyilatkozat és időpontja" why="annak igazolása, hogy a digitális tartalomhoz kifejezett kérésedre azonnal hozzáfértél" basis="jogi kötelezettség, illetve jogos érdek (6. cikk (1) c) és f))" until="5 év" />
         </ul>
         <p className="text-sm text-ink-soft">
-          A közösségben közzétett tartalmaidat a többi tag is látja. Kérlek, csak annyit ossz meg magadról – különösen az
-          egészségedről –, amennyit szívesen megosztasz egy zárt közösséggel.
+          A közösségben közzétett tartalmaidat a többi tag is látja. Kérlek, csak annyit ossz meg magadról (különösen az
+          egészségedről), amennyit szívesen megosztasz egy zárt közösséggel.
         </p>
       </>
     ),
@@ -66,7 +66,7 @@ const sections: LegalSection[] = [
     title: "Élő alkalmak, felvételek és konzultációk",
     body: (
       <ul>
-        <Row what="Az élő online alkalmakon (heti gyakorlás, kérdezz-felelek) a képed, hangod és a kérdéseid, ha a kamerád vagy a mikrofonod be van kapcsolva" why="a felvétel, amelyet a közösség tagjai visszanézhetnek" basis="jogos érdek (6. cikk (1) f)) – tiltakozhatsz, és a kamerád, mikrofonod kikapcsolásával a felvételen való szereplést elkerülheted; kérésedre a felvételből kivágjuk a részedet" until="a Társaság működése alatt, amíg a felvétel elérhető" />
+        <Row what="Az élő online alkalmakon (heti gyakorlás, kérdezz-felelek) a képed, hangod és a kérdéseid, ha a kamerád vagy a mikrofonod be van kapcsolva" why="a felvétel, amelyet a közösség tagjai visszanézhetnek" basis="jogos érdek (6. cikk (1) f)); tiltakozhatsz, és a kamerád, mikrofonod kikapcsolásával a felvételen való szereplést elkerülheted; kérésedre a felvételből kivágjuk a részedet" until="a Társaság működése alatt, amíg a felvétel elérhető" />
         <Row what="Belső Kör konzultáció: név, e-mail-cím, a lefoglalt időpont és amit a konzultáción megosztasz" why="a konzultáció megszervezése és lebonyolítása" basis="szerződés teljesítése; az egészségi adatok esetén kifejezett hozzájárulásod (9. cikk (2) a)), amely bármikor visszavonható" until="a konzultációt követő 1 év" />
       </ul>
     ),
@@ -129,18 +129,18 @@ const sections: LegalSection[] = [
       <>
         <p>A szolgáltatás működéséhez az alábbi partnerek szolgáltatásait használjuk; csak a feladatukhoz szükséges adatot kapják meg:</p>
         <ul>
-          <li><strong>Skool, Inc.</strong> (a közösségi platform és a díjfizetés, USA – önálló adatkezelőként is)</li>
+          <li><strong>Skool, Inc.</strong> (a közösségi platform és a díjfizetés, USA; önálló adatkezelőként is)</li>
           <li><strong>Supabase</strong> (adatbázis; a szerver az EU-ban, Írországban van)</li>
-          <li><strong>Vercel Inc.</strong> (tárhely és süti nélküli, összesített látogatottságmérés, USA – EU–USA adatvédelmi keretrendszer)</li>
+          <li><strong>Vercel Inc.</strong> (tárhely és süti nélküli, összesített látogatottságmérés, USA; az EU és az USA közötti adatvédelmi keretrendszer alapján)</li>
           <li><strong>Stripe Payments Europe Ltd.</strong> (a korábbi szolgáltatások bankkártyás fizetése, Írország)</li>
-          <li><strong>Resend</strong> (tranzakciós e-mailek, USA – EU–USA adatvédelmi keretrendszer)</li>
+          <li><strong>Resend</strong> (tranzakciós e-mailek, USA; az EU és az USA közötti adatvédelmi keretrendszer alapján)</li>
           <li><strong>BunnyWay d.o.o. (bunny.net)</strong> (hang- és videóanyagok, Szlovénia)</li>
-          <li><strong>Google Ireland Ltd.</strong> (Google Meet – élő online alkalmak és konzultációk; Google Forms és Táblázatok – a Nyílt Est jelentkezések, Írország)</li>
+          <li><strong>Google Ireland Ltd.</strong> (Google Meet: élő online alkalmak és konzultációk; Google Forms és Táblázatok: a Nyílt Est jelentkezések; Írország)</li>
           <li><strong>Zoho</strong> (levelezés)</li>
           <li><strong>Billingo</strong> (a korábbi szolgáltatások számlázása)</li>
         </ul>
         <p className="text-sm text-ink-soft">
-          Az Egyesült Államokba irányuló adattovábbítás az EU–USA adatvédelmi keretrendszer vagy az Európai Bizottság
+          Az Egyesült Államokba irányuló adattovábbítás az EU és az USA közötti adatvédelmi keretrendszer vagy az Európai Bizottság
           által elfogadott általános szerződési feltételek alapján történik.
         </p>
       </>
@@ -184,7 +184,7 @@ const sections: LegalSection[] = [
           Kérésedet a {SITE.email} címre küldd; legkésőbb egy hónapon belül válaszolunk. A Skool által önálló
           adatkezelőként kezelt adatokkal kapcsolatban a Skoolhoz is fordulhatsz. Ha úgy érzed, megsértettük a
           jogaidat, panaszt tehetsz a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (NAIH, 1055 Budapest, Falk
-          Miksa utca 9–11.; postacím: 1363 Budapest, Pf. 9.; ugyfelszolgalat@naih.hu; naih.hu), vagy bírósághoz
+          Miksa utca 9-11.; postacím: 1363 Budapest, Pf. 9.; ugyfelszolgalat@naih.hu; naih.hu), vagy bírósághoz
           fordulhatsz.
         </p>
       </>

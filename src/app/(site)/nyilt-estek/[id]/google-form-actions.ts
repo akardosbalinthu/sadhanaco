@@ -90,9 +90,9 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
   }
 
   const first = d.fullName.split(/\s+/).slice(-1)[0];
-  const when = `${formatEventDate(ev.starts_at)}, ${formatTime(ev.starts_at)}${ev.ends_at ? `–${formatTime(ev.ends_at)}` : ""}`;
+  const when = `${formatEventDate(ev.starts_at)}, ${formatTime(ev.starts_at)}${ev.ends_at ? ` és ${formatTime(ev.ends_at)} között` : ""}`;
   // A visszaigazolás nem feltétele a jelentkezésnek: ha nem megy ki, a jelentkezés attól még az űrlapban van.
-  await sendEmail(d.email, `Visszaigazolás – ${ev.title}`, [
+  await sendEmail(d.email, `Visszaigazolás: ${ev.title}`, [
     `Kedves ${first}!`,
     `Köszönöm a jelentkezésed${d.headcount === "2 fő" ? " (2 fő)" : ""}. Szeretettel várlak: ${ev.title}, ${when}${ev.is_online ? " (online)" : ev.location ? `, ${ev.location}` : ""}.`,
     "Az est adomány alapú: a részvétel díjmentes, a helyszínen belátásod szerint támogathatod.",

@@ -24,62 +24,62 @@ type Station = {
 
 const STATIONS: Station[] = [
   {
-    when: "1995–2005",
+    when: "1995-től 2005-ig",
     title: "Falun, szeretetben",
     Art: Sprout,
     paras: [
       "Egy dél-somogyi kisfaluban nőttem fel, és nagyon jó gyerekkorom volt. Másfél éves koromtól édesanyám egyedül nevelt. Anyagilag nem volt gondtalan az élet, de gyerekként ebből semmit sem éreztem: mindig volt mit ennem, mindig volt tiszta ruhám, tető a fejem fölött, és bárhová fordultam, hatalmas szeretet vett körül. Tízéves koromig én voltam a család szeme fénye, minden figyelem középpontja.",
-      "Kíváncsi, gyors észjárású gyerek voltam: hamar átláttam a helyzeteket, és már ugrottam is volna a következőre – tartósan lekötni a figyelmemet nem volt könnyű. Nagycsoportos óvodásként magamtól tanultam meg olvasni.",
+      "Kíváncsi, gyors észjárású gyerek voltam: hamar átláttam a helyzeteket, és már ugrottam is volna a következőre. Tartósan lekötni a figyelmemet nem volt könnyű. Nagycsoportos óvodásként magamtól tanultam meg olvasni.",
     ],
   },
   {
-    when: "2005–2006 · 10 évesen",
+    when: "2005-től 2006-ig · 10 évesen",
     title: "Menedék a fantáziavilágokban",
     Art: CrestMagusok,
     paras: [
       "Édesanyám később újraházasodott, és tízéves koromtól másfél éven belül megszületett a húgom és az öcsém (édesapám ágáról pedig van még egy húgom). Ma már nem hibáztatok érte senkit, de a világ közepéből hirtelen a legidősebb testvér lettem: egészen más szerep, más felelősséggel és jóval kevesebb figyelemmel, törődéssel.",
-      "Ekkor fordultam a fantáziavilágok felé. Nemcsak olvastam őket – éltem is bennük. A fejemben minden főszereplőhöz volt valamilyen viszonyom; én is a világ része voltam.",
-      "A Harry Potterrel kezdődött, aztán jött a Warcraft, a Gyűrűk Ura és a Magus, és onnan egyenes út vezetett a világok mélyére. Kamaszként a World of Warcraft online szerepjátékban éreztem először, hogy lehetek nagy, különleges és erős – szinte mindig mágussal játszottam.",
+      "Ekkor fordultam a fantáziavilágok felé. Olvastam őket, és éltem is bennük. A fejemben minden főszereplőhöz volt valamilyen viszonyom; én is a világ része voltam.",
+      "A Harry Potterrel kezdődött, aztán jött a Warcraft, a Gyűrűk Ura és a Magus, és onnan egyenes út vezetett a világok mélyére. Kamaszként a World of Warcraft online szerepjátékban éreztem először, hogy lehetek nagy, különleges és erős. Szinte mindig mágussal játszottam.",
     ],
   },
   {
     when: "2007 · 12 évesen",
     title: "Százig számolni, a légzésre figyelve",
     paras: [
-      "Két kisebbik testvérem tíz és tizenegy évvel fiatalabb nálam, és a korkülönbség miatt sokszor az őrületbe kergettek. Tizenkét évesen rájöttem valamire: ha ilyenkor bemegyek a szobámba, leülök az ágyra, becsukom a szemem, és csak a légzésemre figyelve elszámolok százig, utána megnyugszom – és sokkal kedvesebb tudok lenni velük.",
+      "Két kisebbik testvérem tíz és tizenegy évvel fiatalabb nálam, és a korkülönbség miatt sokszor az őrületbe kergettek. Tizenkét évesen rájöttem valamire: ha ilyenkor bemegyek a szobámba, leülök az ágyra, becsukom a szemem, és csak a légzésemre figyelve elszámolok százig, utána megnyugszom, és sokkal kedvesebb tudok lenni velük.",
       "Néhány évvel később kaptam a születésnapomra egy könyvet a buddhizmusról, és meglepve olvastam, hogy amit évek óta csinálok, annak neve van: meditáció. Legalábbis a legegyszerűbb, kezdő változata.",
     ],
   },
   {
-    when: "2010–2014 · 15 és 19 éves korom között",
+    when: "2010-től 2014-ig · 15 és 19 éves korom között",
     title: "Kukoricaföld, pénztár, éjszakai műszak",
     paras: [
       "Tizenöt évesen kezdtem dolgozni: három nyáron át a dél-somogyi kukoricaföldeken címereztem, tizennyolc évesen pedig a szomszéd város hipermarketében ültem a pénztárnál.",
-      "Az érettségi évében, mivel angolból már leérettségiztem, csütörtökönként nem volt első órám. Ilyenkor szerdán reggel hatkor keltem, iskola után egy barátom családja megetetett, este hétkor buszra ültem Kaposvárra, végigdolgoztam egy éjszakai műszakot egy műanyaggyárban, és reggel a második órára visszaértem az iskolába. Csütörtök délután, harmincnégy–harminchat óra ébrenlét után feküdtem le aludni.",
+      "Az érettségi évében, mivel angolból már leérettségiztem, csütörtökönként nem volt első órám. Ilyenkor szerdán reggel hatkor keltem, iskola után egy barátom családja megetetett, este hétkor buszra ültem Kaposvárra, végigdolgoztam egy éjszakai műszakot egy műanyaggyárban, és reggel a második órára visszaértem az iskolába. Csütörtök délután, nagyjából harmincöt óra ébrenlét után feküdtem le aludni.",
     ],
   },
   {
     when: "2015",
     title: "Budapest és a legfiatalabb kolléga",
     paras: [
-      "Felvettek egy budapesti egyetem gazdasági karára. Felköltöztem, és dolgoznom kellett, hogy fenntartsam magam: előbb egy gyorsétteremben, aztán gyakornokként egy rendezvényszervező cégnél, alig fél évvel a költözés után pedig egy nemzetközi telekommunikációs vállalat brit piacot támogató csapatában – a cég történetének legfiatalabb főállású munkatársaként.",
+      "Felvettek egy budapesti egyetem gazdasági karára. Felköltöztem, és dolgoznom kellett, hogy fenntartsam magam: előbb egy gyorsétteremben, aztán gyakornokként egy rendezvényszervező cégnél, alig fél évvel a költözés után pedig egy nemzetközi telekommunikációs vállalat brit piacot támogató csapatában, a cég történetének legfiatalabb főállású munkatársaként.",
     ],
   },
   {
-    when: "2016–2018 · 21 és 23 éves korom között",
+    when: "2016-tól 2018-ig · 21 és 23 éves korom között",
     title: "„Ez az élet?”",
     paras: [
       "A huszonegyedik születésnapom körül megfogalmazódott bennem egy kérdés: most akkor még kétszer annyi ideig, ahány éves vagyok, ezt kell csinálnom? Évente kétszer elmehetek egy rövid pihenésre, és ennyi? Szerettem volna azt hinni, hogy az élet ennél több.",
-      "Tanulni kezdtem – webfejlesztést, keresőoptimalizálást, közösségimédia-marketinget, projektmenedzsmentet –, pár év múlva pedig kiléptem, és szabadúszó online marketing- és projektmenedzserként dolgoztam tovább. Csapatokat vezettem izgalmas projekteken, és szinte bárhonnan dolgozhattam. Elértem az akkori álmomat.",
+      "Tanulni kezdtem: webfejlesztést, keresőoptimalizálást, közösségimédia-marketinget és projektmenedzsmentet. Pár év múlva pedig kiléptem, és szabadúszó online marketing- és projektmenedzserként dolgoztam tovább. Csapatokat vezettem izgalmas projekteken, és szinte bárhonnan dolgozhattam. Elértem az akkori álmomat.",
     ],
     photos: [{ src: "/images/rolam/eloadas.webp", alt: "Kardos Bálint előadást tart egy teremnyi hallgatóságnak", caption: "Előadás közben, a marketinges évek alatt", width: 1000, height: 1244 }],
   },
   {
-    when: "2016–2018",
+    when: "2016-tól 2018-ig",
     title: "„Szeretlek, apa”",
     paras: [
-      "Édesapámat huszonegy évesen ismertem meg. Kisgyerekkoromban elhagyott, és két évtizedig nem is keresett – ezért az elején sok dühvel fordultam felé. Az első találkozásunkkor az egyik első mondatom az volt: „Remélem, tudod, hogy soha nem foglak apámnak hívni.”",
-      "Aztán a kitartó felelősségvállalása, és ahogyan a tetteivel próbálta helyrehozni a hibáit, meggyőzött. Jóban lettünk – igazi apa–fia kapcsolatunk lett. Alig másfél évvel később egyszer munkából hazafelé azzal hívtam fel: „Szeretlek, apa.” Három hónappal később már nem élt – gyomorrákban és annak szövődményeiben hunyt el.",
+      "Édesapámat huszonegy évesen ismertem meg. Kisgyerekkoromban elhagyott, és két évtizedig nem is keresett, ezért az elején sok dühvel fordultam felé. Az első találkozásunkkor az egyik első mondatom az volt: „Remélem, tudod, hogy soha nem foglak apámnak hívni.”",
+      "Aztán a kitartó felelősségvállalása, és ahogyan a tetteivel próbálta helyrehozni a hibáit, meggyőzött. Jóban lettünk, és igazi apa és fia kapcsolat lett köztünk. Alig másfél évvel később egyszer munkából hazafelé azzal hívtam fel: „Szeretlek, apa.” Három hónappal később már nem élt: gyomorrákban és annak szövődményeiben hunyt el.",
     ],
     photos: [{ src: "/images/rolam/apa.webp", alt: "Kardos Bálint és édesapja öltönyben, egymást átkarolva egy iskolaudvaron", caption: "Az egyetlen felnőttkori közös fotónk édesapámmal", width: 1000, height: 1121 }],
   },
@@ -88,7 +88,7 @@ const STATIONS: Station[] = [
     title: "Az első kiégés",
     paras: [
       "Épp kiköltöztünk volna néhány barátommal Balira, amikor jött a járvány, és elsöpörte a terveinket. Ekkor égtem ki először.",
-      "Egyre jobban zavart, hogy a munkám értéke egyetlen dolgon múlik: a megtérülésen. Az volt a dolgom, hogy néhány számot alacsonyabban, néhányat magasabban tartsak egy kijelzőn. Nem éreztem, hogy valódi értéket teremtek – inkább csak pörgettem a fogyasztói társadalmat.",
+      "Egyre jobban zavart, hogy a munkám értéke egyetlen dolgon múlik: a megtérülésen. Az volt a dolgom, hogy néhány számot alacsonyabban, néhányat magasabban tartsak egy kijelzőn. Nem éreztem, hogy valódi értéket teremtek, inkább csak pörgettem a fogyasztói társadalmat.",
     ],
   },
   {
@@ -96,7 +96,7 @@ const STATIONS: Station[] = [
     title: "Vacsoraestek egy tetőteraszon, aztán a nagykonyha",
     paras: [
       "Egy barátommal kibéreltünk egy elképesztően szép, háromszintes belvárosi penthouse-t, harminc négyzetméteres saját tetőterasszal. Itt kezdődtek a vacsoraestek, amelyekből később jótékonysági vacsorák lettek. Egy kórházban fekvő gyerekeket támogató adománygyűjtő kampány nagyköveteként ezeken a vacsorákon valamivel több mint félmillió forintot gyűjtöttem, amellyel a kampány második legtöbbet gyűjtő nagykövete lettem. A kampányt követő öt hónapban pedig további közel egymillió forintot gyűjtöttünk ugyanilyen vacsorákon. A csúcs egy 2021. márciusi jótékonysági fine dining gálavacsora volt: hét fogás, harmincöt vendég. Ez megnyugtatta a lelkemet, de tartós választ nem adott.",
-      "Ezután otthagytam a jól fizető marketingprojekteket, és elmentem szakácsnak. Kevesebb pénz, több és keményebb munka, alig szabadidő – mégis boldogabb voltam, mint addig bármikor. Végigjártam a konyhai ranglétrát a mosogatótól a konyhafőnökig. Néhány év után viszont azt éreztem: többre vagyok képes.",
+      "Ezután otthagytam a jól fizető marketingprojekteket, és elmentem szakácsnak. Kevesebb pénz, több és keményebb munka, alig szabadidő, mégis boldogabb voltam, mint addig bármikor. Végigjártam a konyhai ranglétrát a mosogatótól a konyhafőnökig. Néhány év után viszont azt éreztem: többre vagyok képes.",
     ],
     photos: [
       { src: "/images/rolam/jotekonysag.webp", alt: "Kardos Bálint az adománygyűjtő kampány nagyköveti oklevelével", caption: "Nagyköveti oklevél: a teljes kampány több mint 11,5 millió forintot gyűjtött a gyerekeknek", width: 1000, height: 1333 },
@@ -104,10 +104,10 @@ const STATIONS: Station[] = [
     ],
   },
   {
-    when: "2010–2026",
-    title: "Sok minden – és egyetlen dolog",
+    when: "2010-től 2026-ig",
+    title: "Sok minden, és egyetlen dolog",
     paras: [
-      "Dolgoztam a kereskedelemben és telefonos értékesítőként, voltam értékesítéstámogató egy multinál, kis- és középvállalkozások marketing- és értékesítési vezetője, közösségszervező, jótékonysági vacsorák házigazdája, egy gyerekeket segítő alapítvány kuratóriumi elnöke, privát séf, sofőr, raktáros és podcaster – egyszer még szinkronszínésznek is jelentkeztem. Építettem vályogházat Marokkóban, és több országban vigyáztam macskákra, „hivatásszerűen”.",
+      "Dolgoztam a kereskedelemben és telefonos értékesítőként, voltam értékesítéstámogató egy multinál, kis- és középvállalkozások marketing- és értékesítési vezetője, közösségszervező, jótékonysági vacsorák házigazdája, egy gyerekeket segítő alapítvány kuratóriumi elnöke, privát séf, sofőr, raktáros és podcaster, egyszer még szinkronszínésznek is jelentkeztem. Építettem vályogházat Marokkóban, és több országban vigyáztam macskákra, „hivatásszerűen”.",
       "Ha van tankönyvi példája annak, akit mindig elcsábít a következő izgalmas dolog, az én vagyok. Egyetlen kivétellel: három és fél éve minden áldott nap, kihagyás nélkül gyakorlok egy dogma- és vallásmentes önismereti technikát, az ECO-t. Ez az egyetlen, amely mellett valóban kitartottam.",
     ],
     note: {
@@ -121,8 +121,8 @@ const STATIONS: Station[] = [
     when: "2026 nyara",
     title: "Egy mély pont és egy felismerés",
     paras: [
-      "Egy szakítás után nagyon mélyre kerültem – annyira, hogy sürgősen beszélgetést kértem az egyik önismereti oktatómtól. Ott vált világossá, ami évek óta érlelődött bennem: semmi nem érdekel igazán, ami nem az emberi tudat fejlődéséről szól. Ezért tudtam kitartani az önismereti gyakorlás mellett – és ezért nem ment sokáig semmi más.",
-      "Egy több százalékkal sikeresebb kampánytól nem csillan fel a szemem. Attól viszont igen, ha valaki egy önismereti folyamat végén felismer magában egy mintát, megdolgozik vele, és ettől kedvesebben szól a társához, ki meri mutatni a szeretetét a gyerekeinek, vagy önazonosabban húzza meg a határait. Szerintem ezek tesznek minket tartósan boldogabbá – nem a több pénz, a szebb autó vagy a két szobával nagyobb ház.",
+      "Egy szakítás után nagyon mélyre kerültem, annyira, hogy sürgősen beszélgetést kértem az egyik önismereti oktatómtól. Ott vált világossá, ami évek óta érlelődött bennem: semmi nem érdekel igazán, ami nem az emberi tudat fejlődéséről szól. Ezért tudtam kitartani az önismereti gyakorlás mellett, és ezért nem ment sokáig semmi más.",
+      "Egy több százalékkal sikeresebb kampánytól nem csillan fel a szemem. Attól viszont igen, ha valaki egy önismereti folyamat végén felismer magában egy mintát, megdolgozik vele, és ettől kedvesebben szól a társához, ki meri mutatni a szeretetét a gyerekeinek, vagy önazonosabban húzza meg a határait. Szerintem ezek tesznek minket tartósan boldogabbá. A több pénz, a szebb autó vagy a két szobával nagyobb ház nem.",
     ],
   },
   {
@@ -130,7 +130,7 @@ const STATIONS: Station[] = [
     title: "Rishikesh: két hónap a forrásnál",
     Art: WindingPath,
     paras: [
-      "Ezért döntöttem úgy – minden racionalitást félretéve, szinte teljes anyagi és lelki csődben –, hogy két hónapra Indiába utazom, egy 500 órás jógaoktatói képzésre. A jóga elvei közeli rokonai annak, amit addig is naponta gyakoroltam; korábban elvégeztem egy életmód-orvostani tanácsadói képzést, és tizenkét éves korom óta meditálok. Minden a helyére került.",
+      "Ezért minden racionalitást félretéve, szinte teljes anyagi és lelki csődben úgy döntöttem, hogy két hónapra Indiába utazom, egy 500 órás jógaoktatói képzésre. A jóga elvei közeli rokonai annak, amit addig is naponta gyakoroltam; korábban elvégeztem egy életmódorvoslás-alapú életmód-tanácsadói képzést, és tizenkét éves korom óta meditálok. Minden a helyére került.",
       "Közvetlenül a forrásnál akartam tanulni, és közben megtalálni, ki is vagyok valójában.",
     ],
     photos: [
@@ -144,7 +144,7 @@ const STATIONS: Station[] = [
     Art: KindCall,
     paras: [
       "Indiában bukkantam rá egy amerikai kezdeményezésre, amely meglepetés-telefonhívásokban ad át kedves üzeneteket. Írtam nekik, és megkaptam az engedélyt, hogy magyarul is elindítsam.",
-      "Hiszem, hogy egy-egy ilyen üzenettel bearanyozhatjuk egymás napjait. Olyan ritkán mondjuk ki, ami szép, jó és szeretetteljes – melengeti a szívemet, hogy ezt visszahozhatom az emberek életébe. Így született az Egy Kedves Üzenet.",
+      "Hiszem, hogy egy-egy ilyen üzenettel bearanyozhatjuk egymás napjait. Olyan ritkán mondjuk ki, ami szép, jó és szeretetteljes. Melengeti a szívemet, hogy ezt visszahozhatom az emberek életébe. Így született az Egy Kedves Üzenet.",
     ],
   },
 
@@ -153,7 +153,7 @@ const STATIONS: Station[] = [
 const CONVERGE = [
   { from: "A százig számolás tizenkét évesen", to: "a meditáció, amely a Társaság gerince" },
   { from: "A rishikeshi jógaoktató-képzés", to: "a módszer belső oldala: a jóga nyolc ága, az értékektől a meditációig" },
-  { from: "Az életmód-orvostan és az idegtudomány", to: "a módszer külső oldala: alvás, mozgás, étkezés, stresszkezelés és kapcsolatok – mindig a magyarázattal, hogy tudd, mit miért csinálsz" },
+  { from: "Az életmódorvoslás és az idegtudomány", to: "a módszer külső oldala: az életmódorvoslás hat pillére (táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok és a káros szerek kerülése), mindig a magyarázattal, hogy tudd, mit miért csinálsz" },
   { from: "A közösségszervezés", to: "a Nyílt Meditációs Estek, ahol személyesen is találkozunk" },
 ];
 
@@ -161,8 +161,8 @@ const CONVERGE = [
 const CERTIFICATES = [
   {
     src: "/images/oklevelek/lifestyle-medicine-consultant.webp",
-    alt: "A LifestylePro Academy tanúsítványa: Kardos Bálint sikeresen teljesítette a Lifestyle Medicine Consultant (Életmód-tanácsadó) online képzést, 2026. június 30.",
-    label: "Életmód-tanácsadó · LifestylePro Academy",
+    alt: "A LifestylePro Academy tanúsítványa: Kardos Bálint sikeresen teljesítette az életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) online képzést, 2026. június 30.",
+    label: "Életmódorvoslás-alapú életmód-tanácsadó · LifestylePro Academy",
     w: 2000,
     h: 1414,
   },
@@ -171,11 +171,11 @@ const CERTIFICATES = [
 const LESSONS = [
   "A jóga nem a hajlékonyságról és a tökéletes pózokról szól, hanem a meditációról és a figyelemről.",
   "A „tökéletes” teljesen szubjektív, és folyamatosan változik.",
-  "Az idegrendszerem irányítja az életemet – ha változtatni szeretnék, érdemes ott kezdeni.",
-  "A valódi tudatosság a hétköznapok sűrűjében is jelen van, nem csak gyakorlás közben.",
+  "Az idegrendszerem irányítja az életemet. Ha változtatni szeretnék, érdemes ott kezdeni.",
+  "A valódi tudatosság gyakorlás közben és a hétköznapok sűrűjében is jelen van.",
   "Az empátia, az őszinteség, a nemet mondás és a határok az egészséges kapcsolatok alapjai.",
   "Az életnek nem az a célja, hogy sikeres legyek, hanem hogy értékes. A siker ennek csak a mellékterméke.",
-  "Nem kell feltétel nélkül elhinnem minden gondolatomat és érzésemet. Egyik sem én vagyok – csak néha azonosulok velük.",
+  "Nem kell feltétel nélkül elhinnem minden gondolatomat és érzésemet. Egyik sem én vagyok, csak néha azonosulok velük.",
   "Senkinél sem vagyok jobb, de nálam sem jobb senki.",
   "Minden az én felelősségem, de nem minden az én hibám.",
   "A fájdalom elkerülhetetlen, a szenvedés választható.",
@@ -193,12 +193,12 @@ export default function AboutPage() {
       <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <PageHeader eyebrow="Rólam" title="A nevem Kardos Bálint.">
           <p className="font-serif text-xl text-ink">
-            Jógaoktató és holisztikus életmód-tanácsadó vagyok. Fő témám az idegrendszer fejlesztése légzésszabályozással
-            és meditációval.
+            Jógaoktató és holisztikus életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
+            és a modern életmódorvoslás szemével egyszerre.
           </p>
           <p>
-            A jóga ősi gyakorlatait az életmód-orvostannal ötvözöm. A cél egyszerű: hogy a meditáció ne csak a párnán
-            működjön, hanem a hétköznapokban is – abban, ahogy alszol, eszel, mozogsz, és ahogy a többiekhez fordulsz.
+            A jóga ősi gyakorlatait az életmódorvoslással ötvözöm. A cél egyszerű: hogy a meditáció a párnán kívül,
+            a hétköznapokban is működjön. Abban, ahogy alszol, eszel, mozogsz, és ahogy a többiekhez fordulsz.
           </p>
           <p>
             Évekig kerestem, hol a helyem. Szinte mindent kipróbáltam a gyári műszakoktól a szabadúszó online
@@ -275,7 +275,7 @@ export default function AboutPage() {
       <section data-reveal>
         <SectionTitle eyebrow="Ahol minden összeér" title="A Sādhana Társaság összeköti a múltamat a jelenemmel." />
         <p className="mt-4 max-w-2xl text-ink-soft">
-          Komoly témáról szól, tudományosan megalapozott eszközökkel – de nem veszi magát túl komolyan. Nem orvosi
+          Komoly témáról szól, tudományosan megalapozott eszközökkel, de nem veszi magát túl komolyan. Nem orvosi
           kezelés, és nem vallás. Egy út, amelyen együtt haladunk. És benne van minden, ami fontos nekem:
         </p>
         <ul className="mt-10 grid gap-x-10 gap-y-6 md:grid-cols-2">
@@ -297,7 +297,7 @@ export default function AboutPage() {
         <SectionTitle eyebrow="Miért?" title="Az idegrendszerről és a stresszről" />
         <div className="mt-6 max-w-2xl space-y-4 text-ink-soft">
           <p className="font-serif text-xl text-ink">
-            A tartós stressz ma szinte mindannyiunk életének része – és sokszor csak akkor vesszük észre, amikor a
+            A tartós stressz ma szinte mindannyiunk életének része, és sokszor csak akkor vesszük észre, amikor a
             testünk már jelez.
           </p>
           <p>
@@ -315,11 +315,11 @@ export default function AboutPage() {
           <p>
             Magyarországon a szív- és érrendszeri betegségek a leggyakoribb halálokok: a KSH adatai szerint 2024-ben
             több mint 60 000 ember, az összes elhunyt csaknem fele halt meg a keringési rendszer valamelyik betegségében.
-            Ezeknek több kockázati tényezője van – a dohányzás, a magas vérnyomás, a mozgásszegény életmód és az
+            Ezeknek több kockázati tényezője van: a dohányzás, a magas vérnyomás, a mozgásszegény életmód és az
             egészségtelen étkezés mellett a tartós stressz is.
           </p>
           <p>
-            A jó hír az, hogy az idegrendszer nemcsak alkalmazkodik, hanem tanul is. A megnyugvás képessége gyakorlással
+            A jó hír az, hogy az idegrendszer alkalmazkodik, és tanul is. A megnyugvás képessége gyakorlással
             fejleszthető. Erre épül a Sādhana Társaság, két irányból.
           </p>
           <p>
@@ -327,8 +327,8 @@ export default function AboutPage() {
             dolgozunk. Ez a napi gyakorlás, amely segít, hogy stresszhelyzetben is hamarabb visszatalálj a nyugalomhoz.
           </p>
           <p>
-            <strong className="font-normal text-forest">Kifelé</strong> az életmódod kerül sorra: az alvás, a mozgás, az
-            étkezés, a stresszkezelés és a kapcsolataid – az életmód-orvostan hat alappillére. A nyugalom ugyanis ott marad
+            <strong className="font-normal text-forest">Kifelé</strong> az életmódod kerül sorra: a táplálkozás, a mozgás,
+            az alvás, a stresszkezelés, a kapcsolataid és a káros szerek kerülése: az életmódorvoslás hat pillére. A nyugalom ugyanis ott marad
             meg tartósan, ahol a hétköznapjaid is támogatják.
           </p>
           <p className="rounded-lg border border-line bg-paper-deep/50 px-4 py-3 text-sm">
@@ -343,7 +343,7 @@ export default function AboutPage() {
       <section data-reveal>
         <SectionTitle eyebrow="A munkám alappillérei" title="Tanulságok Indiából" />
         <p className="mt-4 max-w-2xl text-ink-soft">
-          Ezek a gondolatok nemcsak az én utamat formálták. Ezek a munkám alappillérei – és ezek mentén vezetem a
+          Ezek a gondolatok az én utamat is formálták. Ezek a munkám alappillérei, és ezek mentén vezetem a
           Társaságot is.
         </p>
         <ol className="mt-10 grid gap-x-10 gap-y-4 md:grid-cols-2">
@@ -370,7 +370,7 @@ export default function AboutPage() {
         <GildedCard className="bg-paper-deep/60">
           <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Végzettségeim</p>
           <ul className="mt-3 space-y-1.5 text-[15px] text-ink-soft">
-            <li>Életmód-tanácsadó (Lifestyle Medicine Consultant, LifestylePro Academy)</li>
+            <li>Életmódorvoslás-alapú életmód-tanácsadó (LifestylePro Academy)</li>
             <li>Jógaoktató (RYT-500, Rudra YogPeeth Yoga Ashram, Rishikesh)</li>
             <li>12 éves korom óta meditálok, és 3,5 éve minden nap gyakorlom az ECO önismereti technikát</li>
           </ul>
@@ -401,7 +401,7 @@ export default function AboutPage() {
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
           Ha valamelyik történetben magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, csatlakozz
-          a Sādhana Társasághoz. Ha előbb személyesen ismerkednél, gyere el egy Nyílt Meditációs Estre – szeretettel várlak.
+          a Sādhana Társasághoz. Ha előbb személyesen ismerkednél, gyere el egy Nyílt Meditációs Estre. Szeretettel várlak.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <SkoolCta note={false} />
@@ -418,7 +418,7 @@ export default function AboutPage() {
           <li>WHO (2019): Burn-out an „occupational phenomenon”: International Classification of Diseases (BNO-11)</li>
           <li>KSH (2025): Halálozások halálokok szerint, 2024</li>
           <li>Cohen, S., Janicki-Deverts, D., Miller, G. E. (2007): Psychological Stress and Disease. JAMA, 298(14)</li>
-          <li>American College of Lifestyle Medicine – az életmód-orvostan hat pillére</li>
+          <li>American College of Lifestyle Medicine: az életmódorvoslás hat pillére</li>
         </ul>
       </footer>
     </main>

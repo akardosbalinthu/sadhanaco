@@ -25,7 +25,7 @@ export default async function OpenEveningPage({
       </Link>
       <p className="mt-10 text-xs uppercase tracking-[0.18em] text-gold-ink">
         {formatEventDate(event.starts_at)} · {formatTime(event.starts_at)}
-        {event.ends_at ? `–${formatTime(event.ends_at)}` : ""}
+        {event.ends_at ? ` és ${formatTime(event.ends_at)} között` : ""}
       </p>
       <h1 className="mt-3 font-serif text-4xl text-forest">{event.title}</h1>
       {event.location && <p className="mt-2 text-ink-soft">{event.is_online ? "Online" : event.location}</p>}

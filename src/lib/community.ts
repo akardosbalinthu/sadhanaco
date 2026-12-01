@@ -8,7 +8,7 @@ import { notifyHref } from "@/lib/cta";
 
 export const COMMUNITY = {
   name: "Sādhana Társaság",
-  motto: "Jelenlét – Tudatosság – Szabadság",
+  motto: "Jelenlét · Tudatosság · Szabadság",
   skoolUrl: process.env.NEXT_PUBLIC_SKOOL_URL?.trim() || null,
 } as const;
 
@@ -30,7 +30,7 @@ export const STAGES = [
     n: 1,
     access: "Belépéskor azonnal elérhető",
     title: "Jelenlét",
-    training: "Megérted, mi történik az idegrendszereddel stresszhelyzetben – és megtanulod néhány perc alatt megnyugtatni magad. Bárhol, bármikor.",
+    training: "Megtanulod a légzés és a meditáció alapjait, megérted, mi történik a testedben stresszhelyzetben, és azt is, hogyan nyugtathatod meg magad néhány perc alatt. Bárhol, bármikor.",
     integration: "8 hét napi rövid gyakorlással és heti feladattal, hogy amit megértettél, az a mindennapokban is működjön. A 9. hét a lezárás.",
   },
   {
@@ -39,15 +39,15 @@ export const STAGES = [
     access: "Közösségi aktivitással díj nélkül nyílik",
     title: "Tudatosság",
     training: "A reakcióid, a figyelmed, a döntéseid. Hogyan maradsz tiszta fejjel akkor is, amikor nagy a nyomás.",
-    integration: "8 hét hosszabb gyakorlással és valódi helyzetekkel – a tárgyalóasztaltól az esti hazaérkezésig.",
+    integration: "8 hét hosszabb gyakorlással és valódi helyzetekkel, a tárgyalóasztaltól az esti hazaérkezésig.",
   },
   {
     key: "szabadsag",
     n: 3,
     access: "Közösségi aktivitással díj nélkül nyílik",
     title: "Szabadság",
-    training: "A figyelem legfinomabb rétegei. Megtanulod úgy megfigyelni a gondolataidat és az állapotaidat, hogy ne sodorjanak el – és meglátod, mi áll a tiszta jelenlét útjában.",
-    integration: "8 hét, amely alatt a tréningen tanultakat gyakorlod, hogy a belső szabadság ne csak egy jó élmény legyen, hanem a hétköznapjaid része.",
+    training: "A figyelem legfinomabb rétegei. Megtanulod úgy megfigyelni a gondolataidat és az állapotaidat, hogy ne sodorjanak el, és meglátod, mi áll a tiszta jelenlét útjában.",
+    integration: "8 hét, amely alatt a tréningen tanultakat gyakorlod, hogy a belső szabadság a hétköznapjaid része legyen.",
   },
 ] as const;
 
@@ -110,7 +110,7 @@ export const LIBRARY = [
   },
   {
     title: "Átmozgató ászana-gyakorlatok videótára",
-    text: "A saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások. A nyugalom nemcsak fejben dől el: a test is része a gyakorlásnak.",
+    text: "A saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások. A nyugalomhoz a test is hozzátartozik, ezért az átmozgatás is része a gyakorlásnak.",
   },
   {
     title: "Egészséges recepttár",

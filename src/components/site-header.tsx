@@ -30,7 +30,7 @@ export function SiteHeader() {
           <a
             href={COMMUNITY.skoolUrl ?? "/#tagsag"}
             {...(COMMUNITY.skoolUrl ? { target: "_blank", rel: "noopener" } : {})}
-            aria-label="Skool – a Sādhana Társaság közössége"
+            aria-label="A Sādhana Társaság közössége a Skoolon"
             className="rounded-md border border-line bg-white px-3 py-0.5 font-sans text-lg font-extrabold lowercase leading-tight tracking-tight transition-colors duration-300 hover:border-gold"
           >
             {/* A Skool színes betűi, ahogy a platform saját logóján. */}
@@ -57,7 +57,7 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-ink-soft">
         <div className="max-w-sm space-y-3">
-          <p className="text-xs uppercase leading-relaxed tracking-[0.18em] text-gold-ink">Sādhana Társaság – Jelenlét, Tudatosság, Szabadság</p>
+          <p className="text-xs uppercase leading-relaxed tracking-[0.18em] text-gold-ink">Sādhana Társaság · Jelenlét, Tudatosság, Szabadság</p>
           <p className="text-xs leading-relaxed">
             A Sādhana Társaság életmód- és stresszkezelési közösség; nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt.
           </p>
