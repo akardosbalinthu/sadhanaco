@@ -5,71 +5,121 @@ import { buttonPrimary, buttonSecondary } from "@/components/ornaments";
 
 /**
  * „Lélegezz velem egy percet”: egyperces, vezetett légzés a weboldalon.
- * 6 légzés, mindegyik 4 mp belégzés és 6 mp kilégzés (a kör ugyanebben az ütemben tágul és szűkül).
- * Csak kattintásra indul, hang nincs, és bármikor megállítható. Csökkentett mozgásnál a kör nem mozog,
- * csak a felirat vált.
+ * 6 légzés, mindegyik 4 mp belégzés és 6 mp kilégzés. A kör folyamatosan (képkockánként) tágul és szűkül,
+ * a közepén a hátralévő másodpercek látszanak. Indul a gombbal és a körre kattintva is; hang nincs, bármikor
+ * megállítható. Csökkentett mozgásnál a kör nem mozog, csak a felirat és a számláló vált.
  */
 const INHALE = 4;
 const EXHALE = 6;
 const ROUNDS = 6;
+const CYCLE = INHALE + EXHALE;
+const MIN_SCALE = 0.62;
 
 type Phase = "idle" | "in" | "out" | "done";
+
+// Lágy, szinuszos gyorsulás és lassulás, hogy a mozgás ne legyen darabos.
+const ease = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;
 
 export function BreathingPractice() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [round, setRound] = useState(0);
-  const timers = useRef<number[]>([]);
+  const [secondsLeft, setSecondsLeft] = useState(0);
+  const circle = useRef<HTMLDivElement>(null);
+  const raf = useRef<number | null>(null);
+  const reduced = useRef(false);
 
-  const clear = () => {
-    for (const t of timers.current) window.clearTimeout(t);
-    timers.current = [];
+  const setScale = (s: number) => {
+    if (circle.current) circle.current.style.transform = `scale(${reduced.current ? MIN_SCALE : s})`;
   };
-  useEffect(() => clear, []);
+
+  const cancel = () => {
+    if (raf.current !== null) cancelAnimationFrame(raf.current);
+    raf.current = null;
+  };
+  useEffect(() => cancel, []);
 
   const start = () => {
-    clear();
-    const step = (r: number) => {
-      if (r >= ROUNDS) {
+    cancel();
+    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t0 = performance.now();
+    let last = "";
+    const tick = (now: number) => {
+      const elapsed = (now - t0) / 1000;
+      if (elapsed >= ROUNDS * CYCLE) {
+        setScale(MIN_SCALE);
         setPhase("done");
+        raf.current = null;
         return;
       }
-      setRound(r + 1);
-      setPhase("in");
-      timers.current.push(window.setTimeout(() => setPhase("out"), INHALE * 1000));
-      timers.current.push(window.setTimeout(() => step(r + 1), (INHALE + EXHALE) * 1000));
+      const r = Math.floor(elapsed / CYCLE);
+      const inCycle = elapsed - r * CYCLE;
+      const inhaling = inCycle < INHALE;
+      const progress = inhaling ? inCycle / INHALE : (inCycle - INHALE) / EXHALE;
+      const left = Math.ceil(inhaling ? INHALE - inCycle : CYCLE - inCycle);
+      setScale(
+        inhaling ? MIN_SCALE + (1 - MIN_SCALE) * ease(progress) : 1 - (1 - MIN_SCALE) * ease(progress),
+      );
+      // A React-állapot csak másodpercenként változik; a kör mozgása közvetlenül, képkockánként frissül.
+      const key = `${r}-${inhaling}-${left}`;
+      if (key !== last) {
+        last = key;
+        setRound(r + 1);
+        setPhase(inhaling ? "in" : "out");
+        setSecondsLeft(left);
+      }
+      raf.current = requestAnimationFrame(tick);
     };
-    step(0);
+    raf.current = requestAnimationFrame(tick);
   };
+
   const stop = () => {
-    clear();
+    cancel();
+    setScale(MIN_SCALE);
     setPhase("idle");
     setRound(0);
   };
 
   const running = phase === "in" || phase === "out";
-  const scale = phase === "in" ? 1 : 0.62;
-  const duration = phase === "in" ? INHALE : EXHALE;
 
   return (
     <div className="flex flex-col items-center text-center">
-      <div className="relative flex h-56 w-56 items-center justify-center sm:h-64 sm:w-64" aria-hidden>
-        <div className="absolute inset-0 rounded-full border border-gold/30" />
+      <button
+        type="button"
+        onClick={running ? undefined : start}
+        aria-label={running ? undefined : phase === "done" ? "Még egy perc" : "Lélegezz velem egy percet"}
+        tabIndex={running ? -1 : 0}
+        className={`relative flex h-56 w-56 items-center justify-center rounded-full sm:h-64 sm:w-64 ${
+          running ? "cursor-default" : "cursor-pointer"
+        }`}
+      >
+        <div aria-hidden className="absolute inset-0 rounded-full border border-gold/30" />
         <div
-          className="absolute inset-3 rounded-full border border-moss/25 bg-moss/15"
-          style={{
-            transform: `scale(${running ? scale : 0.62})`,
-            transition: `transform ${running ? duration : 1.2}s ease-in-out`,
-          }}
+          ref={circle}
+          aria-hidden
+          className={`absolute inset-3 rounded-full border border-moss/25 bg-moss/15 will-change-transform ${
+            running ? "" : "transition-transform duration-1000 ease-in-out"
+          }`}
+          style={{ transform: `scale(${MIN_SCALE})` }}
         />
-        <div className="relative font-serif text-2xl text-forest">
-          {phase === "in" ? "Belégzés" : phase === "out" ? "Kilégzés" : phase === "done" ? "Köszönöm" : "Egy perc"}
+        <div aria-hidden className="relative flex flex-col items-center">
+          <span className="font-serif text-2xl text-forest">
+            {phase === "in" ? "Belégzés" : phase === "out" ? "Kilégzés" : phase === "done" ? "Köszönöm" : "Egy perc"}
+          </span>
+          {running ? (
+            <span className="mt-1 font-serif text-4xl tabular-nums text-forest">{secondsLeft}</span>
+          ) : (
+            phase === "idle" && <span className="mt-1 text-sm text-ink-soft">Kattints az indításhoz</span>
+          )}
         </div>
-      </div>
+      </button>
 
       <p className="mt-6 min-h-[3rem] max-w-md text-ink-soft" aria-live="polite">
         {phase === "idle" &&
-          "Ülj kényelmesen, és kövesd a kört: tágul, amikor belélegzel, és szűkül, amikor kifújod a levegőt. A kilégzés kicsit hosszabb."}
-        {running && `${round}. légzés a ${ROUNDS}-ból – ${phase === "in" ? "lassan be, az orrodon át" : "lassan ki, hosszabban"}`}
+          `Ülj kényelmesen, és kövesd a kört: ${INHALE} másodpercig lassan belélegzel, közben a kör tágul, majd ${EXHALE} másodpercig hosszabban kifújod a levegőt, közben szűkül. Összesen ${ROUNDS} légzés.`}
+        {running &&
+          `${round}. légzés a ${ROUNDS}-ból – ${
+            phase === "in" ? `belégzés ${INHALE} másodpercig, az orrodon át` : `kilégzés ${EXHALE} másodpercig, lassan`
+          }`}
         {phase === "done" &&
           "Köszönöm, hogy rászántál egy percet. Figyeld meg, mi változott. A Társaságban minden nap gyakorolunk – hosszabban és mélyebben."}
       </p>
