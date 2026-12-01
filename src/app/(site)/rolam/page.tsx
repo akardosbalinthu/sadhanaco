@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CertificateGallery } from "@/components/certificate-gallery";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buttonSecondary, CompassDivider, CrestMagusok, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
@@ -388,21 +389,7 @@ export default function AboutPage() {
             <li>Jógaoktató (RYT-500, Rudra YogPeeth Yoga Ashram, Rishikesh)</li>
             <li>12 éves korom óta meditálok, és 3,5 éve minden nap gyakorlom az ECO önismereti technikát</li>
           </ul>
-          <div className="mt-5 flex flex-wrap justify-center gap-3">
-            {CERTIFICATES.map((c) => (
-              <a key={c.src} href={c.src} target="_blank" rel="noopener" className="group block w-[calc(50%-0.375rem)]" title="Megnyitás nagyban">
-                <Image
-                  src={c.src}
-                  alt={c.alt}
-                  width={c.w}
-                  height={c.h}
-                  sizes="(min-width: 1024px) 220px, 45vw"
-                  className="w-full rounded-md border border-line transition-colors duration-500 group-hover:border-gold/60"
-                />
-                <span className="mt-1.5 block text-xs text-ink-soft">{c.label}</span>
-              </a>
-            ))}
-          </div>
+          <CertificateGallery items={CERTIFICATES} />
         </GildedCard>
       </section>
 

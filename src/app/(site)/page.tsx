@@ -106,7 +106,7 @@ export default function HomePage() {
   return (
     <main>
       {/* Nyitó rész */}
-      <section className="grid items-center gap-12 pb-20 pt-8 sm:py-28 lg:grid-cols-[1.15fr_1fr]">
+      <section className="grid items-center gap-12 pb-20 pt-8 sm:pb-24 sm:pt-12 lg:items-start lg:grid-cols-[1.15fr_1fr]">
         <div>
           <h1 className="text-balance font-serif text-4xl leading-tight text-forest sm:text-5xl">
             Ősi jógikus gyakorlatok modern tudományos alapon.
