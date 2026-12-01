@@ -44,13 +44,6 @@ const PROMISES = [
   },
 ];
 
-const SITUATIONS = [
-  "Holnap fontos prezentációd van, és már előző este érzed a feszültséget.",
-  "Tárgyalás közben elönt a feszültség. Aztán hazafelé jut eszedbe, mit kellett volna mondanod.",
-  "Este otthon vagy, de gondolatban még mindig a munkánál jársz.",
-  "Hajnali 3‑kor felébredsz, és a teendőid listáján jár az eszed.",
-];
-
 // Egy hét ritmusa – a törzsanyag (docs/tananyag.md) és a tagság elemei alapján.
 const WEEK = [
   {
@@ -124,7 +117,7 @@ export default function HomePage() {
             történik közben a testedben.
           </p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink">
-            Mindenkiért helytállsz: a munkában, otthon, a családban. Napközben bírod a nyomást, aztán hajnali 3‑kor a
+            Mindenki helyett helytállsz, a munkában és otthon is. Napközben bírod a nyomást, aztán hajnali 3‑kor a
             plafont bámulod, reggel kimerülten kelsz, és egyre rövidebb a türelmed. Ilyenkor a tested túl régóta működik
             riadóállapotban.
           </p>
@@ -157,28 +150,48 @@ export default function HomePage() {
         <Portrait priority className="max-w-[18rem] sm:max-w-xs lg:max-w-sm" sizes="(min-width: 1024px) 384px, 288px" />
       </section>
 
-      {/* Ismerős helyzetek */}
-      <section data-reveal className="grid gap-12 lg:grid-cols-2">
+      {/* Rövid szakmai bemutatkozás */}
+      <section data-reveal className="grid items-start gap-10 lg:grid-cols-[auto_1fr]">
+        <Image
+          src="/images/rolam/termeszet.webp"
+          alt="Kardos Bálint fehér ingben, a szabadban"
+          width={909}
+          height={909}
+          sizes="(min-width: 1024px) 224px, 160px"
+          className="h-40 w-40 rounded-2xl border border-line object-cover lg:h-56 lg:w-56"
+        />
         <div>
-          <SectionTitle eyebrow="Ismerős?" title="Amikor a nyomás veled megy haza" />
-          <ul className="mt-8 space-y-3">
-            {SITUATIONS.map((t) => (
-              <li key={t} className="flex items-start gap-3 text-lg text-ink">
-                <span className="mt-3 h-px w-5 shrink-0 bg-gold" aria-hidden />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="space-y-4 self-end text-lg leading-relaxed text-ink-soft">
-          <p>
-            Az idegrendszered azt teszi, amire a tartós nyomás megtanította: készenlétben marad, akkor is, amikor már nem
-            lenne rá szükség.
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Aki vezeti</p>
+          <h2 className="mt-3 font-serif text-3xl leading-snug text-forest sm:text-4xl">A nevem Kardos Bálint.</h2>
+          <p className="mt-4 max-w-2xl font-serif text-xl leading-relaxed text-ink">
+            Jógaoktató és holisztikus életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
+            és a modern életmódorvoslás szemével egyszerre.
           </p>
-          <p className="text-ink">
-            Amit megtanult, azt át is tudja tanulni, és ennek a legközvetlenebb útja a légzés és a meditáció. Ehhez két
-            dolog kell: rendszeres gyakorlás és egy közösség, amelyben nem egyedül haladsz.
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
+              <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Jóga · légzés és meditáció</p>
+              <p className="mt-2 font-serif text-lg text-forest">Jógaoktató, RYT-500</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">
+                500 órás jógaoktatói képzés a Rudra YogPeeth Yoga Ashramban, Rishikeshben. 12 éves korom óta meditálok.
+              </p>
+            </div>
+            <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
+              <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Életmódorvoslás</p>
+              <p className="mt-2 font-serif text-lg text-forest">Életmódorvoslás-alapú életmód-tanácsadó</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">
+                LifestylePro Academy. Az életmódorvoslás hat pillére: táplálkozás, mozgás, alvás, stresszkezelés,
+                kapcsolatok és a káros szerek kerülése.
+              </p>
+            </div>
+          </div>
+          <p className="mt-6 max-w-2xl leading-relaxed text-ink-soft">
+            Évekig dolgoztam nagy nyomás alatt, a gyári műszakoktól a szabadúszó online marketingmenedzseri munkáig.
+            Csapatokat vezettem határidők szorításában, és a kiégést is megtapasztaltam. A meditáció gyerekként
+            ösztönös menekülőút volt számomra, mára tudatos, tudományosan megalapozott eszköztár lett.
           </p>
+          <Link href="/rolam" className="mt-5 inline-flex items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-500 hover:decoration-gold">
+            Az én történetem <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
+          </Link>
         </div>
       </section>
 
@@ -353,44 +366,6 @@ export default function HomePage() {
           aktivitással díj nélkül nyílik meg; egyszeri díjjal csak akkor fizetsz, ha nem szeretnél addig várni.
         </p>
         <JoinButton className="mt-8" />
-      </section>
-
-      <CompassDivider className="my-20" />
-
-      {/* Rólam */}
-      <section data-reveal className="grid max-w-3xl items-start gap-8 sm:grid-cols-[auto_1fr]">
-        <Image
-          src="/images/rolam/termeszet.webp"
-          alt="Kardos Bálint fehér ingben, a szabadban"
-          width={909}
-          height={909}
-          sizes="(min-width: 640px) 192px, 160px"
-          className="h-40 w-40 rounded-2xl border border-line object-cover sm:h-48 sm:w-48"
-        />
-        <div>
-          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Aki vezeti</p>
-          <h2 className="mt-3 font-serif text-2xl leading-snug text-forest sm:text-3xl">A nevem Kardos Bálint.</h2>
-          <p className="mt-4 font-serif text-xl leading-relaxed text-ink">
-            Jógaoktató és holisztikus életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
-            és a modern életmódorvoslás szemével egyszerre.
-          </p>
-          <p className="mt-5 text-ink-soft">
-            Évekig dolgoztam nagy nyomás alatt, a gyári műszakoktól a szabadúszó online marketingmenedzseri munkáig.
-            Csapatokat vezettem határidők és megtérülési mutatók szorításában, és a kiégést is megtapasztaltam. Közben 12 éves korom óta
-            meditálok. Ami gyerekként ösztönös menekülőút volt, abból mára tudatos, tudományosan megalapozott eszköztár
-            lett.
-          </p>
-          <div className="mt-5 rounded-lg bg-paper-deep/70 px-5 py-4">
-            <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Végzettségeim</p>
-            <ul className="mt-2 space-y-1 text-[15px] text-ink-soft">
-              <li>Életmódorvoslás-alapú életmód-tanácsadó (LifestylePro Academy)</li>
-              <li>Jógaoktató (RYT-500, Rudra YogPeeth Yoga Ashram, Rishikesh)</li>
-            </ul>
-          </div>
-          <Link href="/rolam" className="mt-5 inline-flex items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-500 hover:decoration-gold">
-            Az én történetem <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
-          </Link>
-        </div>
       </section>
 
       <CompassDivider className="my-20" />

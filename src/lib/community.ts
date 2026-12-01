@@ -76,6 +76,8 @@ export const TIERS = [
       "Átmozgató ászana-gyakorlatok videótára: a reggeli és esti rutinom, valamint 10, 15 és 30 perces gyakorlások",
       "Egészséges recepttár",
       "A havi kérdezz-felelek felvételei",
+      "Havi közös túra Magyarországon: az úti célt a közösség választja",
+      "Negyedévente tematikus élő rendezvény: Klubest",
     ],
   },
   {
@@ -119,6 +121,14 @@ export const LIBRARY = [
   {
     title: "Havi kérdezz-felelek",
     text: "Havonta egyszer élőben válaszolok a gyakorlás közben felmerült kérdésekre. A felvételt minden tag megkapja.",
+  },
+  {
+    title: "Havi közös túra",
+    text: "Havonta egyszer személyesen is találkozunk egy közös túrán, valahol Magyarországon. Az úti célt a közösség választja ki szavazással.",
+  },
+  {
+    title: "Klubest negyedévente",
+    text: "Negyedévente egy tematikus, élő rendezvény, ahol a közösség tagjaival személyesen is találkozunk.",
   },
 ] as const;
 
