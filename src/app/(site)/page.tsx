@@ -5,7 +5,7 @@ import { DawnLandscape, Sprout, WindingPath } from "@/components/illustrations";
 import { approxHuf, COMMUNITY, formatUsd, innerCircleUnlockUsd, LIBRARY, STAGES, TIERS, UNLOCK } from "@/lib/community";
 import { SkoolCta } from "@/components/skool-cta";
 import { Portrait } from "@/components/portrait";
-import { AlumniBadge } from "@/components/alumni-badge";
+import { AlumniBadge, LifestyleProBadge } from "@/components/alumni-badge";
 import { BreathingPractice } from "@/components/breathing-practice";
 import { formatHuf } from "@/lib/site";
 
@@ -175,6 +175,7 @@ export default function HomePage() {
                 fel az egészséges, kiteljesedett élet az életmódorvoslás hat pillére mentén: a táplálkozás, a mozgás, az
                 alvás, a stresszkezelés, a kapcsolatok és a káros szerek kerülése.
               </p>
+              <LifestyleProBadge className="mt-4" />
             </div>
           </div>
           <p className="mt-6 max-w-2xl leading-relaxed text-ink-soft">
