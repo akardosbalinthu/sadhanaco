@@ -160,6 +160,20 @@ const CONVERGE = [
 /** Az oklevelek képei (kattintásra nagyban nyílnak). A jógaoktatói oklevél a megérkezése után kerül ide. */
 const CERTIFICATES = [
   {
+    src: "/images/oklevelek/rudra-yogpeeth-200.webp",
+    alt: "A Rudra Yogpeeth (Rishikesh) oklevele: Bálint Kardos sikeresen elvégezte a 200 órás jógaoktatói képzést, 2026. október 1. és 24. között.",
+    label: "Jógaoktató, 200 óra · Rudra Yogpeeth, Rishikesh",
+    w: 2000,
+    h: 1373,
+  },
+  {
+    src: "/images/oklevelek/rudra-yogpeeth-300.webp",
+    alt: "A Rudra Yogpeeth (Rishikesh) oklevele: Bálint Kardos sikeresen elvégezte a 300 órás jógaoktatói képzést, 2026. november 1. és 28. között.",
+    label: "Jógaoktató, 300 óra · Rudra Yogpeeth, Rishikesh",
+    w: 2000,
+    h: 1355,
+  },
+  {
     src: "/images/oklevelek/lifestyle-medicine-consultant.webp",
     alt: "A LifestylePro Academy tanúsítványa: Kardos Bálint sikeresen teljesítette az életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) online képzést, 2026. június 30.",
     label: "Életmódorvoslás-alapú életmód-tanácsadó · LifestylePro Academy, Lifestyle Medicine Consultant",
@@ -374,9 +388,9 @@ export default function AboutPage() {
             <li>Jógaoktató (RYT-500, Rudra YogPeeth Yoga Ashram, Rishikesh)</li>
             <li>12 éves korom óta meditálok, és 3,5 éve minden nap gyakorlom az ECO önismereti technikát</li>
           </ul>
-          <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
             {CERTIFICATES.map((c) => (
-              <a key={c.src} href={c.src} target="_blank" rel="noopener" className="group block" title="Megnyitás nagyban">
+              <a key={c.src} href={c.src} target="_blank" rel="noopener" className="group block w-[calc(50%-0.375rem)]" title="Megnyitás nagyban">
                 <Image
                   src={c.src}
                   alt={c.alt}
