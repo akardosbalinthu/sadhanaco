@@ -5,6 +5,7 @@ import { DawnLandscape, Sprout, WindingPath } from "@/components/illustrations";
 import { approxHuf, COMMUNITY, formatUsd, innerCircleUnlockUsd, LIBRARY, STAGES, TIERS, UNLOCK } from "@/lib/community";
 import { SkoolCta } from "@/components/skool-cta";
 import { Portrait } from "@/components/portrait";
+import { AlumniBadge } from "@/components/alumni-badge";
 import { BreathingPractice } from "@/components/breathing-practice";
 import { formatHuf } from "@/lib/site";
 
@@ -164,6 +165,7 @@ export default function HomePage() {
               <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">
                 500 órás jógaoktatói képzés a Rudra YogPeeth Yoga Ashramban, Rishikeshben. 12 éves korom óta meditálok.
               </p>
+              <AlumniBadge className="mt-4" />
             </div>
             <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
               <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Életmódorvoslás</p>

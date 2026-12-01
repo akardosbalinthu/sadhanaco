@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AlumniBadge } from "@/components/alumni-badge";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buttonSecondary, CompassDivider, CrestMagusok, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
@@ -374,6 +375,7 @@ export default function AboutPage() {
             <li>Jógaoktató (RYT-500, Rudra YogPeeth Yoga Ashram, Rishikesh)</li>
             <li>12 éves korom óta meditálok, és 3,5 éve minden nap gyakorlom az ECO önismereti technikát</li>
           </ul>
+          <AlumniBadge className="mt-5" />
           <div className="mt-5 grid grid-cols-2 gap-3">
             {CERTIFICATES.map((c) => (
               <a key={c.src} href={c.src} target="_blank" rel="noopener" className="group block" title="Megnyitás nagyban">
