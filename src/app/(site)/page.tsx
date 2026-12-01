@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { CompassDivider, GildedCard, SectionTitle } from "@/components/ornaments";
@@ -151,20 +150,12 @@ export default function HomePage() {
       </section>
 
       {/* Rövid szakmai bemutatkozás */}
-      <section data-reveal className="grid items-start gap-10 lg:grid-cols-[auto_1fr]">
-        <Image
-          src="/images/rolam/termeszet.webp"
-          alt="Kardos Bálint fehér ingben, a szabadban"
-          width={909}
-          height={909}
-          sizes="(min-width: 1024px) 224px, 160px"
-          className="h-40 w-40 rounded-2xl border border-line object-cover lg:h-56 lg:w-56"
-        />
+      <section data-reveal>
         <div>
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Aki vezeti</p>
           <h2 className="mt-3 font-serif text-3xl leading-snug text-forest sm:text-4xl">A nevem Kardos Bálint.</h2>
           <p className="mt-4 max-w-2xl font-serif text-xl leading-relaxed text-ink">
-            Jógaoktató és holisztikus életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
+            Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
             és a modern életmódorvoslás szemével egyszerre.
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -179,14 +170,16 @@ export default function HomePage() {
               <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Életmódorvoslás</p>
               <p className="mt-2 font-serif text-lg text-forest">Életmódorvoslás-alapú életmód-tanácsadó</p>
               <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">
-                LifestylePro Academy. Az életmódorvoslás hat pillére: táplálkozás, mozgás, alvás, stresszkezelés,
-                kapcsolatok és a káros szerek kerülése.
+                Lifestyle Medicine Consultant képzés a LifestylePro Academy szervezésében. Itt tanultam meg, hogyan épül
+                fel az egészséges, kiteljesedett élet az életmódorvoslás hat pillére mentén: a táplálkozás, a mozgás, az
+                alvás, a stresszkezelés, a kapcsolatok és a káros szerek kerülése.
               </p>
             </div>
           </div>
           <p className="mt-6 max-w-2xl leading-relaxed text-ink-soft">
-            Évekig dolgoztam nagy nyomás alatt, a gyári műszakoktól a szabadúszó online marketingmenedzseri munkáig.
-            Csapatokat vezettem határidők szorításában, és a kiégést is megtapasztaltam. A meditáció gyerekként
+            Évekig dolgoztam nagy nyomás alatt: nemzetközi multinacionális környezetben, majd online marketing- és
+            értékesítési projekteken, többek között értékesítési és marketingvezetőként. Csapatokat vezettem határidők
+            szorításában, és a kiégést, a pánikbetegséget és a krónikus álmatlanságot (inszomniát) is megtapasztaltam. A meditáció gyerekként
             ösztönös menekülőút volt számomra, mára tudatos, tudományosan megalapozott eszköztár lett.
           </p>
           <Link href="/rolam" className="mt-5 inline-flex items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-500 hover:decoration-gold">

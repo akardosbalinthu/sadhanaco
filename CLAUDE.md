@@ -3,7 +3,7 @@
 ## 1. Alapító, Számlázási Entitás és Szakmai Háttér
 - **Név:** Kardos Bálint
 - **Szakmai titulus és kompetenciák:**
-  - Jógaoktató, holisztikus életmód-tanácsadó (titulus, 2026. november 29.; mondatban: „Jógaoktató és holisztikus életmód-tanácsadó vagyok.”; a korábbi „Idegrendszer-fejlesztő mentor…” titulus megszűnt; az „integratív” szó nem használható)
+  - Jógaoktató, életmódorvoslás-alapú életmód-tanácsadó (titulus, 2026. december 1.; mondatban: „Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok.”; a „holisztikus életmód-tanácsadó” megnevezés helyett; a korábbi „Idegrendszer-fejlesztő mentor…” titulus megszűnt; az „integratív” szó nem használható)
   - **Életmódorvoslás-alapú életmód-tanácsadó** (LifestylePro Academy; angolul Lifestyle Medicine Consultant) – a pontos magyar megnevezés (2026. december 1.); lényege: holisztikusan, az életmódorvoslás hat pillére (táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok, káros szerek kerülése) mentén élni egészséges, kiteljesedett életet. A szakterület neve a felületen: „életmódorvoslás”.
   - RYT-500 minősítésű jógaoktató (Rishikesh, India — 500 órás képzés)
   - Az *Egy Kedves Üzenet* (műsor és márka) házigazdája és az *Integrált meditációs és idegrendszer-fejlesztő podcast* alkotója

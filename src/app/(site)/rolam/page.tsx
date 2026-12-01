@@ -9,7 +9,7 @@ import { Portrait } from "@/components/portrait";
 export const metadata = {
   title: "Rólam · Kardos Bálint",
   description:
-    "A gyári műszakoktól az online marketingen és a nagykonyhán át Rishikeshig: így lettem jógaoktató és holisztikus életmód-tanácsadó, és így született a módszerem.",
+    "A gyári műszakoktól az online marketingen és a nagykonyhán át Rishikeshig: így lettem jógaoktató és életmódorvoslás-alapú életmód-tanácsadó, és így született a módszerem.",
 };
 
 type Photo = { src: string; alt: string; caption: string; width: number; height: number };
@@ -162,7 +162,7 @@ const CERTIFICATES = [
   {
     src: "/images/oklevelek/lifestyle-medicine-consultant.webp",
     alt: "A LifestylePro Academy tanúsítványa: Kardos Bálint sikeresen teljesítette az életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) online képzést, 2026. június 30.",
-    label: "Életmódorvoslás-alapú életmód-tanácsadó · LifestylePro Academy",
+    label: "Életmódorvoslás-alapú életmód-tanácsadó · LifestylePro Academy, Lifestyle Medicine Consultant",
     w: 2000,
     h: 1414,
   },
@@ -193,7 +193,7 @@ export default function AboutPage() {
       <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <PageHeader eyebrow="Rólam" title="A nevem Kardos Bálint.">
           <p className="font-serif text-xl text-ink">
-            Jógaoktató és holisztikus életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
+            Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
             és a modern életmódorvoslás szemével egyszerre.
           </p>
           <p>
@@ -370,7 +370,7 @@ export default function AboutPage() {
         <GildedCard className="bg-paper-deep/60">
           <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Végzettségeim</p>
           <ul className="mt-3 space-y-1.5 text-[15px] text-ink-soft">
-            <li>Életmódorvoslás-alapú életmód-tanácsadó (LifestylePro Academy)</li>
+            <li>Életmódorvoslás-alapú életmód-tanácsadó (LifestylePro Academy, Lifestyle Medicine Consultant)</li>
             <li>Jógaoktató (RYT-500, Rudra YogPeeth Yoga Ashram, Rishikesh)</li>
             <li>12 éves korom óta meditálok, és 3,5 éve minden nap gyakorlom az ECO önismereti technikát</li>
           </ul>
