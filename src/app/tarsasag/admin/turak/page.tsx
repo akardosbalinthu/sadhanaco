@@ -53,7 +53,7 @@ export default async function AdminHikes({ searchParams }: { searchParams: SP })
                     <ul className="mt-4 space-y-1.5 text-sm">
                       {rows.map((r) => (
                         <li key={r.option_id} className="flex gap-3">
-                          <span className={r.is_winner ? "text-gold" : "text-forest"}>
+                          <span className={r.is_winner ? "text-gold-ink" : "text-forest"}>
                             {r.name}
                             {r.is_winner && " – a cél"}
                           </span>
@@ -77,7 +77,7 @@ export default async function AdminHikes({ searchParams }: { searchParams: SP })
                     ) : (
                       <div className="mt-5 border-t border-line pt-4 text-sm">
                         {p.event_id ? (
-                          <Link href={tp(`/admin/esemenyek?esemeny=${p.event_id}`)} className="text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold">
+                          <Link href={tp(`/admin/esemenyek?esemeny=${p.event_id}`)} className="text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold-ink">
                             A kiírt túra megnyitása
                           </Link>
                         ) : (hikes ?? []).length > 0 ? (
@@ -95,7 +95,7 @@ export default async function AdminHikes({ searchParams }: { searchParams: SP })
                         ) : (
                           <p className="text-ink-soft">
                             Hozd létre a túrát az{" "}
-                            <Link href={tp("/admin/esemenyek")} className="text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold">
+                            <Link href={tp("/admin/esemenyek")} className="text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold-ink">
                               Események
                             </Link>{" "}
                             oldalon („Közös túra” típussal), majd rendeld ide.

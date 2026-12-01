@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { buttonSecondary, CompassDivider, CrestMagusok, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
 import { KindCall, Sprout, WindingPath } from "@/components/illustrations";
 import { SkoolCta } from "@/components/skool-cta";
+import { Portrait } from "@/components/portrait";
 
 export const metadata = {
   title: "Rólam · Kardos Bálint",
@@ -80,6 +81,7 @@ const STATIONS: Station[] = [
       "Édesapámat huszonegy évesen ismertem meg. Kisgyerekkoromban elhagyott, és két évtizedig nem is keresett – ezért az elején sok dühvel fordultam felé. Az első találkozásunkkor az egyik első mondatom az volt: „Remélem, tudod, hogy soha nem foglak apámnak hívni.”",
       "Aztán a kitartó felelősségvállalása, és ahogyan a tetteivel próbálta helyrehozni a hibáit, meggyőzött. Jóban lettünk – igazi apa–fia kapcsolatunk lett. Alig másfél évvel később egyszer munkából hazafelé azzal hívtam fel: „Szeretlek, apa.” Három hónappal később már nem élt – gyomorrákban és annak szövődményeiben hunyt el.",
     ],
+    photos: [{ src: "/images/rolam/apa.webp", alt: "Kardos Bálint és édesapja öltönyben, egymást átkarolva egy iskolaudvaron", caption: "Az egyetlen felnőttkori közös fotónk édesapámmal", width: 1000, height: 1121 }],
   },
   {
     when: "2020",
@@ -130,6 +132,10 @@ const STATIONS: Station[] = [
     paras: [
       "Ezért döntöttem úgy – minden racionalitást félretéve, szinte teljes anyagi és lelki csődben –, hogy két hónapra Indiába utazom, egy 500 órás jógaoktatói képzésre. A jóga elvei közeli rokonai annak, amit addig is naponta gyakoroltam; korábban elvégeztem egy életmód-orvostani tanácsadói képzést, és tizenkét éves korom óta meditálok. Minden a helyére került.",
       "Közvetlenül a forrásnál akartam tanulni, és közben megtalálni, ki is vagyok valójában.",
+    ],
+    photos: [
+      { src: "/images/rolam/nitin.webp", alt: "Kardos Bálint fehér ruhában, mellette Nitin, az első pránájáma-oktatója", caption: "Nitinnel, az első pránájáma-oktatómmal, Rishikeshben", width: 1000, height: 1333 },
+      { src: "/images/rolam/oklevel-200.webp", alt: "Kardos Bálint az oklevelével, tanáraival és társaival egy falfestmény előtt", caption: "A 200 órás képzés oklevelének átadásán, a Rudra YogPeeth Yoga Ashramban. A 300 órás rész oklevelét betegség miatt később, külön vettem át.", width: 1400, height: 1050 },
     ],
   },
   {
@@ -199,29 +205,21 @@ export default function AboutPage() {
             marketingmenedzseri munkáig. Ez az oldal arról szól, hogyan jutottam el idáig.
           </p>
         </PageHeader>
-        <Image
-          src="/images/rolam/portre.webp"
-          alt="Kardos Bálint portréja"
-          width={500}
-          height={499}
-          priority
-          sizes="(min-width: 1024px) 360px, 70vw"
-          className="mx-auto w-full max-w-xs rounded-full border border-gold/40 bg-white lg:max-w-sm"
-        />
+        <Portrait priority className="max-w-[16rem] sm:max-w-xs" sizes="(min-width: 1024px) 320px, 256px" />
       </div>
 
       <CompassDivider className="my-16" />
 
-      <section aria-labelledby="ut">
+      <section data-reveal aria-labelledby="ut">
         <SectionTitle eyebrow="Az utam" title="Állomások, amelyek ide vezettek" />
         <h2 id="ut" className="sr-only">
           Az utam
         </h2>
         <ol className="relative mt-12 max-w-3xl border-l border-gold/35 pl-8 sm:pl-10">
           {STATIONS.map(({ when, title, paras, Art, photos, note }) => (
-            <li key={title} className="relative pb-14 last:pb-0">
+            <li key={title} data-reveal className="relative pb-14 last:pb-0">
               <span className="absolute -left-[37px] top-1.5 h-2.5 w-2.5 rotate-45 border border-gold bg-paper sm:-left-[45px]" aria-hidden />
-              <p className="text-xs uppercase tracking-[0.18em] text-gold">{when}</p>
+              <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">{when}</p>
               <div className="mt-2 flex items-start justify-between gap-6">
                 <h3 className="text-balance font-serif text-2xl leading-snug text-forest">{title}</h3>
                 {Art && <Art className="hidden h-16 w-16 shrink-0 sm:block" />}
@@ -235,7 +233,7 @@ export default function AboutPage() {
                 <details className="group mt-4 max-w-2xl rounded-lg border border-line bg-paper-deep/50 px-4 py-3">
                   <summary className="cursor-pointer list-none text-sm text-forest marker:hidden">
                     <span className="underline decoration-gold/50 underline-offset-4">{note.summary}</span>
-                    <span className="ml-2 inline-block text-gold transition-transform duration-500 group-open:rotate-45" aria-hidden>
+                    <span className="ml-2 inline-block text-gold-ink transition-transform duration-500 group-open:rotate-45" aria-hidden>
                       +
                     </span>
                   </summary>
@@ -248,19 +246,23 @@ export default function AboutPage() {
               )}
               {photos && (
                 <div className={`mt-6 grid gap-4 ${photos.length > 1 ? "grid-cols-2" : "max-w-sm"}`}>
-                  {photos.map((ph) => (
-                    <figure key={ph.src}>
+                  {photos.map((ph) => {
+                    // A fekvő képek a teljes szélességet kapják, hogy ne vágjuk le a szereplőket.
+                    const wide = ph.width > ph.height;
+                    return (
+                    <figure key={ph.src} className={wide && photos.length > 1 ? "col-span-2" : ""}>
                       <Image
                         src={ph.src}
                         alt={ph.alt}
                         width={ph.width}
                         height={ph.height}
-                        sizes="(min-width: 768px) 360px, 45vw"
-                        className="aspect-[4/5] w-full rounded-lg border border-line object-cover"
+                        sizes={wide ? "(min-width: 768px) 720px, 90vw" : "(min-width: 768px) 360px, 45vw"}
+                        className={`${wide ? "aspect-[4/3]" : "aspect-[4/5]"} w-full rounded-lg border border-line object-cover`}
                       />
                       <figcaption className="mt-2 text-xs text-ink-soft">{ph.caption}</figcaption>
                     </figure>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </li>
@@ -270,7 +272,7 @@ export default function AboutPage() {
 
       <CompassDivider className="my-20" />
 
-      <section>
+      <section data-reveal>
         <SectionTitle eyebrow="Ahol minden összeér" title="A Sādhana Társaság összeköti a múltamat a jelenemmel." />
         <p className="mt-4 max-w-2xl text-ink-soft">
           Komoly témáról szól, tudományosan megalapozott eszközökkel – de nem veszi magát túl komolyan. Nem orvosi
@@ -281,7 +283,7 @@ export default function AboutPage() {
             <li key={from} className="border-t border-gold/30 pt-4">
               <p className="font-serif text-lg text-forest">{from}</p>
               <p className="mt-1 flex items-start gap-2 text-[15px] text-ink-soft">
-                <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-gold" strokeWidth={1.5} aria-hidden />
+                <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.5} aria-hidden />
                 {to}
               </p>
             </li>
@@ -291,7 +293,7 @@ export default function AboutPage() {
 
       <CompassDivider className="my-20" />
 
-      <section id="miert" className="scroll-mt-24">
+      <section data-reveal id="miert" className="scroll-mt-24">
         <SectionTitle eyebrow="Miért?" title="Az idegrendszerről és a stresszről" />
         <div className="mt-6 max-w-2xl space-y-4 text-ink-soft">
           <p className="font-serif text-xl text-ink">
@@ -338,7 +340,7 @@ export default function AboutPage() {
 
       <CompassDivider className="my-20" />
 
-      <section>
+      <section data-reveal>
         <SectionTitle eyebrow="A munkám alappillérei" title="Tanulságok Indiából" />
         <p className="mt-4 max-w-2xl text-ink-soft">
           Ezek a gondolatok nemcsak az én utamat formálták. Ezek a munkám alappillérei – és ezek mentén vezetem a
@@ -347,7 +349,7 @@ export default function AboutPage() {
         <ol className="mt-10 grid gap-x-10 gap-y-4 md:grid-cols-2">
           {LESSONS.map((l, i) => (
             <li key={l} className="flex gap-3 text-ink-soft">
-              <span className="w-6 shrink-0 text-right font-serif text-gold">{i + 1}.</span>
+              <span className="w-6 shrink-0 text-right font-serif text-gold-ink">{i + 1}.</span>
               <span>{l}</span>
             </li>
           ))}
@@ -356,7 +358,7 @@ export default function AboutPage() {
 
       <CompassDivider className="my-20" />
 
-      <section className="grid items-start gap-10 lg:grid-cols-2">
+      <section data-reveal className="grid items-start gap-10 lg:grid-cols-2">
         <div>
           <SectionTitle eyebrow="Amiben hiszek" title="Figyeljünk jobban arra, ami tényleg számít." />
           <p className="mt-4 text-ink-soft">
@@ -366,7 +368,7 @@ export default function AboutPage() {
           </p>
         </div>
         <GildedCard className="bg-paper-deep/60">
-          <p className="text-xs uppercase tracking-[0.16em] text-gold">Végzettségeim</p>
+          <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Végzettségeim</p>
           <ul className="mt-3 space-y-1.5 text-[15px] text-ink-soft">
             <li>Életmód-tanácsadó (Lifestyle Medicine Consultant, LifestylePro Academy)</li>
             <li>Jógaoktató (RYT-500, Rudra YogPeeth Yoga Ashram, Rishikesh)</li>
@@ -392,8 +394,8 @@ export default function AboutPage() {
 
       <CompassDivider className="my-20" />
 
-      <section className="text-center">
-        <p className="text-xs uppercase tracking-[0.18em] text-gold">Ha magadra ismertél</p>
+      <section data-reveal className="text-center">
+        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha magadra ismertél</p>
         <h2 className="mx-auto mt-4 max-w-2xl text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">
           Kezdjük el együtt.
         </h2>
@@ -410,7 +412,7 @@ export default function AboutPage() {
       </section>
 
       <footer className="mt-20 border-t border-line pt-6 text-xs text-ink-soft">
-        <p className="uppercase tracking-[0.16em] text-gold">Források</p>
+        <p className="uppercase tracking-[0.16em] text-gold-ink">Források</p>
         <ul className="mt-2 space-y-1">
           <li>WHO (2022): World mental health report: transforming mental health for all</li>
           <li>WHO (2019): Burn-out an „occupational phenomenon”: International Classification of Diseases (BNO-11)</li>

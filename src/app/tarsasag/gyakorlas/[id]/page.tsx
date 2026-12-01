@@ -40,11 +40,11 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <MemberNav active="/gyakorlas" />
 
-      <Link href={tp("/gyakorlas")} className="inline-flex items-center gap-1.5 text-sm text-ink-soft transition-colors duration-300 hover:text-gold">
+      <Link href={tp("/gyakorlas")} className="inline-flex items-center gap-1.5 text-sm text-ink-soft transition-colors duration-300 hover:text-gold-ink">
         <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden /> Vissza a gyakorláshoz
       </Link>
 
-      <p className="mt-8 text-xs uppercase tracking-[0.18em] text-gold">
+      <p className="mt-8 text-xs uppercase tracking-[0.18em] text-gold-ink">
         {TRACK_LABEL[lesson.track] ?? "Gyakorlás"} · {moduleTitle} · {lesson.week_number === 9 ? "+1. hét" : `${lesson.week_number}. hét`}
         {lesson.duration_seconds ? ` · ${Math.round(lesson.duration_seconds / 60)} perc` : ""}
       </p>
@@ -83,7 +83,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         {done ? (
           <>
             <span className="inline-flex items-center gap-2 text-sm text-forest">
-              <Check className="h-4 w-4 text-gold" strokeWidth={2} aria-hidden /> Mára kipipálva
+              <Check className="h-4 w-4 text-gold-ink" strokeWidth={2} aria-hidden /> Mára kipipálva
             </span>
             <button className={buttonSecondary}>Visszavonom</button>
           </>

@@ -63,7 +63,7 @@ export default async function AdminMembers({ searchParams }: { searchParams: SP 
                   {" · "}Díjmentes üzenet: {t.free_messages_remaining} · Konzultáció: {t.free_consultations_remaining}
                 </p>
               </div>
-              <Link href={tp("/admin/tagok")} className="text-sm text-ink-soft hover:text-gold">
+              <Link href={tp("/admin/tagok")} className="text-sm text-ink-soft hover:text-gold-ink">
                 Bezárás
               </Link>
             </div>
@@ -82,7 +82,7 @@ export default async function AdminMembers({ searchParams }: { searchParams: SP 
                   <label key={name} className="flex items-center gap-2">
                     <input type="checkbox" name={name} defaultChecked={on} className="accent-[var(--color-gold)]" />
                     {text}
-                    {bought && <span className="text-xs text-gold">(gyorsítva megvásárolta)</span>}
+                    {bought && <span className="text-xs text-gold-ink">(gyorsítva megvásárolta)</span>}
                   </label>
                 ))}
               </div>
@@ -155,7 +155,7 @@ export default async function AdminMembers({ searchParams }: { searchParams: SP 
                 {members!.map((m) => (
                   <tr key={m.id} className="border-b border-line/60">
                     <td className="py-2.5 pr-4">
-                      <Link href={tp(`/admin/tagok?tag=${m.id}`)} className="text-forest hover:text-gold">
+                      <Link href={tp(`/admin/tagok?tag=${m.id}`)} className="text-forest hover:text-gold-ink">
                         {m.display_name || m.email}
                       </Link>
                       <p className="text-xs text-ink-soft">{m.email}</p>
@@ -186,7 +186,7 @@ export default async function AdminMembers({ searchParams }: { searchParams: SP 
           <ol className="mt-6 space-y-1.5 text-sm">
             {top10!.map((p) => (
               <li key={p.user_id} className="flex gap-3">
-                <span className="w-6 text-right font-serif text-gold">{p.pos}.</span>
+                <span className="w-6 text-right font-serif text-gold-ink">{p.pos}.</span>
                 <span className="text-forest">{p.display_name || p.email}</span>
                 <span className="text-ink-soft">{p.email}</span>
                 <span className="ml-auto text-ink-soft">{p.xp} XP</span>

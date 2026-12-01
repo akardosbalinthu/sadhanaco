@@ -20,7 +20,7 @@ export async function MemberNav({ active }: { active: string }) {
         <Link
           key={i.href}
           href={tp(i.href)}
-          className={i.href === active ? "text-forest underline decoration-gold underline-offset-8" : "text-ink-soft hover:text-gold"}
+          className={i.href === active ? "text-forest underline decoration-gold underline-offset-8" : "text-ink-soft hover:text-gold-ink"}
         >
           {i.label}
         </Link>

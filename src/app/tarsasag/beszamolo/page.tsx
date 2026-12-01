@@ -72,7 +72,7 @@ export default async function WeeklyReportPage({ searchParams }: { searchParams:
         </form>
         {current?.admin_reply && (
           <div className="mt-8 border-t border-line pt-5">
-            <p className="text-xs uppercase tracking-[0.16em] text-gold">A visszajelzésem</p>
+            <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">A visszajelzésem</p>
             <p className="mt-2 whitespace-pre-line text-ink">{current.admin_reply}</p>
           </div>
         )}
@@ -85,7 +85,7 @@ export default async function WeeklyReportPage({ searchParams }: { searchParams:
             {past.map((r) => (
               <li key={r.id}>
                 <GildedCard>
-                  <p className="text-xs uppercase tracking-[0.18em] text-gold">
+                  <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
                     {fmtDay(r.week_start)} · {r.practice_days} gyakorlónap
                   </p>
                   {r.went_well && <p className="mt-3 text-sm text-ink"><span className="text-ink-soft">Jól ment: </span>{r.went_well}</p>}

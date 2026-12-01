@@ -41,11 +41,11 @@ export default async function AdminKindMessages({ searchParams }: { searchParams
                   <GildedCard className={priority ? "border-gold/50" : ""}>
                     <div className="flex flex-wrap items-baseline justify-between gap-3">
                       <p className="font-serif text-xl text-forest">
-                        <span className="mr-2 text-gold">{i + 1}.</span>
+                        <span className="mr-2 text-gold-ink">{i + 1}.</span>
                         {m.recipient_name}
                         {m.recipient_phone && <span className="ml-3 font-sans text-base text-ink">{m.recipient_phone}</span>}
                       </p>
-                      <p className="text-sm text-gold">
+                      <p className="text-sm text-gold-ink">
                         {priority ? (m.is_free ? "Elsőbbségi · keretből" : `Elsőbbségi · ${huf(m.amount_huf)}`) : "Díjmentes"}
                         {m.status === "followup" && " · utánkövetés"}
                       </p>
@@ -105,7 +105,7 @@ export default async function AdminKindMessages({ searchParams }: { searchParams
               <li key={m.id} className="flex flex-wrap gap-x-3 border-b border-line/60 pb-2">
                 <span className="text-forest">{m.recipient_name}</span>
                 <span className="text-ink-soft">{m.kind === "priority" ? "elsőbbségi" : "díjmentes"}</span>
-                <span className={m.status === "delivered" ? "text-gold" : "text-ink-soft"}>
+                <span className={m.status === "delivered" ? "text-gold-ink" : "text-ink-soft"}>
                   {m.status === "delivered" ? "kézbesítve" : "sikertelen"}
                 </span>
                 <span className="ml-auto text-ink-soft">{fmtDateTime(m.delivered_at ?? m.closed_at)}</span>

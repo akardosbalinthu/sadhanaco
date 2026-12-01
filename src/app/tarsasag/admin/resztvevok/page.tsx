@@ -55,7 +55,7 @@ export default async function ParticipantsPage({ searchParams }: { searchParams:
                       </div>
                       <div className="text-right text-sm">
                         {nextBy.get(r.id) && <p className="text-forest">Következő: {fmt(nextBy.get(r.id)!)}</p>}
-                        {n > 0 && <p className="text-xs text-gold">{n} megválaszolatlan beszámoló</p>}
+                        {n > 0 && <p className="text-xs text-gold-ink">{n} megválaszolatlan beszámoló</p>}
                       </div>
                     </GildedCard>
                   </Link>

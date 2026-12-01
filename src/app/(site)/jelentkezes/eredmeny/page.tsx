@@ -46,12 +46,12 @@ export default async function ResultPage({ searchParams }: { searchParams: SP })
           <LifestyleRadar values={map.pillars.map((p) => ({ name: p.name, value: p.value }))} className="mx-auto w-full max-w-lg" />
           {old && <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-4 text-center">
             <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-gold">Befelé</p>
+              <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Befelé</p>
               <p className="mt-1 font-serif text-2xl text-forest">{old.inward.toLocaleString("hu-HU")}</p>
               <p className="text-xs text-ink-soft">figyelem a testedre és a jelenre</p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-gold">Kifelé</p>
+              <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Kifelé</p>
               <p className="mt-1 font-serif text-2xl text-forest">{old.outward.toLocaleString("hu-HU")}</p>
               <p className="text-xs text-ink-soft">kapcsolódás másokhoz</p>
             </div>
@@ -60,16 +60,16 @@ export default async function ResultPage({ searchParams }: { searchParams: SP })
 
         <div className="space-y-8">
           <div>
-            <p className="text-xs uppercase tracking-[0.16em] text-gold">Az erősséged</p>
+            <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Az erősséged</p>
             <h2 className="mt-2 font-serif text-2xl text-forest">{map.strongest.name}</h2>
             <p className="mt-2 text-ink-soft">{map.strongest.strength} Erre biztosan építhetsz.</p>
           </div>
           {map.weakest && (
             <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-gold">A következő kis lépésed</p>
+              <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">A következő kis lépésed</p>
               <h2 className="mt-2 font-serif text-2xl text-forest">{map.weakest.name}</h2>
               <div className="mt-3 flex gap-3 rounded-lg bg-paper-deep/70 p-4">
-                <SproutIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" strokeWidth={1.5} aria-hidden />
+                <SproutIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.5} aria-hidden />
                 <p className="text-ink">{map.weakest.tip}</p>
               </div>
             </div>

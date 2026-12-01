@@ -3,7 +3,7 @@
 /*
  * Idegrendszer-barát paletta (CLAUDE.md 3. pont):
  * meleg törtfehér papír, mély olajzöld akcentus, sötét antracit szöveg.
- * Nincs sötét mód-váltás és nincs villogó animáció — szándékosan nyugodt felület.
+ * Nincs villogó animáció: csak lassú, egyszeri előtűnés és a lélegző ritmus — szándékosan nyugodt felület.
  */
 @theme {
   --color-paper: #faf9f6;
@@ -18,10 +18,22 @@
   --color-forest: #1c2520;
   --color-gold: #c5a059;
   --color-gold-soft: #e9dcc0;
+  /* Szöveghez használt, sötétebb arany: a kis feliratok így is jól olvashatók (kontraszt ~5:1). */
+  --color-gold-ink: #86662b;
   --color-alert: #8a3b2e;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  /* Saját tárhelyről betöltött betűk (@fontsource), teljes magyar ékezetkészlettel. */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  --animate-breathe: breathe 10s ease-in-out infinite;
+}
+
+/* Lélegző ritmus: 4 mp belégzés, 6 mp kilégzés – a hosszabb kilégzés a nyugalom üteme. */
+@keyframes breathe {
+  0% { transform: scale(1); opacity: 0.85; }
+  40% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.85; }
 }
 
 /*
@@ -40,6 +52,7 @@
   --color-forest: #e6ebe2;
   --color-gold: #cfa962;
   --color-gold-soft: #3b3323;
+  --color-gold-ink: #cfa962;
   --color-alert: #e0a493;
   color-scheme: dark;
 }
@@ -55,10 +68,65 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  line-height: 1.7;
+  line-height: 1.75;
   font-size: 1.0625rem;
+  font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* A címek: nyugodt, elegáns talpas betű, kissé szorosabb sorközzel. */
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+/* Billentyűzetes használatnál jól látható, de nem harsány fókuszjelzés. */
+:focus-visible {
+  outline: 2px solid var(--color-gold-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/*
+ * Lassú előtűnés görgetéskor: csak akkor rejtjük el előre a tartalmat, ha a szkript fut
+ * (html.reveal-ready), így szkript nélkül minden azonnal látszik. Egyszer történik meg, nem ismétlődik.
+ */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 900ms ease-out, transform 900ms ease-out;
+}
+html.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Szakaszsáv: a szakasz háttere a teljes képernyőszélességre kiér, vízszintes görgetés nélkül. */
+.band {
+  position: relative;
+  background: var(--color-paper-deep);
+  box-shadow: 0 0 0 100vmax var(--color-paper-deep);
+  clip-path: inset(0 -100vmax);
+}
+
+/* Görgetéskor a fejléc vékonyabb lesz (html[data-scrolled]). */
+.site-header-inner {
+  transition: padding 500ms ease;
+}
+html[data-scrolled] .site-header-inner {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+/* A gyakori kérdések válasza puhán tűnik elő. */
+details[open] > summary ~ * {
+  animation: soft-in 500ms ease-out;
+}
+@keyframes soft-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* Hosszabb szövegekben ne maradjon egy szó egyedül a sor végén. */
@@ -76,6 +144,10 @@ p, li {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+  html.reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 }
 

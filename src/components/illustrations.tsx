@@ -14,10 +14,15 @@ const line = {
 };
 
 /** Hajnali táj: szelíd dombok, kelő nap és egy lassú, hullámzó lélegzetvonal. */
-export function DawnLandscape({ className = "" }: Props) {
+export function DawnLandscape({ className = "", breathe = false }: Props & { breathe?: boolean }) {
   return (
     <svg viewBox="0 0 480 220" className={className} aria-hidden {...line}>
-      <g className="text-gold" strokeWidth={1}>
+      {/* A nap lassan „lélegzik” (4 mp belégzés, 6 mp kilégzés), ha a breathe be van kapcsolva. */}
+      <g
+        className={`text-gold ${breathe ? "animate-breathe" : ""}`}
+        strokeWidth={1}
+        style={breathe ? { transformOrigin: "300px 118px", transformBox: "view-box" } : undefined}
+      >
         <circle cx="300" cy="118" r="34" strokeOpacity={0.7} />
         <path d="M300 64v-14M346 82l10-10M254 82l-10-10M362 118h14M224 118h14" strokeOpacity={0.45} />
       </g>

@@ -35,12 +35,12 @@ export default async function AdminConsultations({ searchParams }: { searchParam
                   <GildedCard>
                     <div className="flex flex-wrap items-baseline justify-between gap-3">
                       <div>
-                        <Link href={tp(`/admin/tagok?tag=${c.user_id}`)} className="font-serif text-xl text-forest hover:text-gold">
+                        <Link href={tp(`/admin/tagok?tag=${c.user_id}`)} className="font-serif text-xl text-forest hover:text-gold-ink">
                           {p?.display_name || p?.email}
                         </Link>
                         <p className="text-xs text-ink-soft">{p?.email}</p>
                       </div>
-                      <p className="text-sm text-gold">{c.is_free ? "Díjmentes (éves keret)" : huf(c.price_huf)}</p>
+                      <p className="text-sm text-gold-ink">{c.is_free ? "Díjmentes (éves keret)" : huf(c.price_huf)}</p>
                     </div>
                     <p className="mt-3 text-sm text-ink-soft">
                       {STATUS[c.status]} · kérte: {fmtDateTime(c.created_at)} · {c.status === "scheduled" ? "időpont" : "javasolt időpont"}:{" "}
@@ -82,7 +82,7 @@ export default async function AdminConsultations({ searchParams }: { searchParam
               <li key={c.id} className="flex flex-wrap gap-x-3 border-b border-line/60 pb-2">
                 <span className="text-forest">{people.get(c.user_id)?.display_name || people.get(c.user_id)?.email}</span>
                 <span className="text-ink-soft">{c.is_free ? "díjmentes" : huf(c.price_huf)}</span>
-                <span className={c.status === "done" ? "text-gold" : "text-ink-soft"}>{STATUS[c.status]}</span>
+                <span className={c.status === "done" ? "text-gold-ink" : "text-ink-soft"}>{STATUS[c.status]}</span>
                 <span className="ml-auto text-ink-soft">{fmtDateTime(c.requested_for ?? c.created_at)}</span>
               </li>
             ))}

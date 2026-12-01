@@ -11,12 +11,12 @@ const nav = [
   { href: "/nyilt-estek", label: "Nyílt Estek" },
 ];
 
-const navLink = "transition-colors duration-300 hover:text-gold";
+const navLink = "transition-colors duration-300 hover:text-gold-ink";
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-gold/30">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5">
+    <header className="top-0 z-40 border-b border-gold/30 bg-paper/90 backdrop-blur-sm sm:sticky">
+      <div className="site-header-inner mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5">
         <Link href="/" className="font-serif text-lg text-forest">
           {SITE.name}
         </Link>
@@ -57,7 +57,7 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-ink-soft">
         <div className="max-w-sm space-y-3">
-          <p className="text-xs uppercase leading-relaxed tracking-[0.18em] text-gold">Sādhana Társaság – Jelenlét, Tudatosság, Szabadság</p>
+          <p className="text-xs uppercase leading-relaxed tracking-[0.18em] text-gold-ink">Sādhana Társaság – Jelenlét, Tudatosság, Szabadság</p>
           <p className="text-xs leading-relaxed">
             A Sādhana Társaság életmód- és stresszkezelési közösség; nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt.
           </p>

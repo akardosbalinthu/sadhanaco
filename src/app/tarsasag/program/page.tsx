@@ -57,7 +57,7 @@ export default async function MyProgramPage() {
     <main className="mx-auto max-w-5xl px-6 py-12">
       <MemberNav active="/program" />
 
-      <p className="text-xs uppercase tracking-[0.18em] text-gold">Programom · {PHASE_LABEL[p.phase]}</p>
+      <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Programom · {PHASE_LABEL[p.phase]}</p>
       <h1 className="mt-3 font-serif text-4xl text-forest">Üdv{name ? `, ${name}` : ""}!</h1>
       <p className="mt-3 text-ink-soft">
         {p.phase === "hamarosan"
@@ -90,7 +90,7 @@ export default async function MyProgramPage() {
 
       <section className="mt-10 grid gap-5 lg:grid-cols-[1.2fr_1fr]">
         <GildedCard ornate className="p-7">
-          <p className="text-xs uppercase tracking-[0.18em] text-gold">A következő alkalmunk</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">A következő alkalmunk</p>
           {next ? (
             <>
               <p className="mt-3 font-serif text-2xl text-forest">{fmtFull(next.starts_at)}</p>
@@ -127,7 +127,7 @@ export default async function MyProgramPage() {
 
         {reportsOpen ? (
         <GildedCard className="p-7">
-          <p className="text-xs uppercase tracking-[0.18em] text-gold">Heti beszámoló</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Heti beszámoló</p>
           {p.report_done ? (
             <p className="mt-3 text-ink-soft">Erre a hétre már megírtad. Köszönöm!</p>
           ) : (
@@ -138,14 +138,14 @@ export default async function MyProgramPage() {
           </Link>
           {lastReply?.admin_reply && (
             <div className="mt-6 border-t border-line pt-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-gold">Legutóbbi visszajelzésem</p>
+              <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Legutóbbi visszajelzésem</p>
               <p className="mt-2 line-clamp-4 whitespace-pre-line text-sm text-ink">{lastReply.admin_reply}</p>
             </div>
           )}
         </GildedCard>
         ) : (
           <GildedCard className="p-7">
-            <p className="text-xs uppercase tracking-[0.18em] text-gold">Gyakorlás</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Gyakorlás</p>
             <p className="mt-3 text-ink-soft">
               {p.phase === "hamarosan"
                 ? "A heti beszámoló a program első hetén nyílik meg."
@@ -161,7 +161,7 @@ export default async function MyProgramPage() {
       <CompassDivider className="my-14" />
 
       <section>
-        <p className="text-xs uppercase tracking-[0.18em] text-gold">Személyre szabott gyakorlási terv</p>
+        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Személyre szabott gyakorlási terv</p>
         <h2 className="mt-2 font-serif text-3xl text-forest">A terved</h2>
         <GildedCard className="mt-6 p-7">
           {p.practice_plan ? (
@@ -178,7 +178,7 @@ export default async function MyProgramPage() {
       <CompassDivider className="my-14" />
 
       <section>
-        <p className="text-xs uppercase tracking-[0.18em] text-gold">Alkalmaink</p>
+        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Alkalmaink</p>
         <h2 className="mt-2 font-serif text-3xl text-forest">
           {total > 0 ? `${done} / ${total} alkalom megtartva` : "Időpontok"}
         </h2>

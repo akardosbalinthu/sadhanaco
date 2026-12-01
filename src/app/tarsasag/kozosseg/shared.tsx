@@ -19,7 +19,7 @@ export function AuthorLine({ author, at, edited }: { author: Author | undefined;
   return (
     <p className="text-xs text-ink-soft">
       <span className="text-sm text-forest">{author?.display_name || "Egykori tag"}</span>
-      {author?.is_current_member && author.current_stage_label && <span className="ml-2 text-gold">{author.current_stage_label}</span>}
+      {author?.is_current_member && author.current_stage_label && <span className="ml-2 text-gold-ink">{author.current_stage_label}</span>}
       <span className="ml-2">· {when(at)}</span>
       {edited && <span className="ml-1">(szerkesztve)</span>}
     </p>

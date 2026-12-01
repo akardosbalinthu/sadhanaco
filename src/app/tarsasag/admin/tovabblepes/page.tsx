@@ -37,12 +37,12 @@ export default async function AdminProgression({ searchParams }: { searchParams:
                   <GildedCard>
                     <div className="flex flex-wrap items-baseline justify-between gap-3">
                       <div>
-                        <Link href={tp(`/admin/tagok?tag=${r.user_id}`)} className="font-serif text-xl text-forest hover:text-gold">
+                        <Link href={tp(`/admin/tagok?tag=${r.user_id}`)} className="font-serif text-xl text-forest hover:text-gold-ink">
                           {p?.display_name || p?.email}
                         </Link>
                         <p className="text-xs text-ink-soft">{p?.email}</p>
                       </div>
-                      <p className="text-sm text-gold">{STAGE[r.target_stage]}</p>
+                      <p className="text-sm text-gold-ink">{STAGE[r.target_stage]}</p>
                     </div>
                     <p className="mt-3 text-sm text-ink-soft">
                       {STATUS[r.status]} · kérte: {fmtDateTime(r.created_at)}
@@ -94,7 +94,7 @@ export default async function AdminProgression({ searchParams }: { searchParams:
               <li key={r.id} className="flex flex-wrap gap-x-3 border-b border-line/60 pb-2">
                 <span className="text-forest">{people.get(r.user_id)?.display_name || people.get(r.user_id)?.email}</span>
                 <span className="text-ink-soft">{STAGE[r.target_stage]}</span>
-                <span className={r.status === "approved" ? "text-gold" : "text-ink-soft"}>{STATUS[r.status]}</span>
+                <span className={r.status === "approved" ? "text-gold-ink" : "text-ink-soft"}>{STATUS[r.status]}</span>
                 <span className="ml-auto text-ink-soft">{fmtDateTime(r.decided_at)}</span>
               </li>
             ))}

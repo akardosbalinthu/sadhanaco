@@ -15,7 +15,7 @@ export default async function ProgramHome() {
   return (
     <main className="mx-auto max-w-xl px-6 py-24">
       <GildedCard className="p-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-gold">Programom</p>
+        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Programom</p>
         <h1 className="mt-3 font-serif text-3xl text-forest">Az egyéni program résztvevőinek felülete</h1>
         <p className="mt-4 text-ink-soft">
           Itt éred el a tananyagot, a gyakorlási tervedet, a heti beszámolót és a következő alkalmunk időpontját.

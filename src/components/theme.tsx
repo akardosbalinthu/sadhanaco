@@ -64,7 +64,7 @@ export function ThemeToggle() {
       onClick={cycle}
       title={`${LABEL[choice]} – kattints a váltáshoz`}
       aria-label={`Megjelenés: ${LABEL[choice]}. Kattints a váltáshoz.`}
-      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-line text-ink-soft transition-colors duration-300 hover:border-gold hover:text-gold"
+      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-line text-ink-soft transition-colors duration-300 hover:border-gold hover:text-gold-ink"
     >
       <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden />
     </button>

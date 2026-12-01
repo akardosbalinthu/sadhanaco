@@ -31,10 +31,10 @@ export function AdminNav({ counts }: { counts: Record<string, number> }) {
           <Link
             key={i.href}
             href={`${base}${i.href}`}
-            className={active ? "text-forest underline decoration-gold underline-offset-8" : "text-ink-soft hover:text-gold"}
+            className={active ? "text-forest underline decoration-gold underline-offset-8" : "text-ink-soft hover:text-gold-ink"}
           >
             {i.label}
-            {n > 0 && <span className="ml-1.5 text-xs text-gold">({n})</span>}
+            {n > 0 && <span className="ml-1.5 text-xs text-gold-ink">({n})</span>}
           </Link>
         );
       })}

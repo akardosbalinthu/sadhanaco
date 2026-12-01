@@ -37,7 +37,7 @@ export default async function JournalPage() {
         {(entries ?? []).map((e) => (
           <li key={e.id}>
             <GildedCard>
-              <p className="text-xs uppercase tracking-[0.18em] text-gold">
+              <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
                 {new Date(e.entry_on).toLocaleDateString("hu-HU", { year: "numeric", month: "long", day: "numeric" })}
               </p>
               <p className="mt-2 whitespace-pre-line text-sm text-ink">{e.body}</p>

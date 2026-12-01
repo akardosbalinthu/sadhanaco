@@ -120,7 +120,7 @@ export default async function AdminCurriculum({ searchParams }: { searchParams: 
         <>
           <section>
             <H2>{mod.title}</H2>
-            {mod.subtitle && <p className="mt-1 text-sm text-gold">{mod.subtitle}</p>}
+            {mod.subtitle && <p className="mt-1 text-sm text-gold-ink">{mod.subtitle}</p>}
             <p className="mt-2 max-w-2xl text-sm text-ink-soft">
               A leckék hetente nyílnak, a tag egyéni belépésétől számítva. Csak a közzétett leckék látszanak; a
               nyilvános leírásokban ne szerepeljen konkrét gyakorlatnév.
@@ -140,7 +140,7 @@ export default async function AdminCurriculum({ searchParams }: { searchParams: 
                           {TRACK[l.track as keyof typeof TRACK] ?? l.track} · {KIND[l.kind]}
                           {l.duration_seconds ? ` · ${Math.round(l.duration_seconds / 60)} perc` : ""}
                         </span>
-                        <span className={`ml-auto text-xs ${l.is_published ? "text-gold" : "text-ink-soft"}`}>
+                        <span className={`ml-auto text-xs ${l.is_published ? "text-gold-ink" : "text-ink-soft"}`}>
                           {l.is_published ? "közzétéve" : "piszkozat"}
                           {!l.bunny_video_id && l.kind !== "text" && " · nincs média"}
                         </span>

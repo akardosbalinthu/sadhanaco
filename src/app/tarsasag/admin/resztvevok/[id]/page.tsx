@@ -46,7 +46,7 @@ export default async function ParticipantDetail({ params, searchParams }: { para
     <div className="space-y-14">
       <Flash sp={sp} />
       <div>
-        <Link href={tp("/admin/resztvevok")} className="text-sm text-ink-soft hover:text-gold">← Résztvevők</Link>
+        <Link href={tp("/admin/resztvevok")} className="text-sm text-ink-soft hover:text-gold-ink">← Résztvevők</Link>
         <h1 className="mt-3 font-serif text-3xl text-forest">{name}</h1>
         <p className="mt-1 text-sm text-ink-soft">
           {p?.email} · {fmtDate(e.starts_on)} – {fmtDate(end.toISOString())} · {e.status === "aktiv" ? "aktív" : `lezárva ${fmtDateTime(e.closed_at)}`}
@@ -149,7 +149,7 @@ export default async function ParticipantDetail({ params, searchParams }: { para
             {reports!.map((r) => (
               <li key={r.id}>
                 <GildedCard className={`p-5 ${r.admin_reply ? "" : "border-gold/50"}`}>
-                  <p className="text-xs uppercase tracking-[0.16em] text-gold">
+                  <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">
                     A hét kezdete: {fmtDate(r.week_start)} · {r.practice_days} gyakorlónap · beküldve {fmtDateTime(r.updated_at)}
                   </p>
                   {r.went_well && <p className="mt-3 text-sm text-ink"><span className="text-ink-soft">Jól ment: </span>{r.went_well}</p>}

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/inter";
+import "@fontsource/eb-garamond/500.css";
+import "@fontsource/eb-garamond/500-italic.css";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { themeInitScript } from "@/components/theme";

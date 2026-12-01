@@ -50,7 +50,7 @@ export default async function OpenEveningsPage() {
         <EveningLamp className="mx-auto hidden h-44 w-44 lg:block" />
       </div>
 
-      <section className="mt-14" aria-labelledby="alkalmak">
+      <section data-reveal className="mt-14" aria-labelledby="alkalmak">
         <h2 id="alkalmak" className="sr-only">
           Közelgő alkalmak
         </h2>
@@ -65,7 +65,7 @@ export default async function OpenEveningsPage() {
             return (
               <GildedCard key={e.id} className="flex flex-wrap items-center justify-between gap-5">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.16em] text-gold">
+                  <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">
                     {formatEventDate(e.starts_at)} · {formatTime(e.starts_at)}
                     {e.ends_at ? `–${formatTime(e.ends_at)}` : ""}
                   </p>
@@ -95,12 +95,12 @@ export default async function OpenEveningsPage() {
 
       <CompassDivider className="my-20" />
 
-      <section>
+      <section data-reveal>
         <SectionTitle eyebrow="Mi történik egy esten?" title="Egy nyugodt este, négy lépésben." />
         <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {FLOW.map((f, i) => (
             <li key={f.title} className="border-t border-gold/30 pt-5">
-              <span className="font-serif text-2xl text-gold">{i + 1}.</span>
+              <span className="font-serif text-2xl text-gold-ink">{i + 1}.</span>
               <h3 className="mt-2 font-serif text-xl text-forest">{f.title}</h3>
               <p className="mt-2 text-[15px] text-ink-soft">{f.text}</p>
             </li>
@@ -110,12 +110,12 @@ export default async function OpenEveningsPage() {
 
       <CompassDivider className="my-20" />
 
-      <section>
+      <section data-reveal>
         <SectionTitle eyebrow="Jó tudni" title="Mielőtt jelentkezel" />
         <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {GOOD_TO_KNOW.map(({ Icon, title, text }) => (
             <div key={title} className="flex gap-4">
-              <Icon className="mt-1 h-5 w-5 shrink-0 text-gold" strokeWidth={1.25} aria-hidden />
+              <Icon className="mt-1 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
               <div>
                 <h3 className="font-serif text-xl text-forest">{title}</h3>
                 <p className="mt-1 text-[15px] text-ink-soft">{text}</p>
@@ -127,8 +127,8 @@ export default async function OpenEveningsPage() {
 
       <CompassDivider className="my-20" />
 
-      <section className="text-center">
-        <p className="text-xs uppercase tracking-[0.18em] text-gold">Ha jólesett az este</p>
+      <section data-reveal className="text-center">
+        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha jólesett az este</p>
         <h2 className="mx-auto mt-4 max-w-2xl text-balance font-serif text-3xl leading-snug text-forest">
           Vidd haza a nyugalmat – és tartsd is meg.
         </h2>

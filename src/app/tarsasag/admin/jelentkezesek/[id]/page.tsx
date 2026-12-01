@@ -48,7 +48,7 @@ export default async function ApplicationDetail({ params, searchParams }: { para
     <div className="space-y-12">
       <Flash sp={sp} />
       <div>
-        <Link href={tp("/admin/jelentkezesek")} className="text-sm text-ink-soft hover:text-gold">← Jelentkezések</Link>
+        <Link href={tp("/admin/jelentkezesek")} className="text-sm text-ink-soft hover:text-gold-ink">← Jelentkezések</Link>
         <h1 className="mt-3 font-serif text-3xl text-forest">{a.full_name}</h1>
         <p className="mt-1 text-sm text-ink-soft">
           <a href={`mailto:${a.email}`} className="underline decoration-gold/50 underline-offset-4">{a.email}</a>
@@ -63,7 +63,7 @@ export default async function ApplicationDetail({ params, searchParams }: { para
       </div>
 
       <GildedCard ornate className="p-6">
-        <p className="text-xs uppercase tracking-[0.18em] text-gold">Konzultáció</p>
+        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Konzultáció</p>
         {slot ? (
           <>
             <p className="mt-2 font-serif text-xl text-forest">{fmtDateTime(slot.starts_at)} · {slot.duration_minutes} perc</p>
@@ -120,7 +120,7 @@ export default async function ApplicationDetail({ params, searchParams }: { para
                 {map.weakest && <p><span className="text-ink-soft">Következő lépés:</span> <span className="text-forest">{map.weakest.name}</span></p>}
                 {a.problem && (
                   <div className="rounded-lg bg-paper-deep/70 p-4">
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold">{v4 ? "Min szeretne változtatni?" : "Mi hozott ide?"}</p>
+                    <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">{v4 ? "Min szeretne változtatni?" : "Mi hozott ide?"}</p>
                     <p className="mt-2 whitespace-pre-line text-ink">{a.problem}</p>
                   </div>
                 )}
@@ -132,7 +132,7 @@ export default async function ApplicationDetail({ params, searchParams }: { para
             <ul className="mt-5 divide-y divide-line border-y border-line">
               {qs.map((q) => (
                 <li key={q.key} className="flex items-baseline justify-between gap-4 py-2.5 text-sm">
-                  <span className="text-ink-soft"><span className="text-gold">{q.area}</span> · {q.text}</span>
+                  <span className="text-ink-soft"><span className="text-gold-ink">{q.area}</span> · {q.text}</span>
                   <span className="shrink-0 font-serif text-lg text-forest">{answers[q.key]}</span>
                 </li>
               ))}
@@ -153,7 +153,7 @@ export default async function ApplicationDetail({ params, searchParams }: { para
               <div key={p.key} className="rounded-lg border border-line p-4">
                 <dt className="flex items-baseline justify-between gap-3">
                   <span className="font-serif text-lg text-forest">{p.title}</span>
-                  <span className="text-sm text-gold">{v.rating ? `${v.rating}/5 · ${RATING_LABELS[v.rating - 1]}` : "–"}</span>
+                  <span className="text-sm text-gold-ink">{v.rating ? `${v.rating}/5 · ${RATING_LABELS[v.rating - 1]}` : "–"}</span>
                 </dt>
                 {p.key === "alvas" && v.hours != null && <dd className="mt-1 text-sm text-ink">Átlagosan {v.hours} óra alvás</dd>}
                 {v.note && <dd className="mt-1 whitespace-pre-line text-sm text-ink-soft">{v.note}</dd>}

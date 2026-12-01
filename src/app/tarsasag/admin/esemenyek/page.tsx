@@ -38,7 +38,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
           <GildedCard className="p-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-gold">{EVENT_KIND_LABEL[e.kind]}</p>
+                <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">{EVENT_KIND_LABEL[e.kind]}</p>
                 <h2 className="mt-2 font-serif text-2xl text-forest">{e.title}</h2>
                 <p className="mt-2 text-sm text-ink-soft">
                   {fmtDateTime(e.starts_at)} · {e.is_online ? "online" : e.location ?? "helyszín nincs megadva"} · létszám:{" "}
@@ -57,7 +57,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
                   {e.cancelled_at ? "Lemondva" : e.is_published ? "Közzétéve" : "Piszkozat (még senki nem látja)"}
                 </p>
               </div>
-              <Link href={tp("/admin/esemenyek")} className="text-sm text-ink-soft hover:text-gold">
+              <Link href={tp("/admin/esemenyek")} className="text-sm text-ink-soft hover:text-gold-ink">
                 Bezárás
               </Link>
             </div>
@@ -119,7 +119,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
             <div className="mt-8 flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-6">
               <h3 className="font-serif text-lg text-forest">Résztvevők</h3>
               {registrations.length > 0 && (
-                <a href={tp(`/admin/esemenyek/${e.id}/resztvevok.csv`)} className="text-sm text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold">
+                <a href={tp(`/admin/esemenyek/${e.id}/resztvevok.csv`)} className="text-sm text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold-ink">
                   Letöltés (CSV, Excelhez)
                 </a>
               )}
@@ -139,7 +139,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
                       </span>
                       {(r.phone || r.safety_note) && (
                         <span className="basis-full text-xs text-ink-soft">
-                          {r.phone && <a href={`tel:${r.phone.replace(/[^+0-9]/g, "")}`} className="text-forest hover:text-gold">{r.phone}</a>}
+                          {r.phone && <a href={`tel:${r.phone.replace(/[^+0-9]/g, "")}`} className="text-forest hover:text-gold-ink">{r.phone}</a>}
                           {r.safety_note && (
                             <span className={/^nincs\.?$/i.test(r.safety_note.trim()) ? "" : "text-alert"}> · Biztonság: {r.safety_note}</span>
                           )}
@@ -173,11 +173,11 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
             {events!.map((ev) => (
               <li key={ev.id} className="flex flex-wrap gap-x-3 border-b border-line/60 pb-2">
                 <span className="w-44 text-ink-soft">{fmtDateTime(ev.starts_at)}</span>
-                <Link href={tp(`/admin/esemenyek?esemeny=${ev.id}`)} className="text-forest hover:text-gold">
+                <Link href={tp(`/admin/esemenyek?esemeny=${ev.id}`)} className="text-forest hover:text-gold-ink">
                   {ev.title}
                 </Link>
                 <span className="text-ink-soft">{EVENT_KIND_LABEL[ev.kind]}</span>
-                <span className={`ml-auto ${ev.is_published && !ev.cancelled_at ? "text-gold" : "text-ink-soft"}`}>
+                <span className={`ml-auto ${ev.is_published && !ev.cancelled_at ? "text-gold-ink" : "text-ink-soft"}`}>
                   {ev.cancelled_at ? "lemondva" : ev.is_published ? "közzétéve" : "piszkozat"}
                 </span>
               </li>

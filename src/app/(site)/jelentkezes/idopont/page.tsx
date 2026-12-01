@@ -124,7 +124,7 @@ export default async function BookingPage({ searchParams }: { searchParams: SP }
                     <input type="hidden" name="t" value={token} />
                     <input type="hidden" name="slot" value={s.id} />
                     <button className="inline-flex items-center gap-2 rounded-md border border-forest/40 px-4 py-2 text-forest transition-colors duration-300 hover:border-forest hover:bg-paper-deep">
-                      <Check className="h-3.5 w-3.5 text-gold" strokeWidth={2} aria-hidden />
+                      <Check className="h-3.5 w-3.5 text-gold-ink" strokeWidth={2} aria-hidden />
                       {timeFmt.format(new Date(s.starts_at))}
                       <span className="text-xs text-ink-soft">· {s.duration_minutes} perc</span>
                     </button>

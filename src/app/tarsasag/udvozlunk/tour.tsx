@@ -61,7 +61,7 @@ export function Tour({ hasOrder }: { hasOrder: boolean }) {
   return (
     <GildedCard className="p-8 sm:p-10">
       <div className="flex items-center justify-between text-xs text-ink-soft">
-        <span className="uppercase tracking-[0.18em] text-gold">{step.eyebrow}</span>
+        <span className="uppercase tracking-[0.18em] text-gold-ink">{step.eyebrow}</span>
         <span>
           {i + 1} / {STEPS.length}
         </span>
@@ -85,7 +85,7 @@ export function Tour({ hasOrder }: { hasOrder: boolean }) {
           </button>
         ) : (
           <form action={finishOnboarding}>
-            <button className="text-sm text-ink-soft underline decoration-gold/50 underline-offset-4 hover:text-gold">Kihagyom</button>
+            <button className="text-sm text-ink-soft underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">Kihagyom</button>
           </form>
         )}
         {last ? (

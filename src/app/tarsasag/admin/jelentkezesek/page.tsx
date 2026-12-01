@@ -40,7 +40,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
       </p>
       <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
         {tabs.map(([k, label]) => (
-          <Link key={k} href={`${tp("/admin/jelentkezesek")}?szuro=${k}`} className={k === filter ? "text-forest underline decoration-gold underline-offset-8" : "text-ink-soft hover:text-gold"}>
+          <Link key={k} href={`${tp("/admin/jelentkezesek")}?szuro=${k}`} className={k === filter ? "text-forest underline decoration-gold underline-offset-8" : "text-ink-soft hover:text-gold-ink"}>
             {label}
           </Link>
         ))}
@@ -62,7 +62,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
                   </div>
                   <div className="text-right text-sm">
                     <p className={a.qualified ? "text-forest" : "text-ink-soft"}>{APP_STATUS_LABEL[a.status]}</p>
-                    {slotBy.get(a.id) && <p className="text-xs text-gold">Konzultáció: {fmtDateTime(slotBy.get(a.id))}</p>}
+                    {slotBy.get(a.id) && <p className="text-xs text-gold-ink">Konzultáció: {fmtDateTime(slotBy.get(a.id))}</p>}
                   </div>
                 </GildedCard>
               </Link>

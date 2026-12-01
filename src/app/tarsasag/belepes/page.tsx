@@ -13,7 +13,7 @@ export default async function LoginPage({
   return (
     <main className="mx-auto flex max-w-sm flex-col justify-center px-6 py-24">
       <GildedCard className="p-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-gold">
+        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
           Programom
         </p>
         <h1 className="mt-3 font-serif text-3xl text-forest">Belépés</h1>

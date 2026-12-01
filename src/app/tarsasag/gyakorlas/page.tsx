@@ -45,17 +45,17 @@ export default async function PracticePage() {
     <main className="mx-auto max-w-5xl px-6 py-12">
       <MemberNav active="/gyakorlas" />
 
-      <p className="text-xs uppercase tracking-[0.18em] text-gold">Programom · Gyakorlás</p>
+      <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Programom · Gyakorlás</p>
       <h1 className="mt-3 font-serif text-4xl text-forest">{current?.title ?? "Tananyag"}</h1>
       {current?.subtitle && <p className="mt-2 text-ink-soft">{current.subtitle}</p>}
 
       <GildedCard className="mt-8 p-7">
-        <p className="text-xs uppercase tracking-[0.18em] text-gold">Az utad a programban</p>
+        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Az utad a programban</p>
         <ol className="mt-4 space-y-3">
           {stages.map((s) => (
             <li key={s.stage} className="flex items-start gap-3">
               {s.open ? (
-                <Circle className={`mt-1 h-4 w-4 shrink-0 ${s.stage === current?.stage ? "fill-gold text-gold" : "text-gold"}`} strokeWidth={1.5} aria-hidden />
+                <Circle className={`mt-1 h-4 w-4 shrink-0 ${s.stage === current?.stage ? "fill-gold text-gold-ink" : "text-gold-ink"}`} strokeWidth={1.5} aria-hidden />
               ) : (
                 <Lock className="mt-1 h-4 w-4 shrink-0 text-ink-soft/60" strokeWidth={1.5} aria-label="még nem nyílt meg" />
               )}
@@ -74,7 +74,7 @@ export default async function PracticePage() {
       <CompassDivider className="my-14" />
 
       <section>
-        <p className="text-xs uppercase tracking-[0.18em] text-gold">Gyakorlás</p>
+        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Gyakorlás</p>
         <h2 className="mt-2 font-serif text-3xl text-forest">{week ? `${week}. hét` : "Ezen a héten"}</h2>
         {thisWeek.length === 0 && earlier.length === 0 ? (
           <GildedCard className="mt-6 text-sm text-ink-soft">
@@ -99,12 +99,12 @@ export default async function PracticePage() {
                       </button>
                     </form>
                     <div>
-                      <p className="text-xs uppercase tracking-[0.18em] text-gold">
+                      <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
                         {TRACK_LABEL[l.track] ?? "Gyakorlás"} · {l.week_number}. hét
                         {l.duration_seconds ? ` · ${Math.round(l.duration_seconds / 60)} perc` : ""}
                       </p>
                       <h3 className="mt-1 font-serif text-lg text-forest">
-                        <Link href={tp(`/gyakorlas/${l.id}`)} className="transition-colors duration-300 hover:text-gold">
+                        <Link href={tp(`/gyakorlas/${l.id}`)} className="transition-colors duration-300 hover:text-gold-ink">
                           {l.title}
                         </Link>
                       </h3>

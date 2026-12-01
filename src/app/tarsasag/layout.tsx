@@ -11,7 +11,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const navLink = "transition-colors duration-300 hover:text-gold";
+const navLink = "transition-colors duration-300 hover:text-gold-ink";
 
 export default async function ProgramLayout({ children }: { children: React.ReactNode }) {
   let loggedIn = false;

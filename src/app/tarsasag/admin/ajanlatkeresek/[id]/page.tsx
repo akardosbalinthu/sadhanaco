@@ -29,7 +29,7 @@ export default async function InquiryDetail({ params, searchParams }: { params: 
     <div className="space-y-12">
       <Flash sp={sp} />
       <div>
-        <Link href={tp("/admin/ajanlatkeresek")} className="text-sm text-ink-soft hover:text-gold">← Ajánlatkérések</Link>
+        <Link href={tp("/admin/ajanlatkeresek")} className="text-sm text-ink-soft hover:text-gold-ink">← Ajánlatkérések</Link>
         <h1 className="mt-3 font-serif text-3xl text-forest">{r.company_name}</h1>
         <p className="mt-1 text-sm text-ink-soft">
           {r.contact_name}

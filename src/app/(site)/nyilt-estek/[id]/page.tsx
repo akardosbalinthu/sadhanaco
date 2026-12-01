@@ -20,10 +20,10 @@ export default async function OpenEveningPage({
 
   return (
     <main className="py-16">
-      <Link href="/nyilt-estek" className="text-sm text-ink-soft transition-colors duration-300 hover:text-gold">
+      <Link href="/nyilt-estek" className="text-sm text-ink-soft transition-colors duration-300 hover:text-gold-ink">
         ← Vissza az alkalmakhoz
       </Link>
-      <p className="mt-10 text-xs uppercase tracking-[0.18em] text-gold">
+      <p className="mt-10 text-xs uppercase tracking-[0.18em] text-gold-ink">
         {formatEventDate(event.starts_at)} · {formatTime(event.starts_at)}
         {event.ends_at ? `–${formatTime(event.ends_at)}` : ""}
       </p>

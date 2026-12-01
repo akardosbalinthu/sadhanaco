@@ -134,7 +134,7 @@ export function PageHeader({
 }) {
   return (
     <header className="max-w-2xl">
-      {eyebrow && <p className="text-xs uppercase tracking-[0.18em] text-gold">{eyebrow}</p>}
+      {eyebrow && <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">{eyebrow}</p>}
       <h1 className="mt-4 text-balance font-serif text-4xl leading-tight text-forest sm:text-5xl">{title}</h1>
       {children && <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-soft">{children}</div>}
     </header>
@@ -145,7 +145,7 @@ export function PageHeader({
 export function SectionTitle({ eyebrow, title }: { eyebrow?: string; title: string }) {
   return (
     <div className="max-w-2xl">
-      {eyebrow && <p className="text-xs uppercase tracking-[0.18em] text-gold">{eyebrow}</p>}
+      {eyebrow && <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">{eyebrow}</p>}
       <h2 className="mt-2 text-balance font-serif text-3xl leading-snug text-forest">{title}</h2>
     </div>
   );

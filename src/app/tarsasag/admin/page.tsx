@@ -64,37 +64,37 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
 
       <section className="grid gap-5 md:grid-cols-3">
         <GildedCard>
-          <p className="text-xs uppercase tracking-[0.18em] text-gold">Új jelentkezések</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Új jelentkezések</p>
           <p className="mt-3 font-serif text-3xl text-forest">{newApps ?? 0}</p>
           <p className="mt-1 text-sm text-ink-soft">azonnal kezdene, még nem foglalt</p>
-          <Link href={tp("/admin/jelentkezesek")} className="mt-4 inline-block text-sm text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold">
+          <Link href={tp("/admin/jelentkezesek")} className="mt-4 inline-block text-sm text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold-ink">
             Jelentkezések
           </Link>
         </GildedCard>
         <GildedCard>
-          <p className="text-xs uppercase tracking-[0.18em] text-gold">Résztvevők</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Résztvevők</p>
           <p className="mt-3 font-serif text-3xl text-forest">{participants ?? 0}</p>
           <p className="mt-1 text-sm text-ink-soft">aktív program · {openReports ?? 0} megválaszolatlan beszámoló</p>
-          <Link href={tp("/admin/resztvevok")} className="mt-4 inline-block text-sm text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold">
+          <Link href={tp("/admin/resztvevok")} className="mt-4 inline-block text-sm text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold-ink">
             Résztvevők
           </Link>
         </GildedCard>
         <GildedCard>
-          <p className="text-xs uppercase tracking-[0.18em] text-gold">Közelgő konzultációk</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Közelgő konzultációk</p>
           {(upcoming ?? []).length === 0 ? (
             <p className="mt-3 text-sm text-ink-soft">Nincs lefoglalt konzultáció.</p>
           ) : (
             <ul className="mt-3 space-y-1.5 text-sm">
               {upcoming!.map((u) => (
                 <li key={u.id}>
-                  <Link href={tp(`/admin/jelentkezesek/${u.application_id}`)} className="text-forest hover:text-gold">
+                  <Link href={tp(`/admin/jelentkezesek/${u.application_id}`)} className="text-forest hover:text-gold-ink">
                     {fmtDateTime(u.starts_at)} · {(u.applications as unknown as { full_name: string } | null)?.full_name}
                   </Link>
                 </li>
               ))}
             </ul>
           )}
-          <Link href={tp("/admin/idopontok")} className="mt-4 inline-block text-sm text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold">
+          <Link href={tp("/admin/idopontok")} className="mt-4 inline-block text-sm text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold-ink">
             Időpontok
           </Link>
         </GildedCard>
