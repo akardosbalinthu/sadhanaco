@@ -112,8 +112,7 @@ export default function HomePage() {
             Ősi jógikus gyakorlatok modern tudományos alapon.
           </h1>
           <p className="mt-5 max-w-xl font-serif text-2xl leading-snug text-ink">
-            Légző- és meditációs gyakorlatok a túlterhelt hétköznapokra. Úgy tanítom őket, hogy pontosan értsd, mi
-            történik közben a testedben.
+            Légző- és meditációs gyakorlatok a túlterhelt hétköznapokra.
           </p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink">
             Mindenki helyett helytállsz, a munkában és otthon is. Napközben bírod a nyomást, aztán hajnali 3‑kor a
