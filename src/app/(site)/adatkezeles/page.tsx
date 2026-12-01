@@ -4,7 +4,7 @@ import { LegalDoc, type LegalSection } from "@/components/legal-doc";
 
 export const metadata = {
   title: "Adatkezelési tájékoztató · Kardos Bálint",
-  description: "Milyen személyes adatokat kezelünk a Sādhana Társaság és a Nyílt Estek kapcsán, miért, mennyi ideig, és milyen jogaid vannak.",
+  description: "Milyen személyes adatokat kezelünk az Upāya Társaság és a Nyílt Estek kapcsán, miért, mennyi ideig, és milyen jogaid vannak.",
 };
 
 /** Jogásszal átnézendő. Az adatkezelő adatai: LEGAL (src/lib/site.ts). */
@@ -39,11 +39,11 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    title: "A Sādhana Társaság és a Skool",
+    title: "Az Upāya Társaság és a Skool",
     body: (
       <>
         <p>
-          A Sādhana Társaság a <strong>Skool, Inc.</strong> (USA) által üzemeltetett skool.com platformon működik. A
+          Az Upāya Társaság a <strong>Skool, Inc.</strong> (USA) által üzemeltetett skool.com platformon működik. A
           Skool-fiókod létrehozásakor és használatakor, valamint a díjfizetéskor a Skool a saját adatvédelmi
           tájékoztatója szerint, önálló adatkezelőként kezeli az adataidat (például a fiókod adatait, a fizetési adatokat
           és a platform használatának adatait). Erről a Skool adatvédelmi tájékoztatójában tájékozódhatsz.
@@ -75,7 +75,7 @@ const sections: LegalSection[] = [
     title: "Számlázás",
     body: (
       <ul>
-        <Row what="A Sādhana Társaság díjfizetése és számlázása" why="a díjak beszedése és a bizonylatok kiállítása" basis="ezt a Skool végzi, a saját adatvédelmi tájékoztatója szerint" until="a Skool szabályai szerint" />
+        <Row what="Az Upāya Társaság díjfizetése és számlázása" why="a díjak beszedése és a bizonylatok kiállítása" basis="ezt a Skool végzi, a saját adatvédelmi tájékoztatója szerint" until="a Skool szabályai szerint" />
         <Row what="A korábbi szolgáltatások (egyéni program, Nyílt Est-díjak) számlázási adatai: név, cím, e-mail-cím, összeg, a tétel megnevezése" why="a kiállított számlák megőrzése" basis="jogi kötelezettség (a számvitelről szóló 2000. évi C. törvény 169. §)" until="8 év" />
       </ul>
     ),

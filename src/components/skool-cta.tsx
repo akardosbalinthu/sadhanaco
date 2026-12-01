@@ -2,7 +2,7 @@ import { buttonPrimary, buttonSecondary } from "@/components/ornaments";
 import { COMMUNITY, joinHref } from "@/lib/community";
 
 /**
- * A weboldal egyetlen fő célja: a Sādhana Társaság Skool-közössége (2026. november 29.).
+ * A weboldal egyetlen fő célja: az Upāya Társaság Skool-közössége (2026. november 29.).
  * Minden csatlakozási gomb ezt a komponenst használja, így a link egy helyen állítható (NEXT_PUBLIC_SKOOL_URL).
  * Amíg nincs beállítva Skool-link, értesítéskérő e-mailt nyit.
  */
@@ -31,7 +31,7 @@ export function SkoolCta({
         <p className="mt-3 text-sm text-ink-soft">
           {j.open
             ? "7 napig díjmentesen kipróbálhatod. Utána a tagság havonta megújul, és bármikor lemondható."
-            : `A ${COMMUNITY.name} hamarosan nyílik a Skoolon. Írj nekem, és szólok, amint csatlakozhatsz.`}
+            : `Az ${COMMUNITY.name} hamarosan nyílik a Skoolon. Írj nekem, és szólok, amint csatlakozhatsz.`}
         </p>
       )}
     </div>

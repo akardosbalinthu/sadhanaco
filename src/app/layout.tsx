@@ -6,8 +6,9 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { themeInitScript } from "@/components/theme";
 import { resolvedSiteUrl } from "@/lib/site";
+import { COMMUNITY } from "@/lib/community";
 
-const TITLE = "Kardos Bálint · Sādhana Társaság";
+const TITLE = "Kardos Bálint · Upāya Társaság";
 const DESCRIPTION =
   "Ősi légző- és meditációs gyakorlatok, az életmódorvoslás szemével. Havidíjas online közösség három szakasszal (jelenlét, tudatosság, szabadság), tréningekkel, integrációs programokkal és élő közös gyakorlással.";
 
@@ -19,10 +20,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "hu_HU",
     siteName: "Kardos Bálint",
-    title: "Ősi jógikus gyakorlatok modern tudományos alapon · Sādhana Társaság",
+    title: "Ősi jógikus gyakorlatok modern tudományos alapon · Upāya Társaság",
     description: DESCRIPTION,
   },
   twitter: { card: "summary_large_image" },
+};
+
+// Strukturált adat a keresőknek; az ékezet nélküli alak az „upaya” keresésekhez.
+const ORGANIZATION_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: COMMUNITY.name,
+  alternateName: "Upaya Társaság",
+  url: resolvedSiteUrl(),
+  founder: {
+    "@type": "Person",
+    name: "Kardos Bálint",
+    jobTitle: "Jógaoktató, életmódorvoslás-alapú életmód-tanácsadó",
+  },
 };
 
 export default function RootLayout({
@@ -34,6 +49,10 @@ export default function RootLayout({
     <html lang="hu" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_LD).replace(/</g, "\\u003c") }}
+        />
       </head>
       <body className="min-h-screen bg-paper text-ink antialiased">
         {children}

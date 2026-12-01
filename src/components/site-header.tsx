@@ -26,11 +26,11 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          {/* A Sādhana Társaság menüpontja: a Skool-közösségre visz; amíg nincs link, a kezdőlap tagsági részére. */}
+          {/* Az Upāya Társaság menüpontja: a Skool-közösségre visz; amíg nincs link, a kezdőlap tagsági részére. */}
           <a
             href={COMMUNITY.skoolUrl ?? "/#tagsag"}
             {...(COMMUNITY.skoolUrl ? { target: "_blank", rel: "noopener" } : {})}
-            aria-label="A Sādhana Társaság közössége a Skoolon"
+            aria-label="Az Upāya Társaság közössége a Skoolon"
             className="rounded-md border border-line bg-white px-3 py-0.5 font-sans text-lg font-extrabold lowercase leading-tight tracking-tight transition-colors duration-300 hover:border-gold"
           >
             {/* A Skool színes betűi, ahogy a platform saját logóján. */}
@@ -57,14 +57,14 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-ink-soft">
         <div className="max-w-sm space-y-3">
-          <p className="text-xs uppercase leading-relaxed tracking-[0.18em] text-gold-ink">Sādhana Társaság · Jelenlét, Tudatosság, Szabadság</p>
+          <p className="text-xs uppercase leading-relaxed tracking-[0.18em] text-gold-ink">Upāya Társaság · Jelenlét, Tudatosság, Szabadság</p>
           <p className="text-xs leading-relaxed">
-            A Sādhana Társaság életmód- és stresszkezelési közösség; nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt.
+            Az Upāya Társaság életmód- és stresszkezelési közösség; nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt.
           </p>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
           <a href={COMMUNITY.skoolUrl ?? "/#tagsag"} className={navLink}>
-            Sādhana Társaság a Skoolon
+            Upāya Társaság a Skoolon
           </a>
           <a href={`mailto:${SITE.email}`} className={navLink}>
             {SITE.email}

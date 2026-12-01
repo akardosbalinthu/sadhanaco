@@ -5,12 +5,12 @@ import { LegalDoc, type LegalSection } from "@/components/legal-doc";
 
 export const metadata = {
   title: "Általános Szerződési Feltételek · Kardos Bálint",
-  description: "A Sādhana Társaság (havidíjas online közösség) és a Nyílt Meditációs Estek szerződési feltételei.",
+  description: "Az Upāya Társaság (havidíjas online közösség) és a Nyílt Meditációs Estek szerződési feltételei.",
 };
 
 /**
  * Jogásszal átnézendő. A szolgáltató adatai: LEGAL (src/lib/site.ts); a tagsági szintek és árak: src/lib/community.ts.
- * 2026-11-29: a Sādhana Társaságra (Skool-közösség) átírt változat.
+ * 2026-11-29: a Skool-közösségre átírt változat; 2026-12-01: a név Upāya Társaság (korábban Sādhana Társaság).
  */
 const [member, inner] = TIERS;
 

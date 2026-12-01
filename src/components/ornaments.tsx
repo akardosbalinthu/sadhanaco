@@ -1,5 +1,5 @@
 /**
- * Statikus díszítőelemek A Társaság felületéhez: hajszálvékony antik arany vonalak,
+ * Statikus díszítőelemek az Upāya Társaság weboldalához: hajszálvékony antik arany vonalak,
  * iránytű-elválasztó és a négy rend minimalista címere. Nincs animáció, nincs adat.
  */
 

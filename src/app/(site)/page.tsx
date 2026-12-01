@@ -9,7 +9,7 @@ import { BreathingPractice } from "@/components/breathing-practice";
 import { formatHuf } from "@/lib/site";
 
 export const metadata = {
-  title: "Sādhana Társaság · Kardos Bálint",
+  title: "Upāya Társaság · Kardos Bálint",
   description:
     "Ősi légző- és meditációs gyakorlatok, az életmódorvoslás szemével. Havidíjas online közösség három szakasszal (jelenlét, tudatosság, szabadság), tréningekkel, integrációs programokkal és élő közös gyakorlással.",
 };
@@ -127,7 +127,7 @@ export default function HomePage() {
             azt is érted, mi történik, és az életminőséged is javul.
           </p>
           <p className="mt-8 font-serif text-xl text-ink">
-            A Sādhana Társaságban napi légzőgyakorlással és meditációval lépésről lépésre eléred, hogy:
+            Az Upāya Társaságban napi légzőgyakorlással és meditációval lépésről lépésre eléred, hogy:
           </p>
           <ul className="mt-4 space-y-3">
             {PROMISES.map((p) => (
@@ -215,7 +215,7 @@ export default function HomePage() {
           </GildedCard>
         </div>
         <p className="mt-8 max-w-3xl font-serif text-xl leading-relaxed text-ink">
-          A kettő együtt adja a módszert: ősi gyakorlatok misztifikálás nélkül, tudományos magyarázattal. Nem kell hinned
+          A kettő együtt adja az Upāya-módszert: ősi gyakorlatok misztifikálás nélkül, tudományos magyarázattal. Nem kell hinned
           semmiben: megérted, miért működik, és a saját testeden érzed.
         </p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -228,10 +228,11 @@ export default function HomePage() {
             </p>
           </div>
           <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
-            <p className="font-serif text-lg text-forest">Miért Sādhana?</p>
+            <p className="font-serif text-lg text-forest">Miért Upāya?</p>
             <p className="mt-1 text-[15px] text-ink-soft">
-              A szádhana szanszkrit szó, jelentése: rendszeres, elkötelezett gyakorlás. A nyugalom ugyanis nem egyszeri nagy
-              élmény, hanem napról napra, apró lépésekből épül. Ebben segít a közösség.
+              Az upāya szanszkrit szó, jelentése: ügyes eszköz, vagyis olyan módszer, amely segít eljutni a célig. A
+              Társaságban ilyen eszközöket kapsz: egyszerű, kipróbált gyakorlatokat, amelyekkel a nyugalom napról napra, apró
+              lépésekből épül.
             </p>
           </div>
         </div>

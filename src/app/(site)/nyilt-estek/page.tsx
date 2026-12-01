@@ -133,7 +133,7 @@ export default async function OpenEveningsPage() {
           Vidd haza a nyugalmat, és tartsd is meg.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
-          Egy este jó kezdet. De a nyugalom a hétköznapokban dől el. A Sādhana Társaságban hétről hétre együtt gyakorlunk
+          Egy este jó kezdet. De a nyugalom a hétköznapokban dől el. Az Upāya Társaságban hétről hétre együtt gyakorlunk
           online, tréningekkel, integrációs programokkal és élő közös alkalmakkal.
         </p>
         <div className="mt-8 flex justify-center">

@@ -273,7 +273,7 @@ export default function AboutPage() {
       <CompassDivider className="my-20" />
 
       <section data-reveal>
-        <SectionTitle eyebrow="Ahol minden összeér" title="A Sādhana Társaság összeköti a múltamat a jelenemmel." />
+        <SectionTitle eyebrow="Ahol minden összeér" title="Az Upāya Társaság összeköti a múltamat a jelenemmel." />
         <p className="mt-4 max-w-2xl text-ink-soft">
           Komoly témáról szól, tudományosan megalapozott eszközökkel, de nem veszi magát túl komolyan. Nem orvosi
           kezelés, és nem vallás. Egy út, amelyen együtt haladunk. És benne van minden, ami fontos nekem:
@@ -320,7 +320,7 @@ export default function AboutPage() {
           </p>
           <p>
             A jó hír az, hogy az idegrendszer alkalmazkodik, és tanul is. A megnyugvás képessége gyakorlással
-            fejleszthető. Erre épül a Sādhana Társaság, két irányból.
+            fejleszthető. Erre épül az Upāya Társaság, két irányból.
           </p>
           <p>
             <strong className="font-normal text-forest">Befelé</strong> a testünkkel, a légzésünkkel és a figyelmünkkel
@@ -401,7 +401,7 @@ export default function AboutPage() {
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
           Ha valamelyik történetben magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, csatlakozz
-          a Sādhana Társasághoz. Ha előbb személyesen ismerkednél, gyere el egy Nyílt Meditációs Estre. Szeretettel várlak.
+          az Upāya Társasághoz. Ha előbb személyesen ismerkednél, gyere el egy Nyílt Meditációs Estre. Szeretettel várlak.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <SkoolCta note={false} />

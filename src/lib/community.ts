@@ -1,5 +1,5 @@
 /**
- * Sādhana Társaság – havidíjas Skool-közösség (2026. november 29.).
+ * Upāya Társaság – havidíjas Skool-közösség (2026. november 29.; a név 2026. december 1-jétől Upāya Társaság, korábban Sādhana Társaság).
  * A csatlakozás és a fizetés a Skoolon történik (dollárban); a weboldal csak bemutat és odavezet.
  * A Skool-link a NEXT_PUBLIC_SKOOL_URL környezeti változóból jön; amíg nincs beállítva,
  * a gomb helyett értesítéskérés jelenik meg.
@@ -7,7 +7,7 @@
 import { notifyHref } from "@/lib/cta";
 
 export const COMMUNITY = {
-  name: "Sādhana Társaság",
+  name: "Upāya Társaság",
   motto: "Jelenlét · Tudatosság · Szabadság",
   skoolUrl: process.env.NEXT_PUBLIC_SKOOL_URL?.trim() || null,
 } as const;

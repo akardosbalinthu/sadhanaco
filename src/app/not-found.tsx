@@ -20,7 +20,7 @@ export default function NotFound() {
             Vissza a kezdőlapra
           </a>
           <a href={skoolHref()} className={buttonSecondary}>
-            A Sādhana Társaság a Skoolon
+            Az Upāya Társaság a Skoolon
           </a>
         </div>
         <nav className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft" aria-label="További oldalak">
