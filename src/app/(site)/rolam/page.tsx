@@ -220,7 +220,7 @@ export default function AboutPage() {
             marketingmenedzseri munkáig. Ez az oldal arról szól, hogyan jutottam el idáig.
           </p>
         </PageHeader>
-        <Portrait priority className="max-w-[15rem] sm:max-w-xs" sizes="(min-width: 640px) 320px, 240px" />
+        <Portrait priority className="max-w-[12rem] sm:max-w-[15rem]" sizes="(min-width: 640px) 240px, 192px" />
       </div>
 
       <CompassDivider className="my-16" />

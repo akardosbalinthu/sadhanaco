@@ -58,7 +58,7 @@ export async function sendMemberMessage(_prev: FormState, fd: FormData): Promise
     revalidatePath(tp("/kedves-uzenet"));
     return {
       status: "done",
-      message: `Az üzeneted ${d.recipient_name} részére bekerült a sorba, de a névtelenséget most nem sikerült rögzíteni. Kérlek, írj az info@akardosbalint.hu címre, és kézzel beállítom.`,
+      message: `Az üzeneted ${d.recipient_name} részére bekerült a sorba, de a névtelenséget most nem sikerült rögzíteni. Kérlek, írj az balint@akardosbalint.hu címre, és kézzel beállítom.`,
     };
   }
   revalidatePath(tp("/kedves-uzenet"));

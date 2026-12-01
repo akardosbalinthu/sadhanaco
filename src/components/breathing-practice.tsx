@@ -115,10 +115,10 @@ export function BreathingPractice() {
 
       <p className="mt-6 max-w-md text-ink-soft" aria-live="polite">
         {phase === "idle" &&
-          `Ülj kényelmesen, és kövesd a kört: ${INHALE} másodpercig lassan belélegzel, közben a kör tágul, majd ${EXHALE} másodpercig hosszabban kifújod a levegőt, közben szűkül. Összesen ${ROUNDS} kör, mindegyikben egy belégzés és egy kilégzés.`}
+          `Ülj kényelmesen, és kövesd a kört: ${INHALE} másodpercig lassan belélegzel, közben a kör tágul, majd ${EXHALE} másodpercig hosszabban kifújod a levegőt, közben szűkül. Végig az orrodon át lélegezz, erőltetés nélkül: halkan, hang nélkül, hagyd, hogy a légzés magától, passzívan áramoljon. Összesen ${ROUNDS} kör, mindegyikben egy belégzés és egy kilégzés.`}
         {running &&
           `${round}. kör a ${ROUNDS}-ból: ${
-            phase === "in" ? `belégzés ${INHALE} másodpercig, az orrodon át` : `kilégzés ${EXHALE} másodpercig, lassan`
+            phase === "in" ? `belégzés ${INHALE} másodpercig, az orrodon át` : `kilégzés ${EXHALE} másodpercig, az orrodon át, erőltetés nélkül`
           }`}
       </p>
 
