@@ -113,16 +113,30 @@ export function BreathingPractice() {
         </div>
       </button>
 
-      <p className="mt-6 min-h-[3rem] max-w-md text-ink-soft" aria-live="polite">
+      <p className="mt-6 max-w-md text-ink-soft" aria-live="polite">
         {phase === "idle" &&
-          `Ülj kényelmesen, és kövesd a kört: ${INHALE} másodpercig lassan belélegzel, közben a kör tágul, majd ${EXHALE} másodpercig hosszabban kifújod a levegőt, közben szűkül. Összesen ${ROUNDS} légzés.`}
+          `Ülj kényelmesen, és kövesd a kört: ${INHALE} másodpercig lassan belélegzel, közben a kör tágul, majd ${EXHALE} másodpercig hosszabban kifújod a levegőt, közben szűkül. Összesen ${ROUNDS} belégzés–kilégzés kör.`}
         {running &&
-          `${round}. légzés a ${ROUNDS}-ból – ${
+          `${round}. kör a ${ROUNDS}-ból – ${
             phase === "in" ? `belégzés ${INHALE} másodpercig, az orrodon át` : `kilégzés ${EXHALE} másodpercig, lassan`
           }`}
-        {phase === "done" &&
-          "Köszönöm, hogy rászántál egy percet. Figyeld meg, mi változott. A Társaságban minden nap gyakorolunk – hosszabban és mélyebben."}
       </p>
+
+      {phase === "done" && (
+        <div role="status" className="max-w-lg space-y-3 text-left leading-relaxed text-ink-soft sm:text-center">
+          <p className="font-serif text-xl text-forest">Hogy érzed most magad?</p>
+          <p>
+            Figyeld meg egy pillanatig a légzésed, a vállad, az arcod. Lehet, hogy kicsit lassabb, nyugodtabb lett
+            minden – és az is rendben van, ha még alig érzel különbséget.
+          </p>
+          <p>
+            Ami történt: kilégzéskor a szívverés természetes módon kissé lassul, belégzéskor gyorsul. Ha a kilégzés
+            hosszabb, mint a belégzés, a test egyre inkább a megnyugvás irányába billen. Ezért lehet hatása már egyetlen
+            percnek is, és ezért segít ez az egyszerű ritmus egy feszült helyzet előtt vagy elalvás előtt.
+          </p>
+          <p>A Társaságban minden nap gyakorolunk – hosszabban és mélyebben, hogy bármikor elő tudd venni.</p>
+        </div>
+      )}
 
       <div className="mt-6">
         {running ? (
