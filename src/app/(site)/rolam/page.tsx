@@ -3,7 +3,7 @@ import { CertificateGallery } from "@/components/certificate-gallery";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buttonSecondary, CompassDivider, CrestMagusok, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
-import { KindCall, Sprout, WindingPath } from "@/components/illustrations";
+import { Sprout, WindingPath } from "@/components/illustrations";
 import { SkoolCta } from "@/components/skool-cta";
 import { Portrait } from "@/components/portrait";
 
@@ -65,6 +65,7 @@ const STATIONS: Station[] = [
     paras: [
       "Felvettek egy budapesti egyetem gazdasági karára. Felköltöztem, és dolgoznom kellett, hogy fenntartsam magam: előbb egy gyorsétteremben, aztán gyakornokként egy rendezvényszervező cégnél, alig fél évvel a költözés után pedig egy nemzetközi telekommunikációs vállalat brit piacot támogató csapatában, a cég történetének legfiatalabb főállású munkatársaként.",
     ],
+    photos: [{ src: "/images/rolam/multi.webp", alt: "Kardos Bálint szemüvegben, fekete pulóverben, karba tett kézzel, sötét háttér előtt", caption: "Amikor csatlakoztam a nemzetközi vállalathoz", width: 1000, height: 1500 }],
   },
   {
     when: "2016-tól 2018-ig · 21 és 23 éves korom között",
@@ -100,8 +101,10 @@ const STATIONS: Station[] = [
       "Ezután otthagytam a jól fizető marketingprojekteket, és elmentem szakácsnak. Kevesebb pénz, több és keményebb munka, alig szabadidő, mégis boldogabb voltam, mint addig bármikor. Végigjártam a konyhai ranglétrát a mosogatótól a konyhafőnökig. Néhány év után viszont azt éreztem: többre vagyok képes.",
     ],
     photos: [
+      { src: "/images/rolam/vacsoraest.webp", alt: "Két instant fotó egy jótékonysági vacsoraest vendégeiről, egy kanapén", caption: "Egy jótékonysági vacsoraest vendégeivel", width: 1400, height: 1050 },
       { src: "/images/rolam/jotekonysag.webp", alt: "Kardos Bálint az adománygyűjtő kampány nagyköveti oklevelével", caption: "Nagyköveti oklevél: a teljes kampány több mint 11,5 millió forintot gyűjtött a gyerekeknek", width: 1000, height: 1333 },
       { src: "/images/rolam/konyha.webp", alt: "Kardos Bálint tálal egy jótékonysági gálavacsorán", caption: "2021 márciusa, jótékonysági fine dining gálavacsora: hét fogás, 35 vendég", width: 1000, height: 1333 },
+      { src: "/images/rolam/konyhan-munka.webp", alt: "Kardos Bálint kötényben, munka közben egy étterem konyháján", caption: "Munka közben a konyhán, a Vivina’s-ban", width: 1400, height: 934 },
     ],
   },
   {
@@ -137,15 +140,6 @@ const STATIONS: Station[] = [
     photos: [
       { src: "/images/rolam/nitin.webp", alt: "Kardos Bálint fehér ruhában, mellette Nitin, az első pránájáma-oktatója", caption: "Nitinnel, az első pránájáma-oktatómmal, Rishikeshben", width: 1000, height: 1333 },
       { src: "/images/rolam/oklevel-200.webp", alt: "Kardos Bálint az oklevelével, tanáraival és társaival egy falfestmény előtt", caption: "A 200 órás képzés oklevelének átadásán, a Rudra YogPeeth Yoga Ashramban. A 300 órás rész oklevelét betegség miatt később, külön vettem át.", width: 1400, height: 1050 },
-    ],
-  },
-  {
-    when: "2026 ősze · Indiában",
-    title: "Egy kedves üzenet",
-    Art: KindCall,
-    paras: [
-      "Indiában bukkantam rá egy amerikai kezdeményezésre, amely meglepetés-telefonhívásokban ad át kedves üzeneteket. Írtam nekik, és megkaptam az engedélyt, hogy magyarul is elindítsam.",
-      "Hiszem, hogy egy-egy ilyen üzenettel bearanyozhatjuk egymás napjait. Olyan ritkán mondjuk ki, ami szép, jó és szeretetteljes. Melengeti a szívemet, hogy ezt visszahozhatom az emberek életébe. Így született az Egy Kedves Üzenet.",
     ],
   },
 
