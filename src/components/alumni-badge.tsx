@@ -1,7 +1,9 @@
+import { BadgeCheck, ExternalLink } from "lucide-react";
+
 /**
- * A Rudra Yogpeeth (Rishikesh) hivatalos végzett-jelvénye, az iskola öregdiák-névjegyzékére mutat.
- * A képet az iskola szervere szolgálja ki (Bálint által kapott beágyazó kód). Világos alapon áll,
- * hogy sötét módban is olvasható legyen.
+ * Rudra Yogpeeth (Rishikesh) végzettség, a weboldal saját színeivel. A link az iskola hivatalos
+ * öregdiák-névjegyzékére mutat, ott ellenőrizhető a végzettség. (Az iskola saját képes jelvénye
+ * színben elütött az oldaltól, és külső szerverről töltődött be, ezért helyette ez áll.)
  */
 export function AlumniBadge({ className = "" }: { className?: string }) {
   return (
@@ -10,17 +12,19 @@ export function AlumniBadge({ className = "" }: { className?: string }) {
       title="Certified graduate of Rudra Yogpeeth, Rishikesh"
       target="_blank"
       rel="noopener"
-      className={`inline-block rounded-md bg-white p-2 transition-opacity duration-300 hover:opacity-90 ${className}`}
+      className={`group inline-flex items-center gap-3 rounded-lg border border-gold/40 bg-paper px-4 py-2.5 transition-colors duration-500 hover:border-gold ${className}`}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="https://www.rudrayogpeeth.org/assets/images/alumni-badge.svg"
-        alt="Certified graduate of Rudra Yogpeeth, Rishikesh, India"
-        width={260}
-        height={92}
-        loading="lazy"
-        className="block h-auto w-[200px] sm:w-[220px]"
+      <BadgeCheck className="h-6 w-6 shrink-0 text-gold-ink" strokeWidth={1.5} aria-hidden />
+      <span className="leading-tight">
+        <span className="block text-[11px] uppercase tracking-[0.16em] text-gold-ink">Hitelesített végzettség</span>
+        <span className="mt-0.5 block font-serif text-base text-forest">Rudra Yogpeeth, Rishikesh, India</span>
+      </span>
+      <ExternalLink
+        className="h-3.5 w-3.5 shrink-0 text-ink-soft transition-colors duration-500 group-hover:text-gold-ink"
+        strokeWidth={1.5}
+        aria-hidden
       />
+      <span className="sr-only">(az iskola öregdiák-névjegyzéke, új lapon nyílik meg)</span>
     </a>
   );
 }
