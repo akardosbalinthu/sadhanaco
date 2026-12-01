@@ -1,36 +1,29 @@
 import Image from "next/image";
 
 /**
- * Bálint átlátszó hátterű portréja egy lassan „lélegző” kör előtt (a közös breathe ritmus: 4 mp tágulás,
- * 6 mp szűkülés). A kör színe a témához igazodik, így világos és sötét módban is jól mutat.
+ * Bálint portréja (nagy felbontású fotó, 2026. december 1.): lekerekített sarkú kép, mögötte vékony,
+ * eltolt arany keret, ami a weboldal díszítőnyelvét követi.
  */
 export function Portrait({
   className = "",
-  sizes = "(min-width: 1024px) 380px, 70vw",
+  sizes = "(min-width: 1024px) 384px, 70vw",
   priority = false,
-  breathe = true,
 }: {
   className?: string;
   sizes?: string;
   priority?: boolean;
-  breathe?: boolean;
 }) {
   return (
-    <div className={`relative mx-auto aspect-[308/461] w-full ${className}`}>
-      <div
-        aria-hidden
-        className={`absolute left-1/2 top-[10%] aspect-square w-[88%] -translate-x-1/2 rounded-full border border-gold/30 bg-gold-soft/35 ${breathe ? "animate-breathe" : ""}`}
-      />
+    <div className={`relative mx-auto w-full ${className}`}>
+      <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-gold/40" />
       <Image
-        src="/images/rolam/portre-atlatszo.webp"
-        alt="Kardos Bálint portréja"
-        width={308}
-        height={461}
+        src="/images/rolam/portre-feher-ing.webp"
+        alt="Kardos Bálint fehér ingben, a szabadban"
+        width={1200}
+        height={1500}
         priority={priority}
         sizes={sizes}
-        className="relative h-full w-full object-contain object-bottom"
-        // Az alsó szél lágyan beleolvad a háttérbe (a fotó csípőnél van vágva).
-        style={{ maskImage: "linear-gradient(to bottom, black 86%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 86%, transparent 100%)" }}
+        className="relative aspect-[4/5] w-full rounded-2xl object-cover"
       />
     </div>
   );

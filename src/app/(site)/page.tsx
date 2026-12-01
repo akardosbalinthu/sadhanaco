@@ -121,7 +121,7 @@ export default function HomePage() {
           </p>
           <JoinButton className="mt-8" />
         </div>
-        <Portrait priority className="max-w-[12rem] sm:max-w-[13rem] lg:max-w-[15rem]" sizes="(min-width: 1024px) 240px, 208px" />
+        <Portrait priority className="max-w-[17rem] sm:max-w-xs lg:max-w-sm" sizes="(min-width: 1024px) 384px, 320px" />
       </section>
 
       {/* A megoldás */}
