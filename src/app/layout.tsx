@@ -8,6 +8,7 @@ import { Analytics as SiteAnalytics } from "@/components/analytics";
 import { themeInitScript } from "@/components/theme";
 import { resolvedSiteUrl } from "@/lib/site";
 import { COMMUNITY } from "@/lib/community";
+import { SITE } from "@/lib/site";
 
 const TITLE = "Kardos Bálint · Upāya Társaság";
 const DESCRIPTION =
@@ -34,10 +35,12 @@ const ORGANIZATION_LD = {
   name: COMMUNITY.name,
   alternateName: "Upaya Társaság",
   url: resolvedSiteUrl(),
+  sameAs: [SITE.social.facebook, SITE.social.instagram],
   founder: {
     "@type": "Person",
     name: "Kardos Bálint",
     jobTitle: "Jógaoktató, életmódorvoslás-alapú életmód-tanácsadó",
+    sameAs: [SITE.social.instagramBalint],
   },
 };
 

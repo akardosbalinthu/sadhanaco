@@ -42,6 +42,11 @@ export const SITE = {
   /** Ide mennek az admin-értesítők (új jelentkezés, foglalás); ADMIN_NOTIFY_EMAIL felülírja. */
   adminEmail: process.env.ADMIN_NOTIFY_EMAIL || "balint@akardosbalint.hu",
   egyKedvesUzenetUrl: "https://egykedvesuzenet.hu",
+  social: {
+    facebook: "https://www.facebook.com/upayatarsasag",
+    instagram: "https://www.instagram.com/upayatarsasag/",
+    instagramBalint: "https://www.instagram.com/akardosbalint/",
+  },
 } as const;
 
 /** A szolgáltató (számlázási entitás) jogi adatai – ÁSZF, Adatkezelés, Impresszum. Kft.-váltáskor itt kell módosítani. */

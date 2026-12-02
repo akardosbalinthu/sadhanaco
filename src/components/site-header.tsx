@@ -62,6 +62,25 @@ export function SiteHeader() {
   );
 }
 
+
+/** Egyszerű vonalas ikonok (a lucide-react már nem tartalmaz márkaikonokat). */
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
+      <path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3Z" strokeLinejoin="round" />
+    </svg>
+  );
+}
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function SiteFooter() {
   return (
     <footer className="mt-24">
@@ -93,6 +112,18 @@ export function SiteFooter() {
             </a>
           ))}
           <ConsentSettingsButton className={navLink} />
+        </div>
+        <div className="flex w-full flex-wrap items-center gap-x-5 gap-y-2">
+          <span className="text-xs uppercase tracking-[0.16em] text-gold-ink">Kövess</span>
+          <a href={SITE.social.facebook} target="_blank" rel="noopener" className={`${navLink} inline-flex items-center gap-1.5`} data-umami-event="facebook">
+            <FacebookIcon /> Upāya Társaság
+          </a>
+          <a href={SITE.social.instagram} target="_blank" rel="noopener" className={`${navLink} inline-flex items-center gap-1.5`} data-umami-event="instagram-upaya">
+            <InstagramIcon /> @upayatarsasag
+          </a>
+          <a href={SITE.social.instagramBalint} target="_blank" rel="noopener" className={`${navLink} inline-flex items-center gap-1.5`} data-umami-event="instagram-balint">
+            <InstagramIcon /> @akardosbalint
+          </a>
         </div>
       </div>
     </footer>
