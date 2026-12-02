@@ -23,6 +23,7 @@ export function SkoolCta({
       <a
         href={j.href}
         className={variant === "primary" ? buttonPrimary : buttonSecondary}
+        data-umami-event={j.open ? "skool-csatlakozas" : "ertesites-keres"}
         {...(j.open ? { target: "_blank", rel: "noopener" } : {})}
       >
         {j.open ? (label ?? "Csatlakozom a Skoolon") : "Szólj, amikor indul"}

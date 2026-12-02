@@ -4,6 +4,7 @@ import "@fontsource/eb-garamond/500.css";
 import "@fontsource/eb-garamond/500-italic.css";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import { Analytics as SiteAnalytics } from "@/components/analytics";
 import { themeInitScript } from "@/components/theme";
 import { resolvedSiteUrl } from "@/lib/site";
 import { COMMUNITY } from "@/lib/community";
@@ -58,6 +59,8 @@ export default function RootLayout({
         {children}
         {/* Süti nélküli, összesített látogatottságmérés (Vercel Web Analytics). */}
         <Analytics />
+        {/* Umami (sütimentes) + hozzájárulás után GTM és Clarity. */}
+        <SiteAnalytics />
       </body>
     </html>
   );

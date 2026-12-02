@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { buttonPrimary, buttonSecondary } from "@/components/ornaments";
+import { track } from "@/components/analytics";
 
 /**
  * „Lélegezz velem egy percet”: egyperces, vezetett légzés a weboldalon.
@@ -40,6 +41,7 @@ export function BreathingPractice() {
 
   const start = () => {
     cancel();
+    track("legzogyakorlat-inditas");
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const t0 = performance.now();
     let last = "";
@@ -48,6 +50,7 @@ export function BreathingPractice() {
       if (elapsed >= ROUNDS * CYCLE) {
         setScale(MIN_SCALE);
         setPhase("done");
+        track("legzogyakorlat-befejezve");
         raf.current = null;
         return;
       }

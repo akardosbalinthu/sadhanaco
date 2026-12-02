@@ -4,6 +4,7 @@ import { SITE } from "@/lib/site";
 import { COMMUNITY } from "@/lib/community";
 import { CompassDivider } from "@/components/ornaments";
 import { ThemeToggle } from "@/components/theme";
+import { ConsentSettingsButton } from "@/components/analytics";
 
 const nav = [
   { href: "/", label: "Kezdőlap" },
@@ -35,6 +36,7 @@ export function SiteHeader() {
             href={COMMUNITY.skoolUrl ?? "/#tagsag"}
             {...(COMMUNITY.skoolUrl ? { target: "_blank", rel: "noopener" } : {})}
             aria-label="Az Upāya Társaság közössége a Skoolon"
+            data-umami-event="skool-fejlec"
             className="rounded-md border border-line bg-white px-3 py-0.5 font-sans text-lg font-extrabold lowercase leading-tight tracking-tight transition-colors duration-300 hover:border-gold"
           >
             {/* A Skool színes betűi, ahogy a platform saját logóján. */}
@@ -69,7 +71,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
-          <a href={COMMUNITY.skoolUrl ?? "/#tagsag"} className={navLink}>
+          <a href={COMMUNITY.skoolUrl ?? "/#tagsag"} className={navLink} data-umami-event="skool-lablec">
             Upāya Társaság a Skoolon
           </a>
           <a href={`mailto:${SITE.email}`} className={navLink}>
@@ -85,6 +87,7 @@ export function SiteFooter() {
               {label}
             </a>
           ))}
+          <ConsentSettingsButton className={navLink} />
         </div>
       </div>
     </footer>

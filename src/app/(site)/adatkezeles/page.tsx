@@ -101,7 +101,8 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <Row what="Ha e-mailben értesítést kérsz a Társaság indulásáról: az e-mail-címed és a neved" why="értesítés a csatlakozás lehetőségéről" basis="hozzájárulásod (6. cikk (1) a)), amely bármikor visszavonható" until="az értesítés elküldéséig, legkésőbb 1 évig" />
-        <Row what="Összesített, személyhez nem köthető látogatottsági adatok" why="annak megértése, hogyan használják a weboldalt" basis="jogos érdek (6. cikk (1) f))" until="a szolgáltató (Vercel) szabályai szerint" />
+        <Row what="Összesített, személyhez nem köthető látogatottsági adatok (süti nélkül; az IP-címet nem tároljuk)" why="annak megértése, hogyan használják a weboldalt" basis="jogos érdek (6. cikk (1) f)); tiltakozhatsz ellene" until="a szolgáltatók (Umami, Vercel) szabályai szerint" />
+        <Row what="Csak ha a sütisávban hozzájárulsz: sütiazonosítók, az eszközöd és a böngésződ adatai, a megtekintett oldalak, a kattintások és a görgetés, valamint a látogatásod képernyőfelvétele (a beírt adatok nélkül)" why="a weboldal használatának részletes elemzése és fejlesztése (Google Analytics a Google Tag Manageren keresztül, Microsoft Clarity)" basis="hozzájárulásod (6. cikk (1) a)), amelyet a lábléc „Süti-beállítások” gombjával bármikor visszavonhatsz" until="Google Analytics: a beállítás szerint legfeljebb 14 hónap; Microsoft Clarity: legfeljebb 13 hónap, a felvételek 30 nap" />
       </ul>
     ),
   },
@@ -132,6 +133,9 @@ const sections: LegalSection[] = [
           <li><strong>Skool, Inc.</strong> (a közösségi platform és a díjfizetés, USA; önálló adatkezelőként is)</li>
           <li><strong>Supabase</strong> (adatbázis; a szerver az EU-ban, Írországban van)</li>
           <li><strong>Vercel Inc.</strong> (tárhely és süti nélküli, összesített látogatottságmérés, USA; az EU és az USA közötti adatvédelmi keretrendszer alapján)</li>
+          <li><strong>Umami Software, Inc.</strong> (süti nélküli, nem azonosító látogatottságmérés)</li>
+          <li><strong>Google Ireland Ltd.</strong> (Google Tag Manager és Google Analytics, csak a hozzájárulásod után; Írország, az adatok az USA-ba is kerülhetnek)</li>
+          <li><strong>Microsoft Ireland Operations Ltd.</strong> (Microsoft Clarity, csak a hozzájárulásod után; Írország, az adatok az USA-ba is kerülhetnek)</li>
           <li><strong>Stripe Payments Europe Ltd.</strong> (a korábbi szolgáltatások bankkártyás fizetése, Írország)</li>
           <li><strong>Resend</strong> (tranzakciós e-mailek, USA; az EU és az USA közötti adatvédelmi keretrendszer alapján)</li>
           <li><strong>BunnyWay d.o.o. (bunny.net)</strong> (hang- és videóanyagok, Szlovénia)</li>
@@ -149,13 +153,21 @@ const sections: LegalSection[] = [
   {
     title: "Sütik és helyi tárolás",
     body: (
-      <p>
-        Ezen a weboldalon csak a működéshez szükséges sütit használjuk (az adminisztrációs felület bejelentkezése). A
-        sötét/világos mód választását a böngésződ helyi tárhelyén (localStorage) jegyezzük meg. A látogatottságot süti
-        nélkül, összesítve mérjük (Vercel Web Analytics): téged nem azonosít, és más oldalakon nem követ. Hirdetési,
-        elemző vagy követő süti nincs, ezért nem kérünk hozzájárulást. A skool.com oldal sütijeire a Skool saját
-        tájékoztatója vonatkozik.
-      </p>
+      <div id="sutik" className="scroll-mt-24 space-y-3">
+        <p>
+          <strong>Mindig működik (hozzájárulás nélkül):</strong> a működéshez szükséges süti (az adminisztrációs felület
+          bejelentkezése), valamint a böngésződ helyi tárhelyén (localStorage) a sötét/világos mód és a süti-döntésed
+          megjegyzése. A látogatottságot süti nélkül, összesítve is mérjük (Umami, Vercel Web Analytics): ezek téged nem
+          azonosítanak, az eszközödön nem tárolnak semmit, és más oldalakon nem követnek.
+        </p>
+        <p>
+          <strong>Csak a hozzájárulásoddal:</strong> a Google Tag Manager és a rajta keresztül futó Google Analytics,
+          valamint a Microsoft Clarity elemző sütiket használ. Ezek csak akkor töltődnek be, ha a sütisávban az
+          „Elfogadom” gombot választod. Döntésedet a lábléc „Süti-beállítások” gombjával bármikor megváltoztathatod;
+          a visszavonás nem érinti a korábbi adatkezelés jogszerűségét. Hirdetési süti nincs.
+        </p>
+        <p>A skool.com oldal sütijeire a Skool saját tájékoztatója vonatkozik.</p>
+      </div>
     ),
   },
   {
@@ -207,7 +219,7 @@ export default function PrivacyPage() {
       eyebrow="Jogi tudnivalók"
       title="Adatkezelési tájékoztató"
       intro={<p>Röviden: csak a szolgáltatáshoz szükséges adatokat kezeljük, nem adjuk el őket, és nincs követő süti.</p>}
-      meta={`Verzió: 2026-11-29 · Hatályos: 2026. november 29.`}
+      meta={`Verzió: 2026-12-02 · Hatályos: 2026. december 2.`}
       sections={sections}
     />
   );

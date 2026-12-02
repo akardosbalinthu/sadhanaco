@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { track } from "@/components/analytics";
 import { buttonPrimary, inputClass } from "@/components/ornaments";
 import { keepFields } from "@/lib/keep-fields";
 import { OPEN_EVENING_FORM } from "@/lib/open-evening-form";
@@ -13,6 +14,9 @@ const hint = "mt-1 block text-xs text-ink-soft";
 export function OpenEveningForm({ eventId }: { eventId: string }) {
   const [state, action, pending] = useActionState(submitOpenEvening, { status: "idle" } as OpenEveningState);
   const [headcount, setHeadcount] = useState<string>("1 fő");
+  useEffect(() => {
+    if (state.status === "done") track("nyilt-est-jelentkezes");
+  }, [state.status]);
 
   if (state.status === "done") {
     return (
