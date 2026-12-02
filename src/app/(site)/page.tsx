@@ -115,7 +115,7 @@ export default function HomePage() {
             Légző- és meditációs gyakorlatok a túlterhelt hétköznapokra.
           </p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink">
-            Mindenki helyett helytállsz, a munkában és otthon is. Napközben bírod a nyomást, aztán hajnali 3‑kor a
+            Helytállsz a munkában, a párkapcsolatodban és a baráti körödben is. Napközben bírod a nyomást, aztán hajnali 3‑kor a
             plafont bámulod, reggel kimerülten kelsz, és egyre rövidebb a türelmed. Ilyenkor a tested túl régóta működik
             riadóállapotban.
           </p>
