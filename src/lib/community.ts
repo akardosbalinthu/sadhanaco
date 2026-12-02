@@ -9,7 +9,8 @@ import { notifyHref } from "@/lib/cta";
 export const COMMUNITY = {
   name: "Upāya Társaság",
   motto: "Jelenlét · Tudatosság · Szabadság",
-  skoolUrl: process.env.NEXT_PUBLIC_SKOOL_URL?.trim() || null,
+  // A Skool-közösség címe (2026. december 2.); a NEXT_PUBLIC_SKOOL_URL felülírhatja.
+  skoolUrl: process.env.NEXT_PUBLIC_SKOOL_URL?.trim() || "https://www.skool.com/upaya-tarsasag-8097",
 } as const;
 
 /** A „Csatlakozom” gomb célja: a Skool-közösség, vagy amíg nincs link, értesítéskérő e-mail. */
