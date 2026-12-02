@@ -2,7 +2,8 @@
 
 import Script from "next/script";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ANALYTICS } from "@/lib/analytics-config";
 import { buttonPrimary, buttonSecondary } from "@/components/ornaments";
 
@@ -14,6 +15,8 @@ declare global {
     umami?: { track: (event: string, data?: Record<string, unknown>) => void };
     dataLayer?: unknown[];
     clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
+    fbq?: ((...args: unknown[]) => void) & { queue?: unknown[]; loaded?: boolean; version?: string; callMethod?: (...args: unknown[]) => void; push?: unknown };
+    _fbq?: unknown;
   }
 }
 
@@ -22,6 +25,7 @@ export function track(event: string) {
   try {
     window.umami?.track(event);
     window.dataLayer?.push({ event });
+    window.fbq?.("trackCustom", event);
   } catch {
     /* a mérés soha nem akaszthatja meg az oldalt */
   }
@@ -78,6 +82,25 @@ function loadConsentedTools() {
   s.src = `https://www.clarity.ms/tag/${ANALYTICS.clarityId}`;
   document.head.appendChild(s);
   c("consent");
+  // Meta (Facebook) Pixel
+  if (!window.fbq) {
+    const f = ((...args: unknown[]) => {
+      if (f.callMethod) f.callMethod(...args);
+      else (f.queue = f.queue || []).push(args);
+    }) as NonNullable<Window["fbq"]>;
+    f.push = f;
+    f.loaded = true;
+    f.version = "2.0";
+    f.queue = [];
+    window.fbq = f;
+    window._fbq = f;
+    const p = document.createElement("script");
+    p.async = true;
+    p.src = "https://connect.facebook.net/en_US/fbevents.js";
+    document.head.appendChild(p);
+  }
+  window.fbq("init", ANALYTICS.metaPixelId);
+  window.fbq("track", "PageView");
 }
 
 /**
@@ -86,6 +109,17 @@ function loadConsentedTools() {
  */
 export function Analytics() {
   const [consent, setConsent] = useState<Consent | null | undefined>(undefined);
+  const pathname = usePathname();
+  const firstPath = useRef(true);
+
+  // Oldalváltáskor (kliensoldali navigáció) a Pixel is kapjon oldalmegtekintést; az elsőt a betöltés küldi.
+  useEffect(() => {
+    if (firstPath.current) {
+      firstPath.current = false;
+      return;
+    }
+    if (loaded) window.fbq?.("track", "PageView");
+  }, [pathname]);
 
   useEffect(() => {
     const c = readConsent();
@@ -119,8 +153,8 @@ export function Analytics() {
           className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-lg border border-line bg-paper p-5 shadow-lg sm:inset-x-6"
         >
           <p className="text-sm leading-relaxed text-ink-soft">
-            Szeretném jobban érteni, hogyan használod az oldalt. Ha hozzájárulsz, sütiket használó mérőeszközök
-            (Google Analytics, Microsoft Clarity) is futnak. Ha nem, csak a sütimentes, nem azonosító mérés marad.
+            Szeretném jobban érteni, hogyan használod az oldalt. Ha hozzájárulsz, sütiket használó mérő- és hirdetési eszközök
+            (Google Analytics, Microsoft Clarity, Meta Pixel) is futnak. Ha nem, csak a sütimentes, nem azonosító mérés marad.
             Részletek az{" "}
             <Link href="/adatkezeles#sutik" className="text-forest underline decoration-gold/50 underline-offset-4">
               adatkezelési tájékoztatóban

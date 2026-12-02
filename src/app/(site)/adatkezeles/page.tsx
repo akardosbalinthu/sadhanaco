@@ -103,6 +103,7 @@ const sections: LegalSection[] = [
         <Row what="Ha e-mailben értesítést kérsz a Társaság indulásáról: az e-mail-címed és a neved" why="értesítés a csatlakozás lehetőségéről" basis="hozzájárulásod (6. cikk (1) a)), amely bármikor visszavonható" until="az értesítés elküldéséig, legkésőbb 1 évig" />
         <Row what="Összesített, személyhez nem köthető látogatottsági adatok (süti nélkül; az IP-címet nem tároljuk)" why="annak megértése, hogyan használják a weboldalt" basis="jogos érdek (6. cikk (1) f)); tiltakozhatsz ellene" until="a szolgáltatók (Umami, Vercel) szabályai szerint" />
         <Row what="Csak ha a sütisávban hozzájárulsz: sütiazonosítók, az eszközöd és a böngésződ adatai, a megtekintett oldalak, a kattintások és a görgetés, valamint a látogatásod képernyőfelvétele (a beírt adatok nélkül)" why="a weboldal használatának részletes elemzése és fejlesztése (Google Analytics a Google Tag Manageren keresztül, Microsoft Clarity)" basis="hozzájárulásod (6. cikk (1) a)), amelyet a lábléc „Süti-beállítások” gombjával bármikor visszavonhatsz" until="Google Analytics: a beállítás szerint legfeljebb 14 hónap; Microsoft Clarity: legfeljebb 13 hónap, a felvételek 30 nap" />
+        <Row what="Csak ha a sütisávban hozzájárulsz: a Meta Pixel sütiazonosítói, a megtekintett oldalak és a weboldalon végzett műveletek (például kattintás a csatlakozás gombra, Nyílt Est jelentkezés), az eszközöd és a böngésződ adatai, az IP-címed" why="a Facebookon és az Instagramon megjelenő hirdetéseim mérése, és annak lehetővé tétele, hogy a hirdetések azoknak jelenjenek meg, akiket érdekelhetnek" basis="hozzájárulásod (6. cikk (1) a)), amelyet a lábléc „Süti-beállítások” gombjával bármikor visszavonhatsz" until="a Meta Pixel sütije 90 napig; a Meta által kapott adatokra a Meta adatkezelési szabályai vonatkoznak" />
       </ul>
     ),
   },
@@ -136,6 +137,7 @@ const sections: LegalSection[] = [
           <li><strong>Umami Software, Inc.</strong> (süti nélküli, nem azonosító látogatottságmérés)</li>
           <li><strong>Google Ireland Ltd.</strong> (Google Tag Manager és Google Analytics, csak a hozzájárulásod után; Írország, az adatok az USA-ba is kerülhetnek)</li>
           <li><strong>Microsoft Ireland Operations Ltd.</strong> (Microsoft Clarity, csak a hozzájárulásod után; Írország, az adatok az USA-ba is kerülhetnek)</li>
+          <li><strong>Meta Platforms Ireland Ltd.</strong> (Meta Pixel, csak a hozzájárulásod után; az adatok gyűjtésében és továbbításában a Metával közös adatkezelők vagyunk; Írország, az adatok az USA-ba is kerülhetnek)</li>
           <li><strong>Stripe Payments Europe Ltd.</strong> (a korábbi szolgáltatások bankkártyás fizetése, Írország)</li>
           <li><strong>Resend</strong> (tranzakciós e-mailek, USA; az EU és az USA közötti adatvédelmi keretrendszer alapján)</li>
           <li><strong>BunnyWay d.o.o. (bunny.net)</strong> (hang- és videóanyagok, Szlovénia)</li>
@@ -162,9 +164,9 @@ const sections: LegalSection[] = [
         </p>
         <p>
           <strong>Csak a hozzájárulásoddal:</strong> a Google Tag Manager és a rajta keresztül futó Google Analytics,
-          valamint a Microsoft Clarity elemző sütiket használ. Ezek csak akkor töltődnek be, ha a sütisávban az
-          „Elfogadom” gombot választod. Döntésedet a lábléc „Süti-beállítások” gombjával bármikor megváltoztathatod;
-          a visszavonás nem érinti a korábbi adatkezelés jogszerűségét. Hirdetési süti nincs.
+          valamint a Microsoft Clarity elemző sütiket, a Meta Pixel pedig hirdetési sütit használ. Ezek csak akkor
+          töltődnek be, ha a sütisávban az „Elfogadom” gombot választod. Döntésedet a lábléc „Süti-beállítások”
+          gombjával bármikor megváltoztathatod; a visszavonás nem érinti a korábbi adatkezelés jogszerűségét.
         </p>
         <p>A skool.com oldal sütijeire a Skool saját tájékoztatója vonatkozik.</p>
       </div>
