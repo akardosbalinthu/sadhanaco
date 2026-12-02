@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { publicEnv } from "@/lib/env";
 import { SITE } from "@/lib/site";
@@ -18,7 +19,16 @@ export function SiteHeader() {
   return (
     <header className="top-0 z-40 border-b border-gold/30 bg-paper/90 backdrop-blur-sm sm:sticky">
       <div className="site-header-inner mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5">
-        <Link href="/" className="font-serif text-lg text-forest">
+        <Link href="/" className="inline-flex items-center gap-2.5 font-serif text-lg text-forest">
+          {/* Az Upāya Társaság jele. */}
+          <Image
+            src="/images/brand/upaya-jel.webp"
+            alt=""
+            width={256}
+            height={256}
+            priority
+            className="h-8 w-8 rounded-md"
+          />
           {SITE.name}
         </Link>
         {/* Mobilon a témaváltó a név mellett áll, hogy a menü egy sorban elférjen. */}
