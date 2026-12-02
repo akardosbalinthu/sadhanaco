@@ -60,6 +60,11 @@
   color-scheme: light;
 }
 
+/* Az Upāya-jel két színváltozata a témához igazodva. */
+.logo-dark { display: none; }
+:root[data-theme="dark"] .logo-light { display: none; }
+:root[data-theme="dark"] .logo-dark { display: block; }
+
 html {
   background: var(--color-paper);
 }

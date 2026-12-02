@@ -21,14 +21,9 @@ export function SiteHeader() {
       <div className="site-header-inner mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5">
         <Link href="/" className="inline-flex items-center gap-2.5 font-serif text-lg text-forest">
           {/* Az Upāya Társaság jele. */}
-          <Image
-            src="/images/brand/upaya-jel.webp"
-            alt=""
-            width={256}
-            height={256}
-            priority
-            className="h-8 w-8 rounded-md"
-          />
+          {/* Világos módban zöld hullámokkal, sötét módban az eredeti krémszínűvel. */}
+          <Image src="/images/brand/upaya-jel-vilagos.webp" alt="" width={240} height={130} priority className="logo-light h-6 w-auto" />
+          <Image src="/images/brand/upaya-jel-sotet.webp" alt="" width={240} height={130} priority className="logo-dark h-6 w-auto" />
           {SITE.name}
         </Link>
         {/* Mobilon a témaváltó a név mellett áll, hogy a menü egy sorban elférjen. */}
