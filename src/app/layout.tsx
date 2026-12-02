@@ -26,6 +26,18 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
   twitter: { card: "summary_large_image" },
+  // Upāya-ikonok új fájlnéven, hogy a böngészők ne a korábbi, eltárolt ikont mutassák.
+  icons: {
+    icon: [
+      { url: "/icons/upaya-favicon.ico", sizes: "48x48" },
+      { url: "/icons/upaya-icon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icons/upaya-icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icons/upaya-icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/icons/upaya-favicon.ico",
+    apple: [{ url: "/icons/upaya-apple-180.png", sizes: "180x180" }],
+  },
+  manifest: "/manifest.webmanifest",
 };
 
 // Strukturált adat a keresőknek; az ékezet nélküli alak az „upaya” keresésekhez.
