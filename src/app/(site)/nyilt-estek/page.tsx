@@ -39,7 +39,7 @@ export default async function OpenEveningsPage() {
     <main className="py-16">
       <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <PageHeader eyebrow="Havonta egyszer, Budapesten" title="Nyílt Meditációs Estek">
-          <p className="font-serif text-xl text-ink">Egy este, amikor nem kell megfelelned semminek. Csak megérkezel, és lélegzel.</p>
+          <p className="font-serif text-xl text-ink">Egy este, amikor nem kell megfelelned semminek.</p>
           <p>
             Egy hét rohanás után nehéz egyedül megállni: otthon mindig akad még egy üzenet, egy feladat, egy képernyő. Itt
             kis csoportban, telefon nélkül, vezetett légzés- és figyelemgyakorlással tapasztalod meg, milyen, amikor a
@@ -63,13 +63,18 @@ export default async function OpenEveningsPage() {
           )}
           {(events ?? []).map((e) => {
             return (
-              <GildedCard key={e.id} className="flex flex-wrap items-center justify-between gap-5">
+              <GildedCard key={e.id} className="group flex flex-wrap items-center justify-between gap-5 transition-colors duration-500 hover:border-gold/60">
                 <div>
                   <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">
                     {formatEventDate(e.starts_at)} · {formatTime(e.starts_at)}
                     {e.ends_at ? ` és ${formatTime(e.ends_at)} között` : ""}
                   </p>
-                  <h3 className="mt-2 font-serif text-2xl text-forest">{e.title}</h3>
+                  <h3 className="mt-2 font-serif text-2xl text-forest">
+                    {/* Az egész kártya kattintható: a cím linkje kitölti a dobozt. */}
+                    <Link href={`/nyilt-estek/${e.id}`} className="after:absolute after:inset-0 after:rounded-lg">
+                      {e.title}
+                    </Link>
+                  </h3>
                   <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-ink-soft">
                     {e.location && (
                       <span className="inline-flex items-center gap-1.5">
@@ -83,7 +88,7 @@ export default async function OpenEveningsPage() {
                   </p>
                 </div>
                 {e.registration_open && (
-                  <Link href={`/nyilt-estek/${e.id}`} className={buttonPrimary}>
+                  <Link href={`/nyilt-estek/${e.id}`} className={`${buttonPrimary} relative z-10`}>
                     Lefoglalom a helyem
                   </Link>
                 )}
