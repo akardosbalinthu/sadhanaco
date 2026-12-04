@@ -362,22 +362,14 @@ export default function HomePage() {
           A sorrend mindig ugyanaz: előbb a tréning, aztán az integrációs program, és csak utána jön a következő szakasz.
           A közösségben pedig a tapasztalatainkat osztjuk meg egymással, nem tanácsokat.
         </p>
-        <div className="mt-8 grid max-w-3xl gap-5 sm:grid-cols-2">
-          <div className="rounded-lg border border-gold/40 bg-paper-deep/70 px-5 py-4">
-            <p className="font-serif text-lg text-forest">Díj nélkül, közösségi aktivitással</p>
-            <p className="mt-1 text-[15px] text-ink-soft">
-              A Tudatosság és a Szabadság díj nélkül nyílik meg, automatikusan, amikor a közösségben eléred a szükséges
-              szintet. Premium és VIP tagságban az aktivitástól függetlenül, a saját ritmusodban nyílnak meg.
-            </p>
-          </div>
-          <div className="rounded-lg border border-gold/40 bg-paper-deep/70 px-5 py-4">
-            <p className="font-serif text-lg text-forest">Magától megnyílik, ha gyakorolsz</p>
-            <p className="mt-1 text-[15px] text-ink-soft">
-              Az aktivitás a gyakorlásod természetes része: a heti beszámolóid, a megosztott tapasztalataid és a
-              hozzászólásaid. Külön teendőd nincs vele. Ha végigcsinálod az integrációs programot, a szakasz időben
-              megnyílik.
-            </p>
-          </div>
+        <div className="mt-8 rounded-lg border border-gold/40 bg-paper-deep/70 px-6 py-5 sm:px-8 sm:py-6">
+          <p className="font-serif text-xl text-forest">A következő szakasz magától jön</p>
+          <p className="mt-2 max-w-3xl leading-relaxed text-ink-soft">
+            Nem kell érte külön tenned semmit. Ahogy gyakorolsz, megírod a heti beszámolódat és megosztod a
+            tapasztalataidat, a közösségi szinted is nő. Mire a Jelenlét végére érsz, a Tudatosság díj nélkül megnyílik,
+            és ugyanígy jön utána a Szabadság. Premium és VIP tagként a saját ritmusodban haladhatsz, és a szakaszok az
+            aktivitásodtól függetlenül nyílnak meg.
+          </p>
         </div>
       </section>
 
