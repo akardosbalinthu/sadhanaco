@@ -109,11 +109,11 @@ const FAQ = [
   },
   {
     q: "Van éves tagság?",
-    a: "Igen. A Standard és a Premium havonta és évente is fizethető. Az éves díj 10 havi díjnak felel meg, vagyis 2 hónapot ajándékba kapsz: a Standard évente $270, a Premium évente $890. A VIP csak éves tagságként érhető el, $2 970-ért.",
+    a: "Igen. Mindhárom szint havonta és évente is fizethető. Az éves díj 10 havi díjnak felel meg, vagyis 2 hónapot ajándékba kapsz: a Standard évente $270, a Premium évente $670, a VIP évente $2 970.",
   },
   {
     q: "Ki lehet próbálni?",
-    a: "A Standard és a Premium 7 napig díjmentesen kipróbálható. Ha ezalatt lemondod, nem fizetsz semmit. A VIP-re a próbaidő nem érvényes. Ha bizonytalan vagy, érdemes a Standarddal vagy a Premiummal kezdened, és később váltanod.",
+    a: "Igen, mindhárom szint 7 napig díjmentesen kipróbálható. Ha ezalatt lemondod, nem fizetsz semmit.",
   },
   {
     q: "Lemondhatom bármikor?",
@@ -412,25 +412,12 @@ export default function HomePage() {
           {MEMBERSHIPS.map((m, i) => (
             <GildedCard key={m.key} ornate={i === 1} className="flex flex-col p-8">
               <h3 className="font-serif text-2xl text-forest">{m.name}</h3>
-              {m.monthlyUsd !== null ? (
-                <>
-                  <p className="mt-3 font-serif text-3xl text-ink">
-                    {usd(m.monthlyUsd)} <span className="text-base text-ink-soft">/ hó</span>
-                  </p>
-                  <p className="mt-1 text-sm text-ink-soft">
-                    kb. {formatHuf(approxHuf(m.monthlyUsd))} / hó. Évente {usd(m.yearlyUsd)}, 2 hónap ajándék.
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p className="mt-3 font-serif text-3xl text-ink">
-                    {usd(m.yearlyUsd)} <span className="text-base text-ink-soft">/ év</span>
-                  </p>
-                  <p className="mt-1 text-sm text-ink-soft">
-                    kb. {formatHuf(approxHuf(m.yearlyUsd))} / év. Csak éves tagság, próbaidő nélkül.
-                  </p>
-                </>
-              )}
+              <p className="mt-3 font-serif text-3xl text-ink">
+                {usd(m.monthlyUsd)} <span className="text-base text-ink-soft">/ hó</span>
+              </p>
+              <p className="mt-1 text-sm text-ink-soft">
+                kb. {formatHuf(approxHuf(m.monthlyUsd))} / hó. Évente {usd(m.yearlyUsd)}, 2 hónap ajándék.
+              </p>
               <ul className="mt-6 flex-1 space-y-2.5">
                 {m.items.map((x) => (
                   <li key={x} className="flex items-start gap-3 text-ink-soft">
@@ -443,9 +430,8 @@ export default function HomePage() {
           ))}
         </div>
         <p className="mt-6 max-w-3xl text-sm text-ink-soft">
-          A Skoolon dollárban fizetsz; a forintösszeg tájékoztató jellegű, a pontos összeg az árfolyamtól függ. A Standard és
-          a Premium 7 napig díjmentesen kipróbálható, utána havonta vagy évente megújul, és bármikor lemondható. A VIP éves
-          tagság, próbaidő nélkül.
+          A Skoolon dollárban fizetsz; a forintösszeg tájékoztató jellegű, a pontos összeg az árfolyamtól függ. Mindhárom szint
+          7 napig díjmentesen kipróbálható, utána havonta vagy évente megújul, és bármikor lemondható.
         </p>
         <JoinButton className="mt-8" />
       </section>

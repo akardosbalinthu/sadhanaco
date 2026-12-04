@@ -99,13 +99,13 @@ export const TIERS = [
 
 /**
  * Tagsági szintek a Skoolon (2026. december 4.): Standard, Premium, VIP. Dollárban.
- * Az éves díj 10 havi díj (2 hónap ajándék). A VIP csak éves, és a 7 napos próbaidő rá nem érvényes.
+ * Az éves díj 10 havi díj (2 hónap ajándék), mindhárom szinten. A 7 napos próbaidő mindhárom szintre érvényes (2026. december 4.).
  */
 export const MEMBERSHIPS = [
   {
     key: "standard",
     name: "Standard",
-    monthlyUsd: 27 as number | null,
+    monthlyUsd: 27,
     yearlyUsd: 270,
     trial: true,
     items: [
@@ -119,8 +119,8 @@ export const MEMBERSHIPS = [
   {
     key: "premium",
     name: "Premium",
-    monthlyUsd: 89 as number | null,
-    yearlyUsd: 890,
+    monthlyUsd: 67,
+    yearlyUsd: 670,
     trial: true,
     items: [
       "Minden, ami a Standard tagságban benne van",
@@ -133,9 +133,9 @@ export const MEMBERSHIPS = [
   {
     key: "vip",
     name: "VIP",
-    monthlyUsd: null as number | null,
+    monthlyUsd: 297,
     yearlyUsd: 2970,
-    trial: false,
+    trial: true,
     items: [
       "Minden, ami a Premium tagságban benne van",
       "Kéthetente egy 55 perces egyéni online alkalom velem",
