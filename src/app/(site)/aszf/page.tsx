@@ -1,18 +1,22 @@
 import Link from "next/link";
 import { LEGAL, SITE, formatHuf } from "@/lib/site";
-import { approxHuf, COMMUNITY, formatUsd, innerCircleUnlockUsd, TIERS, UNLOCK } from "@/lib/community";
+import { approxHuf, COMMUNITY, MEMBERSHIPS, UNLOCK } from "@/lib/community";
 import { LegalDoc, type LegalSection } from "@/components/legal-doc";
 
 export const metadata = {
   title: "Általános Szerződési Feltételek · Kardos Bálint",
-  description: "Az Upāya Társaság (havidíjas online közösség) és a Nyílt Meditációs Estek szerződési feltételei.",
+  description: "Az Upāya Társaság (havi vagy éves díjas online közösség) és a Nyílt Meditációs Estek szerződési feltételei.",
 };
 
 /**
  * Jogásszal átnézendő. A szolgáltató adatai: LEGAL (src/lib/site.ts); a tagsági szintek és árak: src/lib/community.ts.
- * 2026-11-29: a Skool-közösségre átírt változat; 2026-12-01: a név Upāya Társaság (korábban Sādhana Társaság).
+ * 2026-11-29: a Skool-közösségre átírt változat; 2026-12-01: a név Upāya Társaság (korábban Sādhana Társaság);
+ * 2026-12-04: Standard / Premium / VIP szintek, éves díj, a fizetős szakaszfeloldás megszűnése.
  */
-const [member, inner] = TIERS;
+const [standard, premium, vip] = MEMBERSHIPS;
+
+/** Dolláros díj ezres tagolással: 27 USD, 2 970 USD. */
+const usd = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")} USD`;
 
 const sections: LegalSection[] = [
   {
@@ -26,7 +30,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           A jelen Általános Szerződési Feltételek (ÁSZF) a következő szolgáltatásokra vonatkoznak: a{" "}
-          <strong>{COMMUNITY.name}</strong> nevű havidíjas online közösség (a továbbiakban: Társaság) és a Nyílt
+          <strong>{COMMUNITY.name}</strong> nevű, havi vagy éves díjas online közösség (a továbbiakban: Társaság) és a Nyílt
           Meditációs Estek. A Társaság a Skool, Inc. által üzemeltetett skool.com közösségi platformon működik.
         </p>
       </>
@@ -70,19 +74,28 @@ const sections: LegalSection[] = [
           (napi gyakorlás, heti beszámoló a közösségben, a +1. hét a lezárás) áll. A sorrend kötött: előbb a tréning,
           utána az integrációs program, és csak ezután a következő szakasz.
         </p>
+        <p>A Társaságnak három tagsági szintje van; mindhárom havi vagy éves díjjal vehető igénybe.</p>
         <p>
-          <strong>{member.name}</strong> (havidíjas):
+          <strong>{standard.name}</strong>:
         </p>
         <ul>
-          {member.items.map((x) => (
+          {standard.items.map((x) => (
             <li key={x}>{x}</li>
           ))}
         </ul>
         <p>
-          <strong>{inner.name}</strong> (havidíjas): a társasági tagság minden eleme, továbbá:
+          <strong>{premium.name}</strong>: a {standard.name} tagság minden eleme, továbbá:
         </p>
         <ul>
-          {inner.items.slice(1).map((x) => (
+          {premium.items.slice(1).map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+        <p>
+          <strong>{vip.name}</strong>: a {premium.name} tagság minden eleme, továbbá:
+        </p>
+        <ul>
+          {vip.items.slice(1).map((x) => (
             <li key={x}>{x}</li>
           ))}
         </ul>
@@ -99,28 +112,26 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Csatlakozáskor mindkét tagsági szinten az <strong>1. szakasz (Jelenlét)</strong> érhető el. A{" "}
-          <strong>2. (Tudatosság)</strong> és a <strong>3. (Szabadság)</strong> szakasz <strong>díj nélkül</strong> is
-          megnyílik:
+          Csatlakozáskor mindhárom tagsági szinten az <strong>1. szakasz (Jelenlét)</strong> érhető el. A{" "}
+          <strong>2. (Tudatosság)</strong> és a <strong>3. (Szabadság)</strong> szakasz így nyílik meg:
         </p>
         <ul>
           <li>
-            <strong>díj nélkül, automatikusan, közösségi aktivitással</strong>: ha a tag eléri a közösségben a meghatározott
-            szintet (a Tudatosságnál a {UNLOCK.levels.tudatossag}., a Szabadságnál az {UNLOCK.levels.szabadsag}. szintet). A
-            szinteket a Skool a közösségi aktivitás alapján számolja; a szintküszöböket a szolgáltató módosíthatja, a már
-            megnyílt szakaszokat ez nem érinti;
+            <strong>{standard.name} tagságban díj nélkül, automatikusan, közösségi aktivitással</strong>: ha a tag eléri a
+            közösségben a meghatározott szintet (a Tudatosságnál a {UNLOCK.levels.tudatossag}., a Szabadságnál az{" "}
+            {UNLOCK.levels.szabadsag}. szintet). A szinteket a Skool a közösségi aktivitás alapján számolja; a
+            szintküszöböket a szolgáltató módosíthatja, a már megnyílt szakaszokat ez nem érinti;
           </li>
           <li>
-            <strong>egyszeri díjjal, választható módon</strong>, ha a tag nem kívánja megvárni a szükséges szint
-            elérését: szakaszonként külön vásárlással a Skoolon. A díj szakaszonként {formatUsd(UNLOCK.priceUsd)}{" "}
-            (tájékoztatásul kb. {formatHuf(approxHuf(UNLOCK.priceUsd))}); a Belső Kör tagjainak kedvezményes áron{" "}
-            {formatUsd(innerCircleUnlockUsd())}. A feloldási díj megfizetése nem feltétele a tananyag elérésének, és a
-            havidíj nem tartalmazza.
+            <strong>
+              {premium.name} és {vip.name} tagságban a közösségi aktivitástól függetlenül
+            </strong>
+            , a tag saját ritmusában, a 4. pontban írt sorrendben.
           </li>
         </ul>
         <p>
-          A feloldott szakasz az aktív tagság ideje alatt érhető el. A feloldási díj egyszeri, a havidíjtól független
-          díj; a tagság megszűnése esetén sem jár vissza.
+          A szakaszok feloldásáért külön díjat nem kell fizetni. A megnyílt szakasz az aktív tagság ideje alatt érhető
+          el. Szintváltás esetén a szakaszok elérhetősége az új tagsági szint szabályai szerint alakul.
         </p>
       </>
     ),
@@ -135,9 +146,10 @@ const sections: LegalSection[] = [
           szolgáltató és a tag között a csatlakozással jön létre; a szolgáltatás nyelve magyar.
         </p>
         <p>
-          <strong>7 napos próbaidő:</strong> a Társasághoz 7 napos próbaidővel lehet csatlakozni. A próbaidő alatt a
-          tagsági szint tartalmai díj nélkül elérhetők. Ha a próbaidő végéig nem mondod le a tagságot a Skoolon, a
-          próbaidő leteltével megkezdődik a havidíj terhelése.
+          <strong>7 napos próbaidő:</strong> a Társasághoz mindhárom tagsági szinten 7 napos próbaidővel lehet
+          csatlakozni. A próbaidő alatt a választott tagsági szint tartalmai díj nélkül elérhetők. Ha a próbaidő végéig
+          nem mondod le a tagságot a Skoolon, a próbaidő leteltével megkezdődik a választott havi vagy éves díj
+          terhelése.
         </p>
         <p>
           A tagsági hozzáférés személyes és nem átruházható. A belépési adatok és a tartalmak továbbadása nem
@@ -152,14 +164,24 @@ const sections: LegalSection[] = [
       <>
         <p>
           A díjakat a Skool szedi be a szolgáltató nevében, bankkártyával, <strong>amerikai dollárban</strong>. A
-          havidíj a társasági tagságnál {member.priceUsd} USD, a Belső Körnél {inner.priceUsd} USD. A weboldalon
-          feltüntetett forintösszegek (kb. {formatHuf(approxHuf(member.priceUsd))}, illetve kb.{" "}
-          {formatHuf(approxHuf(inner.priceUsd))} havonta) tájékoztató jellegűek; a terhelt összeg forintban az aktuális árfolyamtól és
-          a kártyakibocsátó bank feltételeitől függ. A fizetéskor érvényes, dollárban megadott ár a Skoolon látható.
+          tagsági díj havi vagy éves fizetéssel:
+        </p>
+        <ul>
+          {MEMBERSHIPS.map((m) => (
+            <li key={m.key}>
+              {m.name}: havonta {usd(m.monthlyUsd)} (tájékoztatásul kb. {formatHuf(approxHuf(m.monthlyUsd))}), vagy
+              évente {usd(m.yearlyUsd)}.
+            </li>
+          ))}
+        </ul>
+        <p>
+          Az éves díj 10 havi díjnak felel meg. A forintösszegek tájékoztató jellegűek; a terhelt összeg forintban az
+          aktuális árfolyamtól és a kártyakibocsátó bank feltételeitől függ. A fizetéskor érvényes, dollárban megadott
+          ár a Skoolon látható.
         </p>
         <p>
-          A havidíj havonta, a próbaidő lejártától számítva automatikusan megújul és terhelődik, amíg a tagságot le nem
-          mondod. Sikertelen terhelés esetén a Skool a saját szabályai szerint próbálja újra a terhelést; ha a fizetés
+          A tagsági díj a választott időszaknak megfelelően havonta vagy évente, a próbaidő lejártától számítva
+          automatikusan megújul és terhelődik, amíg a tagságot le nem mondod. Sikertelen terhelés esetén a Skool a saját szabályai szerint próbálja újra a terhelést; ha a fizetés
           nem rendeződik, a hozzáférés megszűnhet.
         </p>
         <p>
@@ -175,17 +197,18 @@ const sections: LegalSection[] = [
       <>
         <p>
           A tagságot bármikor lemondhatod a Skool-fiókod beállításaiban, a próbaidő alatt is. A próbaidő alatti lemondás
-          esetén díjat nem terhelünk. Egyébként a lemondás a már kifizetett havi időszak végén lép életbe; addig a hozzáférésed megmarad. A megkezdett hónap díját nem térítjük vissza, kivéve, ha jogszabály
-          (lásd a 9. pontot) másként rendelkezik.
+          esetén díjat nem terhelünk. Egyébként a lemondás a már kifizetett havi vagy éves időszak végén lép életbe; addig a
+          hozzáférésed megmarad. A megkezdett hónap, illetve év díját nem térítjük vissza, kivéve, ha jogszabály (lásd a
+          9. pontot) másként rendelkezik.
         </p>
         <p>
-          Szintváltás (társasági tagság és Belső Kör között) a Skoolon lehetséges, a Skool által alkalmazott elszámolás
+          Szintváltás (a {standard.name}, a {premium.name} és a {vip.name} tagság között) a Skoolon lehetséges, a Skool által alkalmazott elszámolás
           szerint.
         </p>
         <p>
           A szolgáltató a tagságot a 10. pontban írt közösségi szabályok súlyos vagy ismételt megsértése esetén
           megszüntetheti. Ilyenkor, súlyos esetet kivéve, előbb figyelmeztetést küld. A megszüntetés napjától a
-          további havidíj terhelése megszűnik.
+          további díj terhelése megszűnik.
         </p>
       </>
     ),
@@ -242,17 +265,26 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Az élő alkalmak (heti közös gyakorlás, havi kérdezz-felelek) online zajlanak; időpontjukat a szolgáltató a Társaság
+          Az élő alkalmak (heti közös gyakorlás, havi kérdezz-felelek, a {premium.name} és a {vip.name} tagoknak havi
+          extra workshop) online zajlanak; időpontjukat a szolgáltató a Társaság
           naptárában teszi közzé. Az alkalmakról felvétel készülhet, amelyet a közösség tagjai visszanézhetnek. Ha nem szeretnél a
           felvételen szerepelni, kapcsold ki a kamerádat és a mikrofonodat, és kérdéseidet írásban tedd fel. Ha egy
           alkalom elmarad, a szolgáltató új időpontot hirdet, vagy felvételt tesz közzé helyette; az elmaradás miatt díjcsökkentés
           nem jár.
         </p>
         <p>
-          A Belső Kör konzultációs napján az 55 perces egyéni online konzultációkra a Társaság felületén közzétett módon,
-          a beérkezés sorrendjében lehet időpontot foglalni; a helyek száma az adott nap időkeretéhez igazodik. A
-          lefoglalt időpont legkésőbb 24 órával a kezdés előtt mondható le; a később lemondott vagy elmulasztott időpont
-          nem pótolható. A fel nem használt havi lehetőség nem vihető át a következő hónapra.
+          <strong>{premium.name}:</strong> a havi konzultációs napon a 25 perces egyéni online konzultációkra a Társaság
+          felületén közzétett módon, a beérkezés sorrendjében lehet időpontot foglalni; a helyek száma az adott nap
+          időkeretéhez igazodik. A lefoglalt időpont legkésőbb 24 órával a kezdés előtt mondható le; a később lemondott
+          vagy elmulasztott időpont nem pótolható. A fel nem használt havi lehetőség nem vihető át a következő hónapra.
+        </p>
+        <p>
+          <strong>{vip.name}:</strong> a 90 perces első alkalom, a kéthetente esedékes 55 perces egyéni online alkalmak
+          és a negyedéves 90 perces áttekintés időpontját a tag és a szolgáltató közösen egyezteti. A lefoglalt időpont
+          legkésőbb 24 órával a kezdés előtt mondható le vagy helyezhető át; a később lemondott vagy elmulasztott alkalom
+          nem pótolható. Ha egy alkalom a szolgáltató miatt marad el, a szolgáltató új időpontot egyeztet. A közvetlen
+          üzenetekre a szolgáltató munkanapokon 24 órán belül válaszol; az előre bejelentett szabadsága idején a válasz
+          a visszatérését követő munkanapokon érkezik.
         </p>
       </>
     ),
@@ -327,8 +359,11 @@ const sections: LegalSection[] = [
     body: (
       <p>
         Az egyéni program, az Egy Kedves Üzenet és a korábbi Társaság-tagság 2026. november 29-ig, illetve korábban
-        megszűnt; ezekre új szerződés nem köthető. A már megkötött szerződésekre a megkötésükkor hatályos feltételek és
-        a visszaigazolásban rögzítettek irányadók.
+        megszűnt; ezekre új szerződés nem köthető. A 2. és a 3. szakasz egyszeri díjas feloldása 2026. december 4-én
+        megszűnt; a korábban így feloldott szakaszok az aktív tagság ideje alatt elérhetők maradnak. A korábbi
+        „Társasági tagság” és „Belső Kör” szint helyébe a {standard.name} és a {premium.name} tagság lépett. A már
+        megkötött szerződésekre a megkötésükkor hatályos feltételek és a visszaigazolásban rögzítettek irányadók, a
+        változásokra a 13. pont vonatkozik.
       </p>
     ),
   },
@@ -342,11 +377,12 @@ export default function TermsPage() {
       intro={
         <p>
           Igyekeztem érthetően fogalmazni. A legfontosabbak röviden: csak magánszemélyek csatlakozhatnak; a tagság
-          7 napos próbaidővel indul, havonta megújul és bármikor lemondható; a 2. és a 3. szakasz közösségi aktivitással díj nélkül nyílik (egyszeri díjjal gyorsítható); a
-          gyakorlás nem helyettesíti az orvosi kezelést.
+          mindhárom szinten 7 napos próbaidővel indul, havonta vagy évente megújul és bármikor lemondható; a 2. és a 3.
+          szakasz {standard.name} tagságban közösségi aktivitással, {premium.name} és {vip.name} tagságban a saját
+          ritmusodban nyílik meg, külön díj nélkül; a gyakorlás nem helyettesíti az orvosi kezelést.
         </p>
       }
-      meta={`Verzió: 2026-11-29 · Hatályos: 2026. november 29.`}
+      meta={`Verzió: 2026-12-04 · Hatályos: 2026. december 4.`}
       sections={sections}
     />
   );

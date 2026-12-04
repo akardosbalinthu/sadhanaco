@@ -52,7 +52,6 @@ const sections: LegalSection[] = [
         <ul>
           <Row what="Név, e-mail-cím, Skool-profil, a csatlakozáskor feltett kérdésekre adott válaszok, a tagsági szint és a tagság időtartama" why="a közösség működtetése, a tagok azonosítása és a kapcsolattartás" basis="szerződés teljesítése (GDPR 6. cikk (1) b))" until="a tagság megszűnése után 1 év" />
           <Row what="A közösségben közzétett posztjaid, hozzászólásaid, heti beszámolóid, a közösségi szinted és a tananyagban elért haladásod" why="a közösségi tér, az integrációs programok és a szakaszok szint szerinti feloldása" basis="szerződés teljesítése; ha egészségi adatot is megosztasz, kifejezett hozzájárulásod (9. cikk (2) a)), amelyet a közzététellel adsz meg, és bármikor visszavonhatsz a tartalom törlésével" until="amíg nem törlöd, illetve a tagság megszűnése után a Skool szabályai szerint; kérésedre töröljük" />
-          <Row what="A szakaszok feloldására vonatkozó vásárlások" why="a feloldott tartalmakhoz való hozzáférés biztosítása" basis="szerződés teljesítése" until="a tagság megszűnése után 1 év (a számlaadatok 8 év)" />
           <Row what="Az azonnali teljesítés kérésére és az elállási jog elvesztésének tudomásulvételére vonatkozó nyilatkozat és időpontja" why="annak igazolása, hogy a digitális tartalomhoz kifejezett kérésedre azonnal hozzáfértél" basis="jogi kötelezettség, illetve jogos érdek (6. cikk (1) c) és f))" until="5 év" />
         </ul>
         <p className="text-sm text-ink-soft">
@@ -67,7 +66,8 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <Row what="Az élő online alkalmakon (heti gyakorlás, kérdezz-felelek) a képed, hangod és a kérdéseid, ha a kamerád vagy a mikrofonod be van kapcsolva" why="a felvétel, amelyet a közösség tagjai visszanézhetnek" basis="jogos érdek (6. cikk (1) f)); tiltakozhatsz, és a kamerád, mikrofonod kikapcsolásával a felvételen való szereplést elkerülheted; kérésedre a felvételből kivágjuk a részedet" until="a Társaság működése alatt, amíg a felvétel elérhető" />
-        <Row what="Belső Kör konzultáció: név, e-mail-cím, a lefoglalt időpont és amit a konzultáción megosztasz" why="a konzultáció megszervezése és lebonyolítása" basis="szerződés teljesítése; az egészségi adatok esetén kifejezett hozzájárulásod (9. cikk (2) a)), amely bármikor visszavonható" until="a konzultációt követő 1 év" />
+        <Row what="Premium konzultáció: név, e-mail-cím, a lefoglalt időpont és amit a konzultáción megosztasz" why="a konzultáció megszervezése és lebonyolítása" basis="szerződés teljesítése; az egészségi adatok esetén kifejezett hozzájárulásod (9. cikk (2) a)), amely bármikor visszavonható" until="a konzultációt követő 1 év" />
+        <Row what="VIP tagság: név, e-mail-cím, az egyeztetett időpontok, a közösen kijelölt célok és a gyakorlási terv, amit az egyéni alkalmakon megosztasz, valamint a közvetlen üzenetváltás tartalma" why="az egyéni alkalmak, a személyre szabott gyakorlási terv és a közvetlen kapcsolattartás biztosítása" basis="szerződés teljesítése; az egészségi adatok esetén kifejezett hozzájárulásod (9. cikk (2) a)), amely bármikor visszavonható" until="a VIP tagság megszűnését követő 1 év" />
       </ul>
     ),
   },
@@ -221,7 +221,7 @@ export default function PrivacyPage() {
       eyebrow="Jogi tudnivalók"
       title="Adatkezelési tájékoztató"
       intro={<p>Röviden: csak a szolgáltatáshoz szükséges adatokat kezeljük, nem adjuk el őket, és nincs követő süti.</p>}
-      meta={`Verzió: 2026-12-02 · Hatályos: 2026. december 2.`}
+      meta={`Verzió: 2026-12-04 · Hatályos: 2026. december 4.`}
       sections={sections}
     />
   );

@@ -64,40 +64,6 @@ export function approxHuf(usd: number): number {
 }
 
 /**
- * A régi tagsági szintek (2026. november 29.). Már csak az ÁSZF használja, amíg a jogi szöveg a jóváhagyás után
- * át nem áll a `MEMBERSHIPS` szerinti Standard / Premium / VIP szintekre. A weboldal a `MEMBERSHIPS`-et mutatja.
- */
-export const TIERS = [
-  {
-    key: "tag",
-    name: "Társasági tagság",
-    priceUsd: 27,
-    items: [
-      "Az első szakasz azonnal: a Jelenlét tréning és integrációs program",
-      "A 2. és a 3. szakasz közösségi aktivitással díj nélkül nyílik meg",
-      "A közösség: beszámolók, kérdések, tapasztalatcsere",
-      "Heti élő közös gyakorlás online",
-      "Átmozgató ászana-gyakorlatok videótára: a reggeli és esti rutinom, valamint 10, 15 és 30 perces gyakorlások",
-      "Egészséges recepttár",
-      "A havi kérdezz-felelek felvételei",
-      "Havi közös túra Magyarországon: az úti célt a közösség választja",
-      "Negyedévente tematikus élő rendezvény: Klubest",
-    ],
-  },
-  {
-    key: "belso_kor",
-    name: "Belső Kör",
-    priceUsd: 89,
-    items: [
-      "Minden, ami a társasági tagságban benne van",
-      "Havonta egy konzultációs nap: 55 perces egyéni konzultációra foglalhatsz időpontot",
-      "Élő részvétel a havi kérdezz-felelek alkalmon, kérdezési lehetőséggel",
-      "Ha nem szeretnél várni, a 2. és a 3. szakaszt egyenként $49-ért azonnal megnyithatod",
-    ],
-  },
-] as const;
-
-/**
  * Tagsági szintek a Skoolon (2026. december 4.): Standard, Premium, VIP. Dollárban.
  * Az éves díj 10 havi díj (2 hónap ajándék), mindhárom szinten. A 7 napos próbaidő mindhárom szintre érvényes (2026. december 4.).
  */
@@ -147,13 +113,10 @@ export const MEMBERSHIPS = [
 ] as const;
 
 /**
- * A 2. és a 3. szakasz feloldása: kizárólag automatikusan, a megadott Skool-szint elérésével, díj nélkül.
- * A fizetős gyorsítás 2026. december 4-én megszűnt. A `priceUsd` és az `innerCircleUsd` csak addig marad meg,
- * amíg az ÁSZF 2. és 3. szakaszról szóló pontja (jogi szöveg, jóváhagyás után) frissül; a weboldal már nem használja.
+ * A 2. és a 3. szakasz feloldása Standard tagságban: automatikusan, a megadott Skool-szint elérésével, díj nélkül.
+ * Premium és VIP tagságban a szakaszok az aktivitástól függetlenül nyílnak meg. A fizetős gyorsítás 2026. december 4-én megszűnt.
  */
 export const UNLOCK = {
-  priceUsd: 99,
-  innerCircleUsd: 49,
   /** Javasolt szintküszöbök (a Skool alapbeállítása szerint a 4. szint 65, az 5. szint 155 pontnál van). */
   levels: { tudatossag: 4, szabadsag: 5 },
 } as const;
@@ -185,11 +148,6 @@ export const LIBRARY = [
     text: "Negyedévente egy személyes találkozó Budapesten, ahol a közösség tagjaival együtt gyakorlunk és beszélgetünk.",
   },
 ] as const;
-
-/** A feloldási díj a Belső Kör tagjainak, dollárban. */
-export function innerCircleUnlockUsd(): number {
-  return UNLOCK.innerCircleUsd;
-}
 
 /** Dolláros ár magyar formában: $99, $49,50. */
 export function formatUsd(usd: number): string {

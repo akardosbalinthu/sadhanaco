@@ -298,11 +298,16 @@ export default function HomePage() {
             </p>
           </GildedCard>
         </div>
-        <p className="mt-8 max-w-3xl font-serif text-xl leading-relaxed text-ink">
-          A kettő együtt adja az Upāya-módszert: ősi gyakorlatok misztifikálás nélkül, tudományos magyarázattal. Nem kell hinned
-          semmiben: megérted, miért működik, és a saját testeden érzed a pozitív hatásait.
-        </p>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <GildedCard ornate className="mx-auto mt-12 max-w-3xl px-6 py-10 text-center sm:px-12">
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Az Upāya-módszer</p>
+          <p className="mt-4 text-balance font-serif text-2xl leading-snug text-forest sm:text-3xl">
+            A kettő együtt adja az Upāya-módszert: ősi gyakorlatok misztifikálás nélkül, tudományos magyarázattal.
+          </p>
+          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
+            Nem kell hinned semmiben: megérted, miért működik, és a saját testeden érzed a pozitív hatásait.
+          </p>
+        </GildedCard>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
             <p className="font-serif text-lg text-forest">Amit a kutatás mutat</p>
             <p className="mt-1 text-[15px] text-ink-soft">
