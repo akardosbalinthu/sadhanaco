@@ -109,13 +109,11 @@ export const MEMBERSHIPS = [
     yearlyUsd: 270,
     trial: true,
     items: [
-      "A Jelenlét szakasz azonnal: tréning és 8+1 hetes integrációs program",
-      "A Tudatosság és a Szabadság közösségi aktivitással nyílik meg",
+      "A Jelenlét szakasz azonnal, a további szakaszok közösségi aktivitással nyílnak meg",
       "Ászana-videótár: a saját rutinom és 10-30 perces gyakorlások",
       "Folyamatos tapasztalatcsere, havi kérdezz-felelek, heti élő közös gyakorlás",
       "Egészséges recepttár",
-      "Havi közös túra Magyarországon",
-      "Negyedévente személyes Társasági Találkozó Budapesten",
+      "Havi közös túra Magyarországon, negyedévente személyes Társasági Találkozó Budapesten",
     ],
   },
   {
