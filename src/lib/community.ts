@@ -21,8 +21,8 @@ export function joinHref(): { href: string; open: boolean } {
 /**
  * A három szakasz (a törzsanyag: docs/tananyag.md): mindegyikhez egy tréning és egy 8+1 hetes integrációs program,
  * ebben a sorrendben: Tréning 1 → IP 1 → Tréning 2 → IP 2 → Tréning 3 → IP 3.
- * Belépéskor csak az 1. szakasz nyitott; a 2. és a 3. díj nélkül, a közösségben elért szinttel nyílik meg –
- * egyszeri díjjal csak az fizet, aki nem szeretne addig várni.
+ * Belépéskor csak az 1. szakasz nyitott; a 2. és a 3. kizárólag a közösségben elért szinttel, díj nélkül nyílik meg
+ * (2026. december 4.: a fizetős gyorsítás megszűnt).
  * A nyilvános szövegben gyakorlatnév nem szerepelhet.
  */
 export const STAGES = [
@@ -37,7 +37,7 @@ export const STAGES = [
   {
     key: "tudatossag",
     n: 2,
-    access: "Közösségi aktivitással díj nélkül nyílik",
+    access: "Aktivitással nyílik, Premiumban és VIP-ben a saját ritmusodban",
     title: "Tudatosság",
     training: "A reakcióid, a figyelmed, a döntéseid. Hogyan maradsz tiszta fejjel akkor is, amikor nagy a nyomás.",
     integration: "8 hét hosszabb gyakorlással és valódi helyzetekkel, a tárgyalóasztaltól az esti hazaérkezésig.",
@@ -45,7 +45,7 @@ export const STAGES = [
   {
     key: "szabadsag",
     n: 3,
-    access: "Közösségi aktivitással díj nélkül nyílik",
+    access: "Aktivitással nyílik, Premiumban és VIP-ben a saját ritmusodban",
     title: "Szabadság",
     training: "A figyelem legfinomabb rétegei. Megtanulod úgy megfigyelni a gondolataidat és az állapotaidat, hogy ne sodorjanak el, és meglátod, mi áll a tiszta jelenlét útjában.",
     integration: "8 hét, amely alatt a tréningen tanultakat gyakorlod, hogy a belső szabadság a hétköznapjaid része legyen.",
@@ -63,7 +63,10 @@ export function approxHuf(usd: number): number {
   return Math.round((usd * HUF_PER_USD) / 100) * 100;
 }
 
-/** Tagsági szintek. Az ár a Skoolon dollárban van (2026. november 29.). */
+/**
+ * A régi tagsági szintek (2026. november 29.). Már csak az ÁSZF használja, amíg a jogi szöveg a jóváhagyás után
+ * át nem áll a `MEMBERSHIPS` szerinti Standard / Premium / VIP szintekre. A weboldal a `MEMBERSHIPS`-et mutatja.
+ */
 export const TIERS = [
   {
     key: "tag",
@@ -95,8 +98,60 @@ export const TIERS = [
 ] as const;
 
 /**
- * A 2. és a 3. szakasz feloldása: szakaszonként egyszeri díj (a Belső Kör tagjainak kedvezményes áron),
- * vagy automatikusan a megadott Skool-szint elérésével. Az ár a Skoolon dollárban van; itt tájékoztató forintösszeg.
+ * Tagsági szintek a Skoolon (2026. december 4.): Standard, Premium, VIP. Dollárban.
+ * Az éves díj 10 havi díj (2 hónap ajándék). A VIP csak éves, és a 7 napos próbaidő rá nem érvényes.
+ */
+export const MEMBERSHIPS = [
+  {
+    key: "standard",
+    name: "Standard",
+    monthlyUsd: 27 as number | null,
+    yearlyUsd: 270,
+    trial: true,
+    items: [
+      "A Jelenlét szakasz azonnal: tréning és 8+1 hetes integrációs program",
+      "A Tudatosság és a Szabadság közösségi aktivitással nyílik meg",
+      "Ászana-videótár: a saját rutinom és 10-30 perces gyakorlások",
+      "Folyamatos tapasztalatcsere, havi kérdezz-felelek, heti élő közös gyakorlás",
+      "Egészséges recepttár",
+      "Havi közös túra Magyarországon",
+      "Negyedévente személyes Társasági Találkozó Budapesten",
+    ],
+  },
+  {
+    key: "premium",
+    name: "Premium",
+    monthlyUsd: 89 as number | null,
+    yearlyUsd: 890,
+    trial: true,
+    items: [
+      "Minden, ami a Standard tagságban benne van",
+      "Havonta egy konzultációs nap: 25 perces egyéni konzultációra foglalhatsz időpontot",
+      "Élő részvétel a havi csoportos kérdezz-felelek alkalmon, kérdezési lehetőséggel",
+      "Élő részvétel a havi extra online workshopon",
+      "A Tudatosság és a Szabadság aktivitástól függetlenül, a saját ritmusodban nyílik meg",
+    ],
+  },
+  {
+    key: "vip",
+    name: "VIP",
+    monthlyUsd: null as number | null,
+    yearlyUsd: 2970,
+    trial: false,
+    items: [
+      "Minden, ami a Premium tagságban benne van",
+      "Kéthetente egy 55 perces egyéni online alkalom velem",
+      "90 perces első alkalom, ahol közösen kijelöljük a célokat és a gyakorlási tervet",
+      "Közvetlen üzenetváltás velem hétköznap, 24 órán belüli válasszal",
+      "Negyedévente 90 perces áttekintés: hol tartasz, mi változott, merre tovább",
+    ],
+  },
+] as const;
+
+/**
+ * A 2. és a 3. szakasz feloldása: kizárólag automatikusan, a megadott Skool-szint elérésével, díj nélkül.
+ * A fizetős gyorsítás 2026. december 4-én megszűnt. A `priceUsd` és az `innerCircleUsd` csak addig marad meg,
+ * amíg az ÁSZF 2. és 3. szakaszról szóló pontja (jogi szöveg, jóváhagyás után) frissül; a weboldal már nem használja.
  */
 export const UNLOCK = {
   priceUsd: 99,
@@ -112,24 +167,24 @@ export const LIBRARY = [
     text: "Hetente egyszer online, közösen gyakorlunk. Ha nem tudsz élőben részt venni, a felvételt később is megnézheted.",
   },
   {
-    title: "Átmozgató ászana-gyakorlatok videótára",
-    text: "A saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások. A nyugalomhoz a test is hozzátartozik, ezért az átmozgatás is része a gyakorlásnak.",
+    title: "Havi kérdezz-felelek",
+    text: "Havonta egyszer válaszolok a gyakorlás közben felmerült kérdésekre. Premium tagként élőben is kérdezhetsz.",
+  },
+  {
+    title: "Ászana-videótár",
+    text: "A saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások a hétköznapokra.",
   },
   {
     title: "Egészséges recepttár",
     text: "Egyszerű, tápláló ételek a hétköznapokra. A nyugodt idegrendszerhez az is hozzátartozik, mit eszel.",
   },
   {
-    title: "Havi kérdezz-felelek",
-    text: "Havonta egyszer élőben válaszolok a gyakorlás közben felmerült kérdésekre. A felvételt minden tag megkapja.",
-  },
-  {
     title: "Havi közös túra",
-    text: "Havonta egyszer személyesen is találkozunk egy közös túrán, valahol Magyarországon. Az úti célt a közösség választja ki szavazással.",
+    text: "Havonta egyszer személyesen is találkozunk egy túrán Magyarországon. Az úti célt a közösség választja ki.",
   },
   {
-    title: "Klubest negyedévente",
-    text: "Negyedévente egy tematikus, élő rendezvény, ahol a közösség tagjaival személyesen is találkozunk.",
+    title: "Társasági Találkozó negyedévente",
+    text: "Negyedévente egy személyes találkozó Budapesten, ahol a közösség tagjaival együtt gyakorlunk és beszélgetünk.",
   },
 ] as const;
 
