@@ -4,7 +4,7 @@ import { COMMUNITY } from "@/lib/community";
 /**
  * „A nyugalom alapjai”: az ingyenes, 14 napos e-mailes bevezető 8 levele (2026. december 5.).
  * Ütemezés: 1. levél a megerősítéskor, utána kétnaponta (2., 4., 6., 8., 10., 12., 14. nap).
- * A nyilvános felületekhez hasonlóan gyakorlatnév nem szerepel bennük; a Skool-tananyag alapjait készítik elő.
+ * Nem a Skool-tananyagot tanítják, hanem felkészítenek rá (hely, időpont, ülés, testérzékelés, figyelem); gyakorlatnév nem szerepel bennük.
  * A {név} helyére a feliratkozó keresztneve kerül.
  */
 type Block =
@@ -22,216 +22,216 @@ const skool = COMMUNITY.skoolUrl ?? "https://akardosbalint.hu/#tagsag";
 export const INTRO_LETTERS: IntroLetter[] = [
   {
     subject: "Kezdjük egy perccel",
-    preview: "Az első feladatod: semmin ne változtass.",
+    preview: "14 nap, 8 levél, és felkészülten kezdhetsz.",
     blocks: [
       { p: "Kedves {név}!" },
       { p: "Örülök, hogy itt vagy. A nevem Kardos Bálint. Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok." },
       {
-        p: "A következő 14 napban 8 rövid levelet küldök. Mindegyikben egy alapot mutatok meg arról, hogyan hat a légzés a testedre és a figyelmedre, és mindegyikhez tartozik egy egyszerű gyakorlat. Nem kell hozzá semmilyen eszköz vagy előképzettség, és egyik gyakorlat sem tart tovább néhány percnél.",
+        p: "A következő 14 napban 8 rövid levelet küldök. Ezekben még nem tanítok légzőgyakorlatokat és meditációt. Azt készítjük elő, amire ezekhez szükséged lesz: egy helyet és egy időpontot a gyakorláshoz, egy kényelmes ülést, és azt a képességet, hogy észrevedd, mi történik a testedben.",
       },
       {
-        p: "A légzés különleges: magától működik, mégis bármikor irányíthatod. Ezért rajta keresztül közvetlenül hatni tudsz arra, hogy a tested feszült vagy nyugodt állapotban van.",
+        p: "Sokan ott akadnak el, hogy rögtön egy húszperces meditációval kezdenek, és a harmadik napon feladják. Ha az alapok megvannak, a gyakorlatok sokkal könnyebben mennek.",
       },
-      { p: "De mielőtt bármin változtatnánk, ismerd meg, hogyan lélegzel most." },
       { h: "Mai feladat (1 perc)" },
-      { p: "Ülj le kényelmesen, és állíts be egy egyperces időzítőt. Ne változtass semmin, csak figyeld meg:" },
+      { p: "Ülj le kényelmesen, és állíts be egy egyperces időzítőt. Ne csinálj semmit, csak figyeld meg:" },
       {
         ul: [
+          "Hogy érzi magát most a tested? Fáradt, feszült, nyugodt?",
           "Orron vagy szájon át veszed a levegőt?",
-          "Hol érzed a mozgást: a mellkasodban vagy a hasadban?",
-          "Hány légvételt számolsz egy perc alatt? (Egy belégzés és egy kilégzés együtt egy.)",
+          "Hol érzed a légzés mozgását: a mellkasodban vagy a hasadban?",
         ],
       },
-      { p: "Írd fel a számot. A 7. levélben még szükségünk lesz rá." },
-      { p: "Ha furcsa, hogy figyelni kezded, és ettől kicsit megváltozik a légzésed, az teljesen természetes. Mindenkinél így van." },
+      { p: "Nincs jó vagy rossz válasz. Ha furcsa, hogy figyelni kezded, és ettől kicsit megváltozik a légzésed, az teljesen természetes." },
       { p: "Holnapután jelentkezem.\nBálint" },
       {
         small:
-          "Ha bármelyik gyakorlat közben szédülsz vagy kellemetlenül érzed magad, térj vissza a természetes légzésedhez. A levelek nem helyettesítik az orvosi vizsgálatot és kezelést.",
+          "Ha bármelyik feladat közben szédülsz vagy kellemetlenül érzed magad, hagyd abba, és lélegezz természetesen. A levelek nem helyettesítik az orvosi vizsgálatot és kezelést.",
       },
     ],
   },
   {
-    subject: "Miért vagy fáradt, akkor is, ha aludtál?",
-    preview: "A testedben van egy gázpedál és egy fék.",
-    blocks: [
-      { p: "Kedves {név}!" },
-      { p: "Az idegrendszerednek van egy része, amely a tudtod nélkül irányítja a szívverésedet, az emésztésedet és a légzésedet. Ennek két ága van." },
-      {
-        p: "Az egyik olyan, mint egy gázpedál. Veszély vagy nyomás esetén felpörget: gyorsabb lesz a szívverés, megfeszülnek az izmok, a figyelem beszűkül. Ez hasznos, ha gyorsan kell cselekedned.",
-      },
-      { p: "A másik olyan, mint egy fék. Ez lassít, és helyreállít: ilyenkor pihensz, emésztesz, regenerálódsz." },
-      {
-        p: "A gond akkor kezdődik, ha a gázpedál beragad. Határidők, értesítések, családi teendők, a megfelelés mindenkinek. A tested ezeket is nyomásként éli meg, és egész nap félgázon pörög. Este ledőlsz, de a fejed még jár. Reggel fáradtan ébredsz.",
-      },
-      {
-        p: "A jó hír: a légzés az egyik legegyszerűbb út a fékhez. Ha lassabban, nyugodtabban lélegzel, a tested ezt jelzésként érzékeli, hogy most biztonságban van.",
-      },
-      { h: "Mai feladat (3 × 3 légvétel)" },
-      {
-        p: "Ma háromszor állj meg egy pillanatra: reggel, napközben és este. Mindegyik alkalommal vegyél 3 lassú, nyugodt levegőt, és közben csak figyeld, ahogy a levegő be- és kiáramlik.",
-      },
-      { p: "Ennyi. Nem a hossza számít, hanem az, hogy a nap közben is eszedbe jusson." },
-      { p: "Bálint" },
-    ],
-  },
-  {
-    subject: "Az orrod többet tud, mint gondolnád",
-    preview: "Egy apró váltás, ami minden további gyakorlat alapja.",
-    blocks: [
-      { p: "Kedves {név}!" },
-      { p: "Az első levélben megfigyelted, hogy orron vagy szájon át lélegzel. Ma ennek nézünk utána." },
-      {
-        p: "Az orrod nem egyszerű nyílás. Szűri, felmelegíti és párásítja a beáramló levegőt, mielőtt a tüdődbe ér. Az orrüregben ráadásul nitrogén-monoxid is termelődik, amely segíti, hogy a tüdő jobban hasznosítsa az oxigént.",
-      },
-      { p: "Az orrlégzés természetesen lassabb és egyenletesebb, mint a szájlégzés. A gyors, szájon át vett, kapkodó légvétel inkább a gázpedálhoz tartozik." },
-      { p: "A jógikus légzőgyakorlatok szinte mindegyike orron át történik. Ezért ez lesz minden további lépés alapja." },
-      { h: "Mai feladat (egész nap, pár másodperc)" },
-      {
-        p: "Napközben néhányszor ellenőrizd: orron át veszed a levegőt? Ha szájon át, csukd be finoman a szádat, és válts orrlégzésre. Érdemes egy emlékeztetőt beállítani a telefonodon, vagy egy kis cetlit tenni a monitorodra.",
-      },
-      { p: "Ha az orrod gyakran eldugult, és emiatt nehéz orron át lélegezned, érdemes megmutatni egy fül-orr-gégésznek." },
-      { p: "Bálint" },
-    ],
-  },
-  {
-    subject: "A fő légzőizmod, amiről talán nem is tudsz",
-    preview: "Tedd a kezed a hasadra.",
+    subject: "Hol érzed a feszültséget?",
+    preview: "A tested hamarabb jelez, mint ahogy észreveszed.",
     blocks: [
       { p: "Kedves {név}!" },
       {
-        p: "A légzés munkájának nagy részét nyugalomban egy kupola alakú izom végzi a tüdőd alatt: a rekeszizom. Belégzéskor lefelé húzódik, ilyenkor a hasad finoman előre mozdul. Kilégzéskor visszaemelkedik.",
+        p: "Amikor sok minden nyom egyszerre, a tested reagál, gyakran már azelőtt, hogy tudatosan észrevennéd. Összeszorul az állkapocs, felhúzódik a váll, megfeszül a has, vagy egy pillanatra visszatartod a levegőt.",
       },
       {
-        p: "Sokan, főleg tartós feszültség alatt, inkább a mellkasukkal és a vállukkal lélegeznek. Ez gyorsabb, felületesebb légzés, és a testnek ez inkább a készenléti állapotot jelzi.",
+        p: "Az Upāya Társaságban az első leckében megnézzük, mi történik ilyenkor benned. Ahhoz, hogy ez a tudás a hétköznapokban is használható legyen, előbb meg kell tanulnod észrevenni a saját jelzéseidet. Ez a mai feladat.",
       },
-      {
-        p: "Ha visszatanulod a rekeszizmos légzést, a légvételeid maguktól mélyebbek és lassabbak lesznek. Ez lesz az alapja egy teljesebb, háromfázisú légzésnek, amelyet később az Upāya Társaságban tanítok.",
-      },
-      { h: "Mai feladat (3 perc, fekve)" },
-      { p: "Feküdj le a hátadra, a térdeidet hajlítsd be. Az egyik kezed a mellkasodon legyen, a másik a köldököd fölött." },
+      { h: "Mai feladat (3 × 30 másodperc)" },
+      { p: "Ma háromszor állj meg egy pillanatra: reggel, napközben és este. Mindegyik alkalommal nézz végig a testeden:" },
       {
         ul: [
-          "Lélegezz orron át, nyugodtan.",
-          "Figyeld, melyik kezed mozdul jobban.",
-          "Próbáld úgy, hogy belégzéskor a hasadon lévő kezed emelkedjen, a mellkasodon lévő pedig alig mozduljon.",
+          "Az állkapcsod: össze van szorítva?",
+          "A vállad: fent van a füled felé, vagy lazán lent?",
+          "A hasad: be van húzva, feszes?",
+          "A légzésed: folyamatos, vagy néha visszatartod?",
+        ],
+      },
+      { p: "Ne javíts ki semmit, csak vedd észre. Ha valahol feszültséget találsz, az nem hiba. Egy jelzés, amit most már látsz." },
+      { p: "Bálint" },
+    ],
+  },
+  {
+    subject: "Egy hely és egy időpont",
+    preview: "A rendszeresség előbb jön, mint a gyakorlat.",
+    blocks: [
+      { p: "Kedves {név}!" },
+      {
+        p: "A légzőgyakorlatok és a meditáció hatását nem egy-egy hosszú alkalom hozza, hanem a rendszeresség. Napi 10 perc többet ér, mint heti egy óra. A rendszerességhez pedig két dolog kell: egy állandó időpont és egy állandó hely.",
+      },
+      { h: "Az időpont" },
+      {
+        p: "Kösd egy szokáshoz, ami már most is minden nap megtörténik: reggel ébredés és a telefon előtt, ebédszünet után, vagy este fogmosás után. Válassz egyet, ami a te napodba illik.",
+      },
+      { h: "A hely" },
+      {
+        p: "Nem kell hozzá külön szoba. Elég egy sarok, egy szék vagy egy párna, ahol néhány percig nem zavarnak. Ha mindig ugyanott ülsz le, a tested idővel magától ráhangolódik.",
+      },
+      { h: "Mai feladat (5 perc)" },
+      {
+        ul: [
+          "Döntsd el, mikor és hol fogsz gyakorolni.",
+          "Ülj le ma ott, abban az időpontban, 2 percre. Nem kell csinálnod semmit.",
+          "Holnap és holnapután is ülj le ugyanott, ugyanakkor.",
+        ],
+      },
+      { p: "Ennyi. Most csak a helyet és az időt építjük fel, a tartalom később jön." },
+      { p: "Bálint" },
+    ],
+  },
+  {
+    subject: "Hogyan ülj, hogy ne a hátadra figyelj?",
+    preview: "Egy kényelmes ülés fél siker.",
+    blocks: [
+      { p: "Kedves {név}!" },
+      {
+        p: "A légzőgyakorlatok és a meditáció nagy része ülve történik. Ha az ülés kényelmetlen, a figyelmed a fájó térdeden és a hátadon lesz, nem a légzéseden. Ezért ma megkeressük a neked való ülést.",
+      },
+      { p: "Nem kell törökülés vagy lótuszülés. A szék teljesen jó." },
+      { h: "Mire figyelj bármelyik ülésnél" },
+      {
+        ul: [
+          "A gerinced legyen egyenes, de ne merev. Képzeld el, hogy a fejed búbját egy fonal finoman felfelé húzza.",
+          "A vállad lazán lent, a kezed a combodon vagy az öledben.",
+          "Az állkapcsod laza, a nyelved a szájpadlásodon pihen.",
+          "Széken: a talpad a földön, a hátad ne dőljön a támlának, ha bírod. Ha nem, támaszd meg egy párnával.",
+          "Párnán: a csípőd legyen magasabban, mint a térded. Ehhez gyakran két párna vagy egy összehajtott takaró kell.",
+        ],
+      },
+      { h: "Mai feladat (3 × 2 perc)" },
+      {
+        p: "A gyakorlóhelyeden próbálj ki háromféle ülést, mindegyiket 2 percig: széken, párnán, és a falnak támaszkodva. Figyeld, melyikben tudsz a legkevesebb mocorgással, nyugodtan ülni. Az lesz a te ülésed.",
+      },
+      { p: "Bálint" },
+    ],
+  },
+  {
+    subject: "Egyszerre egy dolog",
+    preview: "Egy pohár víz, ami többet tanít, mint gondolnád.",
+    blocks: [
+      { p: "Kedves {név}!" },
+      {
+        p: "A meditáció egyik alapja, hogy a figyelmedet egy dolgon tartsd. Ez elsőre egyszerűen hangzik, a gyakorlatban viszont legtöbbünk egész nap egyszerre több dolgot csinál: eszünk és közben a telefont nézzük, beszélgetünk és közben a teendőkön jár az eszünk.",
+      },
+      {
+        p: "Mielőtt csendben ülve próbálnád, érdemes a hétköznapokban kipróbálni. Itt könnyebb, mert van mire figyelni.",
+      },
+      { h: "Mai feladat (2 perc)" },
+      { p: "Válassz egy apró, mindennapi tevékenységet: egy pohár víz vagy tea megivását, a kézmosást, vagy a fogmosást. Ma ezt csináld úgy, hogy közben csak ezt csinálod:" },
+      {
+        ul: [
+          "Nincs telefon, nincs zene, nincs más teendő.",
+          "Figyeld a hőmérsékletet, az ízt, az érintést, a mozdulatokat.",
+          "Ha azon kapod magad, hogy máshol jár az eszed, vedd észre, és térj vissza.",
         ],
       },
       {
-        p: "Ne erőltesd és ne told ki a hasad. Csak engedd, hogy a levegő lejjebb érkezzen. Ha elsőre nem megy, az teljesen rendben van: ez egy rég elfelejtett mozdulat, és pár nap alatt visszajön.",
+        p: "A figyelmed el fog kalandozni, mindenkié elkalandozik. Nem az a cél, hogy ez ne történjen meg. A gyakorlás az a pillanat, amikor észreveszed, és visszatérsz.",
       },
       { p: "Bálint" },
     ],
   },
   {
-    subject: "A kilégzés a fék",
-    preview: "Egy egyszerű arány, amit bárhol használhatsz.",
-    blocks: [
-      { p: "Kedves {név}!" },
-      { p: "Ma megmutatom a legegyszerűbb módját annak, hogyan lépj a fékre." },
-      {
-        p: "Belégzéskor a szívverésed kissé gyorsul, kilégzéskor kissé lassul. Ez a természetes ritmusod része. Ha a kilégzésed hosszabb, mint a belégzésed, a lassító szakasz kerül túlsúlyba, és a tested a megnyugvás felé billen.",
-      },
-      {
-        p: "Egy 2023-as Stanford-vizsgálatban a résztvevők egy hónapon át napi 5 percig végeztek olyan légzőgyakorlatot, amelyben a kilégzés hosszabb volt a belégzésnél. Javult a hangulatuk, és csökkent a nyugalmi légzésszámuk. Nem csodaszer, de jól mutatja, hogy néhány perc rendszeres gyakorlás is számít.",
-      },
-      { h: "Mai feladat (3 perc)" },
-      { p: "Ülj le egyenes háttal, és lélegezz orron át, a rekeszizmoddal, ahogy az előző levélben gyakoroltad." },
-      {
-        ul: [
-          "Belégzés: számolj magadban 4-ig.",
-          "Kilégzés: számolj magadban 6-ig, lassan, egyenletesen.",
-          "Ismételd 3 percen át.",
-        ],
-      },
-      { p: "Ha a 6 túl hosszú, kezdj 3 be, 5 ki aránnyal. A lényeg, hogy a kilégzés legyen hosszabb, és közben ne kapkodj levegő után." },
-      { p: "Ezt bármikor használhatod: egy nehéz beszélgetés előtt, dugóban, vagy este, ha nem jön az álom." },
-      { p: "Bálint" },
-    ],
-  },
-  {
-    subject: "Amikor elkalandozik a figyelmed",
-    preview: "Az elkalandozás nem kudarc. Ez maga a gyakorlás.",
-    blocks: [
-      { p: "Kedves {név}!" },
-      { p: "Eddig a légzésed irányításáról volt szó. Ma kipróbálod az ellenkezőjét: semmit nem irányítasz, csak figyelsz." },
-      {
-        p: "Amikor nem foglalkozol semmi konkréttal, az agyadban bekapcsol egy hálózat, amely a múlton rágódik és a jövőt tervezi. Ez a túlgondolás. A légzés egyszerű megfigyelése az egyik legrégebbi módja annak, hogy ezt a hálózatot lecsendesítsd. Az Upāya Társaság első szakaszának központi gyakorlata is erre épül.",
-      },
-      {
-        p: "Fontos tudnod: a figyelmed el fog kalandozni. Mindenkié elkalandozik, a több évtizede gyakorló meditálóké is. Nem az a cél, hogy ez ne történjen meg. A gyakorlás az a pillanat, amikor észreveszed, és visszatérsz.",
-      },
-      { h: "Mai feladat (3 perc)" },
-      { p: "Ülj le kényelmesen, egyenes háttal, és csukd be a szemed." },
-      {
-        ul: [
-          "Ne változtass a légzéseden.",
-          "Figyeld, ahogy a levegő az orrodon be- és kiáramlik. Belégzéskor kicsit hűvösebb, kilégzéskor kicsit melegebb.",
-          "Ha egy gondolat elvisz, vedd észre, és barátságosan térj vissza a légzéshez.",
-        ],
-      },
-      { p: "Ha 3 perc alatt huszonötször kalandoztál el, akkor huszonötször gyakoroltad a visszatérést. Ez jó edzés." },
-      { p: "Bálint" },
-    ],
-  },
-  {
-    subject: "Napi 10 perc, ami összeáll",
-    preview: "És emlékszel még az első számra?",
+    subject: "Hogyan mozdul a tested, amikor lélegzel?",
+    preview: "Tedd a kezed a hasadra, és csak figyelj.",
     blocks: [
       { p: "Kedves {név}!" },
       {
-        p: "Az elmúlt napokban 6 alapot tanultál meg: megfigyelni a légzésed, megérteni a gázpedált és a féket, orron át és a rekeszizmoddal lélegezni, hosszabbra nyújtani a kilégzést, és csendben figyelni. Ma ezekből egy napi rutin lesz.",
+        p: "Az Upāya Társaságban a légzőgyakorlatok azzal indulnak, hogy tudatosan irányítod, hová érkezzen a levegő. Ehhez előbb érezned kell, hogyan mozdul most a tested, amikor lélegzel. Ma ezt térképezzük fel, változtatás nélkül.",
       },
-      { p: "A változást nem egy-egy hosszú alkalom hozza, hanem a rendszeresség. Napi 10 perc többet ér, mint heti egy óra." },
-      { h: "A napi 10 perced" },
+      { h: "Mai feladat (5 perc, fekve)" },
+      { p: "Feküdj le a hátadra, a térdeidet hajlítsd be, a talpad legyen a földön. Lélegezz természetesen, és tedd a kezed egymás után három helyre, mindegyikre nagyjából egy percre:" },
       {
         ol: [
-          "1 perc: ülj le, és figyeld meg a légzésed úgy, ahogy van.",
-          "3 perc: rekeszizmos orrlégzés, a hasadon lévő kézzel.",
-          "3 perc: hosszabb kilégzés, 4 be, 6 ki.",
-          "3 perc: csendes figyelem a légzésen, változtatás nélkül.",
+          "A hasadra, a köldököd fölé. Mozdul belégzéskor?",
+          "A bordáid két oldalára. Tágulnak oldalra?",
+          "A mellkasod felső részére, a kulcscsontod alá. Emelkedik?",
         ],
       },
-      { h: "Három tipp, hogy megmaradjon" },
+      {
+        p: "Ne akarj semmit elérni. Lehet, hogy az egyik helyen sokat érzel, a másikon szinte semmit. Ez pont az az információ, amit keresünk.",
+      },
+      { p: "Ha van kedved, a végén maradj még egy percig, a kezed nélkül, és figyeld az egész tested mozgását." },
+      { p: "Bálint" },
+    ],
+  },
+  {
+    subject: "Ülj egy kicsit tovább",
+    preview: "Mit kezdj a viszketéssel, a nyugtalansággal és az álmossággal?",
+    blocks: [
+      { p: "Kedves {név}!" },
+      {
+        p: "Az Upāya Társaságban a vezetett meditációk 15 és 30 percesek. Ez elsőre soknak tűnhet, ezért most fokozatosan meghosszabbítjuk az ülésedet. Ha néhány percig nyugodtan el tudsz ülni, a hosszabb alkalmak is menni fognak.",
+      },
+      { h: "Ami biztosan előjön" },
       {
         ul: [
-          "Mindig ugyanakkor. Kösd egy meglévő szokásodhoz: reggel ébredés után, vagy este fogmosás után.",
-          "Kicsi kezdés. Ha egy nap csak 2 perced van, az is számít. A lényeg, hogy ne szakadjon meg.",
-          "Ugyanott. Egy állandó hely segít, hogy a tested hamarabb ráhangolódjon.",
+          "Viszketés, zsibbadás: először csak figyeld meg. Ha nem múlik, lassan, tudatosan mozdulj, aztán ülj vissza.",
+          "Nyugtalanság, unalom: teljesen természetes. Vedd észre, nevezd meg magadban („nyugtalanság”), és maradj.",
+          "Álmosság: egyenesítsd ki a hátad, nyisd ki kicsit a szemed, és nézz a földre magad elé.",
         ],
       },
-      { h: "Mai feladat" },
+      { p: "Egyik sem jelenti azt, hogy rosszul csinálod. Ezek a gyakorlás részei." },
+      { h: "Mai feladat (5 perc)" },
       {
-        p: "Az első levélben megszámoltad, hány levegőt veszel egy perc alatt. Számold meg most is, ugyanúgy, változtatás nélkül. Ha kevesebb lett, az a rendszeres gyakorlás egyik első, mérhető jele.",
+        p: "Ülj le a gyakorlóhelyeden, a saját ülésedben. Állíts be 5 percet, egy halk hanggal. Csukd be a szemed, és figyeld a tested, a hangokat körülötted és a légzésed, ahogy magától jön. Holnap próbáld meg 7 perccel, holnapután 10 perccel.",
       },
       { p: "Bálint" },
     ],
   },
   {
-    subject: "Hogy megy? És hogyan tovább?",
-    preview: "Két hét után őszintén arról, merre lehet továbbmenni.",
+    subject: "Felkészültél. Hogyan tovább?",
+    preview: "Két hét után arról, mire építhetsz most.",
     blocks: [
       { p: "Kedves {név}!" },
-      {
-        p: "Két hete kaptad az első levelet. Remélem, a légzésed azóta egy kicsit ismerősebb lett, és van legalább egy gyakorlat, amelyhez napközben is szívesen visszanyúlsz.",
-      },
-      { p: "Ha nem sikerült minden nap gyakorolnod, semmi baj. Ez minden kezdőnél így van. A rutin mindig ott vár, ahol abbahagytad." },
-      {
-        p: "Ha szeretnél továbbmenni, az alapok után az Upāya Társaságban folytatjuk. Ez egy online közösség a Skoolon, ahol ősi jógikus légző- és meditációs gyakorlatokat tanítok modern, tudományos magyarázattal.",
-      },
-      { p: "Az első szakaszban, ahol mindenki kezd, erre a 14 napra építünk:" },
+      { p: "Két hete kaptad az első levelet. Nézzük, mi minden van már meg:" },
       {
         ul: [
-          "a rekeszizmos légzésből egy teljesebb, háromfázisú légzés lesz;",
-          "a hosszabb kilégzésből néhány olyan rövid technika, amellyel pár légvétel alatt is meg tudsz nyugodni, például egy nehéz helyzet előtt;",
-          "a csendes figyelemből egy elmélyültebb légzésfigyelő meditáció, 15 és 30 perces vezetett hanganyagokkal.",
+          "észreveszed, hol jelenik meg a feszültség a testedben;",
+          "van egy helyed és egy időpontod a gyakorláshoz;",
+          "megtaláltad a neked kényelmes ülést;",
+          "tudod, milyen egyetlen dologra figyelni, és visszatérni, ha elkalandozol;",
+          "érzed, hogyan mozdul a tested, amikor lélegzel;",
+          "és el tudsz ülni néhány percig nyugodtan.",
         ],
+      },
+      { p: "Ha nem sikerült minden nap, semmi baj. Ez minden kezdőnél így van. A helyed és az időpontod ott vár, ahol abbahagytad." },
+      { h: "Egy utolsó megfigyelés" },
+      {
+        p: "Nézz rá a napodra: mikor fekszel le, mikor kelsz, mennyit mozogsz, és mennyi időt töltesz képernyő előtt. Csak figyeld meg, ne változtass rajta. A nyugalmat a gyakorláson kívül ezek tartják meg, és később visszatérünk rájuk.",
+      },
+      { h: "Hogyan tovább?" },
+      {
+        p: "Ezekre az alapokra épül az Upāya Társaság első szakasza, a Jelenlét. Ez egy online közösség a Skoolon, ahol ősi jógikus légző- és meditációs gyakorlatokat tanítok modern, tudományos magyarázattal. Az első héten megérted, mi történik benned stressz alatt, és megtanulod az első légzőgyakorlatokat és egy alapmeditációt, vezetett hanganyagokkal.",
       },
       { p: "Mellette heti élő közös gyakorlás, havi kérdezz-felelek, és egy közösség, ahol a tagok a saját tapasztalataikat osztják meg egymással." },
       { p: "A Skool-tagság 7 napig díjmentesen kipróbálható, és bármikor lemondható." },
       { button: { label: "Kipróbálom a Skool-tagságot 7 napig ingyen", href: skool } },
       {
-        p: "Ha most még nem érzed időszerűnek, az is rendben van. A napi 10 perces rutinod így is a tiéd. Ha kérdésed van, válaszolj erre a levélre, minden levelet elolvasok.",
+        p: "Ha most még nem érzed időszerűnek, az is rendben van. Amit ebben a két hétben felépítettél, az így is a tiéd. Ha kérdésed van, válaszolj erre a levélre, minden levelet elolvasok.",
       },
       { p: "Bálint" },
     ],

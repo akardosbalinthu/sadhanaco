@@ -94,9 +94,9 @@ export function IntroSignupSection() {
               {INTRO.name}: 14 nap, {INTRO.letters} rövid levél.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-              Ha még ismerkedsz a témával, kezdd itt. Kétnaponta küldök egy rövid levelet, 14 napon át, egy alappal és egy pár perces
-              gyakorlattal: hogyan figyeld meg a légzésed, mi az a riadóállapot, és miért számít az orrlégzés és a hosszabb kilégzés.
-              A végére összeáll egy napi 10 perces rutin.
+              Ha még ismerkedsz a témával, kezdd itt. Kétnaponta küldök egy rövid levelet, 14 napon át, egy egyszerű, pár perces
+              feladattal: hogyan vedd észre a feszültséget a testedben, hol és hogyan ülj, és hogyan tartsd a figyelmed egy dolgon.
+              A végére felkészülten kezdheted a légzőgyakorlatokat és a meditációt.
             </p>
             <p className="mt-4 text-sm text-ink-soft">Díjmentes, és bármikor leiratkozhatsz.</p>
           </div>
