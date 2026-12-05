@@ -5,7 +5,6 @@ import { DawnLandscape, Sprout, WindingPath } from "@/components/illustrations";
 import { approxHuf, COMMUNITY, LIBRARY, MEMBERSHIPS, STAGES } from "@/lib/community";
 import { SkoolCta } from "@/components/skool-cta";
 import { INTRO } from "@/lib/intro";
-import { Portrait } from "@/components/portrait";
 import { formatHuf } from "@/lib/site";
 
 export const metadata = {
@@ -145,25 +144,37 @@ function JoinButton({ className = "" }: { className?: string }) {
 export default function HomePage() {
   return (
     <main>
-      {/* Nyitó rész */}
-      <section className="grid items-center gap-12 pb-20 pt-8 sm:pb-24 sm:pt-12 lg:items-start lg:grid-cols-[1.15fr_1fr]">
-        <div>
-          <h1 className="text-balance font-serif text-4xl leading-tight text-forest sm:text-5xl">
+      {/* Nyitó rész: két oszlop, görgetés nélkül is látszik, miről szól az oldal, és lehet kattintani */}
+      <section className="grid gap-8 pb-16 pt-6 sm:pt-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:pb-12 lg:pt-4">
+        {/* Kisebb kijelzőn a gombok a leírás elé kerülnek, hogy görgetés nélkül is elérhetők legyenek. */}
+        <div className="flex flex-col">
+          <h1 className="text-balance font-serif text-[2rem] leading-tight text-forest sm:text-5xl">
             Ősi jógikus gyakorlatok modern tudományos alapon.
           </h1>
-          <p className="mt-5 max-w-xl font-serif text-2xl leading-snug text-ink">
+          <p className="mt-4 max-w-xl font-serif text-xl leading-snug text-ink sm:text-2xl">
             Azonnal használható légzéstechnikák és meditációs eszközök a túlterhelt hétköznapokra.
           </p>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink">
-            Helytállsz a munkában, a párkapcsolatodban és a baráti körödben is. Napközben bírod a nyomást, aztán hajnali 3‑kor a
-            plafont bámulod, reggel kimerülten kelsz, és egyre rövidebb a türelmed. Ez azért van, mert a tested túl régóta van
-            folyamatos riadóállapotban.
+          <p className="order-last mt-6 max-w-xl leading-relaxed text-ink sm:text-lg lg:order-none lg:mt-4">
+            Napközben bírod a nyomást, aztán hajnali 3‑kor a plafont bámulod, és reggel kimerülten kelsz. A tested túl régóta
+            van riadóállapotban. A légzéseddel ezt le tudod csendesíteni, és megtanítom, hogyan.
           </p>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink">
-            Ezt a riadót a légzéseddel le tudod csendesíteni. Az Upāya Társaságban megtanítom, hogyan: lépésről lépésre, napi
-            rövid gyakorlással, egy közösségben, ahol nem egyedül csinálod.
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
+            <SkoolCta label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} />
+            <a href={`#${INTRO.anchor}`} className={buttonSecondary} data-umami-event="bevezeto-hero">
+              Kérem az ingyenes 14 napos bevezetőt
+            </a>
+          </div>
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
+            Ha még csak ismerkedsz a témával, kezdd az ingyenes, e‑mailes bevezetővel.
           </p>
-          <ul className="mt-5 max-w-xl space-y-2">
+        </div>
+
+        <div className="rounded-2xl bg-paper-deep/70 px-6 py-7 sm:px-8 sm:py-8">
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Az Upāya Társaság</p>
+          <p className="mt-3 font-serif text-2xl leading-snug text-forest">
+            Online közösség, ahol lépésről lépésre megtanulod nyugodtnak maradni a hétköznapokban.
+          </p>
+          <ul className="mt-5 space-y-2.5">
             {HERO_POINTS.map((point) => (
               <li key={point} className="flex items-start gap-3 text-ink">
                 <Check className="mt-1.5 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden />
@@ -171,19 +182,17 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-wrap items-start gap-3">
-            <SkoolCta label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} />
-            <a href={`#${INTRO.anchor}`} className={buttonSecondary} data-umami-event="bevezeto-hero">
-              Kérem az ingyenes 14 napos bevezetőt
-            </a>
+          <div className="mt-6 border-t border-line pt-5 text-[15px] leading-relaxed text-ink-soft">
+            <p>
+              <span className="text-ink">A nevem Kardos Bálint.</span> Jógaoktató (RYT-500) és életmódorvoslás-alapú
+              életmód-tanácsadó vagyok. Az ősi gyakorlatokat az életmódorvoslás szemével tanítom.
+            </p>
+            <p className="mt-3">
+              A Társaság a Skoolon működik, telefonról és számítógépről is eléred. 7 napig ingyen kipróbálhatod, és bármikor
+              lemondhatod.
+            </p>
           </div>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
-            A Társaság a Skoolon működik, egy egyszerű online közösségi felületen, amelyet telefonról és számítógépről is
-            elérsz. A próbaidő után a tagság havonta megújul, és bármikor lemondható. Ha még csak ismerkedsz a témával, kezdd az
-            ingyenes, e‑mailes bevezetővel.
-          </p>
         </div>
-        <Portrait priority className="max-w-[17rem] sm:max-w-xs lg:max-w-sm" sizes="(min-width: 1024px) 384px, 320px" />
       </section>
 
       {/* Miért működik, mit változtat meg, hogyan lesz tartós: bizalomépítés a csatlakozás előtt */}
