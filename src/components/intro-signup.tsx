@@ -10,12 +10,22 @@ import { subscribeIntro, type IntroState } from "@/app/(site)/bevezeto/actions";
 
 const label = "mb-1.5 block text-sm text-ink";
 
+/** Feliratkozás után ezt jegyezzük meg a böngészőben, hogy a kilépési ablak többé ne jelenjen meg. */
+export const INTRO_SUBSCRIBED_KEY = "upaya-intro-subscribed";
+
 /** A feliratkozási űrlap: keresztnév, e-mail-cím, hozzájárulás. */
-export function IntroSignupForm({ source }: { source: string }) {
+export function IntroSignupForm({ source, onDone }: { source: string; onDone?: () => void }) {
   const [state, action, pending] = useActionState(subscribeIntro, { status: "idle" } as IntroState);
   useEffect(() => {
-    if (state.status === "done" && !state.already) track("bevezeto-feliratkozas");
-  }, [state]);
+    if (state.status !== "done") return;
+    if (!state.already) track("bevezeto-feliratkozas");
+    try {
+      window.localStorage.setItem(INTRO_SUBSCRIBED_KEY, "1");
+    } catch {
+      /* privát mód */
+    }
+    onDone?.();
+  }, [state, onDone]);
 
   if (state.status === "done") {
     return (
