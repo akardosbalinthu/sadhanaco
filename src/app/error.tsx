@@ -3,10 +3,12 @@
 import { useEffect } from "react";
 import { buttonPrimary, buttonSecondary, PageHeader } from "@/components/ornaments";
 import { SITE } from "@/lib/site";
+import { reloadOnChunkError } from "@/lib/chunk-reload";
 
 /** Saját hibaoldal: ha egy oldal betöltése közben hiba történik. */
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
+    if (reloadOnChunkError(error)) return;
     console.error(error);
   }, [error]);
   const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");

@@ -149,7 +149,3 @@ export const LIBRARY = [
   },
 ] as const;
 
-/** Dolláros ár magyar formában: $99, $49,50. */
-export function formatUsd(usd: number): string {
-  return Number.isInteger(usd) ? `$${usd}` : `$${usd.toFixed(2).replace(".", ",")}`;
-}

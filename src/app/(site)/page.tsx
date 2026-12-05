@@ -5,7 +5,6 @@ import { DawnLandscape, Sprout, WindingPath } from "@/components/illustrations";
 import { approxHuf, COMMUNITY, LIBRARY, MEMBERSHIPS, STAGES } from "@/lib/community";
 import { SkoolCta } from "@/components/skool-cta";
 import { Portrait } from "@/components/portrait";
-import { BreathingPractice } from "@/components/breathing-practice";
 import { formatHuf } from "@/lib/site";
 
 export const metadata = {
@@ -190,11 +189,7 @@ export default function HomePage() {
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
             A légzés az egyetlen olyan folyamat a testedben, amely magától működik, mégis tudatosan irányíthatod. Ezért rajta
             keresztül közvetlenül hatni tudsz az idegrendszeredre. Ha például a kilégzésed hosszabb, mint a belégzésed, a
-            szívverésed lassul, és a tested a megnyugvás felé billen. Ezt nem kell elhinned: lejjebb{" "}
-            <a href="#egy-perc" className="text-forest underline decoration-gold/50 underline-offset-4 hover:decoration-gold">
-              egy perc alatt ki is próbálhatod
-            </a>
-            .
+            szívverésed lassul, és a tested a megnyugvás felé billen.
           </p>
 
           <p className="mt-10 font-serif text-xl text-ink">
@@ -324,17 +319,6 @@ export default function HomePage() {
               lépésekből épül.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* Kipróbálható élmény: egy perc vezetett légzés */}
-      <section data-reveal id="egy-perc" className="band mt-20 scroll-mt-24 py-16">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Próbáld ki most</p>
-          <h2 className="mt-3 text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">Egy perc, csak neked.</h2>
-        </div>
-        <div className="mt-10">
-          <BreathingPractice />
         </div>
       </section>
 

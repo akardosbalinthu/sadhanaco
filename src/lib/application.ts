@@ -1,4 +1,3 @@
-import { z } from "zod";
 
 /** 1. változatú (2026. november 25-i) kérdőív — csak a régi jelentkezések megjelenítéséhez. */
 export const PILLARS = [
@@ -9,7 +8,6 @@ export const PILLARS = [
   { key: "szerek", title: "Kockázatos szerek", question: "Mennyire vagy elégedett a viszonyoddal az alkoholhoz, a dohányzáshoz, a koffeinhez és más szerekhez?", hint: "pl. esténként iszom egy pohár bort, napi öt cigaretta…" },
   { key: "kapcsolatok", title: "Társas kapcsolódás", question: "Mennyire érzed magad támogatva a kapcsolataidban?", hint: "pl. kevés időm jut a barátaimra…" },
 ] as const;
-export type PillarKey = (typeof PILLARS)[number]["key"];
 
 export const RATING_LABELS = ["egyáltalán nem", "kevéssé", "közepesen", "nagyrészt", "teljesen"] as const;
 
@@ -164,8 +162,6 @@ export const RESULT_TEXT_V4 = {
   laterCta: "Közelgő Nyílt Estek",
 };
 
-const answerSchema = z.coerce.number().int().min(1).max(10);
-
 /** „Honnan hallottál rólam?” – nem kötelező válaszlehetőségek. */
 export const HEARD_FROM = {
   youtube: "YouTube",
@@ -177,40 +173,4 @@ export const HEARD_FROM = {
   kereses: "Google-keresés",
   egyeb: "Máshonnan",
 } as const;
-const HEARD_FROM_KEYS = Object.keys(HEARD_FROM) as [keyof typeof HEARD_FROM, ...(keyof typeof HEARD_FROM)[]];
 
-/** A link forrásjelölése (?utm_source=…): kisbetűs, legfeljebb 60 karakter, csak betű, szám, _ . - */
-export function normalizeUtm(v: string | null | undefined): string | undefined {
-  const s = (v ?? "").trim().toLowerCase().slice(0, 60);
-  return /^[a-z0-9_.-]+$/.test(s) ? s : undefined;
-}
-
-export const applicationV2Schema = z.object({
-  full_name: z.string().trim().min(2).max(120),
-  email: z.string().trim().toLowerCase().email(),
-  phone: z.string().trim().min(6).max(40),
-  answers: z.object(Object.fromEntries(QUESTIONS.map((q) => [q.key, answerSchema])) as Record<QuestionKey, typeof answerSchema>),
-  problem: z.string().trim().min(3).max(4000),
-  health_consent: z.literal("on"),
-  privacy_consent: z.literal("on"),
-  heard_from: z.enum(HEARD_FROM_KEYS).optional().catch(undefined),
-  utm_source: z.string().optional().transform(normalizeUtm),
-});
-
-export function applicationV2Input(fd: FormData) {
-  const str = (k: string) => {
-    const v = fd.get(k);
-    return typeof v === "string" && v.trim() !== "" ? v : undefined;
-  };
-  return {
-    full_name: str("full_name"),
-    email: str("email"),
-    phone: str("phone"),
-    answers: Object.fromEntries(QUESTIONS.map((q) => [q.key, str(q.key)])),
-    problem: str("problem"),
-    health_consent: str("health_consent"),
-    privacy_consent: str("privacy_consent"),
-    heard_from: str("heard_from"),
-    utm_source: str("utm_source"),
-  };
-}

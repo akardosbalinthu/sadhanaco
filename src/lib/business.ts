@@ -1,4 +1,3 @@
-import { z } from "zod";
 
 /** A céges ajánlatkérő űrlap választási lehetőségei — csak itt szerepelnek. */
 export const FORMATS = [
@@ -45,44 +44,3 @@ export const LOCATION_LABEL = labelOf(LOCATIONS);
 export const TIMING_LABEL = labelOf(TIMINGS);
 export const BUDGET_LABEL = labelOf(BUDGETS);
 
-const values = <T extends readonly { value: string }[]>(list: T) => list.map((o) => o.value) as [T[number]["value"], ...T[number]["value"][]];
-
-export const inquirySchema = z.object({
-  company_name: z.string().trim().min(2).max(200),
-  hq_city: z.string().trim().min(2).max(120),
-  company_size: z.coerce.number().int().min(1).max(1_000_000),
-  participants: z.coerce.number().int().min(1).max(100_000).optional(),
-  contact_name: z.string().trim().min(2).max(120),
-  contact_role: z.string().trim().max(120).optional(),
-  email: z.string().trim().toLowerCase().email(),
-  phone: z.string().trim().max(40).optional(),
-  goal: z.string().trim().min(3).max(4000),
-  formats: z.array(z.enum(values(FORMATS))).min(1),
-  locations: z.array(z.enum(values(LOCATIONS))).min(1),
-  timing: z.enum(values(TIMINGS)),
-  budget: z.enum(values(BUDGETS)).optional(),
-  privacy_consent: z.literal("on"),
-});
-
-export function inquiryInput(fd: FormData) {
-  const str = (k: string) => {
-    const v = fd.get(k);
-    return typeof v === "string" && v.trim() !== "" ? v : undefined;
-  };
-  return {
-    company_name: str("company_name"),
-    hq_city: str("hq_city"),
-    company_size: str("company_size"),
-    participants: str("participants"),
-    contact_name: str("contact_name"),
-    contact_role: str("contact_role"),
-    email: str("email"),
-    phone: str("phone"),
-    goal: str("goal"),
-    formats: fd.getAll("formats").map(String),
-    locations: fd.getAll("locations").map(String),
-    timing: str("timing"),
-    budget: str("budget"),
-    privacy_consent: str("privacy_consent"),
-  };
-}

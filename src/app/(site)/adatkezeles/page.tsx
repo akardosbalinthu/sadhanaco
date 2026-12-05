@@ -142,7 +142,8 @@ const sections: LegalSection[] = [
           <li><strong>Resend</strong> (tranzakciós e-mailek, USA; az EU és az USA közötti adatvédelmi keretrendszer alapján)</li>
           <li><strong>BunnyWay d.o.o. (bunny.net)</strong> (hang- és videóanyagok, Szlovénia)</li>
           <li><strong>Google Ireland Ltd.</strong> (Google Meet: élő online alkalmak és konzultációk; Google Forms és Táblázatok: a Nyílt Est jelentkezések; Írország)</li>
-          <li><strong>Zoho</strong> (levelezés)</li>
+          <li><strong>Google</strong> (Gmail: levelezés)</li>
+          <li><strong>Zoho</strong> (a domaines levelezési cím)</li>
           <li><strong>Billingo</strong> (a korábbi szolgáltatások számlázása)</li>
         </ul>
         <p className="text-sm text-ink-soft">

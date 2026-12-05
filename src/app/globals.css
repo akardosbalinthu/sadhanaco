@@ -95,17 +95,15 @@ h1, h2, h3, .font-serif {
 }
 
 /*
- * Lassú előtűnés görgetéskor: csak akkor rejtjük el előre a tartalmat, ha a szkript fut
- * (html.reveal-ready), így szkript nélkül minden azonnal látszik. Egyszer történik meg, nem ismétlődik.
+ * Lassú előtűnés görgetéskor. A tartalom alapból mindig látszik: csak az az elem rejtett, amelyre a
+ * szkript (src/components/ambient.tsx) a .reveal-pending osztályt tette, és ezt ő maga veszi le.
  */
-html.reveal-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(10px);
+[data-reveal] {
   transition: opacity 900ms ease-out, transform 900ms ease-out;
 }
-html.reveal-ready [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
+[data-reveal].reveal-pending {
+  opacity: 0;
+  transform: translateY(10px);
 }
 
 /* Szakaszsáv: a szakasz háttere a teljes képernyőszélességre kiér, vízszintes görgetés nélkül. */
@@ -150,7 +148,7 @@ p, li {
     animation: none !important;
     transition: none !important;
   }
-  html.reveal-ready [data-reveal] {
+  [data-reveal].reveal-pending {
     opacity: 1;
     transform: none;
   }

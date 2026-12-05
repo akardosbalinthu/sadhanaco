@@ -30,10 +30,6 @@ export const PROGRAM_PLAN_LABEL = {
   egyeni_program_havi: "Havonta (8 × 100 000 Ft, megszűnt mód)",
 } as Record<string, string>;
 
-export function installmentsOf(code: ProgramPlanCode) {
-  return PROGRAM_PLANS.find((p) => p.code === code)!.installments;
-}
-
 /** Az előfizetés vége: a kezdéstől számított N hónap (egy órával korábban, hogy ne induljon új időszak). */
 export function subscriptionEndUnix(anchorUnix: number, months: number) {
   const d = new Date(anchorUnix * 1000);

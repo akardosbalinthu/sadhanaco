@@ -67,49 +67,6 @@ function Shield({ children, className = "" }: { children: React.ReactNode; class
   );
 }
 
-/** Tündék – finom érzékelés: csillag a levél fölött. */
-export function CrestTundek({ className }: SvgProps) {
-  return (
-    <Shield className={className}>
-      <path d="M24 40c-6-5-7-12-0-20 7 8 6 15 0 20Z" />
-      <path d="M24 40V24" />
-      <path d="M24 13.5v4M22 15.5h4" />
-    </Shield>
-  );
-}
-
-/** Kertőrzők – jelenlét és belső béke: makk, a türelmesen gondozott növekedés magja. */
-export function CrestKertorzok({ className }: SvgProps) {
-  return (
-    <Shield className={className}>
-      <path d="M17 25h14c0-3.5-3-6-7-6s-7 2.5-7 6Z" />
-      <path d="M18 25c0 7 2.5 12 6 14 3.5-2 6-7 6-14" />
-      <path d="M24 19v-3" />
-    </Shield>
-  );
-}
-
-/** Törpök – állhatatosság és belső rend: hegy, alatta szilárd alap. */
-export function CrestTorpok({ className }: SvgProps) {
-  return (
-    <Shield className={className}>
-      <path d="M13 36 21 22l4 6 3-4 7 12Z" />
-      <path d="M19.5 25.5 21 22l2 3" />
-      <path d="M14 39.5h20" />
-    </Shield>
-  );
-}
-
-/** Vándorok – bátorság és fókusz: kanyargó ösvény egy vezércsillag felé. */
-export function CrestVandorok({ className }: SvgProps) {
-  return (
-    <Shield className={className}>
-      <path d="M20 41c6-3-4-7 2-11s8-4 4-8" />
-      <path d="M28 14.5 29 17l2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z" />
-    </Shield>
-  );
-}
-
 /** Mágusok – az út megtartása és továbbadása: láng egy nyitott könyv fölött („ők tartják a tüzet”). */
 export function CrestMagusok({ className }: SvgProps) {
   return (

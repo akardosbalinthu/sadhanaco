@@ -43,13 +43,6 @@ function done(path: string, error: { message: string } | null, ok: string): neve
 // Áttekintés
 // ---------------------------------------------------------------------------
 
-export async function setRegistrationOpen(formData: FormData) {
-  const { supabase } = await requireAdmin();
-  const open = formData.get("open") === "true";
-  const { error } = await supabase.from("app_settings").update({ registration_open: open }).eq("id", true);
-  done("", error, open ? "Az új jelentkezések megnyitva." : "Az új jelentkezések lezárva.");
-}
-
 export async function markNotificationRead(formData: FormData) {
   const { supabase } = await requireAdmin();
   const id = uuid.parse(formData.get("id"));

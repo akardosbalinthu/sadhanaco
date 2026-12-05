@@ -1,7 +1,10 @@
 import "server-only";
 import { Resend } from "resend";
+import { SITE } from "@/lib/site";
 
 const FROM = process.env.RESEND_FROM_EMAIL || "Kardos Bálint <balint@akardosbalint.hu>";
+/** A válaszok ide érkeznek (a feladó a hitelesített domaines cím marad). */
+const REPLY_TO = SITE.email;
 
 type Link = { href: string; label: string };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -44,7 +47,7 @@ export async function sendBulk(messages: BulkMessage[]) {
   for (let i = 0; i < messages.length; i += 100) {
     const chunk = messages.slice(i, i + 100);
     try {
-      const { error } = await resend.batch.send(chunk.map((m) => ({ from: FROM, ...m })));
+      const { error } = await resend.batch.send(chunk.map((m) => ({ from: FROM, replyTo: REPLY_TO, ...m })));
       if (error) failed += chunk.length;
       else sent += chunk.length;
     } catch {
@@ -64,6 +67,7 @@ export async function sendEmail(to: string, subject: string, paragraphs: string[
   try {
     const { error } = await new Resend(key).emails.send({
       from: FROM,
+      replyTo: REPLY_TO,
       to,
       subject,
       html,

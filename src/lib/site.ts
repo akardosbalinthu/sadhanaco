@@ -38,9 +38,9 @@ export function tp(path: string = "/"): string {
 
 export const SITE = {
   name: "Kardos Bálint",
-  email: "balint@akardosbalint.hu",
+  email: "akardosbalint.hu@gmail.com",
   /** Ide mennek az admin-értesítők (új jelentkezés, foglalás); ADMIN_NOTIFY_EMAIL felülírja. */
-  adminEmail: process.env.ADMIN_NOTIFY_EMAIL || "balint@akardosbalint.hu",
+  adminEmail: process.env.ADMIN_NOTIFY_EMAIL || "akardosbalint.hu@gmail.com",
   egyKedvesUzenetUrl: "https://egykedvesuzenet.hu",
   social: {
     facebook: "https://www.facebook.com/upayatarsasag",
