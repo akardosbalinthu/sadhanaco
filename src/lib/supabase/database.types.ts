@@ -1904,6 +1904,21 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"subscribe_intro":
+{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_source": string }; Returns: Json
+                           },
+"confirm_intro":
+{ Args: { "p_token": string }; Returns: Json
+                           },
+"claim_intro_due":
+{ Args: { "p_horizon": string,"p_limit": number }; Returns: { "email": string,"first_name": string,"id": string,"step": number,"unsubscribe_token": string }[]
+                           },
+"intro_retry":
+{ Args: { "p_id": string,"p_step": number }; Returns: undefined
+                           },
+"unsubscribe_intro":
+{ Args: { "p_token": string }; Returns: boolean
+                           },
 "unsubscribe_by_token":
 { Args: { "p_token": string }; Returns: boolean
                            }

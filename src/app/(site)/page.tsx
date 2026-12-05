@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { CompassDivider, GildedCard, SectionTitle } from "@/components/ornaments";
+import { buttonSecondary, CompassDivider, GildedCard, SectionTitle } from "@/components/ornaments";
 import { DawnLandscape, Sprout, WindingPath } from "@/components/illustrations";
 import { approxHuf, COMMUNITY, LIBRARY, MEMBERSHIPS, STAGES } from "@/lib/community";
 import { SkoolCta } from "@/components/skool-cta";
+import { INTRO } from "@/lib/intro";
 import { Portrait } from "@/components/portrait";
 import { formatHuf } from "@/lib/site";
 
@@ -170,10 +171,16 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <SkoolCta className="mt-8" label="Kipróbálom 7 napig ingyen" note={false} />
+          <div className="mt-8 flex flex-wrap items-start gap-3">
+            <SkoolCta label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} />
+            <a href={`#${INTRO.anchor}`} className={buttonSecondary} data-umami-event="bevezeto-hero">
+              Kérem az ingyenes 14 napos bevezetőt
+            </a>
+          </div>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
             A Társaság a Skoolon működik, egy egyszerű online közösségi felületen, amelyet telefonról és számítógépről is
-            elérsz. A próbaidő után a tagság havonta megújul, és bármikor lemondható.
+            elérsz. A próbaidő után a tagság havonta megújul, és bármikor lemondható. Ha még csak ismerkedsz a témával, kezdd az
+            ingyenes, e‑mailes bevezetővel.
           </p>
         </div>
         <Portrait priority className="max-w-[17rem] sm:max-w-xs lg:max-w-sm" sizes="(min-width: 1024px) 384px, 320px" />
@@ -221,7 +228,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <SkoolCta className="mt-10" label="Kipróbálom 7 napig ingyen" note={false} />
+          <SkoolCta className="mt-10" label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} />
           <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
             Ha az első héten úgy érzed, nem neked való, a Skoolon egy kattintással lemondod, és nem fizetsz semmit.
           </p>
