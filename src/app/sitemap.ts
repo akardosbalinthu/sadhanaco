@@ -6,6 +6,7 @@ const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Si
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/rolam", priority: 0.8, changeFrequency: "monthly" },
   { path: "/nyilt-estek", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/ingyenes", priority: 0.9, changeFrequency: "monthly" },
   { path: "/aszf", priority: 0.2, changeFrequency: "yearly" },
   { path: "/adatkezeles", priority: 0.2, changeFrequency: "yearly" },
   { path: "/impresszum", priority: 0.2, changeFrequency: "yearly" },

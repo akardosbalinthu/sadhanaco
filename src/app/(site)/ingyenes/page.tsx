@@ -1,0 +1,216 @@
+import { Check } from "lucide-react";
+import { CompassDivider, SectionTitle } from "@/components/ornaments";
+import { IntroSignupForm } from "@/components/intro-signup";
+import { Portrait } from "@/components/portrait";
+import { INTRO } from "@/lib/intro";
+import { INTRO_LETTERS } from "@/lib/intro-letters";
+
+/**
+ * Az ingyenes, 14 napos e-mailes bevezető saját értékesítő oldala (2026. december 5.), hirdetésekhez.
+ * Egyetlen cél: a feliratkozás. A lábléc feliratkozó része és a kilépési ablak itt nem jelenik meg
+ * (INTRO_HIDDEN_PATHS), mert az űrlap az oldal tetején és alján is ott van.
+ */
+export const metadata = {
+  title: "Ingyenes bevezető: A nyugalom alapjai · Kardos Bálint",
+  description:
+    "Ingyenes, 14 napos e-mailes bevezető a légzőgyakorlatokhoz és a meditációhoz. Kétnaponta egy rövid levél, egy pár perces feladattal, előképzettség nélkül.",
+  alternates: { canonical: "/ingyenes" },
+  openGraph: {
+    title: "A nyugalom alapjai: ingyenes, 14 napos e-mailes bevezető",
+    description: "Kétnaponta egy rövid levél, egy pár perces feladattal. Előképzettség és eszköz nélkül.",
+  },
+};
+
+const FOR_YOU = [
+  "Mindenkiért helytállsz, és közben egyre ritkábban jut idő arra, hogy megnyugodj.",
+  "Kipróbáltál már meditációs alkalmazást vagy videót, de pár nap után abbahagytad.",
+  "Érdekel a légzés és a meditáció, csak nem tudod, hol kezdd.",
+  "Tudományos magyarázatot szeretnél, ezoterikus sallang nélkül.",
+];
+
+const HOW = [
+  { title: "Feliratkozol", text: "Megadod a keresztneved és az e-mail-címed, aztán egy kattintással megerősíted a feliratkozást." },
+  { title: "Kétnaponta kapsz egy levelet", text: "14 napon át, összesen 8 rövid levél. Mindegyik 2 perc alatt elolvasható." },
+  { title: "Elvégzed a pár perces feladatot", text: "Nem kell hozzá eszköz vagy előképzettség. A végére minden alap a helyére kerül." },
+];
+
+const FAQ = [
+  {
+    q: "Tényleg ingyenes?",
+    a: "Igen, teljesen díjmentes, és nem kérek hozzá bankkártyát. A nyolcadik levélben elmondom, hogyan lehet továbblépni az Upāya Társaságba, de ez csak egy lehetőség, semmire nem kötelez.",
+  },
+  {
+    q: "Mennyi időt igényel?",
+    a: "Kétnaponta egy rövid levél és egy pár perces feladat. A legtöbb feladat 1 és 5 perc között van, a végén 10 percig tart.",
+  },
+  {
+    q: "Kell hozzá tapasztalat?",
+    a: "Nem. Kifejezetten azoknak készült, akik most ismerkednek a légzőgyakorlatokkal és a meditációval.",
+  },
+  {
+    q: "Miben más, mint egy meditációs alkalmazás?",
+    a: "Nem rögtön egy hosszú meditációval kezdünk. Előbb azt építjük fel, ami a rendszeres gyakorláshoz kell: egy helyet és egy időpontot, egy kényelmes ülést, és azt, hogy észrevedd, mi történik a testedben. Ezen a ponton szokott a legtöbben elakadni.",
+  },
+  {
+    q: "Kérdezhetek közben?",
+    a: "Igen. Minden levélre válaszolhatsz, és minden választ én olvasok el.",
+  },
+  {
+    q: "Le tudok iratkozni?",
+    a: "Igen, minden levél alján van egy leiratkozó link, egy kattintással működik. Az e-mail-címedet csak a bevezető leveleihez használom.",
+  },
+  {
+    q: "Terápia ez?",
+    a: "Nem. A bevezető életmód- és stresszkezelési tananyag, nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt.",
+  },
+];
+
+/** Melyik napon érkezik a levél (az első a megerősítéskor, utána kétnaponta). */
+function dayLabel(i: number) {
+  return i === 0 ? "Azonnal" : `${i * 2}. nap`;
+}
+
+function SignupCard({ source, id }: { source: string; id?: string }) {
+  return (
+    <div id={id} className="scroll-mt-24 rounded-2xl border border-line bg-paper px-5 py-5 shadow-sm sm:px-8 sm:py-8">
+      <p className="font-serif text-xl leading-snug text-forest sm:text-2xl">Kérem a 8 levelet</p>
+      <p className="mt-1 text-[15px] text-ink-soft">Díjmentes, és bármikor leiratkozhatsz.</p>
+      <div className="mt-4 sm:mt-5">
+        <IntroSignupForm source={source} />
+      </div>
+    </div>
+  );
+}
+
+export default function FreeIntroPage() {
+  return (
+    <main>
+      {/* Nyitó rész: ígéret balra, űrlap jobbra; telefonon az űrlap közvetlenül a cím alatt. */}
+      <section className="grid gap-6 pb-16 pt-5 sm:gap-8 sm:pt-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:pb-12 lg:pt-4">
+        <div>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
+            Ingyenes <span className="hidden sm:inline">e-mailes bevezető </span>· {INTRO.days} nap, {INTRO.letters} levél
+          </p>
+          <h1 className="mt-3 text-balance font-serif text-[2rem] leading-tight text-forest sm:text-5xl">
+            {INTRO.name}: kezdd jól megalapozva.
+          </h1>
+          <p className="mt-4 max-w-xl font-serif text-xl leading-snug text-ink sm:text-2xl">
+            Kétnaponta egy rövid levél, egy pár perces feladattal.{" "}
+            <span className="hidden sm:inline">
+              Felkészít arra, hogy a légzőgyakorlatokat és a meditációt nyugodtan és magabiztosan kezdhesd.
+            </span>
+          </p>
+          <ul className="mt-6 hidden max-w-xl space-y-2.5 text-ink sm:block">
+            {["Nem kell hozzá előképzettség vagy eszköz", "Naponta legfeljebb néhány perc", "Minden levélre válaszolhatsz, és én olvasom el"].map((t) => (
+              <li key={t} className="flex items-start gap-3">
+                <Check className="mt-1.5 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden />
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <SignupCard source="/ingyenes#fent" />
+      </section>
+
+      {/* Kinek szól */}
+      <section data-reveal className="pb-20">
+        <SectionTitle eyebrow="Kinek szól" title="Neked szól, ha magadra ismersz:" />
+        <ul className="mt-8 grid max-w-4xl gap-4 sm:grid-cols-2">
+          {FOR_YOU.map((t) => (
+            <li key={t} className="flex items-start gap-3 rounded-lg bg-paper-deep/70 px-5 py-4 text-ink">
+              <Check className="mt-1 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden />
+              <span className="leading-relaxed">{t}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink-soft">
+          A legtöbben ott akadnak el, hogy rögtön egy húszperces meditációval kezdenek, és a harmadik napon feladják. Ez a
+          bevezető azt építi fel, ami előtte kell. Ha az alapok megvannak, a gyakorlatok sokkal könnyebben mennek.
+        </p>
+      </section>
+
+      <CompassDivider className="mb-20" />
+
+      {/* A 8 levél */}
+      <section data-reveal className="pb-20">
+        <SectionTitle eyebrow="Mit kapsz" title="A 8 levél, egymásra épülve" />
+        <ol className="mt-8 max-w-3xl divide-y divide-line border-y border-line">
+          {INTRO_LETTERS.map((l, i) => (
+            <li key={l.subject} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
+              <span className="text-sm uppercase tracking-[0.12em] text-gold-ink sm:pt-1">{dayLabel(i)}</span>
+              <span>
+                <span className="block font-serif text-lg text-forest">{l.subject}</span>
+                <span className="mt-0.5 block text-ink-soft">{l.preview}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Hogyan működik */}
+      <section data-reveal className="pb-20">
+        <SectionTitle eyebrow="Hogyan működik" title="Három egyszerű lépés" />
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {HOW.map((s, i) => (
+            <div key={s.title} className="rounded-lg bg-paper-deep/70 px-5 py-5">
+              <p className="font-serif text-3xl text-gold-ink">{i + 1}.</p>
+              <p className="mt-2 font-serif text-lg text-forest">{s.title}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <CompassDivider className="mb-20" />
+
+      {/* Ki vagyok */}
+      <section data-reveal className="grid items-center gap-10 pb-20 sm:grid-cols-[14rem_1fr] lg:grid-cols-[16rem_1fr]">
+        <Portrait className="max-w-[12rem] sm:max-w-none" sizes="(min-width: 1024px) 256px, 224px" />
+        <div className="max-w-2xl">
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ki írja a leveleket</p>
+          <h2 className="mt-2 text-balance font-serif text-3xl leading-snug text-forest">A nevem Kardos Bálint.</h2>
+          <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+            Jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó vagyok. A légzés és a meditáció ősi
+            gyakorlatait az életmódorvoslás szemével tanítom: minden gyakorlatnál elmagyarázom, mi történik közben a testedben.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+            Ezt a bevezetőt azoknak írtam, akik szeretnének elkezdeni, de még nem tudják, hol. Ugyanazokra az alapokra épít,
+            amelyekkel az Upāya Társaságban is mindenki kezd.
+          </p>
+        </div>
+      </section>
+
+      {/* Gyakori kérdések */}
+      <section data-reveal className="pb-20">
+        <SectionTitle eyebrow="Gyakori kérdések" title="Amit érdemes tudni" />
+        <div className="mt-8 max-w-3xl divide-y divide-line border-y border-line">
+          {FAQ.map(({ q, a }) => (
+            <details key={q} className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg text-forest">
+                {q}
+                <span className="text-gold-ink transition-transform duration-500 group-open:rotate-45" aria-hidden>
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 text-ink-soft">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* Záró felhívás */}
+      <section data-reveal className="grid gap-8 pb-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14">
+        <div>
+          <h2 className="text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">
+            Az első levél a megerősítés után azonnal megérkezik.
+          </h2>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
+            Két hét múlva lesz egy helyed és egy időpontod a gyakorláshoz, egy kényelmes ülésed, és el tudsz ülni néhány percig
+            nyugodtan. Erre épülnek a légzőgyakorlatok és a meditáció.
+          </p>
+        </div>
+        <SignupCard source="/ingyenes#lent" />
+      </section>
+    </main>
+  );
+}

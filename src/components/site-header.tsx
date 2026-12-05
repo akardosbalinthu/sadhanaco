@@ -11,6 +11,7 @@ const nav = [
   { href: "/", label: "Kezdőlap" },
   { href: "/rolam", label: "Rólam" },
   { href: "/nyilt-estek", label: "Nyílt Estek" },
+  { href: "/ingyenes", label: "Ingyenes" },
 ];
 
 const navLink = "transition-colors duration-300 hover:text-gold-ink";
@@ -30,29 +31,32 @@ export function SiteHeader() {
         <div className="sm:hidden">
           <ThemeToggle />
         </div>
-        <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-soft sm:gap-x-5">
+        <nav className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-ink-soft sm:w-auto sm:justify-start sm:gap-x-5">
           {nav.map((item) => (
             <Link key={item.href} href={item.href} className={navLink}>
               {item.label}
             </Link>
           ))}
+          {/* Telefonon az egész menü középre igazított; a Skool gomb 420 px alatt saját sorba kerül, 420 px-től a menüpontok mellé. */}
           {/* Az Upāya Társaság menüpontja: a Skool-közösségre visz; amíg nincs link, a kezdőlap tagsági részére. */}
-          <a
-            href={COMMUNITY.skoolUrl ?? "/#tagsag"}
-            {...(COMMUNITY.skoolUrl ? { target: "_blank", rel: "noopener" } : {})}
-            aria-label="Az Upāya Társaság közössége a Skoolon"
-            data-umami-event="skool-fejlec"
-            className="rounded-md border border-line bg-white px-3 py-0.5 font-sans text-lg font-extrabold lowercase leading-tight tracking-tight transition-colors duration-300 hover:border-gold"
-          >
-            {/* A Skool színes betűi, ahogy a platform saját logóján. */}
-            <span aria-hidden>
-              <span style={{ color: "#272B8F" }}>s</span>
-              <span style={{ color: "#D44B37" }}>k</span>
-              <span style={{ color: "#E2B05F" }}>o</span>
-              <span style={{ color: "#6BB4EB" }}>o</span>
-              <span style={{ color: "#C85640" }}>l</span>
-            </span>
-          </a>
+          <div className="flex w-full justify-center min-[420px]:w-auto">
+            <a
+              href={COMMUNITY.skoolUrl ?? "/#tagsag"}
+              {...(COMMUNITY.skoolUrl ? { target: "_blank", rel: "noopener" } : {})}
+              aria-label="Az Upāya Társaság közössége a Skoolon"
+              data-umami-event="skool-fejlec"
+              className="rounded-md border border-line bg-white px-3 py-0.5 font-sans text-lg font-extrabold lowercase leading-tight tracking-tight transition-colors duration-300 hover:border-gold"
+            >
+              {/* A Skool színes betűi, ahogy a platform saját logóján. */}
+              <span aria-hidden>
+                <span style={{ color: "#272B8F" }}>s</span>
+                <span style={{ color: "#D44B37" }}>k</span>
+                <span style={{ color: "#E2B05F" }}>o</span>
+                <span style={{ color: "#6BB4EB" }}>o</span>
+                <span style={{ color: "#C85640" }}>l</span>
+              </span>
+            </a>
+          </div>
           <div className="hidden sm:block">
             <ThemeToggle />
           </div>
