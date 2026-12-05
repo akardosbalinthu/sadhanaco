@@ -12,7 +12,7 @@ import { SITE } from "@/lib/site";
 
 const TITLE = "Kardos Bálint · Upāya Társaság";
 const DESCRIPTION =
-  "Ősi légző- és meditációs gyakorlatok, az életmódorvoslás szemével. Havidíjas online közösség három szakasszal (jelenlét, tudatosság, szabadság), tréningekkel, integrációs programokkal és élő közös gyakorlással.";
+  "Ősi légző- és meditációs gyakorlatok, az életmódorvoslás szemléletével. Havidíjas online közösség három szakasszal (jelenlét, tudatosság, szabadság), tréningekkel, integrációs programokkal és élő közös gyakorlással.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(resolvedSiteUrl()),

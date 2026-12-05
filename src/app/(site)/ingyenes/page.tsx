@@ -22,10 +22,10 @@ export const metadata = {
 };
 
 const FOR_YOU = [
-  "Mindenkiért helytállsz, és közben egyre ritkábban jut idő arra, hogy megnyugodj.",
+  "Sokan számítanak rád, és közben egyre ritkábban jut időd arra, hogy megnyugodj.",
   "Kipróbáltál már meditációs alkalmazást vagy videót, de pár nap után abbahagytad.",
   "Érdekel a légzés és a meditáció, csak nem tudod, hol kezdd.",
-  "Tudományos magyarázatot szeretnél, ezoterikus sallang nélkül.",
+  "Érteni szeretnéd, mi történik a testedben gyakorlás közben.",
 ];
 
 const HOW = [
@@ -171,7 +171,7 @@ export default function FreeIntroPage() {
           <h2 className="mt-2 text-balance font-serif text-3xl leading-snug text-forest">A nevem Kardos Bálint.</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">
             Jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó vagyok. A légzés és a meditáció ősi
-            gyakorlatait az életmódorvoslás szemével tanítom: minden gyakorlatnál elmagyarázom, mi történik közben a testedben.
+            gyakorlatait az életmódorvoslás szemléletével tanítom: minden gyakorlatnál elmagyarázom, mi történik közben a testedben.
           </p>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">
             Ezt a bevezetőt azoknak írtam, akik szeretnének elkezdeni, de még nem tudják, hol. Ugyanazokra az alapokra épít,

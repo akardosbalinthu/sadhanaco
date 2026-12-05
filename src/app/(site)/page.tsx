@@ -10,7 +10,7 @@ import { formatHuf } from "@/lib/site";
 export const metadata = {
   title: "Upāya Társaság · Kardos Bálint",
   description:
-    "Ősi légző- és meditációs gyakorlatok, az életmódorvoslás szemével. Havidíjas online közösség három szakasszal (jelenlét, tudatosság, szabadság), tréningekkel, integrációs programokkal és élő közös gyakorlással.",
+    "Ősi légző- és meditációs gyakorlatok, az életmódorvoslás szemléletével. Havidíjas online közösség három szakasszal (jelenlét, tudatosság, szabadság), tréningekkel, integrációs programokkal és élő közös gyakorlással.",
 };
 
 // A fő ígéret (2026. november 28-án jóváhagyott szöveg).
@@ -185,7 +185,7 @@ export default function HomePage() {
           <div className="mt-6 border-t border-line pt-5 text-[15px] leading-relaxed text-ink-soft">
             <p>
               <span className="text-ink">A nevem Kardos Bálint.</span> Jógaoktató (RYT-500) és életmódorvoslás-alapú
-              életmód-tanácsadó vagyok. Az ősi gyakorlatokat az életmódorvoslás szemével tanítom.
+              életmód-tanácsadó vagyok. Az ősi gyakorlatokat az életmódorvoslás szemléletével tanítom.
             </p>
             <p className="mt-3">
               A Társaság a Skoolon működik, telefonról és számítógépről is eléred. 7 napig ingyen kipróbálhatod, és bármikor
@@ -252,7 +252,7 @@ export default function HomePage() {
           <h2 className="mt-3 font-serif text-3xl leading-snug text-forest sm:text-4xl">A nevem Kardos Bálint.</h2>
           <p className="mt-4 max-w-2xl font-serif text-xl leading-relaxed text-ink">
             Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
-            és a modern életmódorvoslás szemével egyszerre.
+            és a modern életmódorvoslás szemléletét ötvözve.
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <div className="rounded-lg bg-paper-deep/70 px-5 py-4">

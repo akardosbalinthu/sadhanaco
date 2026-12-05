@@ -203,7 +203,7 @@ export default function AboutPage() {
         <PageHeader eyebrow="Rólam" title="A nevem Kardos Bálint.">
           <p className="font-serif text-xl text-ink">
             Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
-            és a modern életmódorvoslás szemével egyszerre.
+            és a modern életmódorvoslás szemléletét ötvözve.
           </p>
           <p>
             A jóga ősi gyakorlatait az életmódorvoslással ötvözöm. A cél egyszerű: hogy a meditáció a párnán kívül,

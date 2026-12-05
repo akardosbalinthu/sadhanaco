@@ -277,6 +277,13 @@ export function renderIntroLetter(step: number, firstName: string, unsubscribeUr
       text.push(`${b.button.label}: ${b.button.href}`);
     }
   }
+  // Minden levél utolsó sora: meghívás az Upāya Társaságba, a 7 napos próbaidővel.
+  const joinLead = "Ha szeretnél továbblépni, csatlakozz az Upāya Társasághoz: a Skool-tagság 7 napig ingyenesen kipróbálható.";
+  const joinLabel = "Kipróbálom a Skool-tagságot 7 napig ingyen";
+  html.push(
+    `<p style="margin:28px 0 0;padding-top:16px;border-top:1px solid #e4e0d6;font-size:15px">${esc(joinLead)} <a href="${esc(skool)}" style="color:#1c2520;font-weight:bold">${esc(joinLabel)}</a></p>`,
+  );
+  text.push(`${joinLead}\n${joinLabel}: ${skool}`);
   const footerText = `Ezt a levelet azért kapod, mert feliratkoztál az ingyenes, 14 napos bevezetőre (${step}/8. levél).`;
   const body = `<div style="display:none;max-height:0;overflow:hidden">${esc(letter.preview)}</div>
 <div style="background:#faf9f6;padding:32px 20px"><div style="max-width:600px;margin:0 auto;${font}">
