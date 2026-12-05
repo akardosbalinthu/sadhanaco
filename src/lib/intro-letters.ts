@@ -42,6 +42,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         ],
       },
       { p: "Nincs jó vagy rossz válasz. Ha furcsa, hogy figyelni kezded, és ettől kicsit megváltozik a légzésed, az teljesen természetes." },
+      { p: "Ha van kedved, írd meg válaszlevélben, mit vettél észre. Minden levelet elolvasok, és nekem is segít, ha tudom, honnan indulsz." },
       { p: "Holnapután jelentkezem.\nBálint" },
       {
         small:
@@ -71,6 +72,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         ],
       },
       { p: "Ne javíts ki semmit, csak vedd észre. Ha valahol feszültséget találsz, az nem hiba. Egy jelzés, amit most már látsz." },
+      { p: "Írd meg válaszlevélben, hol találtad a legtöbb feszültséget. Minden levelet elolvasok." },
       { p: "Bálint" },
     ],
   },
@@ -99,6 +101,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         ],
       },
       { p: "Ennyi. Most csak a helyet és az időt építjük fel, a tartalom később jön." },
+      { p: "Írd meg válaszlevélben, mikor és hol fogsz gyakorolni. Ami le van írva, az nagyobb eséllyel meg is valósul." },
       { p: "Bálint" },
     ],
   },
@@ -125,6 +128,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       {
         p: "A gyakorlóhelyeden próbálj ki háromféle ülést, mindegyiket 2 percig: széken, párnán, és a falnak támaszkodva. Figyeld, melyikben tudsz a legkevesebb mocorgással, nyugodtan ülni. Az lesz a te ülésed.",
       },
+      { p: "Melyik ülés lett a tiéd? Írd meg válaszlevélben." },
       { p: "Bálint" },
     ],
   },
@@ -151,6 +155,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       {
         p: "A figyelmed el fog kalandozni, mindenkié elkalandozik. Nem az a cél, hogy ez ne történjen meg. A gyakorlás az a pillanat, amikor észreveszed, és visszatérsz.",
       },
+      { p: "Írd meg válaszlevélben, melyik tevékenységet választottad, és mit vettél észre közben." },
       { p: "Bálint" },
     ],
   },
@@ -175,6 +180,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         p: "Ne akarj semmit elérni. Lehet, hogy az egyik helyen sokat érzel, a másikon szinte semmit. Ez pont az az információ, amit keresünk.",
       },
       { p: "Ha van kedved, a végén maradj még egy percig, a kezed nélkül, és figyeld az egész tested mozgását." },
+      { p: "Írd meg válaszlevélben, hol érezted a legtöbb mozgást, és hol a legkevesebbet." },
       { p: "Bálint" },
     ],
   },
@@ -199,6 +205,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       {
         p: "Ülj le a gyakorlóhelyeden, a saját ülésedben. Állíts be 5 percet, egy halk hanggal. Csukd be a szemed, és figyeld a tested, a hangokat körülötted és a légzésed, ahogy magától jön. Holnap próbáld meg 7 perccel, holnapután 10 perccel.",
       },
+      { p: "Írd meg válaszlevélben, meddig jutottál, és mi jött elő közben. Ha valamin elakadtál, abban is szívesen segítek." },
       { p: "Bálint" },
     ],
   },
@@ -231,7 +238,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       { p: "A Skool-tagság 7 napig díjmentesen kipróbálható, és bármikor lemondható." },
       { button: { label: "Kipróbálom a Skool-tagságot 7 napig ingyen", href: skool } },
       {
-        p: "Ha most még nem érzed időszerűnek, az is rendben van. Amit ebben a két hétben felépítettél, az így is a tiéd. Ha kérdésed van, válaszolj erre a levélre, minden levelet elolvasok.",
+        p: "Ha most még nem érzed időszerűnek, az is rendben van. Amit ebben a két hétben felépítettél, az így is a tiéd. Írd meg válaszlevélben, hogyan telt ez a két hét, és ha kérdésed van, azt is. Minden levelet elolvasok.",
       },
       { p: "Bálint" },
     ],

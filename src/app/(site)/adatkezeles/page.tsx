@@ -161,7 +161,10 @@ const sections: LegalSection[] = [
         <p>
           <strong>Mindig működik (hozzájárulás nélkül):</strong> a működéshez szükséges süti (az adminisztrációs felület
           bejelentkezése), valamint a böngésződ helyi tárhelyén (localStorage) a sötét/világos mód és a süti-döntésed
-          megjegyzése. A látogatottságot süti nélkül, összesítve is mérjük (Umami, Vercel Web Analytics): ezek téged nem
+          megjegyzése, továbbá az, hogy az ingyenes bevezetőt ajánló ablakot mikor zártad be, és feliratkoztál-e már, hogy
+          ne jelenjen meg feleslegesen újra. A látogatás idejére (sessionStorage) azt is megjegyezzük, mikor kezdődött a
+          látogatásod, és megjelent-e már az ablak. Ezek nem tartalmaznak személyes adatot, és csak az eszközödön
+          tárolódnak. A látogatottságot süti nélkül, összesítve is mérjük (Umami, Vercel Web Analytics): ezek téged nem
           azonosítanak, az eszközödön nem tárolnak semmit, és más oldalakon nem követnek.
         </p>
         <p>
@@ -223,7 +226,7 @@ export default function PrivacyPage() {
       eyebrow="Jogi tudnivalók"
       title="Adatkezelési tájékoztató"
       intro={<p>Röviden: csak a szolgáltatáshoz szükséges adatokat kezeljük, nem adjuk el őket, és nincs követő süti.</p>}
-      meta={`Verzió: 2026-12-04 · Hatályos: 2026. december 4.`}
+      meta={`Verzió: 2026-12-05 · Hatályos: 2026. december 5.`}
       sections={sections}
     />
   );
