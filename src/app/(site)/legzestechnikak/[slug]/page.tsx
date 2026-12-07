@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const b = getBreathwork((await params).slug);
   if (!b) return {};
   return pageMeta({
-    title: `${b.name} (${b.international}): ritmus, hatások, ellenjavallatok · A Világ Légzéstechnikai Enciklopédiája`,
+    title: `${sameName(b.name, b.international) ? b.name : `${b.name} (${b.international})`}: ritmus, hatások, ellenjavallatok · A Világ Légzéstechnikai Enciklopédiája`,
     description: b.summary.length > 155 ? `${b.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : b.summary,
     path: `/legzestechnikak/${b.slug}`,
     shareTitle: `${b.name} · A Világ Légzéstechnikai Enciklopédiája`,

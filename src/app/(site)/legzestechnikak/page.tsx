@@ -7,7 +7,7 @@ import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { BreathworkBrowser } from "./browser";
 
 export const metadata = pageMeta({
-  title: "A Világ Légzéstechnikai Enciklopédiája: 72 légzéstechnika · Kardos Bálint",
+  title: `A Világ Légzéstechnikai Enciklopédiája: ${BREATHWORKS.length} légzéstechnika · Kardos Bálint`,
   description:
     "A pránájámától a klinikai légzésterápiákon és a csikungon át a szabadtüdős merülésig: ritmus, mechanika, élettani hatások, kontraindikációk és légzésütemező.",
   path: "/legzestechnikak",

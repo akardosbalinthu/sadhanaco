@@ -86,7 +86,7 @@ export type BreathRhythm = {
 
 export type Breathwork = {
   slug: string;
-  /** Sorszám (1–72). */
+  /** Sorszám (1-től folyamatosan). */
   number: number;
   /** Magyar név, tudományos magyar átírással. */
   name: string;

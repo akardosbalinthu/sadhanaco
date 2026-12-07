@@ -1,6 +1,6 @@
 import type { Breathwork } from "@/types/breathwork";
 
-/** G. Katarzis-alapú, alkalizáló (hiperventillációs) és tudatállapot-módosító légzésmunka (56–63.) */
+/** G. Katarzis-alapú, alkalizáló (hiperventillációs) és tudatállapot-módosító légzésmunka (56–63. és 73.) */
 export const katarzis: Breathwork[] = [
   {
     slug: "alkaline-breathing",
@@ -618,5 +618,83 @@ export const katarzis: Breathwork[] = [
     },
     related: ["tummo-legzes", "wim-hof", "vazalegzes", "alkaline-breathing"],
     meditation: "tummo",
+  },
+  {
+    slug: "atao-breathwork",
+    number: 73,
+    name: "ATAO Breathwork",
+    original: { text: "A Testem az Otthonom", language: "magyar" },
+    international: "ATAO Breathwork",
+    synonyms: ["ATAO", "A Testem az Otthonom", "Csillag Katalin Zita", "The Circle of Breath", "A Lélekzet Köre", "Tudatos kapcsolt légzés"],
+    school: "katarzis",
+    lineage: "Csillag Katalin Zita magyar módszere (tudatos, összekapcsolt légzés szabad mozgással, hangadással és közös zenével)",
+    effects: ["hiperventillacios", "szimpatikus"],
+    difficulty: 4,
+    goals: ["feszultseg"],
+    states: [],
+    rhythm: {
+      ratio: "változó",
+      route: "valtozo",
+      routeNote: "a nyilvános leírások nem rögzítik a légzési útvonalat",
+      rate: "egyénileg változó, összekapcsolt légzés",
+      pattern:
+        "Tudatos, összekapcsolt légzés, amelyet szabad mozgás, szabad hangadás és intuitív közös zenélés kísér; a folyamatot facilitátor vezeti. Ütemező nincs.",
+      pacer: false,
+    },
+    summary:
+      "Magyarországon kidolgozott légzésmunka, amely a tudatos, összekapcsolt légzést szabad mozgással, szabad hangadással és közös zenével köti össze. A név az „A Testem az Otthonom” rövidítése; alkotója, Csillag Katalin Zita traumatudatos keretben, stressz- és feszültségoldó céllal vezeti. Erős testi és érzelmi reakciókat válthat ki, ezért képzett facilitátorral végezhető.",
+    history: {
+      period: "2020-as évek (Budapest)",
+      figures: ["Csillag Katalin Zita"],
+      texts: [
+        "A Lélekzet Köre (The Circle of Breath) műhely- és képzési leírásai",
+        "Global Professional Breathwork Alliance (GPBA): a légzésmunka-képzések szakmai szabványai",
+      ],
+      body: "A módszert Csillag Katalin Zita budapesti légzésmunka-facilitátor dolgozta ki, aki a saját leírása szerint a Global Professional Breathwork Alliance (GPBA) által minősített gyakorló. Az ATAO rövidítés az „A Testem az Otthonom” kifejezésből ered, amely egyben a több mint másfél éves szomatikus önismereti programjának neve is. Műhelyét A Lélekzet Köre (The Circle of Breath) néven működteti, magyar és angol nyelven; a módszerre többmodulos facilitátorképzést is indít, amely a szervező szerint a GPBA szabványaihoz igazodik. Ezek az adatok a szervező saját közlései; független forrás egyelőre nem dolgozta fel a módszert.",
+    },
+    method: {
+      body: "A szervező leírása szerint a résztvevők a légzésük, a szabad mozgás és a szabad hangadás segítségével fordulnak a testi érzetek és az érzelmek felé, azzal a céllal, hogy a feszültség biztonságos keretben kifejeződhessen, és a test visszataláljon a kiegyensúlyozottabb állapotba. Az alkalmakat intuitív közös zenélés kíséri.\n\nA rövidebb forma egy körülbelül háromórás csoportos műhely, amely havonta ismétlődik. A többnapos elvonulás három fokozatra épül: a kapcsolat önmagaddal (egyéni munka, aktív meditáció), a kapcsolat párban (páros légzésmunka) és a kapcsolat a közösséggel (közös zene és játék); ehhez a természettel való kapcsolat társul.",
+      mechanics: [
+        "Tudatos, összekapcsolt légzés",
+        "Szabad mozgás és szabad hangadás",
+        "Intuitív közös zenélés",
+        "Egyéni, páros és közösségi szakaszok",
+      ],
+      cycle: "Egy csoportos műhely kb. 3 óra; havonta ismétlődő csoport, többnapos elvonulás és képzés is létezik.",
+    },
+    science: {
+      body: "Az ATAO Breathworkre nincs kontrollált kutatás. Élettani szempontból a tudatos, összekapcsolt légzés családjába tartozik: a fokozott, szünet nélküli légzés hipokapniát, bizsergést, izomgörcsöt és megváltozott tudatállapotot okozhat, amely felerősíti az érzelmi reakciókat. A mozgás és a hangadás a szimpatikus aktivációt tovább fokozhatja, a közös zene pedig érzelmi felerősítőként hat.\n\nA „traumatudatos” keret a facilitálás módjára utal, nem bizonyított terápiás hatásra; a trauma feldolgozása terapeuta feladata.",
+      mechanisms: [
+        "Fokozott, összekapcsolt légzés: hipokapnia, érzelmi felerősödés",
+        "Mozgás és hangadás: szimpatikus aktiváció, feszültség levezetése",
+        "Közös zene és csoport: társas biztonságérzet, érzelmi felerősítés",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Önismereti és feszültségoldó csoportmunka egészséges felnőtteknél, képzett facilitátorral",
+      "Testi feszültség oldása mozgással és hangadással, biztonságos keretben",
+      "Terápia kiegészítője, a terapeutával egyeztetve",
+    ],
+    contraindications: {
+      level: "magas",
+      risks: ["hiperventillacio", "erzelmi", "viz"],
+      items: [
+        "Szívbetegség, gyógyszerrel nem kezelt magas vagy alacsony vérnyomás: a szervező szerint nem ajánlott.",
+        "Epilepszia, várandósság: nem ajánlott.",
+        "Pszichózis, nemrégiben lezajlott pszichiátriai kezelés: nem ajánlott.",
+        "Szembetegség, friss szemműtét: nem ajánlott.",
+        "Asztma: csak a saját inhalátorral, kéznél tartva.",
+        "Súlyos trauma, PTSD: csak traumaterapeutával egyeztetve; retraumatizáció veszélye.",
+      ],
+      safety: "Kizárólag képzett facilitátorral, a kizáró okok átgondolása után; aktív testmozgással jár, ezért annak, aki ezt nem vállalja, nem ajánlott. Vízben és vezetés közben a túllégzés ájulást okozhat.",
+    },
+    practice: {
+      posture: "Változó: fekvés, ülés és szabad mozgás.",
+      beginner: "Egy háromórás, facilitátor által vezetett csoportos műhely.",
+      advanced: "Havonta ismétlődő csoport vagy többnapos elvonulás.",
+      prerequisites: "Egészségügyi előszűrés, a kizáró okok átgondolása.",
+    },
+    related: ["biodynamic-breathwork", "holotrop-legzes", "rebirthing", "transformational-breath"],
   },
 ];
