@@ -80,7 +80,7 @@ export function confirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent): strin
     `Időpont: ${time}`,
     `Helyszín: ${place || "Budapest"}${pending ? ". A pontos helyszínt e-mailben megírom, amint véglegessé válik." : ""}`,
     ...(bring ? [`Mit hozz magaddal? ${bring}`] : []),
-    `${two ? "Ha valamelyikőtök mégsem tud eljönni, a jegyet" : "Ha mégsem tudsz eljönni, a jegyedet"} átadhatod valaki másnak: elég, ha válaszolsz erre a levélre, és megírod az új résztvevő nevét és e-mail-címét. A részvételi díjat nem tudom visszatéríteni, de ha én mondom le az estet, a teljes összeget visszakapod.`,
+    `${two ? "Ha valamelyikőtök mégsem tud eljönni, a jegyet" : "Ha mégsem tudsz eljönni, a jegyedet"} átadhatod valaki másnak: elég, ha válaszolsz erre a levélre, és megírod az új résztvevő nevét és e-mail-címét.`,
     "Szeretettel várlak!",
   ];
 }
