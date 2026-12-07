@@ -32,7 +32,7 @@ function normalize(text: string): string {
 const selectClass =
   "w-full appearance-none rounded-lg border border-line bg-paper-deep/60 px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors duration-500 focus:border-gold";
 const chipBase =
-  "inline-flex min-h-10 items-center whitespace-nowrap rounded-full border px-3.5 text-sm transition-colors duration-300";
+  "inline-flex min-h-10 items-center rounded-full border px-3.5 text-sm transition-colors duration-300";
 const chipOn = "border-forest bg-forest text-paper";
 const chipOff = "border-line text-ink-soft hover:border-gold hover:text-forest";
 
@@ -93,7 +93,7 @@ export function EncyclopediaBrowser({ cards }: { cards: MeditationCard[] }) {
               type="button"
               aria-pressed={f.allapot === id}
               onClick={() => set("allapot", f.allapot === id ? "" : id)}
-              className={`${chipBase} ${f.allapot === id ? chipOn : chipOff}`}
+              className={`${chipBase} py-1.5 text-left ${f.allapot === id ? chipOn : chipOff}`}
             >
               {STATES[id].label}
             </button>
@@ -140,7 +140,7 @@ export function EncyclopediaBrowser({ cards }: { cards: MeditationCard[] }) {
 
         <div className="-mx-6 overflow-x-auto px-6 pb-1 sm:mx-0 sm:px-0">
           <div className="flex gap-2 sm:flex-wrap" role="group" aria-label="Hagyományvonal">
-            <button type="button" aria-pressed={!f.hagyomany} onClick={() => set("hagyomany", "")} className={`${chipBase} ${!f.hagyomany ? chipOn : chipOff}`}>
+            <button type="button" aria-pressed={!f.hagyomany} onClick={() => set("hagyomany", "")} className={`${chipBase} whitespace-nowrap ${!f.hagyomany ? chipOn : chipOff}`}>
               Minden hagyomány
             </button>
             {TRADITION_ORDER.map((id) => (
@@ -149,7 +149,7 @@ export function EncyclopediaBrowser({ cards }: { cards: MeditationCard[] }) {
                 type="button"
                 aria-pressed={f.hagyomany === id}
                 onClick={() => set("hagyomany", f.hagyomany === id ? "" : id)}
-                className={`${chipBase} ${f.hagyomany === id ? chipOn : chipOff}`}
+                className={`${chipBase} whitespace-nowrap ${f.hagyomany === id ? chipOn : chipOff}`}
               >
                 {TRADITIONS[id].short}
               </button>
