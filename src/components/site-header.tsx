@@ -8,10 +8,12 @@ import { ThemeToggle } from "@/components/theme";
 import { ConsentSettingsButton } from "@/components/analytics";
 
 const nav = [
-  { href: "/", label: "Kezdőlap" },
+  // Telefonon a logó és a név visz a kezdőlapra, így ott ez a menüpont elmarad (öt pont nem férne ki egy sorba).
+  { href: "/", label: "Kezdőlap", desktopOnly: true },
   { href: "/rolam", label: "Rólam" },
   { href: "/nyilt-estek", label: "Nyílt Estek" },
   { href: "/ingyenes", label: "Ingyenes" },
+  { href: "/tudastar", label: "Tudástár" },
 ];
 
 const navLink = "transition-colors duration-300 hover:text-gold-ink";
@@ -54,7 +56,7 @@ export function SiteHeader() {
           className="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between text-sm text-ink-soft min-[380px]:text-[15px] sm:order-2 sm:mx-0 sm:ml-auto sm:w-auto sm:justify-end sm:gap-x-1 sm:text-sm"
         >
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} className={`${navLink} inline-flex min-h-11 items-center whitespace-nowrap px-1.5 min-[380px]:px-2`}>
+            <Link key={item.href} href={item.href} className={`${navLink} ${"desktopOnly" in item ? "hidden sm:inline-flex" : "inline-flex"} min-h-11 items-center whitespace-nowrap px-1.5 min-[380px]:px-2`}>
               {item.label}
             </Link>
           ))}
@@ -108,6 +110,7 @@ export function SiteFooter() {
             ["/rolam", "Rólam"],
             ["/nyilt-estek", "Nyílt Meditációs Estek"],
             ["/ingyenes", "Ingyenes bevezető"],
+            ["/tudastar", "Tudástár"],
             ["/meditaciok", "Meditációs Enciklopédia"],
             ["/legzestechnikak", "Légzéstechnikai Enciklopédia"],
             ["/aszf", "ÁSZF"],

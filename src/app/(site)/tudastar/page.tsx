@@ -1,0 +1,190 @@
+import Link from "next/link";
+import { ArrowRight, BookOpen, TriangleAlert, Waves } from "lucide-react";
+import { MEDITATIONS, normalizeSearch } from "@/data/meditations";
+import { STATES as MED_STATES, TRADITION_ORDER, TRADITIONS } from "@/data/meditations/taxonomy";
+import { BREATHWORKS } from "@/data/breathwork";
+import { SCHOOL_ORDER, SCHOOLS, STATES as BREATH_STATES } from "@/data/breathwork/taxonomy";
+import { PageHeader, linkClass } from "@/components/ornaments";
+import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+import { KnowledgeSearch, type KnowledgeItem } from "./search";
+
+export const metadata = pageMeta({
+  title: "Tudástár: meditációs és légzéstechnikai enciklopédia · Kardos Bálint",
+  description: `${MEDITATIONS.length} meditációs és ${BREATHWORKS.length} légzéstechnika egy helyen: eredet, módszer, élettani hatások, ellenjavallatok, közös keresővel.`,
+  path: "/tudastar",
+  shareTitle: "Tudástár · Kardos Bálint",
+});
+
+/** Állapotpárok: ugyanarra az élethelyzetre mit kínál a két gyűjtemény. */
+const NEEDS = [
+  { title: "Feszült vagy, túlpörögtél", breath: "panik", med: "tulporgott" },
+  { title: "Rágódsz, nem tudsz kikapcsolni", breath: "ragodo", med: "ragodo" },
+  { title: "Fáradt vagy, lemerültél", breath: "faradt", med: "kimerult" },
+] as const;
+
+export default function KnowledgePage() {
+  const items: KnowledgeItem[] = [
+    ...MEDITATIONS.map((m) => ({
+      kind: "m" as const,
+      slug: m.slug,
+      name: m.name,
+      international: m.international,
+      group: TRADITIONS[m.tradition].short,
+      search: normalizeSearch([m.name, m.original.text, m.international, m.lineage, TRADITIONS[m.tradition].label].join(" ")),
+    })),
+    ...BREATHWORKS.map((b) => ({
+      kind: "b" as const,
+      slug: b.slug,
+      name: b.name,
+      international: b.international,
+      group: SCHOOLS[b.school].short,
+      search: normalizeSearch([b.name, b.original.text, b.international, ...b.synonyms, b.lineage, SCHOOLS[b.school].label].join(" ")),
+    })),
+  ];
+
+  const collections = [
+    {
+      id: "meditaciok",
+      href: "/meditaciok",
+      map: "/meditaciok/hagyomanyok",
+      mapLabel: "A hagyományok térképe",
+      icon: BookOpen,
+      title: "Világ Meditációs Enciklopédia",
+      count: MEDITATIONS.length,
+      unit: "meditációs technika",
+      groups: TRADITION_ORDER.map((t) => ({ id: t, label: TRADITIONS[t].short, href: `/meditaciok?hagyomany=${t}` })),
+      groupLabel: "hagyomány",
+      text: "A páli kánontól a zenen, a tibeti, jógikus, szúfi és keresztény szemlélődő hagyományokon át a modern klinikai programokig. Mit gyakorolnak, honnan ered, mit mond róla a kutatás, és kinek nem való.",
+    },
+    {
+      id: "legzestechnikak",
+      href: "/legzestechnikak",
+      map: "/legzestechnikak/iranyzatok",
+      mapLabel: "Az irányzatok térképe",
+      icon: Waves,
+      title: "Világ Légzéstechnikai Enciklopédia",
+      count: BREATHWORKS.length,
+      unit: "légzéstechnika",
+      groups: SCHOOL_ORDER.map((s) => ({ id: s, label: SCHOOLS[s].short, href: `/legzestechnikak?iranyzat=${s}` })),
+      groupLabel: "irányzat",
+      text: "A klasszikus pránájámától a taoista és harcművészeti légzésen, a klinikai légzésterápiákon át a sportélettanig és a szabadtüdős merülésig. Ritmus, élettani hatás, kiemelt ellenjavallatok, és ahol biztonságos, légzésütemező.",
+    },
+  ];
+
+  return (
+    <main className="py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd({
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: "Tudástár",
+            url: absoluteUrl("/tudastar"),
+            inLanguage: "hu-HU",
+            author: { "@id": absoluteUrl("/#balint") },
+            hasPart: [
+              { "@type": "CollectionPage", name: "Világ Meditációs Enciklopédia", url: absoluteUrl("/meditaciok") },
+              { "@type": "CollectionPage", name: "Világ Légzéstechnikai Enciklopédia", url: absoluteUrl("/legzestechnikak") },
+            ],
+          }),
+        }}
+      />
+      <PageHeader eyebrow="Tudástár" title="A meditáció és a légzés világtérképe">
+        <p>
+          Két gyűjtemény, egy helyen: {MEDITATIONS.length} meditációs és {BREATHWORKS.length} légzéstechnika a világ
+          hagyományaiból és a mai kutatásokból. Minden adatlapon megtalálod, honnan ered a gyakorlat, hogyan működik, mit
+          mond róla a tudomány, és kinek nem ajánlott.
+        </p>
+        <p>
+          Azért állítottam össze, hogy könnyebben eligazodj: megértsd, mi mire való, és tájékozottan válassz tanárt vagy
+          irányt. Ez térkép, nem gyakorlási útmutató.
+        </p>
+      </PageHeader>
+
+      <section className="mt-12 max-w-3xl rounded-xl border border-line bg-paper-deep/40 p-5 sm:p-7" aria-label="Közös kereső">
+        <KnowledgeSearch items={items} />
+      </section>
+
+      <section className="mt-16" aria-labelledby="gyujtemenyek">
+        <h2 id="gyujtemenyek" className="font-serif text-3xl text-forest">
+          A két gyűjtemény
+        </h2>
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {collections.map((c) => (
+            <article key={c.id} className="flex min-w-0 flex-col rounded-xl border border-line p-5 sm:p-7">
+              <c.icon className="h-6 w-6 text-gold-ink" aria-hidden />
+              <h3 className="mt-4 font-serif text-2xl leading-snug text-forest">
+                <Link href={c.href} className="transition-colors duration-300 hover:text-gold-ink">
+                  {c.title}
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm text-ink-soft">
+                {c.count} {c.unit} · {c.groups.length} {c.groupLabel}
+              </p>
+              <p className="mt-4 leading-relaxed text-ink-soft">{c.text}</p>
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${c.groupLabel}ok`}>
+                {c.groups.map((g) => (
+                  <li key={g.id}>
+                    <Link
+                      href={g.href}
+                      className="inline-block rounded-full border border-line px-3 py-1 text-sm text-ink-soft transition-colors duration-300 hover:border-gold hover:text-forest"
+                    >
+                      {g.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-6 text-sm">
+                <Link href={c.href} className={`${linkClass} inline-flex items-center gap-1.5`}>
+                  Böngészés és szűrés <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+                <Link href={c.map} className={linkClass}>
+                  {c.mapLabel}
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-16" aria-labelledby="hol-kezdj">
+        <h2 id="hol-kezdj" className="font-serif text-3xl text-forest">
+          Hol kezdj?
+        </h2>
+        <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
+          Ha egy konkrét állapotból indulsz, mindkét gyűjtemény ajánlója a kezdőknek is biztonságos technikákat teszi előre.
+        </p>
+        <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {NEEDS.map((n) => (
+            <li key={n.title} className="min-w-0 rounded-lg border border-line p-5">
+              <h3 className="font-serif text-xl text-forest">{n.title}</h3>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li>
+                  <Link href={`/legzestechnikak?allapot=${n.breath}`} className={linkClass}>
+                    Légzés: {BREATH_STATES[n.breath].label}
+                  </Link>
+                </li>
+                <li>
+                  <Link href={`/meditaciok?allapot=${n.med}`} className={linkClass}>
+                    Meditáció: {MED_STATES[n.med].label}
+                  </Link>
+                </li>
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <aside className="mt-16 flex max-w-3xl gap-3 rounded-lg border border-alert/30 bg-paper-deep/50 p-4 text-sm leading-relaxed text-ink-soft">
+        <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-alert" aria-hidden />
+        <p>
+          A Tudástár ismeretterjesztő célú, nem orvosi vagy pszichológiai tanács, és nem helyettesíti a képzett tanárt.
+          Az intenzív légzéses, légzésvisszatartásos és katarzis-alapú technikák komoly élettani és lelki hatásokat
+          válthatnak ki: mielőtt elkezded, olvasd el az adatlap biztonsági részét. Légzésvisszatartást és gyors
+          légzést soha ne végezz vízben vagy vezetés közben.
+        </p>
+      </aside>
+    </main>
+  );
+}

@@ -136,9 +136,10 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
               "@context": "https://schema.org",
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Meditációs Enciklopédia", item: absoluteUrl("/meditaciok") },
-                { "@type": "ListItem", position: 2, name: t.label, item: absoluteUrl(`/meditaciok/hagyomanyok#${m.tradition}`) },
-                { "@type": "ListItem", position: 3, name: m.name, item: url },
+                { "@type": "ListItem", position: 1, name: "Tudástár", item: absoluteUrl("/tudastar") },
+                { "@type": "ListItem", position: 2, name: "Meditációs Enciklopédia", item: absoluteUrl("/meditaciok") },
+                { "@type": "ListItem", position: 3, name: t.label, item: absoluteUrl(`/meditaciok/hagyomanyok#${m.tradition}`) },
+                { "@type": "ListItem", position: 4, name: m.name, item: url },
               ],
             },
           ]),
@@ -147,6 +148,12 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
 
       <nav aria-label="Morzsamenü" className="text-sm text-ink-soft">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <li>
+            <Link href="/tudastar" className={linkClass}>
+              Tudástár
+            </Link>
+          </li>
+          <li aria-hidden>·</li>
           <li>
             <Link href="/meditaciok" className={linkClass}>
               Meditációs Enciklopédia

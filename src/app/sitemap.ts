@@ -15,6 +15,7 @@ const PAGES: {
   { path: "/ingyenes", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/nyilt-estek", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-12-07" },
   { path: "/rolam", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
+  { path: "/tudastar", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/meditaciok", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/meditaciok/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/legzestechnikak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },

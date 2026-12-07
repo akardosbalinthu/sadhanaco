@@ -1,3 +1,4 @@
+import Link from "next/link";
 /**
  * Statikus díszítőelemek az Upāya Társaság weboldalához: hajszálvékony antik arany vonalak,
  * iránytű-elválasztó és a négy rend minimalista címere. Nincs animáció, nincs adat.
@@ -82,16 +83,29 @@ export function CrestMagusok({ className }: SvgProps) {
 /** Oldalfejléc: csendes felső felirat, nagy, levegős címsor, opcionális bevezető. */
 export function PageHeader({
   eyebrow,
+  eyebrowHref,
   title,
   children,
 }: {
   eyebrow?: string;
+  /** Ha meg van adva, a felső felirat a szülőoldalra mutató link (pl. Tudástár). */
+  eyebrowHref?: string;
   title: string;
   children?: React.ReactNode;
 }) {
   return (
     <header className="max-w-2xl">
-      {eyebrow && <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">{eyebrow}</p>}
+      {eyebrow && (
+        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
+          {eyebrowHref ? (
+            <Link href={eyebrowHref} className="underline decoration-gold/40 underline-offset-4 transition-colors duration-300 hover:text-forest">
+              {eyebrow}
+            </Link>
+          ) : (
+            eyebrow
+          )}
+        </p>
+      )}
       <h1 className="mt-4 text-balance font-serif text-4xl leading-tight text-forest sm:text-5xl">{title}</h1>
       {children && <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-soft">{children}</div>}
     </header>

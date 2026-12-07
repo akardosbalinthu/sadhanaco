@@ -16,7 +16,7 @@ export const metadata = pageMeta({
 export default function TraditionsPage() {
   return (
     <main className="py-16">
-      <PageHeader eyebrow="Meditációs Enciklopédia" title="A hagyományvonalak térképe">
+      <PageHeader eyebrow="Tudástár · Meditációs Enciklopédia" eyebrowHref="/meditaciok" title="A hagyományvonalak térképe">
         <p>
           A világ meditációs technikái nem légüres térben születtek: mindegyik egy hagyomány kérdéseire felel, a
           saját fogalmaival. Itt hagyományonként látod, honnan erednek, mi jellemzi őket, és milyen technikák tartoznak

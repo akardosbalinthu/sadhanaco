@@ -43,7 +43,7 @@ export default function EncyclopediaPage() {
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" title="Világ Meditációs Enciklopédia">
+      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="Világ Meditációs Enciklopédia">
         <p>
           {MEDITATIONS.length} meditációs technika {TRADITION_ORDER.length} hagyományból, a páli kánontól a modern klinikai
           protokollokig. Minden adatlapon megtalálod a technika eredetét, módszertani szerkezetét, a mai kutatások

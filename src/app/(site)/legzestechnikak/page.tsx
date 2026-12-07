@@ -43,7 +43,7 @@ export default function BreathworkPage() {
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" title="Világ Légzéstechnikai Enciklopédia">
+      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="Világ Légzéstechnikai Enciklopédia">
         <p>
           {BREATHWORKS.length} légzéstechnika {SCHOOL_ORDER.length} irányzatból, a hatha-jóga ősforrásaitól a klinikai
           légzésterápiákon át a szabadtüdős merülésig. Minden adatlapon megtalálod a technika ritmusát, mechanikáját,

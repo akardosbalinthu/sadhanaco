@@ -162,9 +162,10 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
               "@context": "https://schema.org",
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Légzéstechnikai Enciklopédia", item: absoluteUrl("/legzestechnikak") },
-                { "@type": "ListItem", position: 2, name: s.label, item: absoluteUrl(`/legzestechnikak/iranyzatok#${b.school}`) },
-                { "@type": "ListItem", position: 3, name: b.name, item: url },
+                { "@type": "ListItem", position: 1, name: "Tudástár", item: absoluteUrl("/tudastar") },
+                { "@type": "ListItem", position: 2, name: "Légzéstechnikai Enciklopédia", item: absoluteUrl("/legzestechnikak") },
+                { "@type": "ListItem", position: 3, name: s.label, item: absoluteUrl(`/legzestechnikak/iranyzatok#${b.school}`) },
+                { "@type": "ListItem", position: 4, name: b.name, item: url },
               ],
             },
           ]),
@@ -173,6 +174,12 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
 
       <nav aria-label="Morzsamenü" className="text-sm text-ink-soft">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <li>
+            <Link href="/tudastar" className={linkClass}>
+              Tudástár
+            </Link>
+          </li>
+          <li aria-hidden>·</li>
           <li>
             <Link href="/legzestechnikak" className={linkClass}>
               Légzéstechnikai Enciklopédia
