@@ -10,11 +10,11 @@ const KY_OPEN =
 const KY_RESPECT =
   "A szavak a szikh hagyományból valók, de ezt a gyakorlati formát a kundalini jóga (3HO) alakította ki. Yogi Bhajan, a mozgalom alapítója ellen 2020-ban független vizsgálat hitelesnek találta a szexuális és hatalmi visszaélésekkel kapcsolatos vádakat; sok tanár ma a gyakorlatot az alapítótól függetlenül, kritikusan tanítja. A szikh közösség egy része nem tartja a saját hagyománya részének a kundalini jógát.";
 
-/** E. Szikh és gurmukhí mantrák (33–38.) */
+/** E. Szikh és gurmukhí mantrák (39–44.) */
 export const szikh: Mantra[] = [
   {
     slug: "mul-mantar",
-    number: 33,
+    number: 39,
     name: "Múl Mantar (a szikh hitvallás)",
     original: {
       text: "ik oaṅkār sati nāmu karatā purakhu nirabhau niravairu akāl mūrati ajūnī saibhaṅ gur prasādi",
@@ -78,7 +78,7 @@ export const szikh: Mantra[] = [
   },
   {
     slug: "vahiguru",
-    number: 34,
+    number: 40,
     name: "Váhegurú",
     original: { text: "vāhigurū", language: "gurmukhí (pandzsábi)" },
     script: "ਵਾਹਿਗੁਰੂ",
@@ -136,7 +136,7 @@ export const szikh: Mantra[] = [
   },
   {
     slug: "szat-nam",
-    number: 35,
+    number: 41,
     name: "Szat Nám",
     original: { text: "sati nāmu · sat nām", language: "gurmukhí (pandzsábi)" },
     script: "ਸਤਿ ਨਾਮੁ",
@@ -190,7 +190,7 @@ export const szikh: Mantra[] = [
   },
   {
     slug: "ong-namo-guru-dev-namo",
-    number: 36,
+    number: 42,
     name: "Ong namó guru dév namó (Adi mantra)",
     original: { text: "ong namo guru dev namo", language: "gurmukhí" },
     script: "ਓਂਗ ਨਮੋ ਗੁਰੂ ਦੇਵ ਨਮੋ",
@@ -239,7 +239,7 @@ export const szikh: Mantra[] = [
   },
   {
     slug: "sza-ta-na-ma",
-    number: 37,
+    number: 43,
     name: "Szá Tá Ná Má (Kírtan krija)",
     original: { text: "sa ta na ma", language: "gurmukhí" },
     script: "ਸਾ ਤਾ ਨਾ ਮਾ",
@@ -303,7 +303,7 @@ export const szikh: Mantra[] = [
   },
   {
     slug: "ra-ma-da-sza",
-    number: 38,
+    number: 44,
     name: "Rá Má Dá Szá (Szirí Gájatrí)",
     original: { text: "ra ma da sa sa se so hung", language: "gurmukhí" },
     script: "ਰਾ ਮਾ ਦਾ ਸਾ ਸਾ ਸੇ ਸੋ ਹੁੰ",

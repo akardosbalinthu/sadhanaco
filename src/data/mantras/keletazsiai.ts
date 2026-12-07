@@ -4,11 +4,11 @@ import { CAUTION, MECH, SAFETY, SCI, p } from "./common";
 const EA_RESPECT =
   "A kelet-ázsiai buddhizmus élő vallási gyakorlata. A hagyomány szerint meghajlással kezdve, tisztelettel recitálják; a templomokban a közösség szokásait (cipő levétele, csend) érdemes követni.";
 
-/** I. Kelet-ázsiai buddhizmus: kínai, japán, koreai, vietnámi hagyományok (60–71.) */
+/** I. Kelet-ázsiai buddhizmus: kínai, japán, koreai, vietnámi hagyományok (66–77.) */
 export const keletazsiai: Mantra[] = [
   {
     slug: "gate-gate",
-    number: 60,
+    number: 66,
     name: "Gaté gaté (a Szívszútra mantrája)",
     original: { text: "gate gate pāragate pārasaṃgate bodhi svāhā", language: "szanszkrit" },
     script: "揭諦揭諦 波羅揭諦 波羅僧揭諦 菩提薩婆訶",
@@ -62,7 +62,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "nembucu",
-    number: 61,
+    number: 67,
     name: "Namu Amida Bucu (nembucu)",
     original: { text: "南無阿弥陀仏 · namu amida butsu", language: "japán (szanszkrit eredetű)" },
     script: "南無阿彌陀佛",
@@ -118,7 +118,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "daimoku",
-    number: 62,
+    number: 68,
     name: "Nam mjóhó renge kjó (daimoku)",
     original: { text: "南無妙法蓮華経 · nam myōhō renge kyō", language: "japán" },
     script: "南無妙法蓮華経",
@@ -171,7 +171,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "gongjo-lotusz-szutra",
-    number: 63,
+    number: 69,
     name: "Gongjó (a Lótusz Szútra recitálása)",
     original: { text: "勤行 · gongyō · myōhō renge kyō", language: "japán (a kínai szútraszöveg japán olvasata)" },
     script: "妙法蓮華経 方便品第二 · 如来寿量品第十六",
@@ -227,7 +227,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "kuanjin",
-    number: 64,
+    number: 70,
     name: "Namo Kuan Si Jin Pusza (Kuan-jin neve)",
     original: { text: "南無觀世音菩薩 · námó guānshìyīn púsà", language: "kínai" },
     script: "南無觀世音菩薩",
@@ -279,7 +279,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "nagy-egyutterzes-dharani",
-    number: 65,
+    number: 71,
     name: "A Nagy Együttérzés Dháraníja (Nílakantha)",
     original: { text: "大悲咒 · nīlakaṇṭha dhāraṇī", language: "szanszkrit (kínai, japán, koreai átírásban)" },
     script: "大悲咒",
@@ -340,7 +340,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "enmei-dzsukku",
-    number: 66,
+    number: 72,
     name: "Enmei Dzsukku Kannon Gjó (a tízmondatos Kannon-szútra)",
     original: { text: "延命十句観音経 · enmei jikku kannon gyō", language: "japán" },
     script: "延命十句観音経",
@@ -407,7 +407,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "feny-mantra",
-    number: 67,
+    number: 73,
     name: "A Fény Mantrája (Kómjó singon)",
     original: { text: "oṃ amogha vairocana mahāmudrā maṇi padma jvāla pravartaya hūṃ", language: "szanszkrit (japán átírásban)" },
     script: "光明真言",
@@ -465,7 +465,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "namu-daisi",
-    number: 68,
+    number: 74,
     name: "Namu Daisi Hendzsó Kongó (a sikokui zarándokok fohásza)",
     original: { text: "南無大師遍照金剛 · namu daishi henjō kongō", language: "japán" },
     script: "南無大師遍照金剛",
@@ -517,7 +517,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "ticang",
-    number: 69,
+    number: 75,
     name: "Namo Ti Cang Vang Pusza (Ksitigarbha neve)",
     original: { text: "南無地藏王菩薩 · námó dìzàng wáng púsà", language: "kínai" },
     script: "南無地藏王菩薩",
@@ -577,7 +577,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "negy-nagy-fogadalom",
-    number: 70,
+    number: 76,
     name: "A négy nagy fogadalom (Sigu szeigan mon)",
     original: { text: "四弘誓願文 · shiku seigan mon", language: "japán (a kínai szöveg japán olvasata)" },
     script: "衆生無辺誓願度 煩悩無尽誓願断 法門無量誓願学 仏道無上誓願成",
@@ -634,7 +634,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "namo-avalokitesvaraja",
-    number: 71,
+    number: 77,
     name: "Namo Avalokitésvarája (Plum Village)",
     original: { text: "namo avalokiteśvarāya", language: "szanszkrit" },
     international: "Namo Avalokiteshvaraya",

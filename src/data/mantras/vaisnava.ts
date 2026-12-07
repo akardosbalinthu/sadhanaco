@@ -4,11 +4,11 @@ import { CAUTION, MECH, SAFETY, SCI, p } from "./common";
 const KIRTAN_RESPECT =
   "Isten nevének éneklése a vaisnava hagyomány szerint maga az istentisztelet. A hagyomány tisztelettel, a nevek jelentésének ismeretében énekli; a mozdulatok és a hangulat a közösség odaadását fejezik ki, nem show-elemek.";
 
-/** D. Vaisnava bhakti: Krisna és Ráma nevei (27–32.) */
+/** D. Vaisnava bhakti: Krisna és Ráma nevei (31–38.) */
 export const vaisnava: Mantra[] = [
   {
     slug: "hare-krisna",
-    number: 27,
+    number: 31,
     name: "Hare Krisna mahámantra",
     original: {
       text: "hare kṛṣṇa hare kṛṣṇa kṛṣṇa kṛṣṇa hare hare · hare rāma hare rāma rāma rāma hare hare",
@@ -78,7 +78,7 @@ export const vaisnava: Mantra[] = [
   },
   {
     slug: "sri-ram-dzsaj-ram",
-    number: 28,
+    number: 32,
     name: "Srí Ráma dzsaja Ráma",
     original: { text: "śrī rāma jaya rāma jaya jaya rāma", language: "szanszkrit" },
     script: "श्री राम जय राम जय जय राम",
@@ -131,7 +131,7 @@ export const vaisnava: Mantra[] = [
   },
   {
     slug: "ram-nam",
-    number: 29,
+    number: 33,
     name: "Rám nám (Ráma neve)",
     original: { text: "rām · rāma", language: "hindi, szanszkrit" },
     script: "राम",
@@ -193,7 +193,7 @@ export const vaisnava: Mantra[] = [
   },
   {
     slug: "govinda-dzsaja-dzsaja",
-    number: 30,
+    number: 34,
     name: "Góvinda dzsaja dzsaja",
     original: { text: "govinda jaya jaya gopāla jaya jaya · rādhā-ramaṇa hari govinda jaya jaya", language: "szanszkrit" },
     script: "गोविन्द जय जय गोपाल जय जय । राधारमण हरि गोविन्द जय जय ॥",
@@ -247,7 +247,7 @@ export const vaisnava: Mantra[] = [
   },
   {
     slug: "hari-om",
-    number: 31,
+    number: 35,
     name: "Hari Om",
     original: { text: "hari oṃ", language: "szanszkrit" },
     script: "हरि ॐ",
@@ -298,7 +298,7 @@ export const vaisnava: Mantra[] = [
   },
   {
     slug: "sri-krisna-govinda",
-    number: 32,
+    number: 36,
     name: "Srí Krisna Góvinda Haré Murárí",
     original: { text: "śrī kṛṣṇa govinda hare murāre · he nātha nārāyaṇa vāsudeva", language: "szanszkrit" },
     script: "श्री कृष्ण गोविन्द हरे मुरारे । हे नाथ नारायण वासुदेव ॥",
@@ -350,5 +350,116 @@ export const vaisnava: Mantra[] = [
     cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.group },
     respect: KIRTAN_RESPECT,
     related: ["govinda-dzsaja-dzsaja", "hare-krisna", "tvameva-mata"],
+  },
+  {
+    slug: "acjutam-kesavam",
+    number: 37,
+    name: "Acjutam késavam",
+    original: { text: "acyutaṃ keśavaṃ rāma-nārāyaṇaṃ", language: "szanszkrit" },
+    script: "अच्युतं केशवं रामनारायणं कृष्णदामोदरं वासुदेवं हरिम् । श्रीधरं माधवं गोपिकावल्लभं जानकीनायकं रामचन्द्रं भजे ॥",
+    international: "Achyutam Keshavam",
+    synonyms: ["Achyutam Keshavam", "Acyutastakam", "Acjutástakam", "Visnu nevei"],
+    tradition: "vaisnava",
+    lineage: "Acjutástakam; a hagyomány Sankarácsárjának tulajdonítja; ma népszerű bhadzsan és kírtan",
+    forms: ["kirtan", "nev"],
+    modes: ["hangos", "kozos"],
+    goals: ["odaadas", "kozosseg", "nyugalom"],
+    states: ["szetszort", "ragodo"],
+    difficulty: 1,
+    openness:
+      "Templomokban, bhadzsan-esteken és nyugati kírtanokon nyilvánosan, közösen éneklik; Visnu és Krisna neveinek egyszerű felsorolása, bídzsaszótag nélkül, beavatáshoz nem kötött.",
+    text: {
+      lines: ["acyutaṃ keśavaṃ rāma-nārāyaṇaṃ", "kṛṣṇa-dāmodaraṃ vāsudevaṃ hariṃ", "śrīdharaṃ mādhavaṃ gopikā-vallabhaṃ", "jānakī-nāyakaṃ rāmacandraṃ bhaje"],
+      pronunciation: ["acsjutam késavam ráma-nárájanam", "krisna-dámódaram vászudévam harim", "srídharam mádhavam gópiká-vallabham", "dzsánakí-nájakam rámacsandram bhadzsé"],
+      words: [
+        { term: "acyuta", meaning: "a változatlan, aki nem bukik el" },
+        { term: "keśava", meaning: "a szép hajú (Krisna neve)" },
+        { term: "dāmodara", meaning: "akinek derekára kötelet kötöttek (Krisna gyermekkori története)" },
+        { term: "gopikā-vallabha", meaning: "a pásztorlányok kedveltje" },
+        { term: "jānakī-nāyaka", meaning: "Szítá férje (Ráma)" },
+        { term: "bhaje", meaning: "tisztelem, imádom" },
+      ],
+      translation:
+        "Tisztelem Acjutát, Késavát, Rámát és Nárájanát, Krisnát, Dámódarát, Vászudévát és Harit, Srídharát, Mádhavát, a pásztorlányok kedveltjét, Szítá urát, Rámacsandrát.",
+    },
+    summary:
+      "Visnu, Krisna és Ráma neveinek dallamos felsorolása, amelyet bhadzsanként és kírtanként énekelnek. Egyszerű, ismétlődő szerkezete miatt kezdők is könnyen bekapcsolódnak.",
+    history: {
+      period: "a hagyomány szerint 8. század (Sankara) · ma népszerű bhadzsan",
+      figures: ["Sankarácsárja"],
+      texts: ["Acjutástakam"],
+      body: "A vers az Acjutástakam (nyolc vers Acjutához) nyitóverse, amelyet a hagyomány Sankarácsárjának tulajdonít. Önálló bhadzsanként a 20. században terjedt el, és ma Indiában és a nyugati kírtanközösségekben is az egyik legismertebb Visnu-ének.",
+    },
+    meaning: p(
+      "A vers lényege a nevek felsorolása: mindegyik név egy-egy történetet és tulajdonságot idéz, a változatlanságtól a gyermeki játékosságig és a hűséges szeretetig.",
+      "A vaisnava hagyományban a nevek éneklése maga a gyakorlat: a figyelem a hangon és a jelentésen nyugszik.",
+    ),
+    practice: {
+      body: "Közösen, harmónium és dob kíséretében énekelik, általában lassú, dallamos tempóban. Egyedül halkan dúdolva is ismételhető.",
+      count: "Idő szerint, általában 5-10 perc",
+      posture: "Ülve.",
+      duration: "5-15 perc.",
+      equipment: "Nem szükséges; kírtanban hangszerek.",
+    },
+    science: { body: p(SCI.group, SCI.chant), mechanisms: [MECH.sync, MECH.breath], evidence: "elozetes" },
+    indications: ["Közös éneklés, kírtanest", "Esti elcsendesedés", "Szétszórt figyelem összegyűjtése dallammal"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.group },
+    respect: KIRTAN_RESPECT,
+    related: ["govinda-dzsaja-dzsaja", "hare-krisna", "sri-krisna-govinda"],
+  },
+  {
+    slug: "om-dzsaj-dzsagadis-hare",
+    number: 38,
+    name: "Om dzsaj dzsagadís haré (áratí)",
+    original: { text: "oṃ jaya jagadīśa hare", language: "hindi" },
+    script: "ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे । भक्त जनों के संकट, दास जनों के संकट, क्षण में दूर करे ॥",
+    international: "Om Jai Jagdish Hare",
+    synonyms: ["Om Jai Jagdish Hare", "Jagdish aarti", "Áratí-ének", "Visnu-áratí"],
+    tradition: "vaisnava",
+    lineage: "Sardhá Rám Phillaurí (1870 körül) hindi áratí-éneke Visnuhoz; Észak-India legismertebb esti áratí-dala",
+    forms: ["kirtan", "fohasz"],
+    modes: ["hangos", "kozos"],
+    goals: ["odaadas", "kozosseg", "napirend"],
+    states: ["ragodo", "tulporgott"],
+    difficulty: 1,
+    openness:
+      "Az esti áratí (fényáldozat) éneke, amelyet Észak-India és a diaszpóra templomaiban, otthonaiban és ünnepein mindenki együtt énekel. Népnyelvű ének, nem kötött beavatáshoz.",
+    text: {
+      lines: ["oṃ jaya jagadīśa hare, svāmī jaya jagadīśa hare", "bhakta janoṃ ke saṅkaṭa, dāsa janoṃ ke saṅkaṭa", "kṣaṇa meṃ dūra kare"],
+      pronunciation: ["óm dzsaj dzsagadís haré, szvámí dzsaj dzsagadís haré", "bhakt dzsanón ké szankat, dász dzsanón ké szankat", "ksan mén dúr karé"],
+      words: [
+        { term: "jaya", meaning: "dicsőség" },
+        { term: "jagadīśa", meaning: "a világ ura" },
+        { term: "hare", meaning: "Hari (Visnu) megszólítása" },
+        { term: "svāmī", meaning: "uram" },
+        { term: "bhakta janoṃ ke saṅkaṭa", meaning: "a hívek bajai" },
+        { term: "kṣaṇa meṃ dūra kare", meaning: "egy pillanat alatt elűzi" },
+      ],
+      translation: "Óm, dicsőség a világ urának, Harinak, dicsőség, uram. Hívei és szolgái bajait egy pillanat alatt elűzi. (Az adatlap a refrént közli; az ének több versszakból áll.)",
+    },
+    summary:
+      "Észak-India legismertebb áratí-éneke: az esti fényáldozat közben, a mécses körözése alatt éneklik. Egyszerű, ismétlődő refrénje miatt az egész család, a gyerekek is együtt éneklik.",
+    history: {
+      period: "1870 körül (Sardhá Rám Phillaurí) · ma Észak-India legelterjedtebb áratí-dala",
+      figures: ["Sardhá Rám Phillaurí"],
+      texts: ["Om dzsaj dzsagadís haré (áratí)"],
+      body: "Az éneket Sardhá Rám Phillaurí pandzsábi író és tudós írta a 19. század második felében. Rövid időn belül Észak-India legismertebb áratí-dala lett; templomokban, otthonokban és ünnepeken egyaránt elhangzik, és gyakran a Karpúra-gauram verse zárja.",
+    },
+    meaning: p(
+      "Az ének a világ urához szól, aki a hívek bajait egy pillanat alatt elűzi. A versszakok az isteni oltalmat, a hálát és az önátadást fogalmazzák meg.",
+      "Az áratí a fény felajánlása: a mécses körözése a sötétség elűzésének és a hálának a jelképe.",
+    ),
+    practice: {
+      body: "Az esti áratí közben, a mécses körözése alatt közösen éneklik, csengő és taps kíséretében. Utána a résztvevők kezüket a láng fölé tartják, majd a szemükhöz emelik.",
+      count: "Egyszer, a teljes ének",
+      posture: "Állva.",
+      duration: "4-8 perc.",
+      equipment: "Mécses, csengő (nem kötelező).",
+    },
+    science: { body: p(SCI.group, SCI.none), mechanisms: [MECH.sync, MECH.breath], evidence: "nincs" },
+    indications: ["Esti közös rítus, a nap lezárása", "Családi, közösségi együttlét", "Hála gyakorlása"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.group },
+    respect: KIRTAN_RESPECT,
+    related: ["karpura-gauram", "hare-krisna", "acjutam-kesavam"],
   },
 ];

@@ -1,11 +1,11 @@
 import type { Mantra } from "@/types/mantra";
 import { CAUTION, MECH, SAFETY, SCI, p } from "./common";
 
-/** F. Dzsain mantrák (39–40.) */
+/** F. Dzsain mantrák (45–46.) */
 export const dzsain: Mantra[] = [
   {
     slug: "navkar",
-    number: 39,
+    number: 45,
     name: "Navkár mantra (Namókár)",
     original: {
       text: "ṇamo arihantāṇaṃ · ṇamo siddhāṇaṃ · ṇamo āyariyāṇaṃ · ṇamo uvajjhāyāṇaṃ · ṇamo loe savva-sāhūṇaṃ",
@@ -71,7 +71,7 @@ export const dzsain: Mantra[] = [
   },
   {
     slug: "khamemi",
-    number: 40,
+    number: 46,
     name: "Khámemi szavva dzsíve (a megbocsátás fohásza)",
     original: {
       text: "khāmemi savva jīve, savve jīvā khamantu me · mittī me savva-bhūesu, veraṃ majjha na keṇaī",

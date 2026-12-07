@@ -7,11 +7,11 @@ const TIB_OPEN =
 const TIB_RESPECT =
   "A tibeti buddhizmus vallási gyakorlatának része. A hagyomány szerint a mantrát a mögötte álló minőség (együttérzés, bölcsesség) felidézésével, tisztelettel mondják; nem amulett és nem dísz. Aki elmélyültebb gyakorlást szeretne, a hagyomány szerint képzett tanítótól kér útmutatást.";
 
-/** H. Tibeti buddhizmus (50–59.) */
+/** H. Tibeti buddhizmus (56–65.) */
 export const tibeti: Mantra[] = [
   {
     slug: "namo-gurubhja",
-    number: 50,
+    number: 56,
     name: "Om namo gurubhja (menedékvétel)",
     original: { text: "oṃ namo gurubhyaḥ namo buddhāya namo dharmāya namaḥ saṅghāya", language: "szanszkrit" },
     script: "ॐ नमो गुरुभ्यः । नमो बुद्धाय । नमो धर्माय । नमः सङ्घाय ॥",
@@ -66,7 +66,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "om-mani-padme-hum",
-    number: 51,
+    number: 57,
     name: "Om mani padme hum",
     original: { text: "oṃ maṇi padme hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ།",
@@ -130,7 +130,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "zold-tara",
-    number: 52,
+    number: 58,
     name: "Om táré tuttáré turé szvá (Zöld Tárá)",
     original: { text: "oṃ tāre tuttāre ture svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཏཱ་རེ་ཏུ་ཏྟཱ་རེ་ཏུ་རེ་སྭཱ་ཧཱ།",
@@ -185,7 +185,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "gyogyito-buddha",
-    number: 53,
+    number: 59,
     name: "A Gyógyító Buddha mantrája",
     original: { text: "tadyathā oṃ bhaiṣajye bhaiṣajye mahābhaiṣajye bhaiṣajya-rāja samudgate svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཏདྱཐཱ། ཨོཾ་བྷཻ་ཥ་ཛྱེ་བྷཻ་ཥ་ཛྱེ་མ་ཧཱ་བྷཻ་ཥ་ཛྱེ་ར་ཛ་ས་མུ་ངྒ་ཏེ་སྭཱ་ཧཱ།",
@@ -250,7 +250,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "sakjamuni",
-    number: 54,
+    number: 60,
     name: "Sákjamuni Buddha mantrája",
     original: { text: "oṃ muni muni mahāmuni śākyamuni svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་མུ་ནེ་མུ་ནེ་མ་ཧཱ་མུ་ན་ཡེ་སྭཱ་ཧཱ།",
@@ -299,7 +299,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "mandzsusri",
-    number: 55,
+    number: 61,
     name: "Om á ra pa csa na dhí (Mandzsusrí)",
     original: { text: "oṃ a ra pa ca na dhīḥ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨ་ར་པ་ཙ་ན་དྷཱིཿ",
@@ -349,7 +349,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "vadzsra-guru",
-    number: 56,
+    number: 62,
     name: "Vadzsra Guru mantra (Padmaszambhava)",
     original: { text: "oṃ āḥ hūṃ vajra guru padma siddhi hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨཱཿཧཱུྃ་བཛྲ་གུ་རུ་པདྨ་སིདྡྷི་ཧཱུྃ།",
@@ -402,7 +402,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "om-a-hum",
-    number: 57,
+    number: 63,
     name: "Om á hum (a három szótag)",
     original: { text: "oṃ āḥ hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨཱཿཧཱུྃ།",
@@ -456,7 +456,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "negy-mertekhetetlen",
-    number: 58,
+    number: 64,
     name: "A négy mérhetetlen imája",
     original: { text: "sems can thams cad bde ba dang bde ba'i rgyu dang ldan par gyur cig", language: "tibeti" },
     script: "སེམས་ཅན་ཐམས་ཅད་བདེ་བ་དང་བདེ་བའི་རྒྱུ་དང་ལྡན་པར་གྱུར་ཅིག",
@@ -523,7 +523,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "menedek-es-bodhicsitta",
-    number: 59,
+    number: 65,
     name: "Szangye csö dang (menedékvétel és bódhicsitta)",
     original: { text: "sangs rgyas chos dang tshogs kyi mchog rnams la", language: "tibeti" },
     script: "སངས་རྒྱས་ཆོས་དང་ཚོགས་ཀྱི་མཆོག་རྣམས་ལ།",

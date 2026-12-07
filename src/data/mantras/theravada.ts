@@ -7,11 +7,11 @@ const PALI_OPEN =
 const PALI_RESPECT =
   "A Buddha szavainak tekintett szöveg; a hagyomány szerint tisztelettel, meghajlással kezdve recitálják. A recitáció nem varázsige, hanem emlékeztetés a tanításra.";
 
-/** G. Théraváda páli recitációk (41–49.) */
+/** G. Théraváda páli recitációk (47–55.) */
 export const theravada: Mantra[] = [
   {
     slug: "tiszarana",
-    number: 41,
+    number: 47,
     name: "Tisarana (a hármas menedék)",
     original: { text: "buddhaṃ saraṇaṃ gacchāmi · dhammaṃ saraṇaṃ gacchāmi · saṅghaṃ saraṇaṃ gacchāmi", language: "páli" },
     international: "Tisarana · Three Refuges",
@@ -65,7 +65,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "namo-tassza",
-    number: 42,
+    number: 48,
     name: "Namo taszsza (hódolat a Buddhának)",
     original: { text: "namo tassa bhagavato arahato sammā-sambuddhassa", language: "páli" },
     international: "Namo Tassa",
@@ -114,7 +114,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "buddho",
-    number: 43,
+    number: 49,
     name: "Buddhó (légzéshez kötött meditációs szó)",
     original: { text: "bud-dho", language: "páli" },
     international: "Buddho",
@@ -165,7 +165,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "itipiszo",
-    number: 44,
+    number: 50,
     name: "Itipiszó (a Buddha erényei)",
     original: {
       text: "iti pi so bhagavā arahaṃ sammā-sambuddho vijjā-caraṇa-sampanno sugato lokavidū anuttaro purisa-damma-sārathi satthā deva-manussānaṃ buddho bhagavā ti",
@@ -230,7 +230,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "szabbe-szatta",
-    number: 45,
+    number: 51,
     name: "Szabbé szattá szukhí hontu (jókívánság minden lénynek)",
     original: { text: "sabbe sattā sukhī hontu", language: "páli" },
     international: "Sabbe Satta Sukhi Hontu",
@@ -298,7 +298,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "karanija-metta",
-    number: 46,
+    number: 52,
     name: "Karaníja-mettá-szutta (a jóindulat szútrája)",
     original: { text: "karaṇīyam attha-kusalena yan taṃ santaṃ padaṃ abhisamecca", language: "páli" },
     international: "Karaniya Metta Sutta",
@@ -352,7 +352,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "aniccsa-vata",
-    number: 47,
+    number: 53,
     name: "Aniccsá vata szankhárá (a múlandóság verse)",
     original: { text: "aniccā vata saṅkhārā uppāda-vaya-dhammino · uppajjitvā nirujjhanti tesaṃ vūpasamo sukho", language: "páli" },
     international: "Anicca Vata Sankhara",
@@ -413,7 +413,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "bhavatu-szabba-mangalam",
-    number: 48,
+    number: 54,
     name: "Bhavatu szabba-mangalam (áldásvers)",
     original: { text: "bhavatu sabba-maṅgalaṃ", language: "páli" },
     international: "Bhavatu Sabba Mangalam",
@@ -482,7 +482,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "mangala-szutta",
-    number: 49,
+    number: 55,
     name: "Mangala-szutta (a legnagyobb áldásról)",
     original: { text: "asevanā ca bālānaṃ", language: "páli" },
     international: "Mangala Sutta · Discourse on Blessings",
