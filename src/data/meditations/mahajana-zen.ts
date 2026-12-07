@@ -157,6 +157,7 @@ export const mahajanaZen: Meditation[] = [
     indications: [
       "Elkötelezett zen gyakorlók tanári kapcsolatban",
       "Egzisztenciális kérdések intenzív, közvetlen vizsgálata",
+      "A fogalmi gondolkodáshoz erősen kötődő, intellektuális alkatú gyakorlók",
     ],
     contraindications: {
       level: "fokozott",
