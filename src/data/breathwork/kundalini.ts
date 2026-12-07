@@ -5,11 +5,11 @@ const BHAJAN = "Yogi Bhajan (Harbhajan Singh Khalsa, 1929-2004)";
 const HISTORY_NOTE =
   "Yogi Bhajan 1969-ben kezdte tanítani a kundaliní-jógát az Egyesült Államokban, és a 3HO szervezet, majd a Kundalini Research Institute (KRI) rögzítette a gyakorlatsorokat (krijákat). 2020-ban egy független vizsgálat (An Olive Branch) a vele szembeni szexuális és hatalmi visszaélési vádakat valószínűsíthetőnek találta; a technikák leírása ettől függetlenül a tanítási anyag része maradt.";
 
-/** B. Kundaliní-jóga és tantrikus légzéstechnikák (21–27.) */
+/** B. Kundaliní-jóga és tantrikus légzéstechnikák (24–30.) */
 export const kundalini: Breathwork[] = [
   {
     slug: "tuzlegzes",
-    number: 21,
+    number: 24,
     name: "Tűzlégzés (Agni pránájáma)",
     original: { text: "अग्नि प्राण agni prāṇa", language: "szanszkrit" },
     international: "Breath of Fire",
@@ -81,7 +81,7 @@ export const kundalini: Breathwork[] = [
   },
   {
     slug: "oroszlanlegzes",
-    number: 22,
+    number: 25,
     name: "Oroszlánlégzés (Szimhászana pránájáma)",
     original: { text: "सिंहासन siṃhāsana", language: "szanszkrit" },
     international: "Lion's Breath",
@@ -155,7 +155,7 @@ export const kundalini: Breathwork[] = [
   },
   {
     slug: "egyperces-legzes",
-    number: 23,
+    number: 26,
     name: "Egyperces légzés (20-20-20)",
     original: { text: "One-Minute Breath", language: "angol" },
     international: "One-Minute Breath",
@@ -232,7 +232,7 @@ export const kundalini: Breathwork[] = [
   },
   {
     slug: "agyu-legzes",
-    number: 24,
+    number: 27,
     name: "Ágyúlégzés (a tűzlégzés szájlégzéses változata)",
     original: { text: "Cannon Breath", language: "angol" },
     international: "Cannon Breath",
@@ -304,7 +304,7 @@ export const kundalini: Breathwork[] = [
   },
   {
     slug: "szegmentalt-legzes",
-    number: 25,
+    number: 28,
     name: "Szegmentált légzés (négyütemű belégzés)",
     original: { text: "Segmented Breath · 4-Stroke Breath", language: "angol" },
     international: "Segmented Breath (4 parts in, 1 part out)",
@@ -382,7 +382,7 @@ export const kundalini: Breathwork[] = [
   },
   {
     slug: "futtyulo-legzes",
-    number: 26,
+    number: 29,
     name: "Fütyülő légzés",
     original: { text: "Whistle Breath", language: "angol" },
     international: "Whistle Breath",
@@ -457,7 +457,7 @@ export const kundalini: Breathwork[] = [
   },
   {
     slug: "maha-bandha",
-    number: 27,
+    number: 30,
     name: "Mahá bandha légzés (hármas zárral kombinált tartás)",
     original: { text: "महा बन्ध mahā bandha", language: "szanszkrit" },
     international: "Maha Bandha · Great Lock",

@@ -1,10 +1,10 @@
 import type { Breathwork } from "@/types/breathwork";
 
-/** G. Katarzis-alapú, alkalizáló (hiperventillációs) és tudatállapot-módosító légzésmunka (56–63. és 73.) */
+/** H. Katarzis-alapú, alkalizáló (hiperventillációs) és tudatállapot-módosító légzésmunka (67–75.) */
 export const katarzis: Breathwork[] = [
   {
     slug: "alkaline-breathing",
-    number: 56,
+    number: 67,
     name: "Alkalizáló ciklikus hiperventilláció (Alkaline Breathing)",
     original: { text: "Alkaline Breathing · Cyclic Hyperventilation", language: "angol" },
     international: "Alkaline Breathing · Cyclic Hyperventilation",
@@ -84,7 +84,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "wim-hof",
-    number: 57,
+    number: 68,
     name: "Wim Hof-módszer (légzésprotokoll)",
     original: { text: "Wim Hof Method (WHM) · Wim Hof-methode", language: "angol és holland" },
     international: "Wim Hof Method Breathing",
@@ -166,7 +166,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "holotrop-legzes",
-    number: 58,
+    number: 69,
     name: "Holotróp légzés",
     original: { text: "Holotropic Breathwork", language: "angol" },
     international: "Holotropic Breathwork",
@@ -244,7 +244,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "rebirthing",
-    number: 59,
+    number: 70,
     name: "Rebirthing (tudatos összekapcsolt légzés)",
     original: { text: "Rebirthing · Conscious Connected Breathing", language: "angol" },
     international: "Rebirthing Breathwork · Conscious Connected Breathing",
@@ -320,7 +320,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "transformational-breath",
-    number: 60,
+    number: 71,
     name: "Transformational Breath (transzformációs légzés)",
     original: { text: "Transformational Breath", language: "angol" },
     international: "Transformational Breath",
@@ -396,7 +396,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "biodynamic-breathwork",
-    number: 61,
+    number: 72,
     name: "Biodinamikus légzés- és traumaoldó rendszer (BBTRS)",
     original: { text: "Biodynamic Breathwork & Trauma Release System (BBTRS)", language: "angol" },
     international: "Biodynamic Breathwork & Trauma Release System",
@@ -471,7 +471,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "soma-breath",
-    number: 62,
+    number: 73,
     name: "SOMA Breath (ritmikus légzés zenére)",
     original: { text: "SOMA Breath", language: "angol" },
     international: "SOMA Breath",
@@ -543,7 +543,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "hideg-adaptacios-legzes",
-    number: 63,
+    number: 74,
     name: "Tummo-alapú szekuláris hideg-adaptációs légzés",
     original: { text: "Cold Adaptation Breathing · Secular Tummo", language: "angol" },
     international: "Cold Adaptation Breathing · Secular Tummo",
@@ -621,7 +621,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "atao-breathwork",
-    number: 73,
+    number: 75,
     name: "ATAO Breathwork",
     original: { text: "A Testem az Otthonom", language: "magyar" },
     international: "ATAO Breathwork",

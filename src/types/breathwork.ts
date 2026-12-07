@@ -7,8 +7,8 @@ import type { Difficulty } from "./meditation";
 
 export type { Difficulty };
 
-/** Hagyományvonal, irányzat (A–H). */
-export type BreathSchoolId = "hatha" | "kundalini" | "tibeti" | "taoista" | "klinikai" | "szomatikus" | "katarzis" | "sport";
+/** Hagyományvonal, irányzat (A–I). */
+export type BreathSchoolId = "hatha" | "kundalini" | "tibeti" | "taoista" | "szufi" | "klinikai" | "szomatikus" | "katarzis" | "sport";
 
 /** Élettani hatásmechanizmus szerinti kategória. Az első elem az elsődleges. */
 export type BreathEffectId =

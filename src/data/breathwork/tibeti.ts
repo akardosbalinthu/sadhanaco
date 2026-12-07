@@ -1,10 +1,10 @@
 import type { Breathwork } from "@/types/breathwork";
 
-/** C. Tibeti buddhizmus és bön légzésgyakorlatai (28–30.) */
+/** C. Tibeti buddhizmus és bön légzésgyakorlatai (31–33.) */
 export const tibeti: Breathwork[] = [
   {
     slug: "kilenc-tisztito-legzes",
-    number: 28,
+    number: 31,
     name: "Kilenc tisztító légzés (rlung ro sel ba)",
     original: { text: "rlung ro sel ba (lung ro szelva)", language: "tibeti" },
     international: "Nine Purification Breaths · Nine Breathings of Purification",
@@ -81,7 +81,7 @@ export const tibeti: Breathwork[] = [
   },
   {
     slug: "vazalegzes",
-    number: 29,
+    number: 32,
     name: "Vázalégzés (bum pa can)",
     original: { text: "bum pa can (bumcsen)", language: "tibeti" },
     international: "Vase Breathing · Kumbhaka",
@@ -159,7 +159,7 @@ export const tibeti: Breathwork[] = [
   },
   {
     slug: "tummo-legzes",
-    number: 30,
+    number: 33,
     name: "Tummo légzés (belső hő)",
     original: { text: "gtum mo (tummo) · चण्डाली caṇḍālī", language: "tibeti · szanszkrit" },
     international: "Tummo · Inner Fire Breathing",

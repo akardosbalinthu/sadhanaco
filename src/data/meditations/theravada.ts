@@ -1,6 +1,6 @@
 import type { Meditation } from "@/types/meditation";
 
-/** A. Théraváda buddhista hagyomány (1–13.) */
+/** A. Théraváda buddhista hagyomány (1–14.) */
 export const theravada: Meditation[] = [
   {
     slug: "anapanaszati",
@@ -767,5 +767,67 @@ export const theravada: Meditation[] = [
       prerequisites: "Alapszintű koncentráció; a haladó formához tanár.",
     },
     related: ["asubha-bhavana", "body-scan", "goenka-vipasszana"],
+  },
+  {
+    slug: "anusszati",
+    number: 14,
+    name: "Anusszati (a felidézések, köztük a buddhánusszati)",
+    original: { text: "anussati · buddhānussati", language: "páli" },
+    international: "Recollections (Anussati) · Recollection of the Buddha",
+    tradition: "theravada",
+    lineage: "Páli kánon és Buddhaghósza Visuddhimaggája; théraváda szerzetesi és világi gyakorlat",
+    categories: ["kontemplativ", "fokuszalt"],
+    difficulty: 2,
+    requiresInitiation: false,
+    goals: ["erzelmi", "fokusz", "egzisztencialis"],
+    states: ["onkritikus", "kimerult", "keresgelo"],
+    summary:
+      "Örömteli, bizalmat ébresztő szemlélődések csoportja, amelyekben a gyakorló a Buddha, a Tanítás (Dhamma), a közösség (Szangha), a saját erkölcsös cselekedetei, a nagylelkűsége és más témák jó tulajdonságait idézi fel. Legismertebb a buddhánusszati, a Buddha kilenc tulajdonságának felidézése az „Itipiszó” formulával.",
+    history: {
+      period: "A páli kánon korától (Kr. e. 5-1. század); rendszerezve az 5. században",
+      figures: ["Gótama Buddha", "Mahánáma (a Buddha unokatestvére, akinek a hat felidézést tanította)", "Buddhaghósza (5. század)"],
+      texts: [
+        "Anguttara-nikája 6.10 (Mahánáma-szutta)",
+        "Anguttara-nikája 1.296 és következő (a tíz felidézés listája)",
+        "Buddhaghósza: Visuddhimagga, 7-8. fejezet",
+      ],
+      body: "A Mahánáma-szuttában a Buddha egy világi követőjének a hat felidézést ajánlja: a Buddha, a Dhamma, a Szangha, az erkölcs, a nagylelkűség és az istenségek (a jó tulajdonságok gyümölcsei) felidézését. Ezek a szöveg szerint örömöt, nyugalmat és elmélyülést hoznak, és a félelem idején is segítenek.\n\nBuddhaghósza a tíz felidézést a negyven meditációs tárgy közé sorolja; közülük a halál felidézése, a testre irányuló figyelem és a légzésfigyelem külön gyakorlattá vált. A buddhánusszati a théraváda országokban (Srí Lanka, Thaiföld, Mianmar) napi recitációként és meditációként is élő gyakorlat; a thai erdei hagyomány „buddhó” mantrája is ebből ered.",
+    },
+    method: {
+      anchor: "Egy felidézés tárgyának jó tulajdonságai, például a Buddha kilenc tulajdonsága, és az ebből fakadó öröm és bizalom.",
+      body: "A buddhánusszatiban a gyakorló lassan végiggondolja az Itipiszó formula tulajdonságait (a Buddha méltó, teljesen felébredett, tudásban és viselkedésben tökéletes, jól ment el, ismeri a világot, páratlan vezetője az embereknek, tanítója isteneknek és embereknek, felébredett, Magasztos), és mindegyiknél elidőzik, amíg az öröm és a bizalom megjelenik. A Dhamma- és Szangha-felidézés szerkezete hasonló.\n\nAz erkölcs felidézésében a gyakorló a saját tiszta cselekedeteit, a nagylelkűségében a saját adakozását gondolja végig, ami a megbánással teli rágódás ellenszere. Buddhaghósza szerint ezek a tárgyak a „hozzáférési” elmélyülésig (upacsára szamádhi) vezetnek, a teljes elmélyülésig (dzshána) nem.",
+      handling:
+        "Ha kétely vagy szétszórtság jelentkezik, a gyakorló visszatér a tulajdonságok lassú felidézéséhez. A felidézések kifejezetten a csüggedtség és az önleértékelés ellensúlyozására szolgálnak.",
+    },
+    science: {
+      body: "Az anusszatira nincs célzott kutatás. Rokon gyakorlatai, a hála és a pozitív emlékek felidézésének vizsgálatai (például a hálanapló kutatásai) a pozitív érzelmek és a jóllét mérsékelt növekedését mutatják. Az örömteli, bizalmat keltő tárgy a buddhista pszichológia szerint is a koncentráció előkészítője.",
+      mechanisms: [
+        "Pozitív érzelmek és bizalom felkeltése",
+        "A rágódó, önleértékelő gondolatok ellensúlyozása",
+        "Recitációval összekapcsolva: lassuló légzés, figyelmi horgony",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Csüggedtség, kétely, önleértékelés",
+      "A koncentrációs gyakorlat örömteli előkészítése",
+      "A théraváda hagyomány napi gyakorlatának megismerése",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Vallási kényszerbetegségben az erkölcs felidézése bűntudatos számvetéssé válhat.",
+        "Súlyos depresszióban a felidézés nehéz lehet, ilyenkor rövid, egyszerű formában gyakorold.",
+        "A vallási tartalom miatt kívülállóként a jelentés megértésével közelíts.",
+      ],
+      safety: "Biztonságos, örömteli gyakorlat; a felidézés ne erőltetett legyen, hanem kíváncsi és hálás.",
+    },
+    practice: {
+      posture: "Ülés, de séta közben is végezhető.",
+      duration: "10-30 perc.",
+      equipment: "Mála a recitációhoz, elhagyható.",
+      prerequisites: "A felidézés tárgyának ismerete.",
+    },
+    related: ["metta", "marananuszati", "anapanaszati"],
   },
 ];

@@ -1,10 +1,10 @@
 import type { Breathwork } from "@/types/breathwork";
 
-/** D. Taoista csikung és harcművészeti légzésrendszerek (31–37.) */
+/** D. Taoista csikung és harcművészeti légzésrendszerek (34–42.) */
 export const taoista: Breathwork[] = [
   {
     slug: "dantien-legzes",
-    number: 31,
+    number: 34,
     name: "Hasi, természetes légzés (dantien-légzés)",
     original: { text: "腹式呼吸 fùshì hūxī · 丹田呼吸 dāntián hūxī", language: "kínai" },
     international: "Dantian Breathing · Natural Abdominal Breathing",
@@ -86,7 +86,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "forditott-hasi-legzes",
-    number: 32,
+    number: 35,
     name: "Fordított hasi légzés (taoista harcművészeti légzés)",
     original: { text: "逆腹式呼吸 nì fùshì hūxī", language: "kínai" },
     international: "Reverse Abdominal Breathing · Taoist Breathing",
@@ -166,7 +166,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "teknoslegzes",
-    number: 33,
+    number: 36,
     name: "Teknőslégzés",
     original: { text: "龜息 guī xī", language: "kínai" },
     international: "Turtle Breathing",
@@ -240,7 +240,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "embrionalis-legzes",
-    number: 34,
+    number: 37,
     name: "Embrionális légzés",
     original: { text: "胎息 tāi xī", language: "kínai" },
     international: "Embryonic Breathing",
@@ -317,7 +317,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "borlegzes",
-    number: 35,
+    number: 38,
     name: "Bőr- és póruslégzés (testlégzés)",
     original: { text: "體息 tǐ xī · 體呼吸 tǐ hūxī", language: "kínai" },
     international: "Body Breathing · Skin Breathing",
@@ -395,7 +395,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "ibuki",
-    number: 36,
+    number: 39,
     name: "Ibuki légzés (feszítő harcművészeti légzés)",
     original: { text: "息吹 ibuki", language: "japán" },
     international: "Ibuki Breathing",
@@ -470,7 +470,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "nogare",
-    number: 37,
+    number: 40,
     name: "Nogare légzés (ellazító harcművészeti légzés)",
     original: { text: "逃れ nogare", language: "japán" },
     international: "Nogare Breathing",
@@ -541,5 +541,158 @@ export const taoista: Breathwork[] = [
       prerequisites: "Nincs.",
     },
     related: ["ibuki", "megnyujtott-kilegzes", "fiziologias-sohaj"],
+  },
+  {
+    slug: "tohei-ki-legzes",
+    number: 41,
+    name: "Ki-légzés (Tóhei Kóicsi, ki-aikidó)",
+    original: { text: "氣の呼吸法 ki no kokyū-hō", language: "japán" },
+    international: "Ki Breathing (Koichi Tohei)",
+    synonyms: ["Ki breathing", "Ki no kokyu ho", "Tohei ki légzés", "Ki-aikido légzés", "Shin Shin Toitsu Aikido légzés"],
+    school: "taoista",
+    lineage: "Ki-aikidó (Sin Sin Tóicu Aikidó, Ki no Kenkjúkai), Tóhei Kóicsi",
+    effects: ["paraszimpatikus", "egyensuly"],
+    difficulty: 2,
+    goals: ["stressz", "fokusz", "szorongas"],
+    states: ["ragodo", "alvas"],
+    rhythm: {
+      ratio: "6:2:14:0",
+      steps: [
+        { kind: "ki", seconds: 14, label: "Lassú kilégzés szájon át, halk „háá” hanggal" },
+        { kind: "be", seconds: 6, label: "Lassú belégzés orron át" },
+        { kind: "bent", seconds: 2, label: "Rövid megpihenés, figyelem az egy ponton" },
+      ],
+      route: "orr-szaj",
+      routeNote: "szájon át ki, orron át be",
+      rate: "kb. 3/perc, haladóknál lassabb",
+      pattern: "A ciklus kilégzéssel kezdődik: lassú, egyenletes, halk kilégzés szájon át, amíg a levegő elfogy; majd lassú orrbelégzés, rövid megpihenés, és újra kilégzés. A haladók kilégzése 30 másodpercnél is hosszabb lehet, erőlködés nélkül.",
+      pacer: true,
+    },
+    summary:
+      "Nagyon lassú, egyenletes kilégzés szájon át és lassú belégzés orron át, a figyelem a köldök alatti „egy ponton” nyugszik. Tóhei Kóicsi aikidómester a japán Szokusin-gjó légzésgyakorlatából fejlesztette ki, a test és az elme egységének gyakorlataként.",
+    history: {
+      period: "1950-1970-es évek, Japán; a Ki no Kenkjúkai 1971-től",
+      figures: ["Tóhei Kóicsi (1920-2011)", "Uesiba Morihei (1883-1969, az aikidó alapítója)", "Nakamura Tempú (1876-1968)", "Ogura Tecudzsu (Icsikúkai, Tóhei egyik tanítója)"],
+      texts: [
+        "K. Tohei: Ki in Daily Life (1978)",
+        "K. Tohei: Book of Ki. Co-ordinating Mind and Body in Daily Life (1976)",
+      ],
+      body: "Tóhei Kóicsi az aikidó alapítójának egyik legismertebb tanítványa volt, és sokat tett az aikidó nyugati elterjedéséért. Nakamura Tempú jógából és nyugati pszichológiából merítő „test és elme egysége” tanításából és a Misogi-hagyomány légzésgyakorlataiból merítve önálló ki-gyakorlatokat dolgozott ki, majd 1971-ben megalapította saját iskoláját.\n\nA ki-légzés négy alapelve: tartsd meg az egy pontot, lazíts el teljesen, a test súlya legyen alul, áramoltasd ki a ki-t. Ezek az elvek a harcművészeten kívül a hétköznapi stresszkezelésben is megjelennek.",
+    },
+    method: {
+      body: "A gyakorló térdelő ülésben (szeiza) vagy széken ül, ellazult vállakkal, egyenes gerinccel, a figyelme a köldök alatt kb. négy ujjnyira levő ponton (szeika tanden) van. Lassan, egyenletesen, halk „háá” hanggal kilélegzik a száján át, és elképzeli, hogy a lélegzet a végtelenbe áramlik; a kilégzés végén még egy kis levegőt kienged. Ezután az orrán át lassan belélegzik, mintha a levegő a lábujjhegyéig hatolna, majd rövid ideig megpihen.\n\nTóhei szerint a légzésnek olyan lágynak kell lennie, hogy az orr elé tartott toll se mozduljon meg tőle.",
+      mechanics: [
+        "Figyelem az „egy ponton” (szeika tanden), a köldök alatt",
+        "Nagyon lassú, egyenletes kilégzés szájon át, halk hanggal",
+        "Lassú, mély orrbelégzés laza vállakkal",
+        "Teljes ellazulás és alacsony súlypont",
+      ],
+      cycle: "10-30 perc folyamatosan, a saját tempóban.",
+    },
+    science: {
+      body: "A ki-légzésre kevés célzott kutatás van, főként kis japán vizsgálatok. A nagyon lassú, megnyújtott kilégzésű légzés általában növeli a szívritmus-változékonyságot és csökkenti a szimpatikus aktivitást (Zaccaro és mtsai, 2018, a lassú légzés áttekintése).",
+      mechanisms: [
+        "Megnyújtott kilégzés: paraszimpatikus aktiváció",
+        "Alacsony légzésszám: fokozott szívritmus-változékonyság",
+        "Testközponti figyelem és ellazulás",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Harcművészek, mozgásművészek koncentrációja",
+      "Stressz, nyugtalanság, esti lecsendesedés",
+      "A lassú, hosszú kilégzés gyakorlása",
+    ],
+    contraindications: {
+      level: "alap",
+      risks: [],
+      items: [
+        "A kilégzést ne nyújtsd erőltetve: ha légszomj, kapkodó belégzés jelentkezik, rövidítsd.",
+        "A térdelő ülés térdpanasz esetén széken helyettesíthető.",
+        "Szív- vagy légzőszervi betegségben a nagyon hosszú kilégzések előtt egyeztess orvosoddal.",
+      ],
+      safety: "A ritmus legyen kényelmes; a hosszú kilégzés évek alatt, fokozatosan alakul ki.",
+    },
+    practice: {
+      posture: "Szeiza, ülés széken.",
+      beginner: "10 perc, kb. 10-15 másodperces kilégzéssel.",
+      advanced: "30 perc, 30 másodpercnél hosszabb, erőlködés nélküli kilégzéssel.",
+      prerequisites: "Nincs; ki-aikidó oktató segít.",
+    },
+    related: ["dantien-legzes", "ibuki", "megnyujtott-kilegzes"],
+  },
+  {
+    slug: "systema-legzes",
+    number: 42,
+    name: "Systema légzés (orosz harcművészet)",
+    original: { text: "Система · дыхание", language: "orosz" },
+    international: "Systema Breathing",
+    synonyms: ["Systema", "Szisztema", "Orosz harcművészeti légzés", "Burst breathing", "Lökésszerű légzés", "Ryabko", "Vasiliev"],
+    school: "taoista",
+    lineage: "Systema (Mihail Rjabko, Vlagyimir Vasziljev)",
+    effects: ["egyensuly", "biomechanikai"],
+    difficulty: 3,
+    goals: ["sport", "stressz", "feszultseg"],
+    states: ["teljesitmeny", "ragodo"],
+    rhythm: {
+      ratio: "változó",
+      route: "orr-szaj",
+      routeNote: "alapesetben orron be, szájon ki",
+      rate: "a mozgáshoz és a terheléshez igazodva",
+      pattern: "Három fő elem: a mozgást megelőző és kísérő légzés (a légzés vezeti a mozdulatot); terhelés vagy ütés után rövid, gyors „lökésszerű” légzések a gyors visszarendeződéshez; és járás közben a lépésekhez kötött, fokozatosan hosszabbodó, majd rövidülő légzéslétrák.",
+      pacer: false,
+    },
+    summary:
+      "Az orosz eredetű systema harcművészet légzési elvei: a légzés mindig megelőzi és kíséri a mozgást, terhelés, fájdalom vagy félelem után rövid, gyors légzésekkel áll helyre a nyugalom, és a lépésekhez kötött légzéslétrák a légzés irányítását edzik. Célja a feszültség, a félelem és a fáradtság gyors oldása.",
+    history: {
+      period: "1990-es évek, Oroszország és Kanada",
+      figures: ["Mihail Rjabko (1961)", "Vlagyimir Vasziljev (1957, a torontói iskola alapítója)", "Scott Meredith (társszerző)"],
+      texts: [
+        "V. Vasiliev, S. Meredith: Let Every Breath. Secrets of the Russian Breath Masters (2006)",
+      ],
+      body: "A systemát Mihail Rjabko orosz különleges egységeknél szolgált oktató kezdte rendszerezetten tanítani az 1990-es években; tanítványa, Vlagyimir Vasziljev 1993-ban Torontóban nyitotta meg az első nyugati iskolát. A módszer eredetéről szóló elbeszélések (az orosz népi harci hagyományról) történetileg nehezen ellenőrizhetők.\n\nA légzés a systema egyik alappillére a mozgás, a lazítás és a testtartás mellett; a Let Every Breath című könyv a légzési elveket önálló gyakorlatsorként írja le.",
+    },
+    method: {
+      body: "A systema első légzési elve, hogy a mozdulatot a légzés kezdi és kíséri: például fekvőtámasznál a gyakorló a mozdulat előtt elkezdi a be- vagy kilégzést, és a légzés folyamatos marad. Terhelés, ütés vagy ijedtség után a gyakorló rövid, gyors, könnyű légvételekkel (orron be, szájon ki) „kifújja” a feszültséget, amíg a pulzusa és a nyugalma helyreáll.\n\nA légzéslétrákban járás közben egy lépésre belégzés, egy lépésre kilégzés, majd két-két, három-három lépés, és így tovább egy kényelmes határig, majd visszafelé. Egyes edzésekben légzésvisszatartással végzett gyakorlatok is vannak; ezek tanár nélkül nem ajánlottak.",
+      mechanics: [
+        "A légzés megelőzi és vezeti a mozgást, a levegő nem áll meg",
+        "Rövid, gyors helyreállító légzések terhelés után",
+        "Lépésekhez kötött, fokozatosan változó hosszúságú légzés",
+        "Laza izomzat, a fölösleges feszítés elkerülése",
+      ],
+      cycle: "Edzés közben folyamatosan; a légzéslétra 5-15 perc séta közben.",
+    },
+    science: {
+      body: "A systema légzésre nincs célzott kutatás. A mozgáshoz kötött légzés (lokomotoros-légzési csatolás) és a lassú légzés élettani hatásai ismertek; a rövid, gyors helyreállító légzés hatékonyságáról nincs adat. A légzés megtartása terhelés alatt (a Valsalva-mechanizmus elkerülése) csökkenti a vérnyomáscsúcsokat.",
+      mechanisms: [
+        "Folyamatos légzés terhelés alatt: a vérnyomáscsúcsok mérséklése",
+        "A légzés tudatos irányítása stresszhelyzetben",
+        "Mozgáshoz kötött ritmus: koordináció és légzési hatékonyság",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Küzdősportolók, testedzést végzők légzési koordinációja",
+      "Stresszhelyzetben (félelem, fájdalom) a légzés irányításának gyakorlása",
+      "Feszültség oldása mozgással összekapcsolva",
+    ],
+    contraindications: {
+      level: "fokozott",
+      risks: ["visszatartas"],
+      items: [
+        "A légzésvisszatartásos edzésgyakorlatokat szív- és érrendszeri betegségben, pánikbetegségben, várandósság alatt kerüld.",
+        "A gyors helyreállító légzés hosszan végezve hiperventillációhoz vezethet; ha szédülsz, lassíts.",
+        "A légzéslétrát a kényelmes határon túl ne nyújtsd.",
+        "Küzdőgyakorlatok csak képzett oktató mellett.",
+      ],
+      safety: "A légzés legyen mindig folyamatos és kényelmes; a visszatartásos gyakorlatokat tanár vezesse.",
+    },
+    practice: {
+      posture: "Mozgás, járás, edzés közben.",
+      beginner: "Légzéslétra séta közben, legfeljebb 5-6 lépésig.",
+      advanced: "Edzésbe épített légzés, terheléses gyakorlatok oktatóval.",
+      prerequisites: "Systema oktató a küzdőgyakorlatokhoz.",
+    },
+    related: ["legzesi-letrak", "setalo-visszatartas", "taktikai-legzes"],
   },
 ];

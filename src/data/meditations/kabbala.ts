@@ -1,10 +1,10 @@
 import type { Meditation } from "@/types/meditation";
 
-/** J. Zsidó misztikus (kabbalisztikus, haszid) hagyomány (79–81.) */
+/** L. Zsidó misztikus (kabbalisztikus, haszid) hagyomány (96–98.) */
 export const kabbala: Meditation[] = [
   {
     slug: "hitbodedut",
-    number: 79,
+    number: 96,
     name: "Hitbodedut (elvonult, személyes ima)",
     original: { text: "הִתְבּוֹדְדוּת hitbodedut", language: "héber" },
     international: "Hitbodedut",
@@ -62,7 +62,7 @@ export const kabbala: Meditation[] = [
   },
   {
     slug: "hitbonenut",
-    number: 80,
+    number: 97,
     name: "Hitbonenut (intellektuális kontempláció)",
     original: { text: "הִתְבּוֹנְנוּת hitbonenut", language: "héber" },
     international: "Hitbonenut · Chabad Contemplation",
@@ -120,7 +120,7 @@ export const kabbala: Meditation[] = [
   },
   {
     slug: "tzeruf",
-    number: 81,
+    number: 98,
     name: "Betű- és névpermutációs meditáció (Ceruf, Ábrahám Abulafia)",
     original: { text: "צֵרוּף הָאוֹתִיּוֹת tzeruf ha-otiyot", language: "héber" },
     international: "Letter Permutation (Abulafian Prophetic Kabbalah)",

@@ -6,7 +6,7 @@ const YS = "Patandzsali: Jóga-szútrák (2.49-2.53)";
 const LOP = "B. K. S. Iyengar: Light on Prāṇāyāma (1981)";
 const APMB = "Szvámí Szatjánanda Szaraszvatí: Asana Pranayama Mudra Bandha (1969)";
 
-/** A. Klasszikus hatha-jóga pránájáma (1–20.) */
+/** A. Klasszikus hatha-jóga pránájáma (1–23.) */
 export const hatha: Breathwork[] = [
   {
     slug: "dirgha",
@@ -1521,5 +1521,229 @@ export const hatha: Breathwork[] = [
       prerequisites: "Biztos kilégzés utáni rövid tartás, éhgyomor, egészséges hasfal.",
     },
     related: ["kapalabhati", "maha-bandha", "forditott-tudopakolas"],
+  },
+  {
+    slug: "udgith-pranajama",
+    number: 21,
+    name: "Udgíth pránájáma (Óm-zengetéses légzés)",
+    original: { text: "उद्गीथ प्राणायाम udgītha prāṇāyāma", language: "szanszkrit" },
+    international: "Udgeeth Pranayama · Om Chanting Breath",
+    synonyms: ["Udgeeth", "Udgitha", "Udgíta", "Óm-légzés", "Omkár-légzés", "Om chanting breath"],
+    school: "hatha",
+    lineage: "Modern jógairányzatok (különösen Bábá Rámdév pránájáma-sora), az upanisadok Udgítha-tanításából",
+    effects: ["hangkepzo", "paraszimpatikus"],
+    difficulty: 1,
+    goals: ["szorongas", "alvas", "stressz", "hang"],
+    states: ["panik", "alvas", "ragodo"],
+    rhythm: {
+      ratio: "4:0:12:0",
+      steps: [
+        { kind: "be", seconds: 4, label: "Lassú, mély belégzés orron" },
+        { kind: "ki", seconds: 12, label: "Hosszú „óóó…mmm” hang a kilégzés végéig" },
+      ],
+      route: "orr-szaj",
+      routeNote: "orron be, a hang előbb nyitott, majd zárt szájjal",
+      rate: "kb. 3-4/perc",
+      pattern: "Mély, nyugodt orrbelégzés, majd hosszan kitartott Óm hang: az „ó” rész nyitott szájjal, hosszabban, az „mmm” zárt ajkakkal, rövidebben. A hang után néhány pillanat csend, majd a következő belégzés.",
+      pacer: true,
+    },
+    summary:
+      "Mély belégzés után hosszan, egyenletesen kitartott Óm hang a kilégzés teljes hosszában, majd rövid csend. A megnyújtott, zengő kilégzés nyugtat, és a figyelmet a hangra és a rezgésre irányítja; a modern indiai jógaórák pránájáma-sorainak gyakori záró gyakorlata.",
+    history: {
+      period: "Az upanisadok kora (Kr. e. 8-6. század) a fogalomhoz; mai formájában 20-21. század",
+      figures: ["A Csándógja-upanisad bölcsei", "Bábá Rámdév (1965, a mai forma népszerűsítője)"],
+      texts: [
+        "Csándógja-upanisad 1.1 (az Udgítha, a Számavéda énekelt Ómja)",
+        "Mándúkja-upanisad (az Óm négy része)",
+      ],
+      body: "Az udgítha a Számavéda szertartásaiban az énekes pap által zengetett Óm neve volt; a Csándógja-upanisad azzal kezdődik, hogy az Ómot, az udgíthát mint a lényegek lényegét szemléli. A klasszikus hatha-jóga kézikönyvei önálló pránájámaként nem írják le.\n\nA mai „udgíth pránájáma” elnevezés Bábá Rámdév nagy hatású indiai jógaprogramjából terjedt el, ahol a napi pránájáma-sor utolsó, lecsendesítő eleme. Rokon gyakorlat a bhrámarí, amely zárt szájjal zümmög.",
+    },
+    method: {
+      body: "A gyakorló egyenes gerinccel ül, és lassan, mélyen, a hasat, majd a bordákat kitágítva belélegzik orron át. Kilégzéskor egyenletes, mély Óm hangot ad: az „ó” hangzót nyitott, kerekített szájjal hosszan tartja, majd az ajkakat zárva „mmm” zümmögésben fejezi be, amíg a kilégzés kényelmesen tart. A hang végén néhány pillanatig csendben marad.\n\nA hang ne legyen erőltetett vagy hangos; a lényeg az egyenletesség és a rezgés figyelése a mellkasban, a torokban és a fejben.",
+      mechanics: [
+        "Teljes, nyugodt orrbelégzés a hasba és a bordák közé",
+        "Megnyújtott, egyenletes kilégzés hanggal; a rekeszizom fokozatosan emelkedik",
+        "A hangzó (ó) és a zümmögés (m) rezgése a mellkasban és a fejben",
+        "Rövid csend a hang után, erőltetett levegővétel nélkül",
+      ],
+      cycle: "5-11 kör, utána csendes ülés.",
+    },
+    science: {
+      body: "Kalyani és munkatársai (2011, International Journal of Yoga) fMRI-vizsgálatában az Óm zengetése csökkentette a limbikus területek (amigdala) aktivitását egy kontroll hanghoz képest. Zümmögéskor az orrmelléküregekből kiáramló nitrogén-monoxid mennyisége többszörösére nő (Weitzberg és Lundberg, 2002). A hosszú kilégzés a szívritmus-változékonyságot növeli.\n\nAz udgíth pránájámára mint önálló gyakorlatra csak kis indiai vizsgálatok vannak.",
+      mechanisms: [
+        "Megnyújtott kilégzés: paraszimpatikus aktiváció",
+        "Zümmögés: fokozott orrüregi nitrogén-monoxid-kibocsátás",
+        "Hangadás mint figyelmi horgony, csökkenő rágódás",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Szorongás, nyugtalanság, esti lecsendesedés",
+      "Pránájáma-sor vagy meditáció bevezetése, lezárása",
+      "A hang és a légzés összekapcsolásának gyakorlása",
+    ],
+    contraindications: {
+      level: "alap",
+      risks: [],
+      items: [
+        "Gégegyulladás, hangszálbetegség esetén a hangot halkan vagy csak zümmögve add.",
+        "Ha a hosszú kilégzés légszomjat okoz, rövidítsd a hangot, és tarts közte természetes lélegzeteket.",
+        "Az Óm vallási jelentésű szótag; ha ez zavar, semleges hangzóval (például „á” vagy „mmm”) is végezhető.",
+      ],
+      safety: "A kilégzést soha ne nyújtsd a kényelmes határon túl; szédülés esetén térj vissza a természetes légzéshez.",
+    },
+    practice: {
+      posture: "Egyenes ülés a földön vagy széken.",
+      beginner: "5 kör, a hang a kilégzés hossza szerint.",
+      advanced: "11 kör vagy 5-10 perc folyamatosan, utána csendes meditáció.",
+      prerequisites: "Nincs.",
+    },
+    related: ["bhramari", "dirgha", "megnyujtott-kilegzes"],
+  },
+  {
+    slug: "bhudzsangini-mudra",
+    number: 22,
+    name: "Bhudzsanginí mudrá (kígyólégzés)",
+    original: { text: "भुजङ्गिनी मुद्रा bhujaṅginī mudrā", language: "szanszkrit" },
+    international: "Bhujangini Mudra · Serpent Breath",
+    synonyms: ["Bhujangini mudra", "Kígyólégzés", "Kobra légzés", "Serpent breath", "Levegő nyelése"],
+    school: "hatha",
+    lineage: "Klasszikus hatha-jóga (Ghéranda-szamhitá)",
+    effects: ["biomechanikai"],
+    difficulty: 3,
+    goals: ["legzesminta"],
+    states: [],
+    rhythm: {
+      ratio: "változó",
+      route: "szaj",
+      routeNote: "szájon át beszívott levegő, amelyet a gyakorló a nyelőcső felé „nyel”",
+      rate: "néhány ismétlés",
+      pattern: "Kissé nyitott szájjal, enyhén előretolt nyakkal lassan beszívott levegő, amelyet a gyakorló a torok mozdulatával a nyelőcsőbe és a gyomor felé irányít, majd böfögéssel vagy lassan kienged.",
+      pacer: false,
+    },
+    summary:
+      "A Ghéranda-szamhitá 25 mudrájának egyike: a gyakorló a száján át levegőt szív be, és a torok nyelő mozdulatával a nyelőcső, a gyomor felé irányítja, majd kiengedi. A szöveg az emésztés javítását tulajdonítja neki; a mai gyakorlatban ritka, tanár által tanított tisztító jellegű technika.",
+    history: {
+      period: "17. század (Ghéranda-szamhitá)",
+      figures: ["Ghéranda (a szöveg tanítója)", "Szvámí Szatjánanda Szaraszvatí"],
+      texts: [GS + " 3.92-93", APMB],
+      body: "A Ghéranda-szamhitá harmadik fejezete a mudrákat (pecséteket) sorolja fel. A bhudzsanginí mudrá leírása szerint a gyakorló kitárja a száját, és a torkán át levegőt szív be; a szöveg szerint ez legyőzi a has betegségeit, különösen az emésztési zavarokat. A neve a kígyó (bhudzsanga) levegőt nyelő mozdulatára utal.\n\nA modern hatha-jóga tanítók közül Szvámí Szatjánanda iskolája említi a tisztító gyakorlatok között.",
+    },
+    method: {
+      body: "A gyakorló egyenes gerinccel ül, a száját kissé kinyitja, a nyakát enyhén előretolja, mintha egy kígyó szívná a levegőt. Lassan levegőt szív be a száján, és a torok nyelő mozdulatával a levegőt a nyelőcső felé irányítja, nem a tüdőbe. Rövid megtartás után a levegőt böfögéssel vagy lassan kiengedi.\n\nAz enciklopédia a technikát ismerteti; tanár nélkül nem ajánlott, mert a lenyelt levegő kellemetlen puffadást okozhat.",
+      mechanics: [
+        "Kissé nyitott száj, előretolt nyak",
+        "A garat és a nyelőcső nyelő mozdulata (aerofágia)",
+        "A gyomor tágulása és a levegő kiengedése (eructatio)",
+      ],
+      cycle: "Néhány ismétlés, éhgyomorra.",
+    },
+    science: {
+      body: "A bhudzsanginí mudrára nincs kutatás. A levegő szándékos lenyelése (aerofágia) a gyomor tágulását okozza; az orvosi irodalom ezt inkább puffadás és gyomorpanaszok okaként ismeri. Az állítólagos emésztésjavító hatás nem igazolt.",
+      mechanisms: [
+        "A gyomor tágulása és a levegő visszaengedése",
+        "A garat- és a nyelőcsőizmok tudatos irányítása",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Hatha-jóga tisztító gyakorlatok megismerése, tanár vezetésével",
+      "A garat és a nyelés tudatos érzékelése",
+      "A Ghéranda-szamhitá hagyományának megismerése",
+    ],
+    contraindications: {
+      level: "fokozott",
+      risks: [],
+      items: [
+        "Gyomorfekély, reflux, rekeszsérv, puffadásra hajlam esetén kerülendő.",
+        "Várandósság alatt és hasi műtét után ne gyakorold.",
+        "Nyelési zavar, nyelőcsőbetegség esetén kerülendő.",
+        "Szívbetegség esetén a gyomor tágulása kellemetlen tüneteket okozhat.",
+      ],
+      safety: "Csak éhgyomorra és tanár útmutatásával; ha puffadás, fájdalom jelentkezik, ne folytasd.",
+    },
+    practice: {
+      posture: "Egyenes ülés.",
+      beginner: "Tanár nélkül nem ajánlott.",
+      advanced: "Néhány ismétlés a tisztító gyakorlatok részeként.",
+      prerequisites: "Jógatanár.",
+    },
+    related: ["kaki-mudra", "agniszara-krija", "szitali"],
+  },
+  {
+    slug: "bahja-pranajama",
+    number: 23,
+    name: "Báhja pránájáma (külső légzésvisszatartás zárakkal)",
+    original: { text: "बाह्य प्राणायाम bāhya prāṇāyāma", language: "szanszkrit" },
+    international: "Bahya Pranayama · External Breath Retention",
+    synonyms: ["Bahya pranayama", "Bahya kumbhaka", "Báhja kumbhaka", "Külső visszatartás", "External retention", "Tribandha légzés"],
+    school: "hatha",
+    lineage: "Patandzsali báhja vritti fogalmára épülő modern jógagyakorlat (Bábá Rámdév pránájáma-sora), a hatha-jóga zárjaival",
+    effects: ["co2", "biomechanikai"],
+    difficulty: 3,
+    goals: ["legzesminta", "fokusz"],
+    states: [],
+    rhythm: {
+      ratio: "4:0:6:8",
+      steps: [
+        { kind: "be", seconds: 4, label: "Mély belégzés" },
+        { kind: "ki", seconds: 6, label: "Teljes kilégzés" },
+        { kind: "kint", seconds: 8, label: "Külső tartás a három zárral" },
+      ],
+      route: "orr",
+      rate: "3-5 kör, köztük szabad légzés",
+      pattern: "Mély belégzés, majd teljes kilégzés, ezután üres tüdővel külső visszatartás, amely alatt a gyakorló sorban alkalmazza a torok-, a has- és a gátzárat. A tartás végén a zárakat fordított sorrendben oldja, és lassan belélegzik.",
+      pacer: false,
+    },
+    summary:
+      "Teljes kilégzés után üres tüdővel végzett légzésvisszatartás, amely alatt a gyakorló a három zárat (dzsálandhara, uddijána, múla bandha) alkalmazza, majd lassan felengedi őket. A modern indiai pránájáma-sorok része; a hasi szívó mozdulat miatt éhgyomorra és tanár mellett végzendő.",
+    history: {
+      period: "Patandzsali (kb. 2-4. század) fogalmi alapja; mai formájában 20-21. század",
+      figures: ["Patandzsali", "Szvátmárámá", "Bábá Rámdév"],
+      texts: [YS, HYP + " 3.55-76 (a zárak)", APMB],
+      body: "Patandzsali a légzésszabályozás három mozzanatát írja le: a kifelé (báhja), a befelé (ábhjantara) és a megállított (sztambha) légzést. A külső visszatartás a hatha-jógában báhja kumbhaka néven ismert, és a három zár (bandha) kíséri.\n\nA „báhja pránájáma” mint önálló gyakorlat Bábá Rámdév indiai pránájáma-sorából terjedt el, ahol a hét alapgyakorlat egyike.",
+    },
+    method: {
+      body: "A gyakorló egyenes gerinccel ül, mélyen belélegzik, majd teljesen kilélegzik. Üres tüdővel az állát a mellkasához közelíti (torokzár), a hasfalat befelé és felfelé húzza a bordák alá (haszár), és a medencefeneket enyhén megemeli (gátzár). Kényelmes ideig így marad, majd a zárakat a gátzártól kezdve oldja, a fejét felemeli, és lassan belélegzik. Néhány természetes lélegzet után ismétel.\n\nAz enciklopédia a technikát ismerteti; tanár nélkül, különösen a hasi zár miatt, nem ajánlott.",
+      mechanics: [
+        "Teljes kilégzés, majd üres tüdővel végzett tartás",
+        "Dzsálandhara bandha (torokzár), uddijána bandha (haszár), múla bandha (gátzár)",
+        "A hasi zár alatt negatív nyomás a mellkasban, a rekeszizom felemelkedése",
+        "A zárak fordított sorrendű oldása a belégzés előtt",
+      ],
+      cycle: "3-5 kör, köztük 2-3 természetes lélegzet.",
+    },
+    science: {
+      body: "A báhja pránájámára csak kis indiai vizsgálatok vannak. A külső légzésvisszatartás a vér szén-dioxid-szintjét emeli, oxigénszintjét csökkenti, és rövid ideig vérnyomás- és pulzusváltozással jár. Az uddijána bandha alatt a mellkasban és a hasban jelentős nyomásváltozás keletkezik.",
+      mechanisms: [
+        "Hiperkapnia és enyhe hipoxia: a szén-dioxid-tűrés edzése",
+        "Hasi és mellkasi nyomásváltozás a zárak során",
+        "Egyhegyű figyelem a tartás alatt",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Haladó pránájáma-gyakorlók, a zárak elsajátítása után",
+      "A légzésvisszatartás és a zárak tudatos tanulása tanár mellett",
+      "A légzési minta és a hasi izomzat tudatosítása",
+    ],
+    contraindications: {
+      level: "fokozott",
+      risks: ["visszatartas", "nyomas"],
+      items: [
+        "Magas vérnyomás, szívbetegség, zöldhályog esetén kerülendő.",
+        "Várandósság, menstruáció alatt és hasi műtét után ne gyakorold.",
+        "Gyomorfekély, rekeszsérv, gyulladásos bélbetegség esetén kerülendő.",
+        "Pánikbetegségben a légzésvisszatartás rohamot válthat ki.",
+      ],
+      safety: "Csak éhgyomorra, tanár mellett, rövid tartásokkal; a tartást soha ne nyújtsd a légszomj jelentkezésén túl.",
+    },
+    practice: {
+      posture: "Egyenes ülés a földön.",
+      beginner: "Tanár mellett 3 kör, rövid tartással.",
+      advanced: "5 kör, a tartás fokozatos, erőltetés nélküli megnyújtásával.",
+      prerequisites: "A zárak (bandhák) ismerete, jógatanár.",
+    },
+    related: ["maha-bandha", "agniszara-krija", "kevala-kumbhaka"],
   },
 ];

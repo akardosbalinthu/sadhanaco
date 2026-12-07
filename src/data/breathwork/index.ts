@@ -3,13 +3,14 @@ import { hatha } from "./hatha";
 import { kundalini } from "./kundalini";
 import { tibeti } from "./tibeti";
 import { taoista } from "./taoista";
+import { szufi } from "./szufi";
 import { klinikai } from "./klinikai";
 import { szomatikus } from "./szomatikus";
 import { katarzis } from "./katarzis";
 import { sport } from "./sport";
 
 /** A teljes gyűjtemény, sorszám szerint. */
-export const BREATHWORKS: Breathwork[] = [...hatha, ...kundalini, ...tibeti, ...taoista, ...klinikai, ...szomatikus, ...katarzis, ...sport].sort(
+export const BREATHWORKS: Breathwork[] = [...hatha, ...kundalini, ...tibeti, ...taoista, ...szufi, ...klinikai, ...szomatikus, ...katarzis, ...sport].sort(
   (a, b) => a.number - b.number,
 );
 

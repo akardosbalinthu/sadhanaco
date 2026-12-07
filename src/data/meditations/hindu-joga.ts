@@ -1,10 +1,10 @@
 import type { Meditation } from "@/types/meditation";
 
-/** E. Hindu, jógikus, védántikus és tantrikus hagyományok (38–53.). A szanszkrit nemzetközi átírása IAST. */
+/** E. Hindu, jógikus, védántikus és tantrikus hagyományok (46–61.). A szanszkrit nemzetközi átírása IAST. */
 export const hinduJoga: Meditation[] = [
   {
     slug: "dharana-dhyana-szamadhi",
-    number: 38,
+    number: 46,
     name: "Dháraná, dhjána, szamádhi (Patandzsali rádzsa-jógája)",
     original: { text: "Dhāraṇā · Dhyāna · Samādhi (saṃyama)", language: "szanszkrit" },
     international: "Concentration, Meditation, Absorption (Raja Yoga)",
@@ -62,7 +62,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "trataka",
-    number: 39,
+    number: 47,
     name: "Trátaka (fixált tekintetű koncentráció)",
     original: { text: "Trāṭaka", language: "szanszkrit" },
     international: "Trataka · Candle Gazing",
@@ -121,7 +121,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "japa",
-    number: 40,
+    number: 48,
     name: "Dzsapa meditáció (mantra-ismétlés)",
     original: { text: "Japa (vaikharī · upāṃśu · mānasika)", language: "szanszkrit" },
     international: "Japa Meditation · Mantra Repetition",
@@ -179,7 +179,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "ajapa-japa",
-    number: 41,
+    number: 49,
     name: "Adzsapa dzsapa (spontán légzés-mantra)",
     original: { text: "Ajapā japa (So'ham · Haṃsa)", language: "szanszkrit" },
     international: "Ajapa Japa",
@@ -237,7 +237,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "nadanuszandhana",
-    number: 42,
+    number: 50,
     name: "Nádánuszandhána (a belső hang hallgatása)",
     original: { text: "Nādānusandhāna · Anāhata nāda", language: "szanszkrit" },
     international: "Inner Sound Meditation · Nada Yoga",
@@ -295,7 +295,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "joga-nidra",
-    number: 43,
+    number: 51,
     name: "Jóga nidra (jógikus alvás)",
     original: { text: "Yoga nidrā", language: "szanszkrit" },
     international: "Yoga Nidra",
@@ -355,7 +355,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "antar-mouna",
-    number: 44,
+    number: 52,
     name: "Antar mauna (belső csend)",
     original: { text: "Antar mauna", language: "szanszkrit" },
     international: "Inner Silence",
@@ -413,7 +413,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "csakra-kundalini",
-    number: 45,
+    number: 53,
     name: "Csakra- és kundaliní-meditáció (laja-jóga)",
     original: { text: "Laya yoga · Cakra · Kuṇḍalinī", language: "szanszkrit" },
     international: "Chakra and Kundalini Meditation",
@@ -473,7 +473,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "atma-vicsara",
-    number: 46,
+    number: 54,
     name: "Átma vicsára (önkutatás)",
     original: { text: "Ātma vicāra", language: "szanszkrit" },
     international: "Self-Inquiry",
@@ -531,7 +531,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "en-vagyok",
-    number: 47,
+    number: 55,
     name: "Nisargadatta Maharádzs „Én vagyok” gyakorlata",
     original: { text: "Aham asmi · „Mī āhe” (marathi)", language: "szanszkrit · marathi" },
     international: "„I Am” Practice",
@@ -589,7 +589,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "neti-neti",
-    number: 48,
+    number: 56,
     name: "Néti-néti („sem ez, sem az”)",
     original: { text: "Neti neti", language: "szanszkrit" },
     international: "Neti Neti · Not This, Not That",
@@ -647,7 +647,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "vigyana-bhairava",
-    number: 49,
+    number: 57,
     name: "A Vigjána-bhairava-tantra 112 technikája (válogatott alaptípusok)",
     original: { text: "Vijñāna Bhairava Tantra", language: "szanszkrit" },
     international: "Vijnana Bhairava Tantra Techniques",
@@ -705,7 +705,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "sambhavi-mudra",
-    number: 50,
+    number: 58,
     name: "Sámbhaví mudrá (szemöldökközi tekintet)",
     original: { text: "Śāmbhavī mudrā", language: "szanszkrit" },
     international: "Shambhavi Mudra · Eyebrow Center Gazing",
@@ -763,7 +763,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "kirtan-kriya",
-    number: 51,
+    number: 59,
     name: "Kírtan krija (Sza-Ta-Na-Ma meditáció)",
     original: { text: "Kīrtan kriyā · Sa Ta Na Ma", language: "szanszkrit, gurmukhi hagyomány" },
     international: "Kirtan Kriya",
@@ -822,7 +822,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "krija-joga",
-    number: 52,
+    number: 60,
     name: "Krija-jóga (Láhiri Mahásaja és Jógánanda vonala)",
     original: { text: "Kriyā yoga", language: "szanszkrit" },
     international: "Kriya Yoga",
@@ -881,7 +881,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "nadi-shodhana",
-    number: 53,
+    number: 61,
     name: "Nádí sódhana, szúrja és csandra bhédana alapú meditatív légzésfigyelés",
     original: { text: "Nāḍī śodhana · Sūrya bhedana · Candra bhedana", language: "szanszkrit" },
     international: "Alternate Nostril Breathing",

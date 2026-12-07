@@ -1,10 +1,10 @@
 import type { Breathwork } from "@/types/breathwork";
 
-/** H. Sportélettani, teljesítményfokozó és szabadtüdős (freediving) légzéstechnikák (64–72.) */
+/** I. Sportélettani, teljesítményfokozó és szabadtüdős (freediving) légzéstechnikák (76–84.) */
 export const sport: Breathwork[] = [
   {
     slug: "oxygen-advantage",
-    number: 64,
+    number: 76,
     name: "Oxygen Advantage: BOLT-teszt és könnyű légzés",
     original: { text: "Oxygen Advantage · BOLT (Body Oxygen Level Test) · Light Breathing", language: "angol" },
     international: "Oxygen Advantage · BOLT · Light Breathing",
@@ -84,7 +84,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "setalo-visszatartas",
-    number: 65,
+    number: 77,
     name: "Sétáló légzésvisszatartás (szimulált magaslati edzés)",
     original: { text: "Breath-Hold Walking · Simulated Altitude Training", language: "angol" },
     international: "Breath-Hold Walking · Simulated Altitude Training · VHL",
@@ -163,7 +163,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "co2-tabla",
-    number: 66,
+    number: 78,
     name: "CO2-apnea-táblázat (szabadtüdős szén-dioxid-tűrés edzés)",
     original: { text: "CO2 Table · Static Apnea CO2 Tolerance Table", language: "angol" },
     international: "CO2 Apnea Table",
@@ -241,7 +241,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "o2-tabla",
-    number: 67,
+    number: 79,
     name: "O2-apnea-táblázat (szabadtüdős hipoxiatűrés edzés)",
     original: { text: "O2 Table · Static Apnea Hypoxia Table", language: "angol" },
     international: "O2 Apnea Table",
@@ -319,7 +319,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "taktikai-legzes",
-    number: 68,
+    number: 80,
     name: "Taktikai légzés (harci légzés)",
     original: { text: "Tactical Breathing · Combat Breathing · Autogenic Breathing", language: "angol" },
     international: "Tactical Breathing · Combat Breathing",
@@ -401,11 +401,11 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "legzesi-letrak",
-    number: 69,
+    number: 81,
     name: "Légzési létrák (kadencialégzés futáshoz)",
     original: { text: "Breathing Ladders · Rhythmic Breathing · Cadence Breathing", language: "angol" },
     international: "Rhythmic Breathing for Running · Breathing Ladders",
-    synonyms: ["Breathing ladders", "Cadence breathing", "Rhythmic breathing", "Ritmikus futólégzés", "3:2 légzés", "Lépésritmusos légzés", "Running on Air", "Locomotor-respiratory coupling"],
+    synonyms: ["Breathing ladders", "Cadence breathing", "Rhythmic breathing", "Ritmikus futólégzés", "3:2 légzés", "Lépésritmusos légzés", "Running on Air", "Budd Coates", "Locomotor-respiratory coupling"],
     school: "sport",
     lineage: "Futóedzés-módszertan (Budd Coates), a mozgás és a légzés összekapcsolódásának élettana",
     effects: ["biomechanikai"],
@@ -477,7 +477,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "tudopakolas",
-    number: 70,
+    number: 82,
     name: "Tüdőpakolás (glosszofaringeális insufflatio)",
     original: { text: "Lung Packing · Glossopharyngeal Insufflation (GI)", language: "angol" },
     international: "Lung Packing · Glossopharyngeal Insufflation",
@@ -557,7 +557,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "forditott-tudopakolas",
-    number: 71,
+    number: 83,
     name: "Fordított tüdőpakolás (glosszofaringeális exsufflatio)",
     original: { text: "Reverse Packing · Glossopharyngeal Exsufflation (GE)", language: "angol" },
     international: "Reverse Packing · Glossopharyngeal Exsufflation",
@@ -635,7 +635,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "imt",
-    number: 72,
+    number: 84,
     name: "IMT: ellenállásos belégzőizom-tréning",
     original: { text: "Inspiratory Muscle Training (IMT)", language: "angol" },
     international: "Inspiratory Muscle Training",

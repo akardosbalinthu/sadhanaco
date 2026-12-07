@@ -10,7 +10,7 @@ import { MEDITATION_BASICS } from "@/data/encyclopedia-basics";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: "A Világ Meditációs Enciklopédiája: 93 technika, 11 hagyomány · Kardos Bálint",
+  title: "A Világ Meditációs Enciklopédiája: 118 technika, 13 hagyomány · Kardos Bálint",
   description:
     "A théravádától a zenen, a tibeti és jógikus hagyományokon át a modern klinikai módszerekig: eredet, módszer, élettani hatások és biztonsági szempontok.",
   path: "/meditaciok",

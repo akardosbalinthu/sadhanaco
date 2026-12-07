@@ -1,10 +1,10 @@
 import type { Meditation } from "@/types/meditation";
 
-/** D. Bön, Tibet ősi szellemi hagyománya (34–37.) */
+/** D. Bön, Tibet ősi szellemi hagyománya (42–45.) */
 export const bon: Meditation[] = [
   {
     slug: "a-khrid",
-    number: 34,
+    number: 42,
     name: "A-khrid (A-tri)",
     original: { text: "a khrid (a-tri)", language: "tibeti (bön)" },
     international: "A-Tri Dzogchen",
@@ -62,7 +62,7 @@ export const bon: Meditation[] = [
   },
   {
     slug: "zhang-zhung-nyan-gyud",
-    number: 35,
+    number: 43,
     name: "Zhang Zhung Nyan Gyud (Szangszung szóbeli hagyomány)",
     original: { text: "zhang zhung snyan rgyud", language: "tibeti (bön)" },
     international: "Oral Transmission of Zhang Zhung",
@@ -122,7 +122,7 @@ export const bon: Meditation[] = [
   },
   {
     slug: "tsa-lung",
-    number: 36,
+    number: 44,
     name: "Tsa Lung (bön csatorna- és szélgyakorlatok)",
     original: { text: "rtsa rlung (tsa lung)", language: "tibeti (bön)" },
     international: "Tsa Lung · Channels and Winds",
@@ -182,7 +182,7 @@ export const bon: Meditation[] = [
   },
   {
     slug: "bon-thigle",
-    number: 37,
+    number: 45,
     name: "Bön menedék- és szív-csepp (thigle) meditáció",
     original: { text: "skyabs 'gro · snying gi thig le", language: "tibeti (bön)" },
     international: "Bön Refuge and Heart-Drop Meditation",

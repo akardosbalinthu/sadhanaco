@@ -4,6 +4,8 @@ import { mahajanaZen } from "./mahajana-zen";
 import { tibeti } from "./tibeti";
 import { bon } from "./bon";
 import { hinduJoga } from "./hindu-joga";
+import { dzsain } from "./dzsain";
+import { szikh } from "./szikh";
 import { osho } from "./osho";
 import { taoista } from "./taoista";
 import { szufi } from "./szufi";
@@ -18,6 +20,8 @@ export const MEDITATIONS: Meditation[] = [
   ...tibeti,
   ...bon,
   ...hinduJoga,
+  ...dzsain,
+  ...szikh,
   ...osho,
   ...taoista,
   ...szufi,

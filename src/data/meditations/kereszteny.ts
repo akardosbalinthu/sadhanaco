@@ -1,10 +1,10 @@
 import type { Meditation } from "@/types/meditation";
 
-/** I. Keresztény kontemplatív és hészükhaszta hagyomány (74–78.) */
+/** K. Keresztény kontemplatív és hészükhaszta hagyomány (89–95.) */
 export const kereszteny: Meditation[] = [
   {
     slug: "jezus-ima",
-    number: 74,
+    number: 89,
     name: "Jézus-ima (hészükhazmus)",
     original: { text: "Προσευχὴ τοῦ Ἰησοῦ · ἡσυχασμός (hészükhaszmosz)", language: "görög" },
     international: "Jesus Prayer · Hesychasm",
@@ -62,7 +62,7 @@ export const kereszteny: Meditation[] = [
   },
   {
     slug: "kozpontosito-ima",
-    number: 75,
+    number: 90,
     name: "Központosító ima (Centering Prayer)",
     original: { text: "Centering Prayer", language: "angol" },
     international: "Centering Prayer",
@@ -120,7 +120,7 @@ export const kereszteny: Meditation[] = [
   },
   {
     slug: "nemtudas-felhoje",
-    number: 76,
+    number: 91,
     name: "A nemtudás felhője kontempláció",
     original: { text: "The Cloud of Unknowing", language: "középangol" },
     international: "Cloud of Unknowing Contemplation",
@@ -178,7 +178,7 @@ export const kereszteny: Meditation[] = [
   },
   {
     slug: "lectio-divina",
-    number: 77,
+    number: 92,
     name: "Lectio divina (szent olvasás)",
     original: { text: "Lectio divina (lectio · meditatio · oratio · contemplatio)", language: "latin" },
     international: "Lectio Divina",
@@ -236,7 +236,7 @@ export const kereszteny: Meditation[] = [
   },
   {
     slug: "ignaci-szemlelodes",
-    number: 78,
+    number: 93,
     name: "Ignáci imaginatív szemlélődés és examen",
     original: { text: "Exercitia spiritualia · contemplatio · examen", language: "latin, spanyol" },
     international: "Ignatian Contemplation · Daily Examen",
@@ -291,5 +291,129 @@ export const kereszteny: Meditation[] = [
       prerequisites: "Nincs; a teljes lelkigyakorlathoz kísérő.",
     },
     related: ["lectio-divina", "jezus-ima", "rain"],
+  },
+  {
+    slug: "kereszteny-meditacio-john-main",
+    number: 94,
+    name: "Keresztény meditáció John Main szerint (Maranatha)",
+    original: { text: "Christian Meditation · Maranatha (arámi: מרנא תא)", language: "angol · arámi" },
+    international: "Christian Meditation (John Main, WCCM)",
+    tradition: "kereszteny",
+    lineage: "John Main bencés szerzetes és a Keresztény Meditáció Világközössége (WCCM, Laurence Freeman)",
+    categories: ["mantra", "kontemplativ"],
+    difficulty: 2,
+    requiresInitiation: false,
+    goals: ["stressz", "fokusz", "egzisztencialis"],
+    states: ["ragodo", "szetszort", "keresgelo"],
+    summary:
+      "Napi kétszer 20-30 perces csendes ülés, amelyben a gyakorló egyetlen imaszót, a „Maranatha” (arámi: Jöjj, Uram!) kifejezést ismétli négy egyenlő szótagban, figyelmesen és hűségesen, a gondolatok elengedésével. John Main bencés szerzetes a sivatagi atyák hagyományából elevenítette fel az 1970-es években.",
+    history: {
+      period: "1970-es évek, London és Montréal; a gyökerek a 4-5. századi sivatagi atyákig nyúlnak",
+      figures: ["John Main OSB (1926-1982)", "Laurence Freeman OSB (1951)", "Johannes Cassianus (kb. 360-435)", "Szvámi Szatjánanda (Main első tanítója Malajziában)"],
+      texts: [
+        "Johannes Cassianus: Collationes (Beszélgetések), 10. fejezet",
+        "J. Main: Word into Silence (1980)",
+        "J. Main: Moment of Christ (1984)",
+      ],
+      body: "John Main ír származású brit diplomataként Malajziában ismerkedett meg a mantra-meditációval egy hindu szerzetes tanítványaként. Később bencés szerzetes lett, és Cassianus 5. századi írásaiban fedezte fel, hogy a sivatagi atyák egyetlen rövid ima szüntelen ismétlését tanították. Ebből a felismerésből alakította ki a keresztény meditáció egyszerű gyakorlatát, és az 1970-es években Londonban, majd Montréalban kezdett meditációs csoportokat.\n\nHalála után tanítványa, Laurence Freeman 1991-ben megalapította a Keresztény Meditáció Világközösségét (WCCM), amelynek több mint száz országban vannak heti csoportjai, Magyarországon is.",
+    },
+    method: {
+      anchor: "Az imaszó: „Ma-ra-na-tha”, négy egyenlő hangsúlyú szótagban, belsőleg ismételve.",
+      body: "A gyakorló egyenes gerinccel, nyugodtan ül, behunyja a szemét, és belsőleg, csendben elkezdi ismételni az imaszót. A szótagok egyenletesek, a ritmus lassú, sokan a légzéshez kapcsolják, de ez nem kötelező. Main útmutatása szerint az ismétlés egyszerű és hűséges: a gyakorló a szót hallgatja, nem gondolkodik a jelentésén, és nem vár semmilyen élményt.\n\nA gyakorlat ajánlott ideje reggel és este 20-30 perc. A heti csoportok rövid tanítással, közös csenddel és rövid beszélgetéssel telnek.",
+      handling:
+        "Main szerint a gondolatok, képek, sőt a jámbor gondolatok is elengedendők: a gyakorló minden elkalandozás után egyszerűen visszatér az imaszóhoz. A szegénység lelkületét hangsúlyozza: a csendben semmit nem kell elérni.",
+    },
+    science: {
+      body: "A John Main-féle keresztény meditációról csak kis mintás vizsgálatok készültek (például iskolai programokban és idősotthonokban), ezért a bizonyíték előzetes. A mantra-alapú meditációk metaanalízisei (Lynch és mtsai, 2018) a stressz és a szorongás csökkenését mutatják, a vizsgálatok minősége vegyes.",
+      mechanisms: [
+        "Egyetlen szó ismétlése: a kalandozó gondolatok csökkenése",
+        "Lassú, egyenletes ritmus: a légzés lassulása",
+        "Rendszeres napi csend és közösségi keret",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Keresztény hitben élőknek, akik szótlan, csendes imát keresnek",
+      "Napi rendszeres meditációs gyakorlat kialakítása",
+      "Stressz, szétszórtság",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Vallási kényszerbetegségben az ismétlés kényszeres rituálévá válhat.",
+        "Súlyos depresszióban a csendes ülés önmagában nem kezelés.",
+        "Pszichotikus zavar vagy disszociáció esetén hosszabb csendes elvonulás csak orvosi egyeztetéssel.",
+      ],
+      safety: "A gyakorlat egyszerű; a heti csoport és a lelki kísérés segít a rendszerességben.",
+    },
+    practice: {
+      posture: "Egyenes ülés széken, párnán vagy imazsámolyon.",
+      duration: "Reggel és este 20-30 perc.",
+      equipment: "Nem szükséges.",
+      prerequisites: "Nincs.",
+    },
+    related: ["kozpontosito-ima", "jezus-ima", "nemtudas-felhoje"],
+  },
+  {
+    slug: "taize-enek",
+    number: 95,
+    name: "Taizé-ének és csendes ima",
+    original: { text: "Prière de Taizé · chants de Taizé", language: "francia" },
+    international: "Taizé Prayer · Taizé Chant",
+    tradition: "kereszteny",
+    lineage: "A taizéi ökumenikus szerzetesközösség (Roger testvér, 1940)",
+    categories: ["mantra", "kontemplativ"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["stressz", "erzelmi", "egzisztencialis"],
+    states: ["ragodo", "tulporgott", "kimerult"],
+    summary:
+      "Rövid, sokszor ismételt, egyszerű dallamú énekek, amelyeket a közösség addig énekel, amíg a szöveg „magától” imádkozik, majd hosszabb közös csend követ. A franciaországi Taizé ökumenikus szerzetesközösségének imamódja; ma világszerte, Magyarországon is sok templomban gyakorolják.",
+    history: {
+      period: "1940-ben alapított közösség; az énekek az 1970-es évektől",
+      figures: ["Roger testvér (Roger Schutz, 1915-2005)", "Jacques Berthier (zeneszerző, 1923-1994)", "Joseph Gelineau SJ (1920-2008)"],
+      texts: [
+        "Chants de Taizé (énekgyűjtemény, számos nyelven, magyarul is)",
+        "Roger testvér: Taizéi regula (1952)",
+      ],
+      body: "Roger testvér a második világháború idején telepedett le a burgundiai Taizé faluban, ahol menekülteket bújtatott, majd ökumenikus szerzetesközösséget alapított protestáns és katolikus testvérekből. Az 1970-es évektől egyre több fiatal érkezett, és a sokféle nyelvű zarándokok közös imájához egyszerű, ismétlődő énekekre volt szükség.\n\nJacques Berthier zeneszerző Joseph Gelineau jezsuitával együtt alkotta meg a rövid, kánonszerű vagy ismétlődő énekek repertoárját, latin és sok más nyelvű szövegekkel. Az énekek a sivatagi atyák rövid imáinak és a régi egyházi litániáknak a hagyományát folytatják.",
+    },
+    method: {
+      anchor: "Egy rövid bibliai vagy liturgikus mondat, egyszerű dallamon, sokszor ismételve; majd a közös csend.",
+      body: "Egy taizéi imaóra énekekkel kezdődik, amelyek mindegyike egy-két mondatból áll (például „Ubi caritas”, „Bleibet hier”, „Confitemini Domino”), és több percig ismétlődik. Ezt zsoltár, rövid bibliai olvasmány követi, majd 5-10 perces közös csend, végül könyörgések és újabb énekek. A félhomályos, gyertyákkal, ikonokkal díszített tér és a földön ülés a nyugodt hangulat része.\n\nAz ismétlés célja, hogy a szöveg belsővé váljon: az ima után is „tovább szól” a gyakorlóban, a hétköznapokban.",
+      handling:
+        "Az elkalandozó gondolatokat az ének ritmusa és a közösség hangja szelíden visszahozza. A csendben a gyakorló belsőleg tovább ismételheti az utolsó énekszöveget.",
+    },
+    science: {
+      body: "A taizéi imára nincs célzott kutatás. A közös éneklés vizsgálataiban (Vickhoff és mtsai, 2013) az énekesek légzése és szívritmusa összehangolódott, a lassú, ismétlődő dallamok a szívritmus-változékonyságot növelték. A közösségi éneklés a társas kötődést és a jóllétet is erősíti.",
+      mechanisms: [
+        "Hosszú, éneklő kilégzés: paraszimpatikus aktiváció",
+        "A szívritmus összehangolódása közös éneklés során",
+        "Ismétlődő szöveg: a figyelem megnyugvása",
+        "Közösségi összetartozás",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Csendes, közösségi imát keresőknek, felekezettől függetlenül",
+      "Akiknek a hosszú néma ülés nehéz, és az ének segít elcsendesedni",
+      "Stressz, magány, a közösség iránti vágy",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Gégebetegség, hangszálpanasz esetén énekelj halkan, vagy csak hallgasd az éneket.",
+        "Ha a vallási tartalom fájdalmas emlékeket idéz, a gyakorlás nem kötelező; elég a csendben jelen lenni.",
+        "A hosszú földön ülésnél válassz széket, ha ízületi panaszod van.",
+      ],
+      safety: "Biztonságos közösségi gyakorlat; a csend részét a saját tempódban töltheted.",
+    },
+    practice: {
+      posture: "Ülés a földön, imazsámolyon vagy széken.",
+      duration: "Egy imaóra 45-60 perc, benne 5-10 perc csend.",
+      equipment: "Énekfüzet.",
+      prerequisites: "Nincs.",
+    },
+    related: ["lectio-divina", "kereszteny-meditacio-john-main", "jezus-ima"],
   },
 ];

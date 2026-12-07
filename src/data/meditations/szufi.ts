@@ -1,10 +1,10 @@
 import type { Meditation } from "@/types/meditation";
 
-/** H. Szúfi (iszlám misztika) hagyomány (71–73.) */
+/** J. Szúfi (iszlám misztika) hagyomány (84–88.) */
 export const szufi: Meditation[] = [
   {
     slug: "zikr",
-    number: 71,
+    number: 84,
     name: "Dzikr (Istenre való emlékezés)",
     original: { text: "ذِكْر dhikr (dzsalí · khafí)", language: "arab" },
     international: "Dhikr · Remembrance of God",
@@ -63,7 +63,7 @@ export const szufi: Meditation[] = [
   },
   {
     slug: "muraqaba",
-    number: 72,
+    number: 85,
     name: "Murákaba (szúfi éber őrködés)",
     original: { text: "مُرَاقَبَة murāqaba", language: "arab" },
     international: "Muraqaba · Sufi Contemplation",
@@ -121,7 +121,7 @@ export const szufi: Meditation[] = [
   },
   {
     slug: "sama",
-    number: 73,
+    number: 86,
     name: "Szamá (szúfi kerengés, mevlevi hagyomány)",
     original: { text: "سَمَاع samāʿ · sema (török)", language: "arab · török" },
     international: "Sema · Whirling Meditation",
@@ -178,5 +178,129 @@ export const szufi: Meditation[] = [
       prerequisites: "A mevlevi rend képzése, tanító.",
     },
     related: ["zikr", "osho-nataraj", "kinhin"],
+  },
+  {
+    slug: "tafakkur",
+    number: 87,
+    name: "Tafakkur (elmélkedés a teremtésről)",
+    original: { text: "تفكّر tafakkur", language: "arab" },
+    international: "Tafakkur · Contemplation",
+    tradition: "szufi",
+    lineage: "Iszlám szemlélődő hagyomány, a Korán és al-Gazálí nyomán; a szúfi rendekben",
+    categories: ["kontemplativ"],
+    difficulty: 2,
+    requiresInitiation: false,
+    goals: ["egzisztencialis", "onkutatas", "erzelmi"],
+    states: ["keresgelo", "ragodo", "kimerult"],
+    summary:
+      "Elmélyült, szemlélődő gondolkodás a teremtett világ jelein (a természeten, az égbolton, a saját életünkön és testünkön), amely a hálához és Isten emlékezetéhez vezet. A Korán sokszor felszólít rá; al-Gazálí külön könyvet szentelt neki.",
+    history: {
+      period: "7. századtól (Korán); rendszerező kifejtése a 11-12. századból",
+      figures: ["Haszan al-Baszrí (642-728)", "Abú Hámid al-Gazálí (1058-1111)", "Ibn Kajjim al-Dzsauzijja (1292-1350)"],
+      texts: [
+        "Korán 3:190-191 („akik Istenre emlékeznek állva, ülve és fekve, és elmélkednek az egek és a föld teremtésén”)",
+        "Al-Gazálí: Ihjá ulúm ad-dín, 39. könyv (Kitáb at-tafakkur, Az elmélkedés könyve)",
+        "Ibn Kajjim: Miftáh dár asz-szaáda",
+      ],
+      body: "A Korán gyakran hívja fel olvasóit, hogy „gondolkodjanak el” (jatafakkarún) a természet jelein, és Haszan al-Baszrínak tulajdonítják a mondást, hogy egy óra elmélkedés többet ér egy éjszakai imánál. Al-Gazálí a Vallástudományok felélesztése című nagy művében részletesen leírja, mi az elmélkedés tárgya, és hogyan vezet az ismerettől az érzésen át a cselekvésig.\n\nA tafakkur a szúfi rendekben a dzikr mellett a belső munka egyik alapja, és a hétköznapi hívő számára is ajánlott gyakorlat.",
+    },
+    method: {
+      anchor: "A teremtés egy jele: egy fa, az éjszakai égbolt, a víz körforgása, a saját lélegzet vagy szívverés.",
+      body: "A gyakorló csendes helyen, gyakran a szabadban, egy jelenséget választ, és lassan, minden részletében megfigyeli és végiggondolja: hogyan keletkezett, mitől függ, mire szolgál, mi tartja fenn. Al-Gazálí szerint a szemlélődés két ismeretet kapcsol össze, és ezekből egy harmadik, új belátás születik, amely érzést (hálát, alázatot, szeretetet) és végül cselekvést szül.\n\nA tafakkur tárgya lehet a saját élet is: a kapott javak, a hibák és az idő múlása. A gyakorlás nincs időhöz kötve, a napi ima előtt vagy után is végezhető.",
+      handling:
+        "A szétszórt gondolatokat a gyakorló a választott jelhez vezeti vissza. Al-Gazálí figyelmeztet, hogy Isten lényegén nem lehet elmélkedni, csak a teremtésén; ez a határ a túlzott spekulációt is kizárja.",
+    },
+    science: {
+      body: "A tafakkurra nincs célzott kutatás. Rokon jelenségei, a csodálat (awe) és a természetben töltött szemlélődés vizsgálatai (Keltner és munkatársai) a kisebb, kevésbé önközpontú én-élményt, a nagylelkűség és a jóllét növekedését írták le. A hála gyakorlásának kutatásai mérsékelt jóllét-növekedést mutatnak.",
+      mechanisms: [
+        "Csodálat (awe): csökkenő önközpontú gondolkodás",
+        "Hála és értelemkeresés",
+        "A természet megfigyelése: a figyelem pihenése",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Értelemkeresés, egzisztenciális kérdések",
+      "Hála és csodálat gyakorlása",
+      "Természetben végzett, szemlélődő gyakorlat keresőknek",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Súlyos depresszióban a saját hibákon való elmélkedés önvádlóvá válhat; a hangsúly a hálán legyen.",
+        "Vallási kényszerbetegségben a vallási tartalmú elmélkedés szorongást erősíthet.",
+        "A gyakorlat vallási keretből ered; kívülállóként a hagyomány iránti tisztelettel közelíts hozzá.",
+      ],
+      safety: "Biztonságos, szelíd gyakorlat; a szabadban az időjárásra és a helyre figyelj.",
+    },
+    practice: {
+      posture: "Ülés, séta, a szabadban is.",
+      duration: "10-30 perc.",
+      equipment: "Nem szükséges.",
+      prerequisites: "Nincs.",
+    },
+    related: ["muraqaba", "zikr", "erdofurdo"],
+  },
+  {
+    slug: "lataif",
+    number: 88,
+    name: "Latá'if (a finom központok meditációja, naksbandi)",
+    original: { text: "لطائف laṭāʾif", language: "arab" },
+    international: "Lataif · Subtle Centers (Naqshbandi)",
+    tradition: "szufi",
+    lineage: "Naksbandi rend, különösen a mudzsaddidi ág (Ahmad Szirhindí)",
+    categories: ["mantra", "szomatikus"],
+    difficulty: 4,
+    requiresInitiation: true,
+    goals: ["egzisztencialis", "onkutatas", "fokusz"],
+    states: ["keresgelo"],
+    summary:
+      "A naksbandi szúfi rend gyakorlata, amelyben a gyakorló a csendes dzikrt (Isten nevének belső ismétlését) sorban a mellkas egy-egy finom központjába (latífa) irányítja: a szívbe, a lélekbe, a titokba, a rejtettbe és a legrejtettebbe. A sejk vezetésével, lépésről lépésre nyitott út.",
+    history: {
+      period: "14. századtól (Baháuddín Naksband); a mai rendszer a 16-17. századból",
+      figures: ["Baháuddín Naksband (1318-1389)", "Ahmad Szirhindí (1564-1624)", "Sáh Valíullah Dihlaví (1703-1762)"],
+      texts: [
+        "Ahmad Szirhindí: Maktúbát (Levelek)",
+        "Sáh Valíullah: Altáf al-Kuds",
+        "Nadzsmuddín Kubrá: Fawá'ih al-dzsamál (a finom központok korai, kubravi leírása, 12-13. század)",
+      ],
+      body: "A szúfi pszichológia a lélek több finom rétegét különbözteti meg, amelyeket a test egy-egy pontjához társít. A kubravi rend már a 13. században írt a fényekről és a finom központokról; a naksbandi rendben Ahmad Szirhindí, a „második évezred megújítója” (mudzsaddid) dolgozta ki azt a rendszert, amelyben a dzikr sorban halad végig az öt (más felosztásban hét) latífán.\n\nA naksbandi rend jellegzetessége a csendes, szívben végzett dzikr (dzikr khafí), szemben a hangos, közösségi dzikrrel. A gyakorlatot a sejk adja át, és ő ellenőrzi a tanítvány haladását.",
+    },
+    method: {
+      anchor: "Isten neve („Alláh”), belsőleg ismételve és egy-egy finom központba irányítva.",
+      body: "A hagyományos naksbandi felosztás öt finom központot ír le a mellkasban: a szív (kalb) a bal mell alatt, a lélek (rúh) a jobb mell alatt, a titok (szirr) a bal mell fölött, a rejtett (khafí) a jobb mell fölött, a legrejtettebb (akhfá) a mellkas közepén. A gyakorló egyszerre egy központtal dolgozik, akár hónapokig, és csendben, a nyelvet a szájpadlásnak támasztva ismétli a Nevet, a figyelmét a központra irányítva.\n\nA rendszerben a központok nyitását a sejk engedélyezi; további lépések a lélek (nafsz) és a négy elem (kalab) központjai. A latá'if gyakorlata a rend egyéb elemeivel (a tanítóval való szívbeli kapcsolat, rábita; a lélegzet tudatossága, hús dar dam) együtt értelmezhető.",
+      handling:
+        "Az elkalandozó gondolatok a naksbandi felfogás szerint a szív „rozsdája”; a gyakorló nem küzd velük, hanem visszatér a Névhez és a központhoz. A szokatlan élményeket (fények, érzetek) a sejkkel beszéli meg.",
+    },
+    science: {
+      body: "A latá'if gyakorlatára nincs célzott kutatás. A csendes dzikr és a szúfi meditáció élettani vizsgálatai kis mintásak (EEG, szívritmus), eltérő módszerekkel. A testhez kötött figyelem az interocepció kutatásaival rokon.",
+      mechanisms: [
+        "Csendes mantraismétlés: a kalandozó gondolatok csökkenése",
+        "A figyelem testi pontokhoz kötése (interocepció)",
+        "Tanító-tanítvány kapcsolat: értelmező és megtartó keret",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "A naksbandi rend tagjainak, sejk vezetésével",
+      "A szúfi pszichológia és a szívbeli dzikr hagyományának megismerése",
+      "Hosszú távú, elköteleződést igénylő szellemi út",
+    ],
+    contraindications: {
+      level: "fokozott",
+      items: [
+        "Pszichotikus zavar, súlyos disszociáció esetén kerülendő; a szokatlan érzetek destabilizálhatnak.",
+        "Szívritmuszavar vagy szívpanasz esetén a szívtájékra irányuló figyelem szorongást kelthet; orvossal egyeztess.",
+        "Tanító nélküli, önálló gyakorlás nem ajánlott: a hagyomány átadáshoz köti.",
+      ],
+      safety: "A gyakorlatot a rend sejkje adja át és kíséri; az enciklopédia csak ismerteti, gyakorlási útmutatót nem ad.",
+    },
+    practice: {
+      posture: "Ülés térdelve vagy keresztbe tett lábbal, csukott szemmel.",
+      duration: "A sejk útmutatása szerint, rendszerint napi 15-60 perc.",
+      equipment: "Nem szükséges.",
+      prerequisites: "Beavatás (bajat) a naksbandi rendbe.",
+    },
+    related: ["zikr", "muraqaba", "tafakkur"],
   },
 ];

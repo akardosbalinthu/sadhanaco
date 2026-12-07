@@ -4,13 +4,15 @@
  * történetét, élettani hátterét és biztonsági kereteit írja le, lépésről lépésre vezetett gyakorlást nem ad.
  */
 
-/** Hagyományvonal (a szűrő és az áttekintő fő csoportjai, A–K). */
+/** Hagyományvonal (a szűrő és az áttekintő fő csoportjai, A–M). */
 export type TraditionId =
   | "theravada"
   | "mahajana-zen"
   | "tibeti"
   | "bon"
   | "hindu-joga"
+  | "dzsain"
+  | "szikh"
   | "osho"
   | "taoista"
   | "szufi"
@@ -66,7 +68,7 @@ export type MeditationPhase = {
 export type Meditation = {
   /** URL-azonosító, ékezet nélkül. */
   slug: string;
-  /** Sorszám a gyűjteményben (1–93). */
+  /** Sorszám a gyűjteményben (1–118). */
   number: number;
   /** Magyar név (tudományos magyar átírással). */
   name: string;

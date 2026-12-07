@@ -1,10 +1,10 @@
 import type { Meditation } from "@/types/meditation";
 
-/** G. Taoista és kínai kontemplatív hagyományok (65–70.). A kínai nemzetközi átírása pinjin. */
+/** I. Taoista és kínai kontemplatív hagyományok (76–83.). A kínai nemzetközi átírása pinjin. */
 export const taoista: Meditation[] = [
   {
     slug: "zuowang",
-    number: 65,
+    number: 76,
     name: "Zuowang („ülés és felejtés”)",
     original: { text: "坐忘 zuòwàng", language: "kínai" },
     international: "Sitting and Forgetting",
@@ -62,7 +62,7 @@ export const taoista: Meditation[] = [
   },
   {
     slug: "belso-mosoly",
-    number: 66,
+    number: 77,
     name: "Belső Mosoly",
     original: { text: "內笑 nèixiào", language: "kínai" },
     international: "Inner Smile",
@@ -120,7 +120,7 @@ export const taoista: Meditation[] = [
   },
   {
     slug: "mikrokozmikus-palya",
-    number: 67,
+    number: 78,
     name: "Mikrokozmikus Pálya",
     original: { text: "小周天 xiǎo zhōutiān", language: "kínai" },
     international: "Microcosmic Orbit",
@@ -178,7 +178,7 @@ export const taoista: Meditation[] = [
   },
   {
     slug: "zhan-zhuang",
-    number: 68,
+    number: 79,
     name: "Zhan Zhuang („állás, mint egy fa”)",
     original: { text: "站樁 zhàn zhuāng", language: "kínai" },
     international: "Standing Like a Tree · Standing Post",
@@ -237,7 +237,7 @@ export const taoista: Meditation[] = [
   },
   {
     slug: "neidan",
-    number: 69,
+    number: 80,
     name: "Neidan (belső alkímia, alapozó csendmeditáció)",
     original: { text: "內丹 nèidān", language: "kínai" },
     international: "Neidan · Internal Alchemy",
@@ -295,7 +295,7 @@ export const taoista: Meditation[] = [
   },
   {
     slug: "hat-gyogyito-hang",
-    number: 70,
+    number: 81,
     name: "Hat Gyógyító Hang (Liu Zi Jue)",
     original: { text: "六字訣 liù zì jué", language: "kínai" },
     international: "Six Healing Sounds",
@@ -350,5 +350,131 @@ export const taoista: Meditation[] = [
       prerequisites: "Nincs.",
     },
     related: ["belso-mosoly", "osho-nadabrahma", "tsa-lung", "koherens-legzes"],
+  },
+  {
+    slug: "tajcsi",
+    number: 82,
+    name: "Tajcsi (taiji quan) mint mozgó meditáció",
+    original: { text: "太極拳 tàijí quán", language: "kínai" },
+    international: "Tai Chi · Taiji Quan",
+    tradition: "taoista",
+    lineage: "Belső harcművészet: Csen, Jang, Vu, Szun stílus; az egyszerűsített 24 formás pekingi változat (1956)",
+    categories: ["szomatikus", "fokuszalt"],
+    difficulty: 2,
+    requiresInitiation: false,
+    goals: ["testtudat", "stressz", "fokusz", "feszultsegoldas"],
+    states: ["tulporgott", "szetszort", "befagyott", "kimerult"],
+    summary:
+      "Lassú, folyamatos, egymásba áramló mozdulatsor (forma), amelyet ellazult testtel, mély légzéssel és a test közepére (dantien) irányuló figyelemmel végeznek. Eredetileg belső harcművészet, ma világszerte az egyik legelterjedtebb mozgó meditáció, az egyensúly és az idősek egészségének kutatott eszköze.",
+    history: {
+      period: "17. századi Csen falu; a Jang stílus a 19. századtól, az egyszerűsített forma 1956-tól",
+      figures: ["Csen Vang-ting (1580-1660 körül)", "Jang Lu-csan (1799-1872)", "Jang Cseng-fu (1883-1936)", "Cseng Man-csing (1902-1975)"],
+      texts: [
+        "Tajcsi klasszikusok (Taiji quan jing, Vang Cung-jüe-nek tulajdonított szövegek)",
+        "Jang Cseng-fu: A tajcsi gyakorlásának tíz alapelve",
+        "Wang és mtsai: A randomized trial of tai chi for fibromyalgia (New England Journal of Medicine, 2010)",
+      ],
+      body: "A tajcsi a hagyomány szerint a Henan tartománybeli Csen családban alakult ki, a harcművészet, a kínai orvoslás és a taoista jin-jang elmélet ötvözeteként. Jang Lu-csan tanította elsőként a családon kívül, Pekingben, és unokája, Jang Cseng-fu tette a lassú, széles mozdulatú Jang stílust a legelterjedtebbé.\n\nA kínai kormány 1956-ban egy egyszerűsített, 24 mozdulatos formát állított össze népegészségügyi célra. A 20. század második felétől nyugaton is elterjedt, és ma a legtöbbet kutatott mozgásos meditációs gyakorlat.",
+    },
+    method: {
+      anchor: "A lassú, folyamatos mozgás érzete, a súlypont áthelyeződése, a légzés és a test közepe (dantien).",
+      body: "A gyakorló enyhén hajlított térddel, egyenes gerinccel, ellazult vállal áll, és a forma mozdulatait lassan, megszakítás nélkül, egyenletes ütemben végzi. A súly folyamatosan, tudatosan helyeződik át egyik lábról a másikra, a mozgást a csípő és a derék vezeti, a karok követik. A légzés természetes, mély, orrlégzés, a haladóbb gyakorlásban a mozdulatokhoz igazodik.\n\nA Jang Cseng-fu-féle tíz alapelv (például „a fej teteje mintha egy szálon függene”, „süllyeszd a vállat, ejtsd a könyököt”, „egység a belső és a külső között”) a gyakorlás figyelmi kereteit adja. A formát ma sokan csoportban, reggelente, a szabadban gyakorolják.",
+      handling:
+        "A forma tanulása kezdetben sok figyelmet köt le a mozdulatok sorrendjére; a meditatív minőség a forma begyakorlása után erősödik. Ha a figyelem elkalandozik, a talp és a súlyáthelyezés érzete hozza vissza.",
+    },
+    science: {
+      body: "A tajcsi a mozgásos meditációk közül a legjobban kutatott. Metaanalízisek szerint idősekben csökkenti az elesések gyakoriságát és javítja az egyensúlyt (Sherrington és mtsai, Cochrane-áttekintés, 2019, a tajcsit is vizsgálva). Randomizált vizsgálatokban kedvező hatású volt fibromyalgiában (Wang és mtsai, 2010 és 2018), térdízületi kopásban, és mérsékelten a vérnyomásra, a szorongásra és a depresszióra.\n\nA hatás a lassú, terhelt mozgás, a figyelem és a légzés együtteséből fakad; a stílusok és formák közti különbség kevéssé vizsgált.",
+      mechanisms: [
+        "Egyensúly és alsó végtagi erő fejlesztése: kevesebb elesés",
+        "Lassú, mély légzés: paraszimpatikus aktiváció",
+        "Propriocepció és testtudat a mozgás figyelésével",
+        "Csoportos gyakorlás: társas támogatás",
+      ],
+      evidence: "eros",
+    },
+    indications: [
+      "Idősek egyensúlyának javítása, az elesések megelőzése",
+      "Krónikus fájdalom (fibromyalgia, térdízületi kopás) kiegészítő kezelése",
+      "Stressz, szorongás; akiknek a mozgásban könnyebb meditálni",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Súlyos térd- vagy csípőpanasz esetén kisebb térdhajlítással, magasabb állásban gyakorolj.",
+        "Szédülékenység, egyensúlyzavar esetén eleinte szék vagy fal közelében, oktatóval.",
+        "Friss műtét, sérülés után orvosi egyeztetés szükséges.",
+      ],
+      safety: "A forma tanulásához oktató ajánlott; a térd ne csússzon a lábujjak elé, és ne fordulj el a térdeddel.",
+    },
+    practice: {
+      posture: "Állás és lassú lépések; ülő változat is létezik.",
+      duration: "A rövid forma 5-10 perc, egy alkalom 30-60 perc.",
+      equipment: "Kényelmes ruha, lapos talpú cipő.",
+      prerequisites: "Tanfolyam vagy oktató a forma elsajátításához.",
+    },
+    related: ["zhan-zhuang", "baduanjin", "kinhin"],
+  },
+  {
+    slug: "baduanjin",
+    number: 83,
+    name: "Csikung: Nyolc brokát (Baduanjin)",
+    original: { text: "八段錦 bāduànjǐn", language: "kínai" },
+    international: "Qigong · Eight Pieces of Brocade (Baduanjin)",
+    tradition: "taoista",
+    lineage: "Taoista egészségmegőrző csikung (jangseng); a Kínai Egészségügyi Csikung Szövetség szabványa (2003)",
+    categories: ["szomatikus", "fokuszalt"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["testtudat", "stressz", "feszultsegoldas"],
+    states: ["kimerult", "befagyott", "tulporgott", "szetszort"],
+    summary:
+      "Nyolc egyszerű, lassú, ismétlődő mozdulatból álló csikung-sor, amely a nyújtást, a légzést és a figyelmet kapcsolja össze. Legalább ezeréves, a csikung legismertebb és legtöbbet kutatott formája; állva és ülve is végezhető.",
+    history: {
+      period: "Legkésőbb a 12. század (Szung-kor); a mai szabványos forma 2003-ból",
+      figures: ["Jüe Fej (1103-1142, a hagyomány szerinti szerző)", "Csung-li Csüan (a taoista legenda szerinti forrás)", "Kínai Egészségügyi Csikung Szövetség"],
+      texts: [
+        "Hung Maj: Ji Csien Cse (12. század, a nyolc brokát első ismert említése)",
+        "Health Qigong Baduanjin (a szabványosított forma kézikönyve, 2003)",
+        "Zou és mtsai: Effect of Baduanjin exercise on physical and mental health: a systematic review and meta-analysis (2018)",
+      ],
+      body: "A nyolc brokát nevét a gyakorlatsor szépségéről kapta: a brokát értékes, sokszínű selyemszövet. Az első írásos említés a 12. századból való; a hagyomány a gyakorlatsort Jüe Fej hadvezérnek tulajdonítja, aki katonái egészségének megőrzésére tanította volna.\n\nA kínai egészségmegőrző hagyomány (jangseng) része, a mozgás, a légzés és a figyelem összehangolásával. 2003-ban a Kínai Egészségügyi Csikung Szövetség szabványosította; ma a kínai kórházi rehabilitációban is használják.",
+    },
+    method: {
+      anchor: "A lassú mozdulatok, a nyújtás érzete és a velük összehangolt, nyugodt légzés.",
+      body: "A sor nyolc mozdulatból áll, mindegyiket többször ismétlik: az égbolt megtartása két kézzel; az íj kifeszítése; egy kéz felemelése (a lép és a gyomor szabályozása); hátratekintés; a fej és a farok lengetése; a lábujjak megérintése (a vesék erősítése); ökölbe szorított kéz előretolása tágra nyílt szemmel; végül sarokemelés és leengedés. A mozdulatok lassúak, kerekek, a nyújtás csúcsán rövid megpihenéssel.\n\nA légzés természetes, orron át; a hagyomány szerint emelkedésnél és nyitásnál belégzés, süllyedésnél és zárásnál kilégzés kíséri. A gyakorlás előtt és után rövid álló csend (vu-csi testtartás) van.",
+      handling:
+        "A figyelem a mozdulat és a légzés érzetén marad; ha elkalandozik, a következő nyújtás visszahozza. A hagyomány a feszítés helyett a laza, „puha” erőt hangsúlyozza.",
+    },
+    science: {
+      body: "A Baduanjint több tucat randomizált vizsgálat elemezte, főként Kínában. Metaanalízisek (Zou és mtsai, 2018) az életminőség, az alvás, az egyensúly és a hangulat javulását mutatták idősekben és krónikus betegségekben (például szívelégtelenség, krónikus obstruktív tüdőbetegség, térdízületi kopás); a vizsgálatok minősége vegyes, sok a kis minta.\n\nA csikung és a tajcsi együttes metaanalízisei (Jahnke és mtsai, 2010) a csontsűrűség, a szív- és érrendszeri kockázati tényezők és az önhatékonyság javulását is leírták.",
+      mechanisms: [
+        "Lassú nyújtás és mozgás: izomlazítás, ízületi mozgékonyság",
+        "A mozgással összehangolt légzés: paraszimpatikus aktiváció",
+        "Egyensúly és propriocepció fejlesztése",
+        "Enyhe aerob terhelés",
+      ],
+      evidence: "mersekelt",
+    },
+    indications: [
+      "Kimerültség, mozgásszegény életmód",
+      "Idősek, krónikus betegségben élők szelíd mozgásformája (orvosi egyeztetéssel)",
+      "Reggeli ébredés és esti lecsendesedés",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Magas vérnyomás, zöldhályog esetén az előrehajlást (lábujjérintés) mérsékeld, és ne hajtsd a fejed a szív alá.",
+        "Csontritkulás esetén a gerinc erőteljes hajlítását és csavarását kerüld.",
+        "Szédülékenységnél a sarokemelést fal vagy szék mellett végezd.",
+      ],
+      safety: "A mozdulatokat fájdalom nélkül, a saját mozgásterjedelmed szerint végezd.",
+    },
+    practice: {
+      posture: "Állás; ülő változat széken.",
+      duration: "10-20 perc.",
+      equipment: "Kényelmes ruha.",
+      prerequisites: "Nincs; oktató vagy videó segít a mozdulatok elsajátításában.",
+    },
+    related: ["zhan-zhuang", "tajcsi", "hat-gyogyito-hang"],
   },
 ];

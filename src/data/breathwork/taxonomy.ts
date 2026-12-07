@@ -12,7 +12,7 @@ import type {
   EvidenceLevel,
 } from "@/types/breathwork";
 
-/** Hagyományvonalak, irányzatok (A–H). */
+/** Hagyományvonalak, irányzatok (A–I). */
 export const SCHOOLS: Record<
   BreathSchoolId,
   { letter: string; label: string; short: string; region: string; era: string; description: string }
@@ -48,13 +48,22 @@ export const SCHOOLS: Record<
     letter: "D",
     label: "Taoista csikung és harcművészeti légzés",
     short: "Csikung és harcművészet",
-    region: "Kína, Japán",
-    era: "a Han-kori egészségmegőrző (jangseng) szövegektől a modern karatéig",
+    region: "Kína, Japán, Oroszország",
+    era: "a Han-kori egészségmegőrző (jangseng) szövegektől a modern karatéig, aikidóig és systemáig",
     description:
-      "A kínai hagyomány a lassú, finom, alsó hasi (dantien) légzést az egészségmegőrzés és a belső művészetek alapjának tekinti. A japán harcművészetek ehhez feszítő és ellazító légzéseket tesznek, amelyek a törzs stabilitását és a feszültség levezetését szolgálják.",
+      "A kínai hagyomány a lassú, finom, alsó hasi (dantien) légzést az egészségmegőrzés és a belső művészetek alapjának tekinti. A japán harcművészetek ehhez feszítő és ellazító légzéseket tesznek, amelyek a törzs stabilitását és a feszültség levezetését szolgálják. Ide soroljuk az aikidó és az orosz systema harcművészeti légzéselveit is.",
+  },
+  szufi: {
+    letter: "E",
+    label: "Szúfi légzésgyakorlatok",
+    short: "Szúfi hagyomány",
+    region: "Közel-Kelet, Dél-Ázsia, a 20. századtól Európa és Észak-Amerika",
+    era: "a középkori szúfi rendektől (a lélegzet tudatossága) Inájat Khán 20. századi tanításáig",
+    description:
+      "A szúfi hagyományban a lélegzet tudatossága (pász-i anfász) a szív figyelmének és Isten emlékezetének része. A légzésgyakorlatokat a dzikr és a meditáció előkészítéseként, tanítói kapcsolatban, vallási keretben gyakorolják; nyugaton Hazrat Inájat Khán tanítása tette ismertté őket.",
   },
   klinikai: {
-    letter: "E",
+    letter: "F",
     label: "Modern klinikai, idegtudományi és orvosi légzésterápiák",
     short: "Klinikai és idegtudományi",
     region: "Európa, Észak-Amerika, Oroszország",
@@ -63,7 +72,7 @@ export const SCHOOLS: Record<
       "Standardizált, vizsgálható protokollok a légzés autonóm hatásainak célzott használatára: lassú, rezonancia-légzés, megnyújtott kilégzés, rekeszlégzés, a diszfunkcionális légzés és a légúti betegségek fizioterápiája. Ez a legjobban kutatott terület.",
   },
   szomatikus: {
-    letter: "F",
+    letter: "G",
     label: "Szomatikus, pszichoterápiás és vokális légzésmunka",
     short: "Szomatikus és vokális",
     region: "Európa, Észak-Amerika",
@@ -72,7 +81,7 @@ export const SCHOOLS: Record<
       "A légzés itt az érzelmek, a testtartás és a hang közvetítője. A testpszichoterápiás irányzatok (Reich, Lowen, Levine) a légzés gátoltságát az érzelmi feszültség jelének tekintik; a hangpedagógia a kilégzés egyenletes szabályozását tanítja.",
   },
   katarzis: {
-    letter: "G",
+    letter: "H",
     label: "Katarzis-alapú, alkalizáló és tudatállapot-módosító légzésmunka",
     short: "Katarzis és hiperventilláció",
     region: "Észak-Amerika, Európa",
@@ -81,7 +90,7 @@ export const SCHOOLS: Record<
       "Tartós, felgyorsított vagy összekapcsolt légzés, amely a vér szén-dioxid-szintjének csökkentésével (hipokapnia) erős testi és lelki élményeket, megváltozott tudatállapotot idéz elő. A legintenzívebb csoport: a kizáró okok gondos átgondolását és tapasztalt vezetőt igényel, víz közelében tilos.",
   },
   sport: {
-    letter: "H",
+    letter: "I",
     label: "Sportélettani, teljesítményfokozó és szabadtüdős légzéstechnikák",
     short: "Sport és szabadtüdős merülés",
     region: "világszerte",
@@ -91,7 +100,7 @@ export const SCHOOLS: Record<
   },
 };
 
-export const SCHOOL_ORDER: BreathSchoolId[] = ["hatha", "kundalini", "tibeti", "taoista", "klinikai", "szomatikus", "katarzis", "sport"];
+export const SCHOOL_ORDER: BreathSchoolId[] = ["hatha", "kundalini", "tibeti", "taoista", "szufi", "klinikai", "szomatikus", "katarzis", "sport"];
 
 export const EFFECTS: Record<BreathEffectId, { label: string; short: string; description: string }> = {
   paraszimpatikus: {

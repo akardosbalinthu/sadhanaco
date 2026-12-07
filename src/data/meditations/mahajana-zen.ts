@@ -1,10 +1,10 @@
 import type { Meditation } from "@/types/meditation";
 
-/** B. Mahájána és zen (csan, szon, thien) hagyomány (14–19.) */
+/** B. Mahájána és zen (csan, szon, thien) hagyomány (15–25.) */
 export const mahajanaZen: Meditation[] = [
   {
     slug: "zazen-szuszokukan",
-    number: 14,
+    number: 15,
     name: "Zazen: szuszokukan (légzésszámlálás)",
     original: { text: "数息観 susokukan · 坐禅 zazen", language: "japán" },
     international: "Zazen Breath Counting",
@@ -62,7 +62,7 @@ export const mahajanaZen: Meditation[] = [
   },
   {
     slug: "sikantaza",
-    number: 15,
+    number: 16,
     name: "Sikantaza („csak ülés”)",
     original: { text: "只管打坐 shikantaza", language: "japán" },
     international: "Just Sitting",
@@ -120,7 +120,7 @@ export const mahajanaZen: Meditation[] = [
   },
   {
     slug: "koan",
-    number: 16,
+    number: 17,
     name: "Koan-meditáció (huatou)",
     original: { text: "公案 kōan · 話頭 huàtóu", language: "japán · kínai" },
     international: "Koan Practice · Hua Tou",
@@ -178,7 +178,7 @@ export const mahajanaZen: Meditation[] = [
   },
   {
     slug: "kinhin",
-    number: 17,
+    number: 18,
     name: "Kinhin (zen sétáló meditáció)",
     original: { text: "経行 kinhin", language: "japán" },
     international: "Zen Walking Meditation",
@@ -236,7 +236,7 @@ export const mahajanaZen: Meditation[] = [
   },
   {
     slug: "nienfo-nembutsu",
-    number: 18,
+    number: 19,
     name: "Nienfo / Nembucu (Amitábha nevének ismétlése)",
     original: { text: "念佛 niànfó · 念仏 nenbutsu", language: "kínai · japán" },
     international: "Buddha-Name Recitation · Pure Land Practice",
@@ -294,7 +294,7 @@ export const mahajanaZen: Meditation[] = [
   },
   {
     slug: "zhiguan",
-    number: 19,
+    number: 20,
     name: "Szamatha-vipasszaná a Tiantai és Tendai hagyományban (Zhiguan)",
     original: { text: "止觀 zhǐguān · 止観 shikan", language: "kínai · japán" },
     international: "Calming and Insight (Tiantai Zhiguan)",
@@ -349,5 +349,312 @@ export const mahajanaZen: Meditation[] = [
       prerequisites: "Alapozó gyakorlás; a haladó formákhoz tanár.",
     },
     related: ["zazen-szuszokukan", "anapanaszati", "sine", "lhaktong"],
+  },
+  {
+    slug: "orjoki",
+    number: 21,
+    name: "Orjóki (szertartásos zen étkezés)",
+    original: { text: "応量器 ōryōki", language: "japán" },
+    international: "Oryoki",
+    tradition: "mahajana-zen",
+    lineage: "Szótó zen (Eihei Dógen), a kolostori étkezési szabályzatból",
+    categories: ["szomatikus", "nyitott"],
+    difficulty: 3,
+    requiresInitiation: false,
+    goals: ["fokusz", "testtudat"],
+    states: ["szetszort", "tulporgott"],
+    summary:
+      "A zen kolostorok szertartásos étkezése egymásba illő tálakkal, pontosan meghatározott mozdulatokkal, recitációkkal és csendben. A neve „éppen elég befogadó edényt” jelent; az étkezés minden mozzanata, a terítéstől a tálak elmosásáig, meditációs gyakorlat.",
+    history: {
+      period: "Kínai csan kolostorokból, Japánban a 13. századtól",
+      figures: ["Eihei Dógen (1200-1253)", "Pajcsang Huaj-haj (749-814, a kolostori szabályzat hagyományos szerzője)", "Csögyam Trungpa (a nyugati elterjesztés egyik alakja)"],
+      texts: [
+        "Dógen: Fusukuhanpó (Útmutatás az étel befogadásához, 1246)",
+        "Dógen: Tenzo kjókun (Útmutatás a kolostori szakácsnak)",
+        "Csanjüan csinggui (kínai kolostori szabályzat, 1103)",
+      ],
+      body: "A kínai csan kolostorokban az étkezés a közösségi gyakorlás része volt, és pontos szabályzat írta le. Dógen, a japán szótó zen alapítója Kínából hazatérve külön művet írt az étel befogadásáról, amelyben az étkezést a megvilágosodás gyakorlatával azonosította.\n\nA nyugati zen központokban (és Csögyam Trungpa révén a tibeti hagyományú nyugati közösségekben is) az orjóki az elvonulások része lett.",
+    },
+    method: {
+      anchor: "Az étkezés mozdulatai, a tálak kezelése és az étel íze, a közösség ritmusában.",
+      body: "A gyakorló a meditációs ülésben, a párnáján kapja meg az ételt. A tálakat egy kendőbe csomagolva tartja; a kibontás, a tálak elrendezése, az evőpálcák és a kanál elhelyezése pontos sorrendben történik. A felszolgálók meghajlással kínálják az ételt, a gyakorló kézmozdulattal jelzi, mennyit kér. Az étkezést recitáció előzi meg (az öt megfontolás az étel eredetéről és céljáról), majd csendben, lassan esznek.\n\nAz étkezés végén a tálakat forró vízzel öblítik, a vizet megisszák vagy egy részét a „szellemlényeknek” ajánlják, majd a tálakat visszacsomagolják. Semmi nem marad, semmi nem vész el.",
+      handling:
+        "A szigorú forma leköti a figyelmet: ha a gyakorló elkalandozik, a következő mozdulat visszahozza. A hibákat a forma részeként, ítélkezés nélkül kezelik.",
+    },
+    science: {
+      body: "Az orjókira nincs célzott kutatás. A lassú, figyelmes evés vizsgálatai (a tudatos evés programjai) a jóllakottság jobb érzékelését és a kevesebb kapkodást mutatják. A rituális, pontos mozdulatsorok kutatása szerint a rituálé csökkentheti a szorongást (Brooks és mtsai, 2016).",
+      mechanisms: [
+        "Lassú, figyelmes evés: a jóllakottság jelzéseinek érzékelése",
+        "Rituális forma: a figyelem lekötése, csökkenő szorongás",
+        "Hála és takarékosság mint szemléletformáló elem",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Zen elvonulások résztvevőinek",
+      "A hétköznapi tevékenység meditációvá alakításának gyakorlása",
+      "Kapkodó, figyelmetlen étkezési szokások",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Evészavar esetén a szigorú étkezési forma szorongást, kontrollkényszert erősíthet.",
+        "A hosszú térdelő vagy keresztbe tett lábú ülés ízületi panaszoknál nehéz; kérj széket.",
+        "Ételallergia, diéta esetén előre jelezd az igényeidet a szervezőknek.",
+      ],
+      safety: "A forma elsajátítása időbe telik; kezdőként egyszerűsített változatot tanítanak.",
+    },
+    practice: {
+      posture: "Ülés a meditációs párnán vagy széken.",
+      duration: "Egy étkezés 30-45 perc.",
+      equipment: "Orjóki tálkészlet, kendők, evőeszközök.",
+      prerequisites: "Bevezetés a formába egy zen központban.",
+    },
+    related: ["szamu", "zazen-szuszokukan", "tudatos-eves"],
+  },
+  {
+    slug: "szamu",
+    number: 22,
+    name: "Szamu (munka mint meditáció)",
+    original: { text: "作務 samu", language: "japán" },
+    international: "Samu · Work Practice",
+    tradition: "mahajana-zen",
+    lineage: "Csan és zen kolostori hagyomány (Pajcsang Huaj-haj, Dógen)",
+    categories: ["szomatikus", "nyitott"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["fokusz", "testtudat", "stressz"],
+    states: ["szetszort", "ragodo", "befagyott"],
+    summary:
+      "A zen kolostorok közös fizikai munkája (takarítás, kertészkedés, főzés, favágás), amelyet csendben, teljes figyelemmel végeznek. Nem a meditáció szünete, hanem annak folytatása mozgásban: a feladat maga a gyakorlat.",
+    history: {
+      period: "8-9. századi kínai csan kolostoroktól",
+      figures: ["Pajcsang Huaj-haj (749-814)", "Eihei Dógen (1200-1253)"],
+      texts: [
+        "Pajcsang mondása: „Egy nap munka nélkül, egy nap étel nélkül.”",
+        "Dógen: Tenzo kjókun (Útmutatás a kolostori szakácsnak, 1237)",
+      ],
+      body: "A hagyomány szerint Pajcsang mester idős korában is részt vett a kerti munkában; amikor tanítványai elrejtették a szerszámait, aznap nem evett, ezért maradt fenn mondása az egy nap munka nélkül, egy nap étel nélkül. A kínai csan kolostorok a koldulás helyett saját munkájukból tartották fenn magukat, és a munkát a gyakorlás részévé tették.\n\nDógen a kolostori szakács munkáját a legmagasabb rendű gyakorlatnak tekintette. Ma a nyugati zen központokban és elvonulásokon a napi program része.",
+    },
+    method: {
+      anchor: "A munka mozdulatai és érzetei: a seprű, a víz, a föld, a kés, a test mozgása.",
+      body: "A szamut rendszerint egy rövid gongjelzés és meghajlás nyitja; a feladatokat a felelős kiosztja. A gyakorlók csendben, beszélgetés nélkül dolgoznak, egy feladatra figyelve, sietség és lassítás nélkül, a munka természetes tempójában. A cél nem a hatékonyság vagy a tökéletes eredmény, hanem a teljes jelenlét abban, amit éppen csinálnak.\n\nA munka végét újabb jelzés és meghajlás zárja. Elvonuláson kívül a gyakorló a hétköznapi házimunkát is végezheti így.",
+      handling:
+        "A gondolatok és a türelmetlenség felbukkanásakor a gyakorló visszatér a kezében lévő eszközhöz és a mozdulathoz. A kellemetlennek tartott feladat is a gyakorlás része.",
+    },
+    science: {
+      body: "A szamura nincs célzott kutatás. A hétköznapi tevékenységek figyelmes végzésének vizsgálatai (például a tudatos mosogatás egy kis kísérletben, Hanley és mtsai, 2015) a pozitív hangulat növekedését és az idegesség csökkenését mutatták. A fizikai munka és a mozgás a stressz csökkentésének ismert tényezője.",
+      mechanisms: [
+        "A figyelem egy egyszerű, testi feladaton",
+        "Enyhe fizikai aktivitás: stresszcsökkentés",
+        "Az ítélkezés és a teljesítménykényszer csökkenése",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Akiknek a hosszú ülés nehéz, és mozgásban könnyebb jelen lenni",
+      "A hétköznapi teendők meditatív végzése",
+      "Szétszórtság, rágódás",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "A fizikai munkát a saját terhelhetőséged szerint válaszd; mozgásszervi panasznál kérj könnyebb feladatot.",
+        "Éles eszközökkel, gépekkel a biztonsági szabályokat tartsd be, a figyelmes munka ezt nem helyettesíti.",
+        "A csendes, egyedül végzett munka depresszióban az elszigeteltséget erősítheti; ilyenkor közösségben végezd.",
+      ],
+      safety: "A munkát a saját tempódban végezd; a szamu nem teljesítményverseny.",
+    },
+    practice: {
+      posture: "Mozgásban, a feladatnak megfelelően.",
+      duration: "30-90 perc.",
+      equipment: "A feladathoz szükséges eszközök.",
+      prerequisites: "Nincs.",
+    },
+    related: ["kinhin", "orjoki", "zazen-szuszokukan"],
+  },
+  {
+    slug: "hwadu",
+    number: 23,
+    name: "Hwadu: „Mi ez?” (koreai szon)",
+    original: { text: "話頭 hwadu · 이 뭣고 i mwotgo", language: "koreai" },
+    international: "Hwadu · Korean Seon „What is this?”",
+    tradition: "mahajana-zen",
+    lineage: "Koreai szon (zen), a Csogje rend (Csinul, Szongcshol, Kuszan)",
+    categories: ["kontemplativ", "nondualis"],
+    difficulty: 4,
+    requiresInitiation: false,
+    goals: ["onkutatas", "egzisztencialis", "fokusz"],
+    states: ["keresgelo"],
+    summary:
+      "A koreai zen központi gyakorlata, amelyben a gyakorló egyetlen, válasz nélküli kérdést tart a figyelme középpontjában: „Mi ez?” (Mi az, ami lát, hall, gondolkodik?). A kérdés nem gondolkodásra szolgál, hanem a „nagy kétely” (ŭijŏng) felkeltésére, amely a hagyomány szerint a belátásba vezet.",
+    history: {
+      period: "12. századtól Koreában; a kínai „kérdésfigyelő” zen (kanhua) nyomán",
+      figures: ["Ta-huj Cung-kao (Dahui Zonggao, 1089-1163, kínai mester)", "Pojo Csinul (1158-1210)", "Szongcshol (1912-1993)", "Kuszan Szunim (1909-1983)"],
+      texts: [
+        "Csinul: Kanhwa kyŏrŭiron (Értekezés a kérdésfigyelés kételyének eloszlatásáról)",
+        "Sŏsan Hyujŏng: Sŏn'ga kwigam (A zen tükre, 16. század)",
+        "M. Batchelor: The Way of Korean Zen (Kuszan Szunim tanításai, 1985)",
+      ],
+      body: "A kínai Ta-huj mester a koanok tanulmányozása helyett azt tanította, hogy a gyakorló egyetlen kulcsszóra (hua-tou, koreaiul hwadu, „a szó feje”) összpontosítson, amely a gondolkodás előtti pontra mutat. Csinul, a koreai szon megújítója ezt a módszert tette a koreai kolostori gyakorlat középpontjává.\n\nA „Mi ez?” kérdés a koreai hagyomány egyik legelterjedtebb hwaduja, mert bármikor, bármely tapasztalatra alkalmazható. Kuszan Szunim és Szungszan mester tanítványai révén nyugaton is ismert lett.",
+    },
+    method: {
+      anchor: "A kérdés: „Mi ez?”, és az általa felkeltett, válasz nélküli kétely érzése.",
+      body: "A gyakorló egyenes gerinccel ül, és a kérdést lassan, belsőleg felteszi, a hangsúlyt a kérdező mozzanatra, a „Mi?” érzésére helyezve. Nem keres fogalmi választ, és nem elemez: ha válasz jelentkezik, a kérdést újra felteszi arra is. A kétely fokozatosan elmélyül, a hagyomány szerint egyre inkább átjárja a gyakorló egész testét és figyelmét, és kitart ülésben, járásban, munkában.\n\nA koreai kolostorokban a gyakorlás évente kétszer háromhónapos, napi tíz-tizennégy órás elvonulásokon zajlik. A tanár a gyakorló állapotát beszélgetésekben ellenőrzi.",
+      handling:
+        "Minden gondolat, kép és élmény a kérdés tárgyává válik: „Mi ez?”. A hagyomány a két szélsőséget, a tompaságot és a nyugtalanságot is így kezeli.",
+    },
+    science: {
+      body: "A hwadu-gyakorlatra nincs célzott kutatás. A koan- és kérdésalapú zen gyakorlatokról néhány EEG-vizsgálat készült, ezek kis mintán, eltérő módszerekkel. A hosszú, intenzív elvonulásokról szóló beszámolók (Lindahl és mtsai, 2017, a buddhista meditáció nehéz élményeiről) a disszociatív és szorongásos élmények lehetőségét is leírják.",
+      mechanisms: [
+        "Egyhegyű, kitartó figyelem egyetlen kérdésen",
+        "A fogalmi gondolkodás felfüggesztése",
+        "Kíváncsiság és nyitottság mint figyelmi hajtóerő",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Önkutatás, a tudat természetére irányuló kérdések",
+      "Zen gyakorlók, akik tanár vezetésével mélyítenék a gyakorlásukat",
+      "Hosszú elvonulásokra készülőknek",
+    ],
+    contraindications: {
+      level: "fokozott",
+      items: [
+        "Pszichotikus zavar, súlyos disszociáció, deperszonalizáció esetén kerülendő.",
+        "Szorongásos zavarban a „nagy kétely” erősítése nyugtalanságot, bizonytalanságot fokozhat.",
+        "Intenzív elvonulás csak tapasztalt tanár mellett, fokozatos felkészülés után.",
+      ],
+      safety: "A hwadut hagyományosan tanár adja és kíséri; önállóan rövid ülésekben, nyugodt keretben gyakorold.",
+    },
+    practice: {
+      posture: "Egyenes ülés párnán vagy széken; járásban és munkában is.",
+      duration: "25-50 perces ülések; elvonuláson napi sok óra.",
+      equipment: "Meditációs párna.",
+      prerequisites: "Stabil ülőgyakorlat és tanár.",
+    },
+    related: ["koan", "zazen-szuszokukan", "atma-vicsara"],
+  },
+  {
+    slug: "fold-megerintese",
+    number: 24,
+    name: "A Föld megérintése (Plum Village)",
+    original: { text: "Touching the Earth · Chạm đất", language: "angol · vietnámi" },
+    international: "Touching the Earth (Thich Nhat Hanh)",
+    tradition: "mahajana-zen",
+    lineage: "Plum Village hagyomány, Thich Nhat Hanh vietnámi thien (zen) tanítása",
+    categories: ["sziv", "szomatikus"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["erzelmi", "egyutterzes", "testtudat"],
+    states: ["onkritikus", "ragodo", "tulporgott"],
+    summary:
+      "Lassú, figyelmes leborulás, amelyben a gyakorló homlokával, kezével és lábával a földet érinti, és közben a szüleivel, őseivel, tanítóival és minden élőlénnyel való kapcsolatát szemléli. Thich Nhat Hanh a hagyományos buddhista leborulást alakította át az összetartozás és az elengedés gyakorlatává.",
+    history: {
+      period: "1990-es évek, Plum Village (Franciaország); a hagyományos buddhista leborulásból",
+      figures: ["Thich Nhat Hanh (1926-2022)", "Chân Không nővér (1938)"],
+      texts: [
+        "Thich Nhat Hanh: Touching the Earth. Intimate Conversations with the Buddha (2004)",
+        "Plum Village Chanting and Recitation Book (2000)",
+      ],
+      body: "A buddhista hagyományban a leborulás a tisztelet és az alázat kifejezése. Thich Nhat Hanh vietnámi zen szerzetes, a franciaországi Plum Village közösség alapítója a „három érintés” és az „öt érintés” szövegeiben ezt egy kapcsolódást és megbékélést szolgáló meditációvá formálta.\n\nA gyakorlat a Plum Village közösségek rendszeres programja; a szövegeit vezetőként olvassa fel valaki, a többiek közben leborulnak.",
+    },
+    method: {
+      anchor: "A test érintkezése a földdel és egy kapcsolódást kifejező felolvasott szöveg.",
+      body: "A gyakorló állásból lassan letérdel, és kezét, homlokát a földre helyezi, tenyérrel felfelé. Ebben a helyzetben marad, amíg a vezető felolvas egy rövid szöveget (például a szüleivel és őseivel való összetartozásról, majd a tanítóiról, a földről és minden élőlényről), és közben a gyakorló három lélegzetnyit pihen, elengedve a feszültséget a földbe. Ezután lassan feláll.\n\nA „három érintés” változat a vér szerinti és a szellemi ősökkel, a földdel és minden élőlénnyel, valamint a születés és halál nélküliséggel való kapcsolatot szemléli; az „öt érintés” a családra és a nehéz kapcsolatokra is kitér.",
+      handling:
+        "A felmerülő fájdalmat, haragot (például a szülőkkel kapcsolatban) a gyakorló a földre bízza, a lélegzetével kíséri, és nem kényszeríti magát megbocsátásra. A testtartásban a föld megtartó érzése segít.",
+    },
+    science: {
+      body: "A Föld megérintésére nincs célzott kutatás. A lassú, alázatos testtartások és a leborulás élettani vizsgálatai kevés és kis mintás adatot adnak. Az összetartozásra és a hálára irányuló szemlélődések a pozitív érzelmeket és a társas kapcsolódás érzését növelhetik.",
+      mechanisms: [
+        "Lassú mozgás és a test megtartott pihenése: csökkenő izgalmi szint",
+        "Kapcsolódásra, hálára és megbékélésre irányuló szemlélődés",
+        "A test és a föld érintkezésének érzete mint figyelmi horgony",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Feszültség, túlterheltség elengedése",
+      "Családi és kapcsolati sebek szelíd megközelítése",
+      "Az összetartozás és a hála gyakorlása",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Térd-, csípő- vagy derékpanasz esetén módosított testtartásban (például széken ülve, előrehajolva) végezd.",
+        "Magas vérnyomás, zöldhályog, szédülékenység esetén a fej mélyre hajtását kerüld, és lassan állj fel.",
+        "Bántalmazás vagy feldolgozatlan családi trauma esetén a szülőkre vonatkozó szöveget hagyd el, vagy terapeutával gyakorold.",
+      ],
+      safety: "A mozdulatokat lassan végezd, és a felállásnál várj néhány lélegzetet.",
+    },
+    practice: {
+      posture: "Állásból letérdelés, homlok és kezek a földön.",
+      duration: "15-30 perc.",
+      equipment: "Puha szőnyeg vagy párna.",
+      prerequisites: "Nincs.",
+    },
+    related: ["kavicsmeditacio", "metta", "tonglen"],
+  },
+  {
+    slug: "kavicsmeditacio",
+    number: 25,
+    name: "Kavicsmeditáció (Plum Village)",
+    original: { text: "Pebble Meditation", language: "angol" },
+    international: "Pebble Meditation (Thich Nhat Hanh)",
+    tradition: "mahajana-zen",
+    lineage: "Plum Village hagyomány, Thich Nhat Hanh gyerekeknek szánt gyakorlata",
+    categories: ["vizualizacios", "fokuszalt"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["stressz", "erzelmi", "fokusz"],
+    states: ["szetszort", "tulporgott", "ragodo"],
+    summary:
+      "Négy kavicsra épülő, egyszerű légzésmeditáció, amelyet Thich Nhat Hanh gyerekeknek dolgozott ki, de felnőttek is gyakorolják. Mindegyik kavics egy képet jelképez: a virágot (frissesség), a hegyet (szilárdság), a csendes vizet (nyugalom) és a teret (szabadság).",
+    history: {
+      period: "1990-2000-es évek, Plum Village",
+      figures: ["Thich Nhat Hanh (1926-2022)"],
+      texts: [
+        "Thich Nhat Hanh: A Pebble for Your Pocket (2001)",
+        "Thich Nhat Hanh: Planting Seeds. Practicing Mindfulness with Children (2011)",
+      ],
+      body: "Thich Nhat Hanh a Plum Village elvonulásain külön programot tartott a gyerekeknek. A kavicsmeditációt úgy alakította ki, hogy egy kézzelfogható tárgy és egy egyszerű kép segítse a fiatal gyakorlókat a légzés figyelésében.\n\nA gyakorlat része a Plum Village iskolai mindfulness-programjainak (Wake Up Schools), és családi gyakorlatként is elterjedt.",
+    },
+    method: {
+      anchor: "Négy kavics és a hozzájuk kapcsolt kép, a belégzéssel és a kilégzéssel összekötve.",
+      body: "A gyakorló maga elé teszi a négy kavicsot (gyakran egy kis zsákból veszik elő), majd egyesével kézbe vesz egyet. Az első kavicsnál belégzéskor virágnak látja magát, kilégzéskor frissnek érzi magát, és három lélegzetnyit így marad. A második kavicsnál a hegy szilárdsága, a harmadiknál a csendes víz tükröződő nyugalma, a negyediknél a tér szabadsága a kép.\n\nMinden kavics után a gyakorló a kavicsot a másik oldalra teszi. A gyerekekkel való gyakorlásban egy felnőtt vezeti, és egy kis csengőhanggal kezdik és zárják.",
+      handling:
+        "Ha a figyelem elkalandozik, a kavics a kézben visszahozza. A gyakorlat játékos, nincs jó vagy rossz élmény.",
+    },
+    science: {
+      body: "A kavicsmeditációra nincs célzott kutatás. Az iskolai mindfulness-programok metaanalízisei (Zenner és mtsai, 2014) a figyelem és a stressztűrés kis-közepes javulását mutatják; a vizsgálatok eltérő programokat használtak.",
+      mechanisms: [
+        "Lassú, figyelt légzés",
+        "Kézzelfogható tárgy mint figyelmi horgony",
+        "Pozitív, megnyugtató képek",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Gyerekeknek és családoknak, közös gyakorlatként",
+      "Kezdő, egyszerű és rövid légzésmeditáció",
+      "Szétszórtság, nyugtalanság",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Kisgyerekeknél a kavicsot ne hagyd felügyelet nélkül a félrenyelés veszélye miatt.",
+        "Ha a légzés figyelése szorongást kelt, a kavics tapintására és a képekre helyezd a hangsúlyt.",
+        "Ne erőltesd: gyerekeknél önkéntes, játékos gyakorlat.",
+      ],
+      safety: "Biztonságos, egyszerű gyakorlat; a hossza a gyakorlók életkorához igazítható.",
+    },
+    practice: {
+      posture: "Ülés a földön vagy széken.",
+      duration: "5-15 perc.",
+      equipment: "Négy kavics, egy kis zsák, elhagyható csengő.",
+      prerequisites: "Nincs.",
+    },
+    related: ["fold-megerintese", "anapanaszati", "metta"],
   },
 ];

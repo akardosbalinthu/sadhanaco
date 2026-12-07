@@ -199,7 +199,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
             {s.letter}.{b.number} · {b.lineage}
           </p>
-          <h1 className="mt-3 text-balance font-serif text-4xl leading-tight text-forest sm:text-5xl">{b.name}</h1>
+          <h1 className="mt-3 text-balance break-words hyphens-auto font-serif text-4xl leading-tight text-forest sm:text-5xl">{b.name}</h1>
           <p className="mt-3 text-lg text-ink-soft">
             <span className="italic">{b.original.text}</span> <span className="text-sm">({b.original.language})</span>
             {!sameName(b.original.text, b.international) && (

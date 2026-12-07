@@ -1,10 +1,10 @@
 import type { Breathwork } from "@/types/breathwork";
 
-/** F. Szomatikus, pszichoterápiás és hangképző légzésmunka (51–55.) */
+/** G. Szomatikus, pszichoterápiás és hangképző légzésmunka (59–66.) */
 export const szomatikus: Breathwork[] = [
   {
     slug: "voo-hanglegzes",
-    number: 51,
+    number: 59,
     name: "„Voo” hanglégzés (vagusstimuláló hangadás)",
     original: { text: "Voo Sound · Voo Breathing", language: "angol" },
     international: "Voo Breathing (Somatic Experiencing)",
@@ -85,7 +85,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "reich-legzes",
-    number: 52,
+    number: 60,
     name: "Reich-féle vegetoterápiás légzés",
     original: { text: "Vegetotherapie · Atemarbeit nach Reich", language: "német" },
     international: "Reichian Breathwork · Vegetotherapy Breathing",
@@ -162,7 +162,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "bioenergetikai-legzes",
-    number: 53,
+    number: 61,
     name: "Bioenergetikai légzés",
     original: { text: "Bioenergetic Breathing", language: "angol" },
     international: "Bioenergetic Breathing · Bioenergetic Analysis",
@@ -238,7 +238,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "lax-vox",
-    number: 54,
+    number: 62,
     name: "Lax Vox (félig elzárt hangcsatornás légzés)",
     original: { text: "Lax Vox · SOVT (Semi-Occluded Vocal Tract)", language: "latin és angol" },
     international: "Lax Vox · Semi-Occluded Vocal Tract Exercises (SOVT)",
@@ -319,7 +319,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "appoggio",
-    number: 55,
+    number: 63,
     name: "Appoggio légzéstechnika (bel canto énekléshez)",
     original: { text: "appoggio · appoggiare la voce", language: "olasz" },
     international: "Appoggio · Bel Canto Breath Support",
@@ -393,5 +393,231 @@ export const szomatikus: Breathwork[] = [
       prerequisites: "A laterális és a rekeszlégzés alapjai.",
     },
     related: ["lax-vox", "lateralis-legzes", "rekeszlegzes", "imt"],
+  },
+  {
+    slug: "middendorf-atelt-legzes",
+    number: 64,
+    name: "Átélt légzés (Middendorf)",
+    original: { text: "Der Erfahrbare Atem", language: "német" },
+    international: "The Perceptible Breath (Ilse Middendorf)",
+    synonyms: ["Erfahrbarer Atem", "Middendorf légzés", "Middendorf-módszer", "Perceptible breath", "Átélhető légzés", "Breathwork Middendorf"],
+    school: "szomatikus",
+    lineage: "Ilse Middendorf (Berlin) légzésterápiás iskolája",
+    effects: ["paraszimpatikus", "biomechanikai"],
+    difficulty: 1,
+    goals: ["stressz", "feszultseg", "legzesminta"],
+    states: ["ragodo", "elfojtott", "faradt"],
+    rhythm: {
+      ratio: "változó",
+      route: "orr",
+      rate: "a természetes, saját ritmus",
+      pattern: "A légzést a gyakorló nem irányítja: hagyja, hogy a belégzés magától jöjjön, a kilégzés magától menjen, és a kilégzés utáni szünet kivárja magát. A figyelem a légzésmozgás terjedésén van a test különböző tereiben.",
+      pacer: false,
+    },
+    summary:
+      "Érzékelésre épülő légzésmunka, amelyben a gyakorló nem változtat a légzésén, hanem megfigyeli, hogyan mozdítja meg a test különböző részeit, és egyszerű érintésekkel, nyújtásokkal, hangzókkal hívja meg a légzést új területekre. Ilse Middendorf német légzésterapeuta jelmondata: „Hagyom, hogy a lélegzet jöjjön, hagyom, hogy menjen, és várok, amíg magától visszatér.”",
+    history: {
+      period: "1930-as évektől; a berlini intézet 1965-től",
+      figures: ["Ilse Middendorf (1910-2009)", "Cornelis Veening (tanítója)", "Dr. Schmitt (légzésterápiás tanítója)"],
+      texts: [
+        "I. Middendorf: Der Erfahrbare Atem. Eine Atemlehre (1984; angolul: The Perceptible Breath, 1990)",
+      ],
+      body: "Middendorf a 20. század eleji német testkultúra- és légzésmozgalomból indult, és a tudatos, de nem akaratlagosan irányított légzés módszerét dolgozta ki. Berlinben 1965-ben alapította intézetét, ahol légzésterapeutákat képzett; a módszer Németországban, Svájcban és az Egyesült Államokban önálló légzésterápiás szakmává vált.\n\nA megközelítés a pszichoszomatikus orvoslással és a testpszichoterápiával rokon, de kerüli az érzelmi katarzist: a hangsúly a finom érzékelésen és a légzés természetes ritmusán van.",
+    },
+    method: {
+      body: "A gyakorló ülve, állva vagy fekve figyeli, hol érzi a légzésmozgást a testében: a hasban, a hátban, az oldalakon, a mellkasban. Middendorf három légzésteret különít el (alsó, középső, felső), és egyszerű eszközökkel segíti a légzés terjedését: a test egy részének finom érintésével, nyújtással, apró mozdulatokkal, vagy hangzók belső, halk ejtésével, amelyek egy-egy testtájra irányítják a légzésmozgást.\n\nA gyakorló sosem húzza be erővel a levegőt; a belégzés reflexszerű visszatérését várja meg a kilégzés utáni szünet végén. Egyéni terápiában a terapeuta kézzel érinti a testet, csoportban mozgásos gyakorlatok vannak.",
+      mechanics: [
+        "Akaratlagos irányítás nélküli, megfigyelt természetes légzés",
+        "A légzésmozgás terjedése az alsó, középső és felső légzéstérben",
+        "Érintés, nyújtás és belső hangzók mint a légzés meghívásának eszközei",
+        "A kilégzés utáni szünet kivárása",
+      ],
+      cycle: "Egy foglalkozás 30-60 perc, rövid gyakorlatokkal és pihenőkkel.",
+    },
+    science: {
+      body: "A Middendorf-módszerre kevés kutatás van; egy kis vizsgálat krónikus fájdalomban és egy asztmás betegekkel végzett pilotvizsgálat javuló közérzetet írt le. A nem irányított, megfigyelt légzés az interocepcióval és a légzés túlzott kontrollját csökkentő terápiákkal rokon.",
+      mechanisms: [
+        "Interoceptív figyelem a légzésmozgásra",
+        "A légzés túlzott akaratlagos kontrolljának csökkenése",
+        "A légzőizmok és a törzs feszültségének oldódása",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Feszült, felületes, visszatartott légzés",
+      "A légzés természetes ritmusának és a testérzékelésnek a fejlesztése",
+      "Akiknek az irányított légzésgyakorlatok szorongást okoznak",
+    ],
+    contraindications: {
+      level: "alap",
+      risks: [],
+      items: [
+        "Feldolgozatlan trauma esetén az érintés és a testi figyelem nehéz érzéseket hozhat fel; képzett terapeutával dolgozz.",
+        "Akut légúti betegségben előbb orvosi kezelés szükséges.",
+        "Ha a légzés figyelése szorongást kelt, fordítsd a figyelmed a talpadra vagy a környezetedre.",
+      ],
+      safety: "A légzést nem kell változtatni; ha szédülsz, nyisd ki a szemed, és pihenj.",
+    },
+    practice: {
+      posture: "Ülés széken, állás vagy fekvés.",
+      beginner: "10-15 perc megfigyelés egy-két légzéstérben.",
+      advanced: "Teljes foglalkozás mozgással, hangzókkal, terapeutával.",
+      prerequisites: "Nincs; a módszert képzett Middendorf-terapeuta tanítja.",
+    },
+    related: ["rekeszlegzes", "lateralis-legzes", "alexander-suttogott-a"],
+    meditation: "body-scan",
+  },
+  {
+    slug: "alexander-suttogott-a",
+    number: 65,
+    name: "„Suttogott á” (Alexander-technika)",
+    original: { text: "Whispered Ah", language: "angol" },
+    international: "Whispered Ah (Alexander Technique)",
+    synonyms: ["Whispered ah", "Suttogott á", "Alexander-technika légzés", "Alexander technique breathing", "F. M. Alexander"],
+    school: "szomatikus",
+    lineage: "Alexander-technika (F. Matthias Alexander)",
+    effects: ["paraszimpatikus", "hangkepzo"],
+    difficulty: 1,
+    goals: ["hang", "feszultseg", "legzesminta", "stressz"],
+    states: ["panik", "ragodo"],
+    rhythm: {
+      ratio: "3:0:7:0",
+      steps: [
+        { kind: "be", seconds: 3, label: "A belégzés magától, orron" },
+        { kind: "ki", seconds: 7, label: "Suttogott „ááá”, nyitott szájjal" },
+      ],
+      route: "orr-szaj",
+      routeNote: "orron be, suttogó „á” hanggal szájon át ki",
+      rate: "kb. 6/perc",
+      pattern: "Szabad, nem húzott orrbelégzés, majd lágyan leejtett állkapoccsal suttogott „á” hang a kilégzés természetes végéig; ezután a száj becsukódik, és a következő belégzés orron át magától érkezik.",
+      pacer: true,
+    },
+    summary:
+      "Az Alexander-technika légzés- és hanggyakorlata: a gyakorló a nyelv hegyét az alsó fogak mögé helyezi, egy mosolyra gondol, lágyan leejti az állkapcsát, és a kilégzésen egy suttogott „á” hangot ad, majd becsukja a száját, és hagyja, hogy a belégzés orron át magától jöjjön. Énekesek, színészek, beszédhivatású emberek gyakorlata.",
+    history: {
+      period: "1890-es évek, Ausztrália és London",
+      figures: ["Frederick Matthias Alexander (1869-1955)", "Walter Carrington (1915-2005)", "Marjorie Barstow (1899-1995)"],
+      texts: [
+        "F. M. Alexander: The Use of the Self (1932)",
+        "F. M. Alexander: Man's Supreme Inheritance (1910)",
+        "Little és mtsai: Randomised controlled trial of Alexander technique lessons, exercise, and massage (ATEAM) for chronic and recurrent back pain (BMJ, 2008)",
+      ],
+      body: "Alexander ausztrál színész volt, aki fellépései közben ismételten elvesztette a hangját. Tükör előtt figyelte meg magát, és rájött, hogy beszéd előtt hátrahúzza a fejét, lenyomja a gégéjét és kapkodva veszi a levegőt. A szokásos reakciók gátlására és a fej, a nyak és a gerinc jobb viszonyára épülő módszerét később Londonban tanította, színészeknek, zenészeknek, orvosoknak.\n\nA suttogott á a légzés és a hang „túlerőltetésének” elkerülését szolgáló alapgyakorlat, amelyet ma is az Alexander-tanárok és sok énektanár használ.",
+    },
+    method: {
+      body: "A gyakorló egyenesen, de feszítés nélkül áll vagy ül, a nyelv hegye lazán az alsó fogsor mögött nyugszik, és a gyakorló egy mosolyra „gondol”, amitől az arc és a szem környéke kissé megélénkül. Az állkapcsát lágyan leengedi, és a kilégzésen suttogott, nem hangos „á” hangot ad, amíg a levegő magától elfogy. Ezután becsukja a száját, és megvárja, amíg a belégzés orron át reflexszerűen visszatér.\n\nA módszer lényege a gátlás: a gyakorló nem kap levegő után, nem nyomja ki erővel a hangot, és figyeli, hogy a nyaka szabad maradjon.",
+      mechanics: [
+        "A nyelv hegye az alsó fogak mögött, laza nyelvgyök",
+        "Leejtett, laza állkapocs, szabad nyak és fej",
+        "Suttogott, hangszalagrezgés nélküli „á” a kilégzésen",
+        "Orron át reflexszerűen érkező, nem húzott belégzés",
+      ],
+      cycle: "5-10 ismétlés, köztük szünet és megfigyelés.",
+    },
+    science: {
+      body: "A suttogott á-ra nincs célzott kutatás. Az Alexander-technika órái az ATEAM vizsgálatban (Little és mtsai, 2008, BMJ) egy év múlva is csökkentették a krónikus derékfájással töltött napok számát. Kis vizsgálatok a légzésfunkció és a hangadás javulását írták le zenészeknél, ezek módszertana gyenge.",
+      mechanisms: [
+        "Megnyújtott, ellenállás nélküli kilégzés: paraszimpatikus hatás",
+        "A gége, a nyelv és az állkapocs fölösleges feszültségének csökkenése",
+        "A belégzés reflexes visszatérése: a kapkodó légzés gátlása",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Beszéd- és énekhivatásúak, lámpaláz előtt",
+      "Feszült állkapocs, nyak, kapkodó légzés",
+      "A hangadás és a légzés összehangolásának tanulása",
+    ],
+    contraindications: {
+      level: "alap",
+      risks: [],
+      items: [
+        "Állkapocsízületi panasz esetén az állkapcsot csak kis mértékben engedd le.",
+        "Gégebetegség esetén a suttogás is megterhelő lehet; kérdezd a foniátert.",
+        "Ha a hosszú kilégzés légszomjat okoz, rövidítsd, és ne húzd meg erővel a belégzést.",
+      ],
+      safety: "A gyakorlat lényege az erőltetés hiánya; tanár segíthet a szokásos feszítő mintázatok felismerésében.",
+    },
+    practice: {
+      posture: "Állás vagy ülés, a fej szabadon egyensúlyozva a gerincen.",
+      beginner: "5 ismétlés naponta.",
+      advanced: "Beszéd vagy éneklés előtt, tanórán az egész test használatával összekapcsolva.",
+      prerequisites: "Nincs; Alexander-tanár ajánlott.",
+    },
+    related: ["middendorf-atelt-legzes", "voo-hanglegzes", "appoggio"],
+  },
+  {
+    slug: "feldenkrais-legzes",
+    number: 66,
+    name: "Feldenkrais légzőleckék (mozgással a tudatosságért)",
+    original: { text: "Awareness Through Movement · breathing lessons", language: "angol" },
+    international: "Feldenkrais Breathing Lessons",
+    synonyms: ["Feldenkrais", "Feldenkrais-módszer", "Awareness Through Movement", "Tudatosság mozgáson keresztül", "Mérleghinta-légzés", "Seesaw breathing"],
+    school: "szomatikus",
+    lineage: "Feldenkrais-módszer (Moshé Feldenkrais)",
+    effects: ["biomechanikai", "egyensuly"],
+    difficulty: 2,
+    goals: ["legzesminta", "feszultseg", "stressz"],
+    states: ["ragodo", "elfojtott"],
+    rhythm: {
+      ratio: "változó",
+      route: "orr",
+      rate: "a saját ritmus, a leckétől függően",
+      pattern: "Lassú, apró mozdulatok a légzéssel összekapcsolva: a mellkas, a has, a bordák és a gerinc mozgásának megfigyelése, változatai a légzés különböző fázisaiban. Egyes leckékben rövid, kényelmes légzésszünet alatt a gyakorló a levegőt a has és a mellkas között „hintáztatja”.",
+      pacer: false,
+    },
+    summary:
+      "Fekve vagy ülve végzett, lassú, apró mozdulatsorok, amelyek a légzés és a test mozgásának összefüggéseit teszik érzékelhetővé: a bordák, a gerinc, a has és a medence finom együttmozgását. Moshé Feldenkrais izraeli fizikus és judomester módszere nem tanít „helyes” légzést, hanem több választási lehetőséget ad az idegrendszernek.",
+    history: {
+      period: "1940-1980-as évek, Tel-Aviv",
+      figures: ["Moshé Feldenkrais (1904-1984)", "Yochanan Rywerant", "Ruthy Alon"],
+      texts: [
+        "M. Feldenkrais: Awareness Through Movement (1972; magyarul: Tudatosság mozgáson keresztül)",
+        "M. Feldenkrais: The Potent Self (1985)",
+        "Hillier, Worley: The effectiveness of the Feldenkrais method: a systematic review (Evidence-Based Complementary and Alternative Medicine, 2015)",
+      ],
+      body: "Feldenkrais Ukrajnában született fizikus volt, aki Párizsban dolgozott, és az egyik első európai judo-mester lett. Súlyos térdsérülése után saját mozgását kezdte tanulmányozni, és a fizika, az idegélettan és a harcművészet ismereteiből olyan tanulási módszert dolgozott ki, amely apró, lassú mozdulatokkal finomítja a mozgásmintákat.\n\nA csoportos „Tudatosság mozgáson keresztül” (ATM) leckék közül több a légzéssel foglalkozik; az egyik legismertebb a mérleghinta-légzés, amelyben a gyakorló a levegőt a has és a mellkas között ide-oda mozgatja.",
+    },
+    method: {
+      body: "A gyakorló többnyire hanyatt fekve, felhúzott térddel figyeli a légzését, majd a tanár szóbeli utasításai szerint apró mozdulatokat végez: például a bordák egy oldalát figyeli be- és kilégzéskor, a medencét billenti a légzés ritmusában, vagy a fejét fordítja a kilégzéssel. A mozdulatok kicsik, lassúak, fájdalom és erőlködés nélküliek, és sok a pihenő.\n\nA mérleghinta-légzés leckében a gyakorló belégzés után rövid, kényelmes szünetet tart, és ezalatt a hasát behúzza, a mellkasát kitágítja, majd fordítva, néhányszor; ezután szabadon lélegzik és megfigyeli a változást.",
+      mechanics: [
+        "Apró, lassú, erőlködés nélküli mozdulatok a légzéssel összekapcsolva",
+        "A bordák, a gerinc, a has és a medence együttmozgásának érzékelése",
+        "Változatok és ellentétes minták (például a has és a mellkas felváltott mozgása)",
+        "Pihenők és összehasonlító megfigyelés a lecke előtt és után",
+      ],
+      cycle: "Egy lecke 30-60 perc, sok pihenővel.",
+    },
+    science: {
+      body: "Hillier és Worley 2015-ös áttekintése szerint a Feldenkrais-módszer kedvező hatású lehet az egyensúlyra idősekben, és javíthatja a testtudatot, a vizsgálatok azonban kicsik és vegyes minőségűek. A légzőleckékről önálló kutatás nincs.",
+      mechanisms: [
+        "A légzés és a mozgás összefüggéseinek tudatosítása (propriocepció)",
+        "Új mozgásminták tanulása az idegrendszerben",
+        "A légzőizmok és a törzs szokásos feszültségének csökkenése",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Merev, egyoldalú légzési minta, bordaközi feszülés",
+      "Testtudat és mozgékonyság fejlesztése",
+      "Énekesek, zenészek, sportolók légzéstudatossága",
+    ],
+    contraindications: {
+      level: "alap",
+      risks: ["visszatartas"],
+      items: [
+        "A mérleghinta-légzés rövid légzésszünetét pánikbetegségben, szív- és érrendszeri betegségben hagyd el.",
+        "Akut gerincsérv vagy friss sérülés esetén orvosi egyeztetés szükséges.",
+        "Ha egy mozdulat fáj, tedd kisebbre, vagy csak képzeld el.",
+      ],
+      safety: "A leckék alapelve a kényelem: soha ne erőltesd a mozdulatot vagy a légzésszünetet.",
+    },
+    practice: {
+      posture: "Hanyatt fekvés felhúzott térddel, ülés.",
+      beginner: "Rövid, 20-30 perces lecke tanárral vagy hangfelvétellel.",
+      advanced: "Teljes ATM-lecke, egyéni óra (funkcionális integráció).",
+      prerequisites: "Nincs.",
+    },
+    related: ["middendorf-atelt-legzes", "lateralis-legzes", "rekeszlegzes"],
   },
 ];

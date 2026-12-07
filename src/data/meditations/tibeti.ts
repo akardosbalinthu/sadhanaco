@@ -1,10 +1,10 @@
 import type { Meditation } from "@/types/meditation";
 
-/** C. Tibeti buddhizmus (vadzsrajána) és dzogcsen (20–33.). A tibeti szavak nemzetközi átírása Wylie-rendszerű. */
+/** C. Tibeti buddhizmus (vadzsrajána) és dzogcsen (26–41.). A tibeti szavak nemzetközi átírása Wylie-rendszerű. */
 export const tibeti: Meditation[] = [
   {
     slug: "sine",
-    number: 20,
+    number: 26,
     name: "Siné (tibeti nyugalmi meditáció)",
     original: { text: "zhi gnas (siné) · śamatha", language: "tibeti · szanszkrit" },
     international: "Shamatha · Calm Abiding",
@@ -63,7 +63,7 @@ export const tibeti: Meditation[] = [
   },
   {
     slug: "lhaktong",
-    number: 21,
+    number: 27,
     name: "Lhaktong (tibeti belátás-meditáció)",
     original: { text: "lhag mthong (lhaktong) · vipaśyanā", language: "tibeti · szanszkrit" },
     international: "Vipashyana · Special Insight",
@@ -121,7 +121,7 @@ export const tibeti: Meditation[] = [
   },
   {
     slug: "tonglen",
-    number: 22,
+    number: 28,
     name: "Tonglen („adás és elfogadás”)",
     original: { text: "gtong len (tonglen)", language: "tibeti" },
     international: "Tonglen · Giving and Taking",
@@ -179,7 +179,7 @@ export const tibeti: Meditation[] = [
   },
   {
     slug: "jiddam-joga",
-    number: 23,
+    number: 29,
     name: "Jiddam-jóga (istenség-jóga: kjerim és dzogrim)",
     original: { text: "yi dam (jiddam) · bskyed rim (kjerim) · rdzogs rim (dzogrim)", language: "tibeti" },
     international: "Deity Yoga · Generation and Completion Stages",
@@ -238,7 +238,7 @@ export const tibeti: Meditation[] = [
   },
   {
     slug: "tummo",
-    number: 24,
+    number: 30,
     name: "Tummo (a belső tűz jógája)",
     original: { text: "gtum mo (tummo) · caṇḍālī", language: "tibeti · szanszkrit" },
     international: "Tummo · Inner Fire Yoga",
@@ -301,7 +301,7 @@ export const tibeti: Meditation[] = [
   },
   {
     slug: "osel",
-    number: 25,
+    number: 31,
     name: "Ösel (a tiszta fény jógája)",
     original: { text: "'od gsal (ösel) · prabhāsvara", language: "tibeti · szanszkrit" },
     international: "Clear Light Yoga · Sleep Yoga",
@@ -360,7 +360,7 @@ export const tibeti: Meditation[] = [
   },
   {
     slug: "milam",
-    number: 26,
+    number: 32,
     name: "Milam (álomjóga)",
     original: { text: "rmi lam (milam)", language: "tibeti" },
     international: "Dream Yoga",
@@ -419,7 +419,7 @@ export const tibeti: Meditation[] = [
   },
   {
     slug: "phowa",
-    number: 27,
+    number: 33,
     name: "Phowa (a tudat áthelyezése)",
     original: { text: "'pho ba (phowa) · saṃkrānti", language: "tibeti · szanszkrit" },
     international: "Phowa · Transference of Consciousness",
@@ -478,7 +478,7 @@ export const tibeti: Meditation[] = [
   },
   {
     slug: "csod",
-    number: 28,
+    number: 34,
     name: "Csöd (az ego „feláldozása”)",
     original: { text: "gcod (csöd)", language: "tibeti" },
     international: "Chöd · Cutting Through",
@@ -537,7 +537,7 @@ export const tibeti: Meditation[] = [
   },
   {
     slug: "mahamudra",
-    number: 29,
+    number: 35,
     name: "Mahámudrá (Csagcsen)",
     original: { text: "phyag rgya chen po (csagcsen) · mahāmudrā", language: "tibeti · szanszkrit" },
     international: "Mahamudra · The Great Seal",
@@ -595,7 +595,7 @@ export const tibeti: Meditation[] = [
   },
   {
     slug: "dzogcsen-semde",
-    number: 30,
+    number: 36,
     name: "Dzogcsen: Semde (a tudat osztálya)",
     original: { text: "sems sde (semde) · rdzogs chen", language: "tibeti" },
     international: "Dzogchen Semde · Mind Series",
@@ -653,7 +653,7 @@ export const tibeti: Meditation[] = [
   },
   {
     slug: "trekcso",
-    number: 31,
+    number: 37,
     name: "Dzogcsen: Trekcsö (áttörés)",
     original: { text: "khregs chod (trekcsö)", language: "tibeti" },
     international: "Trekchö · Cutting Through Solidity",
@@ -711,7 +711,7 @@ export const tibeti: Meditation[] = [
   },
   {
     slug: "togal",
-    number: 32,
+    number: 38,
     name: "Dzogcsen: Tögal (közvetlen átkelés)",
     original: { text: "thod rgal (tögal)", language: "tibeti" },
     international: "Thögal · Direct Crossing",
@@ -771,7 +771,7 @@ export const tibeti: Meditation[] = [
   },
   {
     slug: "vadzsraszatva",
-    number: 33,
+    number: 39,
     name: "Vadzsraszatva tisztító gyakorlat (mandala- és mantra-recitáció)",
     original: { text: "rdo rje sems dpa' (dordzse szempa) · Vajrasattva", language: "tibeti · szanszkrit" },
     international: "Vajrasattva Purification Practice",
@@ -826,5 +826,130 @@ export const tibeti: Meditation[] = [
       prerequisites: "Szóbeli átadás (lung), tanári útmutatás; a ngöndro előző lépései.",
     },
     related: ["jiddam-joga", "japa", "tonglen"],
+  },
+  {
+    slug: "lodzsong",
+    number: 40,
+    name: "Lodzsong (a hét pontos elmeképzés)",
+    original: { text: "བློ་སྦྱོང་ blo sbyong", language: "tibeti" },
+    international: "Lojong · Seven Points of Mind Training",
+    tradition: "tibeti",
+    lineage: "Kadam hagyomány (Atísa, Csekava Jese Dordzse), ma minden tibeti iskolában",
+    categories: ["sziv", "kontemplativ"],
+    difficulty: 3,
+    requiresInitiation: false,
+    goals: ["egyutterzes", "erzelmi", "onkutatas"],
+    states: ["onkritikus", "ragodo", "keresgelo"],
+    summary:
+      "Rövid, tömör mondásokra (szlogenekre) épülő gondolkodás- és szívképzés, amely a hétköznapi nehézségeket, sértéseket és kudarcokat az együttérzés gyakorlásának alkalmává fordítja. Csekava Jese Dordzse 12. századi „Hét pontos elmeképzése” 59 mondásba foglalja; része a tonglen is.",
+    history: {
+      period: "11-12. század, Tibet; Atísa tanításából a kadam szerzetesek rendszerezték",
+      figures: ["Atísa Dípankara Srídzsnyána (982-1054)", "Langri Thangpa (1054-1123)", "Csekava Jese Dordzse (1101-1175)", "Pema Csödrön (kortárs tanító)"],
+      texts: [
+        "Csekava: Az elmeképzés hét pontja (Blo sbyong don bdun ma)",
+        "Langri Thangpa: Nyolc vers az elme képzéséről",
+        "Sántidéva: Bódhicsarjávatára (8. század, a forrásszöveg)",
+      ],
+      body: "A hagyomány szerint Atísa Szumátrán, tanítójától, Szerlingpától tanulta a „magunk és mások felcserélésének” gyakorlatát, és Tibetbe hozta. A kadam szerzetesek eleinte titokban, szóban adták tovább a mondásokat, amíg Csekava le nem jegyezte őket hét pontba rendezve.\n\nA lodzsong ma a tibeti buddhizmus valamennyi iskolájában ismert, és nyugaton Csögyam Trungpa, Pema Csödrön és a dalai láma tanításai révén terjedt el. Az együttérzés-alapú képzési programok (például a CBCT) egyik forrása.",
+    },
+    method: {
+      anchor: "A mondások jelentése, és az együttérző szándék a hétköznapi helyzetekben.",
+      body: "A hét pont az előkészületekkel kezdődik (az értékes emberi lét, az állandótlanság, a cselekedetek következményei és a szenvedés szemlélése), majd a fő gyakorlat a relatív és a végső bódhicsitta, vagyis az együttérző szándék és a dolgok ürességének szemlélése. Ennek része a tonglen, a „küldés és befogadás” légzéshez kötött képzete. A további pontok a nehézségek ösvénnyé alakítását, az egész életre szóló gyakorlást, a haladás mércéit, a fogadalmakat és útmutatásokat foglalják össze.\n\nA gyakorló reggel felidézi a mondásokat, napközben a helyzetekhez kapcsolja őket (például: „Minden hibát egyetlen helyre tégy: önmagadra”, „Légy hálás mindenkinek”), este pedig átgondolja a napját. A mondásokat sokan kártyákon vagy füzetben forgatják.",
+      handling:
+        "A nehéz érzéseket a lodzsong a gyakorlás anyagának tekinti: a gyakorló nem fojtja el őket, és nem is azonosul velük, hanem rajtuk keresztül kapcsolódik mások hasonló szenvedéséhez.",
+    },
+    science: {
+      body: "A lodzsong önálló hatását nem vizsgálták, de rá épülő programokat igen. Az Emory Egyetem együttérzés-alapú tréningje (CBCT, Lobszang Tenzin Negi) kisebb randomizált vizsgálatokban a stresszre adott gyulladásos válasz csökkenését, gyermekotthonban élő serdülőknél a reménység növekedését mutatta. Az együttérzés-gyakorlatok általában a pozitív érzelmekhez és a gondoskodáshoz kötődő agyi hálózatokat aktiválják (Klimecki és mtsai, 2013).",
+      mechanisms: [
+        "Kognitív átkeretezés: a nehézség a gyakorlás alkalmává válik",
+        "Az együttérzéshez kötődő agyi hálózatok erősödése",
+        "Csökkenő önközpontú rágódás",
+        "Napi felidézés: a szándék beépülése a viselkedésbe",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Kapcsolati nehézségek, sértettség, harag",
+      "Az együttérzés és a türelem fejlesztése",
+      "Hétköznapokba épülő, szemlélődő gyakorlat keresőknek",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Súlyos önértékelési zavarban, depresszióban egyes mondások („minden hibát önmagadra”) önvádként értelmezhetők; tanárral értsd meg a jelentésüket.",
+        "Bántalmazó kapcsolatban a türelem gyakorlata nem jelenti a bántás eltűrését.",
+        "A tonglen elemnél kiégés, másodlagos traumatizáció esetén a hangsúly az önmagunk iránti együttérzésen legyen.",
+      ],
+      safety: "A mondások értelmezéséhez a hagyomány tanítói kommentárjai és tanár segítenek.",
+    },
+    practice: {
+      posture: "Reggeli és esti szemlélődés ülve; napközben bármikor.",
+      duration: "Reggel és este 10-20 perc, napközben folyamatosan.",
+      equipment: "A mondások listája.",
+      prerequisites: "Tanítás vagy kommentár ajánlott.",
+    },
+    related: ["tonglen", "metta", "karuna"],
+  },
+  {
+    slug: "lamrim",
+    number: 41,
+    name: "Lamrim szemlélődés (elemző meditáció)",
+    original: { text: "ལམ་རིམ་ lam rim · དཔྱད་སྒོམ་ dpyad sgom", language: "tibeti" },
+    international: "Lamrim · Analytical Meditation",
+    tradition: "tibeti",
+    lineage: "Kadam és gelug hagyomány (Atísa, Congkhapa)",
+    categories: ["kontemplativ"],
+    difficulty: 3,
+    requiresInitiation: false,
+    goals: ["egzisztencialis", "onkutatas", "egyutterzes"],
+    states: ["keresgelo", "ragodo"],
+    summary:
+      "Lépcsőzetes témák szerinti szemlélődés a megvilágosodás ösvényéről: az értékes emberi létről, a halálról és az állandótlanságról, a cselekedetek következményeiről, a szenvedésről, az együttérzésről és a valóság természetéről. Két mozzanata az elemző meditáció, amely okokat és érveket gondol végig, és a rögzítő meditáció, amely a kialakult belátásban megpihen.",
+    history: {
+      period: "11. századtól; nagy összefoglalása 1402-ből",
+      figures: ["Atísa (982-1054)", "Congkhapa (1357-1419)", "Gampopa (1079-1153)", "Pabongka Rinpocse (1878-1941)"],
+      texts: [
+        "Atísa: Bódhipatha-pradípa (Az ösvény lámpása)",
+        "Congkhapa: Lam rim csen mo (Az ösvény fokozatainak nagy kifejtése, 1402)",
+        "Gampopa: A felszabadulás drágakő ékessége",
+      ],
+      body: "A lamrim („az ösvény fokozatai”) Atísa rövid művén alapul, amely a buddhista tanításokat háromféle gyakorló képességei szerint rendezi: aki a jövő életek jólétére, aki a saját szabadulására, és aki minden lény javára törekszik. Congkhapa, a gelug iskola alapítója ezt nagy, rendszerező művé bővítette.\n\nA lamrim a gelug iskolában a napi gyakorlás alapja; rokon műfajok a többi iskolában is vannak (a kagyü Gampopa, a nyingma „négy gondolat, amely az elmét a Dharma felé fordítja”). Nyugaton a dalai láma és a gelug tanítók kurzusai tették ismertté.",
+    },
+    method: {
+      anchor: "Egy-egy lamrim téma okfejtése, majd az abból kialakuló belátás vagy érzés.",
+      body: "Egy ülés rendszerint előkészülettel kezdődik (menedékvétel, a motiváció felidézése), majd a gyakorló egy témát dolgoz fel. Az elemző szakaszban a témához tartozó érveket, példákat és saját tapasztalatokat gondolja végig, például hogy a halál biztos, az ideje bizonytalan, és halálakor csak a belső fejlődése segít. Amikor a végiggondolásból egy világos meggyőződés vagy érzés születik, a rögzítő szakaszban ebben egyhegyűen megpihen, amíg el nem halványul, majd újra elemez.\n\nA témák egymásra épülnek: az értékes emberi lét, a halál és állandótlanság, az alsó létformák, a menedék, a karma, a létforgatag szenvedése, az egyenlőség, a szeretet, az együttérzés, a bódhicsitta, végül a nyugodt elmélyülés és az üresség belátása.",
+      handling:
+        "A témához nem tartozó gondolatokat a gyakorló félreteszi; ha a téma nehéz érzéseket kelt (például a halál szemléleténél), visszatér a motivációhoz és az együttérzés szándékához.",
+    },
+    science: {
+      body: "A lamrimra nincs célzott kutatás. Egyes elemeinek rokonai vizsgáltak: a halál tudatosításának pszichológiai kutatásai (például a halandóság átgondolásának hatása az értékekre), valamint az együttérzés-gyakorlatok. A tibeti szerzeteseknél végzett vitás-elemző gyakorlatok kognitív hatásairól csak előzetes adatok vannak.",
+      mechanisms: [
+        "Strukturált kognitív átkeretezés: az értékek és a prioritások tisztázása",
+        "Belátás és egyhegyű figyelem váltakozása",
+        "Az együttérzés témáinál az együttérzéshez kötődő érzelmi hálózatok aktiválása",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Egzisztenciális kérdések, az értelem és az értékek keresése",
+      "Gondolkodó alkatúaknak, akik az ülést tartalommal szeretnék megtölteni",
+      "A tibeti buddhista tanítások rendszerezett megismerése",
+    ],
+    contraindications: {
+      level: "fokozott",
+      items: [
+        "Gyász, friss veszteség, súlyos depresszió esetén a halálról és a szenvedésről szóló témák megterhelők lehetnek; ezeket halaszd el, vagy tanárral végezd.",
+        "Vallási kényszerbetegségben a karma és az alsó létformák témái szorongást erősíthetnek.",
+        "Szorongásos zavarban rövid ülésekkel és a szeretet témáival kezdj.",
+      ],
+      safety: "A lamrimot hagyományosan tanár magyarázata alapján gyakorolják, a témák jelentésének helyes megértésével.",
+    },
+    practice: {
+      posture: "Egyenes ülés.",
+      duration: "20-45 perc, naponta egy téma.",
+      equipment: "Lamrim-vázlat vagy kommentár.",
+      prerequisites: "Tanítás a lamrim témáiról.",
+    },
+    related: ["marananuszati", "lodzsong", "lhaktong"],
   },
 ];

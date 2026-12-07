@@ -1,10 +1,10 @@
 import type { Meditation } from "@/types/meditation";
 
-/** K. Modern szekuláris és idegtudományi alapú módszerek (82–93.) */
+/** M. Modern szekuláris és idegtudományi alapú módszerek (99–118.) */
 export const szekularis: Meditation[] = [
   {
     slug: "transzcendentalis-meditacio",
-    number: 82,
+    number: 99,
     name: "Transzcendentális Meditáció (TM)",
     original: { text: "Transcendental Meditation · भावातीत ध्यान bhāvātīta dhyāna", language: "angol · szanszkrit" },
     international: "Transcendental Meditation (TM)",
@@ -63,7 +63,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "mbsr",
-    number: 83,
+    number: 100,
     name: "Tudatos jelenléten alapuló stresszcsökkentés (MBSR)",
     original: { text: "Mindfulness-Based Stress Reduction", language: "angol" },
     international: "MBSR",
@@ -124,7 +124,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "mbct",
-    number: 84,
+    number: 101,
     name: "Tudatos jelenléten alapuló kognitív terápia (MBCT)",
     original: { text: "Mindfulness-Based Cognitive Therapy", language: "angol" },
     international: "MBCT",
@@ -184,7 +184,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "body-scan",
-    number: 85,
+    number: 102,
     name: "Testpásztázás (body scan)",
     original: { text: "Body Scan", language: "angol" },
     international: "Body Scan Meditation",
@@ -245,7 +245,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "nsdr",
-    number: 86,
+    number: 103,
     name: "Nem alvásos mély pihenés (NSDR)",
     original: { text: "Non-Sleep Deep Rest", language: "angol" },
     international: "NSDR · Non-Sleep Deep Rest",
@@ -304,7 +304,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "valasztas-nelkuli-tudatossag",
-    number: 87,
+    number: 104,
     name: "Választás nélküli tudatosság",
     original: { text: "Choiceless Awareness", language: "angol" },
     international: "Choiceless Awareness",
@@ -362,7 +362,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "msc",
-    number: 88,
+    number: 105,
     name: "Tudatos önegyüttérzés program (MSC)",
     original: { text: "Mindful Self-Compassion", language: "angol" },
     international: "MSC · Mindful Self-Compassion",
@@ -422,7 +422,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "open-focus",
-    number: 89,
+    number: 106,
     name: "Nyitott fókusz (Open Focus)",
     original: { text: "Open Focus", language: "angol" },
     international: "Open Focus Training",
@@ -480,7 +480,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "somatic-experiencing",
-    number: 90,
+    number: 107,
     name: "Szomatikus élményfeldolgozás (Somatic Experiencing, SE)",
     original: { text: "Somatic Experiencing®", language: "angol" },
     international: "Somatic Experiencing (SE)",
@@ -540,7 +540,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "rain",
-    number: 91,
+    number: 108,
     name: "RAIN (felismerés, megengedés, vizsgálat, gondoskodás)",
     original: { text: "RAIN: Recognize · Allow · Investigate · Nurture", language: "angol" },
     international: "RAIN Practice",
@@ -599,7 +599,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "koherens-legzes",
-    number: 92,
+    number: 109,
     name: "Koherens légzés és HRV-biofeedback",
     original: { text: "Coherent Breathing · Resonance Frequency Breathing", language: "angol" },
     international: "Coherent Breathing · HRV Biofeedback",
@@ -660,7 +660,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "sotet-elvonulas",
-    number: 93,
+    number: 110,
     name: "Sötét elvonulás és érzékszervi megvonás (flotáció)",
     original: { text: "mun mtshams (munccham) · Floatation-REST", language: "tibeti · angol" },
     international: "Dark Retreat · Floatation REST",
@@ -719,5 +719,531 @@ export const szekularis: Meditation[] = [
       prerequisites: "Flotációhoz nincs; sötét elvonuláshoz haladó gyakorlat, felmérés, mester vagy tapasztalt vezető.",
     },
     related: ["togal", "trekcso", "bon-thigle"],
+  },
+  {
+    slug: "autogen-trening",
+    number: 111,
+    name: "Autogén tréning (Schultz)",
+    original: { text: "Autogenes Training", language: "német" },
+    international: "Autogenic Training",
+    tradition: "szekularis",
+    lineage: "Klinikai relaxációs módszer (Johannes Heinrich Schultz, Wolfgang Luthe)",
+    categories: ["szomatikus", "fokuszalt"],
+    difficulty: 2,
+    requiresInitiation: false,
+    goals: ["stressz", "alvas", "feszultsegoldas", "testtudat"],
+    states: ["tulporgott", "ragodo", "kimerult"],
+    summary:
+      "Rövid, belsőleg ismételt mondatokra épülő önrelaxáció, amelyben a figyelem sorban a testi nehézség, a melegség, a nyugodt szívverés és légzés érzetére irányul. Johannes Heinrich Schultz német pszichiáter dolgozta ki az 1920-as években; Európában ma is az egyik legelterjedtebb klinikai relaxációs módszer.",
+    history: {
+      period: "1920-as évek, Németország; könyv alakban 1932-től",
+      figures: ["Johannes Heinrich Schultz (1884-1970)", "Oskar Vogt (agykutató, a hipnózis kutatója)", "Wolfgang Luthe (1922-1985)"],
+      texts: [
+        "J. H. Schultz: Das autogene Training. Konzentrative Selbstentspannung (1932)",
+        "W. Luthe (szerk.): Autogenic Therapy, 1-6. kötet (1969-1973)",
+        "Stetter, Kupper: Autogenic training: a meta-analysis of clinical outcome studies (Applied Psychophysiology and Biofeedback, 2002)",
+      ],
+      body: "Schultz Oskar Vogt hipnóziskutatásaiból indult ki: Vogt megfigyelte, hogy a hipnózisban jártas páciensek egy része önállóan is el tudja érni a nehézség és a melegség ellazult érzését. Schultz ebből olyan önálló módszert alakított ki, amely hipnotizőr nélkül, a gyakorló saját figyelmével működik; innen a neve: autogén, vagyis „önmagából keletkező”.\n\nTanítványa, Wolfgang Luthe Kanadában rendszerezte és bővítette a módszert. Németországban, Ausztriában és Magyarországon a pszichoterápiás és a pszichoszomatikus gyakorlat része lett, és sok helyen ma is csoportos tanfolyamként oktatják.",
+    },
+    method: {
+      anchor: "A test egyes részeinek érzete, egy-egy rövid, belsőleg ismételt mondattal összekapcsolva.",
+      body: "Az alapfok hat standard gyakorlatból áll, amelyeket a gyakorló hetek alatt, egymás után sajátít el. Mindegyikhez tartozik egy rövid, egyszerű belső mondat, amelyet nyugodtan, többször ismételve kísér a figyelem. A gyakorlás nem akarati erőfeszítés: a mondat csak irányt ad, a gyakorló passzívan, „megengedően” figyeli, ami a testében történik.\n\nMinden gyakorlást a „visszavétel” zár: néhány erőteljes kar- és lábmozdulat, mély lélegzet és szemnyitás, hogy az ellazult állapotból éber állapotba térjen vissza. A felsőfok képi, önvizsgáló gyakorlatai már pszichoterápiás keretbe tartoznak.",
+      phases: [
+        { name: "Nehézség", duration: "1-2. hét", description: "A karok és lábak elnehezülésének érzete, az izomtónus csökkenésével összefüggésben." },
+        { name: "Melegség", duration: "3-4. hét", description: "A végtagok melegségének érzete, amely a bőr ereinek kitágulásával jár együtt." },
+        { name: "Szív és légzés", duration: "5-7. hét", description: "A nyugodt, egyenletes szívverés és a magától történő, nyugodt légzés megfigyelése." },
+        { name: "Napfonat és homlok", duration: "8-10. hét", description: "A has melegségének és a homlok kellemes hűvösségének érzete." },
+      ],
+      handling:
+        "A kalandozó gondolatokat a gyakorló nem küzdi le, csak visszatér a mondathoz és az érzethez. Ha egy érzet nem jelenik meg, azt sem erőlteti: a módszer szerint a passzív figyelem a lényeg.",
+    },
+    science: {
+      body: "Stetter és Kupper 2002-es metaanalízise 60 vizsgálat alapján közepes vagy nagy hatást talált feszültségi fejfájásban, enyhe magas vérnyomásban, szorongásos zavarokban, enyhe depresszióban és alvászavarokban; a vizsgálatok minősége vegyes. A gyakorlás alatt a szívfrekvencia és az izomtónus csökken, a bőrhőmérséklet a kézen emelkedik.\n\nA hatás egy része a többi relaxációs módszerrel közös, és a rendszeres, hosszabb tanulási idő a lemorzsolódás egyik oka.",
+      mechanisms: [
+        "Csökkenő izomtónus és szimpatikus aktivitás",
+        "Perifériás értágulat: a melegség érzete mérhető bőrhőmérséklet-emelkedéssel jár",
+        "Önszuggesztió és figyelemirányítás a test érzeteire",
+        "Rendszeres gyakorlással feltételesen kialakuló, gyorsan előhívható relaxáció",
+      ],
+      evidence: "mersekelt",
+    },
+    indications: [
+      "Krónikus stressz, feszültségi fejfájás",
+      "Elalvási nehézség, nyugtalan esték",
+      "Pszichoszomatikus panaszok kiegészítő kezelése",
+      "Strukturált, otthon is gyakorolható módszert keresőknek",
+    ],
+    contraindications: {
+      level: "fokozott",
+      items: [
+        "Szívbetegség, ritmuszavar esetén a szívre irányuló gyakorlatot orvosi egyeztetéssel vagy kihagyva végezd.",
+        "Alacsony vérnyomásban az ellazulás után lassan állj fel, mert szédülést okozhat.",
+        "Pszichotikus zavar, súlyos disszociáció esetén csak terapeuta kíséretében.",
+        "Cukorbetegségben a has melegségére irányuló gyakorlat után figyeld a vércukrot, ha tapasztaltál már ingadozást.",
+      ],
+      safety: "Minden gyakorlást zárj visszavétellel (mozgás, mély lélegzet, szemnyitás), és vezetés előtt ne gyakorold.",
+    },
+    practice: {
+      posture: "Fekvés, vagy ülés széken előrehajló „kocsis” testtartásban.",
+      duration: "Naponta 2-3 alkalommal 3-10 perc.",
+      equipment: "Nem szükséges.",
+      prerequisites: "Tanfolyam vagy képzett oktató ajánlott, különösen a szívre irányuló gyakorlatnál.",
+    },
+    related: ["progressziv-izomrelaxacio", "relaxacios-valasz", "body-scan"],
+  },
+  {
+    slug: "progressziv-izomrelaxacio",
+    number: 112,
+    name: "Progresszív izomrelaxáció (Jacobson)",
+    original: { text: "Progressive Muscle Relaxation", language: "angol" },
+    international: "Progressive Muscle Relaxation (PMR)",
+    tradition: "szekularis",
+    lineage: "Edmund Jacobson módszere és a Bernstein-Borkovec-féle rövidített változat",
+    categories: ["szomatikus"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["feszultsegoldas", "stressz", "alvas", "testtudat"],
+    states: ["tulporgott", "ragodo", "szetszort"],
+    summary:
+      "Izomcsoportról izomcsoportra haladó gyakorlat, amelyben a gyakorló röviden megfeszít, majd elenged egy-egy izomcsoportot, és figyeli a feszültség és az ellazulás közti különbséget. Edmund Jacobson amerikai orvos dolgozta ki az 1920-as években; ma a szorongás és az álmatlanság kezelésének egyik alapeszköze.",
+    history: {
+      period: "1908-1938 között kidolgozva, Chicago; rövidített formában 1973-tól",
+      figures: ["Edmund Jacobson (1888-1983)", "Joseph Wolpe (1915-1997)", "Douglas Bernstein", "Thomas Borkovec"],
+      texts: [
+        "E. Jacobson: Progressive Relaxation (1929)",
+        "E. Jacobson: You Must Relax (1934)",
+        "D. Bernstein, T. Borkovec: Progressive Relaxation Training (1973)",
+      ],
+      body: "Jacobson azt vizsgálta, hogy a lelki feszültség hogyan jelenik meg az izmokban, és elektromos mérésekkel kimutatta, hogy a gondolkodás és a képzelet is apró izomaktivitással jár. Eredeti módszere hónapokig tartó, finom tréning volt, amelyben a páciens egyre kisebb feszültségeket tanult észrevenni és elengedni.\n\nJoseph Wolpe az 1950-es években a rövidített változatot a szisztematikus deszenzitizáció részévé tette, Bernstein és Borkovec pedig 1973-ban 16 izomcsoportos, szabványos protokollt írt. Ez a változat lett a kognitív viselkedésterápia és az alvásterápia része.",
+    },
+    method: {
+      anchor: "Egy-egy izomcsoport megfeszítésének és elengedésének érzete, a kettő közti különbség.",
+      body: "A gyakorló egy meghatározott sorrendben halad végig a testén (kéz, alkar, felkar, arc, nyak, váll, mellkas, has, comb, lábszár, lábfej). Minden izomcsoportot néhány másodpercig mérsékelten megfeszít, majd egyszerre elenged, és fél percig figyeli az ellazulást. A feszítés sosem erőltetett: nagyjából a maximális erő fele elegendő.\n\nA tréning előrehaladtával a csoportok összevonhatók, később a feszítés elhagyható (csak elengedés), végül a gyakorló egy szó vagy egy lélegzet kíséretében, néhány másodperc alatt is el tud lazulni.",
+      phases: [
+        { name: "16 izomcsoport", duration: "1-2. hét", description: "A teljes protokoll feszítéssel és elengedéssel." },
+        { name: "7, majd 4 csoport", duration: "3-5. hét", description: "Összevont izomcsoportok, rövidebb gyakorlás." },
+        { name: "Elengedés feszítés nélkül", duration: "6. héttől", description: "Az emlékezetből felidézett ellazulás." },
+        { name: "Gyors relaxáció", description: "Hétköznapi helyzetekben, néhány lélegzet alatt előhívott ellazulás." },
+      ],
+      handling:
+        "A gondolatok elkalandozása esetén a gyakorló visszatér az aktuális izomcsoporthoz. Görcs vagy fájdalom esetén az adott csoportot csak elengedéssel, feszítés nélkül végzi.",
+    },
+    science: {
+      body: "A progresszív izomrelaxáció az egyik legtöbbet vizsgált relaxációs módszer. Metaanalízisek szerint csökkenti a szorongást (Manzoni és mtsai, 2008, BMC Psychiatry, a relaxációs módszerek összességére), és az álmatlanság kognitív viselkedésterápiájának bevett része. Kedvező eredmények vannak fejfájásban, várandósság alatti stresszben és daganatos betegek tüneteinek enyhítésében is.\n\nA hatás egy része a figyelem testre fordításából és a rendszeres pihenésből fakad, ezért aktív kontrollal szemben a különbség kisebb.",
+      mechanisms: [
+        "Az izomfeszültség tudatosítása és csökkentése",
+        "A szimpatikus aktivitás és a szívfrekvencia csökkenése",
+        "Feltételes relaxáció: az ellazulás egy jelzésre előhívhatóvá válik",
+        "A szorongó gondolatokról a testérzetekre terelt figyelem",
+      ],
+      evidence: "mersekelt",
+    },
+    indications: [
+      "Szorongás, krónikus stressz",
+      "Elalvási nehézség",
+      "Feszültségi fejfájás, váll- és nyakfeszülés",
+      "Akiknek a csendes ülés nehéz, és konkrét testi feladatra van szükségük",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Friss sérülés, izomhúzódás, ízületi gyulladás esetén az érintett részt hagyd ki, vagy csak elengedéssel dolgozz.",
+        "Magas vérnyomásban, szívbetegségben a feszítés legyen nagyon enyhe, és ne tartsd vissza közben a lélegzeted.",
+        "Várandósság alatt a hasizmok megfeszítését hagyd el.",
+      ],
+      safety: "A feszítés mérsékelt legyen, a légzés közben folyamatos; görcskészség esetén rövidebb feszítéssel dolgozz.",
+    },
+    practice: {
+      posture: "Fekvés vagy kényelmes ülés.",
+      duration: "Kezdetben 15-25 perc, később 5-10 perc.",
+      equipment: "Hangfelvétel segíthet az elején.",
+      prerequisites: "Nincs.",
+    },
+    related: ["autogen-trening", "body-scan", "joga-nidra"],
+  },
+  {
+    slug: "relaxacios-valasz",
+    number: 113,
+    name: "Relaxációs válasz (Benson)",
+    original: { text: "The Relaxation Response", language: "angol" },
+    international: "Relaxation Response (Herbert Benson)",
+    tradition: "szekularis",
+    lineage: "Herbert Benson, Harvard Medical School, Benson-Henry Institute",
+    categories: ["fokuszalt", "mantra"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["stressz", "feszultsegoldas", "alvas"],
+    states: ["tulporgott", "ragodo", "kimerult"],
+    summary:
+      "Egyszerű, vallási kereten kívüli ülőgyakorlat: csendes környezet, egy választott szó vagy rövid kifejezés ismétlése a kilégzéssel, és passzív, megengedő hozzáállás a felmerülő gondolatokhoz. Herbert Benson kardiológus írta le 1975-ben a meditáció közös élettani hatásaként.",
+    history: {
+      period: "1968-1975, Harvard; a módszer azóta a testi-lelki orvoslás része",
+      figures: ["Herbert Benson (1935-2022)", "Robert Keith Wallace", "Miriam Z. Klipper (társszerző)"],
+      texts: [
+        "H. Benson, M. Z. Klipper: The Relaxation Response (1975)",
+        "Benson, Beary, Carol: The relaxation response (Psychiatry, 1974)",
+        "Bhasin és mtsai: Relaxation response induces temporal transcriptome changes in energy metabolism, insulin secretion and inflammatory pathways (PLoS One, 2013)",
+      ],
+      body: "Benson a Transzcendentális Meditációt gyakorlók vizsgálatából indult ki, és arra jutott, hogy a megfigyelt élettani változások (lassuló anyagcsere, szívverés és légzés) nem egy adott módszerhez kötődnek. A jelenséget a stresszválasz ellentéteként „relaxációs válasznak” nevezte, és négy közös elemet írt le, amelyek sok vallási és világi gyakorlatban megtalálhatók.\n\nAz 1975-ös könyv milliós példányszámban jelent meg, és a meditáció egészségügyi elfogadásának egyik fordulópontja lett. Benson később a Massachusetts General Hospital testi-lelki orvoslási intézetét vezette.",
+    },
+    method: {
+      anchor: "Egy választott, semleges vagy személyesen fontos szó, hang vagy rövid kifejezés, a kilégzéssel összekapcsolva.",
+      body: "Benson négy elemet tart szükségesnek: csendes környezetet, egy mentális eszközt (szót, hangot, kifejezést vagy egy tárgyat), passzív hozzáállást és kényelmes testhelyzetet. A gyakorló csukott szemmel, ellazult izmokkal ül, orron át lélegzik, és minden kilégzéssel csendben elmondja a választott szót. Benson eredetileg az angol „one” (egy) szót javasolta, később azt is, hogy a gyakorló a saját hitéből vagy kultúrájából válasszon kifejezést.\n\nAz ülés végén a gyakorló még néhány percig csukott, majd nyitott szemmel ül, mielőtt feláll. Benson napi egy-két alkalmat javasolt, nem közvetlenül étkezés után.",
+      handling:
+        "A passzív hozzáállás a módszer kulcsa: a gyakorló nem értékeli, hogy „jól csinálja-e”, és ha gondolatok jelennek meg, egyszerűen visszatér a szóhoz.",
+    },
+    science: {
+      body: "A relaxációs válasz során csökken az oxigénfogyasztás, a szívfrekvencia, a légzésszám és a vérnyomás. Bhasin és munkatársai 2013-as vizsgálata a génkifejeződésben is mért változásokat (energia-anyagcsere, gyulladásos útvonalak), ezek klinikai jelentősége még nem tisztázott. A Benson-Henry Intézet programjai magas vérnyomásban és krónikus betegségekben az egészségügyi ellátás igénybevételének csökkenésével jártak egy megfigyeléses vizsgálatban.\n\nA módszer hatása nagyrészt megegyezik a többi egyszerű, összpontosító relaxációs gyakorlatéval; éppen ez volt Benson fő állítása.",
+      mechanisms: [
+        "A szimpatikus aktivitás csökkenése: lassuló szívverés és légzés",
+        "A vérnyomás mérsékelt csökkenése rendszeres gyakorlással",
+        "Ismétlés és passzív figyelem: a rágódó gondolatok megszakítása",
+        "Lehetséges hatás a gyulladásos és stresszhez kötődő génkifejeződésre (előzetes adat)",
+      ],
+      evidence: "mersekelt",
+    },
+    indications: [
+      "Krónikus stressz, feszültség",
+      "Magas vérnyomás kiegészítő kezelése, az orvosi kezelés mellett",
+      "Elalvási nehézség",
+      "Egyszerű, vallási kötődés nélküli kezdő gyakorlat",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Súlyos depresszióban a befelé forduló ülés önmagában nem kezelés.",
+        "Pszichotikus zavar vagy disszociáció esetén hosszabb ülések csak szakemberrel egyeztetve.",
+        "A vérnyomás- vagy egyéb gyógyszeres kezelést ne hagyd abba a gyakorlás miatt.",
+      ],
+      safety: "Rövid ülésekkel kezdj, és az ülés után lassan állj fel.",
+    },
+    practice: {
+      posture: "Kényelmes ülés, csukott szemmel.",
+      duration: "10-20 perc, naponta egyszer vagy kétszer.",
+      equipment: "Nem szükséges.",
+      prerequisites: "Nincs.",
+    },
+    related: ["transzcendentalis-meditacio", "autogen-trening", "japa"],
+  },
+  {
+    slug: "focusing",
+    number: 114,
+    name: "Focusing (Gendlin)",
+    original: { text: "Focusing · felt sense", language: "angol" },
+    international: "Focusing (Eugene Gendlin)",
+    tradition: "szekularis",
+    lineage: "Eugene Gendlin, Chicagói Egyetem, a személyközpontú pszichoterápia köréből",
+    categories: ["kontemplativ", "szomatikus"],
+    difficulty: 2,
+    requiresInitiation: false,
+    goals: ["erzelmi", "onkutatas", "testtudat"],
+    states: ["ragodo", "befagyott", "keresgelo"],
+    summary:
+      "Befelé figyelő gyakorlat, amelyben a gyakorló egy élethelyzetet vagy problémát nem gondolkodással, hanem a test homályos, egészleges érzetén (felt sense) keresztül közelít meg, és megvárja, amíg ez az érzet szóban vagy képben megfogalmazódik. Eugene Gendlin filozófus és pszichológus dolgozta ki a pszichoterápia hatékony elemeinek kutatásából.",
+    history: {
+      period: "1960-as évek, Chicago; könyv alakban 1978-tól",
+      figures: ["Eugene T. Gendlin (1926-2017)", "Carl Rogers (1902-1987)", "Ann Weiser Cornell"],
+      texts: [
+        "E. T. Gendlin: Focusing (1978)",
+        "E. T. Gendlin: Focusing-Oriented Psychotherapy (1996)",
+        "A. Weiser Cornell: The Power of Focusing (1996)",
+      ],
+      body: "Gendlin Carl Rogers munkatársaként terápiás ülések hangfelvételeit elemezte, és azt találta, hogy a sikeres terápiák már az első alkalmakon előre jelezhetők: azok a kliensek fejlődtek, akik beszéd közben lelassítottak, és egy még szavakba nem öntött, testben érzett jelentést kerestek. Ezt a képességet tanítható lépésekre bontotta, és „focusingnak” nevezte.\n\nA módszert a Nemzetközi Focusing Intézet terjeszti; ma terápiában, önsegítésben és párban (focusing-partnerség) is gyakorolják.",
+    },
+    method: {
+      anchor: "A felt sense: egy helyzethez kapcsolódó, a test közepén (mellkas, has) érzett homályos, még meg nem nevezett érzet.",
+      body: "Gendlin eredeti leírása hat mozzanatot különít el, amelyek a gyakorlatban rugalmasan követik egymást. A gyakorló először barátságos távolságba helyezi a pillanatnyi gondjait, majd kiválaszt egyet, és megfigyeli, milyen érzetet kelt az egész a testében. Ezután keres egy szót, kifejezést vagy képet, amely illik az érzethez, és visszaellenőrzi, hogy valóban illik-e. Ha igen, gyakran egy kis testi oldódás (felt shift) kíséri.\n\nA kérdezés szakaszában a gyakorló nyitott kérdést tesz fel az érzetnek (például: mi kellene ennek?), és megvárja, mi jön a testből, nem a fejből. A záró mozzanat a megjelenő új jelentés barátságos befogadása.",
+      phases: [
+        { name: "Tér teremtése", description: "A pillanatnyi gondok sorra vétele és barátságos félreállítása." },
+        { name: "Felt sense", description: "Egy kiválasztott helyzet egészleges testi érzetének megtalálása." },
+        { name: "Fogantyú és rezonálás", description: "Illő szó vagy kép keresése, és összevetése az érzettel." },
+        { name: "Kérdezés és befogadás", description: "Nyitott kérdés az érzetnek, majd a megjelenő változás befogadása." },
+      ],
+      handling:
+        "A focusing nem elemez és nem magyaráz: a gyakorló a felmerülő érzéseket „mellé ül” módon, kíváncsian és barátságosan kíséri, anélkül, hogy beléjük merülne vagy elhárítaná őket.",
+    },
+    science: {
+      body: "Hendricks 2002-es áttekintése szerint a terápiás folyamatban mért „tapasztalási szint” (experiencing) és a focusing képessége több tucat vizsgálatban összefüggött a jobb terápiás kimenettel. A focusing mint önálló beavatkozás kutatása kisebb, randomizált vizsgálatokra épül (például krónikus fájdalomban és daganatos betegek jóllétében), ezért a bizonyíték előzetes.\n\nA módszer rokon az interocepcióval és az érzelmek megnevezésével (affect labeling) foglalkozó kutatásokkal, amelyek szerint az érzés szavakba öntése csökkentheti az érzelmi reaktivitást.",
+      mechanisms: [
+        "Interoceptív figyelem a test belső érzeteire",
+        "Érzelmek megnevezése: az érzelmi reaktivitás csökkenése",
+        "Lelassított, nem ítélkező önreflexió a rágódás helyett",
+        "Új jelentés keletkezése a testi érzet és a szavak egyeztetésében",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Döntési helyzetek, elakadás, nehezen megfogalmazható érzések",
+      "Rágódás, amelyből a gondolkodás nem vezet ki",
+      "Önismeret, kreatív munka",
+      "Terápia kiegészítése, terapeuta vagy focusing-partner mellett",
+    ],
+    contraindications: {
+      level: "fokozott",
+      items: [
+        "Feldolgozatlan trauma esetén a testi érzetekre irányuló figyelem elárasztó lehet; ilyenkor képzett terapeutával gyakorold.",
+        "Súlyos depresszióban vagy pszichotikus zavarban nem helyettesíti a kezelést.",
+        "Disszociációra hajlamosaknál a befelé figyelést mindig kísérje a környezet és a talaj érzékelése.",
+      ],
+      safety: "Ha egy érzés túl erősnek tűnik, a módszer szerint is jó lépés távolabb tenni, és a kapcsolatot a környezettel újra felvenni.",
+    },
+    practice: {
+      posture: "Kényelmes ülés.",
+      duration: "15-40 perc.",
+      equipment: "Nem szükséges; párban egy figyelő társ segít.",
+      prerequisites: "Bevezető tanfolyam vagy könyv; nehéz témáknál képzett kísérő.",
+    },
+    related: ["rain", "somatic-experiencing", "msc"],
+  },
+  {
+    slug: "tudatos-eves",
+    number: 115,
+    name: "Tudatos evés (MB-EAT)",
+    original: { text: "Mindfulness-Based Eating Awareness Training", language: "angol" },
+    international: "Mindful Eating · MB-EAT",
+    tradition: "szekularis",
+    lineage: "Jean Kristeller, Indiana State University; az MBSR mazsola-gyakorlatából",
+    categories: ["nyitott", "szomatikus"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["testtudat", "erzelmi", "stressz"],
+    states: ["szetszort", "ragodo", "onkritikus"],
+    summary:
+      "Az evés lassított, érzékszervi megfigyelése, és a test éhség- és jóllakottság-jelzéseinek tudatosítása. Jean Kristeller pszichológus kilenc-tíz hetes programja (MB-EAT) a kényszeres és az érzelmi evés kezelésére készült; egyszerűbb formája, a tudatos evés, a mindfulness-programok gyakori része.",
+    history: {
+      period: "1990-es évek, Egyesült Államok; a program 2011-től részletes leírással",
+      figures: ["Jean L. Kristeller", "Ruth Q. Wolever", "Jon Kabat-Zinn (a mazsola-gyakorlat az MBSR-ből)", "Thich Nhat Hanh"],
+      texts: [
+        "Kristeller, Wolever: Mindfulness-based eating awareness training for treating binge eating disorder (Eating Disorders, 2011)",
+        "Kristeller és mtsai: Mindfulness-based eating awareness training (MB-EAT) for binge eating: a randomized clinical trial (Mindfulness, 2014)",
+        "J. Kristeller, A. Bowman: The Joy of Half a Cookie (2015)",
+      ],
+      body: "Az evés tudatos megfigyelése régi szerzetesi gyakorlat (a zen étkezési szertartásoktól a buddhista étkezés előtti szemlélődésig). A nyugati mindfulness-programokban Jon Kabat-Zinn mazsola-gyakorlata tette ismertté: az első MBSR-alkalmon a résztvevők egyetlen mazsolát vizsgálnak meg és esznek meg lassan, minden érzékükkel.\n\nJean Kristeller ebből a kiindulásból, meditációs gyakorlatokat és az éhség, a jóllakottság és az íz finom érzékelését összekapcsolva dolgozta ki az MB-EAT programot falásrohamos evészavarra és túlsúlyra.",
+    },
+    method: {
+      anchor: "Az étel látványa, illata, íze és állaga, valamint a testi éhség és jóllakottság jelzései.",
+      body: "A gyakorló egy kis falatot lassan, minden érzékével megvizsgál: megnézi, megszagolja, figyeli, ahogy a szájba kerül, és hogyan változik az íze rágás közben. Az MB-EAT program ezt kiegészíti az éhség és a jóllakottság belső skálán történő megfigyelésével, az „ízlelési jóllakottság” (amikor egy íz már kevésbé élvezetes) felismerésével, és rövid meditációkkal az evés előtti pillanatokra.\n\nA program része az érzelmi kiváltó okok (unalom, szomorúság, stressz) észrevétele, és egy rövid megállás a választás előtt. A cél nem a diéta, hanem a test jelzéseinek újbóli megtanulása és a kényszeresség oldása.",
+      handling:
+        "Az ítélkező gondolatokat (bűntudat, szabályok) a gyakorló észreveszi, és visszatér az érzékeléshez. A program kifejezetten kerüli a tiltásokat.",
+    },
+    science: {
+      body: "Kristeller és munkatársai 2014-es randomizált vizsgálatában az MB-EAT csökkentette a falásrohamok gyakoriságát és a depressziós tüneteket; a hatás hasonló volt egy pszichoedukációs kontrollhoz, a várólistánál jobb volt. A tudatos evés programjainak metaanalízisei a kényszeres és érzelmi evés csökkenését mutatják, a testsúlyra gyakorolt hatás kicsi és bizonytalan.\n\nA lassabb evés kísérletekben kisebb energiabevitellel jár, a jóllakottság érzése ugyanis a gyomor és a bél hormonális jelzéseivel késve érkezik.",
+      mechanisms: [
+        "Interoceptív figyelem: az éhség és a jóllakottság jelzéseinek felismerése",
+        "Lassabb evés: a jóllakottság hormonális jelzései időben érvényesülnek",
+        "Az érzelmi kiváltó okok és a kényszeres reakció szétválasztása",
+        "Kevesebb önkritika, rugalmasabb viszony az evéshez",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Érzelmi evés, falásrohamok (szakember mellett)",
+      "Kapkodó, figyelmetlen étkezés",
+      "Az érzékszervi jelenlét egyszerű, hétköznapi gyakorlása",
+    ],
+    contraindications: {
+      level: "fokozott",
+      items: [
+        "Evészavar (anorexia, bulimia, falászavar) esetén csak kezelőorvos vagy pszichológus kíséretében.",
+        "Ha az evés figyelése szorongást, kontrollkényszert erősít, hagyd abba, és kérj szakmai segítséget.",
+        "Cukorbetegségben vagy étkezéshez kötött gyógyszereknél az étkezések időzítését az orvosi útmutatás szerint tartsd.",
+      ],
+      safety: "A gyakorlat a figyelemről szól, nem a mennyiség korlátozásáról; ne használd fogyókúrás szabályként.",
+    },
+    practice: {
+      posture: "Ülve, asztalnál, zavaró tényezők (telefon, képernyő) nélkül.",
+      duration: "Egy-egy falat 3-5 perc; egy teljes étkezés.",
+      equipment: "Egy kis falat étel.",
+      prerequisites: "Nincs; az MB-EAT programot képzett oktató vezeti.",
+    },
+    related: ["mbsr", "orjoki", "body-scan"],
+  },
+  {
+    slug: "erdofurdo",
+    number: 116,
+    name: "Erdőfürdő (sinrin-joku)",
+    original: { text: "森林浴 shinrin-yoku", language: "japán" },
+    international: "Forest Bathing · Shinrin-yoku",
+    tradition: "szekularis",
+    lineage: "Japán erdészeti és egészségügyi program (1982-től), erdőterápia",
+    categories: ["nyitott", "szomatikus"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["stressz", "feszultsegoldas", "testtudat"],
+    states: ["tulporgott", "kimerult", "szetszort"],
+    summary:
+      "Lassú, céltalan időzés az erdőben, amelyben a figyelem az érzékekre irányul: a fák illatára, a levelek hangjára, a fényre, a talaj tapintására. Japánban az 1980-as években népegészségügyi programként indult; ma kutatott erdőterápiás módszer.",
+    history: {
+      period: "1982, Japán; tudományos kutatás a 2000-es évektől",
+      figures: ["Akijama Tomohide (a japán erdészeti hivatal vezetője)", "Li Csing (Qing Li, orvos, kutató)", "Mijazaki Josifumi (kutató)"],
+      texts: [
+        "Q. Li: Shinrin-Yoku. The Art and Science of Forest Bathing (2018)",
+        "Li és mtsai: Forest bathing enhances human natural killer activity and expression of anti-cancer proteins (2007)",
+        "Wen és mtsai: Medical empirical research on forest bathing (Shinrin-yoku): a systematic review (Environmental Health and Preventive Medicine, 2019)",
+      ],
+      body: "A „sinrin-joku” kifejezést 1982-ben alkotta meg a japán erdészeti hivatal, hogy a városi stressz ellensúlyozására az erdőben töltött időt népszerűsítse. Japánban ma tanúsított erdőterápiás ösvények és képzett vezetők vannak.\n\nA gyakorlat hasonlít a világ sok kontemplatív hagyományának természetben végzett szemlélődéséhez, de vallási keret nélkül, egészségmegőrző céllal terjedt el.",
+    },
+    method: {
+      anchor: "Az erdő érzéki benyomásai: illat, hang, fény, levegő, tapintás.",
+      body: "A gyakorló lassan sétál, sokat megáll, és cél vagy teljesítmény nélkül időzik. A figyelmét egyenként az érzékeire irányítja: mit lát közelről és távolról, mit hall, milyen az erdő illata, mit érez a bőrén és a talpán. Vezetett erdőfürdőn a vezető rövid felkéréseket ad, a résztvevők csendben, egymástól kis távolságra gyakorolnak.\n\nA séta jellemzően 2-4 óra, de rövidebb, városi parkban végzett változata is elterjedt. A beszélgetés és a telefon kerülése a módszer része.",
+      handling:
+        "Ha a gondolatok a teendők felé viszik a figyelmet, a gyakorló egy érzéki benyomáshoz tér vissza, például egy hanghoz vagy egy levél tapintásához.",
+    },
+    science: {
+      body: "Rendszerezett áttekintések (Wen és mtsai, 2019; Antonelli és mtsai, 2019) szerint az erdőben töltött idő a városi sétához képest csökkenti a nyál kortizolszintjét, a pulzust és a vérnyomást, és javítja a hangulatot. Li Csing vizsgálatai a természetes ölősejtek aktivitásának növekedését írták le, ezek kis mintán készültek.\n\nA vizsgálatok többsége kicsi, rövid távú, és a résztvevők nem vakok a beavatkozásra, ezért a bizonyíték mérsékelt erősségű. A hatás egy része a mozgásból és a városi zajtól való távolságból fakad.",
+      mechanisms: [
+        "A stresszhormonok (kortizol) és a szimpatikus aktivitás csökkenése",
+        "A figyelem pihenése (figyelem-helyreállítás elmélete, Kaplan)",
+        "A fák illóanyagainak (fitoncidek) lehetséges hatása az immunrendszerre",
+        "Enyhe mozgás és az érzékek bevonása",
+      ],
+      evidence: "mersekelt",
+    },
+    indications: [
+      "Krónikus stressz, mentális kimerültség",
+      "Hosszú képernyős munka, városi zaj ellensúlyozása",
+      "Enyhe hangulati panaszok kiegészítő kezelése",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Kullancsszezonban védekezz (zárt ruha, utána a bőr átvizsgálása); Magyarországon a kullancs Lyme-kórt és agyvelőgyulladást terjeszthet.",
+        "Pollenallergia, asztma esetén válassz megfelelő időszakot és helyet.",
+        "Mozgáskorlátozottság esetén akadálymentes ösvényt válassz.",
+      ],
+      safety: "Ismeretlen terepen ne egyedül indulj, és vigyél vizet, megfelelő öltözetet.",
+    },
+    practice: {
+      posture: "Lassú séta, megállások, ülés a földön vagy padon.",
+      duration: "20 perctől 2-4 óráig.",
+      equipment: "Kényelmes ruha és cipő, kullancsriasztó.",
+      prerequisites: "Nincs.",
+    },
+    related: ["csankama", "mbsr", "kinhin"],
+  },
+  {
+    slug: "shinzen-young-noting",
+    number: 117,
+    name: "Látás, hallás, érzés jelölés (Shinzen Young)",
+    original: { text: "See Hear Feel · Unified Mindfulness", language: "angol" },
+    international: "See Hear Feel Noting (Shinzen Young)",
+    tradition: "szekularis",
+    lineage: "Shinzen Young: Unified Mindfulness, a Mahászi-féle jelölésből és a japán sin-gon hagyományból",
+    categories: ["nyitott", "fokuszalt"],
+    difficulty: 3,
+    requiresInitiation: false,
+    goals: ["fokusz", "onkutatas", "erzelmi"],
+    states: ["ragodo", "szetszort", "keresgelo"],
+    summary:
+      "Rendszerezett jelölő gyakorlat, amelyben a gyakorló a pillanatnyi tapasztalatot három érzékterületre bontja (látás, hallás, érzés), és ezeken belül a belső (gondolati) és a külső tartományt is megkülönbözteti. Shinzen Young amerikai meditációtanító a buddhista jelölést világos, tanítható „tudatossági térképpé” alakította.",
+    history: {
+      period: "1970-es évektől; a rendszer a 2000-es, 2010-es években kapta mai formáját",
+      figures: ["Shinzen Young (1944)", "Mahászi Szajado (a jelölés forrása)", "Sasaki Dzsósú Rósi (zen tanítója)"],
+      texts: [
+        "S. Young: The Science of Enlightenment (2016)",
+        "S. Young: Five Ways to Know Yourself (szabadon elérhető kézikönyv)",
+        "S. Young: Natural Pain Relief (2011)",
+      ],
+      body: "Shinzen Young Los Angelesben született, japán nyelvészetet és buddhológiát tanult, és Japánban a sin-gon ezoterikus buddhizmusban, később a théraváda és a zen hagyományban gyakorolt. Tanítását a hagyományok közös magjára építi, vallási nyelv nélkül, a tapasztalat összetevőinek pontos megfigyelésére.\n\nRendszerét Unified Mindfulness néven tanítják; az alapelemek közül a látás, hallás, érzés gyakorlat a legismertebb. Young több egyetemi kutatócsoporttal együttműködött a mindfulness összetevőinek vizsgálatában.",
+    },
+    method: {
+      anchor: "A pillanatnyi tapasztalat érzékterületei: látás, hallás, érzés, belső és külső változatukban.",
+      body: "A gyakorló minden pár másodpercben megjelöli, hogy figyelme melyik területen van: külső látás (amit a szem lát), belső látás (gondolati képek), külső hallás (hangok), belső hallás (belső beszéd), külső érzés (testi érzetek) és belső érzés (érzelmi testérzetek). A jelölés lehet halk, kimondott szó vagy csak gondolatban megfogalmazott címke.\n\nA rendszer további elemei a „nyugalom” (a csend és az ellazulás) és a „folyás” (a változás) észrevétele, valamint az, amikor egy érzet eltűnik. A gyakorlatot ülve, de hétköznapi tevékenység közben is végzik.",
+      handling:
+        "Semmi nem zavaró tényező: a gondolat belső kép vagy belső beszéd, az érzelem belső érzés, mindez jelölhető. Young szerint a cél a koncentráció, a tiszta érzékelés és a kiegyensúlyozottság (equanimity) együttes fejlesztése.",
+    },
+    science: {
+      body: "A jelölő (noting) gyakorlatok és az érzések megnevezése kísérletekben csökkentette az érzelmi reaktivitást (Lieberman és mtsai, 2007). Shinzen Young rendszerére épülő mindfulness-tréningeket egyetemi vizsgálatokban is használtak, a kutatások azonban kicsik és nem a módszer önálló hatását mérik, ezért a bizonyíték előzetes.\n\nA belső beszéd és a belső kép elkülönítése a metakogníció, vagyis a gondolatok gondolatként való felismerésének kutatásaival rokon.",
+      mechanisms: [
+        "Érzések és gondolatok megnevezése: csökkenő érzelmi reaktivitás",
+        "Metakogníció: a gondolat belső kép vagy beszéd mivoltának felismerése",
+        "A figyelem gyors, rendszeres visszahozása",
+        "Kiegyensúlyozottság: az érzetek elfogadása beavatkozás nélkül",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Rágódás, belső beszéd túlsúlya",
+      "Rendszerezett, világos szerkezetű gyakorlatot keresőknek",
+      "Fájdalommal, kellemetlen érzetekkel való munka (szakember mellett)",
+    ],
+    contraindications: {
+      level: "fokozott",
+      items: [
+        "Intenzív elvonulásban a gyors jelölés derealizációt, nyugtalanságot okozhat.",
+        "Feldolgozatlan trauma esetén a belső érzések figyelése elárasztó lehet; kezdetben a külső érzékekre helyezd a hangsúlyt.",
+        "Pszichotikus zavar, súlyos disszociáció esetén csak szakember kíséretében.",
+      ],
+      safety: "A jelölés ütemét a saját kényelmed szerint lassítsd, és ha elárasztó érzések jelennek meg, maradj a külső látásnál, hallásnál.",
+    },
+    practice: {
+      posture: "Kényelmes ülés, de séta és hétköznapi tevékenység közben is végezhető.",
+      duration: "10-45 perc.",
+      equipment: "Nem szükséges.",
+      prerequisites: "Az alapvető figyelemgyakorlatok ismerete ajánlott.",
+    },
+    related: ["mahaszi-modszer", "szatipatthana-vipasszana", "valasztas-nelkuli-tudatossag"],
+  },
+  {
+    slug: "fejnelkuliseg",
+    number: 118,
+    name: "„Fejnélküliség” (Douglas Harding)",
+    original: { text: "The Headless Way · On Having No Head", language: "angol" },
+    international: "The Headless Way (Douglas Harding)",
+    tradition: "szekularis",
+    lineage: "Douglas Harding: The Headless Way, kísérleteken alapuló önvizsgálat",
+    categories: ["nondualis", "kontemplativ"],
+    difficulty: 3,
+    requiresInitiation: false,
+    goals: ["onkutatas", "egzisztencialis"],
+    states: ["keresgelo", "ragodo"],
+    summary:
+      "Egyszerű, kísérletszerű gyakorlatok sora, amelyek arra irányítják a figyelmet, hogy a saját nézőpontunkból nem látjuk a fejünket: ahol mások szerint az arcunk van, ott első személyben egy nyitott, tiszta tér van, amelyben a világ megjelenik. Douglas Harding angol építész és filozófus módszere.",
+    history: {
+      period: "1940-es évek, India és Anglia; könyv alakban 1961-től",
+      figures: ["Douglas Harding (1909-2007)", "Richard Lang (tanítvány)", "C. S. Lewis (Harding első könyvének támogatója)"],
+      texts: [
+        "D. E. Harding: The Hierarchy of Heaven and Earth (1952)",
+        "D. E. Harding: On Having No Head (1961)",
+        "R. Lang: Seeing Who You Really Are (2003)",
+      ],
+      body: "Harding saját beszámolója szerint az 1940-es években, a Himalájában túrázva ismerte fel, hogy első személyű tapasztalatában nincs feje: a válla fölött a hegyek és az ég jelent meg. Ezt a felismerést később egyszerű, bárki által elvégezhető „kísérletekké” alakította, hogy ne kelljen elhinni, hanem meg lehessen nézni.\n\nA módszert Harding a zen és a védánta hagyományával rokonnak tartotta, de vallási kereten kívül, kísérleti nyelven tanította. Ma Richard Lang és mások vezetnek műhelyeket a Headless Way néven.",
+    },
+    method: {
+      anchor: "Az első személyű nézőpont: ahonnan nézünk, és amit onnan valóban látunk.",
+      body: "A kísérletek közös célja, hogy a gyakorló a feltételezések helyett a közvetlen tapasztalatot nézze meg. A legismertebb: az ujjal mutatás előbb a környező tárgyakra, majd a saját testre, végül oda, ahonnan nézünk. Más kísérletekben egy papírcső két végén két ember néz egymásra, vagy egy kártyán vágott lyukat távolról közelítenek a szemhez.\n\nA kísérletek rövidek, és néhány másodperc vagy perc alatt elvégezhetők; a hangsúly a látás frissességén van, nem egy állapot megtartásán. A Headless Way hagyományában a felismerést a hétköznapokban újra és újra felidézik.",
+      handling:
+        "A gondolatokat és az érzéseket a módszer a nyitott térben megjelenő tárgyaknak tekinti; a gyakorló nem küzd velük, hanem észreveszi, hová, miben jelennek meg.",
+    },
+    science: {
+      body: "A módszert célzottan nem vizsgálták. A nem kettős (nondual) tudatosságról szóló kutatások (Josipovic, 2014) a belső és külső figyelmi hálózatok kiegyensúlyozottabb működését írták le haladó gyakorlóknál; ezek nem Harding módszerére vonatkoznak.\n\nAz énhatárok élményének vizsgálatai szerint az ilyen tapasztalat egyeseknél jóllétet, másoknál zavarodottságot, deperszonalizációt kelthet.",
+      mechanisms: [
+        "Az első személyű tapasztalat és a fogalmi önkép szétválasztása",
+        "Az én-központú, önreflexív gondolkodás (alapállapotú hálózat) lazulása",
+        "Térbeli, tágas figyelem",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Önkutatás, a tudat természetére vonatkozó kérdések",
+      "A nem kettős hagyományok iránt érdeklődőknek, egyszerű kísérleti formában",
+      "A tágas, nyitott figyelem gyakorlása",
+    ],
+    contraindications: {
+      level: "fokozott",
+      items: [
+        "Deperszonalizációs vagy derealizációs élmények esetén ne gyakorold, vagy csak szakemberrel.",
+        "Pszichotikus zavar, súlyos disszociáció esetén kerülendő.",
+        "Ha a felismerés szorongást, bizonytalanságot kelt, térj vissza a test és a környezet egyszerű érzékeléséhez.",
+      ],
+      safety: "A kísérletek rövidek; nem szükséges hosszan egy állapotban maradni.",
+    },
+    practice: {
+      posture: "Bármilyen testhelyzet; a kísérletek ülve, állva, sétálva is elvégezhetők.",
+      duration: "Néhány perc, napközben ismételve.",
+      equipment: "Egy papírcső vagy kártya egyes kísérletekhez.",
+      prerequisites: "Nincs.",
+    },
+    related: ["atma-vicsara", "neti-neti", "dzogcsen-semde"],
   },
 ];

@@ -1,10 +1,10 @@
 import type { Breathwork } from "@/types/breathwork";
 
-/** E. Modern klinikai, idegtudományi és orvosi légzésterápiák (38–50.) */
+/** F. Modern klinikai, idegtudományi és orvosi légzésterápiák (44–58.) */
 export const klinikai: Breathwork[] = [
   {
     slug: "fiziologias-sohaj",
-    number: 38,
+    number: 44,
     name: "Fiziológiás sóhaj (ciklikus sóhajtás)",
     original: { text: "Physiological Sigh · Cyclic Sighing", language: "angol" },
     international: "Physiological Sigh · Cyclic Sighing",
@@ -87,7 +87,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "dobozlegzes",
-    number: 39,
+    number: 45,
     name: "Dobozlégzés (négyszöglégzés)",
     original: { text: "Box Breathing · Four-Square Breathing", language: "angol" },
     international: "Box Breathing · Square Breathing",
@@ -169,7 +169,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "koherens-legzes",
-    number: 40,
+    number: 46,
     name: "Koherens légzés (rezonancia-frekvenciás légzés)",
     original: { text: "Coherent Breathing · Resonance Frequency Breathing", language: "angol" },
     international: "Coherent Breathing · Resonance Frequency Breathing",
@@ -252,7 +252,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "legzes-4-7-8",
-    number: 41,
+    number: 47,
     name: "4-7-8 légzés (relaxációs légzés)",
     original: { text: "4-7-8 Breathing · Relaxing Breath", language: "angol" },
     international: "4-7-8 Breathing · Relaxing Breath",
@@ -334,7 +334,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "buteyko",
-    number: 42,
+    number: 48,
     name: "Buteyko-módszer (csökkentett légzés és kontrollszünet)",
     original: { text: "Метод Бутейко (Metod Butejko)", language: "orosz" },
     international: "Buteyko Breathing Method",
@@ -414,7 +414,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "papworth",
-    number: 43,
+    number: 49,
     name: "Papworth-módszer",
     original: { text: "Papworth Method", language: "angol" },
     international: "Papworth Method",
@@ -491,7 +491,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "ajakfekes-legzes",
-    number: 44,
+    number: 50,
     name: "Ajakfékes légzés",
     original: { text: "Pursed-Lip Breathing", language: "angol" },
     international: "Pursed-Lip Breathing",
@@ -572,7 +572,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "rekeszlegzes",
-    number: 45,
+    number: 51,
     name: "Klinikai rekeszlégzés (hasi légzés)",
     original: { text: "Diaphragmatic Breathing · Belly Breathing", language: "angol" },
     international: "Diaphragmatic Breathing",
@@ -653,7 +653,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "lateralis-legzes",
-    number: 46,
+    number: 52,
     name: "360 fokos bordaközi (laterális) légzés",
     original: { text: "Lateral Breathing · 360° Breathing · Umbrella Breathing", language: "angol" },
     international: "Lateral Breathing · 360° Breathing · Umbrella Breathing",
@@ -734,7 +734,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "haromszog-legzes",
-    number: 47,
+    number: 53,
     name: "Háromszög-légzés",
     original: { text: "Triangle Breathing", language: "angol" },
     international: "Triangle Breathing",
@@ -809,7 +809,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "megnyujtott-kilegzes",
-    number: 48,
+    number: 54,
     name: "2:1 megnyújtott kilégzéses légzés",
     original: { text: "Extended Exhale Breathing", language: "angol" },
     international: "Extended Exhale Breathing · 1:2 Breathing",
@@ -888,7 +888,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "lepcsozetes-visszatartas",
-    number: 49,
+    number: 55,
     name: "Lépcsőzetes belégzés-visszatartás",
     original: { text: "Step-Up Breathing · Progressive Retention Breathing", language: "angol" },
     international: "Step-Up Breathing · Progressive Retention Breathing",
@@ -967,7 +967,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "heartmath",
-    number: 50,
+    number: 56,
     name: "Szívfókuszú légzés (HeartMath)",
     original: { text: "Heart-Focused Breathing · Quick Coherence Technique", language: "angol" },
     international: "Heart-Focused Breathing · HeartMath Quick Coherence",
@@ -1042,5 +1042,159 @@ export const klinikai: Breathwork[] = [
       prerequisites: "Nincs.",
     },
     related: ["koherens-legzes", "megnyujtott-kilegzes", "rekeszlegzes"],
+  },
+  {
+    slug: "acbt",
+    number: 57,
+    name: "Aktív légzésciklus (ACBT)",
+    original: { text: "Active Cycle of Breathing Techniques", language: "angol" },
+    international: "Active Cycle of Breathing Techniques (ACBT)",
+    synonyms: ["ACBT", "Aktív légzésciklus", "Huffing", "Huff-köhögés", "Forced expiration technique", "FET", "Légúti váladéktisztítás"],
+    school: "klinikai",
+    lineage: "Légzésfizioterápia (Brompton Hospital, London: Jennifer Pryor, Barbara Webber)",
+    effects: ["biomechanikai"],
+    difficulty: 2,
+    goals: ["legzesminta"],
+    states: [],
+    rhythm: {
+      ratio: "változó",
+      route: "orr-szaj",
+      rate: "ciklusokban: nyugodt légzés, 3-4 mély légzés, 1-2 huff",
+      pattern: "Három elem ismétlődő ciklusa: nyugodt, laza légzésszabályozás; 3-4 lassú, mély belégzés a bordák kitágításával (egyesek rövid, 3 másodperces megtartással); végül 1-2 erőltetett, nyitott torkú kilégzés („huff”), közte újra nyugodt légzés.",
+      pacer: false,
+    },
+    summary:
+      "A légzésfizioterápia egyik legelterjedtebb módszere a hörgőkben pangó váladék felköhögésének segítésére. Nyugodt légzés, mélyre nyúló belégzések és nyitott torokkal végzett erőltetett kilégzések (huff) váltakoznak, így a váladék a kis légutakból a nagyobbak felé mozdul, és kevesebb köhögéssel üríthető.",
+    history: {
+      period: "1979-től, London (Brompton Hospital)",
+      figures: ["Jennifer Pryor (fizioterapeuta)", "Barbara Webber (fizioterapeuta)"],
+      texts: [
+        "Pryor, Webber és mtsai: Evaluation of the forced expiration technique as an adjunct to postural drainage in treatment of cystic fibrosis (BMJ, 1979)",
+        "McKoy és mtsai: Active cycle of breathing technique for cystic fibrosis (Cochrane-áttekintés, 2016)",
+        "British Thoracic Society: Guidelines for the physiotherapy management of the adult, medical, spontaneously breathing patient (2009)",
+      ],
+      body: "A londoni Brompton kórház fizioterapeutái a cisztás fibrózisban szenvedő betegek kimerítő, hosszú köhögési rohamainak kiváltására keresték a módszert. Az 1979-ben leírt erőltetett kilégzési technikát (FET) a légzésszabályozással és a mellkastágító légzésekkel egészítették ki, így alakult ki az aktív légzésciklus.\n\nMa a hörgőtágulat, a krónikus obstruktív tüdőbetegség, a cisztás fibrózis és a mellkasi műtétek utáni rehabilitáció bevett eszköze, amelyet a beteg önállóan, otthon is végezhet.",
+    },
+    method: {
+      body: "A ciklus első eleme a légzésszabályozás: nyugodt, laza, alsó mellkasi légzés, vállak ellazítva, a saját ritmusban. Ezt 3-4 mély, lassú belégzés követi, amelyek a bordákat kitágítják; a kilégzés laza, passzív. Végül 1-2 „huff” következik: közepes vagy mély belégzés után nyitott torokkal, mintha egy tükröt párásítanánk, erőteljes, de nem erőszakos kilégzés. A huffot újra légzésszabályozás követi.\n\nA ciklust addig ismétlik, amíg a váladék felszakad, majd köhögéssel üríthető. A testhelyzetet a fizioterapeuta a tüdő érintett területeihez igazítja.",
+      mechanics: [
+        "Légzésszabályozás: laza, alsó mellkasi légzés a pihenéshez",
+        "Mellkastágító légzések: a kollaterális légutakon a levegő a váladék mögé jut",
+        "Huff: nyitott gégével végzett erőltetett kilégzés, amely a váladékot a nagyobb hörgők felé mozdítja",
+        "A ciklusok és testhelyzetek egyéni beállítása",
+      ],
+      cycle: "Ciklusok ismétlése 10-30 percig, naponta 1-2 alkalommal vagy az orvos szerint.",
+    },
+    science: {
+      body: "A Cochrane-áttekintés (McKoy és mtsai, 2016) szerint cisztás fibrózisban az ACBT hatásossága hasonló a többi légúttisztító technikáéhoz; nincs bizonyíték arra, hogy bármelyik egyértelműen felülmúlná a többit. Hörgőtágulatban és krónikus obstruktív tüdőbetegségben is javítja a váladékürítést, és a betegek jól tolerálják. A módszer az irányelvekben elfogadott.",
+      mechanisms: [
+        "A légutakban áramló levegő nyíróereje a váladékot a központi hörgők felé mozdítja",
+        "A mély belégzések kinyitják a kollaterális légutakat",
+        "A légzésszabályozás megelőzi a hörgőgörcsöt és a kimerülést",
+      ],
+      evidence: "mersekelt",
+    },
+    indications: [
+      "Hörgőtágulat, cisztás fibrózis, krónikus obstruktív tüdőbetegség (orvosi kezelés részeként)",
+      "Mellkasi vagy hasi műtét utáni légzőtorna",
+      "Váladékos légúti betegség utáni felépülés",
+    ],
+    contraindications: {
+      level: "fokozott",
+      risks: [],
+      items: [
+        "Vérköpés, friss légmell esetén csak orvosi engedéllyel.",
+        "Súlyos hörgőgörcs (asztmás roham) idején a huffot hagyd el, és használd a gyógyszeres kezelést.",
+        "Friss mellkasi műtét után a terapeuta útmutatása szerint, sebvédelemmel.",
+      ],
+      safety: "A módszert légzésfizioterapeuta tanítja be és állítja be egyénileg; a huff ne legyen erőszakos, ne okozzon nyomást a torokban.",
+    },
+    practice: {
+      posture: "Ülés vagy a terapeuta által ajánlott drenázs-testhelyzet.",
+      beginner: "Fizioterapeutával betanulva, 10 perc.",
+      advanced: "Önálló napi gyakorlás a betegség aktuális állapota szerint.",
+      prerequisites: "Orvosi javaslat és légzésfizioterapeuta.",
+    },
+    related: ["ajakfekes-legzes", "rekeszlegzes", "imt"],
+  },
+  {
+    slug: "eszkozvezerelt-lassu-legzes",
+    number: 58,
+    name: "Eszközvezérelt lassú légzés vérnyomáscsökkentésre",
+    original: { text: "Device-Guided Breathing", language: "angol" },
+    international: "Device-Guided Slow Breathing (RESPeRATE)",
+    synonyms: ["Device-guided breathing", "RESPeRATE", "Eszközvezérelt légzés", "Dallamvezérelt légzés", "Vérnyomáscsökkentő légzés", "Lassú légzés magas vérnyomásra"],
+    school: "klinikai",
+    lineage: "Klinikai hipertónia-kutatás (izraeli RESPeRATE készülék, FDA-engedély 2002)",
+    effects: ["paraszimpatikus", "egyensuly"],
+    difficulty: 1,
+    goals: ["stressz", "hrv", "szorongas"],
+    states: ["ragodo", "alvas", "panik"],
+    rhythm: {
+      ratio: "4:0:8:0",
+      steps: [
+        { kind: "be", seconds: 4, label: "Belégzés a magasabb hangra" },
+        { kind: "ki", seconds: 8, label: "Megnyújtott kilégzés a mélyebb hangra" },
+      ],
+      route: "orr",
+      rate: "fokozatosan 10/perc alá, kb. 5-6/percig",
+      pattern: "Az eszköz egy mellkasi érzékelővel méri a légzést, és két hangból álló dallammal vezeti: a belégzés és a kilégzés hangja fokozatosan lassul, a kilégzés egyre hosszabb, amíg a légzésszám percenként 10 alá, jellemzően 5-6 közé csökken.",
+      pacer: true,
+    },
+    summary:
+      "Egy érzékelővel ellátott készülék a légzés üteméhez igazodó dallammal fokozatosan percenként 10 alá lassítja a légzést, megnyújtott kilégzéssel, napi 15 percben. Magas vérnyomás kiegészítő kezelésére fejlesztették ki; az enciklopédia ütemezője ugyanezt az elvet követi, eszköz és mérés nélkül.",
+    history: {
+      period: "1990-es évek vége, Izrael; FDA-engedély 2002",
+      figures: ["Benjamin Gavish (a módszer kidolgozója)", "Robert D. Brook (az AHA 2013-as állásfoglalásának vezető szerzője)"],
+      texts: [
+        "Schein és mtsai: Treating hypertension with a device that slows and regularises breathing (Journal of Human Hypertension, 2001)",
+        "Brook és mtsai: Beyond medications and diet: alternative approaches to lowering blood pressure (Hypertension, 2013)",
+        "Mahtani és mtsai: Device-guided breathing exercises in the control of human blood pressure: systematic review and meta-analysis (Journal of Hypertension, 2012)",
+      ],
+      body: "Benjamin Gavish izraeli kutató a zene ritmusához igazodó légzés elvéből fejlesztette ki a RESPeRATE készüléket, amelyet 2002-ben az amerikai gyógyszerhatóság (FDA) magas vérnyomás kiegészítő kezelésére engedélyezett, vény nélkül.\n\nAz Amerikai Szívtársaság 2013-as tudományos állásfoglalása az eszközvezérelt lassú légzést a gyógyszeren és étrenden kívüli vérnyomáscsökkentő módszerek között a „megfontolható” (IIA ajánlás, B szintű bizonyíték) kategóriába sorolta. Ma okostelefonos alkalmazások is utánozzák az elvet.",
+    },
+    method: {
+      body: "A gyakorló kényelmesen ül, a mellkasára vagy a hasára egy légzésérzékelő övet csatol, és fejhallgatón hallgatja a készülék dallamát. Az első percekben a dallam a saját légzéséhez igazodik, majd fokozatosan lassít, és egyre hosszabb kilégzésre vezet. A gyakorló nem erőlködik, csak a hangokat követi; a készülék rögzíti, mennyi időt töltött 10 alatti légzésszámmal.\n\nAz ajánlott adag napi 15 perc, ebből legalább 10 perc percenként 10 alatti légzéssel, heti legalább 3-4 alkalommal, több héten át.",
+      mechanics: [
+        "Fokozatosan lassuló, külső hangjellel vezetett légzés",
+        "Megnyújtott kilégzés, a belégzés kétszerese körül",
+        "Rekeszlégzés, laza mellkas",
+        "Visszajelzés az elért légzésszámról",
+      ],
+      cycle: "Napi 15 perc, legalább 10 perc percenként 10 alatti légzéssel.",
+    },
+    science: {
+      body: "A gyártó által finanszírozott korai vizsgálatok 7-15 Hgmm szisztolés vérnyomáscsökkenést írtak le. A független metaanalízisek (Mahtani és mtsai, 2012; Landman és mtsai, 2014) szerint a hatás kisebb, kb. 3-4 Hgmm, és a szponzortól független vizsgálatokban gyakran nem szignifikáns. A lassú légzés akut hatása a baroreflex-érzékenység növekedése és a szimpatikus aktivitás csökkenése.\n\nA módszer biztonságos, de a gyógyszeres kezelést nem helyettesíti.",
+      mechanisms: [
+        "A baroreflex-érzékenység növekedése lassú légzés alatt",
+        "A szimpatikus idegi aktivitás csökkenése",
+        "Fokozott szívritmus-változékonyság rezonanciaközeli légzésszámon",
+        "Külső ritmusjel: a figyelem lekötése, csökkenő stressz",
+      ],
+      evidence: "mersekelt",
+    },
+    indications: [
+      "Enyhe magas vérnyomás kiegészítő kezelése, orvosi kezelés mellett",
+      "Krónikus stressz, esti lecsendesedés",
+      "Akiknek külső ritmusjel segít a lassú légzés megtartásában",
+    ],
+    contraindications: {
+      level: "alap",
+      risks: [],
+      items: [
+        "A vérnyomáscsökkentő gyógyszert ne hagyd el, és ne csökkentsd az adagját orvosi egyeztetés nélkül.",
+        "Alacsony vérnyomás esetén a gyakorlás után lassan állj fel.",
+        "Ha a lassú ritmus légszomjat okoz, maradj egy gyorsabb, kényelmes ütemnél.",
+      ],
+      safety: "A lassítás legyen fokozatos és kényelmes; szédülés esetén térj vissza a saját ritmusodhoz.",
+    },
+    practice: {
+      posture: "Kényelmes ülés.",
+      beginner: "Napi 10-15 perc kényelmes, lassú ütemmel.",
+      advanced: "Napi 15 perc, legalább 10 perc percenként 6 körüli légzéssel, több héten át.",
+      prerequisites: "Magas vérnyomás esetén orvosi kezelés és ellenőrzés.",
+    },
+    related: ["koherens-legzes", "megnyujtott-kilegzes", "heartmath"],
+    meditation: "relaxacios-valasz",
   },
 ];

@@ -50,8 +50,26 @@ export const TRADITIONS: Record<
     description:
       "Rendkívül sokszínű csoport: Patandzsali klasszikus jógája, a hatha-jóga légző- és figyelemtechnikái, a mantra-gyakorlat, az advaita védánta önkutatása és a kasmíri saivizmus tantrikus meditációi. Közös bennük a figyelem befelé fordítása és a tudat természetének vizsgálata.",
   },
-  osho: {
+  dzsain: {
     letter: "F",
+    label: "Dzsain szemlélődő hagyomány",
+    short: "Dzsain hagyomány",
+    region: "India (Gudzsarát, Rádzsasztán, Karnátaka)",
+    era: "Mahávíra korától (Kr. e. 6-5. század) a 20. századi megújulásig",
+    description:
+      "A dzsain hagyomány középpontjában az erőszakmentesség (ahimszá), a kiegyensúlyozottság és a lélek megtisztítása áll. Meditációs gyakorlatai a napi számájikától, a kiegyensúlyozottság időszakától a 20. században rendszerezett prékszá dhjánáig terjednek. A gyakorlatok erkölcsi fogadalmakkal és szerzetesi fegyelemmel együtt értelmezendők.",
+  },
+  szikh: {
+    letter: "G",
+    label: "Szikh hagyomány",
+    short: "Szikh hagyomány",
+    region: "Pandzsáb (India, Pakisztán), ma világszerte",
+    era: "Guru Nának (1469-1539) tanításától",
+    description:
+      "A szikh vallás Guru Nának és utódai tanítására épül, szent könyve a Guru Granth Száhib. A szemlélődő gyakorlat központja Isten nevének emlékezete (nám szimran), egyénileg és a gurdvárák közös énekében (kírtan), a becsületes munkával és a megosztással együtt.",
+  },
+  osho: {
+    letter: "H",
     label: "Osho aktív és katarzis-alapú meditációi",
     short: "Osho aktív meditációk",
     region: "India (Púna), később világszerte",
@@ -60,7 +78,7 @@ export const TRADITIONS: Record<
       "Rajneesh Chandra Mohan (Osho) módszerei azzal a feltevéssel indulnak, hogy a modern ember számára a csendes ülés gyakran túl nehéz, ezért előbb intenzív mozgással, légzéssel, hangadással vagy érzelmi kifejezéssel kell levezetni a felgyűlt feszültséget. A fázisok végén mindig csend és megfigyelés következik. Több technika fizikailag és érzelmileg megterhelő.",
   },
   taoista: {
-    letter: "G",
+    letter: "I",
     label: "Taoista és kínai kontemplatív hagyományok",
     short: "Taoista hagyomány",
     region: "Kína",
@@ -69,7 +87,7 @@ export const TRADITIONS: Record<
       "A taoista meditáció az erőfeszítés nélküliséget (wu wei), a természetes folyamatokhoz való igazodást és a test-tudat egységét hangsúlyozza. Gyakorlatai között a tárgy nélküli üléstől az álló csikungig és a belső alkímiáig sok minden megtalálható; a hagyományos kínai orvoslás fogalomrendszerét használják.",
   },
   szufi: {
-    letter: "H",
+    letter: "J",
     label: "Szúfizmus (iszlám misztika)",
     short: "Szúfizmus",
     region: "Közel-Kelet, Közép-Ázsia, Anatólia, Észak-Afrika, Dél-Ázsia",
@@ -78,7 +96,7 @@ export const TRADITIONS: Record<
       "Az iszlám belső, misztikus útja. A gyakorlás középpontjában Isten emlékezete (dzikr), a szív figyelme és a rendek (tarikák) által őrzött közösségi szertartások állnak. A technikák mindig vallási keretben, tanítómester (sejk) vezetésével értelmezendők.",
   },
   kereszteny: {
-    letter: "I",
+    letter: "K",
     label: "Keresztény kontempláció és hészükhazmus",
     short: "Keresztény kontempláció",
     region: "Bizánc, Athosz, Nyugat-Európa, Észak-Amerika",
@@ -87,7 +105,7 @@ export const TRADITIONS: Record<
       "A keresztény misztika az imát a szóbeli kéréstől a csendes, szótlan jelenlétig vezeti. Keleten a hészükhazmus (szívima), nyugaton a szent olvasás, az ignáci lelkigyakorlatok és az apofatikus (kép nélküli) kontempláció hagyománya él. Mindegyik vallási, kapcsolati keretben értelmezi a csendet.",
   },
   kabbala: {
-    letter: "J",
+    letter: "L",
     label: "Zsidó misztika (kabbala, haszidizmus)",
     short: "Zsidó misztika",
     region: "Spanyolország, Itália, Kelet-Európa, Izrael",
@@ -96,7 +114,7 @@ export const TRADITIONS: Record<
       "A zsidó meditatív hagyomány a héber betűk, az isteni nevek és a személyes ima köré szerveződik. Az elvonult, őszinte belső párbeszédtől az intellektuális elmélyülésen át az extatikus betűkombinációkig terjed, mindig a vallási törvény és közösség keretében.",
   },
   szekularis: {
-    letter: "K",
+    letter: "M",
     label: "Modern szekuláris, pszichológiai és idegtudományi megközelítések",
     short: "Szekuláris és klinikai",
     region: "Észak-Amerika, Európa",
@@ -112,6 +130,8 @@ export const TRADITION_ORDER: TraditionId[] = [
   "tibeti",
   "bon",
   "hindu-joga",
+  "dzsain",
+  "szikh",
   "osho",
   "taoista",
   "szufi",

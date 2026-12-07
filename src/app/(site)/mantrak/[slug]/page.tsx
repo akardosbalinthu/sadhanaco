@@ -175,7 +175,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
             {t.letter}.{m.number} · {t.short}
           </p>
-          <h1 className="mt-3 text-balance font-serif text-4xl leading-tight text-forest sm:text-5xl">{m.name}</h1>
+          <h1 className="mt-3 text-balance break-words hyphens-auto font-serif text-4xl leading-tight text-forest sm:text-5xl">{m.name}</h1>
           <p className="mt-3 text-lg text-ink-soft">
             <span>{m.international}</span>
             <span className="text-sm"> · {m.original.language}</span>
