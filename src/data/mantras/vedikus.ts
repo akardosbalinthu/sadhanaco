@@ -47,7 +47,7 @@ export const vedikus: Mantra[] = [
       body: p(
         "Az Óm a védikus áldozati szertartásokban a recitációk kezdő és záró szótagjaként jelent meg. A Csándógja-upanisad az ének (udgítha) lényegének, a Katha-upanisad a halhatatlanság kulcsának nevezi. A rövid Mándúkja-upanisad teljes egészében az Óm elemzése: a, u, m és a csend a tudat négy állapotát jelöli.",
         "Patandzsali Jóga-szútrái szerint az Óm Isvara (a tiszta tudatosság) hangalakja, és ismétlése, jelentésének átérzésével, a figyelem elmélyítésének eszköze (1.27-28). Innen ered a mai jógaórák nyitó és záró Óm-recitálása.",
-        "Nyugaton a Beyond zenei projekt anyai szeretetről szóló Love Within (2014) albumán (Tina Turner, Regula Curti, Dechen Shak-Dagsay és Sawani Shende-Sathaye) az „Oneness” című felvételen is elhangzik.",
+        "Nyugaton a Beyond zenei projekt anyai szeretetről szóló Love Within (2014) albumán (Tina Turner, Regula Curti, Dechen Shak-Dagsay és Sawani Shende-Sathaye) a „Oneness” című felvételen is elhangzik.",
       ),
     },
     meaning: p(
