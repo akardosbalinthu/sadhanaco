@@ -9,8 +9,8 @@ import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { KnowledgeSearch, type KnowledgeItem } from "./search";
 
 export const metadata = pageMeta({
-  title: "Tudástár: meditációs és légzéstechnikai enciklopédia · Kardos Bálint",
-  description: `${MEDITATIONS.length} meditációs és ${BREATHWORKS.length} légzéstechnika egy helyen: eredet, módszer, élettani hatások, ellenjavallatok, közös keresővel.`,
+  title: "Tudástár: légzéstechnikai és meditációs enciklopédia · Kardos Bálint",
+  description: `${BREATHWORKS.length} légzéstechnika és ${MEDITATIONS.length} meditációs technika egy helyen: eredet, módszer, élettani hatások, ellenjavallatok, közös keresővel.`,
   path: "/tudastar",
   shareTitle: "Tudástár · Kardos Bálint",
 });
@@ -24,14 +24,6 @@ const NEEDS = [
 
 export default function KnowledgePage() {
   const items: KnowledgeItem[] = [
-    ...MEDITATIONS.map((m) => ({
-      kind: "m" as const,
-      slug: m.slug,
-      name: m.name,
-      international: m.international,
-      group: TRADITIONS[m.tradition].short,
-      search: normalizeSearch([m.name, m.original.text, m.international, m.lineage, TRADITIONS[m.tradition].label].join(" ")),
-    })),
     ...BREATHWORKS.map((b) => ({
       kind: "b" as const,
       slug: b.slug,
@@ -40,22 +32,17 @@ export default function KnowledgePage() {
       group: SCHOOLS[b.school].short,
       search: normalizeSearch([b.name, b.original.text, b.international, ...b.synonyms, b.lineage, SCHOOLS[b.school].label].join(" ")),
     })),
+    ...MEDITATIONS.map((m) => ({
+      kind: "m" as const,
+      slug: m.slug,
+      name: m.name,
+      international: m.international,
+      group: TRADITIONS[m.tradition].short,
+      search: normalizeSearch([m.name, m.original.text, m.international, m.lineage, TRADITIONS[m.tradition].label].join(" ")),
+    })),
   ];
 
   const collections = [
-    {
-      id: "meditaciok",
-      href: "/meditaciok",
-      map: "/meditaciok/hagyomanyok",
-      mapLabel: "A hagyományok térképe",
-      icon: BookOpen,
-      title: "A Világ Meditációs Enciklopédiája",
-      count: MEDITATIONS.length,
-      unit: "meditációs technika",
-      groups: TRADITION_ORDER.map((t) => ({ id: t, label: TRADITIONS[t].short, href: `/meditaciok?hagyomany=${t}` })),
-      groupLabel: "hagyomány",
-      text: "A páli kánontól a zenen, a tibeti, jógikus, szúfi és keresztény szemlélődő hagyományokon át a modern klinikai programokig. Mit gyakorolnak, honnan ered, mit mond róla a kutatás, és kinek nem való.",
-    },
     {
       id: "legzestechnikak",
       href: "/legzestechnikak",
@@ -68,6 +55,19 @@ export default function KnowledgePage() {
       groups: SCHOOL_ORDER.map((s) => ({ id: s, label: SCHOOLS[s].short, href: `/legzestechnikak?iranyzat=${s}` })),
       groupLabel: "irányzat",
       text: "A klasszikus pránájámától a taoista és harcművészeti légzésen, a klinikai légzésterápiákon át a sportélettanig és a szabadtüdős merülésig. Ritmus, élettani hatás, kiemelt ellenjavallatok, és ahol biztonságos, légzésütemező.",
+    },
+    {
+      id: "meditaciok",
+      href: "/meditaciok",
+      map: "/meditaciok/hagyomanyok",
+      mapLabel: "A hagyományok térképe",
+      icon: BookOpen,
+      title: "A Világ Meditációs Enciklopédiája",
+      count: MEDITATIONS.length,
+      unit: "meditációs technika",
+      groups: TRADITION_ORDER.map((t) => ({ id: t, label: TRADITIONS[t].short, href: `/meditaciok?hagyomany=${t}` })),
+      groupLabel: "hagyomány",
+      text: "A páli kánontól a zenen, a tibeti, jógikus, szúfi és keresztény szemlélődő hagyományokon át a modern klinikai programokig. Mit gyakorolnak, honnan ered, mit mond róla a kutatás, és kinek nem való.",
     },
   ];
 
@@ -84,15 +84,15 @@ export default function KnowledgePage() {
             inLanguage: "hu-HU",
             author: { "@id": absoluteUrl("/#balint") },
             hasPart: [
-              { "@type": "CollectionPage", name: "A Világ Meditációs Enciklopédiája", url: absoluteUrl("/meditaciok") },
               { "@type": "CollectionPage", name: "A Világ Légzéstechnikai Enciklopédiája", url: absoluteUrl("/legzestechnikak") },
+              { "@type": "CollectionPage", name: "A Világ Meditációs Enciklopédiája", url: absoluteUrl("/meditaciok") },
             ],
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" title="A meditáció és a légzés világtérképe">
+      <PageHeader eyebrow="Tudástár" title="A légzés és a meditáció világtérképe">
         <p>
-          Két gyűjtemény, egy helyen: {MEDITATIONS.length} meditációs és {BREATHWORKS.length} légzéstechnika a világ
+          Két gyűjtemény, egy helyen: {BREATHWORKS.length} légzéstechnika és {MEDITATIONS.length} meditációs technika a világ
           hagyományaiból és a mai kutatásokból. Minden adatlapon megtalálod, honnan ered a gyakorlat, hogyan működik, mit
           mond róla a tudomány, és kinek nem ajánlott.
         </p>

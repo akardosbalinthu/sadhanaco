@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 
 export type KnowledgeItem = {
-  /** m = meditáció, b = légzéstechnika */
+  /** b = légzéstechnika, m = meditáció */
   kind: "m" | "b";
   slug: string;
   name: string;
@@ -15,8 +15,8 @@ export type KnowledgeItem = {
 };
 
 const KIND = {
-  m: { label: "A Világ Meditációs Enciklopédiája", base: "/meditaciok", all: "/meditaciok?q=" },
   b: { label: "A Világ Légzéstechnikai Enciklopédiája", base: "/legzestechnikak", all: "/legzestechnikak?q=" },
+  m: { label: "A Világ Meditációs Enciklopédiája", base: "/meditaciok", all: "/meditaciok?q=" },
 } as const;
 
 const LIMIT = 8;
@@ -37,7 +37,7 @@ export function KnowledgeSearch({ items }: { items: KnowledgeItem[] }) {
   const results = useMemo(() => {
     if (terms.join("").length < 2) return null;
     const hit = items.filter((i) => terms.every((t) => i.search.includes(t)));
-    return { m: hit.filter((i) => i.kind === "m"), b: hit.filter((i) => i.kind === "b") };
+    return { b: hit.filter((i) => i.kind === "b"), m: hit.filter((i) => i.kind === "m") };
   }, [items, terms]);
 
   return (
@@ -52,7 +52,7 @@ export function KnowledgeSearch({ items }: { items: KnowledgeItem[] }) {
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="pl. vipasszaná, dobozlégzés, box breathing, zazen, Wim Hof"
+          placeholder="pl. dobozlégzés, box breathing, Wim Hof, vipasszaná, zazen"
           className="w-full rounded-lg border border-line bg-paper py-3 pl-10 pr-10 text-base text-ink placeholder:text-ink-soft/70 focus:border-forest focus:outline-none"
           autoComplete="off"
         />
@@ -71,7 +71,7 @@ export function KnowledgeSearch({ items }: { items: KnowledgeItem[] }) {
       <div aria-live="polite">
         {results && (
           <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {(["m", "b"] as const).map((k) => {
+            {(["b", "m"] as const).map((k) => {
               const list = results[k];
               return (
                 <section key={k} aria-label={`Találatok: ${KIND[k].label}`} className="min-w-0">
