@@ -607,7 +607,7 @@ export const klinikai: Breathwork[] = [
       body: "A rekeszlégzés a jógikus és taoista hagyományokban (dírgha, dantien-légzés) ősi gyakorlat; a nyugati orvoslásban a 20. század elején a légzésfizioterápia tette tanítható technikává műtét utáni és tüdőbetegek számára. A 20. század második felében a pszichológiai stresszkezelés (relaxációs tréning, kognitív viselkedésterápia) is átvette.\n\nHodges és Gandevia kutatásai a rekeszizom testtartási (stabilizáló) szerepét is feltárták; Eherer és munkatársai a reflux kezelésében vizsgálták.",
     },
     method: {
-      body: "A gyakorló kezdetben hanyatt, felhúzott térddel fekszik, egyik kezét a hasára (a köldök fölé), a másikat a mellkasára teszi. Orron át lassan belélegzik úgy, hogy a hasán lévő kéz emelkedjen, a mellkasán lévő alig mozduljon; kilégzéskor a has visszatér. A has „felfújását” nem kell erőltetni: a rekeszizom süllyedése tolja előre a hasfalat.\n\nHa fekve megy, ülve, majd állva és mozgás közben is gyakorolja. A rekeszizom mozgása nem csak előre, hanem oldalra és hátra is tágítja a törzset (lásd 46. tétel).",
+      body: "A gyakorló kezdetben hanyatt, felhúzott térddel fekszik, egyik kezét a hasára (a köldök fölé), a másikat a mellkasára teszi. Orron át lassan belélegzik úgy, hogy a hasán lévő kéz emelkedjen, a mellkasán lévő alig mozduljon; kilégzéskor a has visszatér. A has „felfújását” nem kell erőltetni: a rekeszizom süllyedése tolja előre a hasfalat.\n\nHa fekve megy, ülve, majd állva és mozgás közben is gyakorolja. A rekeszizom mozgása előre, oldalra és hátra egyaránt tágítja a törzset (lásd 46. tétel).",
       mechanics: [
         "Rekeszizom-dominanciájú légzés, ellazult nyak és váll",
         "Kéz a hason és a mellkason: tapintásos visszajelzés",

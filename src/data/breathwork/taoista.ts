@@ -340,7 +340,7 @@ export const taoista: Breathwork[] = [
       pacer: true,
     },
     summary:
-      "Szomatikus vizualizációs légzés, amelyben a gyakorló úgy képzeli, hogy nem csak az orrán, hanem a teljes bőrfelületén, a pórusain át lélegzik. A test egészére kiterjesztett figyelem ellazítja a felszíni izomzatot, és a légzést lassú, egyenletes ritmusba rendezi.",
+      "Szomatikus vizualizációs légzés, amelyben a gyakorló úgy képzeli, hogy az orrán túl a teljes bőrfelületén, a pórusain át is lélegzik. A test egészére kiterjesztett figyelem ellazítja a felszíni izomzatot, és a légzést lassú, egyenletes ritmusba rendezi.",
     history: {
       period: "Taoista és csikung hagyomány; a mai forma a 20. századi csikungból",
       figures: ["Yang Jwing-Ming", "Mantak Chia", "Ken Cohen"],

@@ -13,7 +13,7 @@ function walk(value: unknown, path: string, slug: string) {
   if (typeof value === "string") {
     if (/[–—]/.test(value)) errors.push(`${slug} ${path}: gondolatjel (– vagy —)`);
     if (/\s-\s/.test(value)) errors.push(`${slug} ${path}: gondolatjelként használt kötőjel`);
-    if (/nemcsak|ne csak/i.test(value)) errors.push(`${slug} ${path}: „nemcsak… hanem” szerkezet`);
+    if (/nemcsak|nem csak|ne csak/i.test(value)) errors.push(`${slug} ${path}: „nemcsak… hanem” szerkezet`);
     if (!value.trim()) errors.push(`${slug} ${path}: üres szöveg`);
   } else if (Array.isArray(value)) value.forEach((v, i) => walk(v, `${path}[${i}]`, slug));
   else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) walk(v, `${path}.${k}`, slug);
