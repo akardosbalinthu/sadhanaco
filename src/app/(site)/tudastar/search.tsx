@@ -15,8 +15,8 @@ export type KnowledgeItem = {
 };
 
 const KIND = {
-  m: { label: "Meditációs Enciklopédia", base: "/meditaciok", all: "/meditaciok?q=" },
-  b: { label: "Légzéstechnikai Enciklopédia", base: "/legzestechnikak", all: "/legzestechnikak?q=" },
+  m: { label: "A Világ Meditációs Enciklopédiája", base: "/meditaciok", all: "/meditaciok?q=" },
+  b: { label: "A Világ Légzéstechnikai Enciklopédiája", base: "/legzestechnikak", all: "/legzestechnikak?q=" },
 } as const;
 
 const LIMIT = 8;

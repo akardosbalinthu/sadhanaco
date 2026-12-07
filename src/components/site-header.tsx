@@ -6,10 +6,10 @@ import { COMMUNITY } from "@/lib/community";
 import { CompassDivider } from "@/components/ornaments";
 import { ThemeToggle } from "@/components/theme";
 import { ConsentSettingsButton } from "@/components/analytics";
+import { MobileMenu } from "@/components/mobile-menu";
 
 const nav = [
-  // Telefonon a logó és a név visz a kezdőlapra, így ott ez a menüpont elmarad (öt pont nem férne ki egy sorba).
-  { href: "/", label: "Kezdőlap", desktopOnly: true },
+  { href: "/", label: "Kezdőlap" },
   { href: "/rolam", label: "Rólam" },
   { href: "/nyilt-estek", label: "Nyílt Estek" },
   { href: "/ingyenes", label: "Ingyenes" },
@@ -20,9 +20,9 @@ const navLink = "transition-colors duration-300 hover:text-gold-ink";
 
 export function SiteHeader() {
   return (
-    <header className="top-0 z-40 border-b border-gold/30 bg-paper/90 backdrop-blur-sm sm:sticky">
-      {/* Telefonon két sor: fent a név, a Skool gomb és a témaváltó, alatta a menü; gépen egy sor. */}
-      <div className="site-header-inner mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-5 pb-1 pt-3 min-[380px]:px-6 sm:gap-x-6 sm:py-4">
+    <header className="relative top-0 z-40 border-b border-gold/30 bg-paper/90 backdrop-blur-sm sm:sticky">
+      {/* Telefonon egy sor: név, Skool gomb, témaváltó és hamburgermenü; gépen a menü is a sorban. */}
+      <div className="site-header-inner mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-5 py-3 min-[380px]:px-6 sm:gap-x-6 sm:py-4">
         {/* Keskeny (320 px-es) kijelzőn kisebb név, hogy a felső sor ne törjön meg. */}
         <Link href="/" className="inline-flex min-h-11 items-center gap-2 font-serif text-base text-forest min-[380px]:gap-2.5 min-[380px]:text-lg">
           {/* Az Upāya Társaság jele, a témához igazodva: világos módban zöld, sötétben krémszínű hullámokkal. */}
@@ -32,7 +32,7 @@ export function SiteHeader() {
           {SITE.name}
         </Link>
         {/* Az Upāya Társaság menüpontja: a Skool-közösségre visz; amíg nincs link, a kezdőlap tagsági részére. */}
-        <div className="flex items-center gap-2 sm:order-3 sm:gap-3">
+        <div className="flex items-center gap-2 md:order-3 md:gap-3">
           <a
             href={COMMUNITY.skoolUrl ?? "/#tagsag"}
             {...(COMMUNITY.skoolUrl ? { target: "_blank", rel: "noopener" } : {})}
@@ -49,14 +49,18 @@ export function SiteHeader() {
               <span style={{ color: "#C85640" }}>l</span>
             </span>
           </a>
-          <ThemeToggle />
+          {/* 380 px alatt a témaváltó a hamburgermenüben van, hogy a felső sor ne törjön meg. */}
+          <div className="hidden min-[380px]:block">
+            <ThemeToggle />
+          </div>
+          <MobileMenu items={nav} extra={<ThemeToggle />} />
         </div>
         <nav
           aria-label="Fő menü"
-          className="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between text-sm text-ink-soft min-[380px]:text-[15px] sm:order-2 sm:mx-0 sm:ml-auto sm:w-auto sm:justify-end sm:gap-x-1 sm:text-sm"
+          className="hidden items-center gap-x-1 text-sm text-ink-soft md:order-2 md:ml-auto md:flex"
         >
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} className={`${navLink} ${"desktopOnly" in item ? "hidden sm:inline-flex" : "inline-flex"} min-h-11 items-center whitespace-nowrap px-1.5 min-[380px]:px-2`}>
+            <Link key={item.href} href={item.href} className={`${navLink} inline-flex min-h-11 items-center whitespace-nowrap px-2`}>
               {item.label}
             </Link>
           ))}
@@ -111,8 +115,8 @@ export function SiteFooter() {
             ["/nyilt-estek", "Nyílt Meditációs Estek"],
             ["/ingyenes", "Ingyenes bevezető"],
             ["/tudastar", "Tudástár"],
-            ["/meditaciok", "Meditációs Enciklopédia"],
-            ["/legzestechnikak", "Légzéstechnikai Enciklopédia"],
+            ["/meditaciok", "A Világ Meditációs Enciklopédiája"],
+            ["/legzestechnikak", "A Világ Légzéstechnikai Enciklopédiája"],
             ["/aszf", "ÁSZF"],
             ["/adatkezeles", "Adatkezelés"],
             ["/impresszum", "Impresszum"],

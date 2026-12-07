@@ -7,11 +7,11 @@ import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { BreathworkBrowser } from "./browser";
 
 export const metadata = pageMeta({
-  title: "Világ Légzéstechnikai Enciklopédia: 72 légzéstechnika · Kardos Bálint",
+  title: "A Világ Légzéstechnikai Enciklopédiája: 72 légzéstechnika · Kardos Bálint",
   description:
     "A pránájámától a klinikai légzésterápiákon és a csikungon át a szabadtüdős merülésig: ritmus, mechanika, élettani hatások, kontraindikációk és légzésütemező.",
   path: "/legzestechnikak",
-  shareTitle: "Világ Légzéstechnikai Enciklopédia · Kardos Bálint",
+  shareTitle: "A Világ Légzéstechnikai Enciklopédiája · Kardos Bálint",
 });
 
 export default function BreathworkPage() {
@@ -26,7 +26,7 @@ export default function BreathworkPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            name: "Világ Légzéstechnikai Enciklopédia",
+            name: "A Világ Légzéstechnikai Enciklopédiája",
             url: absoluteUrl("/legzestechnikak"),
             inLanguage: "hu-HU",
             author: { "@id": absoluteUrl("/#balint") },
@@ -43,7 +43,7 @@ export default function BreathworkPage() {
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="Világ Légzéstechnikai Enciklopédia">
+      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="A Világ Légzéstechnikai Enciklopédiája">
         <p>
           {BREATHWORKS.length} légzéstechnika {SCHOOL_ORDER.length} irányzatból, a hatha-jóga ősforrásaitól a klinikai
           légzésterápiákon át a szabadtüdős merülésig. Minden adatlapon megtalálod a technika ritmusát, mechanikáját,
@@ -102,7 +102,7 @@ export default function BreathworkPage() {
       <p className="mt-16 max-w-3xl text-sm text-ink-soft">
         A meditációs hagyományokról külön gyűjtemény szól:{" "}
         <Link href="/meditaciok" className={linkClass}>
-          Világ Meditációs Enciklopédia
+          A Világ Meditációs Enciklopédiája
         </Link>
         .
       </p>

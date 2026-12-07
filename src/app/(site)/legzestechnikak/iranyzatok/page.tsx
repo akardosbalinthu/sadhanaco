@@ -8,7 +8,7 @@ import { PageHeader, linkClass } from "@/components/ornaments";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "A légzéstechnikák irányzatai: a pránájámától a szabadtüdős merülésig · Légzéstechnikai Enciklopédia",
+  title: "A légzéstechnikák irányzatai: a pránájámától a szabadtüdős merülésig · A Világ Légzéstechnikai Enciklopédiája",
   description:
     "Nyolc légzéstechnikai irányzat térképe: eredet, jellemző élettani hatások, és az egyes irányzatok technikái nehézség szerint.",
   path: "/legzestechnikak/iranyzatok",
@@ -17,7 +17,7 @@ export const metadata = pageMeta({
 export default function SchoolsPage() {
   return (
     <main className="py-16">
-      <PageHeader eyebrow="Tudástár · Légzéstechnikai Enciklopédia" eyebrowHref="/legzestechnikak" title="Az irányzatok térképe">
+      <PageHeader eyebrow="Tudástár · A Világ Légzéstechnikai Enciklopédiája" eyebrowHref="/legzestechnikak" title="Az irányzatok térképe">
         <p>
           Ugyanaz a légzőrendszer, nyolc különböző kérdés: a jógi a figyelem befelé fordítását, a fizioterapeuta a
           diszfunkcionális légzés javítását, a búvár a hipoxia tűrését keresi. Itt irányzatonként látod, honnan erednek a

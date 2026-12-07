@@ -49,7 +49,7 @@ export default function KnowledgePage() {
       map: "/meditaciok/hagyomanyok",
       mapLabel: "A hagyományok térképe",
       icon: BookOpen,
-      title: "Világ Meditációs Enciklopédia",
+      title: "A Világ Meditációs Enciklopédiája",
       count: MEDITATIONS.length,
       unit: "meditációs technika",
       groups: TRADITION_ORDER.map((t) => ({ id: t, label: TRADITIONS[t].short, href: `/meditaciok?hagyomany=${t}` })),
@@ -62,7 +62,7 @@ export default function KnowledgePage() {
       map: "/legzestechnikak/iranyzatok",
       mapLabel: "Az irányzatok térképe",
       icon: Waves,
-      title: "Világ Légzéstechnikai Enciklopédia",
+      title: "A Világ Légzéstechnikai Enciklopédiája",
       count: BREATHWORKS.length,
       unit: "légzéstechnika",
       groups: SCHOOL_ORDER.map((s) => ({ id: s, label: SCHOOLS[s].short, href: `/legzestechnikak?iranyzat=${s}` })),
@@ -84,8 +84,8 @@ export default function KnowledgePage() {
             inLanguage: "hu-HU",
             author: { "@id": absoluteUrl("/#balint") },
             hasPart: [
-              { "@type": "CollectionPage", name: "Világ Meditációs Enciklopédia", url: absoluteUrl("/meditaciok") },
-              { "@type": "CollectionPage", name: "Világ Légzéstechnikai Enciklopédia", url: absoluteUrl("/legzestechnikak") },
+              { "@type": "CollectionPage", name: "A Világ Meditációs Enciklopédiája", url: absoluteUrl("/meditaciok") },
+              { "@type": "CollectionPage", name: "A Világ Légzéstechnikai Enciklopédiája", url: absoluteUrl("/legzestechnikak") },
             ],
           }),
         }}

@@ -29,10 +29,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const b = getBreathwork((await params).slug);
   if (!b) return {};
   return pageMeta({
-    title: `${b.name} (${b.international}): ritmus, hatások, ellenjavallatok · Légzéstechnikai Enciklopédia`,
+    title: `${b.name} (${b.international}): ritmus, hatások, ellenjavallatok · A Világ Légzéstechnikai Enciklopédiája`,
     description: b.summary.length > 155 ? `${b.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : b.summary,
     path: `/legzestechnikak/${b.slug}`,
-    shareTitle: `${b.name} · Világ Légzéstechnikai Enciklopédia`,
+    shareTitle: `${b.name} · A Világ Légzéstechnikai Enciklopédiája`,
   });
 }
 
@@ -155,7 +155,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
               about: { "@type": "Thing", name: b.international, alternateName: [b.name, b.original.text, ...b.synonyms] },
               author: { "@id": absoluteUrl("/#balint") },
               publisher: { "@id": absoluteUrl("/#organization") },
-              isPartOf: { "@type": "CollectionPage", name: "Világ Légzéstechnikai Enciklopédia", url: absoluteUrl("/legzestechnikak") },
+              isPartOf: { "@type": "CollectionPage", name: "A Világ Légzéstechnikai Enciklopédiája", url: absoluteUrl("/legzestechnikak") },
               image: [absoluteUrl("/opengraph-image.png")],
             },
             {
@@ -163,7 +163,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
               "@type": "BreadcrumbList",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Tudástár", item: absoluteUrl("/tudastar") },
-                { "@type": "ListItem", position: 2, name: "Légzéstechnikai Enciklopédia", item: absoluteUrl("/legzestechnikak") },
+                { "@type": "ListItem", position: 2, name: "A Világ Légzéstechnikai Enciklopédiája", item: absoluteUrl("/legzestechnikak") },
                 { "@type": "ListItem", position: 3, name: s.label, item: absoluteUrl(`/legzestechnikak/iranyzatok#${b.school}`) },
                 { "@type": "ListItem", position: 4, name: b.name, item: url },
               ],
@@ -182,7 +182,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           <li aria-hidden>·</li>
           <li>
             <Link href="/legzestechnikak" className={linkClass}>
-              Légzéstechnikai Enciklopédia
+              A Világ Légzéstechnikai Enciklopédiája
             </Link>
           </li>
           <li aria-hidden>·</li>
@@ -352,7 +352,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
                 <li>
                   <Link href={`/meditaciok/${meditation.slug}`} className="block h-full rounded-lg border border-line p-4 transition-colors duration-500 hover:border-gold/60">
                     <span className="flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-gold-ink">
-                      <BookOpen className="h-3.5 w-3.5" aria-hidden /> Meditációs Enciklopédia
+                      <BookOpen className="h-3.5 w-3.5" aria-hidden /> A Világ Meditációs Enciklopédiája
                     </span>
                     <span className="mt-1 block text-forest">{meditation.name}</span>
                   </Link>

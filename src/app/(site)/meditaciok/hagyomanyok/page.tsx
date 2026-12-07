@@ -7,7 +7,7 @@ import { PageHeader, linkClass } from "@/components/ornaments";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "A meditáció hagyományvonalai: a théravádától a klinikai mindfulnessig · Meditációs Enciklopédia",
+  title: "A meditáció hagyományvonalai: a théravádától a klinikai mindfulnessig · A Világ Meditációs Enciklopédiája",
   description:
     "Tizenegy kontemplatív hagyomány térképe: eredet, földrajz, jellegzetes módszerek, és az egyes hagyományok meditációs technikái nehézség szerint.",
   path: "/meditaciok/hagyomanyok",
@@ -16,7 +16,7 @@ export const metadata = pageMeta({
 export default function TraditionsPage() {
   return (
     <main className="py-16">
-      <PageHeader eyebrow="Tudástár · Meditációs Enciklopédia" eyebrowHref="/meditaciok" title="A hagyományvonalak térképe">
+      <PageHeader eyebrow="Tudástár · A Világ Meditációs Enciklopédiája" eyebrowHref="/meditaciok" title="A hagyományvonalak térképe">
         <p>
           A világ meditációs technikái nem légüres térben születtek: mindegyik egy hagyomány kérdéseire felel, a
           saját fogalmaival. Itt hagyományonként látod, honnan erednek, mi jellemzi őket, és milyen technikák tartoznak

@@ -1,5 +1,5 @@
 /**
- * A Világ Légzéstechnikai Enciklopédia adatmodellje (2026. december 7.).
+ * A Világ Légzéstechnikai Enciklopédiája adatmodellje (2026. december 7.).
  * Ismeretterjesztő gyűjtemény: a technikák mechanikáját, ritmusát, történetét, élettani hátterét és biztonsági kereteit írja le.
  * A ritmusadatokból az adatlapon opcionális, a biztonsági figyelmeztetés elfogadása után induló légzésütemező készül.
  */

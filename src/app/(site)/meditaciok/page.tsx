@@ -7,11 +7,11 @@ import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { EncyclopediaBrowser } from "./browser";
 
 export const metadata = pageMeta({
-  title: "Világ Meditációs Enciklopédia: 93 technika, 11 hagyomány · Kardos Bálint",
+  title: "A Világ Meditációs Enciklopédiája: 93 technika, 11 hagyomány · Kardos Bálint",
   description:
     "A théravádától a zenen, a tibeti és jógikus hagyományokon át a modern klinikai módszerekig: eredet, módszer, élettani hatások és biztonsági szempontok.",
   path: "/meditaciok",
-  shareTitle: "Világ Meditációs Enciklopédia · Kardos Bálint",
+  shareTitle: "A Világ Meditációs Enciklopédiája · Kardos Bálint",
 });
 
 export default function EncyclopediaPage() {
@@ -26,7 +26,7 @@ export default function EncyclopediaPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            name: "Világ Meditációs Enciklopédia",
+            name: "A Világ Meditációs Enciklopédiája",
             url: absoluteUrl("/meditaciok"),
             inLanguage: "hu-HU",
             author: { "@id": absoluteUrl("/#balint") },
@@ -43,7 +43,7 @@ export default function EncyclopediaPage() {
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="Világ Meditációs Enciklopédia">
+      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="A Világ Meditációs Enciklopédiája">
         <p>
           {MEDITATIONS.length} meditációs technika {TRADITION_ORDER.length} hagyományból, a páli kánontól a modern klinikai
           protokollokig. Minden adatlapon megtalálod a technika eredetét, módszertani szerkezetét, a mai kutatások
