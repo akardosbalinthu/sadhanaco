@@ -60,14 +60,21 @@ export async function sendBulk(messages: BulkMessage[]) {
 /** Egyszerű, nyugodt hangú tranzakciós levél. Hiba esetén nem dob: a fizetés feldolgozását nem akaszthatja meg. */
 export type Attachment = { filename: string; content: string; contentType?: string };
 
-export async function sendEmail(to: string, subject: string, paragraphs: string[], link?: Link | Link[], attachments?: Attachment[]) {
+export async function sendEmail(
+  to: string,
+  subject: string,
+  paragraphs: string[],
+  link?: Link | Link[],
+  attachments?: Attachment[],
+  opts?: { replyTo?: string },
+) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return { ok: false as const, error: "RESEND_API_KEY nincs beállítva" };
   const { html, text } = renderEmail(paragraphs, link);
   try {
     const { error } = await new Resend(key).emails.send({
       from: FROM,
-      replyTo: REPLY_TO,
+      replyTo: opts?.replyTo ?? REPLY_TO,
       to,
       subject,
       html,

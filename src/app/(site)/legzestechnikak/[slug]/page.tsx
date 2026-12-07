@@ -12,6 +12,7 @@ import { RhythmBar } from "@/components/breath-rhythm";
 import { BreathPacer } from "@/components/breath-pacer";
 import { linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 /** Igaz, ha a nemzetközi név már szerepel az eredeti megnevezésben (pl. angol nyelvű technikáknál). */
 function sameName(original: string, international: string): boolean {
@@ -382,6 +383,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           </Link>
         )}
       </nav>
+      <EncyclopediaFeedback collection={`A Világ Légzéstechnikai Enciklopédiája · ${b.name}`} />
     </main>
   );
 }

@@ -6,6 +6,7 @@ import { EFFECTS, SCHOOL_ORDER, SCHOOLS } from "@/data/breathwork/taxonomy";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { pageMeta } from "@/lib/seo";
+import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
   title: "A légzéstechnikák irányzatai: a pránájámától a szabadtüdős merülésig · A Világ Légzéstechnikai Enciklopédiája",
@@ -100,6 +101,7 @@ export default function SchoolsPage() {
           );
         })}
       </div>
+      <EncyclopediaFeedback collection={"A Világ Légzéstechnikai Enciklopédiája · irányzatok"} />
     </main>
   );
 }

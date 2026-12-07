@@ -11,6 +11,7 @@ import type { Mantra } from "@/types/mantra";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const dynamicParams = false;
 
@@ -382,6 +383,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
           </Link>
         )}
       </nav>
+      <EncyclopediaFeedback collection={`A Világ Mantraenciklopédiája · ${m.name}`} />
     </main>
   );
 }

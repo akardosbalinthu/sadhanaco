@@ -9,6 +9,7 @@ import { TRADITION_ORDER as MANTRA_TRADITION_ORDER, TRADITIONS as MANTRA_TRADITI
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { KnowledgeSearch, type KnowledgeItem } from "./search";
+import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
   title: "Tudástár: légzéstechnikai, meditációs és mantraenciklopédia · Kardos Bálint",
@@ -214,6 +215,7 @@ export default function KnowledgePage() {
           légzést soha ne végezz vízben vagy vezetés közben.
         </p>
       </aside>
+      <EncyclopediaFeedback collection={"Tudástár"} />
     </main>
   );
 }

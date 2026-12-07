@@ -8,6 +8,7 @@ import type { Meditation } from "@/types/meditation";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const dynamicParams = false;
 
@@ -326,6 +327,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
           </Link>
         )}
       </nav>
+      <EncyclopediaFeedback collection={`A Világ Meditációs Enciklopédiája · ${m.name}`} />
     </main>
   );
 }

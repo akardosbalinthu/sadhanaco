@@ -5,6 +5,7 @@ import { CATEGORIES, TRADITION_ORDER, TRADITIONS } from "@/data/meditations/taxo
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { pageMeta } from "@/lib/seo";
+import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
   title: "A meditáció hagyományvonalai: a théravádától a klinikai mindfulnessig · A Világ Meditációs Enciklopédiája",
@@ -97,6 +98,7 @@ export default function TraditionsPage() {
           );
         })}
       </div>
+      <EncyclopediaFeedback collection={"A Világ Meditációs Enciklopédiája · hagyományok"} />
     </main>
   );
 }

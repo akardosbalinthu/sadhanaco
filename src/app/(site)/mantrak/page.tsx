@@ -5,6 +5,7 @@ import { EXCLUDED, PRONUNCIATION_KEY, TRADITION_ORDER, TRADITIONS } from "@/data
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { MantraBrowser } from "./browser";
+import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
   title: `A Világ Mantraenciklopédiája: ${MANTRAS.length} nyílt mantra, ${TRADITION_ORDER.length} hagyomány · Kardos Bálint`,
@@ -151,6 +152,7 @@ export default function MantraEncyclopediaPage() {
           ))}
         </ul>
       </section>
+      <EncyclopediaFeedback collection={"A Világ Mantraenciklopédiája"} />
     </main>
   );
 }

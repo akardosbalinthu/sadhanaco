@@ -4,6 +4,7 @@ import { TRADITION_ORDER, TRADITIONS } from "@/data/mantras/taxonomy";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { pageMeta } from "@/lib/seo";
+import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
   title: "A mantrák hagyományai: a Védáktól a zenig · A Világ Mantraenciklopédiája",
@@ -86,6 +87,7 @@ export default function MantraTraditionsPage() {
           );
         })}
       </div>
+      <EncyclopediaFeedback collection={"A Világ Mantraenciklopédiája · hagyományok"} />
     </main>
   );
 }

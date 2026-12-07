@@ -5,6 +5,7 @@ import { TRADITION_ORDER, TRADITIONS } from "@/data/meditations/taxonomy";
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { EncyclopediaBrowser } from "./browser";
+import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
   title: "A Világ Meditációs Enciklopédiája: 93 technika, 11 hagyomány · Kardos Bálint",
@@ -97,6 +98,7 @@ export default function EncyclopediaPage() {
           ))}
         </ul>
       </section>
+      <EncyclopediaFeedback collection={"A Világ Meditációs Enciklopédiája"} />
     </main>
   );
 }
