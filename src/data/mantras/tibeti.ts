@@ -7,11 +7,11 @@ const TIB_OPEN =
 const TIB_RESPECT =
   "A tibeti buddhizmus vallási gyakorlatának része. A hagyomány szerint a mantrát a mögötte álló minőség (együttérzés, bölcsesség) felidézésével, tisztelettel mondják; nem amulett és nem dísz. Aki elmélyültebb gyakorlást szeretne, a hagyomány szerint képzett tanítótól kér útmutatást.";
 
-/** H. Tibeti buddhizmus (48–55.) */
+/** H. Tibeti buddhizmus (50–59.) */
 export const tibeti: Mantra[] = [
   {
     slug: "namo-gurubhja",
-    number: 48,
+    number: 50,
     name: "Om namo gurubhja (menedékvétel)",
     original: { text: "oṃ namo gurubhyaḥ namo buddhāya namo dharmāya namaḥ saṅghāya", language: "szanszkrit" },
     script: "ॐ नमो गुरुभ्यः । नमो बुद्धाय । नमो धर्माय । नमः सङ्घाय ॥",
@@ -66,7 +66,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "om-mani-padme-hum",
-    number: 49,
+    number: 51,
     name: "Om mani padme hum",
     original: { text: "oṃ maṇi padme hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ།",
@@ -130,7 +130,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "zold-tara",
-    number: 50,
+    number: 52,
     name: "Om táré tuttáré turé szvá (Zöld Tárá)",
     original: { text: "oṃ tāre tuttāre ture svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཏཱ་རེ་ཏུ་ཏྟཱ་རེ་ཏུ་རེ་སྭཱ་ཧཱ།",
@@ -185,7 +185,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "gyogyito-buddha",
-    number: 51,
+    number: 53,
     name: "A Gyógyító Buddha mantrája",
     original: { text: "tadyathā oṃ bhaiṣajye bhaiṣajye mahābhaiṣajye bhaiṣajya-rāja samudgate svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཏདྱཐཱ། ཨོཾ་བྷཻ་ཥ་ཛྱེ་བྷཻ་ཥ་ཛྱེ་མ་ཧཱ་བྷཻ་ཥ་ཛྱེ་ར་ཛ་ས་མུ་ངྒ་ཏེ་སྭཱ་ཧཱ།",
@@ -250,7 +250,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "sakjamuni",
-    number: 52,
+    number: 54,
     name: "Sákjamuni Buddha mantrája",
     original: { text: "oṃ muni muni mahāmuni śākyamuni svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་མུ་ནེ་མུ་ནེ་མ་ཧཱ་མུ་ན་ཡེ་སྭཱ་ཧཱ།",
@@ -299,7 +299,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "mandzsusri",
-    number: 53,
+    number: 55,
     name: "Om á ra pa csa na dhí (Mandzsusrí)",
     original: { text: "oṃ a ra pa ca na dhīḥ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨ་ར་པ་ཙ་ན་དྷཱིཿ",
@@ -349,7 +349,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "vadzsra-guru",
-    number: 54,
+    number: 56,
     name: "Vadzsra Guru mantra (Padmaszambhava)",
     original: { text: "oṃ āḥ hūṃ vajra guru padma siddhi hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨཱཿཧཱུྃ་བཛྲ་གུ་རུ་པདྨ་སིདྡྷི་ཧཱུྃ།",
@@ -402,7 +402,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "om-a-hum",
-    number: 55,
+    number: 57,
     name: "Om á hum (a három szótag)",
     original: { text: "oṃ āḥ hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨཱཿཧཱུྃ།",
@@ -453,5 +453,139 @@ export const tibeti: Mantra[] = [
     cautions: { level: "alap", items: [CAUTION.breathSync, CAUTION.breath], safety: SAFETY.basic },
     respect: TIB_RESPECT,
     related: ["szoham", "buddho", "vadzsra-guru"],
+  },
+  {
+    slug: "negy-mertekhetetlen",
+    number: 58,
+    name: "A négy mérhetetlen imája",
+    original: { text: "sems can thams cad bde ba dang bde ba'i rgyu dang ldan par gyur cig", language: "tibeti" },
+    script: "སེམས་ཅན་ཐམས་ཅད་བདེ་བ་དང་བདེ་བའི་རྒྱུ་དང་ལྡན་པར་གྱུར་ཅིག",
+    international: "The Four Immeasurables Prayer",
+    synonyms: ["Four Immeasurables", "Tsé mé shi", "Tshad med bzhi", "Négy határtalan", "Brahmavihára ima"],
+    tradition: "tibeti",
+    lineage: "Tibeti buddhizmus minden iskolája; a tanítások és gyakorlások nyitó imája, a négy brahmavihára (szeretet, együttérzés, örömteliség, kiegyensúlyozottság) tibeti formája",
+    forms: ["fohasz"],
+    modes: ["hangos", "kozos", "belso"],
+    goals: ["egyutterzes", "nyugalom", "napirend"],
+    states: ["onkritikus", "ragodo", "tulporgott"],
+    difficulty: 1,
+    openness:
+      "A tibeti tanítók, köztük a Dalai Láma, nyilvános tanításaik elején a hallgatósággal együtt recitálják, kezdőkkel és nem buddhistákkal is. Jókívánság-vers, amely nem tartalmaz bídzsaszótagot és nem kötött átadáshoz.",
+    text: {
+      lines: [
+        "sems can thams cad bde ba dang bde ba'i rgyu dang ldan par gyur cig",
+        "sems can thams cad sdug bsngal dang sdug bsngal gyi rgyu dang bral bar gyur cig",
+        "sems can thams cad sdug bsngal med pa'i bde ba dang mi 'bral bar gyur cig",
+        "sems can thams cad nye ring chags sdang gnyis dang bral ba'i btang snyoms la gnas par gyur cig",
+      ],
+      pronunciation: [
+        "szemcsen tamcsé déva dang déwé gyu dang denpar gyur csik",
+        "szemcsen tamcsé dukngal dang dukngal gyi gyu dang dralvar gyur csik",
+        "szemcsen tamcsé dukngal mépé déva dang mindralvar gyur csik",
+        "szemcsen tamcsé nyéring csakdang nyi dang dralvé tangnyom la népar gyur csik",
+      ],
+      words: [
+        { term: "sems can thams cad", meaning: "minden érző lény" },
+        { term: "bde ba (déva)", meaning: "boldogság" },
+        { term: "rgyu (gyu)", meaning: "ok" },
+        { term: "sdug bsngal (dukngal)", meaning: "szenvedés" },
+        { term: "nye ring (nyéring)", meaning: "közel és távol (kötődés és elutasítás)" },
+        { term: "btang snyoms (tangnyom)", meaning: "kiegyensúlyozottság, pártatlanság" },
+        { term: "gyur cig", meaning: "legyen, váljék így" },
+      ],
+      translation:
+        "Legyen minden lénynek boldogsága és a boldogság oka. Szabaduljon meg minden lény a szenvedéstől és a szenvedés okától. Ne váljon el soha minden lény a szenvedés nélküli boldogságtól. Éljen minden lény kiegyensúlyozottságban, a közel- és távolállókhoz való kötődéstől és elutasítástól mentesen.",
+    },
+    summary:
+      "Négysoros tibeti ima a négy mérhetetlen minőségről: szeretet, együttérzés, örömteliség és kiegyensúlyozottság minden lény iránt. A tibeti tanítások és gyakorlások szinte mindig ezzel kezdődnek.",
+    history: {
+      period: "a négy brahmavihára a páli kánontól · a tibeti forma a középkori tibeti hagyományból",
+      figures: ["XIV. Dalai Láma"],
+      texts: ["A négy brahmavihára (páli kánon)", "Tibeti liturgikus gyűjtemények"],
+      body: "A négy mérhetetlen (brahmavihára) a Buddha tanításának korai része, a théraváda hagyományban a mettá, karuná, muditá és upekkhá gyakorlataként él. A tibeti hagyomány négysoros imába foglalta, amelyet minden iskola a tanítások és ülések elején, a menedékvétel és a bódhicsitta felkeltése mellett recitál.",
+    },
+    meaning: p(
+      "A négy sor négy minőséget fejleszt: a szeretet a boldogságot, az együttérzés a szenvedéstől való szabadulást kívánja; az örömteliség mások boldogságának örül; a kiegyensúlyozottság mindenkire egyformán kiterjeszti ezt, kedveltekre és kevésbé kedveltekre egyaránt.",
+      "A tibeti értelmezés szerint a kiegyensúlyozottság az alap: e nélkül a jóindulat csak a szeretteinkre terjed ki.",
+    ),
+    practice: {
+      body: "A tanítás vagy ülés elején, a menedékvétel után egyszer vagy háromszor, hangosan, közösen recitálják. Szemlélődésként egy-egy sor után megállnak, és konkrét emberekre gondolva idézik fel a kívánságot.",
+      count: "Egyszer vagy háromszor",
+      posture: "Ülve.",
+      duration: "1-10 perc.",
+      equipment: "Nem szükséges.",
+    },
+    science: { body: p(SCI.metta), mechanisms: [MECH.kindness, MECH.meaning], evidence: "elozetes" },
+    indications: ["A gyakorlás nyitása", "Jóindulat és együttérzés gyakorlása", "Nehéz kapcsolatok idején a kiegyensúlyozottság felidézése"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.basic },
+    respect: TIB_RESPECT,
+    related: ["menedek-es-bodhicsitta", "om-mani-padme-hum", "szabbe-szatta"],
+  },
+  {
+    slug: "menedek-es-bodhicsitta",
+    number: 59,
+    name: "Szangye csö dang (menedékvétel és bódhicsitta)",
+    original: { text: "sangs rgyas chos dang tshogs kyi mchog rnams la", language: "tibeti" },
+    script: "སངས་རྒྱས་ཆོས་དང་ཚོགས་ཀྱི་མཆོག་རྣམས་ལ།",
+    international: "Refuge and Bodhicitta Prayer · Sangye Chö Dang",
+    synonyms: ["Sangye chö dang", "Refuge and bodhicitta", "Menedék és megvilágosodási szándék", "Atísa menedékverse"],
+    tradition: "tibeti",
+    lineage: "Tibeti buddhizmus minden iskolája; a hagyomány szerint Atísa (11. század) verse, a tanítások nyitó imája",
+    forms: ["fohasz", "hodolat"],
+    modes: ["hangos", "kozos", "belso"],
+    goals: ["egyutterzes", "odaadas", "napirend"],
+    states: ["keresgelo", "szetszort"],
+    difficulty: 1,
+    openness:
+      "A Dalai Láma és más tibeti tanítók nyilvános tanításaik elején a teljes hallgatósággal együtt recitálják, és a nyugati központok imakönyvei is közlik. Menedékvételi és jókívánság-vers, bídzsaszótag nélkül, átadáshoz nem kötött.",
+    text: {
+      lines: [
+        "sangs rgyas chos dang tshogs kyi mchog rnams la",
+        "byang chub bar du bdag ni skyabs su mchi",
+        "bdag gis sbyin sogs bgyis pa'i bsod nams kyis",
+        "'gro la phan phyir sangs rgyas 'grub par shog",
+      ],
+      pronunciation: [
+        "szangye csö dang cog kji csog nam la",
+        "csangcsub bardu dagni kjab szu csi",
+        "dagi dzsin szog gyipé szönam kji",
+        "dro la phen csir szangye drub par sog",
+      ],
+      words: [
+        { term: "sangs rgyas (szangye)", meaning: "Buddha" },
+        { term: "chos (csö)", meaning: "Dharma, a tanítás" },
+        { term: "tshogs kyi mchog (cog kji csog)", meaning: "a legkiválóbb közösség, a Szangha" },
+        { term: "byang chub (csangcsub)", meaning: "megvilágosodás, felébredés" },
+        { term: "skyabs su mchi (kjab szu csi)", meaning: "menedéket veszek" },
+        { term: "sbyin sogs (dzsin szog)", meaning: "nagylelkűség és a többi erény" },
+        { term: "'gro la phan phyir (dro la phen csir)", meaning: "a lények javáért" },
+      ],
+      translation:
+        "A Buddhához, a Dharmához és a legkiválóbb Közösséghez veszek menedéket a megvilágosodásig. A nagylelkűség és a többi erény gyakorlásával szerzett érdemek által váljak buddhává minden lény javáért.",
+    },
+    summary:
+      "Négysoros tibeti ima: menedékvétel a Három Drágakőben, és a megvilágosodási szándék (bódhicsitta) kimondása, hogy a gyakorlás minden lény javát szolgálja. A tibeti tanítások állandó nyitánya.",
+    history: {
+      period: "11. század (Atísa) · ma minden tibeti iskola gyakorlata",
+      figures: ["Atísa Dípankara", "XIV. Dalai Láma"],
+      texts: ["Atísa menedékverse", "Tibeti liturgikus gyűjtemények"],
+      body: "A verset a hagyomány Atísa Dípankara bengáli mesternek tulajdonítja, aki a 11. században Tibetben tanított. Azóta minden tibeti iskola a tanítások, beavatások és napi gyakorlások elején recitálja, általában háromszor, a négy mérhetetlen imájával együtt.",
+    },
+    meaning: p(
+      "Az első két sor a menedékvétel: a gyakorló kimondja, hogy a Buddhára, a tanításra és a közösségre építi az útját. A második két sor a mahájána lényege, a bódhicsitta: a gyakorlás célja a saját felébredés minden lény javáért.",
+      "A két rész együtt adja a tibeti gyakorlás kereteit: az irányt és a motivációt.",
+    ),
+    practice: {
+      body: "A tanítás vagy ülés elején háromszor, hangosan, közösen recitálják, gyakran összetett kézzel. Egyedül a napi gyakorlás nyitásaként, a szándék tudatos felidézésére is mondják.",
+      count: "Háromszor",
+      posture: "Ülve, összetett kézzel.",
+      duration: "1-3 perc.",
+      equipment: "Nem szükséges.",
+    },
+    science: { body: p(SCI.none, SCI.group), mechanisms: [MECH.meaning, MECH.kindness, MECH.sync], evidence: "nincs" },
+    indications: ["A gyakorlás nyitása", "A szándék tudatos kimondása", "Közös recitáció"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.basic },
+    respect: TIB_RESPECT,
+    related: ["namo-gurubhja", "negy-mertekhetetlen", "tiszarana"],
   },
 ];

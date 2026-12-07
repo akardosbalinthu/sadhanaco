@@ -124,4 +124,10 @@ export const CROSSLINKS: [CrossRef, CrossRef, string][] = [
   ["m:joga-nidra", "b:legzes-4-7-8", "Mindkettő esti elcsendesedésre és az alvás előkészítésére való."],
   ["m:metta", "b:heartmath", "Mindkettő a jóindulat és a hála érzésének felidézésével dolgozik."],
   ["m:metta", "t:szarvesam-szvasztir-bhavatu", "Mindkettő mindenkire kiterjedő, senkit ki nem záró jókívánságot fogalmaz meg."],
+  ["m:karuna", "t:negy-mertekhetetlen", "A tibeti ima második sora az együttérzés (karuná) kívánsága."],
+  ["m:mudita", "t:negy-mertekhetetlen", "A tibeti ima harmadik sora az örömteliség (muditá) kívánsága."],
+  ["m:upekkha", "t:negy-mertekhetetlen", "A tibeti ima negyedik sora a kiegyensúlyozottság (upekkhá) kívánsága."],
+  ["m:tonglen", "t:menedek-es-bodhicsitta", "A tonglen a bódhicsittára épül, amelyet ez a tibeti ima mond ki."],
+  ["m:zazen-szuszokukan", "t:negy-nagy-fogadalom", "A zen közösségekben az ülés a négy nagy fogadalommal zárul."],
+  ["m:sikantaza", "t:negy-nagy-fogadalom", "A szótó zen közösségekben az ülés a négy nagy fogadalommal zárul."],
 ];

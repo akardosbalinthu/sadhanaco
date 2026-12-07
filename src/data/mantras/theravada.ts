@@ -7,7 +7,7 @@ const PALI_OPEN =
 const PALI_RESPECT =
   "A Buddha szavainak tekintett szöveg; a hagyomány szerint tisztelettel, meghajlással kezdve recitálják. A recitáció nem varázsige, hanem emlékeztetés a tanításra.";
 
-/** G. Théraváda páli recitációk (41–47.) */
+/** G. Théraváda páli recitációk (41–49.) */
 export const theravada: Mantra[] = [
   {
     slug: "tiszarana",
@@ -410,5 +410,140 @@ export const theravada: Mantra[] = [
     respect: PALI_RESPECT,
     related: ["itipiszo", "gate-gate", "om-purnamadah"],
     meditation: "marananuszati",
+  },
+  {
+    slug: "bhavatu-szabba-mangalam",
+    number: 48,
+    name: "Bhavatu szabba-mangalam (áldásvers)",
+    original: { text: "bhavatu sabba-maṅgalaṃ", language: "páli" },
+    international: "Bhavatu Sabba Mangalam",
+    synonyms: ["Bhavatu sabba mangalam", "Mahá-dzsajamangala zárás", "Áldásvers", "Blessing chant"],
+    tradition: "theravada",
+    lineage: "Théraváda paritta-hagyomány (Srí Lanka, Thaiföld, Mianmar); a recitációk és szertartások záró áldása",
+    forms: ["fohasz"],
+    modes: ["hangos", "kozos"],
+    goals: ["egyutterzes", "kozosseg", "napirend"],
+    states: ["onkritikus", "kimerult"],
+    difficulty: 1,
+    openness:
+      "A théraváda kolostorok és templomok minden látogató, laikus és nem buddhista vendég jelenlétében, nyilvánosan recitálják a szertartások végén. A paritta-versek nem kötöttek átadáshoz; a nyugati théraváda kolostorok (például az Amaravati és a Bhávaná Társaság) nyomtatott és hangfelvételes énekeskönyvben közlik.",
+    text: {
+      lines: [
+        "bhavatu sabba-maṅgalaṃ, rakkhantu sabba-devatā",
+        "sabba-buddhānubhāvena, sadā sotthī bhavantu te",
+        "bhavatu sabba-maṅgalaṃ, rakkhantu sabba-devatā",
+        "sabba-dhammānubhāvena, sadā sotthī bhavantu te",
+        "bhavatu sabba-maṅgalaṃ, rakkhantu sabba-devatā",
+        "sabba-saṅghānubhāvena, sadā sotthī bhavantu te",
+      ],
+      pronunciation: [
+        "bhavatu szabba-mangalam, rakkhantu szabba-dévatá",
+        "szabba-buddhánubhávéna, szadá szotthí bhavantu té",
+        "bhavatu szabba-mangalam, rakkhantu szabba-dévatá",
+        "szabba-dhammánubhávéna, szadá szotthí bhavantu té",
+        "bhavatu szabba-mangalam, rakkhantu szabba-dévatá",
+        "szabba-szanghánubhávéna, szadá szotthí bhavantu té",
+      ],
+      words: [
+        { term: "bhavatu", meaning: "legyen" },
+        { term: "sabba-maṅgalaṃ", meaning: "minden áldás" },
+        { term: "rakkhantu sabba-devatā", meaning: "oltalmazzon minden égi lény" },
+        { term: "anubhāvena", meaning: "ereje által" },
+        { term: "buddha, dhamma, saṅgha", meaning: "a Buddha, a tanítás, a közösség" },
+        { term: "sadā sotthī bhavantu te", meaning: "legyen mindig jólléted" },
+      ],
+      translation:
+        "Legyen minden áldás veled, oltalmazzon minden égi lény. Minden Buddha erejével legyen mindig jólléted. (A második és harmadik versszak ugyanezt kéri a Dharma és a Szangha erejével.)",
+    },
+    summary:
+      "Rövid páli áldásvers, amellyel a théraváda szertartások és recitációk zárulnak: a Buddha, a Dharma és a Szangha erejével jóllétet kíván a jelenlévőknek. Egyszerű, háromszor ismétlődő szerkezet.",
+    history: {
+      period: "a paritta-hagyomány része, a középkori Srí Lankától",
+      figures: [],
+      texts: ["Paritta-gyűjtemények (Maha Pirit Pota)", "Mahá-dzsajamangala-gáthá záróversei"],
+      body: "A versszakok a Srí Lanka-i és délkelet-ázsiai paritta (védelmező recitáció) gyűjteményekben maradtak fenn, a Mahá-dzsajamangala-gáthá zárásaként. Ma szinte minden théraváda szertartás végén elhangzanak, gyakran miközben a szerzetesek vizet hintenek vagy fehér fonalat kötnek a résztvevők csuklójára.",
+    },
+    meaning: p(
+      "A háromszori ismétlés a Három Drágakőre épül: ugyanaz a jókívánság hangzik el a Buddha, a Dharma és a Szangha erejére hivatkozva.",
+      "A vers nem a recitálónak, hanem a hallgatóknak kíván jót: ezért zárja a közös alkalmakat, a jóindulat továbbadásaként.",
+    ),
+    practice: {
+      body: "A szertartás vagy közös recitáció végén a szerzetesek vagy a csoport együtt, egyszerű dallamon recitálja; a hallgatók összetett kézzel fogadják. Egyedül a napi gyakorlás zárásaként, másokra gondolva is mondják.",
+      count: "Egyszer (három versszak)",
+      posture: "Ülve, összetett kézzel.",
+      duration: "1-2 perc.",
+      equipment: "Nem szükséges.",
+    },
+    science: { body: p(SCI.metta, SCI.group), mechanisms: [MECH.kindness, MECH.sync], evidence: "nincs" },
+    indications: ["Közös alkalom, gyakorlás zárása", "Jókívánság mások felé", "Családi, közösségi együttlét"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.basic },
+    respect: PALI_RESPECT,
+    related: ["szabbe-szatta", "karanija-metta", "mangala-szutta"],
+  },
+  {
+    slug: "mangala-szutta",
+    number: 49,
+    name: "Mangala-szutta (a legnagyobb áldásról)",
+    original: { text: "asevanā ca bālānaṃ", language: "páli" },
+    international: "Mangala Sutta · Discourse on Blessings",
+    synonyms: ["Maha Mangala Sutta", "Mangala sutra", "A boldogság szútrája", "Discourse on Blessings"],
+    tradition: "theravada",
+    lineage: "Páli kánon: Szutta-nipáta 2.4 és Khuddakapátha 5; a théraváda paritta-recitációk egyike",
+    forms: ["fohasz"],
+    modes: ["hangos", "kozos", "belso"],
+    goals: ["napirend", "nyugalom", "kozosseg"],
+    states: ["keresgelo", "szetszort"],
+    difficulty: 2,
+    openness:
+      "A páli kánon szövege, amelyet a théraváda országokban iskolákban tanítanak, és a templomokban nyilvánosan recitálnak. A paritta-recitációk nem kötöttek átadáshoz; a nyugati théraváda kolostorok énekeskönyvei is közlik.",
+    text: {
+      lines: [
+        "asevanā ca bālānaṃ, paṇḍitānañca sevanā",
+        "pūjā ca pūjanīyānaṃ, etaṃ maṅgalamuttamaṃ",
+        "patirūpadesavāso ca, pubbe ca katapuññatā",
+        "attasammāpaṇidhi ca, etaṃ maṅgalamuttamaṃ",
+      ],
+      pronunciation: [
+        "aszévaná csa bálánam, panditánancsa szévaná",
+        "púdzsá csa púdzsaníjánam, étam mangalamuttamam",
+        "patirúpadészavászó csa, pubbé csa katapunnyatá",
+        "attaszammápanidhi csa, étam mangalamuttamam",
+      ],
+      words: [
+        { term: "asevanā ca bālānaṃ", meaning: "az ostobák kerülése" },
+        { term: "paṇḍitānañca sevanā", meaning: "a bölcsek társasága" },
+        { term: "pūjā ca pūjanīyānaṃ", meaning: "a tiszteletre méltók tisztelete" },
+        { term: "etaṃ maṅgalam uttamaṃ", meaning: "ez a legnagyobb áldás" },
+        { term: "patirūpa-desa-vāso", meaning: "megfelelő helyen élni" },
+        { term: "pubbe ca kata-puññatā", meaning: "korábban jót tettnek lenni" },
+        { term: "atta-sammā-paṇidhi", meaning: "önmagunk helyes irányba állítása" },
+      ],
+      translation:
+        "Kerülni az ostobákat, a bölcsek társaságát keresni, tisztelni a tiszteletre méltókat: ez a legnagyobb áldás. Megfelelő helyen élni, korábban jót tenni, önmagunkat helyes irányba állítani: ez a legnagyobb áldás.",
+    },
+    summary:
+      "A Buddha válasza arra a kérdésre, mi a legnagyobb áldás: egyszerű, hétköznapi életvezetési tanácsok sora a jó társaságtól a türelemig és a hálaig. A szöveg minden versszaka ugyanazzal a sorral zárul: ez a legnagyobb áldás.",
+    history: {
+      period: "Kr. e. 5-3. század (páli kánon)",
+      figures: ["Gótama Buddha"],
+      texts: ["Szutta-nipáta 2.4", "Khuddakapátha 5"],
+      body: "A szútra szerint egy égi lény kérdezte meg a Buddhát, mi a legnagyobb áldás, mert az emberek sokféleképpen vélekednek róla. A válasz tizenkét versszakban harmincnyolc áldást sorol fel. A szöveg a théraváda paritta-recitációk része, és a délkelet-ázsiai iskolákban az erkölcsi nevelés alapszövege.",
+    },
+    meaning: p(
+      "A szútra ereje a földszerűségében van: az áldást nem jelekben vagy szertartásokban keresi, hanem a jó társaságban, a tanulásban, a családról való gondoskodásban, a nagylelkűségben, a türelemben és a hálában.",
+      "A versszakok fokozatosan haladnak a hétköznapi élettől a belső szabadság felé; az utolsó versszak szerint aki így él, az mindenütt biztonságban jár.",
+    ),
+    practice: {
+      body: "A théraváda templomokban és otthonokban hangosan, közösen recitálják, gyakran más paritta-szövegekkel együtt. Szemlélődésként egy-egy versszakot lassan elolvasnak, és átgondolják, mit jelent a saját életükben.",
+      count: "A teljes szöveg egyszer, vagy egy-egy versszak",
+      posture: "Ülve.",
+      duration: "3-10 perc.",
+      equipment: "Énekeskönyv.",
+    },
+    science: { body: p(SCI.none, SCI.chant), mechanisms: [MECH.meaning, MECH.breath, MECH.sync], evidence: "nincs" },
+    indications: ["Reggeli szemlélődés az értékekről", "Közös recitáció", "Életvezetési kérdések átgondolása"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.basic },
+    respect: PALI_RESPECT,
+    related: ["karanija-metta", "bhavatu-szabba-mangalam", "tiszarana"],
   },
 ];

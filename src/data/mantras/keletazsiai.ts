@@ -4,11 +4,11 @@ import { CAUTION, MECH, SAFETY, SCI, p } from "./common";
 const EA_RESPECT =
   "A kelet-ázsiai buddhizmus élő vallási gyakorlata. A hagyomány szerint meghajlással kezdve, tisztelettel recitálják; a templomokban a közösség szokásait (cipő levétele, csend) érdemes követni.";
 
-/** I. Kelet-ázsiai buddhizmus: kínai, japán, koreai, vietnámi hagyományok (56–65.) */
+/** I. Kelet-ázsiai buddhizmus: kínai, japán, koreai, vietnámi hagyományok (60–71.) */
 export const keletazsiai: Mantra[] = [
   {
     slug: "gate-gate",
-    number: 56,
+    number: 60,
     name: "Gaté gaté (a Szívszútra mantrája)",
     original: { text: "gate gate pāragate pārasaṃgate bodhi svāhā", language: "szanszkrit" },
     script: "揭諦揭諦 波羅揭諦 波羅僧揭諦 菩提薩婆訶",
@@ -62,7 +62,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "nembucu",
-    number: 57,
+    number: 61,
     name: "Namu Amida Bucu (nembucu)",
     original: { text: "南無阿弥陀仏 · namu amida butsu", language: "japán (szanszkrit eredetű)" },
     script: "南無阿彌陀佛",
@@ -118,7 +118,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "daimoku",
-    number: 58,
+    number: 62,
     name: "Nam mjóhó renge kjó (daimoku)",
     original: { text: "南無妙法蓮華経 · nam myōhō renge kyō", language: "japán" },
     script: "南無妙法蓮華経",
@@ -171,7 +171,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "gongjo-lotusz-szutra",
-    number: 59,
+    number: 63,
     name: "Gongjó (a Lótusz Szútra recitálása)",
     original: { text: "勤行 · gongyō · myōhō renge kyō", language: "japán (a kínai szútraszöveg japán olvasata)" },
     script: "妙法蓮華経 方便品第二 · 如来寿量品第十六",
@@ -227,7 +227,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "kuanjin",
-    number: 60,
+    number: 64,
     name: "Namo Kuan Si Jin Pusza (Kuan-jin neve)",
     original: { text: "南無觀世音菩薩 · námó guānshìyīn púsà", language: "kínai" },
     script: "南無觀世音菩薩",
@@ -279,7 +279,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "nagy-egyutterzes-dharani",
-    number: 61,
+    number: 65,
     name: "A Nagy Együttérzés Dháraníja (Nílakantha)",
     original: { text: "大悲咒 · nīlakaṇṭha dhāraṇī", language: "szanszkrit (kínai, japán, koreai átírásban)" },
     script: "大悲咒",
@@ -340,7 +340,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "enmei-dzsukku",
-    number: 62,
+    number: 66,
     name: "Enmei Dzsukku Kannon Gjó (a tízmondatos Kannon-szútra)",
     original: { text: "延命十句観音経 · enmei jikku kannon gyō", language: "japán" },
     script: "延命十句観音経",
@@ -407,7 +407,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "feny-mantra",
-    number: 63,
+    number: 67,
     name: "A Fény Mantrája (Kómjó singon)",
     original: { text: "oṃ amogha vairocana mahāmudrā maṇi padma jvāla pravartaya hūṃ", language: "szanszkrit (japán átírásban)" },
     script: "光明真言",
@@ -465,7 +465,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "namu-daisi",
-    number: 64,
+    number: 68,
     name: "Namu Daisi Hendzsó Kongó (a sikokui zarándokok fohásza)",
     original: { text: "南無大師遍照金剛 · namu daishi henjō kongō", language: "japán" },
     script: "南無大師遍照金剛",
@@ -517,7 +517,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "ticang",
-    number: 65,
+    number: 69,
     name: "Namo Ti Cang Vang Pusza (Ksitigarbha neve)",
     original: { text: "南無地藏王菩薩 · námó dìzàng wáng púsà", language: "kínai" },
     script: "南無地藏王菩薩",
@@ -574,5 +574,113 @@ export const keletazsiai: Mantra[] = [
     },
     respect: EA_RESPECT,
     related: ["kuanjin", "feny-mantra", "nembucu"],
+  },
+  {
+    slug: "negy-nagy-fogadalom",
+    number: 70,
+    name: "A négy nagy fogadalom (Sigu szeigan mon)",
+    original: { text: "四弘誓願文 · shiku seigan mon", language: "japán (a kínai szöveg japán olvasata)" },
+    script: "衆生無辺誓願度 煩悩無尽誓願断 法門無量誓願学 仏道無上誓願成",
+    international: "The Four Great Vows · Bodhisattva Vows",
+    synonyms: ["Shiku seigan mon", "Shigu seigan", "Four Great Vows", "Bodhisattva vows", "Bódhiszattva-fogadalmak"],
+    tradition: "keletazsiai",
+    lineage: "Kínai és japán mahájána, különösen a zen (csan); a Tientaj iskola Csiji (6. század) nyomán; a zen közösségek napi recitációja",
+    forms: ["fohasz"],
+    modes: ["hangos", "kozos"],
+    goals: ["egyutterzes", "kozosseg", "napirend"],
+    states: ["keresgelo", "befagyott"],
+    difficulty: 1,
+    openness:
+      "A zen közösségek világszerte minden ülés vagy tanítás végén a résztvevőkkel együtt recitálják, a kezdőket is beleértve. A szöveget a központok nyilvános énekeskönyvei közlik, és nem kötött beavatáshoz; a fogadalom ünnepélyes letétele (dzsukai) külön szertartás, de a recitáció mindenkié.",
+    text: {
+      lines: ["shujō muhen seigan do", "bonnō mujin seigan dan", "hōmon muryō seigan gaku", "butsudō mujō seigan jō"],
+      pronunciation: ["sudzsó muhen szeigan do", "bonnó mudzsin szeigan dan", "hómon murjó szeigan gaku", "bucudó mudzsó szeigan dzsó"],
+      words: [
+        { term: "shujō muhen", meaning: "a lények száma végtelen" },
+        { term: "seigan", meaning: "fogadalmat teszek" },
+        { term: "do", meaning: "átsegíteni (a túlpartra)" },
+        { term: "bonnō mujin", meaning: "a nyugtalanító érzelmek kimeríthetetlenek" },
+        { term: "hōmon muryō", meaning: "a Dharma kapui mérhetetlenek" },
+        { term: "butsudō mujō", meaning: "a Buddha útja felülmúlhatatlan" },
+        { term: "jō", meaning: "beteljesíteni" },
+      ],
+      translation:
+        "A lények száma végtelen: fogadom, hogy mindet átsegítem. A nyugtalanító érzelmek kimeríthetetlenek: fogadom, hogy véget vetek nekik. A Dharma kapui mérhetetlenek: fogadom, hogy megismerem őket. A Buddha útja felülmúlhatatlan: fogadom, hogy beteljesítem.",
+    },
+    summary:
+      "A mahájána bódhiszattva-ideál négy rövid fogadalomba foglalva. A zen közösségekben szinte minden ülés ezzel zárul; a fogadalmak szándékosan lehetetlenek, és éppen ezzel mutatják az út irányát.",
+    history: {
+      period: "6. század (Kína) · ma a zen közösségek napi gyakorlata",
+      figures: ["Csiji (Zhiyi)", "Huj-neng"],
+      texts: ["Csiji művei (Tientaj iskola)", "Az Emelvény szútra (Huj-neng)"],
+      body: "A négy fogadalom a kínai buddhizmusban alakult ki; ismert formáját a Tientaj iskola alapítójának, Csijinek tulajdonítják, és az Emelvény szútra is idézi. Japánban és nyugaton a zen közösségek napi recitációjaként terjedt el, angol és más nyelvű fordításban is.",
+    },
+    meaning: p(
+      "A négy fogadalom egyike sem teljesíthető szó szerint: a lények száma végtelen, a nyugtalanító érzelmek kimeríthetetlenek. A zen értelmezés szerint éppen ez a lényeg: a fogadalom irányt ad, nem teljesítendő célt.",
+      "A sorrend is beszédes: az első helyen mások állnak, és csak utána a saját belső munka, a tanulás és a felébredés.",
+    ),
+    practice: {
+      body: "A zazen vagy a tanítás végén a közösség háromszor, egyre hangosabban recitálja, ütőhangszer kíséretében. A nyugati központokban gyakran a helyi nyelven mondják.",
+      count: "Háromszor",
+      posture: "Ülve vagy állva, összetett kézzel (gassó).",
+      duration: "1-2 perc.",
+      equipment: "Nem szükséges; a hagyományban fahal-dob (mokugjo).",
+    },
+    science: { body: p(SCI.none, SCI.group), mechanisms: [MECH.meaning, MECH.sync, MECH.exhale], evidence: "nincs" },
+    indications: ["Az ülés vagy gyakorlás zárása", "A szándék és irány felidézése", "Közös recitáció"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.group },
+    respect: EA_RESPECT,
+    related: ["gate-gate", "enmei-dzsukku", "nagy-egyutterzes-dharani"],
+  },
+  {
+    slug: "namo-avalokitesvaraja",
+    number: 71,
+    name: "Namo Avalokitésvarája (Plum Village)",
+    original: { text: "namo avalokiteśvarāya", language: "szanszkrit" },
+    international: "Namo Avalokiteshvaraya",
+    synonyms: ["Namo Avalokiteshvara", "Namo 'valokiteshvaraya", "Plum Village chant", "Thich Nhat Hanh", "Avalokitésvara megidézése"],
+    tradition: "keletazsiai",
+    lineage: "Vietnámi zen (Thiền), Thich Nhat Hanh Plum Village hagyománya; az együttérzés bódhiszattvájának megidézése",
+    forms: ["nev", "hodolat"],
+    modes: ["hangos", "kozos"],
+    goals: ["egyutterzes", "nyugalom", "kozosseg"],
+    states: ["tulporgott", "kimerult", "onkritikus"],
+    difficulty: 1,
+    openness:
+      "A Plum Village közösségek nyilvános gyakorlónapjain, elvonulásain és online alkalmain kezdők és nem buddhisták is együtt éneklik; Thich Nhat Hanh hangsúlyozta, hogy a hallgatás és együttérzés felidézése mindenkinek szól. Magyarországon is működnek Plum Village gyakorlócsoportok.",
+    text: {
+      lines: ["namo avalokiteśvarāya"],
+      pronunciation: ["namó avalókitésvarája (a Plum Village éneklésben: namó-valókitésvarája)"],
+      words: [
+        { term: "namo", meaning: "hódolat, menedékvétel" },
+        { term: "avalokita", meaning: "aki letekint, odafigyel" },
+        { term: "īśvara", meaning: "úr; a hagyományos értelmezés szerint: aki a világ hangjait meghallja" },
+      ],
+      translation: "Hódolat Avalokitésvarának, az együttérzés bódhiszattvájának, aki meghallja a világ hangjait.",
+    },
+    summary:
+      "Lassan, hosszan elnyújtott névéneklés Avalokitésvarához, az együttérzés bódhiszattvájához Thich Nhat Hanh vietnámi zen hagyományában. A Plum Village gyakorlásban a mély hallgatás és az együttérzés felidézése.",
+    history: {
+      period: "20. század második fele (Plum Village, Franciaország)",
+      figures: ["Thich Nhat Hanh"],
+      texts: ["Plum Village Chanting and Recitation Book", "A Lótusz Szútra 25. fejezete"],
+      body: "Avalokitésvara megidézése a vietnámi buddhizmusban régi gyakorlat. Thich Nhat Hanh a Plum Village közösség számára lassú, meditatív dallamra írta át; az ének a közösség elvonulásainak és gyakorlónapjainak egyik legismertebb pillanata, és a Plum Village hangfelvételei révén világszerte elterjedt.",
+    },
+    meaning: p(
+      "Avalokitésvara neve a hagyomány szerint azt jelenti: aki meghallja a világ hangjait. Thich Nhat Hanh tanításában az ének a mély hallgatás gyakorlata: önmagunk és mások szenvedésének meghallgatása ítélkezés nélkül.",
+      "A Plum Village értelmezésben a bódhiszattva nem külső lény, hanem a bennünk is meglévő együttérzés képessége, amelyet az ének felébreszt.",
+    ),
+    practice: {
+      body: "Egy harangszó után a közösség nagyon lassan, egy-egy hosszú kilégzésre énekli a nevet, többször ismételve; utána csendben ülnek. Egyedül halkan, a légzéssel összekötve is énekelhető.",
+      count: "Idő szerint, általában 5-10 perc",
+      posture: "Ülve.",
+      duration: "5-15 perc.",
+      equipment: "Nem szükséges; a hagyományban harang.",
+    },
+    science: { body: p(SCI.chant, SCI.group), mechanisms: [MECH.exhale, MECH.sync, MECH.kindness], evidence: "elozetes" },
+    indications: ["Túlterheltség, kimerültség idején", "Együttérzés önmagunk és mások felé", "Közös éneklés, gyakorlónap"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.breath, CAUTION.religious], safety: SAFETY.group },
+    respect: EA_RESPECT,
+    related: ["kuanjin", "om-mani-padme-hum", "nagy-egyutterzes-dharani"],
   },
 ];
