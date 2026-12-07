@@ -4,11 +4,11 @@ import { CAUTION, MECH, SAFETY, SCI, p } from "./common";
 const EA_RESPECT =
   "A kelet-ázsiai buddhizmus élő vallási gyakorlata. A hagyomány szerint meghajlással kezdve, tisztelettel recitálják; a templomokban a közösség szokásait (cipő levétele, csend) érdemes követni.";
 
-/** I. Kelet-ázsiai buddhizmus: kínai, japán, koreai, vietnámi hagyományok (50–58.) */
+/** I. Kelet-ázsiai buddhizmus: kínai, japán, koreai, vietnámi hagyományok (53–61.) */
 export const keletazsiai: Mantra[] = [
   {
     slug: "gate-gate",
-    number: 50,
+    number: 53,
     name: "Gaté gaté (a Szívszútra mantrája)",
     original: { text: "gate gate pāragate pārasaṃgate bodhi svāhā", language: "szanszkrit" },
     script: "揭諦揭諦 波羅揭諦 波羅僧揭諦 菩提薩婆訶",
@@ -62,7 +62,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "nembucu",
-    number: 51,
+    number: 54,
     name: "Namu Amida Bucu (nembucu)",
     original: { text: "南無阿弥陀仏 · namu amida butsu", language: "japán (szanszkrit eredetű)" },
     script: "南無阿彌陀佛",
@@ -118,7 +118,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "daimoku",
-    number: 52,
+    number: 55,
     name: "Nam mjóhó renge kjó (daimoku)",
     original: { text: "南無妙法蓮華経 · nam myōhō renge kyō", language: "japán" },
     script: "南無妙法蓮華経",
@@ -148,9 +148,9 @@ export const keletazsiai: Mantra[] = [
       "A Lótusz Szútra címének recitálása, a Nicsiren-buddhizmus alapgyakorlata. Nicsiren tanítása szerint a cím magában foglalja a teljes szútrát, és a buddhaság lehetőségét, amely minden emberben megvan.",
     history: {
       period: "1253 (Nicsiren először recitálja) · 20. század (nemzetközi elterjedés)",
-      figures: ["Nicsiren", "Makigucsi Cunesaburó", "Toda Dzsószei", "Ikeda Daiszaku"],
+      figures: ["Nicsiren", "Makigucsi Cunesaburó", "Toda Dzsószei", "Ikeda Daiszaku", "Tina Turner"],
       texts: ["Lótusz Szútra (Szaddharma-pundaríka-szútra)", "Nicsiren levelei (Goso)"],
-      body: "Nicsiren 1253-ban hirdette meg először a daimoku recitálását mint a jelenkor gyakorlatát. A 20. században a Szóka Gakkai laikus mozgalom révén világszerte elterjedt; Magyarországon is működnek közösségei.",
+      body: "Nicsiren 1253-ban hirdette meg először a daimoku recitálását mint a jelenkor gyakorlatát. A 20. században a Szóka Gakkai laikus mozgalom révén világszerte elterjedt; Magyarországon is működnek közösségei. Legismertebb nyugati gyakorlója Tina Turner volt, aki az 1970-es évektől élete végéig naponta recitálta, és a Beyond projekt albumain a Lótusz Szútra recitációját is felvette.",
     },
     meaning: p(
       "A Lótusz Szútra központi tanítása, hogy minden lény képes a buddhaságra. A daimoku a Nicsiren-hagyományban ennek a lehetőségnek a felébresztése a mindennapi életben, a nehézségek közepette.",
@@ -171,7 +171,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "kuanjin",
-    number: 53,
+    number: 56,
     name: "Namo Kuan Si Jin Pusza (Kuan-jin neve)",
     original: { text: "南無觀世音菩薩 · námó guānshìyīn púsà", language: "kínai" },
     script: "南無觀世音菩薩",
@@ -223,7 +223,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "nagy-egyutterzes-dharani",
-    number: 54,
+    number: 57,
     name: "A Nagy Együttérzés Dháraníja (Nílakantha)",
     original: { text: "大悲咒 · nīlakaṇṭha dhāraṇī", language: "szanszkrit (kínai, japán, koreai átírásban)" },
     script: "大悲咒",
@@ -284,7 +284,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "enmei-dzsukku",
-    number: 55,
+    number: 58,
     name: "Enmei Dzsukku Kannon Gjó (a tízmondatos Kannon-szútra)",
     original: { text: "延命十句観音経 · enmei jikku kannon gyō", language: "japán" },
     script: "延命十句観音経",
@@ -351,7 +351,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "feny-mantra",
-    number: 56,
+    number: 59,
     name: "A Fény Mantrája (Kómjó singon)",
     original: { text: "oṃ amogha vairocana mahāmudrā maṇi padma jvāla pravartaya hūṃ", language: "szanszkrit (japán átírásban)" },
     script: "光明真言",
@@ -409,7 +409,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "namu-daisi",
-    number: 57,
+    number: 60,
     name: "Namu Daisi Hendzsó Kongó (a sikokui zarándokok fohásza)",
     original: { text: "南無大師遍照金剛 · namu daishi henjō kongō", language: "japán" },
     script: "南無大師遍照金剛",
@@ -461,7 +461,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "ticang",
-    number: 58,
+    number: 61,
     name: "Namo Ti Cang Vang Pusza (Ksitigarbha neve)",
     original: { text: "南無地藏王菩薩 · námó dìzàng wáng púsà", language: "kínai" },
     script: "南無地藏王菩薩",

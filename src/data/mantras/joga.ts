@@ -4,7 +4,7 @@ import { CAUTION, MECH, SAFETY, SCI, p } from "./common";
 const CLASS_OPEN =
   "A modern jógaiskolák nyilvános óráikon, nyomtatott és hangzó anyagaikban minden résztvevőnek tanítják, beavatás nélkül; a fohász az óra közös keretének része.";
 
-/** B. Jógaiskolák invokációi és jókívánság-fohászai (8–15.) */
+/** B. Jógaiskolák invokációi és jókívánság-fohászai (8–16.) */
 export const joga: Mantra[] = [
   {
     slug: "patandzsali-invokacio",
@@ -322,8 +322,63 @@ export const joga: Mantra[] = [
     related: ["lokah-szamasztah", "szvaszti-pradzsabhjah", "szabbe-szatta"],
   },
   {
-    slug: "szoham",
+    slug: "szarvesam-szvasztir-bhavatu",
     number: 13,
+    name: "Szarvésám szvasztir bhavatu",
+    original: { text: "sarveṣāṃ svastir bhavatu", language: "szanszkrit" },
+    script: "ॐ सर्वेषां स्वस्तिर्भवतु । सर्वेषां शान्तिर्भवतु । सर्वेषां पूर्णं भवतु । सर्वेषां मङ्गलं भवतु ॥ ॐ शान्तिः शान्तिः शान्तिः ॥",
+    international: "Sarvesham Svastir Bhavatu",
+    synonyms: ["Sarvesham Swastir Bhavatu", "Sarveshaam", "Béke mantra", "Peace Mantra", "Tina Turner béke mantrája"],
+    tradition: "joga",
+    lineage: "Hagyományos áldásvers (mangala-slóka); pontos forrása bizonytalan, a hindu imagyűjteményekben és a jógaórákon élő hagyomány",
+    forms: ["fohasz"],
+    modes: ["hangos", "kozos", "belso"],
+    goals: ["egyutterzes", "nyugalom", "kozosseg"],
+    states: ["onkritikus", "ragodo", "tulporgott"],
+    difficulty: 1,
+    openness:
+      "Egyetemes jókívánság, istenség megnevezése és bídzsaszótag nélkül. Hindu családok, iskolák és jógaórák nyilvánosan recitálják, és egyik hagyomány sem köti beavatáshoz. Tina Turner felvétele révén világszerte vallásközi alkalmakon is éneklik.",
+    text: {
+      lines: ["oṃ sarveṣāṃ svastir bhavatu", "sarveṣāṃ śāntir bhavatu", "sarveṣāṃ pūrṇaṃ bhavatu", "sarveṣāṃ maṅgalaṃ bhavatu", "oṃ śāntiḥ śāntiḥ śāntiḥ"],
+      pronunciation: ["óm szarvésám szvasztir bhavatu", "szarvésám sántir bhavatu", "szarvésám púrnam bhavatu", "szarvésám mangalam bhavatu", "óm sántih sántih sántih"],
+      words: [
+        { term: "sarveṣām", meaning: "mindenkinek, mindenki számára" },
+        { term: "svasti", meaning: "jóllét, szerencse, áldás" },
+        { term: "bhavatu", meaning: "legyen" },
+        { term: "śānti", meaning: "béke" },
+        { term: "pūrṇa", meaning: "teljesség, beteljesülés" },
+        { term: "maṅgala", meaning: "áldásos, jó szerencse" },
+      ],
+      translation: "Legyen mindenkinek jólléte, legyen mindenkinek békéje, legyen mindenkinek teljessége, legyen mindenkinek áldása. Óm, béke, béke, béke.",
+    },
+    summary:
+      "Négysoros szanszkrit békefohász: jóllétet, békét, teljességet és áldást kíván mindenkinek. Tina Turner felvételén vált világszerte ismertté, ma a jógaórák és vallásközi alkalmak egyik kedvelt zárása.",
+    history: {
+      period: "hagyományos áldásvers · 2011 (Tina Turner felvétele)",
+      figures: ["Tina Turner", "Regula Curti", "Dechen Shak-Dagsay"],
+      texts: ["Hagyományos mangala-slóka", "Beyond: Children Beyond (2011)"],
+      body: "A vers a hindu imahagyományban élő áldásformula; gyakran az Upanisadoknak tulajdonítják, de a fennmaradt szövegekben nem azonosítható pontosan. Nyugaton a Beyond zenei projekt tette ismertté: a Children Beyond (2011) albumon Tina Turner, Regula Curti és Dechen Shak-Dagsay adta elő, a felvétel videóját milliók látták.",
+    },
+    meaning: p(
+      "A négy sor ugyanarra a szerkezetre épül: mindenkinek (szarvésám) legyen (bhavatu) valami jó. A szvaszti a hétköznapi jóllét, a sánti a belső és külső béke, a púrna a teljesség, a mangala az áldásos, szerencsés élet.",
+      "A szarvésám, vagyis „mindenkinek” szó ismétlése a lényeg: a fohász senkit nem zár ki. Ezért vallásközi alkalmakon is szívesen használják.",
+    ),
+    practice: {
+      body: "Hangosan, egyszerű dallamon, egyedül vagy közösen éneklik, gyakran egy gyakorlás vagy alkalom végén. Csendes ülésben soronként, egy-egy kilégzésre is ismételhető.",
+      count: "Egyszer vagy háromszor; énekelve idő szerint",
+      posture: "Ülve.",
+      duration: "1-10 perc.",
+      equipment: "Nem szükséges.",
+    },
+    science: { body: p(SCI.metta, SCI.group), mechanisms: [MECH.kindness, MECH.sync, MECH.exhale], evidence: "elozetes" },
+    indications: ["Jógaóra, közös alkalom zárása", "Jókívánság-gyakorlat önmagunkért és másokért", "Vallásközi vagy családi együttlét"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.basic },
+    respect: "A vers a hindu imahagyomány része. Az, hogy egy világsztár tette ismertté, nem változtat azon, hogy fohászként, valódi jókívánsággal mondják.",
+    related: ["szarve-bhavantu", "lokah-szamasztah", "om-santi"],
+  },
+  {
+    slug: "szoham",
+    number: 14,
     name: "Szóham (Hamsza-mantra)",
     original: { text: "so'ham · haṃsa", language: "szanszkrit" },
     script: "सोऽहम् · हंस",
@@ -388,7 +443,7 @@ export const joga: Mantra[] = [
   },
   {
     slug: "guru-brahma",
-    number: 14,
+    number: 15,
     name: "Guru Brahmá (Guru-stotra)",
     original: { text: "gurur brahmā gurur viṣṇuḥ", language: "szanszkrit" },
     script: "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः । गुरुः साक्षात् परं ब्रह्म तस्मै श्री गुरवे नमः ॥",
@@ -451,7 +506,7 @@ export const joga: Mantra[] = [
   },
   {
     slug: "tvameva-mata",
-    number: 15,
+    number: 16,
     name: "Tvaméva mátá (Te vagy az anyám)",
     original: { text: "tvam eva mātā ca pitā tvam eva", language: "szanszkrit" },
     script: "त्वमेव माता च पिता त्वमेव । त्वमेव बन्धुश्च सखा त्वमेव । त्वमेव विद्या द्रविणं त्वमेव । त्वमेव सर्वं मम देव देव ॥",

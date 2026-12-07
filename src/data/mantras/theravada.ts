@@ -7,11 +7,11 @@ const PALI_OPEN =
 const PALI_RESPECT =
   "A Buddha szavainak tekintett szöveg; a hagyomány szerint tisztelettel, meghajlással kezdve recitálják. A recitáció nem varázsige, hanem emlékeztetés a tanításra.";
 
-/** G. Théraváda páli recitációk (36–42.) */
+/** G. Théraváda páli recitációk (39–45.) */
 export const theravada: Mantra[] = [
   {
     slug: "tiszarana",
-    number: 36,
+    number: 39,
     name: "Tisarana (a hármas menedék)",
     original: { text: "buddhaṃ saraṇaṃ gacchāmi · dhammaṃ saraṇaṃ gacchāmi · saṅghaṃ saraṇaṃ gacchāmi", language: "páli" },
     international: "Tisarana · Three Refuges",
@@ -42,9 +42,9 @@ export const theravada: Mantra[] = [
       "A buddhista gyakorlás alapformulája: menedékvétel a három kincsben (a felébredettben, a tanításban és a közösségben). Hagyományosan háromszor, a második és harmadik körben „dutijam pi” (másodszor is) és „tatijam pi” (harmadszor is) bevezetéssel.",
     history: {
       period: "Kr. e. 5. század (a Buddha korától)",
-      figures: ["Gótama Buddha"],
+      figures: ["Gótama Buddha", "Tina Turner"],
       texts: ["Khuddakapátha 1", "Vinaja (Mahávagga)"],
-      body: "A hagyomány szerint már a Buddha első követői ezzel a formulával fejezték ki elköteleződésüket. Minden buddhista iskola használja; a théraváda országokban a legtöbb szertartás ezzel kezdődik.",
+      body: "A hagyomány szerint már a Buddha első követői ezzel a formulával fejezték ki elköteleződésüket. Minden buddhista iskola használja; a théraváda országokban a legtöbb szertartás ezzel kezdődik. A páli formula („Buddham szaranam gaccsámi”) a Beyond zenei projekt Children Beyond (2011) albumán Tina Turner, Regula Curti és Dechen Shak-Dagsay közreműködésével is megjelent.",
     },
     meaning: p(
       "A menedék nem a világtól való elfordulás, hanem tájékozódási pont: a felébredés lehetősége (Buddha), az út, amely odavezet (Dhamma), és a társak, akik ugyanezt járják (Szangha).",
@@ -65,7 +65,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "namo-tassza",
-    number: 37,
+    number: 40,
     name: "Namo taszsza (hódolat a Buddhának)",
     original: { text: "namo tassa bhagavato arahato sammā-sambuddhassa", language: "páli" },
     international: "Namo Tassa",
@@ -114,7 +114,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "buddho",
-    number: 38,
+    number: 41,
     name: "Buddhó (légzéshez kötött meditációs szó)",
     original: { text: "bud-dho", language: "páli" },
     international: "Buddho",
@@ -165,7 +165,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "itipiszo",
-    number: 39,
+    number: 42,
     name: "Itipiszó (a Buddha erényei)",
     original: {
       text: "iti pi so bhagavā arahaṃ sammā-sambuddho vijjā-caraṇa-sampanno sugato lokavidū anuttaro purisa-damma-sārathi satthā deva-manussānaṃ buddho bhagavā ti",
@@ -230,7 +230,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "szabbe-szatta",
-    number: 40,
+    number: 43,
     name: "Szabbé szattá szukhí hontu (jókívánság minden lénynek)",
     original: { text: "sabbe sattā sukhī hontu", language: "páli" },
     international: "Sabbe Satta Sukhi Hontu",
@@ -298,7 +298,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "karanija-metta",
-    number: 41,
+    number: 44,
     name: "Karaníja-mettá-szutta (a jóindulat szútrája)",
     original: { text: "karaṇīyam attha-kusalena yan taṃ santaṃ padaṃ abhisamecca", language: "páli" },
     international: "Karaniya Metta Sutta",
@@ -352,7 +352,7 @@ export const theravada: Mantra[] = [
   },
   {
     slug: "aniccsa-vata",
-    number: 42,
+    number: 45,
     name: "Aniccsá vata szankhárá (a múlandóság verse)",
     original: { text: "aniccā vata saṅkhārā uppāda-vaya-dhammino · uppajjitvā nirujjhanti tesaṃ vūpasamo sukho", language: "páli" },
     international: "Anicca Vata Sankhara",

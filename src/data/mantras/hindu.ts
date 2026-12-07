@@ -7,11 +7,11 @@ const NAMA_OPEN =
 const NAMA_RESPECT =
   "Istenség nevével mondott formula: a hindu vallásgyakorlat része. A hagyomány szerint tisztelettel, a jelentés ismeretében mondják; nem kabala és nem dekoráció.";
 
-/** C. Siva, az Istenanya és a szmárta istenek nevei (16–21.) */
+/** C. Siva, az Istenanya és a szmárta istenek nevei (17–24.) */
 export const hindu: Mantra[] = [
   {
     slug: "om-namah-sivaja",
-    number: 16,
+    number: 17,
     name: "Om namah sivája (pancsáksara)",
     original: { text: "oṃ namaḥ śivāya", language: "szanszkrit" },
     script: "ॐ नमः शिवाय",
@@ -69,8 +69,66 @@ export const hindu: Mantra[] = [
     meditation: "japa",
   },
   {
+    slug: "karpura-gauram",
+    number: 18,
+    name: "Karpúra-gauram",
+    original: { text: "karpūragauraṃ karuṇāvatāraṃ", language: "szanszkrit" },
+    script: "कर्पूरगौरं करुणावतारं संसारसारं भुजगेन्द्रहारम् । सदा वसन्तं हृदयारविन्दे भवं भवानीसहितं नमामि ॥",
+    international: "Karpura Gauram",
+    synonyms: ["Karpur Gauram", "Karpoor Gauram", "Karpuragauram Karunavataram", "Siva-dhjána-slóka"],
+    tradition: "hindu",
+    lineage: "Saiva hódoló vers (stuti); gyakran a Jadzsurvédának tulajdonítják, de a védikus szövegekben nem szerepel; az áratí szertartások záróverse",
+    forms: ["fohasz"],
+    modes: ["hangos", "kozos", "belso"],
+    goals: ["odaadas", "nyugalom", "napirend"],
+    states: ["ragodo", "tulporgott"],
+    difficulty: 2,
+    openness:
+      "Az esti áratí (fényáldozat) végén Észak- és Nyugat-Indiában szinte minden templomban és sok otthonban nyilvánosan, közösen éneklik, ünnepeken is. Bídzsaszótagot nem tartalmaz, és egyik saiva iskola sem köti beavatáshoz.",
+    text: {
+      lines: ["karpūragauraṃ karuṇāvatāraṃ", "saṃsārasāraṃ bhujagendrahāram", "sadā vasantaṃ hṛdayāravinde", "bhavaṃ bhavānīsahitaṃ namāmi"],
+      pronunciation: ["karpúragauram karunávatáram", "szanszárászáram bhudzsagéndraháram", "szadá vaszantam hridajáravindé", "bhavam bhavánísahitam namámi"],
+      words: [
+        { term: "karpūra-gaura", meaning: "kámforfehér (Siva hamuval borított, ragyogó alakja)" },
+        { term: "karuṇā-avatāra", meaning: "az együttérzés megtestesülése" },
+        { term: "saṃsāra-sāra", meaning: "a világ lényege" },
+        { term: "bhujaga-indra-hāra", meaning: "akinek nyakéke a kígyók királya" },
+        { term: "sadā vasantam", meaning: "aki mindig ott lakozik" },
+        { term: "hṛdaya-aravinda", meaning: "a szív lótusza" },
+        { term: "bhava", meaning: "Siva egyik neve („a létező”)" },
+        { term: "bhavānī-sahita", meaning: "Bhavánível (Párvatíval) együtt" },
+        { term: "namāmi", meaning: "meghajlok, hódolok" },
+      ],
+      translation: "Meghajlok Siva előtt, aki kámforfehér, az együttérzés megtestesülése és a világ lényege, akinek nyakéke a kígyók királya, aki mindig ott lakik a szív lótuszában, Párvatíval együtt.",
+    },
+    summary:
+      "Négysoros hódoló vers Siváról és Párvatíról: az együttérzés megtestesülésének nevezi Sivát, aki a szív lótuszában lakik. Az esti fényáldozat (áratí) hagyományos záróverse, sokan napi esti fohászként mondják.",
+    history: {
+      period: "középkori stuti-hagyomány · ma az áratí szertartások része",
+      figures: [],
+      texts: ["Hagyományos Siva-stuti (forrása bizonytalan)"],
+      body: "A verset gyakran a Jadzsurvédának tulajdonítják, de a védikus szövegekben nem szerepel; a középkori hódoló irodalomhoz köthető, pontos szerzője ismeretlen. Mára Észak- és Nyugat-Indiában az esti áratí szinte állandó zárásává vált, a Ganésa- és a Visnu-szertartások végén is éneklik.",
+    },
+    meaning: p(
+      "A vers Siva ellentmondásos alakját fogja egybe: a hamuval borított, kígyót viselő aszkéta egyúttal az együttérzés megtestesülése. A kámforfehér jelző a tisztaságra utal: a kámfor elég, és nem hagy maga után maradékot.",
+      "A harmadik sor a vers szíve: Siva nem távoli isten, hanem mindig a szív lótuszában lakik. Az utolsó sor Sivát Párvatíval együtt köszönti, a férfi és női princípium egységét kifejezve.",
+    ),
+    practice: {
+      body: "Az esti áratí végén, a mécses körözése közben vagy után közösen éneklik, csengő és taps kíséretében. Otthon esti fohászként, lassú dallamon vagy halkan recitálva is mondják.",
+      count: "Egyszer vagy háromszor",
+      posture: "Állva (áratínál) vagy ülve.",
+      duration: "1-5 perc.",
+      equipment: "Nem szükséges; áratínál mécses.",
+    },
+    science: { body: p(SCI.none, SCI.chant), mechanisms: [MECH.breath, MECH.meaning, MECH.sync], evidence: "nincs" },
+    indications: ["Esti elcsendesedés, a nap lezárása", "Közös éneklés, szertartás", "Az együttérzés szándékának felidézése"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.basic },
+    respect: "Istenséghez szóló hódoló vers: a hindu vallásgyakorlat része. A hagyomány szerint tisztelettel, a jelentés ismeretében éneklik.",
+    related: ["om-namah-sivaja", "sivoham", "om-sri-ganesaja-namah"],
+  },
+  {
     slug: "sivoham",
-    number: 17,
+    number: 19,
     name: "Sivóham (a Nirvána-satkam refrénje)",
     original: { text: "cidānandarūpaḥ śivo'ham śivo'ham", language: "szanszkrit" },
     script: "चिदानन्दरूपः शिवोऽहम् शिवोऽहम्",
@@ -132,7 +190,7 @@ export const hindu: Mantra[] = [
   },
   {
     slug: "dzsaj-ma",
-    number: 18,
+    number: 20,
     name: "Dzsaj Má (az Istenanya kírtanja)",
     original: { text: "jaya mā · jai mā", language: "hindi, bengáli" },
     script: "जय माँ",
@@ -183,7 +241,7 @@ export const hindu: Mantra[] = [
   },
   {
     slug: "om-sri-ganesaja-namah",
-    number: 19,
+    number: 21,
     name: "Om srí ganésája namah",
     original: { text: "oṃ śrī gaṇeśāya namaḥ", language: "szanszkrit" },
     script: "ॐ श्री गणेशाय नमः",
@@ -236,8 +294,59 @@ export const hindu: Mantra[] = [
     related: ["om-sri-szaraszvatjai-namah", "om-sri-hanumate-namah", "om-tat-szat"],
   },
   {
+    slug: "ganesa-saranam",
+    number: 22,
+    name: "Ganésa saranam",
+    original: { text: "gaṇeśa śaraṇaṃ śaraṇaṃ gaṇeśa", language: "szanszkrit" },
+    script: "गणेश शरणं शरणं गणेश",
+    international: "Ganesha Sharanam",
+    synonyms: ["Ganesha Sharanam Sharanam Ganesha", "Ganesh Sharanam", "Ganésa-kírtan"],
+    tradition: "hindu",
+    lineage: "Bhakti kírtan (énekelt névismétlés); a modern bhadzsan- és kírtanhagyomány része",
+    forms: ["kirtan", "nev"],
+    modes: ["hangos", "kozos"],
+    goals: ["odaadas", "kozosseg", "nyugalom"],
+    states: ["szetszort", "ragodo"],
+    difficulty: 1,
+    openness:
+      "Egyszerű, közösen énekelt névkírtan, bídzsaszótag nélkül. Templomokban, bhadzsan-esteken és nyugati kírtanalkalmakon nyilvánosan, kezdőkkel együtt éneklik; egyik hagyomány sem köti beavatáshoz.",
+    text: {
+      lines: ["gaṇeśa śaraṇaṃ śaraṇaṃ gaṇeśa"],
+      pronunciation: ["ganésa saranam saranam ganésa"],
+      words: [
+        { term: "gaṇeśa", meaning: "Ganésa, „a seregek ura”, az akadályok elhárítója" },
+        { term: "śaraṇam", meaning: "menedék, oltalom" },
+      ],
+      translation: "Ganésa a menedékem, a menedékem Ganésa.",
+    },
+    summary:
+      "Egysoros, körkörösen ismételt kírtan Ganésához, az akadályok elhárítójához. A hagyomány szerint új kezdetek előtt éneklik; Tina Turner és a Beyond projekt Children Beyond albumán is szerepel.",
+    history: {
+      period: "modern bhakti kírtanhagyomány · 2011 (Children Beyond)",
+      figures: ["Tina Turner", "Regula Curti", "Dechen Shak-Dagsay"],
+      texts: ["Beyond: Children Beyond (2011)"],
+      body: "A saranam („menedék”) szerkezetű névkírtanok a bhakti mozgalom óta élnek az indiai közös éneklésben; ez az egyszerű Ganésa-kírtan a 20. századi bhadzsan-körökben terjedt el. A Beyond zenei projekt Children Beyond (2011) albumán Tina Turner, Regula Curti és Dechen Shak-Dagsay közreműködésével jelent meg.",
+    },
+    meaning: p(
+      "A sor két fele egymás tükre: „Ganésa a menedék, a menedék Ganésa”. A körkörös szerkezet az ismétlést magától viszi tovább.",
+      "Ganésa a kezdetek és az akadályok elhárításának istene, ezért szertartások, utazások és új vállalkozások előtt hívják. A kírtanban hosszabb változatok Ganésa további neveivel bővítik a sort.",
+    ),
+    practice: {
+      body: "Előénekes és válaszoló csoport váltakozásában, harmónium, dob és cintányér kíséretében, lassan induló, majd gyorsuló tempóban éneklik. Egyedül halkan dúdolva is ismételhető.",
+      count: "Idő szerint, kírtanban általában 5-15 percig",
+      posture: "Ülve.",
+      duration: "5-15 perc.",
+      equipment: "Nem szükséges; kírtanban hangszerek.",
+    },
+    science: { body: p(SCI.group, SCI.none), mechanisms: [MECH.sync, MECH.breath, MECH.focus], evidence: "nincs" },
+    indications: ["Közös éneklés, kírtanest", "Egy új kezdet, vállalkozás előtti ráhangolódás", "Szétszórt figyelem összegyűjtése ritmussal"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.group },
+    respect: "Istenség nevével énekelt kírtan: a hindu vallásgyakorlat része. A hagyomány szerint tisztelettel és figyelemmel éneklik, nem háttérzeneként.",
+    related: ["om-sri-ganesaja-namah", "hare-krisna", "govinda-dzsaja-dzsaja"],
+  },
+  {
     slug: "om-sri-szaraszvatjai-namah",
-    number: 20,
+    number: 23,
     name: "Om srí szaraszvatjai namah",
     original: { text: "oṃ śrī sarasvatyai namaḥ", language: "szanszkrit" },
     script: "ॐ श्री सरस्वत्यै नमः",
@@ -291,7 +400,7 @@ export const hindu: Mantra[] = [
   },
   {
     slug: "om-sri-hanumate-namah",
-    number: 21,
+    number: 24,
     name: "Om srí hanumaté namah",
     original: { text: "oṃ śrī hanumate namaḥ", language: "szanszkrit" },
     script: "ॐ श्री हनुमते नमः",

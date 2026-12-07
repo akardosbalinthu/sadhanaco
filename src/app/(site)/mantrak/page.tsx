@@ -12,7 +12,7 @@ import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 export const metadata = pageMeta({
   title: `A Világ Mantraenciklopédiája: ${MANTRAS.length} nyílt mantra, ${TRADITION_ORDER.length} hagyomány · Kardos Bálint`,
   description:
-    "Védikus békefohászok, kírtanok, szikh, dzsain és buddhista recitációk: szöveg, kiejtés, jelentés, eredet és kutatások. Csak átadás nélkül is mondható, nyílt mantrák.",
+    "Védikus békefohászok, kírtanok, szikh, dzsain és buddhista recitációk: szöveg, kiejtés, jelentés, eredet és kutatások. Csak átadás nélkül is mondható, nyílt mantrák, köztük a Tina Turner által énekeltek is.",
   path: "/mantrak",
   shareTitle: "A Világ Mantraenciklopédiája · Kardos Bálint",
 });
@@ -50,7 +50,8 @@ export default function MantraEncyclopediaPage() {
         <p>
           {MANTRAS.length} mantra {TRADITION_ORDER.length} hagyományból, a védikus békefohászoktól a kírtanokon át a
           szikh, dzsain és buddhista recitációkig. Minden adatlapon megtalálod a mantra szövegét, magyar kiejtését,
-          szavankénti jelentését, eredetét, és azt, mit mond róla a mai kutatás.
+          szavankénti jelentését, eredetét, és azt, mit mond róla a mai kutatás. Itt vannak azok a mantrák is, amelyeket
+          Tina Turner felvételei tettek ismertté nyugaton (keress rá a nevére).
         </p>
         <p>
           A gyűjteménybe csak nyílt mantrák kerültek: olyanok, amelyeket a saját hagyományuk beavatás és személyes

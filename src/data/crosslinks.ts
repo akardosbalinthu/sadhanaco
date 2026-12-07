@@ -123,4 +123,5 @@ export const CROSSLINKS: [CrossRef, CrossRef, string][] = [
   ["m:dharana-dhyana-szamadhi", "b:szama-vritti", "A hatha-jóga egyenletes ritmusú légzése a koncentráció hagyományos előkészítője."],
   ["m:joga-nidra", "b:legzes-4-7-8", "Mindkettő esti elcsendesedésre és az alvás előkészítésére való."],
   ["m:metta", "b:heartmath", "Mindkettő a jóindulat és a hála érzésének felidézésével dolgozik."],
+  ["m:metta", "t:szarvesam-szvasztir-bhavatu", "Mindkettő mindenkire kiterjedő, senkit ki nem záró jókívánságot fogalmaz meg."],
 ];

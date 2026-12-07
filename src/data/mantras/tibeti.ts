@@ -7,11 +7,11 @@ const TIB_OPEN =
 const TIB_RESPECT =
   "A tibeti buddhizmus vallási gyakorlatának része. A hagyomány szerint a mantrát a mögötte álló minőség (együttérzés, bölcsesség) felidézésével, tisztelettel mondják; nem amulett és nem dísz. Aki elmélyültebb gyakorlást szeretne, a hagyomány szerint képzett tanítótól kér útmutatást.";
 
-/** H. Tibeti buddhizmus (43–49.) */
+/** H. Tibeti buddhizmus (46–52.) */
 export const tibeti: Mantra[] = [
   {
     slug: "om-mani-padme-hum",
-    number: 43,
+    number: 46,
     name: "Om mani padme hum",
     original: { text: "oṃ maṇi padme hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ།",
@@ -74,7 +74,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "zold-tara",
-    number: 44,
+    number: 47,
     name: "Om táré tuttáré turé szvá (Zöld Tárá)",
     original: { text: "oṃ tāre tuttāre ture svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཏཱ་རེ་ཏུ་ཏྟཱ་རེ་ཏུ་རེ་སྭཱ་ཧཱ།",
@@ -129,7 +129,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "gyogyito-buddha",
-    number: 45,
+    number: 48,
     name: "A Gyógyító Buddha mantrája",
     original: { text: "tadyathā oṃ bhaiṣajye bhaiṣajye mahābhaiṣajye bhaiṣajya-rāja samudgate svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཏདྱཐཱ། ཨོཾ་བྷཻ་ཥ་ཛྱེ་བྷཻ་ཥ་ཛྱེ་མ་ཧཱ་བྷཻ་ཥ་ཛྱེ་ར་ཛ་ས་མུ་ངྒ་ཏེ་སྭཱ་ཧཱ།",
@@ -194,7 +194,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "sakjamuni",
-    number: 46,
+    number: 49,
     name: "Sákjamuni Buddha mantrája",
     original: { text: "oṃ muni muni mahāmuni śākyamuni svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་མུ་ནེ་མུ་ནེ་མ་ཧཱ་མུ་ན་ཡེ་སྭཱ་ཧཱ།",
@@ -243,7 +243,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "mandzsusri",
-    number: 47,
+    number: 50,
     name: "Om á ra pa csa na dhí (Mandzsusrí)",
     original: { text: "oṃ a ra pa ca na dhīḥ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨ་ར་པ་ཙ་ན་དྷཱིཿ",
@@ -293,7 +293,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "vadzsra-guru",
-    number: 48,
+    number: 51,
     name: "Vadzsra Guru mantra (Padmaszambhava)",
     original: { text: "oṃ āḥ hūṃ vajra guru padma siddhi hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨཱཿཧཱུྃ་བཛྲ་གུ་རུ་པདྨ་སིདྡྷི་ཧཱུྃ།",
@@ -346,7 +346,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "om-a-hum",
-    number: 49,
+    number: 52,
     name: "Om á hum (a három szótag)",
     original: { text: "oṃ āḥ hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨཱཿཧཱུྃ།",
@@ -377,9 +377,9 @@ export const tibeti: Mantra[] = [
       "Három szótag, amely a tibeti buddhizmusban a test, a beszéd és a tudat tisztaságát jelképezi. Egyszerű, légzéshez kötött változatban belégzésre „óm”, a légzés fordulópontján „á”, kilégzésre „hum”.",
     history: {
       period: "a tantrikus buddhizmus (7-8. század) óta",
-      figures: [],
+      figures: ["Tina Turner"],
       texts: ["Guhjaszamádzsa-tantra (vadzsra-recitáció)"],
-      body: "A három szótag minden tibeti mantrában és szertartásban visszatér. A légzéshez kötött vadzsra-recitáció a tantrikus irodalomból ismert; egyszerű formájában a tibeti tanítók kezdőknek is tanítják.",
+      body: "A három szótag minden tibeti mantrában és szertartásban visszatér. A légzéshez kötött vadzsra-recitáció a tantrikus irodalomból ismert; egyszerű formájában a tibeti tanítók kezdőknek is tanítják. A Beyond zenei projekt Children Beyond (2011) albumán Tina Turner, Regula Curti és Dechen Shak-Dagsay közreműködésével is megjelent, ami nyugaton sokakhoz eljuttatta.",
     },
     meaning: "A három szótag a hétköznapi testet, beszédet és tudatot a megvilágosodott minőségekkel köti össze. Gyakorlati szempontból a légzés három fázisát (belégzés, fordulópont, kilégzés) teszi tudatossá.",
     practice: {

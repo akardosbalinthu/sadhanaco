@@ -10,11 +10,11 @@ const KY_OPEN =
 const KY_RESPECT =
   "A szavak a szikh hagyományból valók, de ezt a gyakorlati formát a kundalini jóga (3HO) alakította ki. Yogi Bhajan, a mozgalom alapítója ellen 2020-ban független vizsgálat hitelesnek találta a szexuális és hatalmi visszaélésekkel kapcsolatos vádakat; sok tanár ma a gyakorlatot az alapítótól függetlenül, kritikusan tanítja. A szikh közösség egy része nem tartja a saját hagyománya részének a kundalini jógát.";
 
-/** E. Szikh és gurmukhí mantrák (28–33.) */
+/** E. Szikh és gurmukhí mantrák (31–36.) */
 export const szikh: Mantra[] = [
   {
     slug: "mul-mantar",
-    number: 28,
+    number: 31,
     name: "Múl Mantar (a szikh hitvallás)",
     original: {
       text: "ik oaṅkār sati nāmu karatā purakhu nirabhau niravairu akāl mūrati ajūnī saibhaṅ gur prasādi",
@@ -78,7 +78,7 @@ export const szikh: Mantra[] = [
   },
   {
     slug: "vahiguru",
-    number: 29,
+    number: 32,
     name: "Váhegurú",
     original: { text: "vāhigurū", language: "gurmukhí (pandzsábi)" },
     script: "ਵਾਹਿਗੁਰੂ",
@@ -136,7 +136,7 @@ export const szikh: Mantra[] = [
   },
   {
     slug: "szat-nam",
-    number: 30,
+    number: 33,
     name: "Szat Nám",
     original: { text: "sati nāmu · sat nām", language: "gurmukhí (pandzsábi)" },
     script: "ਸਤਿ ਨਾਮੁ",
@@ -190,7 +190,7 @@ export const szikh: Mantra[] = [
   },
   {
     slug: "ong-namo-guru-dev-namo",
-    number: 31,
+    number: 34,
     name: "Ong namó guru dév namó (Adi mantra)",
     original: { text: "ong namo guru dev namo", language: "gurmukhí" },
     script: "ਓਂਗ ਨਮੋ ਗੁਰੂ ਦੇਵ ਨਮੋ",
@@ -239,7 +239,7 @@ export const szikh: Mantra[] = [
   },
   {
     slug: "sza-ta-na-ma",
-    number: 32,
+    number: 35,
     name: "Szá Tá Ná Má (Kírtan krija)",
     original: { text: "sa ta na ma", language: "gurmukhí" },
     script: "ਸਾ ਤਾ ਨਾ ਮਾ",
@@ -272,9 +272,9 @@ export const szikh: Mantra[] = [
       "Négy szótag, ujjmozdulatokkal (mudrákkal) összekötve: minden szótagnál egy ujjbegy érinti a hüvelykujjat. A kírtan krija hangosan, suttogva és csendben váltakozik; a mantra-meditációk közül az egyik legtöbbet kutatott.",
     history: {
       period: "1970-es évektől (kundalini jóga) · 2000-es évektől (klinikai kutatás)",
-      figures: ["Yogi Bhajan", "Dharma Singh Khalsa", "Helen Lavretsky", "Kim Innes"],
+      figures: ["Yogi Bhajan", "Dharma Singh Khalsa", "Helen Lavretsky", "Kim Innes", "Tina Turner"],
       texts: ["Dharma Singh Khalsa: Brain Longevity"],
-      body: "A gyakorlatot Yogi Bhajan tanította; Dharma Singh Khalsa orvos az Alzheimer's Research and Prevention Foundation révén vitte be a kutatásba. Az UCLA (Lavretsky) és a Nyugat-Virginiai Egyetem (Innes) vizsgálatai tették ismertté a klinikai világban.",
+      body: "A gyakorlatot Yogi Bhajan tanította; Dharma Singh Khalsa orvos az Alzheimer's Research and Prevention Foundation révén vitte be a kutatásba. Az UCLA (Lavretsky) és a Nyugat-Virginiai Egyetem (Innes) vizsgálatai tették ismertté a klinikai világban. A Beyond zenei projekt Children Beyond (2011) albumán Tina Turner, Regula Curti és Dechen Shak-Dagsay közreműködésével is megjelent, ami nyugaton sokakhoz eljuttatta.",
     },
     meaning: "A négy szótag a 3HO értelmezésében a változás körforgását fejezi ki. Gyakorlati szempontból a hang, az ujjmozgás és a vizualizáció összehangolása erősen leköti a figyelmet, így kevés tér marad a kalandozásnak.",
     practice: {
@@ -303,7 +303,7 @@ export const szikh: Mantra[] = [
   },
   {
     slug: "ra-ma-da-sza",
-    number: 33,
+    number: 36,
     name: "Rá Má Dá Szá (Szirí Gájatrí)",
     original: { text: "ra ma da sa sa se so hung", language: "gurmukhí" },
     script: "ਰਾ ਮਾ ਦਾ ਸਾ ਸਾ ਸੇ ਸੋ ਹੁੰ",
@@ -337,9 +337,9 @@ export const szikh: Mantra[] = [
       "Nyolc szótagú kundalini jóga mantra, amelyet a hagyomány „gyógyító” mantraként, saját magunk vagy mások jóllétéért énekel. Felfelé emelt, nyitott tenyérrel, ritmikusan éneklik.",
     history: {
       period: "1970-es évektől (kundalini jóga)",
-      figures: ["Yogi Bhajan"],
+      figures: ["Yogi Bhajan", "Tina Turner"],
       texts: [],
-      body: "A kundalini jóga hagyományában a betegekért és szeretteinkért végzett csoportos ének. A szótagok gurmukhí hangok, de a mantra ebben a formában a 3HO összeállítása.",
+      body: "A kundalini jóga hagyományában a betegekért és szeretteinkért végzett csoportos ének. A szótagok gurmukhí hangok, de a mantra ebben a formában a 3HO összeállítása. A Beyond zenei projekt Children Beyond (2011) albumán Tina Turner, Regula Curti és Dechen Shak-Dagsay közreműködésével is megjelent, ami nyugaton sokakhoz eljuttatta.",
     },
     meaning: "Az első négy szótag a földtől az égig ívelő, a második négy az égtől visszatérő mozgást írja le: a végtelen és a test összekapcsolását. Mások jóllétéért énekelve az együttérzés kifejezése.",
     practice: {
