@@ -34,7 +34,6 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
     body.set(E.headcount, reg.seats === 2 ? "2 fő" : "1 fő");
     if (reg.seats === 2 && reg.companion_name) body.set(E.companion, reg.companion_name);
     body.set(E.health, reg.safety_note ?? "Nincs");
-    body.set(E.confirm, OPEN_EVENING_FORM.confirmText);
     const res = await fetch(openEveningFormResponseUrl(), {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
