@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { resolvedSiteUrl } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
+import { MEDITATIONS } from "@/data/meditations";
 
 /** A nyilvános, keresőben megjelenő oldalak. A lastModified az oldal utolsó lényeges tartalmi változása. */
 const PAGES: {
@@ -13,6 +14,8 @@ const PAGES: {
   { path: "/ingyenes", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/nyilt-estek", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-12-07" },
   { path: "/rolam", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
+  { path: "/meditaciok", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
+  { path: "/meditaciok/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/aszf", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-04" },
   { path: "/adatkezeles", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-07" },
   { path: "/impresszum", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-11-25" },
@@ -38,5 +41,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch {
     events = [];
   }
-  return [...pages, ...events];
+  // A Meditációs Enciklopédia adatlapjai (statikusak).
+  const meditations: MetadataRoute.Sitemap = MEDITATIONS.map((m) => ({
+    url: `${base}/meditaciok/${m.slug}`,
+    lastModified: "2026-12-07",
+    changeFrequency: "yearly" as const,
+    priority: 0.5,
+  }));
+  return [...pages, ...meditations, ...events];
 }

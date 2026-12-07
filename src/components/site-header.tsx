@@ -108,6 +108,7 @@ export function SiteFooter() {
             ["/rolam", "Rólam"],
             ["/nyilt-estek", "Nyílt Meditációs Estek"],
             ["/ingyenes", "Ingyenes bevezető"],
+            ["/meditaciok", "Meditációs Enciklopédia"],
             ["/aszf", "ÁSZF"],
             ["/adatkezeles", "Adatkezelés"],
             ["/impresszum", "Impresszum"],
