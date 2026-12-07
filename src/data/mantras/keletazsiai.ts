@@ -4,7 +4,7 @@ import { CAUTION, MECH, SAFETY, SCI, p } from "./common";
 const EA_RESPECT =
   "A kelet-ázsiai buddhizmus élő vallási gyakorlata. A hagyomány szerint meghajlással kezdve, tisztelettel recitálják; a templomokban a közösség szokásait (cipő levétele, csend) érdemes követni.";
 
-/** I. Kelet-ázsiai buddhizmus: kínai, japán, koreai, vietnámi hagyományok (53–61.) */
+/** I. Kelet-ázsiai buddhizmus: kínai, japán, koreai, vietnámi hagyományok (53–62.) */
 export const keletazsiai: Mantra[] = [
   {
     slug: "gate-gate",
@@ -150,7 +150,7 @@ export const keletazsiai: Mantra[] = [
       period: "1253 (Nicsiren először recitálja) · 20. század (nemzetközi elterjedés)",
       figures: ["Nicsiren", "Makigucsi Cunesaburó", "Toda Dzsószei", "Ikeda Daiszaku", "Tina Turner"],
       texts: ["Lótusz Szútra (Szaddharma-pundaríka-szútra)", "Nicsiren levelei (Goso)"],
-      body: "Nicsiren 1253-ban hirdette meg először a daimoku recitálását mint a jelenkor gyakorlatát. A 20. században a Szóka Gakkai laikus mozgalom révén világszerte elterjedt; Magyarországon is működnek közösségei. Legismertebb nyugati gyakorlója Tina Turner volt, aki az 1970-es évektől élete végéig naponta recitálta, és a Beyond projekt albumain a Lótusz Szútra recitációját is felvette.",
+      body: "Nicsiren 1253-ban hirdette meg először a daimoku recitálását mint a jelenkor gyakorlatát. A 20. században a Szóka Gakkai laikus mozgalom révén világszerte elterjedt; Magyarországon is működnek közösségei. Legismertebb nyugati gyakorlója Tina Turner volt, aki az 1970-es évektől élete végéig naponta recitálta, és a Beyond projektben (Regula Curtival és Dechen Shak-Dagsayjel) „Nam Myoho Renge Kyo” címen, valamint a Lótusz Szútra recitációjával („Purity of Mind”, „Sound of Mystic Law”) is felvette.",
     },
     meaning: p(
       "A Lótusz Szútra központi tanítása, hogy minden lény képes a buddhaságra. A daimoku a Nicsiren-hagyományban ennek a lehetőségnek a felébresztése a mindennapi életben, a nehézségek közepette.",
@@ -167,11 +167,67 @@ export const keletazsiai: Mantra[] = [
     indications: ["Közös recitáció", "Elakadás, motiválatlanság idején", "Reggeli és esti napirend"],
     cautions: { level: "alap", items: [CAUTION.voice, CAUTION.ocd, CAUTION.religious], safety: SAFETY.group },
     respect: EA_RESPECT,
-    related: ["nembucu", "gate-gate", "hare-krisna"],
+    related: ["gongjo-lotusz-szutra", "nembucu", "gate-gate"],
+  },
+  {
+    slug: "gongjo-lotusz-szutra",
+    number: 56,
+    name: "Gongjó (a Lótusz Szútra recitálása)",
+    original: { text: "勤行 · gongyō · myōhō renge kyō", language: "japán (a kínai szútraszöveg japán olvasata)" },
+    script: "妙法蓮華経 方便品第二 · 如来寿量品第十六",
+    international: "Gongyo · Lotus Sutra Recitation",
+    synonyms: ["Gongyo", "Lotus Sutra", "Hóben-pon", "Hoben-pon", "Dzsigage", "Jigage", "Dzsurjó-hon", "Juryo-hon", "Purity of Mind", "Sound of Mystic Law"],
+    tradition: "keletazsiai",
+    lineage: "Nicsiren buddhizmus; a Lótusz Szútra 2. (Hóben) és 16. (Dzsurjó) fejezete Kumáradzsíva kínai fordításában, japán olvasattal",
+    forms: ["fohasz"],
+    modes: ["hangos", "kozos"],
+    goals: ["fokusz", "napirend", "kozosseg"],
+    states: ["befagyott", "kimerult", "keresgelo"],
+    difficulty: 2,
+    openness:
+      "A Szóka Gakkai és a többi Nicsiren-közösség a reggeli és esti gongjót nyilvánosan, nyomtatott és online liturgiakönyvekkel tanítja; a közös összejöveteleken a vendégek is együtt recitálhatnak. A szöveg a Lótusz Szútra két fejezete, amely nem titkos és nem kötött beavatáshoz.",
+    text: {
+      lines: ["niji seson. ju sanmai. anjō ni ki. gō shari hotsu.", "shobutsu chi-e. jinjin muryō. go chi-e mon. nange nannyū.", "ji ga toku butsu rai. sho kyō sho kokkyū.", "muryō hyaku sen man. oku sai asōgi."],
+      pronunciation: ["nidzsi szeszon. dzsu szanmai. andzsó ni ki. gó sari hocu.", "sobucu csi-é. dzsindzsin murjó. go csi-é mon. nangé nannjú.", "dzsi ga toku bucu rai. só kjó só kokkjú.", "murjó hjaku szen man. oku szai aszógi."],
+      words: [
+        { term: "seson", meaning: "a Világ Tiszteltje (a Buddha)" },
+        { term: "sanmai", meaning: "szamádhi, elmélyülés" },
+        { term: "shari hotsu", meaning: "Sáriputra, a Buddha tanítványa" },
+        { term: "shobutsu chi-e", meaning: "a buddhák bölcsessége" },
+        { term: "jinjin muryō", meaning: "mélységes és mérhetetlen" },
+        { term: "ji ga toku butsu rai", meaning: "amióta buddhává lettem" },
+        { term: "asōgi", meaning: "megszámlálhatatlan (aszankhja)" },
+      ],
+      translation: "Ekkor a Világ Tiszteltje nyugodtan felemelkedett elmélyüléséből, és így szólt Sáriputrához: a buddhák bölcsessége mélységes és mérhetetlen, kapuja nehezen érthető és nehezen belépő. (16. fejezet:) Amióta buddhává lettem, mérhetetlen, megszámlálhatatlan világkorszak telt el.",
+    },
+    summary:
+      "A Lótusz Szútra 2. és 16. fejezetének recitálása, a Nicsiren-buddhizmus reggeli és esti gyakorlata a daimoku mellett. Tina Turner évtizedekig napi gyakorlatként végezte; a Beyond projekt felvételein „Purity of Mind” és „Sound of Mystic Law” címen is megjelent.",
+    history: {
+      period: "Kr. u. 406 (Kumáradzsíva fordítása) · 13. század (Nicsiren) · 20. század (nemzetközi elterjedés)",
+      figures: ["Kumáradzsíva", "Nicsiren", "Tina Turner", "Regula Curti", "Dechen Shak-Dagsay"],
+      texts: ["Lótusz Szútra (Szaddharma-pundaríka-szútra), 2. és 16. fejezet", "Beyond (2009)"],
+      body: "A Lótusz Szútrát Kumáradzsíva 406-ban fordította kínaira; Japánban a kínai szöveget japán olvasattal recitálják. Nicsiren a 2. fejezetet (a „célszerű eszközökről”) és a 16. fejezetet (a Buddha élettartamáról) jelölte ki napi recitálásra. Tina Turner a Beyond projektben, Regula Curtival és Dechen Shak-Dagsayjel közösen, „Purity of Mind (Lotus Sutra)” és „Sound of Mystic Law (Lotus Sutra)” címen vette fel.",
+    },
+    meaning: p(
+      "A 2. fejezet a buddhák bölcsességéről szól, és arról, hogy a Buddha különböző eszközökkel vezeti a lényeket ugyanarra a felismerésre. A 16. fejezet szerint a Buddha élete mérhetetlen: a buddhaság minden pillanatban jelen lévő lehetőség.",
+      "A Nicsiren-hagyományban a recitálás célja a hála és az elköteleződés megerősítése, és az, hogy a gyakorló a saját életében ébressze fel a szútra tanítását.",
+    ),
+    practice: {
+      body: "Reggel és este, ülve, összetett kézzel, hangosan és ritmikusan recitálják, általában a daimoku előtt. Közösen egységes tempóban halad a csoport; a liturgiakönyv fonetikusan közli a szöveget.",
+      count: "Napi kétszer, a liturgia szerint",
+      posture: "Ülve, összetett kézzel.",
+      duration: "5-15 perc (a daimokuval együtt hosszabb).",
+      equipment: "Liturgiakönyv; a hagyományban mála (dzsuzu).",
+    },
+    science: { body: p(SCI.chant, SCI.group), mechanisms: [MECH.breath, MECH.sync, MECH.focus], evidence: "elozetes" },
+    indications: ["Reggeli és esti napirend", "Közös recitáció", "Elakadás, motiválatlanság idején"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.ocd, CAUTION.religious], safety: SAFETY.group },
+    respect: EA_RESPECT,
+    related: ["daimoku", "gate-gate", "nembucu"],
   },
   {
     slug: "kuanjin",
-    number: 56,
+    number: 57,
     name: "Namo Kuan Si Jin Pusza (Kuan-jin neve)",
     original: { text: "南無觀世音菩薩 · námó guānshìyīn púsà", language: "kínai" },
     script: "南無觀世音菩薩",
@@ -223,7 +279,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "nagy-egyutterzes-dharani",
-    number: 57,
+    number: 58,
     name: "A Nagy Együttérzés Dháraníja (Nílakantha)",
     original: { text: "大悲咒 · nīlakaṇṭha dhāraṇī", language: "szanszkrit (kínai, japán, koreai átírásban)" },
     script: "大悲咒",
@@ -284,7 +340,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "enmei-dzsukku",
-    number: 58,
+    number: 59,
     name: "Enmei Dzsukku Kannon Gjó (a tízmondatos Kannon-szútra)",
     original: { text: "延命十句観音経 · enmei jikku kannon gyō", language: "japán" },
     script: "延命十句観音経",
@@ -351,7 +407,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "feny-mantra",
-    number: 59,
+    number: 60,
     name: "A Fény Mantrája (Kómjó singon)",
     original: { text: "oṃ amogha vairocana mahāmudrā maṇi padma jvāla pravartaya hūṃ", language: "szanszkrit (japán átírásban)" },
     script: "光明真言",
@@ -409,7 +465,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "namu-daisi",
-    number: 60,
+    number: 61,
     name: "Namu Daisi Hendzsó Kongó (a sikokui zarándokok fohásza)",
     original: { text: "南無大師遍照金剛 · namu daishi henjō kongō", language: "japán" },
     script: "南無大師遍照金剛",
@@ -461,7 +517,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "ticang",
-    number: 61,
+    number: 62,
     name: "Namo Ti Cang Vang Pusza (Ksitigarbha neve)",
     original: { text: "南無地藏王菩薩 · námó dìzàng wáng púsà", language: "kínai" },
     script: "南無地藏王菩薩",
