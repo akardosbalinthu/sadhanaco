@@ -1,4 +1,240 @@
 import type { Breathwork } from "@/types/breathwork";
 
-/** C. Tibeti buddhizmus és bön (28–30.) */
-export const tibeti: Breathwork[] = [];
+/** C. Tibeti buddhizmus és bön légzésgyakorlatai (28–30.) */
+export const tibeti: Breathwork[] = [
+  {
+    slug: "kilenc-tisztito-legzes",
+    number: 28,
+    name: "Kilenc tisztító légzés (rlung ro sel ba)",
+    original: { text: "rlung ro sel ba (lung ro szelva)", language: "tibeti" },
+    international: "Nine Purification Breaths · Nine Breathings of Purification",
+    synonyms: ["Nine purification breaths", "Nine breathings", "Lung ro selwa", "Kilenc légzés", "Áporodott szél kiűzése"],
+    school: "tibeti",
+    lineage: "Tibeti buddhista (nyingma, kagyü) és bön előkészítő gyakorlatok",
+    effects: ["egyensuly", "paraszimpatikus"],
+    difficulty: 2,
+    goals: ["stressz", "fokusz", "feszultseg"],
+    states: ["ragodo", "elfojtott"],
+    rhythm: {
+      ratio: "változó",
+      route: "valtott",
+      routeNote: "3 légzés az egyik, 3 a másik orrlyukon ki, majd 3 mindkettőn",
+      rate: "9 légvétel, kb. 2-3 perc",
+      pattern:
+        "Kilenc lassú belégzés és erőteljesebb, ürítő kilégzés három csoportban: 3 kilégzés az egyik orrlyukon (a másik zárva), 3 a másikon, végül 3 mindkettőn. A sorrend a hagyományban nemenként eltérhet. Vizualizációval kísért, ütemező nincs.",
+      pacer: false,
+    },
+    summary:
+      "Kilenc lassú, mély belégzés és hangsúlyos, ürítő kilégzés három csoportban: először az egyik, majd a másik orrlyukon, végül mindkettőn. A tibeti hagyomány a meditáció előtt az „áporodott szél” és vele a ragaszkodás, düh és tudatlanság kiűzésére használja, a csatornák vizualizációjával.",
+    history: {
+      period: "A tibeti tantrikus vonalak (8-11. század) előkészítő gyakorlatai",
+      figures: ["Tenzin Wangyal Rinpocse (bön)", "Tsoknyi Rinpocse", "Lopön Tenzin Namdak"],
+      texts: [
+        "Tenzin Wangyal Rinpocse: Awakening the Sacred Body (2011)",
+        "Tenzin Wangyal Rinpocse: The Tibetan Yogas of Dream and Sleep (1998)",
+        "Zhang Zhung Nyan Gyud (bön dzogcsen-ciklus) előkészítő gyakorlatai",
+      ],
+      body: "A kilenc tisztító légzés a tibeti buddhista és bön hagyományban a meditációs ülések szokásos nyitánya. A finom test tanítása szerint a három fő csatorna (középen a központi, mellette a jobb és a bal) hordozza a „szelet” (rlung); a kilégzés a csatornákban felgyűlt negatív érzelmeket űzi ki.\n\nA nyugati közönség számára különösen Tenzin Wangyal Rinpocse bön tanító tette ismertté, akinek könyveiben és online kurzusaiban részletes leírás szerepel.",
+    },
+    method: {
+      body: "A gyakorló egyenes gerinccel ül, a kezek az ölben (meditációs mudrá). Az első három légzésben a jobb gyűrűsujj zárja a jobb orrlyukat, a belégzés a balon át lassú, mély (a vizualizáció szerint tiszta, zöld fény áramlik be), majd a balt zárva a jobbon át erőteljes kilégzés üríti a tüdőt. A második három légzés ugyanez fordítva, a harmadik három mindkét orrlyukon.\n\nA kilégzés a végén egy kis, ürítő lökéssel zárul, a has enyhén befelé húzódik. A vizualizációban a kilégzés színe és a kiűzött érzelem csoportonként változik.",
+      mechanics: [
+        "Lassú, mély belégzés egy orrlyukon át",
+        "Hangsúlyos, ürítő kilégzés a másik orrlyukon, a végén rövid hasi lökéssel",
+        "Ujjal történő orrlyukzárás (gyűrűsujj)",
+        "Vizualizáció: a három csatorna és a színek",
+      ],
+      cycle: "Egyszer 9 légzés a meditáció előtt; szükség esetén 2-3 sorozat.",
+    },
+    science: {
+      body: "Erre a gyakorlatra nincs célzott kutatás. Élettanilag a lassú, mély belégzés és a hangsúlyos kilégzés rövid sorozata a légzés tudatosításával és a váltott orrlyukas légzéshez hasonló figyelmi fókusszal jár. A kilenc légvétel túl kevés a jelentős hiperventillációhoz, de az erős kilégzések enyhe szédülést okozhatnak.",
+      mechanisms: [
+        "Lassú belégzés, hangsúlyos kilégzés: a légzés tudatosítása",
+        "Egyoldali orrlégzés: figyelmi fókusz",
+        "Vizualizáció: érzelmi átkeretezés, szándék",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "A meditációs ülések nyitánya, az átállás segítése",
+      "Felgyűlt feszültség, ingerültség enyhe levezetése",
+      "Szétszórtság, nyugtalanság",
+    ],
+    contraindications: {
+      level: "alap",
+      risks: [],
+      items: [
+        "Ha az erős kilégzések szédülést okoznak, lágyítsd őket.",
+        "Dugult orral nem végezhető kényelmesen.",
+        "A vizualizációs elemek a hagyományban tanári átadáshoz kötöttek; a légzés önmagában is gyakorolható.",
+      ],
+      safety: "Lassan, nyugodtan végezd; a kilégzés legyen ürítő, de ne erőltetett.",
+    },
+    practice: {
+      posture: "Egyenes, keresztbe tett lábú ülés vagy szék, egyenes gerinc, a kezek az ölben.",
+      beginner: "Egy sorozat (9 légvétel) a meditáció előtt.",
+      advanced: "Vizualizációval, a tsa lung gyakorlatok bevezetéseként.",
+      prerequisites: "Nincs; a vizualizációhoz tanító.",
+    },
+    related: ["anuloma-viloma", "vazalegzes", "nadi-sodhana"],
+    meditation: "tsa-lung",
+  },
+  {
+    slug: "vazalegzes",
+    number: 29,
+    name: "Vázalégzés (bum pa can)",
+    original: { text: "bum pa can (bumcsen)", language: "tibeti" },
+    international: "Vase Breathing · Kumbhaka",
+    synonyms: ["Vase breathing", "Bumpa", "Bumchen", "Korsólégzés", "Tibeti kumbhaka"],
+    school: "tibeti",
+    lineage: "Tibeti vadzsrajána (a hat naropai jóga, tsa lung) és bön",
+    effects: ["co2", "biomechanikai"],
+    difficulty: 4,
+    goals: ["fokusz", "energia"],
+    states: [],
+    rhythm: {
+      ratio: "változó",
+      route: "orr",
+      rate: "a tartások hosszától függően 1-3 légvétel/perc",
+      pattern:
+        "Lassú belégzés, a levegő lenyelésszerű lenyomása az alhasba, a medencefenék enyhe felhúzása, a felső és alsó nyomás „vázaként” összezárva a köldök alatt, majd tartás a kényelmes határig, végül lassú, teljes kilégzés.",
+      pacer: false,
+    },
+    summary:
+      "Belégzés után a levegőt a gyakorló a köldök alatti térbe „nyomja le”, és a medencefenék enyhe felhúzásával alulról is lezárja, így az alhas egy teli vázához hasonlóan kerekedik ki. A tibeti tantrikus gyakorlatok (tummo, tsa lung) alaplégzése; a tartás erős hasűri nyomással jár.",
+    history: {
+      period: "Tibeti tantrikus hagyomány (11. századtól); indiai gyökerekkel",
+      figures: ["Naropa (1016-1100)", "Marpa", "Milarepa", "Tenzin Wangyal Rinpocse"],
+      texts: [
+        "Naropa hat jógája (ná ro csos drug) körüli kommentárok",
+        "Tsongkhapa: A Book of Three Inspirations (kommentár Naropa hat jógájához)",
+        "Glenn H. Mullin: The Six Yogas of Naropa (2005)",
+        "Tenzin Wangyal Rinpocse: Awakening the Sacred Body (2011)",
+      ],
+      body: "A vázalégzés Naropa hat jógájának, különösen a belső tűz (tummo) gyakorlatának alapja; a tibeti kommentárok szerint a „felső szél” lenyomása és az „alsó szél” felhúzása a köldökközpontban egyesül. A bön tsa lung gyakorlatokban is központi elem.\n\nA hagyományban szigorúan tanári átadáshoz kötött, és csak előkészítő gyakorlatok után tanítják.",
+    },
+    method: {
+      body: "A gyakorló lassan, mélyen belélegzik, majd nyelésszerű mozdulattal a levegő nyomását lefelé, a köldök alatti térbe irányítja: a rekeszizom lesüllyed és ott marad, a felső has kissé laposabb, az alhas kerekebb. Egyidejűleg a medencefenék és a gát enyhén felhúzódik, mintha a levegőt alulról is megtartaná; a két nyomás a köldök alatt, a „vázában” találkozik.\n\nA tartás alatt a mellkas és a váll ellazult, az arc nyugodt. A tartás végén először a hasi nyomás enged, majd lassú, teljes kilégzés következik. A haladó gyakorlatban a teljes kilégzés előtt kis belégzésekkel tovább „töltik” a vázát.",
+      mechanics: [
+        "Antar kumbhaka zárt hangréssel, nyelésszerű lenyomással",
+        "A rekeszizom alsó helyzetben való megtartása",
+        "Enyhe mula bandha-szerű medencefenék-emelés",
+        "Ellazult mellkas és vállöv, csak az alhasban van nyomás",
+      ],
+      cycle: "Néhány tartás a kényelmes határig, köztük nyugodt légzés; a hagyományos gyakorlatban hosszabb sorozatok, tanári előírás szerint.",
+    },
+    science: {
+      body: "Kozhevnikov és munkatársai (2013, PLoS ONE) kimutatták, hogy a tummo gyakorlóinál a testhőmérséklet emelkedését a vázalégzés (a „heves” légzéssel kombinálva) okozta, a puszta meditatív vizualizáció nem; a vázalégzés izometrikus hasizom- és rekeszizom-munkája hőtermeléssel jár. A tartás alatt a mellkasi és a hasűri nyomás nő, a vérnyomás emelkedhet.\n\nA légzésvisszatartás hiperkapniát és fokozatos oxigénszint-csökkenést okoz; a nyelés és a hasi nyomás a vagus-ideg reflexeit is érintheti.",
+      mechanisms: [
+        "Izometrikus rekesz- és hasizom-munka: hőtermelés",
+        "Antar kumbhaka: hiperkapnia, enyhe hipoxia",
+        "Fokozott hasűri és mellkasi nyomás: vérnyomásváltozás",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "A tibeti tantrikus gyakorlatok (tummo, tsa lung) haladó gyakorlói, tanári átadással",
+      "A hasi és medencefenéki izomzat összehangolt irányítása",
+      "Koncentrációs gyakorlat a hagyomány keretében",
+    ],
+    contraindications: {
+      level: "fokozott",
+      risks: ["visszatartas", "nyomas"],
+      items: [
+        "Magas vérnyomás, szívbetegség, szívritmuszavar: ellenjavallt.",
+        "Várandósság, friss hasi műtét, sérv, aranyér súlyos formája: ellenjavallt.",
+        "Zöldhályog, ideghártya-leválás: ellenjavallt.",
+        "Teli gyomorral soha.",
+      ],
+      safety: "A hagyomány szerint csak tanári átadással, előkészítő gyakorlatok után; a tartás ne kapkodó belégzéssel érjen véget.",
+    },
+    practice: {
+      posture: "Egyenes, keresztbe tett lábú ülés (vadzsra ülés), egyenes gerinc.",
+      beginner: "Kezdőknek nem ajánlott; előbb a kilenc tisztító légzés és a rekeszlégzés.",
+      advanced: "Tanári előírás szerinti sorozatok, a tummo vagy a tsa lung részeként.",
+      prerequisites: "Tanári átadás, biztos rekeszlégzés, éhgyomor, egészséges szív.",
+    },
+    related: ["tummo-legzes", "kilenc-tisztito-legzes", "maha-bandha", "forditott-hasi-legzes"],
+    meditation: "tsa-lung",
+  },
+  {
+    slug: "tummo-legzes",
+    number: 30,
+    name: "Tummo légzés (belső hő)",
+    original: { text: "gtum mo (tummo) · चण्डाली caṇḍālī", language: "tibeti · szanszkrit" },
+    international: "Tummo · Inner Fire Breathing",
+    synonyms: ["Tummo", "Inner fire", "Belső tűz", "Csandálí", "Heves légzés és vázalégzés"],
+    school: "tibeti",
+    lineage: "Tibeti vadzsrajána (Naropa hat jógája), bön",
+    effects: ["szimpatikus", "hiperventillacios", "co2"],
+    difficulty: 5,
+    goals: ["energia", "fokusz"],
+    states: [],
+    rhythm: {
+      ratio: "változó",
+      route: "orr",
+      rate: "erőteljes légzési szakaszok és hosszú vázalégzéses tartások váltakozása",
+      pattern:
+        "A hagyományos gyakorlatban erőteljes, mély légzések sorozata, majd vázalégzéses tartás vizualizációval (a köldök alatti „tűz” fellobbanása), ciklusokban ismételve. Szigorúan tanári átadáshoz kötött, ütemező nincs.",
+      pacer: false,
+    },
+    summary:
+      "A tibeti tantrikus hagyomány belső hő gyakorlata: erőteljes légzések, vázalégzéses tartások és a köldök alatti tűz vizualizációja, amely a gyakorlók testhőmérsékletét mérhetően megemelheti. A legmagasabb szintű, beavatáshoz kötött gyakorlatok egyike; a légzési összetevő hiperventillációt és hosszú tartást kombinál.",
+    history: {
+      period: "Indiai tantrikus forrásokból (10-11. század), Naropa hat jógájának első gyakorlata",
+      figures: ["Naropa", "Marpa", "Milarepa (1052-1135)", "Herbert Benson (kutató)", "Maria Kozhevnikov (kutató)"],
+      texts: [
+        "Naropa hat jógája és Tsongkhapa kommentárja",
+        "Glenn H. Mullin: The Six Yogas of Naropa (2005)",
+        "Benson és mtsai: Body temperature changes during the practice of g Tum-mo yoga (Nature, 1982)",
+        "Kozhevnikov és mtsai: Neurocognitive and somatic components of temperature increases during g-Tummo meditation (PLoS ONE, 2013)",
+      ],
+      body: "A tummo Naropa hat jógájának első gyakorlata; Milarepa, a nagy tibeti jógi életrajza szerint a hideg hegyi barlangokban egyetlen pamutruhában élt a belső tűz erejével. A hagyományban a gyakorlat elsődleges célja nem a melegedés, hanem a finom test energiáinak a központi csatornába vezetése és a tudat természetének felismerése.\n\nHerbert Benson 1982-ben a Nature-ben közölte, hogy tummo-gyakorló szerzeteseknél az ujjak és a lábujjak hőmérséklete akár 8 °C-kal emelkedett. Kozhevnikov és munkatársai 2013-ban a maghőmérséklet emelkedését is mérték, és kimutatták, hogy ezt a légzési összetevő (heves légzés és vázalégzés) okozza.",
+    },
+    method: {
+      body: "A hagyományos gyakorlat előkészítő szakaszokból (menedékvétel, guru-jóga, a csatornák és központok vizualizációja), fizikai gyakorlatokból (tsa lung, trul khor) és a légzés-vizualizációs fő gyakorlatból áll. A légzési részben erőteljes, mély légzések sorozata („heves légzés”) után a gyakorló vázalégzéssel tartja a levegőt, és a köldök alatt egy apró, forró láng fellobbanását vizualizálja, amely a központi csatornában felfelé halad.\n\nA modern, szekuláris változatok (például a Wim Hof-módszer és a hideg-adaptációs légzés, 57. és 63. tétel) a légzési összetevőt a vizualizáció és a hagyományos keret nélkül használják.",
+      mechanics: [
+        "Erőteljes, mély légzés sorozatban: hiperventiláció",
+        "Vázalégzés: alhasi lenyomás, medencefenék-emelés, hosszú tartás",
+        "Izometrikus rekesz- és hasizom-munka",
+        "Vizualizáció: a köldök alatti láng és a központi csatorna",
+      ],
+      cycle: "A hagyományban tanári előírás szerinti, akár órákig tartó ülések; a ciklusok száma egyéni.",
+    },
+    science: {
+      body: "Kozhevnikov és munkatársai (2013) szerint a tummo „heves légzés” változata a maghőmérsékletet a normál tartományon belül 38,3 °C-ig emelte, míg a „szelíd légzés” és a puszta vizualizáció nem okozott jelentős emelkedést; a vázalégzés izometrikus munkája termogenezissel jár. Benson (1982) a perifériás hőmérséklet emelkedését értágulattal magyarázta.\n\nA heves légzés hiperventillációt és hipokapniát, a hosszú tartás hipoxiát és hiperkapniát okoz; a két hatás váltakozása a szimpatikus aktivációval és erős testi élményekkel jár.",
+      mechanisms: [
+        "Izometrikus izommunka: termogenezis, maghőmérséklet-emelkedés",
+        "Heves légzés: hipokapnia, szimpatikus aktiváció",
+        "Hosszú tartás: hipoxia, hiperkapnia",
+        "Perifériás értágulat",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "A tibeti tantrikus hagyomány beavatott, haladó gyakorlói, tanári felügyelettel",
+      "A belső hő és a termoreguláció kutatásának tanulmányozása",
+      "Elvonulási gyakorlat a hagyomány keretében",
+    ],
+    contraindications: {
+      level: "magas",
+      risks: ["hiperventillacio", "visszatartas", "nyomas", "viz"],
+      items: [
+        "Szív- és érrendszeri betegség, magas vérnyomás, szívritmuszavar, stroke a kórelőzményben: ellenjavallt.",
+        "Epilepszia, várandósság, zöldhályog, ideghártya-leválás: ellenjavallt.",
+        "Pszichiátriai betegség, bipoláris zavar, pszichózis, disszociáció: ellenjavallt.",
+        "Hidegexpozícióval (jeges víz, hó) kombinálva fagyás, kihűlés és hidegsokk veszélye.",
+        "Tanári átadás és felügyelet nélkül nem végezhető.",
+      ],
+      safety: "Ehhez a technikához nem kínálok ütemezőt. A hagyomány szerint csak beavatás után, tanár folyamatos kíséretével, előkészítő gyakorlatok után; soha ne vízben vagy hideg vízben merülve.",
+    },
+    practice: {
+      posture: "Egyenes, keresztbe tett lábú ülés (vadzsra ülés), meditációs öv használatával is.",
+      beginner: "Kezdőknek nem ajánlott.",
+      advanced: "Tanári előírás szerinti elvonulási gyakorlat.",
+      prerequisites: "Beavatás, előkészítő gyakorlatok (ngöndro), biztos vázalégzés, tanár, egészséges szív.",
+    },
+    related: ["vazalegzes", "wim-hof", "hideg-adaptacios-legzes", "bhasztrika"],
+    meditation: "tummo",
+  },
+];
