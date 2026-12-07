@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { buttonSecondary, CompassDivider, GildedCard, SectionTitle } from "@/components/ornaments";
+import { Portrait } from "@/components/portrait";
 import { DawnLandscape, Sprout, WindingPath } from "@/components/illustrations";
-import { approxHuf, COMMUNITY, LIBRARY, MEMBERSHIPS, STAGES } from "@/lib/community";
+import { approxHuf, COMMUNITY, MEMBERSHIPS, STAGES } from "@/lib/community";
 import { SkoolCta } from "@/components/skool-cta";
 import { INTRO } from "@/lib/intro";
 import { formatHuf } from "@/lib/site";
@@ -65,23 +66,32 @@ const PILLARS = [
   },
 ];
 
-// A Társaság ritmusa (2026. december 4.): a törzsanyag (docs/tananyag.md) és a tagság elemei alapján.
-const WEEK = [
+// Tudományos háttér (2026. december 7.): amíg a Nyílt Estek résztvevőinek visszajelzései meg nem érkeznek,
+// a bizalmat publikált kutatások adják. Csak óvatos, a forrással egyező állítás; gyakorlatnév nem szerepelhet.
+const RESEARCH = [
   {
-    when: "Minden nap",
-    text: "Reggel és este rövid gyakorlás a saját tempódban. A hét néhány napján hosszabb, elmélyültebb ülés.",
+    stat: "Napi 5 perc",
+    title: "Légzőgyakorlat egy hónapon át",
+    text: "A Stanford Egyetem vizsgálatában a résztvevők egy hónapon át napi 5 percig végeztek strukturált légzőgyakorlatot. A hangulatuk mérhetően javult, a nyugalmi légzésszámuk csökkent.",
+    source: "Balban és mtsai., 2023, Cell Reports Medicine",
   },
   {
-    when: "Hetente",
-    text: "Élő közös gyakorlás online, és egy rövid beszámoló az integrációs programban arról, mi működött.",
+    stat: "15 tanulmány",
+    title: "A lassú légzés hatása",
+    text: "Egy szisztematikus áttekintés szerint a lassú, tudatos légzés a szívritmus-variabilitás növekedésével, nagyobb ellazultsággal és kevesebb szorongással jár együtt.",
+    source: "Zaccaro és mtsai., 2018, Frontiers in Human Neuroscience",
   },
   {
-    when: "Havonta",
-    text: "Kérdezz-felelek és egy közös túra. Premiumban konzultációs nap és extra online workshop is.",
+    stat: "47 vizsgálat",
+    title: "Meditáció és stressz",
+    text: "Egy több mint 3 500 résztvevőt összesítő elemzés szerint a meditációs programok mérsékelten, de kimutathatóan csökkentették a szorongást és a lehangoltságot.",
+    source: "Goyal és mtsai., 2014, JAMA Internal Medicine",
   },
   {
-    when: "Negyedévente",
-    text: "Társasági Találkozó Budapesten, ahol személyesen is együtt gyakorlunk és beszélgetünk.",
+    stat: "18 vizsgálat",
+    title: "Meditáció és alvás",
+    text: "Randomizált vizsgálatok összesítése alapján a rendszeres meditáció javította az alvás minőségét.",
+    source: "Rusch és mtsai., 2019, Annals of the New York Academy of Sciences",
   },
 ];
 
@@ -96,7 +106,7 @@ const FAQ = [
   },
   {
     q: "Mi a különbség a három tagsági szint között?",
-    a: "A Standardban benne van a Jelenlét szakasz, a közösség, a heti élő gyakorlás, a havi kérdezz-felelek, az ászana-videótár, a recepttár, a havi közös túra és a negyedéves Társasági Találkozó. A Premiumban ezen felül havonta egy konzultációs napon 25 perces egyéni konzultációra foglalhatsz időpontot, a kérdezz-felelek alkalmon élőben kérdezhetsz, részt vehetsz a havi extra online workshopon, és a további szakaszok a saját ritmusodban nyílnak meg. A VIP-ben kéthetente 55 perces egyéni alkalmon dolgozunk együtt, egy 90 perces első alkalmon közösen kijelölt célok és gyakorlási terv mentén, és hétköznap közvetlenül is írhatsz nekem.",
+    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét szakasz. A Premium ehhez havi egyéni konzultációt, élő kérdezési lehetőséget, havi workshopot és saját ritmusú haladást ad. A VIP-ben kéthetente egyéni alkalmon dolgozunk együtt, és hétköznap közvetlenül is írhatsz nekem. A részleteket a tagsági kártyákon látod.",
   },
   {
     q: "Hogyan nyílik meg a Tudatosság és a Szabadság?",
@@ -137,10 +147,6 @@ function usd(n: number): string {
   return "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
-function JoinButton({ className = "" }: { className?: string }) {
-  return <SkoolCta className={className} />;
-}
-
 export default function HomePage() {
   return (
     <main>
@@ -159,7 +165,7 @@ export default function HomePage() {
             van riadóállapotban. A légzéseddel ezt le tudod csendesíteni, és megtanítom, hogyan.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
-            <SkoolCta label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} />
+            <SkoolCta label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} event="skool-csatlakozas-hero" />
             <a href={`#${INTRO.anchor}`} className={buttonSecondary} data-umami-event="bevezeto-hero">
               Kérem az ingyenes 14 napos bevezetőt
             </a>
@@ -237,104 +243,81 @@ export default function HomePage() {
             ))}
           </div>
 
-          <SkoolCta className="mt-10" label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} />
+          <SkoolCta className="mt-10" label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} event="skool-csatlakozas-miert" />
           <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
             Ha az első héten úgy érzed, nem neked való, a Skoolon egy kattintással lemondod, és nem fizetsz semmit.
           </p>
-          <p className="mt-12 font-serif text-xl text-ink">Az is számít, kitől tanulsz. Hadd mutatkozzam be.</p>
         </div>
       </section>
 
-      {/* Rövid szakmai bemutatkozás */}
-      <section data-reveal>
-        <div>
-          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Aki vezeti</p>
-          <h2 className="mt-3 font-serif text-3xl leading-snug text-forest sm:text-4xl">A nevem Kardos Bálint.</h2>
-          <p className="mt-4 max-w-2xl font-serif text-xl leading-relaxed text-ink">
-            Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
-            és a modern életmódorvoslás szemléletét ötvözve.
-          </p>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Jóga · légzés és meditáció</p>
-              <p className="mt-2 font-serif text-lg text-forest">Jógaoktató, RYT-500</p>
-              <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">
-                500 órás képzés a Rudra YogPeeth Yoga Ashramban, Rishikeshben. Itt tanultam meg a légzés és a meditáció
-                tanítását. 12 éves korom óta meditálok.
-              </p>
-            </div>
-            <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Életmódorvoslás</p>
-              <p className="mt-2 font-serif text-lg text-forest">Életmódorvoslás-alapú életmód-tanácsadó</p>
-              <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">
-                Lifestyle Medicine Consultant képzés a LifestylePro Academy szervezésében. Itt tanultam meg, hogyan épül
-                fel az egészséges élet az életmódorvoslás hat pillére mentén.
-              </p>
-            </div>
-          </div>
-          <p className="mt-6 max-w-2xl leading-relaxed text-ink-soft">
-            Évekig dolgoztam nagy nyomás alatt: nemzetközi multinacionális környezetben, majd online marketing- és
-            értékesítési projekteken, többek között értékesítési és marketingvezetőként. Csapatokat vezettem határidők
-            szorításában, és a kiégést, a pánikbetegséget és a krónikus álmatlanságot (inszomniát) is megtapasztaltam. A meditáció gyerekként
-            ösztönös menekülőút volt számomra, mára tudatos, tudományosan megalapozott eszköztár lett.
-          </p>
-          <Link href="/rolam" className="mt-5 inline-flex items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-500 hover:decoration-gold">
-            Az én történetem <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
-          </Link>
-        </div>
-      </section>
-
-      {/* Ami megkülönböztet: Kelet és Nyugat */}
-      <section data-reveal className="mt-24">
-        <SectionTitle eyebrow="Ami megkülönböztet" title="Két irányból nézem ugyanazt" />
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">
-          A legtöbben vagy a jóga, vagy a tudomány felől közelítenek a légzéshez és a meditációhoz. Én mindkettő felől:
-          jógaoktatóként és életmódorvoslás-alapú életmód-tanácsadóként is.
+      {/* Társadalmi bizonyíték: publikált kutatások (amíg a résztvevői visszajelzések meg nem érkeznek) */}
+      <section data-reveal className="band py-14">
+        <SectionTitle eyebrow="Tudományos háttér" title="Amit a kutatások mutatnak" />
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
+          A légzés és a meditáció hatását egyre több vizsgálat méri. Egyik sem csodaszer, de az irány egyértelmű: néhány
+          perc rendszeres gyakorlás is számít.
         </p>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <GildedCard ornate className="p-7">
-            <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">A jóga felől</p>
-            <h3 className="mt-3 font-serif text-2xl text-forest">Ősi, kipróbált gyakorlatok</h3>
-            <p className="mt-3 leading-relaxed text-ink-soft">
-              A légzés és a meditáció több ezer éves gyakorlatait Indiában, Rishikeshben tanultam. Egyszerű, bárhol
-              használható eszközök, amelyek generációk óta segítenek megnyugodni és jelen lenni.
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2">
+          {RESEARCH.map((r) => (
+            <li key={r.title} className="flex flex-col rounded-lg bg-paper px-5 py-5 sm:px-6">
+              <p className="font-serif text-3xl text-gold-ink">{r.stat}</p>
+              <p className="mt-1 font-serif text-lg text-forest">{r.title}</p>
+              <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-soft">{r.text}</p>
+              <p className="mt-3 text-xs text-ink-soft">{r.source}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Bemutatkozás fotóval és a megkülönböztető érték: a két irány */}
+      <section data-reveal className="mt-24">
+        <div className="grid items-center gap-10 md:grid-cols-[15rem_1fr] lg:grid-cols-[17rem_1fr] lg:gap-14">
+          <Portrait className="max-w-[13rem] md:max-w-none" sizes="(min-width: 1024px) 272px, (min-width: 768px) 240px, 208px" />
+          <div>
+            <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Aki vezeti</p>
+            <h2 className="mt-3 font-serif text-3xl leading-snug text-forest sm:text-4xl">A nevem Kardos Bálint.</h2>
+            <p className="mt-4 max-w-2xl font-serif text-xl leading-relaxed text-ink">
+              Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a
+              jóga és a modern életmódorvoslás szemléletét ötvözve.
             </p>
-          </GildedCard>
-          <GildedCard ornate className="p-7">
-            <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Az életmódorvoslás felől</p>
-            <h3 className="mt-3 font-serif text-2xl text-forest">Tudományos, holisztikus szemlélet</h3>
-            <p className="mt-3 leading-relaxed text-ink-soft">
-              Megmutatom, mi történik gyakorlás közben a testedben, és hogyan erősíti a légzés és a meditáció az
-              egészséges életmód többi pillérét, az alvástól a kapcsolataidig.
+            <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
+              Évekig dolgoztam nagy nyomás alatt, multinacionális környezetben, majd értékesítési és marketingvezetőként.
+              A kiégést, a pánikbetegséget és a krónikus álmatlanságot is megtapasztaltam. 12 éves korom óta meditálok: ami
+              gyerekként ösztönös menekülőút volt, mára tudatos, tudományosan megalapozott eszköztár lett.
             </p>
-          </GildedCard>
+            <Link href="/rolam" className="mt-5 inline-flex items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-500 hover:decoration-gold">
+              Az én történetem <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
+            </Link>
+          </div>
         </div>
-        <GildedCard ornate className="mx-auto mt-12 max-w-3xl px-6 py-10 text-center sm:px-12">
-          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Az Upāya-módszer</p>
-          <p className="mt-4 text-balance font-serif text-2xl leading-snug text-forest sm:text-3xl">
+
+        <div className="mt-20">
+          <SectionTitle eyebrow="Ami megkülönböztet" title="Két irányból nézem ugyanazt" />
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">
+            A legtöbben vagy a jóga, vagy a tudomány felől közelítenek a légzéshez és a meditációhoz. Én mindkettő felől:
+            jógaoktatóként és életmódorvoslás-alapú életmód-tanácsadóként is.
+          </p>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <GildedCard ornate className="p-7">
+              <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">A jóga felől</p>
+              <h3 className="mt-3 font-serif text-2xl text-forest">Ősi, kipróbált gyakorlatok</h3>
+              <p className="mt-3 leading-relaxed text-ink-soft">
+                A légzés és a meditáció több ezer éves gyakorlatait Indiában tanultam, 500 órás jógaoktató-képzésen (RYT-500,
+                Rudra YogPeeth Yoga Ashram, Rishikesh). Egyszerű, bárhol használható eszközök.
+              </p>
+            </GildedCard>
+            <GildedCard ornate className="p-7">
+              <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Az életmódorvoslás felől</p>
+              <h3 className="mt-3 font-serif text-2xl text-forest">Tudományos, holisztikus szemlélet</h3>
+              <p className="mt-3 leading-relaxed text-ink-soft">
+                A LifestylePro Academy Lifestyle Medicine Consultant képzésén tanultam meg, hogyan épül fel az egészséges élet
+                az életmódorvoslás hat pillére mentén. Megmutatom, mi történik gyakorlás közben a testedben.
+              </p>
+            </GildedCard>
+          </div>
+          <p className="mx-auto mt-10 max-w-2xl text-balance text-center font-serif text-2xl leading-snug text-forest">
             A kettő együtt adja az Upāya-módszert: ősi gyakorlatok misztifikálás nélkül, tudományos magyarázattal.
           </p>
-          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
-            Nem kell hinned semmiben: megérted, miért működik, és a saját testeden érzed a pozitív hatásait.
-          </p>
-        </GildedCard>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
-            <p className="font-serif text-lg text-forest">Amit a kutatás mutat</p>
-            <p className="mt-1 text-[15px] text-ink-soft">
-              Egy 2023-as Stanford-vizsgálatban a legjobban teljesítő légzőgyakorlat napi 5 percben, egy hónapon át végezve
-              mérhetően javította a résztvevők hangulatát, és csökkentette a nyugalmi légzésszámukat. Nem csodaszer, de jól
-              mutatja: néhány perc rendszeres gyakorlás is számít.
-            </p>
-          </div>
-          <div className="rounded-lg bg-paper-deep/70 px-5 py-4">
-            <p className="font-serif text-lg text-forest">Miért Upāya?</p>
-            <p className="mt-1 text-[15px] text-ink-soft">
-              Az upāya szanszkrit szó, jelentése: ügyes eszköz, vagyis olyan módszer, amely segít eljutni a célig. A
-              Társaságban ilyen eszközöket kapsz: egyszerű, kipróbált gyakorlatokat, amelyekkel a nyugalom napról napra, apró
-              lépésekből épül.
-            </p>
-          </div>
         </div>
       </section>
 
@@ -364,48 +347,9 @@ export default function HomePage() {
           ))}
         </div>
         <p className="mt-8 max-w-3xl text-ink-soft">
-          A sorrend mindig ugyanaz: előbb a tréning, aztán az integrációs program, és csak utána jön a következő szakasz.
-          A közösségben pedig a tapasztalatainkat osztjuk meg egymással, nem tanácsokat.
+          A következő szakasz magától jön: ahogy gyakorolsz és megírod a heti beszámolódat, a Tudatosság, majd a Szabadság
+          díj nélkül megnyílik. Premium és VIP tagként a saját ritmusodban haladsz.
         </p>
-        <div className="mt-8 rounded-lg border border-gold/40 bg-paper-deep/70 px-6 py-5 sm:px-8 sm:py-6">
-          <p className="font-serif text-xl text-forest">A következő szakasz magától jön</p>
-          <p className="mt-2 max-w-3xl leading-relaxed text-ink-soft">
-            Nem kell érte külön tenned semmit. Ahogy gyakorolsz, megírod a heti beszámolódat és megosztod a
-            tapasztalataidat, a közösségi szinted is nő. Mire a Jelenlét végére érsz, a Tudatosság díj nélkül megnyílik,
-            és ugyanígy jön utána a Szabadság. Premium és VIP tagként a saját ritmusodban haladhatsz, és a szakaszok az
-            aktivitásodtól függetlenül nyílnak meg.
-          </p>
-        </div>
-      </section>
-
-      <CompassDivider className="my-20" />
-
-      {/* Egy hét a Társaságban */}
-      <section data-reveal>
-        <SectionTitle eyebrow="A ritmus" title="Napról napra, hónapról hónapra" />
-        <ol className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          {WEEK.map(({ when, text }) => (
-            <li key={when} className="border-t border-gold/30 pt-5">
-              <p className="font-serif text-xl text-forest">{when}</p>
-              <p className="mt-2 text-[15px] text-ink-soft">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <CompassDivider className="my-20" />
-
-      {/* Folyamatosan elérhető */}
-      <section data-reveal>
-        <SectionTitle eyebrow="Ami mindig ott van" title="A szakaszok mellett" />
-        <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
-          {LIBRARY.map(({ title, text }) => (
-            <div key={title} className="border-t border-gold/30 pt-5">
-              <h3 className="font-serif text-xl text-forest">{title}</h3>
-              <p className="mt-2 text-[15px] text-ink-soft">{text}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
       <CompassDivider className="my-20" />
@@ -431,6 +375,14 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
+              <SkoolCta
+                className="mt-8"
+                fullWidth
+                note={false}
+                label="Kipróbálom 7 napig ingyen"
+                ariaLabel={`${m.name} tagság: kipróbálom 7 napig ingyen`}
+                event={`skool-csatlakozas-${m.key}`}
+              />
             </GildedCard>
           ))}
         </div>
@@ -438,7 +390,6 @@ export default function HomePage() {
           A Skoolon dollárban fizetsz; a forintösszeg tájékoztató jellegű, a pontos összeg az árfolyamtól függ. Mindhárom szint
           7 napig díjmentesen kipróbálható, utána havonta vagy évente megújul, és bármikor lemondható.
         </p>
-        <JoinButton className="mt-8" />
       </section>
 
       <CompassDivider className="my-20" />
@@ -472,7 +423,7 @@ export default function HomePage() {
           tisztább döntésekben, a jobb alvásban. Ezeken dolgozunk együtt, nap mint nap.
         </p>
         <div className="mt-8 flex justify-center">
-          <JoinButton />
+          <SkoolCta label="Kipróbálom a Skool-tagságot 7 napig ingyen" event="skool-csatlakozas-zaro" />
         </div>
         <p className="mx-auto mt-10 max-w-xl text-sm text-ink-soft">
           Ha előbb személyesen ismerkednél, gyere el egy{" "}
@@ -484,11 +435,25 @@ export default function HomePage() {
       </section>
 
       <footer className="mt-16 border-t border-line pt-6 text-xs text-ink-soft">
-        <p className="uppercase tracking-[0.16em] text-gold-ink">Forrás</p>
-        <p className="mt-2">
-          Balban, M. Y. és mtsai. (2023): Brief structured respiration practices enhance mood and reduce physiological
-          arousal. Cell Reports Medicine, 4(1)
-        </p>
+        <p className="uppercase tracking-[0.16em] text-gold-ink">Források</p>
+        <ul className="mt-2 space-y-1">
+          <li>
+            Balban, M. Y. és mtsai. (2023): Brief structured respiration practices enhance mood and reduce physiological arousal.
+            Cell Reports Medicine, 4(1)
+          </li>
+          <li>
+            Zaccaro, A. és mtsai. (2018): How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological
+            Correlates of Slow Breathing. Frontiers in Human Neuroscience, 12, 353
+          </li>
+          <li>
+            Goyal, M. és mtsai. (2014): Meditation Programs for Psychological Stress and Well-being: A Systematic Review and
+            Meta-analysis. JAMA Internal Medicine, 174(3), 357-368
+          </li>
+          <li>
+            Rusch, H. L. és mtsai. (2019): The effect of mindfulness meditation on sleep quality: a systematic review and
+            meta-analysis of randomized controlled trials. Annals of the New York Academy of Sciences, 1445(1), 5-16
+          </li>
+        </ul>
       </footer>
     </main>
   );

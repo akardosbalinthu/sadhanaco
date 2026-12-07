@@ -5,6 +5,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
 import { buttonPrimary, CompassDivider, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
 import { EveningLamp } from "@/components/illustrations";
+import { OpenEveningWaitlistForm } from "./waitlist-form";
 
 const FLOW = [
   { title: "Megérkezel", text: "Leülsz, és leteszed a napot. Nem kell bemutatkoznod, és semmit nem kell tudnod előre." },
@@ -56,11 +57,7 @@ export default async function OpenEveningsPage() {
         </h2>
         <div className="space-y-4">
           {error && <p className="text-ink-soft">Az alkalmak listája most nem érhető el. Kérlek, nézz vissza egy kicsit később.</p>}
-          {!error && (events ?? []).length === 0 && (
-            <GildedCard className="text-ink-soft">
-              Most nincs meghirdetett alkalom. Az új időpontok itt jelennek meg, érdemes hamarosan visszanézni.
-            </GildedCard>
-          )}
+
           {(events ?? []).map((e) => {
             return (
               <GildedCard key={e.id} className="group flex flex-wrap items-center justify-between gap-5 transition-colors duration-500 hover:border-gold/60">
@@ -96,6 +93,32 @@ export default async function OpenEveningsPage() {
             );
           })}
         </div>
+
+        {/* Értesítéskérés: üres listánál ez a fő teendő, egyébként a lista alatt, ha egyik időpont sem jó. */}
+        {(() => {
+          const empty = (events ?? []).length === 0;
+          return (
+            <div
+              className={
+                empty
+                  ? "mt-6 rounded-2xl border border-line bg-paper-deep/60 px-5 py-6 sm:px-8 sm:py-8"
+                  : "mt-8 rounded-lg border border-line px-5 py-6 sm:px-8"
+              }
+            >
+              <p className={empty ? "font-serif text-2xl text-forest" : "font-serif text-xl text-forest"}>
+                {error ? "Kérj értesítést az új estekről." : empty ? "Most nincs meghirdetett alkalom." : "Egyik időpont sem jó?"}
+              </p>
+              <p className="mt-2 max-w-2xl leading-relaxed text-ink-soft">
+                {empty
+                  ? "Add meg a keresztneved és az e-mail-címed, és amint kiírom a következő estet, szólok, hogy időben lefoglalhasd a helyed. Más levelet nem küldök."
+                  : "Szólok, amikor kiírom a következő estet. Más levelet nem küldök."}
+              </p>
+              <div className="mt-5 max-w-2xl">
+                <OpenEveningWaitlistForm source={empty ? "/nyilt-estek#ures" : "/nyilt-estek#lista"} />
+              </div>
+            </div>
+          );
+        })()}
       </section>
 
       <CompassDivider className="my-20" />

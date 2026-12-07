@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { back, budapestLocalToIso, EVENT_KIND_LABEL, requireAdmin } from "@/lib/admin";
 import { sendEmail } from "@/lib/email";
-import { announceToMembers } from "@/lib/announce";
+import { announceOpenEveningToWaitlist, announceToMembers } from "@/lib/announce";
 import { resolvedSiteUrl, resolvedTarsasagUrl, tp } from "@/lib/site";
 
 const uuid = z.string().uuid();
@@ -345,6 +345,18 @@ async function announceEvent(supabase: Admin, id: string) {
     linkPath: e.kind === "nyilt_est" ? `${resolvedSiteUrl().replace(/\/$/, "")}/nyilt-estek` : "/program",
     linkLabel: "Megnézem",
   });
+  // A Nyílt Est értesítési listán szereplők (nem tagok is) szintén kapnak róla egy levelet, eseményenként egyszer.
+  if (e.kind === "nyilt_est") {
+    announceOpenEveningToWaitlist(id, {
+      subject: `Új Nyílt Meditációs Est: ${whenFmt.format(new Date(e.starts_at))}`,
+      paragraphs: [
+        "Kiírtam a következő Nyílt Meditációs Estet, és ahogy kérted, szólok.",
+        `Időpont: ${whenFmt.format(new Date(e.starts_at))}. Helyszín: ${where}.`,
+        "A helyek száma korlátozott, ezért ha szeretnél jönni, érdemes most lefoglalni.",
+        "Bálint",
+      ],
+    });
+  }
 }
 
 export async function markAttended(formData: FormData) {

@@ -329,14 +329,14 @@ isOneToOne: false
                   ]
                 },"events": {
                   Row: {
-                    "allowed_tiers": (Database["public"]['Enums']["membership_tier"])[],"announced_at": string | null,"belso_kor_priority": boolean,"cancelled_at": string | null,"capacity": number | null,"created_at": string,"description": string | null,"donation_based": boolean,"ends_at": string | null,"id": string,"is_online": boolean,"is_published": boolean,"kind": Database["public"]['Enums']["event_kind"],"location": string | null,"member_quota_ratio": number | null,"members_only": boolean,"price_belso_kor_huf": number,"price_external_huf": number | null,"price_tarsasagi_huf": number,"recording_bunny_id": string | null,"registration_closes_at": string | null,"registration_opens_at": string,"requires_retreat_unlock": boolean,"starts_at": string,"title": string
+                    "allowed_tiers": (Database["public"]['Enums']["membership_tier"])[],"announced_at": string | null,"belso_kor_priority": boolean,"cancelled_at": string | null,"capacity": number | null,"created_at": string,"description": string | null,"donation_based": boolean,"ends_at": string | null,"id": string,"is_online": boolean,"is_published": boolean,"kind": Database["public"]['Enums']["event_kind"],"location": string | null,"member_quota_ratio": number | null,"members_only": boolean,"price_belso_kor_huf": number,"price_external_huf": number | null,"price_tarsasagi_huf": number,"recording_bunny_id": string | null,"registration_closes_at": string | null,"registration_opens_at": string,"requires_retreat_unlock": boolean,"starts_at": string,"title": string,"waitlist_notified_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "allowed_tiers"?: (Database["public"]['Enums']["membership_tier"])[],"announced_at"?: string | null,"belso_kor_priority"?: boolean,"cancelled_at"?: string | null,"capacity"?: number | null,"created_at"?: string,"description"?: string | null,"donation_based"?: boolean,"ends_at"?: string | null,"id"?: string,"is_online"?: boolean,"is_published"?: boolean,"kind": Database["public"]['Enums']["event_kind"],"location"?: string | null,"member_quota_ratio"?: number | null,"members_only"?: boolean,"price_belso_kor_huf"?: number,"price_external_huf"?: number | null,"price_tarsasagi_huf"?: number,"recording_bunny_id"?: string | null,"registration_closes_at"?: string | null,"registration_opens_at": string,"requires_retreat_unlock"?: boolean,"starts_at": string,"title": string
+                    "allowed_tiers"?: (Database["public"]['Enums']["membership_tier"])[],"announced_at"?: string | null,"belso_kor_priority"?: boolean,"cancelled_at"?: string | null,"capacity"?: number | null,"created_at"?: string,"description"?: string | null,"donation_based"?: boolean,"ends_at"?: string | null,"id"?: string,"is_online"?: boolean,"is_published"?: boolean,"kind": Database["public"]['Enums']["event_kind"],"location"?: string | null,"member_quota_ratio"?: number | null,"members_only"?: boolean,"price_belso_kor_huf"?: number,"price_external_huf"?: number | null,"price_tarsasagi_huf"?: number,"recording_bunny_id"?: string | null,"registration_closes_at"?: string | null,"registration_opens_at": string,"requires_retreat_unlock"?: boolean,"starts_at": string,"title": string,"waitlist_notified_at"?: string | null
                   }
                   Update: {
-                    "allowed_tiers"?: (Database["public"]['Enums']["membership_tier"])[],"announced_at"?: string | null,"belso_kor_priority"?: boolean,"cancelled_at"?: string | null,"capacity"?: number | null,"created_at"?: string,"description"?: string | null,"donation_based"?: boolean,"ends_at"?: string | null,"id"?: string,"is_online"?: boolean,"is_published"?: boolean,"kind"?: Database["public"]['Enums']["event_kind"],"location"?: string | null,"member_quota_ratio"?: number | null,"members_only"?: boolean,"price_belso_kor_huf"?: number,"price_external_huf"?: number | null,"price_tarsasagi_huf"?: number,"recording_bunny_id"?: string | null,"registration_closes_at"?: string | null,"registration_opens_at"?: string,"requires_retreat_unlock"?: boolean,"starts_at"?: string,"title"?: string
+                    "allowed_tiers"?: (Database["public"]['Enums']["membership_tier"])[],"announced_at"?: string | null,"belso_kor_priority"?: boolean,"cancelled_at"?: string | null,"capacity"?: number | null,"created_at"?: string,"description"?: string | null,"donation_based"?: boolean,"ends_at"?: string | null,"id"?: string,"is_online"?: boolean,"is_published"?: boolean,"kind"?: Database["public"]['Enums']["event_kind"],"location"?: string | null,"member_quota_ratio"?: number | null,"members_only"?: boolean,"price_belso_kor_huf"?: number,"price_external_huf"?: number | null,"price_tarsasagi_huf"?: number,"recording_bunny_id"?: string | null,"registration_closes_at"?: string | null,"registration_opens_at"?: string,"requires_retreat_unlock"?: boolean,"starts_at"?: string,"title"?: string,"waitlist_notified_at"?: string | null
                   }
                   Relationships: [
                     
@@ -1921,6 +1921,15 @@ isOneToOne: false
                            },
 "unsubscribe_by_token":
 { Args: { "p_token": string }; Returns: boolean
+                           },
+"subscribe_open_evening_waitlist":
+{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_source": string }; Returns: Json
+                           },
+"unsubscribe_open_evening_waitlist":
+{ Args: { "p_token": string }; Returns: boolean
+                           },
+"claim_open_evening_waitlist":
+{ Args: { "p_event": string }; Returns: { "email": string,"first_name": string,"unsubscribe_token": string }[]
                            }
           }
           Enums: {

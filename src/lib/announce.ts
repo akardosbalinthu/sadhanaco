@@ -50,3 +50,35 @@ export function announceToMembers(
     if (res.failed > 0) console.error(`Értesítő (${kind} ${id}): ${res.failed} levél nem ment ki, ${res.sent} kiment.`);
   });
 }
+
+/**
+ * Új Nyílt Est közzététele → értesítő levél a Nyílt Est értesítési listára (2026. december 7.).
+ * Eseményenként egyszer (claim_open_evening_waitlist); a háttérben fut, minden levélben leiratkozó linkkel.
+ */
+export function announceOpenEveningToWaitlist(id: string, content: { subject: string; paragraphs: string[] }) {
+  after(async () => {
+    const admin = createAdminClient();
+    const { data: recipients, error } = await admin.rpc("claim_open_evening_waitlist", { p_event: id });
+    if (error || !recipients?.length) return;
+
+    const site = resolvedSiteUrl().replace(/\/$/, "");
+    const link = { href: `${site}/nyilt-estek/${id}`, label: "Lefoglalom a helyem" };
+    const messages: BulkMessage[] = recipients.map((r) => {
+      const unsubPage = `${site}/nyilt-estek/leiratkozas?t=${r.unsubscribe_token}`;
+      const { html, text } = renderEmail([`Kedves ${r.first_name}!`, ...content.paragraphs], link, {
+        text: "Azért kapod ezt a levelet, mert értesítést kértél az új Nyílt Meditációs Estekről.",
+        href: unsubPage,
+        label: "Leiratkozom ezekről a levelekről",
+      });
+      return {
+        to: r.email,
+        subject: content.subject,
+        html,
+        text,
+        headers: { "List-Unsubscribe": `<${unsubPage}>` },
+      };
+    });
+    const res = await sendBulk(messages);
+    if (res.failed > 0) console.error(`Nyílt Est értesítő (${id}): ${res.failed} levél nem ment ki, ${res.sent} kiment.`);
+  });
+}

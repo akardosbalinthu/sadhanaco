@@ -11,4 +11,4 @@ export const INTRO = {
 } as const;
 
 /** Ezeken az oldalakon nem jelenik meg a lábléc feliratkozó része és a kilépési ablak (a folyamat saját oldalai, és az /ingyenes, ahol az űrlap már ott van). */
-export const INTRO_HIDDEN_PATHS = ["/bevezeto", "/leiratkozas", "/ingyenes"];
+export const INTRO_HIDDEN_PATHS = ["/bevezeto", "/leiratkozas", "/ingyenes", "/nyilt-estek/leiratkozas"];

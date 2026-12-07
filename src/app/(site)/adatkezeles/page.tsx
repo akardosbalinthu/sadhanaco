@@ -92,6 +92,7 @@ const sections: LegalSection[] = [
           <Row what="Teljes név, e-mail-cím, a regisztrált létszám (1 vagy 2 fő) és a kísérő neve, a részvételi szándék megerősítése" why="a helyfoglalás és a részvétel szervezése, a visszaigazolás és az esemény előtti tájékoztatás" basis="szerződés teljesítése (GDPR 6. cikk (1) b))" until="az esemény után legfeljebb 1 évig, utána töröljük" />
           <Row what="Telefonszám (nem kötelező)" why="gyors kapcsolatfelvétel, ha az utolsó pillanatban változás történik" basis="szerződés teljesítése" until="az esemény után 30 napon belül töröljük" />
           <Row what="Az egészségi állapotodra vonatkozó válaszod (meglévő egészségügyi állapot, krónikus betegség, friss sérülés)" why="hogy a gyakorlást biztonságosan, rád figyelve vezethessük" basis="kifejezett hozzájárulásod (GDPR 9. cikk (2) a)), amelyet a jelentkezéskor adsz meg, és bármikor visszavonhatsz egy e-maillel" until="az esemény után 30 napon belül töröljük; csak a szervező látja" />
+          <Row what="Értesítéskérés az új Nyílt Estekről: keresztnév, e-mail-cím, a feliratkozás időpontja, és hogy mikor küldtünk értesítést" why="értesítő levél küldése, amikor új Nyílt Est kerül meghirdetésre" basis="hozzájárulásod (GDPR 6. cikk (1) a)), amelyet bármikor visszavonhatsz a levelekben lévő leiratkozó linkkel" until="leiratkozásig (az adat ezután 30 napon belül törlődik), legfeljebb a feliratkozástól számított 2 évig" />
         </ul>
       </>
     ),
@@ -226,7 +227,7 @@ export default function PrivacyPage() {
       eyebrow="Jogi tudnivalók"
       title="Adatkezelési tájékoztató"
       intro={<p>Röviden: csak a szolgáltatáshoz szükséges adatokat kezeljük, nem adjuk el őket, és nincs követő süti.</p>}
-      meta={`Verzió: 2026-12-05 · Hatályos: 2026. december 5.`}
+      meta={`Verzió: 2026-12-07 · Hatályos: 2026. december 7.`}
       sections={sections}
     />
   );

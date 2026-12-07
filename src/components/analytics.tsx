@@ -5,7 +5,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ANALYTICS } from "@/lib/analytics-config";
-import { buttonPrimary, buttonSecondary } from "@/components/ornaments";
+
+/** A két hozzájárulási gomb egyenrangú méretű; a színük a weboldal elsődleges és másodlagos gombjáét követi. */
+function consentButton(primary: boolean) {
+  const base = "inline-flex min-h-10 items-center justify-center rounded-lg border px-4 text-sm transition-colors duration-500";
+  return primary
+    ? `${base} border-forest bg-forest font-medium text-paper hover:bg-forest/85`
+    : `${base} border-forest/40 text-forest hover:border-forest hover:bg-paper-deep`;
+}
 
 type Consent = "granted" | "denied";
 const OPEN_EVENT = "upaya:open-consent";
@@ -147,25 +154,27 @@ export function Analytics() {
         strategy="afterInteractive"
       />
       {consent === null && (
+        // Telefonon kompakt sáv a képernyő alján (a nyitó rész gombjai látszanak mellette); gépen kártya.
         <div
           role="dialog"
           aria-label="Süti-beállítások"
-          className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-lg border border-line bg-paper p-5 shadow-lg sm:inset-x-6"
+          className="fixed inset-x-2 bottom-2 z-50 mx-auto max-w-xl rounded-lg border border-line bg-paper px-4 py-3 shadow-lg sm:inset-x-6 sm:bottom-4 sm:p-5"
         >
-          <p className="text-sm leading-relaxed text-ink-soft">
-            Szeretném jobban érteni, hogyan használod az oldalt. Ha hozzájárulsz, sütiket használó mérő- és hirdetési eszközök
-            (Google Analytics, Microsoft Clarity, Meta Pixel) is futnak. Ha nem, csak a sütimentes, nem azonosító mérés marad.
-            Részletek az{" "}
+          <p className="text-[13px] leading-snug text-ink-soft sm:text-sm sm:leading-relaxed">
+            <span className="sm:hidden">Hozzájárulsz, hogy mérő- és hirdetési sütiket (Google Analytics, Clarity, Meta Pixel) használjak?</span>
+            <span className="hidden sm:inline">
+              Szeretném jobban érteni, hogyan használod az oldalt. Ha hozzájárulsz, sütiket használó mérő- és hirdetési eszközök
+              (Google Analytics, Microsoft Clarity, Meta Pixel) is futnak. Ha nem, csak a sütimentes, nem azonosító mérés marad.
+            </span>{" "}
             <Link href="/adatkezeles#sutik" className="text-forest underline decoration-gold/50 underline-offset-4">
-              adatkezelési tájékoztatóban
+              Részletek
             </Link>
-            .
           </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" onClick={() => choose("granted")} className={`${buttonPrimary} px-5 py-2 text-sm`}>
+          <div className="mt-2.5 grid grid-cols-2 gap-2 sm:mt-4 sm:flex sm:gap-3">
+            <button type="button" onClick={() => choose("granted")} className={consentButton(true)}>
               Elfogadom
             </button>
-            <button type="button" onClick={() => choose("denied")} className={`${buttonSecondary} px-5 py-2 text-sm`}>
+            <button type="button" onClick={() => choose("denied")} className={consentButton(false)}>
               Csak a szükségesek
             </button>
           </div>

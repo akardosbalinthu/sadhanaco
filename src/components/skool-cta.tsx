@@ -5,25 +5,34 @@ import { COMMUNITY, joinHref } from "@/lib/community";
  * A weboldal egyetlen fő célja: az Upāya Társaság Skool-közössége (2026. november 29.).
  * Minden csatlakozási gomb ezt a komponenst használja, így a link egy helyen állítható (NEXT_PUBLIC_SKOOL_URL).
  * Amíg nincs beállítva Skool-link, értesítéskérő e-mailt nyit.
+ * Az `event` a mérésben megkülönbözteti a gombokat (például a tagsági kártyák szintenként).
  */
 export function SkoolCta({
   variant = "primary",
   note = true,
   className = "",
   label,
+  event = "skool-csatlakozas",
+  fullWidth = false,
+  ariaLabel,
 }: {
   variant?: "primary" | "secondary";
   note?: boolean;
   className?: string;
   label?: string;
+  event?: string;
+  fullWidth?: boolean;
+  /** Képernyőolvasónak szóló, pontosabb felirat (például a tagsági szint nevével). */
+  ariaLabel?: string;
 }) {
   const j = joinHref();
   return (
     <div className={className}>
       <a
         href={j.href}
-        className={variant === "primary" ? buttonPrimary : buttonSecondary}
-        data-umami-event={j.open ? "skool-csatlakozas" : "ertesites-keres"}
+        className={`${variant === "primary" ? buttonPrimary : buttonSecondary}${fullWidth ? " w-full" : ""}`}
+        data-umami-event={j.open ? event : "ertesites-keres"}
+        aria-label={j.open ? ariaLabel : undefined}
         {...(j.open ? { target: "_blank", rel: "noopener" } : {})}
       >
         {j.open ? (label ?? "Csatlakozom a Skoolon") : "Szólj, amikor indul"}
