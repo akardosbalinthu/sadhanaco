@@ -6,6 +6,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
 import { OpenEveningForm, TrackPaidRegistration } from "./google-form";
 import { CompassDivider, GildedCard } from "@/components/ornaments";
+import { EventDescription } from "@/components/event-description";
 import { jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
 
 /** Az alkalom adatai; a cache miatt a metaadat és az oldal egyetlen lekérdezésen osztozik. */
@@ -53,7 +54,7 @@ export default async function OpenEveningPage({
       </p>
       <h1 className="mt-3 font-serif text-4xl text-forest">{event.title}</h1>
       {event.location && <p className="mt-2 text-ink-soft">{event.is_online ? "Online" : event.location}</p>}
-      {event.description && <p className="mt-6 max-w-2xl whitespace-pre-line text-ink-soft">{event.description}</p>}
+      {event.description && <EventDescription text={event.description} className="mt-6 max-w-2xl" />}
 
       <CompassDivider className="my-12" />
 

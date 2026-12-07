@@ -19,7 +19,6 @@ const schema = z
     headcount: z.enum(OPEN_EVENING_FORM.headcountOptions),
     companion: z.string().trim().max(120).optional(),
     health: z.string().trim().min(2).max(1000),
-    confirm: z.literal("on"),
     privacy: z.literal("on"),
     terms: z.literal("on"),
   })
@@ -32,7 +31,6 @@ const MESSAGES: Record<string, string> = {
   headcount: "Kérlek, válaszd ki, hány főre regisztrálsz.",
   companion: "Ha 2 főre regisztrálsz, kérlek, add meg a kísérőd nevét.",
   health: "Kérlek, válaszolj az egészségi állapotra vonatkozó kérdésre (ha nincs mit jelezned, írd be: Nincs).",
-  confirm: "Kérlek, erősítsd meg a részvételi szándékodat.",
   privacy: "Kérlek, fogadd el az adatkezelési tájékoztatót, és járulj hozzá az egészségi adatod kezeléséhez.",
   terms: "Kérlek, fogadd el az ÁSZF-et és a részvételi feltételeket.",
 };
@@ -73,7 +71,6 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
     headcount: str("headcount"),
     companion: str("companion"),
     health: str("health"),
-    confirm: str("confirm"),
     privacy: str("privacy"),
     terms: str("terms"),
   });

@@ -96,13 +96,6 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
         <span className={hint}>Például asztma, szívpanaszok, pánikbetegség, friss műtét.</span>
       </label>
 
-      <label className="flex items-start gap-3 rounded-lg bg-paper-deep/70 p-4 text-sm text-ink-soft">
-        <input type="checkbox" name="confirm" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
-        <span>
-          <strong className="font-normal text-forest">Részvételi szándék megerősítése:</strong> {OPEN_EVENING_FORM.confirmText}
-        </span>
-      </label>
-
       <label className="flex items-start gap-3 text-sm text-ink-soft">
         <input type="checkbox" name="privacy" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
         <span>
