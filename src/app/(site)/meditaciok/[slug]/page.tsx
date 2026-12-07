@@ -8,6 +8,7 @@ import type { Meditation } from "@/types/meditation";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+import { Crosslinks } from "@/components/crosslinks";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const dynamicParams = false;
@@ -178,7 +179,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
           <p className="mt-3 text-lg text-ink-soft">
             <span className="italic">{m.original.text}</span> <span className="text-sm">({m.original.language})</span>
             <span aria-hidden> · </span>
-            <span className="whitespace-nowrap">{m.international}</span>
+            <span>{m.international}</span>
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-lg border border-line p-4">
@@ -285,6 +286,8 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
             ]}
           />
         </Section>
+
+        <Crosslinks from={`m:${m.slug}`} targets={["b", "t"]} />
 
         {related.length > 0 && (
           <section aria-labelledby="rokon" className="space-y-4">

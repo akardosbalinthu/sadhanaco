@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, BookOpen, ShieldAlert, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ArrowRight, ShieldAlert, TriangleAlert } from "lucide-react";
 import { cycleSeconds, formatSeconds, getBreathwork, levelOf, normalizeSearch, BREATHWORKS } from "@/data/breathwork";
 import { lowerFirst } from "@/data/breathwork/format";
 import { BREATH_DIFFICULTY, CAUTION, EFFECTS, EVIDENCE, GOALS, LEVELS, RISKS, ROUTES, SCHOOLS } from "@/data/breathwork/taxonomy";
-import { getMeditation } from "@/data/meditations";
+import { Crosslinks } from "@/components/crosslinks";
 import type { Breathwork } from "@/types/breathwork";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { RhythmBar } from "@/components/breath-rhythm";
@@ -134,7 +134,6 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
   const prev = BREATHWORKS[idx - 1];
   const next = BREATHWORKS[idx + 1];
   const related = (b.related ?? []).map(getBreathwork).filter((r): r is Breathwork => Boolean(r));
-  const meditation = b.meditation ? getMeditation(b.meditation) : undefined;
   const url = absoluteUrl(`/legzestechnikak/${b.slug}`);
   const safetyFirst = b.contraindications.level !== "alap";
   const r = b.rhythm;
@@ -332,7 +331,9 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           />
         </Section>
 
-        {(related.length > 0 || meditation) && (
+        <Crosslinks from={`b:${b.slug}`} targets={["m", "t"]} />
+
+        {related.length > 0 && (
           <section aria-labelledby="rokon" className="space-y-4">
             <h2 id="rokon" className="font-serif text-2xl text-forest">
               Rokon technikák
@@ -349,16 +350,6 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
                   </Link>
                 </li>
               ))}
-              {meditation && (
-                <li>
-                  <Link href={`/meditaciok/${meditation.slug}`} className="block h-full rounded-lg border border-line p-4 transition-colors duration-500 hover:border-gold/60">
-                    <span className="flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-gold-ink">
-                      <BookOpen className="h-3.5 w-3.5" aria-hidden /> A Világ Meditációs Enciklopédiája
-                    </span>
-                    <span className="mt-1 block text-forest">{meditation.name}</span>
-                  </Link>
-                </li>
-              )}
             </ul>
           </section>
         )}

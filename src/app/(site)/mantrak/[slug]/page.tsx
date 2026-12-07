@@ -5,8 +5,7 @@ import { ArrowLeft, ArrowRight, ShieldAlert, ShieldCheck, TriangleAlert } from "
 import { getMantra, MANTRAS } from "@/data/mantras";
 import { FORMS, GOALS, MODES, TRADITIONS } from "@/data/mantras/taxonomy";
 import { CAUTION, DIFFICULTY, EVIDENCE } from "@/data/meditations/taxonomy";
-import { getMeditation } from "@/data/meditations";
-import { getBreathwork } from "@/data/breathwork";
+import { Crosslinks } from "@/components/crosslinks";
 import type { Mantra } from "@/types/mantra";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
@@ -114,8 +113,6 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
   const prev = MANTRAS[idx - 1];
   const next = MANTRAS[idx + 1];
   const related = (m.related ?? []).map(getMantra).filter((r): r is Mantra => Boolean(r));
-  const meditation = m.meditation ? getMeditation(m.meditation) : undefined;
-  const breathwork = m.breathwork ? getBreathwork(m.breathwork) : undefined;
   const url = absoluteUrl(`/mantrak/${m.slug}`);
 
   return (
@@ -316,31 +313,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
           <Paragraphs text={m.respect} />
         </Section>
 
-        {(meditation || breathwork) && (
-          <section aria-labelledby="kapcsolodo" className="space-y-4">
-            <h2 id="kapcsolodo" className="font-serif text-2xl text-forest">
-              Kapcsolódó gyakorlatok a Tudástárban
-            </h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {breathwork && (
-                <li>
-                  <Link href={`/legzestechnikak/${breathwork.slug}`} className="block h-full rounded-lg border border-line p-4 transition-colors duration-500 hover:border-gold/60">
-                    <span className="block text-xs uppercase tracking-[0.14em] text-gold-ink">Légzéstechnika</span>
-                    <span className="mt-1 block text-forest">{breathwork.name}</span>
-                  </Link>
-                </li>
-              )}
-              {meditation && (
-                <li>
-                  <Link href={`/meditaciok/${meditation.slug}`} className="block h-full rounded-lg border border-line p-4 transition-colors duration-500 hover:border-gold/60">
-                    <span className="block text-xs uppercase tracking-[0.14em] text-gold-ink">Meditáció</span>
-                    <span className="mt-1 block text-forest">{meditation.name}</span>
-                  </Link>
-                </li>
-              )}
-            </ul>
-          </section>
-        )}
+        <Crosslinks from={`t:${m.slug}`} targets={["b", "m"]} />
 
         {related.length > 0 && (
           <section aria-labelledby="rokon" className="space-y-4">
