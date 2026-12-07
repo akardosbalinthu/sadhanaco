@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TriangleAlert } from "lucide-react";
 import { BREATHWORKS } from "@/data/breathwork";
+import { lowerFirst } from "@/data/breathwork/format";
 import { EFFECTS, SCHOOL_ORDER, SCHOOLS } from "@/data/breathwork/taxonomy";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { PageHeader, linkClass } from "@/components/ornaments";
@@ -43,10 +44,10 @@ export default function SchoolsPage() {
           const effects = [...new Set(items.map((b) => b.effects[0]))];
           return (
             <section key={s} id={s} aria-labelledby={`${s}-cim`} className="scroll-mt-28">
-              <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
-                <div>
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+                <div className="min-w-0">
                   <p className="font-serif text-5xl text-gold-ink">{sc.letter}</p>
-                  <h2 id={`${s}-cim`} className="mt-2 font-serif text-3xl leading-snug text-forest">
+                  <h2 id={`${s}-cim`} className="mt-2 font-serif text-2xl leading-snug text-forest [overflow-wrap:anywhere] sm:text-3xl">
                     {sc.label}
                   </h2>
                   <dl className="mt-4 space-y-1 text-sm text-ink-soft">
@@ -62,7 +63,7 @@ export default function SchoolsPage() {
                   <p className="mt-4 leading-relaxed text-ink-soft">{sc.description}</p>
                   {effects.length > 0 && (
                     <p className="mt-4 text-sm text-ink-soft">
-                      Jellemző hatások: {effects.map((e) => EFFECTS[e].short.toLowerCase()).join(", ")}.
+                      Jellemző hatások: {effects.map((e) => lowerFirst(EFFECTS[e].short)).join(", ")}.
                     </p>
                   )}
                   <Link href={`/legzestechnikak?iranyzat=${s}`} className={`${linkClass} mt-4 inline-block text-sm`}>
@@ -76,7 +77,7 @@ export default function SchoolsPage() {
                         href={`/legzestechnikak/${b.slug}`}
                         className="flex items-center justify-between gap-4 px-4 py-3 transition-colors duration-300 hover:bg-paper-deep/60"
                       >
-                        <span>
+                        <span className="min-w-0 [overflow-wrap:anywhere]">
                           <span className="text-forest">
                             {b.number}. {b.name}
                           </span>

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, BookOpen, ShieldAlert, TriangleAlert } from "lucide-react";
-import { cycleSeconds, formatSeconds, getBreathwork, levelOf, BREATHWORKS } from "@/data/breathwork";
+import { cycleSeconds, formatSeconds, getBreathwork, levelOf, normalizeSearch, BREATHWORKS } from "@/data/breathwork";
+import { lowerFirst } from "@/data/breathwork/format";
 import { BREATH_DIFFICULTY, CAUTION, EFFECTS, EVIDENCE, GOALS, LEVELS, RISKS, ROUTES, SCHOOLS } from "@/data/breathwork/taxonomy";
 import { getMeditation } from "@/data/meditations";
 import type { Breathwork } from "@/types/breathwork";
@@ -11,6 +12,12 @@ import { RhythmBar } from "@/components/breath-rhythm";
 import { BreathPacer } from "@/components/breath-pacer";
 import { linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+
+/** Igaz, ha a nemzetközi név már szerepel az eredeti megnevezésben (pl. angol nyelvű technikáknál). */
+function sameName(original: string, international: string): boolean {
+  const o = normalizeSearch(original);
+  return international.split("·").every((part) => o.includes(normalizeSearch(part)));
+}
 
 export const dynamicParams = false;
 
@@ -188,8 +195,12 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           <h1 className="mt-3 text-balance font-serif text-4xl leading-tight text-forest sm:text-5xl">{b.name}</h1>
           <p className="mt-3 text-lg text-ink-soft">
             <span className="italic">{b.original.text}</span> <span className="text-sm">({b.original.language})</span>
-            <span aria-hidden> · </span>
-            <span>{b.international}</span>
+            {!sameName(b.original.text, b.international) && (
+              <>
+                <span aria-hidden> · </span>
+                <span>{b.international}</span>
+              </>
+            )}
           </p>
           {b.synonyms.length > 0 && <p className="mt-2 text-sm text-ink-soft">Más néven: {b.synonyms.join(", ")}</p>}
 
@@ -240,7 +251,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           </ul>
 
           <p className="mt-8 font-serif text-xl leading-relaxed text-ink">{b.summary}</p>
-          <p className="mt-4 text-sm text-ink-soft">Céljai: {b.goals.map((g) => GOALS[g].toLowerCase()).join(", ")}.</p>
+          <p className="mt-4 text-sm text-ink-soft">Céljai: {b.goals.map((g) => lowerFirst(GOALS[g])).join(", ")}.</p>
         </header>
 
         {safetyFirst && <SafetyBlock b={b} />}

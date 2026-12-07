@@ -1150,7 +1150,7 @@ export const hatha: Breathwork[] = [
     name: "Szama vritti (egyenlő fázisú légzés)",
     original: { text: "सम वृत्ति sama vṛtti", language: "szanszkrit" },
     international: "Sama Vritti · Equal Breathing",
-    synonyms: ["Sama vritti", "Egyenlő légzés", "Equal breathing", "Négyzetes légzés", "Dobozlégzés jógikus gyökere"],
+    synonyms: ["Sama vritti", "Egyenlő légzés", "Equal breathing", "Négyzetes légzés", "Dobozlégzés jógikus gyökere", "Box breathing", "Square breathing"],
     school: "hatha",
     lineage: "Patandzsali nyomán a 20. századi iskolák (Iyengar)",
     effects: ["egyensuly", "paraszimpatikus"],

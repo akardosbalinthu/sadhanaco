@@ -14,3 +14,8 @@ export function describeSteps(steps: RhythmStep[]): string {
 export function cycleSeconds(steps: RhythmStep[]): number {
   return steps.reduce((sum, s) => sum + s.seconds, 0);
 }
+
+/** Kisbetűs kezdés mondat belsejébe, a rövidítéseket (HRV, CO2) megkímélve. */
+export function lowerFirst(text: string): string {
+  return /^\p{Lu}[\p{Lu}\d]/u.test(text) ? text : text.charAt(0).toLowerCase() + text.slice(1);
+}

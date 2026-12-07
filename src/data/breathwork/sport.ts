@@ -323,7 +323,7 @@ export const sport: Breathwork[] = [
     name: "Taktikai légzés (harci légzés)",
     original: { text: "Tactical Breathing · Combat Breathing · Autogenic Breathing", language: "angol" },
     international: "Tactical Breathing · Combat Breathing",
-    synonyms: ["Tactical breathing", "Combat breathing", "Autogenic breathing", "Harci légzés", "Rendőrségi légzés", "Grossman-légzés", "4-4-4-4 légzés", "Dobozlégzés"],
+    synonyms: ["Tactical breathing", "Combat breathing", "Autogenic breathing", "Harci légzés", "Rendőrségi légzés", "Grossman-légzés", "4-4-4-4 légzés", "Dobozlégzés", "Box breathing"],
     school: "sport",
     lineage: "Katonai és rendvédelmi stresszkezelés (Dave Grossman, Loren Christensen)",
     effects: ["egyensuly", "paraszimpatikus"],

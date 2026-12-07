@@ -6,6 +6,7 @@ import { Search, TriangleAlert, Waves, X } from "lucide-react";
 import type { BreathCard, BreathEffectId, BreathGoalId, BreathLevelId, BreathSchoolId, BreathStateId } from "@/types/breathwork";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { RhythmBar } from "@/components/breath-rhythm";
+import { lowerFirst } from "@/data/breathwork/format";
 import { EFFECTS, GOALS, LEVELS, RISKS, SCHOOL_ORDER, SCHOOLS, STATE_ORDER, STATES } from "@/data/breathwork/taxonomy";
 
 type Filters = {
@@ -199,7 +200,7 @@ export function BreathworkBrowser({ cards }: { cards: BreathCard[] }) {
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-ink-soft">
           <p aria-live="polite">
             {results.length} technika a {cards.length}-ból
-            {state ? ` · ${state.label.toLowerCase()}` : ""}
+            {state ? ` · ${lowerFirst(state.label)}` : ""}
           </p>
           {active && (
             <button type="button" onClick={() => setF(EMPTY)} className="inline-flex min-h-10 items-center gap-1.5 text-forest hover:text-gold-ink">
