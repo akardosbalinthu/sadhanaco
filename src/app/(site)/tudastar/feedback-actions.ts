@@ -19,7 +19,7 @@ const schema = z.object({
 });
 
 const MESSAGES: Record<string, string> = {
-  message: "Kérlek, írd le pár mondatban, mit hiányolsz vagy mit javítanál (legalább 10 karakter).",
+  message: "Kérlek, írj legalább pár szót (legalább 10 karakter).",
   email: "Kérlek, ellenőrizd az e-mail-címet, vagy hagyd üresen.",
 };
 
@@ -51,9 +51,9 @@ export async function sendEncyclopediaFeedback(_prev: FeedbackState, fd: FormDat
 
   const res = await sendEmail(
     FEEDBACK_TO,
-    `Enciklopédia-jelzés: ${d.collection}`,
+    `Enciklopédia-visszajelzés: ${d.collection}`,
     [
-      `Új jelzés érkezett: ${d.collection}`,
+      `Új visszajelzés érkezett: ${d.collection}`,
       `Oldal: ${absoluteUrl(d.path)}`,
       `Feladó: ${d.name ?? "névtelen"}${d.email ? ` (${d.email})` : ", e-mail-cím nélkül"}`,
       "Üzenet:",

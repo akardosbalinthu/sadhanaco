@@ -9,7 +9,7 @@ import { sendEncyclopediaFeedback, type FeedbackState } from "@/app/(site)/tudas
 const label = "mb-1.5 block text-sm text-ink";
 
 /**
- * Visszajelző űrlap az enciklopédiák aljára: aki hiányt vagy hibát lát, megírhatja Bálintnak.
+ * Visszajelző űrlap az enciklopédiák aljára: vélemény, hiány, hiba vagy ötlet, Bálintnak e-mailben.
  * A `collection` a levél tárgyába kerül; az oldal címét a böngészőből veszi.
  */
 export function EncyclopediaFeedback({ collection }: { collection: string }) {
@@ -20,13 +20,15 @@ export function EncyclopediaFeedback({ collection }: { collection: string }) {
   return (
     <section aria-labelledby="visszajelzes" className="mt-20 max-w-3xl rounded-xl border border-line bg-paper-deep/40 p-5 sm:p-7">
       <h2 id="visszajelzes" className="font-serif text-2xl text-forest sm:text-3xl">
-        Úgy érzed, hogy hiányos az enciklopédia?
+        Visszajelzés az enciklopédiáról
       </h2>
-      <p className="mt-2 leading-relaxed text-ink-soft">Írd meg nekem, és ellenőrzöm, szükség esetén javítom.</p>
+      <p className="mt-2 leading-relaxed text-ink-soft">
+        Hasznosnak találtad? Valami hiányzik, vagy hibát látsz? Írd meg nekem: minden üzenetet elolvasok, és szükség esetén javítok.
+      </p>
 
       {state.status === "done" ? (
         <p role="status" className="mt-6 leading-relaxed text-forest">
-          Köszönöm, megkaptam. Átnézem, és ha szükséges, javítom.
+          Köszönöm, megkaptam. Elolvasom, és ha szükséges, javítok.
         </p>
       ) : (
         <form onSubmit={keepFields(action)} className="mt-6 space-y-4">
@@ -39,7 +41,7 @@ export function EncyclopediaFeedback({ collection }: { collection: string }) {
             </label>
           </div>
           <label className="block">
-            <span className={label}>Mit hiányolsz, vagy mit javítanál?</span>
+            <span className={label}>Az üzeneted (vélemény, hiány, hiba, ötlet)</span>
             <textarea name="message" required minLength={10} maxLength={4000} rows={5} className={inputClass} />
           </label>
           <div className="grid gap-4 sm:grid-cols-2">
