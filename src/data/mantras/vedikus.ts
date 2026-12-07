@@ -42,11 +42,12 @@ export const vedikus: Mantra[] = [
       "A legősibb és legismertebb szent szótag, a pranava. Három hangból (a, u, m) és az utána következő csendből áll, és a hagyomány szerint a tudat négy állapotát jelképezi. Önmagában is gyakorolható, és szinte minden más mantra elején elhangzik.",
     history: {
       period: "Kr. e. 1000-200 (Brāhmanák, fő Upanisadok) · Kr. u. 2-4. század (Jóga-szútrák)",
-      figures: ["Patandzsali", "Gaudapáda", "Sankara"],
-      texts: ["Mándúkja-upanisad", "Csándógja-upanisad 1.1", "Katha-upanisad 1.2.15-17", "Patandzsali: Jóga-szútrák 1.27-28"],
+      figures: ["Patandzsali", "Gaudapáda", "Sankara", "Tina Turner"],
+      texts: ["Mándúkja-upanisad", "Csándógja-upanisad 1.1", "Katha-upanisad 1.2.15-17", "Patandzsali: Jóga-szútrák 1.27-28", "Beyond: Love Within (2014)"],
       body: p(
         "Az Óm a védikus áldozati szertartásokban a recitációk kezdő és záró szótagjaként jelent meg. A Csándógja-upanisad az ének (udgítha) lényegének, a Katha-upanisad a halhatatlanság kulcsának nevezi. A rövid Mándúkja-upanisad teljes egészében az Óm elemzése: a, u, m és a csend a tudat négy állapotát jelöli.",
         "Patandzsali Jóga-szútrái szerint az Óm Isvara (a tiszta tudatosság) hangalakja, és ismétlése, jelentésének átérzésével, a figyelem elmélyítésének eszköze (1.27-28). Innen ered a mai jógaórák nyitó és záró Óm-recitálása.",
+        "Nyugaton a Beyond zenei projekt anyai szeretetről szóló Love Within (2014) albumán (Tina Turner, Regula Curti, Dechen Shak-Dagsay és Sawani Shende-Sathaye) az „Oneness” című felvételen is elhangzik.",
       ),
     },
     meaning: p(

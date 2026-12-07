@@ -7,7 +7,7 @@ import { MANTRAS } from "../src/data/mantras";
 import { MEDITATIONS } from "../src/data/meditations";
 import { BREATHWORKS } from "../src/data/breathwork";
 
-const expected = Number(process.argv[2] ?? 62);
+const expected = Number(process.argv[2] ?? 64);
 const errors: string[] = [];
 const slugs = new Set<string>();
 const meditationSlugs = new Set(MEDITATIONS.map((m) => m.slug));

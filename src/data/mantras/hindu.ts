@@ -7,7 +7,7 @@ const NAMA_OPEN =
 const NAMA_RESPECT =
   "Istenség nevével mondott formula: a hindu vallásgyakorlat része. A hagyomány szerint tisztelettel, a jelentés ismeretében mondják; nem kabala és nem dekoráció.";
 
-/** C. Siva, az Istenanya és a szmárta istenek nevei (17–24.) */
+/** C. Siva, az Istenanya és a szmárta istenek nevei (17–26.) */
 export const hindu: Mantra[] = [
   {
     slug: "om-namah-sivaja",
@@ -240,8 +240,74 @@ export const hindu: Mantra[] = [
     related: ["tvameva-mata", "om-namah-sivaja", "hare-krisna"],
   },
   {
-    slug: "om-sri-ganesaja-namah",
+    slug: "ja-devi-szarvabhutesu",
     number: 21,
+    name: "Já dévi szarvabhútésu",
+    original: { text: "yā devī sarvabhūteṣu", language: "szanszkrit" },
+    script: "या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥",
+    international: "Ya Devi Sarva Bhuteshu",
+    synonyms: ["Ya Devi Sarvabhuteshu", "Devi stuti", "Aparádzsita-stuti", "Durga-slóka", "Dévi-máhátmja 5. ének"],
+    tradition: "hindu",
+    lineage: "Dévi-máhátmja (Márkandéja-purána része), 5. ének, az istenek dicsérete (Aparádzsita-stuti)",
+    forms: ["fohasz"],
+    modes: ["hangos", "kozos", "belso"],
+    goals: ["odaadas", "nyugalom", "egyutterzes"],
+    states: ["kimerult", "onkritikus"],
+    difficulty: 2,
+    openness:
+      "A Dévi-máhátmja e verseit a Navarátri ünnepén templomokban, otthonokban és nyilvános rendezvényeken milliók éneklik, a médiában is mindenhol elhangzanak. Bídzsaszótagot nem tartalmaznak; a teljes Csandí-pátha szertartásos recitálásához egyes közösségek tanítót ajánlanak, de ezeket a dicsérő verseket mindenkinek tanítják.",
+    text: {
+      lines: [
+        "yā devī sarvabhūteṣu śaktirūpeṇa saṃsthitā",
+        "namas tasyai namas tasyai namas tasyai namo namaḥ",
+        "yā devī sarvabhūteṣu mātṛrūpeṇa saṃsthitā",
+        "namas tasyai namas tasyai namas tasyai namo namaḥ",
+      ],
+      pronunciation: [
+        "já déví szarvabhútésu saktirúpéna szamszthitá",
+        "namasz taszjai namasz taszjai namasz taszjai namó namah",
+        "já déví szarvabhútésu mátrirúpéna szamszthitá",
+        "namasz taszjai namasz taszjai namasz taszjai namó namah",
+      ],
+      words: [
+        { term: "yā devī", meaning: "az istennő, aki" },
+        { term: "sarva-bhūteṣu", meaning: "minden lényben" },
+        { term: "śakti-rūpeṇa", meaning: "erő, életerő formájában" },
+        { term: "mātṛ-rūpeṇa", meaning: "anya formájában" },
+        { term: "saṃsthitā", meaning: "jelen van, lakozik" },
+        { term: "namas tasyai", meaning: "hódolat neki" },
+      ],
+      translation:
+        "Az istennőnek, aki minden lényben az életerő formájában van jelen: hódolat neki, hódolat neki, hódolat neki, újra és újra hódolat. Az istennőnek, aki minden lényben az anya formájában van jelen: hódolat neki.",
+    },
+    summary:
+      "A Dévi-máhátmja híres dicsérő versei: az istennőt minden lényben jelen lévő erőként, anyaként, együttérzésként, békeként köszöntik. A Navarátri ünnep legismertebb éneke; a Beyond projekt anyaságról szóló Love Within (2014) albumán is elhangzik.",
+    history: {
+      period: "Kr. u. 5-6. század (Dévi-máhátmja) · 2014 (Love Within)",
+      figures: ["Tina Turner", "Sawani Shende-Sathaye", "Regula Curti", "Dechen Shak-Dagsay"],
+      texts: ["Dévi-máhátmja (Márkandéja-purána), 5. ének", "Beyond: Love Within (2014)"],
+      body: "A Dévi-máhátmja az istennő-tisztelet (sákta hagyomány) alapszövege, a Márkandéja-purána része. Az 5. énekben az istenek sorra köszöntik az istennőt, aki minden lényben jelen van: tudatként, értelemként, alvásként, éhségként, erőként, türelemként, békeként, együttérzésként, anyaként. A Beyond zenei projekt Love Within (2014) albuma az anyai szeretet köré épül; ezen az albumon a hindu énekesnő Sawani Shende-Sathaye adja elő az istennő verseit, Tina Turner, Regula Curti és Dechen Shak-Dagsay közreműködésével.",
+    },
+    meaning: p(
+      "A vers ereje az ismétlésben van: ugyanaz a szerkezet tér vissza, mindig más tulajdonsággal. A hagyományban több mint húsz ilyen versszak sorolja, hogy az istennő minden lényben jelen van, a tudattól az együttérzésen át az anyai szeretetig.",
+      "A szemlélődő olvasat szerint a vers arra tanít, hogy ezeket a tulajdonságokat minden emberben, és önmagunkban is, tisztelettel lássuk meg.",
+    ),
+    practice: {
+      body: "Hangosan, közösen éneklik, különösen a Navarátri kilenc éjszakáján; egy-egy versszakot külön is ismételnek. Csendes recitálásként az ismétlődő zárósor ritmusa megnyugtat.",
+      count: "Egy vagy több versszak, a Navarátri alatt a teljes ének",
+      posture: "Ülve.",
+      duration: "2-15 perc.",
+      equipment: "Nem szükséges.",
+    },
+    science: { body: p(SCI.none, SCI.chant), mechanisms: [MECH.breath, MECH.meaning, MECH.kindness], evidence: "nincs" },
+    indications: ["Közös éneklés, ünnep", "Az anyai, gondoskodó minőség felidézése", "Kimerültség, önkritika idején a tisztelet és elfogadás gyakorlása"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.basic },
+    respect: "Istennőhöz szóló szent szöveg, a sákta vallásgyakorlat része. A hagyomány szerint tisztelettel, a jelentés ismeretében éneklik.",
+    related: ["dzsaj-ma", "tvameva-mata", "om-namah-sivaja"],
+  },
+  {
+    slug: "om-sri-ganesaja-namah",
+    number: 22,
     name: "Om srí ganésája namah",
     original: { text: "oṃ śrī gaṇeśāya namaḥ", language: "szanszkrit" },
     script: "ॐ श्री गणेशाय नमः",
@@ -295,7 +361,7 @@ export const hindu: Mantra[] = [
   },
   {
     slug: "ganesa-saranam",
-    number: 22,
+    number: 23,
     name: "Ganésa saranam",
     original: { text: "gaṇeśa śaraṇaṃ śaraṇaṃ gaṇeśa", language: "szanszkrit" },
     script: "गणेश शरणं शरणं गणेश",
@@ -346,7 +412,7 @@ export const hindu: Mantra[] = [
   },
   {
     slug: "om-sri-szaraszvatjai-namah",
-    number: 23,
+    number: 24,
     name: "Om srí szaraszvatjai namah",
     original: { text: "oṃ śrī sarasvatyai namaḥ", language: "szanszkrit" },
     script: "ॐ श्री सरस्वत्यै नमः",
@@ -399,8 +465,76 @@ export const hindu: Mantra[] = [
     related: ["om-sri-ganesaja-namah", "om-szaha-navavatu", "guru-brahma"],
   },
   {
+    slug: "szaraszvati-vandana",
+    number: 25,
+    name: "Szaraszvatí-vandaná (Já kundéndu)",
+    original: { text: "yā kundendutuṣārahāradhavalā", language: "szanszkrit" },
+    script: "या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता । या वीणावरदण्डमण्डितकरा या श्वेतपद्मासना । या ब्रह्माच्युतशङ्करप्रभृतिभिर्देवैः सदा वन्दिता । सा मां पातु सरस्वती भगवती निःशेषजाड्यापहा ॥",
+    international: "Saraswati Vandana · Ya Kundendu",
+    synonyms: ["Saraswati Vandana", "Ya Kundendu Tushara Hara Dhavala", "Szaraszvatí-ima", "Devi Saraswati Vandana"],
+    tradition: "hindu",
+    lineage: "Hagyományos Szaraszvatí-stotra; pontos forrása vitatott, Indiában iskolai reggeli imaként és a Vaszant Pancsamí ünnepen éneklik",
+    forms: ["fohasz"],
+    modes: ["hangos", "kozos"],
+    goals: ["fokusz", "odaadas", "napirend"],
+    states: ["szetszort", "keresgelo"],
+    difficulty: 2,
+    openness:
+      "Indiában számtalan iskolában ezzel a verssel kezdődik a nap, és a tudás istennőjének ünnepén (Vaszant Pancsamí) mindenhol nyilvánosan éneklik. Bídzsaszótagot nem tartalmaz, és egyik hagyomány sem köti beavatáshoz.",
+    text: {
+      lines: [
+        "yā kundendutuṣārahāradhavalā yā śubhravastrāvṛtā",
+        "yā vīṇāvaradaṇḍamaṇḍitakarā yā śvetapadmāsanā",
+        "yā brahmācyutaśaṅkaraprabhṛtibhir devaiḥ sadā vanditā",
+        "sā māṃ pātu sarasvatī bhagavatī niḥśeṣajāḍyāpahā",
+      ],
+      pronunciation: [
+        "já kundéndu tusára hára dhavalá já subhra vasztrávritá",
+        "já víná vara danda manditakará já svéta padmászaná",
+        "já brahmácsjuta sankara prabhritibhir dévaih szadá vanditá",
+        "szá mám pátu szaraszvatí bhagavatí nihsésa dzsádjápahá",
+      ],
+      words: [
+        { term: "kunda, indu, tuṣāra, hāra", meaning: "jázmin, hold, hó, füzér" },
+        { term: "dhavalā", meaning: "fehér, ragyogó" },
+        { term: "śubhra-vastra", meaning: "fehér ruha" },
+        { term: "vīṇā", meaning: "a vína, indiai húros hangszer" },
+        { term: "śveta-padma-āsanā", meaning: "aki fehér lótuszon ül" },
+        { term: "brahma, acyuta, śaṅkara", meaning: "Brahmá, Visnu és Siva" },
+        { term: "sā māṃ pātu", meaning: "ő oltalmazzon engem" },
+        { term: "niḥśeṣa-jāḍya-apahā", meaning: "aki minden tompaságot, tudatlanságot eltávolít" },
+      ],
+      translation:
+        "Aki fehér, mint a jázmin, a hold és a hó füzére, aki fehér ruhába öltözik, akinek kezét a vína ékesíti, aki fehér lótuszon ül, akit Brahmá, Visnu, Siva és a többi isten mindig tisztel: ő, a fenséges Szaraszvatí oltalmazzon engem, aki minden tompaságot eltávolít.",
+    },
+    summary:
+      "Négysoros vers Szaraszvatíhoz, a tudás, a zene és a beszéd istennőjéhez. Indiában iskolai reggeli imaként ismeri szinte mindenki; a Beyond projekt Love Within (2014) albumán is szerepel.",
+    history: {
+      period: "hagyományos stotra · ma iskolai ima és ünnepi ének · 2014 (Love Within)",
+      figures: ["Tina Turner", "Sawani Shende-Sathaye", "Regula Curti", "Dechen Shak-Dagsay"],
+      texts: ["Hagyományos Szaraszvatí-stotra (forrása vitatott)", "Beyond: Love Within (2014)"],
+      body: "A vers a Szaraszvatí-tisztelet legismertebb éneke; pontos forrását a hagyomány különbözőképpen adja meg. Indiában nemzedékek tanulták iskolai reggeli imaként. A Beyond zenei projekt Love Within (2014) albumán, a „Wisdom” című felvételen a hindu énekesnő Sawani Shende-Sathaye adja elő, Tina Turner, Regula Curti és Dechen Shak-Dagsay közreműködésével.",
+    },
+    meaning: p(
+      "A vers három sora Szaraszvatí alakját írja le: a fehér szín a tisztaság és a tiszta tudás jelképe, a vína a zenéé és a harmóniáé. Az utolsó sor maga a kérés: távolítsa el a tompaságot, a szellemi homályt.",
+      "Ezért kötődik a tanuláshoz: tanulás, vizsga, alkotómunka előtt mondják, a figyelem és a tisztánlátás felidézésére.",
+    ),
+    practice: {
+      body: "Hangosan, közösen, egyszerű dallamon éneklik, iskolákban a nap kezdetén, otthon tanulás vagy zenegyakorlás előtt. Egyedül halkan recitálva is mondják.",
+      count: "Egyszer vagy háromszor",
+      posture: "Állva vagy ülve.",
+      duration: "1-5 perc.",
+      equipment: "Nem szükséges.",
+    },
+    science: { body: p(SCI.none, SCI.chant), mechanisms: [MECH.breath, MECH.meaning, MECH.focus], evidence: "nincs" },
+    indications: ["Tanulás, vizsga, alkotómunka előtti ráhangolódás", "Reggeli napindítás", "Közös éneklés"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.basic },
+    respect: "Istennőhöz szóló hódoló vers: a hindu vallásgyakorlat része. A hagyomány szerint tisztelettel, a jelentés ismeretében éneklik.",
+    related: ["om-sri-szaraszvatjai-namah", "om-sri-ganesaja-namah", "tvameva-mata"],
+  },
+  {
     slug: "om-sri-hanumate-namah",
-    number: 24,
+    number: 26,
     name: "Om srí hanumaté namah",
     original: { text: "oṃ śrī hanumate namaḥ", language: "szanszkrit" },
     script: "ॐ श्री हनुमते नमः",

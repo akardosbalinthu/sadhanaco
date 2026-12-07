@@ -4,11 +4,11 @@ import { CAUTION, MECH, SAFETY, SCI, p } from "./common";
 const KIRTAN_RESPECT =
   "Isten nevének éneklése a vaisnava hagyomány szerint maga az istentisztelet. A hagyomány tisztelettel, a nevek jelentésének ismeretében énekli; a mozdulatok és a hangulat a közösség odaadását fejezik ki, nem show-elemek.";
 
-/** D. Vaisnava bhakti: Krisna és Ráma nevei (25–30.) */
+/** D. Vaisnava bhakti: Krisna és Ráma nevei (27–32.) */
 export const vaisnava: Mantra[] = [
   {
     slug: "hare-krisna",
-    number: 25,
+    number: 27,
     name: "Hare Krisna mahámantra",
     original: {
       text: "hare kṛṣṇa hare kṛṣṇa kṛṣṇa kṛṣṇa hare hare · hare rāma hare rāma rāma rāma hare hare",
@@ -78,7 +78,7 @@ export const vaisnava: Mantra[] = [
   },
   {
     slug: "sri-ram-dzsaj-ram",
-    number: 26,
+    number: 28,
     name: "Srí Ráma dzsaja Ráma",
     original: { text: "śrī rāma jaya rāma jaya jaya rāma", language: "szanszkrit" },
     script: "श्री राम जय राम जय जय राम",
@@ -131,7 +131,7 @@ export const vaisnava: Mantra[] = [
   },
   {
     slug: "ram-nam",
-    number: 27,
+    number: 29,
     name: "Rám nám (Ráma neve)",
     original: { text: "rām · rāma", language: "hindi, szanszkrit" },
     script: "राम",
@@ -193,7 +193,7 @@ export const vaisnava: Mantra[] = [
   },
   {
     slug: "govinda-dzsaja-dzsaja",
-    number: 28,
+    number: 30,
     name: "Góvinda dzsaja dzsaja",
     original: { text: "govinda jaya jaya gopāla jaya jaya · rādhā-ramaṇa hari govinda jaya jaya", language: "szanszkrit" },
     script: "गोविन्द जय जय गोपाल जय जय । राधारमण हरि गोविन्द जय जय ॥",
@@ -247,7 +247,7 @@ export const vaisnava: Mantra[] = [
   },
   {
     slug: "hari-om",
-    number: 29,
+    number: 31,
     name: "Hari Om",
     original: { text: "hari oṃ", language: "szanszkrit" },
     script: "हरि ॐ",
@@ -298,7 +298,7 @@ export const vaisnava: Mantra[] = [
   },
   {
     slug: "sri-krisna-govinda",
-    number: 30,
+    number: 32,
     name: "Srí Krisna Góvinda Haré Murárí",
     original: { text: "śrī kṛṣṇa govinda hare murāre · he nātha nārāyaṇa vāsudeva", language: "szanszkrit" },
     script: "श्री कृष्ण गोविन्द हरे मुरारे । हे नाथ नारायण वासुदेव ॥",

@@ -539,9 +539,9 @@ export const joga: Mantra[] = [
       "Rövid, bensőséges odaadó ima, amely a legfőbbet anyának, apának, barátnak, tudásnak és kincsnek szólítja. Esti imaként és közös éneklésben egyaránt él.",
     history: {
       period: "középkori imagyűjtemény",
-      figures: [],
-      texts: ["Pándava-gítá (Prapanna-gítá)"],
-      body: "A vers a Pándava-gítá néven ismert gyűjteményben szerepel, amely a Mahábhárata alakjainak szájába adott odaadó verseket fűz össze. Hindu családok esti imájaként és ásramok napi recitációjaként vált közismertté.",
+      figures: ["Tina Turner"],
+      texts: ["Pándava-gítá (Prapanna-gítá)", "Beyond: Love Within (2014)"],
+      body: "A vers a Pándava-gítá néven ismert gyűjteményben szerepel, amely a Mahábhárata alakjainak szájába adott odaadó verseket fűz össze. Hindu családok esti imájaként és ásramok napi recitációjaként vált közismertté. Nyugaton a Beyond zenei projekt anyai szeretetről szóló Love Within (2014) albumán (Tina Turner, Regula Curti, Dechen Shak-Dagsay és Sawani Shende-Sathaye) a „Compassion” című felvételen hangzik el.",
     },
     meaning: p(
       "Az ima a legfőbbhez való viszonyt a legszemélyesebb emberi kapcsolatok nyelvén írja le. Nem nevez meg istenséget, ezért különböző hindu irányzatok, sőt más vallású gyakorlók is a saját értelmezésük szerint mondják.",

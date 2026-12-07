@@ -7,11 +7,11 @@ const TIB_OPEN =
 const TIB_RESPECT =
   "A tibeti buddhizmus vallási gyakorlatának része. A hagyomány szerint a mantrát a mögötte álló minőség (együttérzés, bölcsesség) felidézésével, tisztelettel mondják; nem amulett és nem dísz. Aki elmélyültebb gyakorlást szeretne, a hagyomány szerint képzett tanítótól kér útmutatást.";
 
-/** H. Tibeti buddhizmus (46–52.) */
+/** H. Tibeti buddhizmus (48–54.) */
 export const tibeti: Mantra[] = [
   {
     slug: "om-mani-padme-hum",
-    number: 46,
+    number: 48,
     name: "Om mani padme hum",
     original: { text: "oṃ maṇi padme hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ།",
@@ -44,11 +44,12 @@ export const tibeti: Mantra[] = [
       "Az együttérzés bódhiszattvájának, Avalókitésvarának hat szótagú mantrája, a világ talán legismertebb buddhista mantrája. A tibetiek a nap folyamán bármikor recitálják: málával, imamalom forgatása közben, munka és séta közben.",
     history: {
       period: "4-5. század (Káranda-vjúha-szútra) · 7. századtól Tibetben",
-      figures: ["Szongcen Gampo", "Avalókitésvara (Csenrézi)", "XIV. Dalai Láma"],
-      texts: ["Káranda-vjúha-szútra", "Mani Kambum"],
+      figures: ["Szongcen Gampo", "Avalókitésvara (Csenrézi)", "XIV. Dalai Láma", "Tina Turner"],
+      texts: ["Káranda-vjúha-szútra", "Mani Kambum", "Beyond: Love Within (2014)"],
       body: p(
         "A mantra először a Káranda-vjúha-szútrában jelenik meg, amely Avalókitésvara legfőbb mantrájaként dicséri. Tibetben a 7. századi Szongcen Gampo királytól eredeztetik, és a Mani Kambum nevű gyűjtemény tette a nép mantrájává.",
         "A Dalai Lámákat a tibetiek Avalókitésvara megtestesülésének tekintik; a mantra ezért a tibeti identitás része is.",
+        "Nyugaton a Beyond zenei projekt anyai szeretetről szóló Love Within (2014) albumán (Tina Turner, Regula Curti, Dechen Shak-Dagsay és Sawani Shende-Sathaye) a „Compassion” című felvételen is elhangzik.",
       ),
     },
     meaning: p(
@@ -74,7 +75,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "zold-tara",
-    number: 47,
+    number: 49,
     name: "Om táré tuttáré turé szvá (Zöld Tárá)",
     original: { text: "oṃ tāre tuttāre ture svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཏཱ་རེ་ཏུ་ཏྟཱ་རེ་ཏུ་རེ་སྭཱ་ཧཱ།",
@@ -106,9 +107,9 @@ export const tibeti: Mantra[] = [
       "Zöld Tárá, a gyors segítség és a félelemből való megszabadulás női bódhiszattvájának mantrája. A tibetiek veszély, félelem és akadályok idején recitálják; dallamos éneke a nyugati közösségekben is népszerű.",
     history: {
       period: "7. század (India) · 11. század (Tibet, Atísa)",
-      figures: ["Atísa Dípankara", "Tárá"],
-      texts: ["A Tárá huszonegy hódolata (Tárá-dicséret)", "Tárá-tantra"],
-      body: "A Tárá-tisztelet a 7. századi Indiában terjedt el; Atísa bengáli mester a 11. században vitte Tibetbe, ahol Tárá a legkedveltebb istenségek egyike lett. A „huszonegy Tárá dicsérete” a tibeti kolostorok napi recitációja.",
+      figures: ["Atísa Dípankara", "Tárá", "Tina Turner"],
+      texts: ["A Tárá huszonegy hódolata (Tárá-dicséret)", "Tárá-tantra", "Beyond: Love Within (2014)"],
+      body: "A Tárá-tisztelet a 7. századi Indiában terjedt el; Atísa bengáli mester a 11. században vitte Tibetbe, ahol Tárá a legkedveltebb istenségek egyike lett. A „huszonegy Tárá dicsérete” a tibeti kolostorok napi recitációja. Nyugaton a Beyond zenei projekt anyai szeretetről szóló Love Within (2014) albumán (Tina Turner, Regula Curti, Dechen Shak-Dagsay és Sawani Shende-Sathaye) Dechen Shak-Dagsay előadásában Tárá mantrái és dicséretei több felvételen is elhangzanak.",
     },
     meaning: p(
       "Tárá neve „csillagot” és „átvezetőt” jelent: aki a szenvedés óceánján átsegít. Zöld alakja a cselekvő, gyors együttérzést jelképezi; jobb lába előrelép, készen a segítségre.",
@@ -129,7 +130,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "gyogyito-buddha",
-    number: 48,
+    number: 50,
     name: "A Gyógyító Buddha mantrája",
     original: { text: "tadyathā oṃ bhaiṣajye bhaiṣajye mahābhaiṣajye bhaiṣajya-rāja samudgate svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཏདྱཐཱ། ཨོཾ་བྷཻ་ཥ་ཛྱེ་བྷཻ་ཥ་ཛྱེ་མ་ཧཱ་བྷཻ་ཥ་ཛྱེ་ར་ཛ་ས་མུ་ངྒ་ཏེ་སྭཱ་ཧཱ།",
@@ -194,7 +195,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "sakjamuni",
-    number: 49,
+    number: 51,
     name: "Sákjamuni Buddha mantrája",
     original: { text: "oṃ muni muni mahāmuni śākyamuni svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་མུ་ནེ་མུ་ནེ་མ་ཧཱ་མུ་ན་ཡེ་སྭཱ་ཧཱ།",
@@ -243,7 +244,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "mandzsusri",
-    number: 50,
+    number: 52,
     name: "Om á ra pa csa na dhí (Mandzsusrí)",
     original: { text: "oṃ a ra pa ca na dhīḥ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨ་ར་པ་ཙ་ན་དྷཱིཿ",
@@ -293,7 +294,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "vadzsra-guru",
-    number: 51,
+    number: 53,
     name: "Vadzsra Guru mantra (Padmaszambhava)",
     original: { text: "oṃ āḥ hūṃ vajra guru padma siddhi hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨཱཿཧཱུྃ་བཛྲ་གུ་རུ་པདྨ་སིདྡྷི་ཧཱུྃ།",
@@ -346,7 +347,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "om-a-hum",
-    number: 52,
+    number: 54,
     name: "Om á hum (a három szótag)",
     original: { text: "oṃ āḥ hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨཱཿཧཱུྃ།",
@@ -378,8 +379,8 @@ export const tibeti: Mantra[] = [
     history: {
       period: "a tantrikus buddhizmus (7-8. század) óta",
       figures: ["Tina Turner"],
-      texts: ["Guhjaszamádzsa-tantra (vadzsra-recitáció)"],
-      body: "A három szótag minden tibeti mantrában és szertartásban visszatér. A légzéshez kötött vadzsra-recitáció a tantrikus irodalomból ismert; egyszerű formájában a tibeti tanítók kezdőknek is tanítják. A Beyond zenei projekt Children Beyond (2011) albumán Tina Turner, Regula Curti és Dechen Shak-Dagsay közreműködésével is megjelent, ami nyugaton sokakhoz eljuttatta.",
+      texts: ["Guhjaszamádzsa-tantra (vadzsra-recitáció)", "Beyond: Love Within (2014)"],
+      body: "A három szótag minden tibeti mantrában és szertartásban visszatér. A légzéshez kötött vadzsra-recitáció a tantrikus irodalomból ismert; egyszerű formájában a tibeti tanítók kezdőknek is tanítják. A Beyond zenei projekt Children Beyond (2011) albumán Tina Turner, Regula Curti és Dechen Shak-Dagsay közreműködésével is megjelent, ami nyugaton sokakhoz eljuttatta. A Love Within (2014) album „Oneness” című felvételén is elhangzik.",
     },
     meaning: "A három szótag a hétköznapi testet, beszédet és tudatot a megvilágosodott minőségekkel köti össze. Gyakorlati szempontból a légzés három fázisát (belégzés, fordulópont, kilégzés) teszi tudatossá.",
     practice: {

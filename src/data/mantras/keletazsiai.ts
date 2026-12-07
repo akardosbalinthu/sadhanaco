@@ -4,11 +4,11 @@ import { CAUTION, MECH, SAFETY, SCI, p } from "./common";
 const EA_RESPECT =
   "A kelet-ázsiai buddhizmus élő vallási gyakorlata. A hagyomány szerint meghajlással kezdve, tisztelettel recitálják; a templomokban a közösség szokásait (cipő levétele, csend) érdemes követni.";
 
-/** I. Kelet-ázsiai buddhizmus: kínai, japán, koreai, vietnámi hagyományok (53–62.) */
+/** I. Kelet-ázsiai buddhizmus: kínai, japán, koreai, vietnámi hagyományok (55–64.) */
 export const keletazsiai: Mantra[] = [
   {
     slug: "gate-gate",
-    number: 53,
+    number: 55,
     name: "Gaté gaté (a Szívszútra mantrája)",
     original: { text: "gate gate pāragate pārasaṃgate bodhi svāhā", language: "szanszkrit" },
     script: "揭諦揭諦 波羅揭諦 波羅僧揭諦 菩提薩婆訶",
@@ -62,7 +62,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "nembucu",
-    number: 54,
+    number: 56,
     name: "Namu Amida Bucu (nembucu)",
     original: { text: "南無阿弥陀仏 · namu amida butsu", language: "japán (szanszkrit eredetű)" },
     script: "南無阿彌陀佛",
@@ -118,7 +118,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "daimoku",
-    number: 55,
+    number: 57,
     name: "Nam mjóhó renge kjó (daimoku)",
     original: { text: "南無妙法蓮華経 · nam myōhō renge kyō", language: "japán" },
     script: "南無妙法蓮華経",
@@ -171,7 +171,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "gongjo-lotusz-szutra",
-    number: 56,
+    number: 58,
     name: "Gongjó (a Lótusz Szútra recitálása)",
     original: { text: "勤行 · gongyō · myōhō renge kyō", language: "japán (a kínai szútraszöveg japán olvasata)" },
     script: "妙法蓮華経 方便品第二 · 如来寿量品第十六",
@@ -227,7 +227,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "kuanjin",
-    number: 57,
+    number: 59,
     name: "Namo Kuan Si Jin Pusza (Kuan-jin neve)",
     original: { text: "南無觀世音菩薩 · námó guānshìyīn púsà", language: "kínai" },
     script: "南無觀世音菩薩",
@@ -279,7 +279,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "nagy-egyutterzes-dharani",
-    number: 58,
+    number: 60,
     name: "A Nagy Együttérzés Dháraníja (Nílakantha)",
     original: { text: "大悲咒 · nīlakaṇṭha dhāraṇī", language: "szanszkrit (kínai, japán, koreai átírásban)" },
     script: "大悲咒",
@@ -340,7 +340,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "enmei-dzsukku",
-    number: 59,
+    number: 61,
     name: "Enmei Dzsukku Kannon Gjó (a tízmondatos Kannon-szútra)",
     original: { text: "延命十句観音経 · enmei jikku kannon gyō", language: "japán" },
     script: "延命十句観音経",
@@ -407,7 +407,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "feny-mantra",
-    number: 60,
+    number: 62,
     name: "A Fény Mantrája (Kómjó singon)",
     original: { text: "oṃ amogha vairocana mahāmudrā maṇi padma jvāla pravartaya hūṃ", language: "szanszkrit (japán átírásban)" },
     script: "光明真言",
@@ -465,7 +465,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "namu-daisi",
-    number: 61,
+    number: 63,
     name: "Namu Daisi Hendzsó Kongó (a sikokui zarándokok fohásza)",
     original: { text: "南無大師遍照金剛 · namu daishi henjō kongō", language: "japán" },
     script: "南無大師遍照金剛",
@@ -517,7 +517,7 @@ export const keletazsiai: Mantra[] = [
   },
   {
     slug: "ticang",
-    number: 62,
+    number: 64,
     name: "Namo Ti Cang Vang Pusza (Ksitigarbha neve)",
     original: { text: "南無地藏王菩薩 · námó dìzàng wáng púsà", language: "kínai" },
     script: "南無地藏王菩薩",
