@@ -1,7 +1,12 @@
 import { LEGAL, SITE } from "@/lib/site";
 import { CompassDivider, GildedCard, PageHeader } from "@/components/ornaments";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = { title: "Impresszum · Kardos Bálint" };
+export const metadata = pageMeta({
+  title: "Impresszum · Kardos Bálint",
+  description: "A weboldal üzemeltetőjének adatai: Kardos Bálint egyéni vállalkozó, elérhetőség, nyilvántartási szám, adószám és tárhelyszolgáltató.",
+  path: "/impresszum",
+});
 
 /** A jogi adatok forrása: LEGAL (src/lib/site.ts). */
 export default function ImprintPage() {

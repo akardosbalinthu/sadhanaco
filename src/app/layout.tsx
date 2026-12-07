@@ -9,10 +9,12 @@ import { themeInitScript } from "@/components/theme";
 import { resolvedSiteUrl } from "@/lib/site";
 import { COMMUNITY } from "@/lib/community";
 import { SITE } from "@/lib/site";
+import { jsonLd } from "@/lib/seo";
 
 const TITLE = "Kardos Bálint · Upāya Társaság";
+// Legfeljebb kb. 155 karakter, hogy a találati listában ne vágja le a kereső.
 const DESCRIPTION =
-  "Ősi légző- és meditációs gyakorlatok, az életmódorvoslás szemléletével. Havidíjas online közösség három szakasszal (jelenlét, tudatosság, szabadság), tréningekkel, integrációs programokkal és élő közös gyakorlással.";
+  "Légzőgyakorlatok és meditáció az életmódorvoslás szemléletével, online közösségben. Kardos Bálint jógaoktató (RYT-500) és életmód-tanácsadó.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(resolvedSiteUrl()),
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "hu_HU",
-    siteName: "Kardos Bálint",
+    siteName: "Kardos Bálint · Upāya Társaság",
     title: "Ősi jógikus gyakorlatok modern tudományos alapon · Upāya Társaság",
     description: DESCRIPTION,
   },
@@ -40,20 +42,56 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
 };
 
-// Strukturált adat a keresőknek; az ékezet nélküli alak az „upaya” keresésekhez.
-const ORGANIZATION_LD = {
+// Strukturált adat a keresőknek (2026. december 7.): webhely, szervezet és személy egy gráfban, egymásra hivatkozva.
+// Az ékezet nélküli alak az „upaya” keresésekhez. A végzettségek a szakértelem igazolásához (E-E-A-T) kellenek.
+const SITE_URL = resolvedSiteUrl().replace(/\/$/, "");
+const STRUCTURED_DATA = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: COMMUNITY.name,
-  alternateName: "Upaya Társaság",
-  url: resolvedSiteUrl(),
-  sameAs: [SITE.social.facebook, SITE.social.instagram],
-  founder: {
-    "@type": "Person",
-    name: "Kardos Bálint",
-    jobTitle: "Jógaoktató, életmódorvoslás-alapú életmód-tanácsadó",
-    sameAs: [SITE.social.instagramBalint],
-  },
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "Kardos Bálint · Upāya Társaság",
+      inLanguage: "hu-HU",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: COMMUNITY.name,
+      alternateName: "Upaya Társaság",
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/icons/upaya-icon-512.png`,
+      sameAs: [SITE.social.facebook, SITE.social.instagram, COMMUNITY.skoolUrl],
+      founder: { "@id": `${SITE_URL}/#balint` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#balint`,
+      name: "Kardos Bálint",
+      url: `${SITE_URL}/rolam`,
+      image: `${SITE_URL}/images/rolam/portre-feher-ing.webp`,
+      jobTitle: "Jógaoktató, életmódorvoslás-alapú életmód-tanácsadó",
+      knowsAbout: ["légzőgyakorlatok", "meditáció", "jóga", "életmódorvoslás", "stresszkezelés"],
+      hasCredential: [
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Jógaoktató (RYT-500)",
+          credentialCategory: "certificate",
+          recognizedBy: { "@type": "Organization", name: "Rudra YogPeeth Yoga Ashram, Rishikesh" },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Lifestyle Medicine Consultant (életmódorvoslás-alapú életmód-tanácsadó)",
+          credentialCategory: "certificate",
+          recognizedBy: { "@type": "Organization", name: "LifestylePro Academy" },
+        },
+      ],
+      sameAs: [SITE.social.instagramBalint],
+      worksFor: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -67,7 +105,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_LD).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(STRUCTURED_DATA) }}
         />
       </head>
       <body className="min-h-screen bg-paper text-ink antialiased">

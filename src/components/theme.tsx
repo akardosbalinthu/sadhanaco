@@ -1,18 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Clock, Moon, Sun } from "lucide-react";
+import { Moon, Sun, SunMoon } from "lucide-react";
 
 type Choice = "auto" | "light" | "dark";
 const KEY = "tarsasag-theme";
 
-/** Az oldal megjelenése előtt fut (a <head>-ben), hogy ne villanjon fel a rossz szín. */
-export const themeInitScript = `(function(){try{var c=localStorage.getItem("${KEY}");var h=new Date().getHours();var t=c==="light"||c==="dark"?c:(h>=20||h<7?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){var h2=new Date().getHours();document.documentElement.dataset.theme=(h2>=20||h2<7)?"dark":"light";}})();`;
+/**
+ * Az oldal megjelenése előtt fut (a <head>-ben), hogy ne villanjon fel a rossz szín.
+ * Automatikus módban a látogató eszközének beállítását követi (prefers-color-scheme), 2026. december 7. óta;
+ * korábban a napszak döntött, ami az esti látogatóknak a márka világos arculata helyett sötét oldalt mutatott.
+ */
+export const themeInitScript = `(function(){var d=document.documentElement;var m=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;try{var c=localStorage.getItem("${KEY}");d.dataset.theme=c==="light"||c==="dark"?c:(m?"dark":"light");}catch(e){d.dataset.theme=m?"dark":"light";}})();`;
+
+const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 function resolve(choice: Choice): "light" | "dark" {
   if (choice !== "auto") return choice;
-  const h = new Date().getHours();
-  return h >= 20 || h < 7 ? "dark" : "light";
+  return window.matchMedia?.(DARK_QUERY).matches ? "dark" : "light";
 }
 
 function read(): Choice {
@@ -26,7 +31,7 @@ function read(): Choice {
 
 const NEXT: Record<Choice, Choice> = { auto: "light", light: "dark", dark: "auto" };
 const LABEL: Record<Choice, string> = {
-  auto: "Automatikus (napszak szerint)",
+  auto: "Automatikus (az eszközöd beállítása szerint)",
   light: "Világos mód",
   dark: "Sötét mód",
 };
@@ -38,12 +43,14 @@ export function ThemeToggle() {
     setChoice(read());
   }, []);
 
-  // Automatikus módban percenként igazodunk a napszakhoz.
+  // Automatikus módban követjük, ha az eszköz beállítása közben megváltozik (például esti automatikus váltás).
   useEffect(() => {
     document.documentElement.dataset.theme = resolve(choice);
-    if (choice !== "auto") return;
-    const t = setInterval(() => (document.documentElement.dataset.theme = resolve("auto")), 60_000);
-    return () => clearInterval(t);
+    if (choice !== "auto" || !window.matchMedia) return;
+    const mq = window.matchMedia(DARK_QUERY);
+    const onChange = () => (document.documentElement.dataset.theme = resolve("auto"));
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, [choice]);
 
   function cycle() {
@@ -57,14 +64,14 @@ export function ThemeToggle() {
     setChoice(next);
   }
 
-  const Icon = choice === "auto" ? Clock : choice === "light" ? Sun : Moon;
+  const Icon = choice === "auto" ? SunMoon : choice === "light" ? Sun : Moon;
   return (
     <button
       type="button"
       onClick={cycle}
       title={`${LABEL[choice]}. Kattints a váltáshoz.`}
       aria-label={`Megjelenés: ${LABEL[choice]}. Kattints a váltáshoz.`}
-      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-line text-ink-soft transition-colors duration-300 hover:border-gold hover:text-gold-ink"
+      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-ink-soft transition-colors duration-300 hover:border-gold hover:text-gold-ink"
     >
       <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden />
     </button>

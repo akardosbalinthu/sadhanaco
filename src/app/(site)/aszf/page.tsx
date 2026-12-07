@@ -2,11 +2,13 @@ import Link from "next/link";
 import { LEGAL, SITE, formatHuf } from "@/lib/site";
 import { approxHuf, COMMUNITY, MEMBERSHIPS, UNLOCK } from "@/lib/community";
 import { LegalDoc, type LegalSection } from "@/components/legal-doc";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Általános Szerződési Feltételek · Kardos Bálint",
   description: "Az Upāya Társaság (havi vagy éves díjas online közösség) és a Nyílt Meditációs Estek szerződési feltételei.",
-};
+  path: "/aszf",
+});
 
 /**
  * Jogásszal átnézendő. A szolgáltató adatai: LEGAL (src/lib/site.ts); a tagsági szintek és árak: src/lib/community.ts.

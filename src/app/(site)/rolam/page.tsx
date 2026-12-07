@@ -6,12 +6,15 @@ import { buttonSecondary, CompassDivider, CrestMagusok, GildedCard, PageHeader, 
 import { Sprout, WindingPath } from "@/components/illustrations";
 import { SkoolCta } from "@/components/skool-cta";
 import { Portrait } from "@/components/portrait";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Rólam · Kardos Bálint",
+export const metadata = pageMeta({
+  title: "Kardos Bálint jógaoktató és életmód-tanácsadó · Rólam",
   description:
-    "A gyári műszakoktól az online marketingen és a nagykonyhán át Rishikeshig: így lettem jógaoktató és életmódorvoslás-alapú életmód-tanácsadó, és így született a módszerem.",
-};
+    "A gyári műszakoktól a nagykonyhán át Rishikeshig: így lettem jógaoktató (RYT-500) és életmódorvoslás-alapú életmód-tanácsadó, és így született a módszerem.",
+  path: "/rolam",
+  shareTitle: "A nevem Kardos Bálint · Az utam a légzéstől Rishikeshig",
+});
 
 type Photo = { src: string; alt: string; caption: string; width: number; height: number };
 type Station = {
@@ -39,8 +42,7 @@ const STATIONS: Station[] = [
     Art: CrestMagusok,
     paras: [
       "Édesanyám később újraházasodott, és tízéves koromtól másfél éven belül megszületett a húgom és az öcsém (édesapám ágáról pedig van még egy húgom). Ma már nem hibáztatok érte senkit, de a világ közepéből hirtelen a legidősebb testvér lettem: egészen más szerep, más felelősséggel és jóval kevesebb figyelemmel, törődéssel.",
-      "Ekkor fordultam a fantáziavilágok felé. Olvastam őket, és éltem is bennük. A fejemben minden főszereplőhöz volt valamilyen viszonyom; én is a világ része voltam.",
-      "A Harry Potterrel kezdődött, aztán jött a Warcraft, a Gyűrűk Ura és a Magus, és onnan egyenes út vezetett a világok mélyére. Kamaszként a World of Warcraft online szerepjátékban éreztem először, hogy lehetek nagy, különleges és erős. Szinte mindig mágussal játszottam.",
+      "Ekkor fordultam a fantáziavilágok felé: a Harry Potterrel kezdődött, aztán jött a Warcraft, a Gyűrűk Ura és a Magus. Kamaszként a World of Warcraft online szerepjátékban éreztem először, hogy lehetek nagy, különleges és erős. Szinte mindig mágussal játszottam.",
     ],
   },
   {
@@ -55,8 +57,8 @@ const STATIONS: Station[] = [
     when: "2010-től 2014-ig · 15 és 19 éves korom között",
     title: "Kukoricaföld, pénztár, éjszakai műszak",
     paras: [
-      "Tizenöt évesen kezdtem dolgozni: három nyáron át a dél-somogyi kukoricaföldeken címereztem, tizennyolc évesen pedig a szomszéd város hipermarketében ültem a pénztárnál.",
-      "Az érettségi évében, mivel angolból már leérettségiztem, csütörtökönként nem volt első órám. Ilyenkor szerdán reggel hatkor keltem, iskola után egy barátom családja megetetett, este hétkor buszra ültem Kaposvárra, végigdolgoztam egy éjszakai műszakot egy műanyaggyárban, és reggel a második órára visszaértem az iskolába. Csütörtök délután, nagyjából harmincöt óra ébrenlét után feküdtem le aludni.",
+      "Tizenöt évesen kezdtem dolgozni: három nyáron át a dél-somogyi kukoricaföldeken címereztem, tizennyolc évesen a szomszéd város hipermarketében ültem a pénztárnál.",
+      "Az érettségi évében szerdánként iskola után buszra ültem Kaposvárra, végigdolgoztam egy éjszakai műszakot egy műanyaggyárban, és reggel a második órára visszaértem az iskolába. Csütörtök délután, nagyjából harmincöt óra ébrenlét után feküdtem le aludni.",
     ],
   },
   {
@@ -97,13 +99,11 @@ const STATIONS: Station[] = [
     when: "2020-tól",
     title: "Vacsoraestek egy tetőteraszon, aztán a nagykonyha",
     paras: [
-      "Egy barátommal kibéreltünk egy elképesztően szép, háromszintes belvárosi penthouse-t, harminc négyzetméteres saját tetőterasszal. Itt kezdődtek a vacsoraestek, amelyekből később jótékonysági vacsorák lettek. Egy kórházban fekvő gyerekeket támogató adománygyűjtő kampány nagyköveteként ezeken a vacsorákon valamivel több mint félmillió forintot gyűjtöttem, amellyel a kampány második legtöbbet gyűjtő nagykövete lettem. A kampányt követő öt hónapban pedig további közel egymillió forintot gyűjtöttünk ugyanilyen vacsorákon. A csúcs egy 2021. márciusi jótékonysági fine dining gálavacsora volt: hét fogás, harmincöt vendég. Ez megnyugtatta a lelkemet, de tartós választ nem adott.",
+      "Egy barátommal kibéreltünk egy belvárosi penthouse-t, saját tetőterasszal. Itt kezdődtek a vacsoraestek, amelyekből később jótékonysági vacsorák lettek: egy kórházban fekvő gyerekeket támogató kampány nagyköveteként, majd az azt követő hónapokban összesen közel másfél millió forintot gyűjtöttünk velük. Ez megnyugtatta a lelkemet, de tartós választ nem adott.",
       "Ezután otthagytam a jól fizető marketingprojekteket, és elmentem szakácsnak. Kevesebb pénz, több és keményebb munka, alig szabadidő, mégis boldogabb voltam, mint addig bármikor. Végigjártam a konyhai ranglétrát a mosogatótól a konyhafőnökig. Néhány év után viszont azt éreztem: többre vagyok képes.",
     ],
     photos: [
-      { src: "/images/rolam/vacsoraest.webp", alt: "Két instant fotó egy jótékonysági vacsoraest vendégeiről, egy kanapén", caption: "Egy jótékonysági vacsoraest vendégeivel", width: 1400, height: 1050 },
       { src: "/images/rolam/jotekonysag.webp", alt: "Kardos Bálint az adománygyűjtő kampány nagyköveti oklevelével", caption: "Nagyköveti oklevél: a teljes kampány több mint 11,5 millió forintot gyűjtött a gyerekeknek", width: 1000, height: 1333 },
-      { src: "/images/rolam/konyha.webp", alt: "Kardos Bálint tálal egy jótékonysági gálavacsorán", caption: "2021 márciusa, jótékonysági fine dining gálavacsora: hét fogás, 35 vendég", width: 1000, height: 1333 },
       { src: "/images/rolam/konyhan-munka.webp", alt: "Kardos Bálint kötényben, munka közben egy étterem konyháján", caption: "Munka közben a konyhán, a Vivina’s-ban", width: 1400, height: 934 },
     ],
   },
@@ -111,7 +111,7 @@ const STATIONS: Station[] = [
     when: "2010-től 2026-ig",
     title: "Sok minden, és egyetlen dolog",
     paras: [
-      "Dolgoztam a kereskedelemben és telefonos értékesítőként, voltam értékesítéstámogató egy multinál, kis- és középvállalkozások marketing- és értékesítési vezetője, közösségszervező, jótékonysági vacsorák házigazdája, egy gyerekeket segítő alapítvány kuratóriumi elnöke, privát séf, sofőr, raktáros és podcaster, egyszer még szinkronszínésznek is jelentkeztem. Építettem vályogházat Marokkóban, és több országban vigyáztam macskákra, „hivatásszerűen”.",
+      "Voltam telefonos értékesítő, kis- és középvállalkozások marketing- és értékesítési vezetője, egy gyerekeket segítő alapítvány kuratóriumi elnöke, privát séf, sofőr és podcaster. Építettem vályogházat Marokkóban, és több országban vigyáztam macskákra, „hivatásszerűen”.",
       "Ha van tankönyvi példája annak, akit mindig elcsábít a következő izgalmas dolog, az én vagyok. Egyetlen kivétellel: három és fél éve minden áldott nap, kihagyás nélkül gyakorlok egy dogma- és vallásmentes önismereti technikát, az ECO-t. Ez az egyetlen, amely mellett valóban kitartottam.",
     ],
     note: {
@@ -206,12 +206,8 @@ export default function AboutPage() {
             és a modern életmódorvoslás szemléletét ötvözve.
           </p>
           <p>
-            A jóga ősi gyakorlatait az életmódorvoslással ötvözöm. A cél egyszerű: hogy a meditáció a párnán kívül,
-            a hétköznapokban is működjön. Abban, ahogy alszol, eszel, mozogsz, és ahogy a többiekhez fordulsz.
-          </p>
-          <p>
-            Évekig kerestem, hol a helyem. Szinte mindent kipróbáltam a gyári műszakoktól a szabadúszó online
-            marketingmenedzseri munkáig. Ez az oldal arról szól, hogyan jutottam el idáig.
+            A cél egyszerű: hogy a meditáció a párnán kívül, a hétköznapokban is működjön. Évekig kerestem, hol a helyem, és
+            szinte mindent kipróbáltam a gyári műszakoktól az online marketingig. Ez az oldal arról szól, hogyan jutottam el idáig.
           </p>
         </PageHeader>
         <Portrait priority className="max-w-[12rem] sm:max-w-[15rem]" sizes="(min-width: 640px) 240px, 192px" />
@@ -219,11 +215,8 @@ export default function AboutPage() {
 
       <CompassDivider className="my-16" />
 
-      <section data-reveal aria-labelledby="ut">
+      <section data-reveal>
         <SectionTitle eyebrow="Az utam" title="Állomások, amelyek ide vezettek" />
-        <h2 id="ut" className="sr-only">
-          Az utam
-        </h2>
         <ol className="relative mt-12 max-w-3xl border-l border-gold/35 pl-8 sm:pl-10">
           {STATIONS.map(({ when, title, paras, Art, photos, note }) => (
             <li key={title} data-reveal className="relative pb-14 last:pb-0">
@@ -277,6 +270,21 @@ export default function AboutPage() {
             </li>
           ))}
         </ol>
+
+        {/* Középső felhívás: aki a történet után már tudja, hogy kipróbálná, ne kelljen a lap aljáig görgetnie. */}
+        <div className="mt-14 max-w-3xl rounded-2xl bg-paper-deep/70 px-6 py-7 sm:px-8">
+          <p className="font-serif text-2xl leading-snug text-forest">Ha magadra ismertél, gyakoroljunk együtt.</p>
+          <p className="mt-2 leading-relaxed text-ink-soft">
+            Az Upāya Társaságban mindazt tanítom, ami nekem segített. 7 napig ingyen kipróbálhatod, vagy kezdheted az ingyenes,
+            e-mailes bevezetővel.
+          </p>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <SkoolCta label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} event="skool-csatlakozas-rolam-kozep" />
+            <Link href="/ingyenes" className={buttonSecondary} data-umami-event="bevezeto-rolam">
+              Kérem az ingyenes bevezetőt
+            </Link>
+          </div>
+        </div>
       </section>
 
       <CompassDivider className="my-20" />
@@ -322,12 +330,6 @@ export default function AboutPage() {
             fejünkben soha nincs csend.
           </p>
           <p>
-            Magyarországon a szív- és érrendszeri betegségek a leggyakoribb halálokok: a KSH adatai szerint 2024-ben
-            több mint 60 000 ember, az összes elhunyt csaknem fele halt meg a keringési rendszer valamelyik betegségében.
-            Ezeknek több kockázati tényezője van: a dohányzás, a magas vérnyomás, a mozgásszegény életmód és az
-            egészségtelen étkezés mellett a tartós stressz is.
-          </p>
-          <p>
             A jó hír az, hogy az idegrendszer alkalmazkodik, és tanul is. A megnyugvás képessége gyakorlással
             fejleszthető. Erre épül az Upāya Társaság, két irányból.
           </p>
@@ -356,13 +358,30 @@ export default function AboutPage() {
           Társaságot is.
         </p>
         <ol className="mt-10 grid gap-x-10 gap-y-4 md:grid-cols-2">
-          {LESSONS.map((l, i) => (
+          {LESSONS.slice(0, 6).map((l, i) => (
             <li key={l} className="flex gap-3 text-ink-soft">
               <span className="w-6 shrink-0 text-right font-serif text-gold-ink">{i + 1}.</span>
               <span>{l}</span>
             </li>
           ))}
         </ol>
+        {/* A többi tanulság lenyitható, hogy az oldal rövidebb maradjon. */}
+        <details className="group mt-6">
+          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-forest underline decoration-gold/50 underline-offset-4">
+            További {LESSONS.length - 6} tanulság
+            <span className="text-gold-ink transition-transform duration-500 group-open:rotate-45" aria-hidden>
+              +
+            </span>
+          </summary>
+          <ol start={7} className="mt-4 grid gap-x-10 gap-y-4 md:grid-cols-2">
+            {LESSONS.slice(6).map((l, i) => (
+              <li key={l} className="flex gap-3 text-ink-soft">
+                <span className="w-6 shrink-0 text-right font-serif text-gold-ink">{i + 7}.</span>
+                <span>{l}</span>
+              </li>
+            ))}
+          </ol>
+        </details>
       </section>
 
       <CompassDivider className="my-20" />
@@ -411,7 +430,6 @@ export default function AboutPage() {
         <ul className="mt-2 space-y-1">
           <li>WHO (2022): World mental health report: transforming mental health for all</li>
           <li>WHO (2019): Burn-out an „occupational phenomenon”: International Classification of Diseases (BNO-11)</li>
-          <li>KSH (2025): Halálozások halálokok szerint, 2024</li>
           <li>Cohen, S., Janicki-Deverts, D., Miller, G. E. (2007): Psychological Stress and Disease. JAMA, 298(14)</li>
           <li>American College of Lifestyle Medicine: az életmódorvoslás hat pillére</li>
         </ul>

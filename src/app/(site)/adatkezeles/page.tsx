@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { LEGAL, SITE } from "@/lib/site";
 import { LegalDoc, type LegalSection } from "@/components/legal-doc";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Adatkezelési tájékoztató · Kardos Bálint",
   description: "Milyen személyes adatokat kezelünk az Upāya Társaság és a Nyílt Estek kapcsán, miért, mennyi ideig, és milyen jogaid vannak.",
-};
+  path: "/adatkezeles",
+});
 
 /** Jogásszal átnézendő. Az adatkezelő adatai: LEGAL (src/lib/site.ts). */
 

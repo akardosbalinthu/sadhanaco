@@ -7,12 +7,16 @@ import { approxHuf, COMMUNITY, MEMBERSHIPS, STAGES } from "@/lib/community";
 import { SkoolCta } from "@/components/skool-cta";
 import { INTRO } from "@/lib/intro";
 import { formatHuf } from "@/lib/site";
+import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Upāya Társaság · Kardos Bálint",
+// A cím kulcsszóval indul (a márkanévre még nincs keresés), a leírás legfeljebb kb. 155 karakter.
+export const metadata = pageMeta({
+  title: "Légzőgyakorlatok és meditáció online közösségben · Upāya Társaság",
   description:
-    "Ősi légző- és meditációs gyakorlatok, az életmódorvoslás szemléletével. Havidíjas online közösség három szakasszal (jelenlét, tudatosság, szabadság), tréningekkel, integrációs programokkal és élő közös gyakorlással.",
-};
+    "Ősi légző- és meditációs gyakorlatok modern tudományos alapon, a túlterhelt hétköznapokra. Heti élő közös gyakorlás, 7 napig ingyen kipróbálható.",
+  path: "/",
+  shareTitle: "Ősi jógikus gyakorlatok modern tudományos alapon · Upāya Társaság",
+});
 
 // A fő ígéret (2026. november 28-án jóváhagyott szöveg).
 // Előny + az előny előnye: mit kapsz, és mit jelent ez az életedben.
@@ -22,7 +26,7 @@ const PROMISES = [
     deeper: "így a fontos pillanatokban is önmagad vagy, és nem a feszültség beszél helyetted.",
   },
   {
-    benefit: "kipihentebben ébredj, mint valaha",
+    benefit: "kipihentebben ébredj",
     deeper: "így a napot energiával kezded, nem túléléssel.",
   },
   {
@@ -38,8 +42,8 @@ const PROMISES = [
     deeper: "így olyan döntéseket hozol, amelyeket később sem bánsz meg.",
   },
   {
-    benefit: "fókuszáltabban és eredményesebben dolgozz",
-    deeper: "így előbb végzel, és marad időd és erőd arra, ami igazán fontos.",
+    benefit: "napközben is összeszedett maradj",
+    deeper: "így a figyelmed ott van, ahol éppen vagy, és estére is marad erőd arra, ami igazán fontos.",
   },
 ];
 
@@ -150,6 +154,7 @@ function usd(n: number): string {
 export default function HomePage() {
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
       {/* Nyitó rész: két oszlop, görgetés nélkül is látszik, miről szól az oldal, és lehet kattintani */}
       <section className="grid gap-8 pb-16 pt-6 sm:pt-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:pb-12 lg:pt-4">
         {/* Kisebb kijelzőn a gombok a leírás elé kerülnek, hogy görgetés nélkül is elérhetők legyenek. */}

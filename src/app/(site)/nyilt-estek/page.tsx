@@ -6,6 +6,7 @@ import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
 import { buttonPrimary, CompassDivider, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
 import { EveningLamp } from "@/components/illustrations";
 import { OpenEveningWaitlistForm } from "./waitlist-form";
+import { jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
 
 const FLOW = [
   { title: "Megérkezel", text: "Leülsz, és leteszed a napot. Nem kell bemutatkoznod, és semmit nem kell tudnod előre." },
@@ -25,11 +26,13 @@ const GOOD_TO_KNOW = [
   },
 ];
 
-export const metadata = {
-  title: "Nyílt Meditációs Estek · Kardos Bálint",
+export const metadata = pageMeta({
+  title: "Meditáció Budapesten: Nyílt Meditációs Estek · Kardos Bálint",
   description:
     "Havonta egy nyugodt este Budapesten, legfeljebb 15 fővel: vezetett légzés- és figyelemgyakorlás, előzetes tapasztalat nélkül. Meditáció kezdőknek is.",
-};
+  path: "/nyilt-estek",
+  shareTitle: "Nyílt Meditációs Estek Budapesten · Kardos Bálint",
+});
 export const dynamic = "force-dynamic"; // a szabad helyek mindig frissek legyenek
 
 export default async function OpenEveningsPage() {
@@ -38,6 +41,10 @@ export default async function OpenEveningsPage() {
 
   return (
     <main className="py-16">
+      {/* Az alkalmak strukturált adatként is (Event), hogy a Google eseménytalálatai között megjelenhessenek. */}
+      {(events ?? []).length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd((events ?? []).map(openEveningLd)) }} />
+      )}
       <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <PageHeader eyebrow="Havonta egyszer, Budapesten" title="Nyílt Meditációs Estek">
           <p className="font-serif text-xl text-ink">Egy este, amikor nem kell megfelelned semminek.</p>

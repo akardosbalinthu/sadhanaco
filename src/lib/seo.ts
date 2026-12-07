@@ -1,0 +1,122 @@
+import type { Metadata } from "next";
+import { resolvedSiteUrl } from "@/lib/site";
+
+/**
+ * Oldalankénti keresőoptimalizálási adatok (2026. december 7.): cím, leírás, canonical és megosztási adatok.
+ * Az oldalszintű openGraph a gyökérét teljesen felülírja, ezért a közös mezőket (siteName, locale, type) itt adjuk meg.
+ * A megosztási képet kifejezetten megadjuk: az oldalszintű openGraph mellől a gyökér fájlalapú képe (opengraph-image.png) kiesne.
+ */
+const SHARE_IMAGE = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Ősi jógikus gyakorlatok modern tudományos alapon. Az Upāya Társaság havidíjas online közösség Kardos Bálinttal.",
+};
+
+export function pageMeta({
+  title,
+  description,
+  path,
+  shareTitle,
+  shareDescription,
+  noindex = false,
+}: {
+  title: string;
+  description: string;
+  /** Az oldal útvonala, például "/rolam". */
+  path: string;
+  /** Megosztáskor (Facebook, Messenger) megjelenő cím, ha eltér a böngészőcímtől. */
+  shareTitle?: string;
+  shareDescription?: string;
+  noindex?: boolean;
+}): Metadata {
+  const url = absoluteUrl(path);
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      locale: "hu_HU",
+      siteName: "Kardos Bálint · Upāya Társaság",
+      url,
+      title: shareTitle ?? title,
+      description: shareDescription ?? description,
+      images: [SHARE_IMAGE],
+    },
+    twitter: { card: "summary_large_image", title: shareTitle ?? title, description: shareDescription ?? description, images: [SHARE_IMAGE.url] },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+  };
+}
+
+/** Teljes cím az élő webhelyen (canonical, strukturált adat). */
+export function absoluteUrl(path: string): string {
+  const base = resolvedSiteUrl().replace(/\/$/, "");
+  return path === "/" ? `${base}/` : `${base}${path}`;
+}
+
+/** JSON-LD biztonságos beágyazása (a „<” jel kódolva, hogy ne zárhassa le a script elemet). */
+export function jsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+type OpenEvening = {
+  id: string;
+  title: string;
+  description: string | null;
+  starts_at: string;
+  ends_at: string | null;
+  is_online: boolean;
+  location: string | null;
+  donation_based: boolean;
+  price_external_huf: number | null;
+  registration_open: boolean;
+  seats_left: number | null;
+};
+
+/**
+ * Egy Nyílt Est strukturált adatként (Event), hogy a Google eseménytalálatai között is megjelenhessen.
+ * A helyszín szövegként érkezik (például „Udgama ECO Központ, Budapest”), ezért név és cím is ez lesz.
+ */
+export function openEveningLd(e: OpenEvening) {
+  const url = absoluteUrl(`/nyilt-estek/${e.id}`);
+  const free = e.donation_based || e.price_external_huf === 0;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: e.title,
+    description:
+      e.description?.slice(0, 500) ||
+      "Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül. Meditáció kezdőknek is.",
+    startDate: e.starts_at,
+    ...(e.ends_at ? { endDate: e.ends_at } : {}),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: e.is_online ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
+    location: e.is_online
+      ? { "@type": "VirtualLocation", url }
+      : { "@type": "Place", name: e.location ?? "Budapest", address: { "@type": "PostalAddress", streetAddress: e.location ?? "", addressLocality: "Budapest", addressCountry: "HU" } },
+    image: [absoluteUrl("/opengraph-image.png")],
+    url,
+    inLanguage: "hu-HU",
+    isAccessibleForFree: free,
+    organizer: { "@type": "Person", name: "Kardos Bálint", url: absoluteUrl("/rolam") },
+    performer: { "@type": "Person", name: "Kardos Bálint" },
+    offers: {
+      "@type": "Offer",
+      url,
+      price: free ? 0 : (e.price_external_huf ?? 0),
+      priceCurrency: "HUF",
+      availability:
+        e.registration_open && (e.seats_left === null || e.seats_left > 0) ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
+    },
+  };
+}
+
+/** Gyakori kérdések strukturált adatként (FAQPage). */
+export function faqLd(items: readonly { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
+}

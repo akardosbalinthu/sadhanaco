@@ -1,18 +1,42 @@
 import type { MetadataRoute } from "next";
 import { resolvedSiteUrl } from "@/lib/site";
+import { createPublicClient } from "@/lib/supabase/public";
 
-/** A nyilvános, keresőben megjelenő oldalak. */
-const PAGES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
-  { path: "/", priority: 1, changeFrequency: "weekly" },
-  { path: "/rolam", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/nyilt-estek", priority: 0.8, changeFrequency: "weekly" },
-  { path: "/ingyenes", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/aszf", priority: 0.2, changeFrequency: "yearly" },
-  { path: "/adatkezeles", priority: 0.2, changeFrequency: "yearly" },
-  { path: "/impresszum", priority: 0.2, changeFrequency: "yearly" },
+/** A nyilvános, keresőben megjelenő oldalak. A lastModified az oldal utolsó lényeges tartalmi változása. */
+const PAGES: {
+  path: string;
+  priority: number;
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  lastModified: string;
+}[] = [
+  { path: "/", priority: 1, changeFrequency: "weekly", lastModified: "2026-12-07" },
+  { path: "/ingyenes", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-07" },
+  { path: "/nyilt-estek", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-12-07" },
+  { path: "/rolam", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
+  { path: "/aszf", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-04" },
+  { path: "/adatkezeles", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-07" },
+  { path: "/impresszum", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-11-25" },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Óránként frissül, hogy az új Nyílt Estek is bekerüljenek.
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = resolvedSiteUrl().replace(/\/$/, "");
-  return PAGES.map((p) => ({ url: `${base}${p.path === "/" ? "" : p.path}`, changeFrequency: p.changeFrequency, priority: p.priority }));
+  const pages: MetadataRoute.Sitemap = PAGES.map((p) => ({
+    url: p.path === "/" ? `${base}/` : `${base}${p.path}`,
+    lastModified: p.lastModified,
+    changeFrequency: p.changeFrequency,
+    priority: p.priority,
+  }));
+
+  // A meghirdetett Nyílt Estek saját oldalai (Event strukturált adattal). Hiba esetén a lista nélkül is működik.
+  let events: MetadataRoute.Sitemap = [];
+  try {
+    const { data } = await createPublicClient().rpc("public_open_evenings");
+    events = (data ?? []).map((e) => ({ url: `${base}/nyilt-estek/${e.id}`, changeFrequency: "weekly" as const, priority: 0.6 }));
+  } catch {
+    events = [];
+  }
+  return [...pages, ...events];
 }

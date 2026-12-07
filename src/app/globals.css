@@ -37,8 +37,8 @@
 }
 
 /*
- * Sötét mód: ugyanazok a tokenek, sötét értékekkel. Alapból a látogató helyi ideje dönt
- * (20:00–6:59 sötét), a fejléc kapcsolójával felülírható (src/components/theme.tsx).
+ * Sötét mód: ugyanazok a tokenek, sötét értékekkel. Alapból a látogató eszközének beállítása dönt
+ * (prefers-color-scheme), a fejléc kapcsolójával felülírható (src/components/theme.tsx).
  */
 :root[data-theme="dark"] {
   --color-paper: #121815;
@@ -165,4 +165,12 @@ p, li {
   transform: translate(-50%, -50%);
   z-index: 10;
   padding: 0.75rem 1.5rem;
+}
+
+/* A lábléc linkjei telefonon is kényelmesen elérhetők (legalább 44 px magas érintési felület). */
+.footer-links a,
+.footer-links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
