@@ -1,5 +1,5 @@
 import type { BreathPhaseKind, RhythmStep } from "@/types/breathwork";
-import { describeSteps, formatSeconds } from "@/data/breathwork";
+import { describeSteps, formatSeconds } from "@/data/breathwork/format";
 import { PHASES } from "@/data/breathwork/taxonomy";
 
 /** A fázisok színe: belégzés teli moha, bent tartás arany, kilégzés halvány moha, kint tartás csak körvonal. */
@@ -41,7 +41,7 @@ export function RhythmBar({ steps, size = "sm", ratio }: { steps: RhythmStep[]; 
       ) : (
         <p className="mt-1.5 text-xs leading-snug text-ink-soft">
           {ratio && <span className="font-medium text-forest">{ratio} · </span>}
-          {steps.map((s) => `${s.label ?? PHASES[s.kind].short} ${String(s.seconds).replace(".", ",")}`).join(" | ")} mp
+          {steps.map((s) => `${PHASES[s.kind].short} ${String(s.seconds).replace(".", ",")}`).join(" | ")} mp
         </p>
       )}
     </div>
