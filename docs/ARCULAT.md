@@ -116,7 +116,7 @@ Gyógyulási vagy terápiás ígéretet nem teszünk.
 
 **Nyílt Meditációs Estek** (szó szerint):
 Havonta egy este Budapesten, legfeljebb 15 emberrel. Közös gyakorlás és személyes jelenlét, telefon és képernyő nélkül.
-- 2026. november 27-től minden Nyílt Est adomány alapú: a részvétel díjmentes, a helyszínen belátás szerint támogatható.
+- 2027. januártól (döntés: 2026. december 7.) a részvétel fizetős: egyszeri 3 470 Ft / fő, a jelentkezéskor Stripe-on fizetve; egy fizetéssel legfeljebb két jegy; nincs visszatérítés, de a jegy átadható; ha Bálint mondja le az estet, a teljes díj visszajár. A 2026. november 27-i „adomány alapú” szabály ezzel megszűnt.
 
 **Egy Kedves Üzenet** (szó szerint):
 Írj kedves üzenetet valakinek, és én meglepetés-telefonhívásban adom át. Egy hívás, amely emlékeztet: valaki gondol rád.

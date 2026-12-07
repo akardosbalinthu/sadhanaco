@@ -1,10 +1,12 @@
 "use server";
 
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { z } from "zod";
-import { OPEN_EVENING_FORM, openEveningFormResponseUrl } from "@/lib/open-evening-form";
-import { createPublicClient } from "@/lib/supabase/public";
-import { sendEmail } from "@/lib/email";
-import { formatEventDate, formatTime, SITE } from "@/lib/site";
+import { OPEN_EVENING_FORM } from "@/lib/open-evening-form";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { getStripe } from "@/lib/stripe";
+import { resolvedSiteUrl, SITE } from "@/lib/site";
 
 export type OpenEveningState = { status: "idle" } | { status: "error"; message: string } | { status: "done"; message: string };
 
@@ -13,26 +15,48 @@ const schema = z
     eventId: z.string().uuid(),
     fullName: z.string().trim().min(2).max(120),
     email: z.string().trim().toLowerCase().email(),
-    phone: z.string().trim().max(40).optional(),
+    phone: z.string().trim().max(30).regex(/^\+?[0-9 ()/-]{6,30}$/).optional(),
     headcount: z.enum(OPEN_EVENING_FORM.headcountOptions),
     companion: z.string().trim().max(120).optional(),
-    health: z.string().trim().min(2).max(2000),
+    health: z.string().trim().min(2).max(1000),
     confirm: z.literal("on"),
     privacy: z.literal("on"),
+    terms: z.literal("on"),
   })
   .refine((d) => d.headcount === "1 fő" || (d.companion ?? "").length >= 2, { path: ["companion"] });
 
 const MESSAGES: Record<string, string> = {
   fullName: "Kérlek, add meg a teljes neved.",
   email: "Kérlek, adj meg egy érvényes e-mail-címet.",
+  phone: "Kérlek, adj meg egy érvényes telefonszámot, vagy hagyd üresen a mezőt.",
   headcount: "Kérlek, válaszd ki, hány főre regisztrálsz.",
   companion: "Ha 2 főre regisztrálsz, kérlek, add meg a kísérőd nevét.",
   health: "Kérlek, válaszolj az egészségi állapotra vonatkozó kérdésre (ha nincs mit jelezned, írd be: Nincs).",
   confirm: "Kérlek, erősítsd meg a részvételi szándékodat.",
   privacy: "Kérlek, fogadd el az adatkezelési tájékoztatót, és járulj hozzá az egészségi adatod kezeléséhez.",
+  terms: "Kérlek, fogadd el az ÁSZF-et és a részvételi feltételeket.",
 };
 
-/** A jelentkezés a Google-űrlapba megy (formResponse); a weboldal adatbázisa nem tárolja. */
+const HINTS: Record<string, string> = {
+  EVENT_FULL: "Erre az alkalomra minden hely betelt.",
+  ONE_SEAT_LEFT: "Erre az alkalomra már csak egy hely maradt. Ha egyedül jönnél, válaszd az 1 főt.",
+  ALREADY_REGISTERED: "Ezzel az e-mail-címmel már van fizetett jelentkezés erre az alkalomra.",
+  REGISTRATION_NOT_OPEN: "A jelentkezés még nem nyílt meg.",
+  REGISTRATION_CLOSED: "A jelentkezés erre az alkalomra lezárult.",
+  NOT_PUBLIC_EVENT: "Erre az alkalomra online nem lehet jelentkezni.",
+  EVENT_NOT_FOUND: "Ez az alkalom nem érhető el.",
+  INVALID_GUEST: MESSAGES.fullName,
+  INVALID_PHONE: MESSAGES.phone,
+  COMPANION_REQUIRED: MESSAGES.companion,
+  NOTE_REQUIRED: MESSAGES.health,
+  CONSENT_REQUIRED: MESSAGES.privacy,
+};
+
+/**
+ * Nyílt Est jelentkezés (2026. januártól fizetős): hely tartása az adatbázisban
+ * (reserve_open_evening, 1 vagy 2 hely) → a feltételek elfogadásának rögzítése → Stripe Checkout.
+ * Bálint Google-űrlapjába a jelentkezés csak a sikeres fizetés után kerül (Stripe webhook).
+ */
 export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): Promise<OpenEveningState> {
   if (typeof fd.get("website") === "string" && (fd.get("website") as string).length > 0) {
     return { status: "done", message: "Köszönöm!" };
@@ -51,56 +75,86 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
     health: str("health"),
     confirm: str("confirm"),
     privacy: str("privacy"),
+    terms: str("terms"),
   });
   if (!parsed.success) {
     const k = String(parsed.error.issues[0]?.path?.[0] ?? "");
     return { status: "error", message: MESSAGES[k] ?? "Kérlek, ellenőrizd a megadott adatokat." };
   }
   const d = parsed.data;
+  const seats = d.headcount === "2 fő" ? 2 : 1;
+  const admin = createAdminClient();
+  const failed = `Most nem sikerült elindítani a fizetést. Kérlek, próbáld újra, vagy írj nekem: ${SITE.email}`;
 
-  const { data: events } = await createPublicClient().rpc("public_open_evenings");
-  const ev = (events ?? []).find((e) => e.id === d.eventId);
-  if (!ev || !ev.registration_open) {
-    return { status: "error", message: "Erre az alkalomra most nem lehet jelentkezni." };
+  const { data: reg, error } = await admin.rpc("reserve_open_evening", {
+    p_event_id: d.eventId,
+    p_name: d.fullName,
+    p_email: d.email,
+    p_seats: seats,
+    p_companion: seats === 2 ? (d.companion ?? "") : "",
+    p_phone: d.phone ?? "",
+    p_health: d.health,
+    p_consent: true,
+  });
+  if (error || !reg) {
+    return { status: "error", message: HINTS[error?.hint ?? ""] ?? failed };
   }
 
-  const E = OPEN_EVENING_FORM.entries;
-  const body = new URLSearchParams();
-  body.set(E.fullName, d.fullName);
-  body.set(E.email, d.email);
-  if (d.phone) body.set(E.phone, d.phone);
-  body.set(E.headcount, d.headcount);
-  if (d.companion && d.headcount === "2 fő") body.set(E.companion, d.companion);
-  body.set(E.health, d.health);
-  body.set(E.confirm, OPEN_EVENING_FORM.confirmText);
+  const { data: ev } = await admin.from("events").select("title, price_external_huf").eq("id", d.eventId).single();
+  const unit = ev?.price_external_huf ?? 0;
 
+  let url: string | null = null;
   try {
-    const res = await fetch(openEveningFormResponseUrl(), {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: body.toString(),
-      redirect: "follow",
-      cache: "no-store",
+    const h = await headers();
+    const { data: settings } = await admin.from("app_settings").select("terms_version").single();
+    const { data: product } = await admin.from("price_catalog").select("stripe_product_id").eq("code", "nyilt_est_kulsos").maybeSingle();
+    const base = resolvedSiteUrl().replace(/\/$/, "");
+    const session = await getStripe().checkout.sessions.create({
+      mode: "payment",
+      locale: "hu",
+      line_items: [
+        {
+          quantity: seats,
+          price_data: {
+            currency: "huf",
+            unit_amount: unit * 100,
+            ...(product?.stripe_product_id
+              ? { product: product.stripe_product_id }
+              : { product_data: { name: `Nyílt Meditációs Est: ${ev?.title ?? ""}` } }),
+          },
+        },
+      ],
+      customer_email: d.email,
+      billing_address_collection: "required",
+      tax_id_collection: { enabled: false },
+      // A Stripe minimum 30 perc; a helyet az adatbázis ennél tovább tartja (payment_hold_minutes).
+      expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
+      metadata: { kind: "open_evening_guest", registration_id: reg.id, event_id: d.eventId, seats: String(seats) },
+      payment_intent_data: { metadata: { kind: "open_evening_guest", registration_id: reg.id } },
+      success_url: `${base}/nyilt-estek/${d.eventId}?fizetes=sikeres`,
+      cancel_url: `${base}/nyilt-estek/${d.eventId}?fizetes=megszakitva`,
     });
-    if (!res.ok) {
-      return { status: "error", message: `Most nem sikerült elküldeni a jelentkezést. Kérlek, próbáld újra, vagy írj nekem: ${SITE.email}` };
-    }
-  } catch {
-    return { status: "error", message: `Most nem sikerült elküldeni a jelentkezést. Kérlek, próbáld újra, vagy írj nekem: ${SITE.email}` };
+    await admin.from("purchase_consents").insert({
+      email: d.email,
+      consent_kind: "date_bound_event_no_withdrawal",
+      product_code: "nyilt_est_kulsos",
+      terms_version: settings?.terms_version ?? "ismeretlen",
+      stripe_checkout_session_id: session.id,
+      ip_address: h.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
+      user_agent: h.get("user-agent"),
+    });
+    url = session.url;
+  } catch (e) {
+    console.error("Nyílt Est fizetés indítása nem sikerült", e);
   }
-
-  const first = d.fullName.split(/\s+/).slice(-1)[0];
-  const when = `${formatEventDate(ev.starts_at)}, ${formatTime(ev.starts_at)}${ev.ends_at ? ` és ${formatTime(ev.ends_at)} között` : ""}`;
-  // A visszaigazolás nem feltétele a jelentkezésnek: ha nem megy ki, a jelentkezés attól még az űrlapban van.
-  await sendEmail(d.email, `Visszaigazolás: ${ev.title}`, [
-    `Kedves ${first}!`,
-    `Köszönöm a jelentkezésed${d.headcount === "2 fő" ? " (2 fő)" : ""}. Szeretettel várlak: ${ev.title}, ${when}${ev.is_online ? " (online)" : ev.location ? `, ${ev.location}` : ""}.`,
-    "Az est adomány alapú: a részvétel díjmentes, a helyszínen belátásod szerint támogathatod.",
-    "Ha mégsem tudsz eljönni, kérlek, válaszolj erre a levélre minél hamarabb, hogy a helyedet másnak adhassam.",
-  ]);
-
-  return {
-    status: "done",
-    message: "Köszönöm, megkaptam a jelentkezésedet. A visszaigazolást e-mailben is elküldtem. Szeretettel várlak!",
-  };
+  if (!url) {
+    // A tartott hely felszabadítása, hogy ne foglalja feleslegesen a létszámot.
+    await admin
+      .from("event_registrations")
+      .update({ status: "cancelled", cancelled_at: new Date().toISOString(), hold_expires_at: null })
+      .eq("id", reg.id)
+      .eq("status", "pending_payment");
+    return { status: "error", message: failed };
+  }
+  redirect(url);
 }

@@ -5,7 +5,8 @@ import { z } from "zod";
 import { back, budapestLocalToIso, EVENT_KIND_LABEL, requireAdmin } from "@/lib/admin";
 import { sendEmail } from "@/lib/email";
 import { announceOpenEveningToWaitlist, announceToMembers } from "@/lib/announce";
-import { resolvedSiteUrl, resolvedTarsasagUrl, tp } from "@/lib/site";
+import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
+import { formatHuf, resolvedSiteUrl, resolvedTarsasagUrl, tp } from "@/lib/site";
 
 const uuid = z.string().uuid();
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
@@ -252,7 +253,7 @@ const EVENT_DEFAULTS: Record<
   (typeof EVENT_KINDS)[number],
   { tarsasagi: number; belso: number; external: number | null; membersOnly: boolean; retreat: boolean; allowed: ("tarsasagi" | "belso_kor")[] }
 > = {
-  nyilt_est: { tarsasagi: 3200, belso: 0, external: 4940, membersOnly: false, retreat: false, allowed: ["tarsasagi", "belso_kor"] },
+  nyilt_est: { tarsasagi: OPEN_EVENING_PRICE_HUF, belso: OPEN_EVENING_PRICE_HUF, external: OPEN_EVENING_PRICE_HUF, membersOnly: false, retreat: false, allowed: ["tarsasagi", "belso_kor"] },
   gyakorlonap: { tarsasagi: 6460, belso: 0, external: null, membersOnly: true, retreat: false, allowed: ["tarsasagi", "belso_kor"] },
   elvonulas: { tarsasagi: 0, belso: 0, external: null, membersOnly: true, retreat: true, allowed: ["tarsasagi", "belso_kor"] },
   online_meditacio: { tarsasagi: 0, belso: 0, external: null, membersOnly: true, retreat: false, allowed: ["tarsasagi", "belso_kor"] },
@@ -329,7 +330,7 @@ async function setEventState(formData: FormData, op: "publish" | "unpublish" | "
 
 /** Új esemény → értesítő levél a tagoknak (eseményenként egyszer). */
 async function announceEvent(supabase: Admin, id: string) {
-  const { data: e } = await supabase.from("events").select("title, kind, starts_at, is_online, location, description").eq("id", id).single();
+  const { data: e } = await supabase.from("events").select("title, kind, starts_at, is_online, location, description, price_external_huf, donation_based").eq("id", id).single();
   if (!e) return;
   const label = EVENT_KIND_LABEL[e.kind];
   const where = e.is_online ? "online, élőben" : e.location ?? "a helyszínt hamarosan megírom";
@@ -352,6 +353,9 @@ async function announceEvent(supabase: Admin, id: string) {
       paragraphs: [
         "Kiírtam a következő Nyílt Meditációs Estet, és ahogy kérted, szólok.",
         `Időpont: ${whenFmt.format(new Date(e.starts_at))}. Helyszín: ${where}.`,
+        ...(e.price_external_huf && !e.donation_based
+          ? [`Részvételi díj: ${formatHuf(e.price_external_huf)} / fő, a jelentkezéskor bankkártyával fizetve.`]
+          : []),
         "A helyek száma korlátozott, ezért ha szeretnél jönni, érdemes most lefoglalni.",
         "Bálint",
       ],

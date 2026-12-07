@@ -303,14 +303,14 @@ isOneToOne: true
                   ]
                 },"event_registrations": {
                   Row: {
-                    "attended_at": string | null,"cancelled_at": string | null,"created_at": string,"details_purged_at": string | null,"event_id": string,"guest_email": string | null,"guest_name": string | null,"health_consent_at": string | null,"hold_expires_at": string | null,"id": string,"is_member_seat": boolean,"phone": string | null,"price_huf": number,"safety_note": string | null,"status": Database["public"]['Enums']["registration_status"],"tier_at_booking": Database["public"]['Enums']["membership_tier"] | null,"user_id": string | null
+                    "attended_at": string | null,"cancelled_at": string | null,"companion_name": string | null,"confirmation_sent_at": string | null,"created_at": string,"details_purged_at": string | null,"event_id": string,"form_forwarded_at": string | null,"guest_email": string | null,"guest_name": string | null,"health_consent_at": string | null,"hold_expires_at": string | null,"id": string,"is_member_seat": boolean,"phone": string | null,"price_huf": number,"safety_note": string | null,"seats": number,"status": Database["public"]['Enums']["registration_status"],"tier_at_booking": Database["public"]['Enums']["membership_tier"] | null,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "attended_at"?: string | null,"cancelled_at"?: string | null,"created_at"?: string,"details_purged_at"?: string | null,"event_id": string,"guest_email"?: string | null,"guest_name"?: string | null,"health_consent_at"?: string | null,"hold_expires_at"?: string | null,"id"?: string,"is_member_seat": boolean,"phone"?: string | null,"price_huf"?: number,"safety_note"?: string | null,"status": Database["public"]['Enums']["registration_status"],"tier_at_booking"?: Database["public"]['Enums']["membership_tier"] | null,"user_id"?: string | null
+                    "attended_at"?: string | null,"cancelled_at"?: string | null,"companion_name"?: string | null,"confirmation_sent_at"?: string | null,"created_at"?: string,"details_purged_at"?: string | null,"event_id": string,"form_forwarded_at"?: string | null,"guest_email"?: string | null,"guest_name"?: string | null,"health_consent_at"?: string | null,"hold_expires_at"?: string | null,"id"?: string,"is_member_seat": boolean,"phone"?: string | null,"price_huf"?: number,"safety_note"?: string | null,"seats"?: number,"status": Database["public"]['Enums']["registration_status"],"tier_at_booking"?: Database["public"]['Enums']["membership_tier"] | null,"user_id"?: string | null
                   }
                   Update: {
-                    "attended_at"?: string | null,"cancelled_at"?: string | null,"created_at"?: string,"details_purged_at"?: string | null,"event_id"?: string,"guest_email"?: string | null,"guest_name"?: string | null,"health_consent_at"?: string | null,"hold_expires_at"?: string | null,"id"?: string,"is_member_seat"?: boolean,"phone"?: string | null,"price_huf"?: number,"safety_note"?: string | null,"status"?: Database["public"]['Enums']["registration_status"],"tier_at_booking"?: Database["public"]['Enums']["membership_tier"] | null,"user_id"?: string | null
+                    "attended_at"?: string | null,"cancelled_at"?: string | null,"companion_name"?: string | null,"confirmation_sent_at"?: string | null,"created_at"?: string,"details_purged_at"?: string | null,"event_id"?: string,"form_forwarded_at"?: string | null,"guest_email"?: string | null,"guest_name"?: string | null,"health_consent_at"?: string | null,"hold_expires_at"?: string | null,"id"?: string,"is_member_seat"?: boolean,"phone"?: string | null,"price_huf"?: number,"safety_note"?: string | null,"seats"?: number,"status"?: Database["public"]['Enums']["registration_status"],"tier_at_booking"?: Database["public"]['Enums']["membership_tier"] | null,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -1593,9 +1593,12 @@ isOneToOne: false
 { Args: { "p_event_id": string,"p_guest_email": string,"p_guest_name": string }; Returns: {
               "attended_at": string | null,
 "cancelled_at": string | null,
+"companion_name": string | null,
+"confirmation_sent_at": string | null,
 "created_at": string,
 "details_purged_at": string | null,
 "event_id": string,
+"form_forwarded_at": string | null,
 "guest_email": string | null,
 "guest_name": string | null,
 "health_consent_at": string | null,
@@ -1605,6 +1608,37 @@ isOneToOne: false
 "phone": string | null,
 "price_huf": number,
 "safety_note": string | null,
+"seats": number,
+"status": Database["public"]['Enums']["registration_status"],
+"tier_at_booking": Database["public"]['Enums']["membership_tier"] | null,
+"user_id": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "event_registrations"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"reserve_open_evening":
+{ Args: { "p_companion": string,"p_consent": boolean,"p_email": string,"p_event_id": string,"p_health": string,"p_name": string,"p_phone": string,"p_seats": number }; Returns: {
+              "attended_at": string | null,
+"cancelled_at": string | null,
+"companion_name": string | null,
+"confirmation_sent_at": string | null,
+"created_at": string,
+"details_purged_at": string | null,
+"event_id": string,
+"form_forwarded_at": string | null,
+"guest_email": string | null,
+"guest_name": string | null,
+"health_consent_at": string | null,
+"hold_expires_at": string | null,
+"id": string,
+"is_member_seat": boolean,
+"phone": string | null,
+"price_huf": number,
+"safety_note": string | null,
+"seats": number,
 "status": Database["public"]['Enums']["registration_status"],
 "tier_at_booking": Database["public"]['Enums']["membership_tier"] | null,
 "user_id": string | null

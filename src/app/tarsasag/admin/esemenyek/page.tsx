@@ -28,6 +28,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
   const registrations = regs.data ?? [];
   const people = await profilesById(supabase, registrations.map((r) => r.user_id));
   const confirmed = registrations.filter((r) => r.status === "confirmed");
+  const confirmedSeats = confirmed.reduce((n, r) => n + (r.seats ?? 1), 0);
 
   return (
     <div className="space-y-14">
@@ -42,7 +43,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
                 <h2 className="mt-2 font-serif text-2xl text-forest">{e.title}</h2>
                 <p className="mt-2 text-sm text-ink-soft">
                   {fmtDateTime(e.starts_at)} · {e.is_online ? "online" : e.location ?? "helyszín nincs megadva"} · létszám:{" "}
-                  {confirmed.length}/{e.capacity ?? "korlátlan"}
+                  {confirmedSeats}/{e.capacity ?? "korlátlan"}
                 </p>
                 <p className="mt-1 text-sm text-ink-soft">
                   {e.kind === "tura"
@@ -136,6 +137,8 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
                       <span className="text-xs text-ink-soft">
                         {p ? (r.is_member_seat ? "tag" : "tag (külsős helyen)") : "külsős"} · {REG_STATUS[r.status]}
                         {r.price_huf > 0 && ` · ${huf(r.price_huf)}`}
+                        {r.seats === 2 && ` · 2 jegy${r.companion_name ? ` (kísérő: ${r.companion_name})` : ""}`}
+                        {r.form_forwarded_at && " · Google-űrlapba továbbítva"}
                       </span>
                       {(r.phone || r.safety_note) && (
                         <span className="basis-full text-xs text-ink-soft">
@@ -189,7 +192,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
       <section>
         <H2>Új esemény</H2>
         <p className="mt-2 max-w-2xl text-sm text-ink-soft">
-          Az üresen hagyott árakat a típus alapértéke tölti ki: Nyílt Est 3 200 / 0 / külsős 4 940 Ft, Gyakorlónap 6 460 / 0
+          Az üresen hagyott árakat a típus alapértéke tölti ki: Nyílt Est 3 470 Ft / fő (online, Stripe-on fizetve), Gyakorlónap 6 460 / 0
           Ft, a többi díjmentes. Szabadság Elvonulásnál A Társaság Tagjainak add meg az önköltséges árat (A Belső Kör Tagjainak díjmentes). A túra mindig díjmentes és csak tagoknak (meghívott vendégekkel). Az időpontok Budapest-idő
           szerint értendők.
         </p>
@@ -253,7 +256,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
               <input type="datetime-local" name="registration_closes_at" className={`${smallInput} mt-1 w-full`} />
             </label>
             <label className="flex items-start gap-2 text-sm sm:col-span-6">
-              <input type="checkbox" name="donation_based" defaultChecked className="mt-1 accent-[var(--color-gold)]" />
+              <input type="checkbox" name="donation_based" className="mt-1 accent-[var(--color-gold)]" />
               <span>
                 Adomány alapú – a részvétel díjmentes, a résztvevők a helyszínen, belátásuk szerint támogathatják (az árak
                 ilyenkor 0 Ft-ra állnak; túránál nem értelmezett)

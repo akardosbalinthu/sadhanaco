@@ -38,6 +38,7 @@ const deps: WebhookDeps = {
   setSubscriptionEnd: async (id, n) => void calls.subEnd.push([id, n]),
   sendProgramWelcome: async (e) => void calls.programWelcome.push(e),
   sendProgramPaymentFailed: async (e) => void calls.programFailed.push(e),
+  finalizeOpenEvening: async () => {},
 };
 
 let seq = 0;
@@ -129,18 +130,18 @@ test("Nyílt Est külsős fizetése: a foglalás megerősítve, tétel rögzítv
   const { data: event } = await admin
     .from("events")
     .insert({ kind: "nyilt_est", title: "Teszt est " + run, starts_at: new Date(Date.now() + 9 * 86400e3).toISOString(),
-              capacity: 10, members_only: false, price_external_huf: 4940, registration_opens_at: new Date(Date.now() - 86400e3).toISOString(), is_published: true })
+              capacity: 10, members_only: false, price_external_huf: 3470, registration_opens_at: new Date(Date.now() - 86400e3).toISOString(), is_published: true })
     .select("id").single();
   const { data: reg, error } = await admin.rpc("reserve_guest_seat", { p_event_id: event!.id, p_guest_name: "Vendég", p_guest_email: `vendeg-${run}@example.test` });
   assert.equal(error, null);
   await processStripeEvent(ev("checkout.session.completed", {
-    id: `cs_guest_${run}`, payment_status: "paid", amount_total: 494000, payment_intent: `pi_${run}`,
+    id: `cs_guest_${run}`, payment_status: "paid", amount_total: 347000, payment_intent: `pi_${run}`,
     metadata: { kind: "open_evening_guest", registration_id: reg!.id }, customer_details: { address: { country: "AT" } },
   }), deps);
   const { data: after } = await admin.from("event_registrations").select("status").eq("id", reg!.id).single();
   assert.equal(after?.status, "confirmed");
   const { data: inv } = await admin.from("invoices").select("amount_huf, region").eq("stripe_payment_intent_id", `pi_${run}`).single();
-  assert.deepEqual(inv, { amount_huf: 4940, region: "EU" });
+  assert.deepEqual(inv, { amount_huf: 3470, region: "EU" });
 });
 
 test("visszatérő tag: a már megadott nevet a csatlakozás nem írja felül", async () => {

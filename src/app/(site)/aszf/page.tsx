@@ -237,8 +237,9 @@ const sections: LegalSection[] = [
           elállás közlésétől számított 14 napon belül, az eredeti fizetési móddal történik.
         </p>
         <p>
-          <strong>Nyílt Meditációs Est:</strong> a részvétel díjmentes (adomány alapú), ezért díjfizetés és elállás nem
-          merül fel.
+          <strong>Nyílt Meditációs Est:</strong> a jegy meghatározott időpontra szóló szabadidős szolgáltatás, ezért
+          elállási jog nem illeti meg a vásárlót (a rendelet 29. § (1) l) pontja). A részletes feltételeket a „Nyílt
+          Meditációs Estek” pont tartalmazza.
         </p>
       </>
     ),
@@ -294,11 +295,26 @@ const sections: LegalSection[] = [
   {
     title: "Nyílt Meditációs Estek",
     body: (
-      <ul>
-        <li>Bárki jelentkezhet. A részvétel adomány alapú: díjmentes, és a helyszínen belátás szerint támogatható.</li>
+      <ul id="nyilt-est" className="scroll-mt-24">
         <li>
-          A helyfoglalás a jelentkezéssel válik véglegessé. Ha a résztvevő mégsem tud eljönni, kérjük, jelezze e-mailben,
-          hogy a helyét másnak adhassuk. Ha az eseményt a szolgáltató mondja le, erről e-mailben értesítjük a jelentkezőket.
+          Bárki jelentkezhet, aki magánszemélyként vásárol. A részvételi díj 2027. januártól egyszeri 3 470 Ft / fő,
+          amelyet a jelentkezéskor bankkártyával kell megfizetni a Stripe fizetési oldalán. A díj szolgáltatási díj, nem
+          adomány; a szolgáltató alanyi adómentes (AAM), a díjról számlát állít ki.
+        </li>
+        <li>
+          Egy jelentkezéssel legfeljebb két jegy vásárolható (a jelentkező és egy kísérő). A szerződés a sikeres fizetéssel
+          jön létre, a helyfoglalás ekkor válik véglegessé; a szolgáltató ezt e-mailben visszaigazolja. Ha a fizetés nem
+          fejeződik be, a hely nem foglalható le.
+        </li>
+        <li>
+          A jegy meghatározott időpontra szóló szabadidős szolgáltatás, ezért elállási jog nem illeti meg a vásárlót, és a
+          részvételi díj lemondás vagy távolmaradás esetén sem jár vissza. A jegy átadható: ha a résztvevő mégsem tud
+          eljönni, e-mailben megírhatja a szolgáltatónak az új résztvevő nevét és e-mail-címét, aki így a helyére léphet.
+        </li>
+        <li>
+          Ha az estet a szolgáltató mondja le, erről e-mailben értesíti a jelentkezőket, és a teljes részvételi díjat az
+          eredeti fizetési módra visszatéríti. Ha a szolgáltató az estet másik időpontra helyezi át, a jelentkező
+          választhat: részt vesz az új időponton, vagy a teljes díjat visszakéri.
         </li>
       </ul>
     ),
@@ -384,7 +400,7 @@ export default function TermsPage() {
           ritmusodban nyílik meg, külön díj nélkül; a gyakorlás nem helyettesíti az orvosi kezelést.
         </p>
       }
-      meta={`Verzió: 2026-12-04 · Hatályos: 2026. december 4.`}
+      meta={`Verzió: 2026-12-07 · Hatályos: 2026. december 7.`}
       sections={sections}
     />
   );

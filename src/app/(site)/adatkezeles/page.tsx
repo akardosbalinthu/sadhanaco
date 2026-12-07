@@ -78,7 +78,7 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <Row what="Az Upāya Társaság díjfizetése és számlázása" why="a díjak beszedése és a bizonylatok kiállítása" basis="ezt a Skool végzi, a saját adatvédelmi tájékoztatója szerint" until="a Skool szabályai szerint" />
-        <Row what="A korábbi szolgáltatások (egyéni program, Nyílt Est-díjak) számlázási adatai: név, cím, e-mail-cím, összeg, a tétel megnevezése" why="a kiállított számlák megőrzése" basis="jogi kötelezettség (a számvitelről szóló 2000. évi C. törvény 169. §)" until="8 év" />
+        <Row what="A Nyílt Estek részvételi díjainak és a korábbi szolgáltatásoknak (egyéni program) a számlázási adatai: név, cím, e-mail-cím, összeg, a tétel megnevezése" why="a kiállított számlák megőrzése" basis="jogi kötelezettség (a számvitelről szóló 2000. évi C. törvény 169. §)" until="8 év" />
       </ul>
     ),
   },
@@ -87,11 +87,14 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p id="nyilt-est" className="scroll-mt-24">
-          A Nyílt Estekre a weboldal űrlapján lehet jelentkezni. A válaszokat egy Google-űrlapba (Google Forms) és a hozzá
-          tartozó táblázatba továbbítjuk; a weboldal adatbázisa ezeket nem tárolja.
+          A Nyílt Estekre a weboldal űrlapján lehet jelentkezni, a részvételi díjat a Stripe fizetési oldalán fizeted meg.
+          A fizetésig a jelentkezésed adatait a weboldal adatbázisa tárolja (így tudjuk megtartani a helyedet), a sikeres
+          fizetés után pedig egy Google-űrlapba (Google Forms) és a hozzá tartozó táblázatba továbbítjuk őket. A
+          bankkártyád adatait csak a Stripe kezeli, mi nem látjuk.
         </p>
         <ul>
           <Row what="Teljes név, e-mail-cím, a regisztrált létszám (1 vagy 2 fő) és a kísérő neve, a részvételi szándék megerősítése" why="a helyfoglalás és a részvétel szervezése, a visszaigazolás és az esemény előtti tájékoztatás" basis="szerződés teljesítése (GDPR 6. cikk (1) b))" until="az esemény után legfeljebb 1 évig, utána töröljük" />
+          <Row what="Fizetés: név, e-mail-cím, számlázási cím, a fizetett összeg és a fizetés azonosítója (a kártyaadatokat csak a Stripe látja), valamint az ÁSZF elfogadásának időpontja, IP-címed és böngésződ" why="a részvételi díj beszedése, a számla kiállítása és a feltételek elfogadásának igazolása" basis="szerződés teljesítése és jogi kötelezettség (számviteli törvény); a számlázási adatokat a Számlázás pont szerint őrizzük" until="a számlázási adatok 8 évig, a többi az esemény után legfeljebb 1 évig" />
           <Row what="Telefonszám (nem kötelező)" why="gyors kapcsolatfelvétel, ha az utolsó pillanatban változás történik" basis="szerződés teljesítése" until="az esemény után 30 napon belül töröljük" />
           <Row what="Az egészségi állapotodra vonatkozó válaszod (meglévő egészségügyi állapot, krónikus betegség, friss sérülés)" why="hogy a gyakorlást biztonságosan, rád figyelve vezethessük" basis="kifejezett hozzájárulásod (GDPR 9. cikk (2) a)), amelyet a jelentkezéskor adsz meg, és bármikor visszavonhatsz egy e-maillel" until="az esemény után 30 napon belül töröljük; csak a szervező látja" />
           <Row what="Értesítéskérés az új Nyílt Estekről: keresztnév, e-mail-cím, a feliratkozás időpontja, és hogy mikor küldtünk értesítést" why="értesítő levél küldése, amikor új Nyílt Est kerül meghirdetésre" basis="hozzájárulásod (GDPR 6. cikk (1) a)), amelyet bármikor visszavonhatsz a levelekben lévő leiratkozó linkkel" until="leiratkozásig (az adat ezután 30 napon belül törlődik), legfeljebb a feliratkozástól számított 2 évig" />
@@ -143,7 +146,7 @@ const sections: LegalSection[] = [
           <li><strong>Google Ireland Ltd.</strong> (Google Tag Manager és Google Analytics, csak a hozzájárulásod után; Írország, az adatok az USA-ba is kerülhetnek)</li>
           <li><strong>Microsoft Ireland Operations Ltd.</strong> (Microsoft Clarity, csak a hozzájárulásod után; Írország, az adatok az USA-ba is kerülhetnek)</li>
           <li><strong>Meta Platforms Ireland Ltd.</strong> (Meta Pixel, csak a hozzájárulásod után; az adatok gyűjtésében és továbbításában a Metával közös adatkezelők vagyunk; Írország, az adatok az USA-ba is kerülhetnek)</li>
-          <li><strong>Stripe Payments Europe Ltd.</strong> (a korábbi szolgáltatások bankkártyás fizetése, Írország)</li>
+          <li><strong>Stripe Payments Europe Ltd.</strong> (a Nyílt Estek és a korábbi szolgáltatások bankkártyás fizetése, Írország)</li>
           <li><strong>Resend</strong> (tranzakciós e-mailek, USA; az EU és az USA közötti adatvédelmi keretrendszer alapján)</li>
           <li><strong>BunnyWay d.o.o. (bunny.net)</strong> (hang- és videóanyagok, Szlovénia)</li>
           <li><strong>Google Ireland Ltd.</strong> (Google Meet: élő online alkalmak és konzultációk; Google Forms és Táblázatok: a Nyílt Est jelentkezések; Írország)</li>

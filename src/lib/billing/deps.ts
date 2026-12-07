@@ -7,13 +7,16 @@ import type { WebhookDeps } from "./webhook";
 import { subscriptionEndUnix } from "@/lib/program-payment";
 import { SITE, tp } from "@/lib/site";
 import { publicEnv } from "@/lib/env";
+import { finalizeOpenEveningBooking } from "@/lib/open-evening-booking";
 
 const priceCache = new Map<string, { code: string | null; unitAmount: number | null }>();
 
 export function liveWebhookDeps(): WebhookDeps {
   const stripe = getStripe();
+  const admin = createAdminClient();
   return {
-    admin: createAdminClient(),
+    admin,
+    finalizeOpenEvening: (registrationId) => finalizeOpenEveningBooking(admin, registrationId),
     async resolvePrice(priceId) {
       const hit = priceCache.get(priceId);
       if (hit) return hit;

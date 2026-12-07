@@ -3,8 +3,8 @@ import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createPublicClient } from "@/lib/supabase/public";
-import { formatEventDate, formatTime } from "@/lib/site";
-import { OpenEveningForm } from "./google-form";
+import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
+import { OpenEveningForm, TrackPaidRegistration } from "./google-form";
 import { CompassDivider, GildedCard } from "@/components/ornaments";
 import { jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
 
@@ -29,12 +29,17 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function OpenEveningPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ fizetes?: string }>;
 }) {
   const { id } = await params;
+  const { fizetes } = await searchParams;
   const event = await loadEvent(id);
   if (!event) notFound();
+  const price = event.price_external_huf ?? 0;
+  const paid = price > 0 && !event.donation_based;
 
   return (
     <main className="py-16">
@@ -53,15 +58,29 @@ export default async function OpenEveningPage({
       <CompassDivider className="my-12" />
 
       <GildedCard ornate className="max-w-lg p-8">
-        {event.registration_open ? (
+        {fizetes === "sikeres" ? (
+          <div role="status" className="space-y-3 leading-relaxed">
+            <TrackPaidRegistration />
+            <p className="font-serif text-2xl text-forest">Köszönöm, megkaptam a jelentkezésed.</p>
+            <p className="text-ink-soft">
+              A fizetés sikeres volt. Néhány percen belül e-mailben is elküldöm a visszaigazolást. Szeretettel várlak!
+            </p>
+          </div>
+        ) : event.seats_left === 0 ? (
+          <p className="text-ink-soft">Erre az alkalomra minden hely betelt. A következő estekről a Nyílt Estek oldalán kérhetsz értesítést.</p>
+        ) : event.registration_open && paid ? (
           <>
-            {event.donation_based && (
-              <p className="mb-6 text-sm leading-relaxed text-ink-soft">
-                Ez az est <span className="text-forest">adomány alapú</span>: a részvétel díjmentes, a helyszínen pedig
-                belátásod szerint támogathatod.
+            {fizetes === "megszakitva" && (
+              <p role="status" className="mb-6 rounded-md border border-line px-4 py-3 text-sm text-ink-soft">
+                A fizetés nem fejeződött be, ezért a helyed nincs lefoglalva. Ha szeretnél jönni, küldd el újra az űrlapot.
               </p>
             )}
-            <OpenEveningForm eventId={event.id} />
+            <p className="mb-6 text-sm leading-relaxed text-ink-soft">
+              A részvételi díj <span className="text-forest">{formatHuf(price)} / fő</span>, amelyet a jelentkezéskor
+              bankkártyával fizetsz (Stripe). Egy jelentkezéssel legfeljebb két jegyet vehetsz. Ha mégsem tudsz eljönni,
+              a jegyed átadhatod valaki másnak.
+            </p>
+            <OpenEveningForm eventId={event.id} price={price} />
           </>
         ) : (
           <p className="text-ink-soft">Erre az alkalomra most nem lehet jelentkezni.</p>

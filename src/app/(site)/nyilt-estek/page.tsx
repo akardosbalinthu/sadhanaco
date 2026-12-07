@@ -7,6 +7,7 @@ import { buttonPrimary, CompassDivider, GildedCard, PageHeader, SectionTitle } f
 import { EveningLamp } from "@/components/illustrations";
 import { OpenEveningWaitlistForm } from "./waitlist-form";
 import { jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
+import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
 
 const FLOW = [
   { title: "Megérkezel", text: "Leülsz, és leteszed a napot. Nem kell bemutatkoznod, és semmit nem kell tudnod előre." },
@@ -21,8 +22,8 @@ const GOOD_TO_KNOW = [
   { Icon: Shirt, title: "Kényelmes ruha", text: "Olyat vegyél fel, amelyben nyugodtan tudsz ülni és szabadon lélegezni." },
   {
     Icon: Ticket,
-    title: "Adomány alapú",
-    text: "A részvétel díjmentes. A helyszínen belátásod szerint támogathatod az estet.",
+    title: `${formatHuf(OPEN_EVENING_PRICE_HUF)} / fő`,
+    text: "A részvételi díjat a jelentkezéskor bankkártyával fizeted. Egyszerre két jegyet is vehetsz, és ha mégsem tudsz eljönni, a jegyed átadhatod valaki másnak.",
   },
 ];
 
@@ -87,7 +88,7 @@ export default async function OpenEveningsPage() {
                       </span>
                     )}
                     <span>
-                      {e.donation_based ? "Adomány alapú" : e.price_external_huf === 0 ? "Díjmentes" : formatHuf(e.price_external_huf)}
+                      {e.donation_based ? "Adomány alapú" : e.price_external_huf === 0 ? "Díjmentes" : `${formatHuf(e.price_external_huf)} / fő`}
                     </span>
                   </p>
                 </div>

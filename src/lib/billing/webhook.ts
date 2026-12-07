@@ -26,6 +26,8 @@ export interface WebhookDeps {
   sendProgramWelcome: (email: string, name: string, startsOn: string, created: boolean) => Promise<void>;
   /** Egyéni program: sikertelen részlet — levél az ügyfélnek és Bálintnak. */
   sendProgramPaymentFailed: (email: string, name: string) => Promise<void>;
+  /** Nyílt Est: a fizetett jelentkezés továbbítása a Google-űrlapba és a visszaigazoló levél (egyszer). */
+  finalizeOpenEvening: (registrationId: string) => Promise<void>;
 }
 
 const PROGRAM_INSTALLMENTS: Record<string, number> = {
@@ -209,15 +211,22 @@ async function onCheckoutCompleted(s: Stripe.Checkout.Session, d: WebhookDeps) {
 
   if (kind === "open_evening_guest") {
     if (s.payment_status !== "paid" || !s.metadata?.registration_id) return;
-    await rpcOrThrow(d.admin.rpc("confirm_registration_payment", { p_registration_id: s.metadata.registration_id }), "Foglalás megerősítése");
-    await recordInvoice(d.admin, {
-      userId: null,
-      code: "nyilt_est_kulsos",
-      amount: hufFromStripe(s.amount_total ?? 0),
-      country: s.customer_details?.address?.country ?? null,
-      stripeInvoiceId: null,
-      paymentIntentId: idOf(s.payment_intent),
-    });
+    const regId = s.metadata.registration_id;
+    await rpcOrThrow(d.admin.rpc("confirm_registration_payment", { p_registration_id: regId }), "Foglalás megerősítése");
+    const pi = idOf(s.payment_intent);
+    // Újrapróbálkozáskor (pl. ha az űrlapba küldés elsőre nem sikerült) ne legyen második számlatétel.
+    const { data: existing } = pi ? await d.admin.from("invoices").select("id").eq("stripe_payment_intent_id", pi).limit(1) : { data: [] };
+    if (!existing?.length) {
+      await recordInvoice(d.admin, {
+        userId: null,
+        code: "nyilt_est_kulsos",
+        amount: hufFromStripe(s.amount_total ?? 0),
+        country: s.customer_details?.address?.country ?? null,
+        stripeInvoiceId: null,
+        paymentIntentId: pi,
+      });
+    }
+    await d.finalizeOpenEvening(regId);
     return;
   }
 
