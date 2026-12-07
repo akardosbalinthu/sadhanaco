@@ -58,7 +58,7 @@ export default async function OpenEveningPage({
 
       <CompassDivider className="my-12" />
 
-      <GildedCard ornate className="max-w-lg p-8">
+      <GildedCard ornate className="mx-auto max-w-lg p-8">
         {fizetes === "sikeres" ? (
           <div role="status" className="space-y-3 leading-relaxed">
             <TrackPaidRegistration />
@@ -71,6 +71,7 @@ export default async function OpenEveningPage({
           <p className="text-ink-soft">Erre az alkalomra minden hely betelt. A következő estekről a Nyílt Estek oldalán kérhetsz értesítést.</p>
         ) : event.registration_open && paid ? (
           <>
+            <h2 className="mb-5 text-center font-serif text-3xl text-forest">Foglald le a helyed</h2>
             {fizetes === "megszakitva" && (
               <p role="status" className="mb-6 rounded-md border border-line px-4 py-3 text-sm text-ink-soft">
                 A fizetés nem fejeződött be, ezért a helyed nincs lefoglalva. Ha szeretnél jönni, küldd el újra az űrlapot.
