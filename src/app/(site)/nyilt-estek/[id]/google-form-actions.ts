@@ -13,7 +13,8 @@ export type OpenEveningState = { status: "idle" } | { status: "error"; message: 
 const schema = z
   .object({
     eventId: z.string().uuid(),
-    fullName: z.string().trim().min(2).max(120),
+    lastName: z.string().trim().min(1).max(60),
+    firstName: z.string().trim().min(1).max(60),
     email: z.string().trim().toLowerCase().email(),
     phone: z.string().trim().max(30).regex(/^\+?[0-9 ()/-]{6,30}$/).optional(),
     headcount: z.enum(OPEN_EVENING_FORM.headcountOptions),
@@ -25,7 +26,8 @@ const schema = z
   .refine((d) => d.headcount === "1 fő" || (d.companion ?? "").length >= 2, { path: ["companion"] });
 
 const MESSAGES: Record<string, string> = {
-  fullName: "Kérlek, add meg a teljes neved.",
+  lastName: "Kérlek, add meg a vezetékneved.",
+  firstName: "Kérlek, add meg a keresztneved.",
   email: "Kérlek, adj meg egy érvényes e-mail-címet.",
   phone: "Kérlek, adj meg egy érvényes telefonszámot, vagy hagyd üresen a mezőt.",
   headcount: "Kérlek, válaszd ki, hány főre regisztrálsz.",
@@ -43,7 +45,7 @@ const HINTS: Record<string, string> = {
   REGISTRATION_CLOSED: "A jelentkezés erre az alkalomra lezárult.",
   NOT_PUBLIC_EVENT: "Erre az alkalomra online nem lehet jelentkezni.",
   EVENT_NOT_FOUND: "Ez az alkalom nem érhető el.",
-  INVALID_GUEST: MESSAGES.fullName,
+  INVALID_GUEST: "Kérlek, add meg a neved és egy érvényes e-mail-címet.",
   INVALID_PHONE: MESSAGES.phone,
   COMPANION_REQUIRED: MESSAGES.companion,
   NOTE_REQUIRED: MESSAGES.health,
@@ -65,7 +67,8 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
   };
   const parsed = schema.safeParse({
     eventId: str("eventId"),
-    fullName: str("fullName"),
+    lastName: str("lastName"),
+    firstName: str("firstName"),
     email: str("email"),
     phone: str("phone"),
     headcount: str("headcount"),
@@ -80,12 +83,13 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
   }
   const d = parsed.data;
   const seats = d.headcount === "2 fő" ? 2 : 1;
+  const fullName = `${d.lastName} ${d.firstName}`;
   const admin = createAdminClient();
   const failed = `Most nem sikerült elindítani a fizetést. Kérlek, próbáld újra, vagy írj nekem: ${SITE.email}`;
 
   const { data: reg, error } = await admin.rpc("reserve_open_evening", {
     p_event_id: d.eventId,
-    p_name: d.fullName,
+    p_name: fullName,
     p_email: d.email,
     p_seats: seats,
     p_companion: seats === 2 ? (d.companion ?? "") : "",
@@ -96,6 +100,9 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
   if (error || !reg) {
     return { status: "error", message: HINTS[error?.hint ?? ""] ?? failed };
   }
+
+  // A keresztnév a visszaigazoló levél megszólításához („Szia Anna!”).
+  await admin.from("event_registrations").update({ guest_first_name: d.firstName }).eq("id", reg.id);
 
   const { data: ev } = await admin.from("events").select("title, price_external_huf").eq("id", d.eventId).single();
   const unit = ev?.price_external_huf ?? 0;

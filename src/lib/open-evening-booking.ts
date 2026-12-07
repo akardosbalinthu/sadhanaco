@@ -17,7 +17,7 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
   const { data: reg, error } = await admin
     .from("event_registrations")
     .select(
-      "id, status, guest_name, guest_email, seats, companion_name, phone, safety_note, price_huf, form_forwarded_at, confirmation_sent_at, events(id, title, description, starts_at, ends_at, location, is_online)",
+      "id, status, guest_name, guest_first_name, guest_email, seats, companion_name, phone, safety_note, price_huf, form_forwarded_at, confirmation_sent_at, events(id, title, description, starts_at, ends_at, location, is_online)",
     )
     .eq("id", registrationId)
     .maybeSingle();
@@ -59,7 +59,7 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
 }
 
 type ConfirmEvent = { title: string; description: string | null; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean };
-type ConfirmReg = { guest_name: string; seats: number; companion_name: string | null; price_huf: number };
+type ConfirmReg = { guest_name: string; guest_first_name?: string | null; seats: number; companion_name: string | null; price_huf: number };
 
 /** A visszaigazoló levél bekezdései (külön függvényben, hogy minta is készülhessen belőle). */
 export function confirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent): string[] {
@@ -72,7 +72,7 @@ export function confirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent): strin
 
   const two = reg.seats === 2;
   return [
-    `Kedves ${reg.guest_name}!`,
+    `Szia ${reg.guest_first_name?.trim() || reg.guest_name.trim().split(/\s+/).slice(-1)[0]}!`,
     two
       ? `Köszönöm a jelentkezésed, megkaptam a fizetést (${formatHuf(reg.price_huf)}). Mindkét helyet lefoglaltam (${reg.guest_name}${reg.companion_name ? ` és ${reg.companion_name}` : " és kísérőd"}).`
       : `Köszönöm a jelentkezésed, megkaptam a fizetést (${formatHuf(reg.price_huf)}). A helyedet lefoglaltam.`,

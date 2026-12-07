@@ -38,10 +38,16 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
         </label>
       </div>
 
-      <label className="block">
-        <span className={label}>Teljes név</span>
-        <input name="fullName" required minLength={2} maxLength={120} autoComplete="name" className={inputClass} />
-      </label>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <label className="block">
+          <span className={label}>Vezetéknév</span>
+          <input name="lastName" required maxLength={60} autoComplete="family-name" className={inputClass} />
+        </label>
+        <label className="block">
+          <span className={label}>Keresztnév</span>
+          <input name="firstName" required maxLength={60} autoComplete="given-name" className={inputClass} />
+        </label>
+      </div>
 
       <label className="block">
         <span className={label}>E-mail-cím</span>
