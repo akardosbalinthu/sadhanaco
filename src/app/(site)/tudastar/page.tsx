@@ -1,25 +1,27 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, TriangleAlert, Waves } from "lucide-react";
+import { ArrowRight, BookOpen, Music2, TriangleAlert, Waves } from "lucide-react";
 import { MEDITATIONS, normalizeSearch } from "@/data/meditations";
 import { STATES as MED_STATES, TRADITION_ORDER, TRADITIONS } from "@/data/meditations/taxonomy";
 import { BREATHWORKS } from "@/data/breathwork";
 import { SCHOOL_ORDER, SCHOOLS, STATES as BREATH_STATES } from "@/data/breathwork/taxonomy";
+import { MANTRAS } from "@/data/mantras";
+import { TRADITION_ORDER as MANTRA_TRADITION_ORDER, TRADITIONS as MANTRA_TRADITIONS } from "@/data/mantras/taxonomy";
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { KnowledgeSearch, type KnowledgeItem } from "./search";
 
 export const metadata = pageMeta({
-  title: "Tudástár: légzéstechnikai és meditációs enciklopédia · Kardos Bálint",
-  description: `${BREATHWORKS.length} légzéstechnika és ${MEDITATIONS.length} meditációs technika egy helyen: eredet, módszer, élettani hatások, ellenjavallatok, közös keresővel.`,
+  title: "Tudástár: légzéstechnikai, meditációs és mantraenciklopédia · Kardos Bálint",
+  description: `${BREATHWORKS.length} légzéstechnika, ${MEDITATIONS.length} meditációs technika és ${MANTRAS.length} nyílt mantra egy helyen: eredet, módszer, élettani hatások, ellenjavallatok, közös keresővel.`,
   path: "/tudastar",
   shareTitle: "Tudástár · Kardos Bálint",
 });
 
-/** Állapotpárok: ugyanarra az élethelyzetre mit kínál a két gyűjtemény. */
+/** Állapothármasok: ugyanarra az élethelyzetre mit kínál a három gyűjtemény. */
 const NEEDS = [
-  { title: "Feszült vagy, túlpörögtél", breath: "panik", med: "tulporgott" },
-  { title: "Rágódsz, nem tudsz kikapcsolni", breath: "ragodo", med: "ragodo" },
-  { title: "Fáradt vagy, lemerültél", breath: "faradt", med: "kimerult" },
+  { title: "Feszült vagy, túlpörögtél", breath: "panik", med: "tulporgott", mantra: "tulporgott" },
+  { title: "Rágódsz, nem tudsz kikapcsolni", breath: "ragodo", med: "ragodo", mantra: "ragodo" },
+  { title: "Fáradt vagy, lemerültél", breath: "faradt", med: "kimerult", mantra: "kimerult" },
 ] as const;
 
 export default function KnowledgePage() {
@@ -39,6 +41,14 @@ export default function KnowledgePage() {
       international: m.international,
       group: TRADITIONS[m.tradition].short,
       search: normalizeSearch([m.name, m.original.text, m.international, m.lineage, TRADITIONS[m.tradition].label].join(" ")),
+    })),
+    ...MANTRAS.map((m) => ({
+      kind: "t" as const,
+      slug: m.slug,
+      name: m.name,
+      international: m.international,
+      group: MANTRA_TRADITIONS[m.tradition].short,
+      search: normalizeSearch([m.name, m.original.text, m.international, ...m.synonyms, m.lineage, MANTRA_TRADITIONS[m.tradition].label].join(" ")),
     })),
   ];
 
@@ -69,6 +79,19 @@ export default function KnowledgePage() {
       groupLabel: "hagyomány",
       text: "A páli kánontól a zenen, a tibeti, jógikus, szúfi és keresztény szemlélődő hagyományokon át a modern klinikai programokig. Mit gyakorolnak, honnan ered, mit mond róla a kutatás, és kinek nem való.",
     },
+    {
+      id: "mantrak",
+      href: "/mantrak",
+      map: "/mantrak/hagyomanyok",
+      mapLabel: "A hagyományok térképe",
+      icon: Music2,
+      title: "A Világ Mantraenciklopédiája",
+      count: MANTRAS.length,
+      unit: "nyílt mantra",
+      groups: MANTRA_TRADITION_ORDER.map((t) => ({ id: t, label: MANTRA_TRADITIONS[t].short, href: `/mantrak?hagyomany=${t}` })),
+      groupLabel: "hagyomány",
+      text: "Védikus békefohászok, kírtanok, szikh, dzsain és buddhista recitációk. Szöveg, magyar kiejtés, szavankénti jelentés, eredet és kutatások. Csak olyan mantrák, amelyeket a hagyományuk beavatás nélkül is mindenkinek tanít.",
+    },
   ];
 
   return (
@@ -86,14 +109,15 @@ export default function KnowledgePage() {
             hasPart: [
               { "@type": "CollectionPage", name: "A Világ Légzéstechnikai Enciklopédiája", url: absoluteUrl("/legzestechnikak") },
               { "@type": "CollectionPage", name: "A Világ Meditációs Enciklopédiája", url: absoluteUrl("/meditaciok") },
+              { "@type": "CollectionPage", name: "A Világ Mantraenciklopédiája", url: absoluteUrl("/mantrak") },
             ],
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" title="A légzés és a meditáció világtérképe">
+      <PageHeader eyebrow="Tudástár" title="A légzés, a meditáció és a mantrák világtérképe">
         <p>
-          Két gyűjtemény, egy helyen: {BREATHWORKS.length} légzéstechnika és {MEDITATIONS.length} meditációs technika a világ
-          hagyományaiból és a mai kutatásokból. Minden adatlapon megtalálod, honnan ered a gyakorlat, hogyan működik, mit
+          Három gyűjtemény, egy helyen: {BREATHWORKS.length} légzéstechnika, {MEDITATIONS.length} meditációs technika és{" "}
+          {MANTRAS.length} mantra a világ hagyományaiból és a mai kutatásokból. Minden adatlapon megtalálod, honnan ered a gyakorlat, hogyan működik, mit
           mond róla a tudomány, és kinek nem ajánlott.
         </p>
         <p>
@@ -102,15 +126,15 @@ export default function KnowledgePage() {
         </p>
       </PageHeader>
 
-      <section className="mt-12 max-w-3xl rounded-xl border border-line bg-paper-deep/40 p-5 sm:p-7" aria-label="Közös kereső">
+      <section className="mt-12 max-w-5xl rounded-xl border border-line bg-paper-deep/40 p-5 sm:p-7" aria-label="Közös kereső">
         <KnowledgeSearch items={items} />
       </section>
 
       <section className="mt-16" aria-labelledby="gyujtemenyek">
         <h2 id="gyujtemenyek" className="font-serif text-3xl text-forest">
-          A két gyűjtemény
+          A három gyűjtemény
         </h2>
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
           {collections.map((c) => (
             <article key={c.id} className="flex min-w-0 flex-col rounded-xl border border-line p-5 sm:p-7">
               <c.icon className="h-6 w-6 text-gold-ink" aria-hidden />
@@ -153,7 +177,7 @@ export default function KnowledgePage() {
           Hol kezdj?
         </h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
-          Ha egy konkrét állapotból indulsz, mindkét gyűjtemény ajánlója a kezdőknek is biztonságos technikákat teszi előre.
+          Ha egy konkrét állapotból indulsz, mindhárom gyűjtemény ajánlója a kezdőknek is biztonságos technikákat teszi előre.
         </p>
         <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
           {NEEDS.map((n) => (
@@ -168,6 +192,11 @@ export default function KnowledgePage() {
                 <li>
                   <Link href={`/meditaciok?allapot=${n.med}`} className={linkClass}>
                     Meditáció: {MED_STATES[n.med].label}
+                  </Link>
+                </li>
+                <li>
+                  <Link href={`/mantrak?allapot=${n.mantra}`} className={linkClass}>
+                    Mantra: {MED_STATES[n.mantra].label}
                   </Link>
                 </li>
               </ul>

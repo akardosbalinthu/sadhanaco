@@ -117,6 +117,7 @@ export function SiteFooter() {
             ["/tudastar", "Tudástár"],
             ["/legzestechnikak", "A Világ Légzéstechnikai Enciklopédiája"],
             ["/meditaciok", "A Világ Meditációs Enciklopédiája"],
+            ["/mantrak", "A Világ Mantraenciklopédiája"],
             ["/aszf", "ÁSZF"],
             ["/adatkezeles", "Adatkezelés"],
             ["/impresszum", "Impresszum"],
