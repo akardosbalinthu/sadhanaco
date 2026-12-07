@@ -5,6 +5,8 @@ import { SCHOOL_ORDER, SCHOOLS } from "@/data/breathwork/taxonomy";
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { BreathworkBrowser } from "./browser";
+import { EncyclopediaBasics } from "@/components/encyclopedia-basics";
+import { BREATH_BASICS } from "@/data/encyclopedia-basics";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
@@ -65,6 +67,8 @@ export default function BreathworkPage() {
           betegség, illetve várandósság esetén előbb egyeztess orvosoddal.
         </p>
       </aside>
+
+      <EncyclopediaBasics {...BREATH_BASICS} />
 
       <div className="mt-14">
         <BreathworkBrowser cards={cards} />

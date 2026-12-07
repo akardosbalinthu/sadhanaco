@@ -5,6 +5,8 @@ import { EXCLUDED, PRONUNCIATION_KEY, TRADITION_ORDER, TRADITIONS } from "@/data
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { MantraBrowser } from "./browser";
+import { EncyclopediaBasics } from "@/components/encyclopedia-basics";
+import { MANTRA_BASICS } from "@/data/encyclopedia-basics";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
@@ -64,6 +66,8 @@ export default function MantraEncyclopediaPage() {
           azt is leírják, hogyan lehet őket tisztelettel használni.
         </p>
       </aside>
+
+      <EncyclopediaBasics {...MANTRA_BASICS} />
 
       <div className="mt-14">
         <MantraBrowser cards={cards} />

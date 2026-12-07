@@ -1,0 +1,117 @@
+import type { BasicsItem } from "@/components/encyclopedia-basics";
+
+type Basics = { title: string; lead: string[]; items: BasicsItem[] };
+
+export const BREATH_BASICS: Basics = {
+  title: "Mi a légzéstechnika, és miért hat?",
+  lead: [
+    "A légzés az egyetlen olyan életfolyamatunk, amely magától is működik, és amelyet akaratlagosan is irányíthatunk. Percenként 12-20 alkalommal lélegzünk, többnyire észrevétlenül. A légzéstechnika ennek a folyamatnak a tudatos alakítása: a légzés ütemének, mélységének, útjának (orr vagy száj), a be- és kilégzés arányának és a légzésszünetek hosszának szándékos változtatása.",
+    "Mivel a légzés kétirányú kapcsolatban áll az idegrendszerrel, a légzés megváltoztatásával a test állapotára is hatni tudunk. Ezért szerepel a légzés tudatos szabályozása szinte minden szemlélődő hagyományban, és ezért használja ma a klinikai gyakorlat és a sport is.",
+  ],
+  items: [
+    {
+      title: "Mi történik a testben?",
+      text: [
+        "A lassú, hosszabb kilégzéses légzés az idegrendszer nyugalmi (paraszimpatikus) ágát, ezen belül a bolygóideget (vagus) erősíti: a szívverés lassul, a szívritmus-változékonyság (HRV) nő. A gyors, erőteljes légzés ezzel szemben élénkít, a készenléti (szimpatikus) ágat aktiválja.",
+        "A légzés a vér szén-dioxid-szintjét is módosítja. A túl gyors légzés (hiperventilláció) csökkenti, ettől szűkülnek az agy erei, ezért okozhat szédülést és zsibbadást. A lassú légzés ezt az egyensúlyt tartja meg.",
+      ],
+    },
+    {
+      title: "Honnan erednek a technikák?",
+      text: [
+        "A legrégebbi írásos források az indiai jóga pránájáma-hagyományából valók; a szanszkrit pránájáma szó jelentése nagyjából „az életerő kiterjesztése, szabályozása”. Önálló légzésgyakorlatai vannak a tibeti és a taoista hagyománynak is.",
+        "A 20. században ehhez csatlakozott a klinikai légzésterápia (például asztmában vagy szorongásban), a szomatikus pszichológia, a katarzis-alapú irányzatok és a sport, a szabadtüdős merüléstől a tüdőizom-edzésig.",
+      ],
+    },
+    {
+      title: "Mire lehet jó?",
+      text: [
+        "A kutatások szerint a lassú, szabályozott légzés csökkentheti a szorongást és a stressz élettani jeleit, segítheti az elalvást és a figyelem összpontosítását. Más technikák élénkítenek, vagy a légzőizmok erejét és a szén-dioxid-tűrést fejlesztik.",
+        "A hatás technikánként nagyon eltér, és a bizonyítékok erőssége is. Az adatlapokon ezt külön jelölöm: a jól kutatott technikák mellett szerepelnek olyanok is, amelyekről inkább csak tapasztalati beszámolók vannak.",
+      ],
+    },
+    {
+      title: "Mit érdemes tudni kezdés előtt?",
+      text: [
+        "Kezdőként a lassú, kényelmes, orron át végzett légzés a legjobb kiindulópont, erőltetés nélkül. Ha szédülsz, zsibbadsz vagy kellemetlen érzésed támad, térj vissza a természetes légzéshez.",
+        "A légzésvisszatartásos és a gyors légzésű technikák tapasztalt oktatót igényelnek. Szív- és érrendszeri, légúti vagy neurológiai betegség, pánikbetegség és várandósság esetén előbb egyeztess orvosoddal.",
+      ],
+    },
+  ],
+};
+
+export const MEDITATION_BASICS: Basics = {
+  title: "Mi a meditáció?",
+  lead: [
+    "A meditáció gyűjtőnév: a figyelem és a tudatosság szándékos, rendszeres gyakorlását jelenti. A szó a latin meditatio (elmélkedés, gyakorlás) szóból ered. A szanszkrit dhjána szó elmélyülést jelent, a páli bhávaná pedig „kifejlesztést, művelést”. Ez utóbbi jól mutatja a lényeget: a meditáció egy képesség fokozatos fejlesztése, hasonlóan egy hangszer gyakorlásához.",
+    "Gyakori tévhit, hogy meditáció közben ki kell kapcsolni a gondolatokat. A legtöbb hagyományban a gyakorlat éppen az, hogy észreveszed, amikor a figyelmed elkalandozott, és szelíden visszahozod. Minden ilyen visszatérés egy ismétlés, ahogy egy edzésen.",
+  ],
+  items: [
+    {
+      title: "Milyen fajtái vannak?",
+      text: [
+        "A kutatók többnyire négy nagy csoportot különböztetnek meg. Az összpontosító meditációban a figyelem egy tárgyon nyugszik (légzés, hang, kép, mantra). A nyitott figyelmű meditációban mindazt megfigyeled, ami éppen megjelenik, ítélkezés nélkül.",
+        "A szívből fakadó gyakorlatok a jóindulatot és az együttérzést fejlesztik, az önkutató, szemlélődő gyakorlatok pedig a tapasztalat természetére kérdeznek rá. Ezek mellett sok hagyományban van mozgásos meditáció is, például a sétáló meditáció.",
+      ],
+    },
+    {
+      title: "Mit mutatnak a kutatások?",
+      text: [
+        "Rendszeres gyakorlás mellett a vizsgálatok a figyelem és az érzelmek szabályozásában, valamint a stresszválaszban mutattak kedvező változásokat. Gyakorlás közben csökken az agy alapállapotú hálózatának (Default Mode Network) aktivitása, amely a kalandozó, önmagunkon rágódó gondolatokhoz kapcsolódik.",
+        "A legjobban a szekuláris programok (például az MBSR és az MBCT) vannak kutatva. A kutatások minősége technikánként eltér, ezért az adatlapokon a bizonyítékok erősségét is jelölöm.",
+      ],
+    },
+    {
+      title: "Honnan ered?",
+      text: [
+        "Meditációs gyakorlatok a világ szinte minden kultúrájában kialakultak: az indiai jógában, a buddhizmus különböző ágaiban, a taoizmusban, a szúfizmusban, a keresztény és a zsidó misztikában is. Ezek mindegyikének saját célja, nyelve és világképe van.",
+        "A 20. század második felétől a meditáció vallási kereten kívül is elterjedt, és ma az egészségügyben, az oktatásban és a munkahelyeken is alkalmazzák.",
+      ],
+    },
+    {
+      title: "Mit érdemes tudni kezdés előtt?",
+      text: [
+        "Napi 5-10 perc rendszeres gyakorlás többet ér egy alkalmi hosszú ülésnél. Kényelmes, egyenes testtartás elég hozzá: nem kell lótuszülésben ülni.",
+        "A meditáció a legtöbb ember számára biztonságos, de nem mindig könnyű. Feldolgozatlan trauma, súlyos depresszió vagy pszichotikus élmény esetén az intenzív vagy hosszú gyakorlás felerősíthet nehéz élményeket; ilyenkor képzett szakemberrel együtt érdemes kezdeni.",
+      ],
+    },
+  ],
+};
+
+export const MANTRA_BASICS: Basics = {
+  title: "Mi a mantra?",
+  lead: [
+    "A mantra szanszkrit szó. A man (gondolkodni) igegyökből és a -tra (eszköz) képzőből áll, szó szerint tehát „a gondolkodás eszköze”, az elme eszköze. A hagyományos indiai magyarázat szerint az, „ami megóvja az elmét”. A mantra olyan szótag, szó vagy szöveg, amelyet ismételve a figyelem egy hangon, ritmuson és jelentésen nyugszik meg.",
+    "A mantra lehet egyetlen szótag, mint az Óm, lehet egy név, egy rövid fohász vagy egy hosszabb, versszerű szöveg. Közös bennük, hogy nem hétköznapi közlésre szolgálnak: a hang, az ismétlés és a jelentés együtt adja a hatásukat.",
+  ],
+  items: [
+    {
+      title: "Honnan erednek?",
+      text: [
+        "A legrégebbi ismert mantrák az indiai Védák himnuszai, amelyeket több ezer éve hagyományoznak szájhagyomány útján. Innen terjedt tovább a hindu, a dzsain és a szikh hagyományba, a buddhizmussal pedig Tibetbe, Kínába és Japánba.",
+        "Más vallásokban is van hasonló gyakorlat: a keresztény Jézus-ima vagy a szúfi zikr ugyanígy egy rövid szöveg ismétlésére épül, ezek a Meditációs Enciklopédiában szerepelnek.",
+      ],
+    },
+    {
+      title: "Hogyan gyakorolják?",
+      text: [
+        "A hagyomány több módot ismer: hangosan, suttogva, vagy némán, csak gondolatban mondva. A mantrát lehet egyedül ismételni, gyakran egy 108 szemes füzéren (mála) számolva, vagy közösen énekelni, ahogy a kírtanokon és a buddhista recitációkon.",
+        "A hagyományok szerint a figyelem és a szándék fontosabb a tökéletes kiejtésnél. Az adatlapokon a szöveget magyar kiejtés szerint is megadom.",
+      ],
+    },
+    {
+      title: "Mit mond a kutatás?",
+      text: [
+        "A ritmikus, hangos recitáció magától lelassítja a légzést, és meghosszabbítja a kilégzést, ami a nyugalmi idegrendszeri állapotot támogatja. A csendes ismétlés a vizsgálatok szerint csökkentheti a kalandozó gondolatokat.",
+        "A kutatások szerint a hatás nagy része a figyelemből, a ritmusból és a légzésből fakad. Ez azt is jelenti, hogy egy mantra hatásához nem kell osztanod a hagyomány világképét.",
+      ],
+    },
+    {
+      title: "Tisztelet és nyílt mantrák",
+      text: [
+        "A mantrák élő vallási hagyományok részei. Sok hagyományban a mantrát a tanító adja át a tanítványnak, beavatás keretében; ezeket tiszteletből nem közlöm.",
+        "A gyűjteménybe csak nyílt mantrák kerültek, amelyeket a saját hagyományuk mindenkinek tanít. Érdemes megismerni a jelentésüket, mielőtt használod őket: minden adatlapon megtalálod a szavankénti fordítást és a kulturális hátteret.",
+      ],
+    },
+  ],
+};

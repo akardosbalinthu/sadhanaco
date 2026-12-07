@@ -5,6 +5,8 @@ import { TRADITION_ORDER, TRADITIONS } from "@/data/meditations/taxonomy";
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { EncyclopediaBrowser } from "./browser";
+import { EncyclopediaBasics } from "@/components/encyclopedia-basics";
+import { MEDITATION_BASICS } from "@/data/encyclopedia-basics";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
@@ -64,6 +66,8 @@ export default function EncyclopediaPage() {
           válthatnak ki: mielőtt elkezded, olvasd el az adatlap biztonsági részét, és kétség esetén egyeztess orvosoddal.
         </p>
       </aside>
+
+      <EncyclopediaBasics {...MEDITATION_BASICS} />
 
       <div className="mt-14">
         <EncyclopediaBrowser cards={cards} />
