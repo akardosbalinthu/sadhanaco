@@ -183,7 +183,7 @@ export default function HomePage() {
         <div className="rounded-2xl bg-paper-deep/70 px-6 py-7 sm:px-8 sm:py-8">
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Az Upāya Társaság</p>
           <p className="mt-3 font-serif text-2xl leading-snug text-forest">
-            Online közösség, ahol lépésről lépésre megtanulod nyugodtnak maradni a hétköznapokban.
+            Online közösség, ahol lépésről lépésre megtanulsz nyugodt maradni a hétköznapokban.
           </p>
           <ul className="mt-5 space-y-2.5">
             {HERO_POINTS.map((point) => (
