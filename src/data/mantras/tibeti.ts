@@ -7,11 +7,66 @@ const TIB_OPEN =
 const TIB_RESPECT =
   "A tibeti buddhizmus vallási gyakorlatának része. A hagyomány szerint a mantrát a mögötte álló minőség (együttérzés, bölcsesség) felidézésével, tisztelettel mondják; nem amulett és nem dísz. Aki elmélyültebb gyakorlást szeretne, a hagyomány szerint képzett tanítótól kér útmutatást.";
 
-/** H. Tibeti buddhizmus (48–54.) */
+/** H. Tibeti buddhizmus (48–55.) */
 export const tibeti: Mantra[] = [
   {
-    slug: "om-mani-padme-hum",
+    slug: "namo-gurubhja",
     number: 48,
+    name: "Om namo gurubhja (menedékvétel)",
+    original: { text: "oṃ namo gurubhyaḥ namo buddhāya namo dharmāya namaḥ saṅghāya", language: "szanszkrit" },
+    script: "ॐ नमो गुरुभ्यः । नमो बुद्धाय । नमो धर्माय । नमः सङ्घाय ॥",
+    international: "Om Namo Gurubhya, Namo Buddhaya, Namo Dharmaya, Namo Sanghaya",
+    synonyms: ["Namo Gurubhya", "Namo Buddhaya", "Szanszkrit menedékvétel", "Refuge prayer", "Hódolat a tanítónak és a Három Drágakőnek"],
+    tradition: "tibeti",
+    lineage: "Tibeti (indo-tibeti) mahájána; a tanítások és közös gyakorlások nyitó menedékvétele (például Thubten Chodron, Sravasti Abbey; FPMT)",
+    forms: ["hodolat", "fohasz"],
+    modes: ["hangos", "kozos", "belso"],
+    goals: ["odaadas", "kozosseg", "napirend"],
+    states: ["keresgelo", "szetszort"],
+    difficulty: 1,
+    openness:
+      "A menedékvétel minden buddhista iskola nyilvános alapgyakorlata, és ez a szanszkrit forma bídzsaszótagot nem tartalmaz. Tibeti hagyományban tanító tanítók (például Thubten Chodron, Sravasti Abbey, és az FPMT központjai) tanítások és közös gyakorlások elején a résztvevőkkel, kezdőkkel és nem buddhistákkal együtt recitálják, átadás nélkül.",
+    text: {
+      lines: ["oṃ namo gurubhyaḥ", "namo buddhāya", "namo dharmāya", "namaḥ saṅghāya"],
+      pronunciation: ["óm namó gurubhjah", "namó buddhája", "namó dharmája", "namah szanghája"],
+      words: [
+        { term: "oṃ", meaning: "szent szótag, a recitáció nyitása" },
+        { term: "namo, namaḥ", meaning: "hódolat, meghajlás, menedékvétel" },
+        { term: "gurubhyaḥ", meaning: "a tanítóknak (többes szám)" },
+        { term: "buddhāya", meaning: "a Buddhának, a felébredettnek" },
+        { term: "dharmāya", meaning: "a Dharmának, a tanításnak és az útnak" },
+        { term: "saṅghāya", meaning: "a Szanghának, a gyakorlók közösségének" },
+      ],
+      translation: "Hódolat a tanítóknak. Hódolat a Buddhának. Hódolat a Dharmának. Hódolat a Szanghának.",
+    },
+    summary:
+      "Rövid szanszkrit menedékvételi formula: hódolat a tanítónak és a Három Drágakőnek (Buddha, Dharma, Szangha). A tibeti hagyományban tanítások és közös gyakorlások elején recitálják; a páli hármas menedék megfelelője.",
+    history: {
+      period: "az indiai mahájána óta · ma a nemzetközi tibeti buddhista közösségek gyakorlata",
+      figures: ["Thubten Chodron"],
+      texts: ["Hagyományos menedékvételi formulák (szaranagamana)"],
+      body: "A menedékvétel a Buddha kora óta minden buddhista iskola alapja. A tibeti hagyomány a Három Drágakő elé a tanítót (láma, guru) is odaállítja, mert rajta keresztül érkezik a tanítás; ezt fejezi ki a formula első sora. A szanszkrit változatot a nemzetközi tibeti buddhista közösségek használják a tanítások nyitásaként.",
+    },
+    meaning: p(
+      "A négy sor négy menedéket nevez meg. A tanító az, aki az utat megmutatja; a Buddha a felébredés példája; a Dharma maga a tanítás és az út; a Szangha a közösség, amely a gyakorlásban megtart.",
+      "A menedékvétel a hagyomány szerint nem külső hatalomnak való alávetés, hanem annak kimondása, mire építi valaki a gyakorlását. Szemlélődő olvasatban a négy menedék a saját bölcsességünk, belátásunk és kapcsolataink lehetőségére is utal.",
+    ),
+    practice: {
+      body: "A tanítás, az ülés vagy a közös gyakorlás elején egyszer vagy háromszor, hangosan, közösen recitálják, gyakran összetett kézzel. Egyedül a napi gyakorlás nyitásaként is mondják.",
+      count: "Egyszer vagy háromszor",
+      posture: "Ülve, összetett kézzel vagy ölben nyugvó kezekkel.",
+      duration: "Fél-két perc.",
+      equipment: "Nem szükséges.",
+    },
+    science: { body: p(SCI.none, SCI.group), mechanisms: [MECH.meaning, MECH.sync, MECH.focus], evidence: "nincs" },
+    indications: ["A gyakorlás vagy ülés nyitása", "Közös recitáció, tanítás kezdete", "A szándék tudatos kimondása"],
+    cautions: { level: "alap", items: [CAUTION.voice, CAUTION.religious], safety: SAFETY.basic },
+    respect: TIB_RESPECT,
+    related: ["tiszarana", "namo-tassza", "om-mani-padme-hum"],
+  },
+  {
+    slug: "om-mani-padme-hum",
+    number: 49,
     name: "Om mani padme hum",
     original: { text: "oṃ maṇi padme hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ།",
@@ -75,7 +130,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "zold-tara",
-    number: 49,
+    number: 50,
     name: "Om táré tuttáré turé szvá (Zöld Tárá)",
     original: { text: "oṃ tāre tuttāre ture svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཏཱ་རེ་ཏུ་ཏྟཱ་རེ་ཏུ་རེ་སྭཱ་ཧཱ།",
@@ -130,7 +185,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "gyogyito-buddha",
-    number: 50,
+    number: 51,
     name: "A Gyógyító Buddha mantrája",
     original: { text: "tadyathā oṃ bhaiṣajye bhaiṣajye mahābhaiṣajye bhaiṣajya-rāja samudgate svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཏདྱཐཱ། ཨོཾ་བྷཻ་ཥ་ཛྱེ་བྷཻ་ཥ་ཛྱེ་མ་ཧཱ་བྷཻ་ཥ་ཛྱེ་ར་ཛ་ས་མུ་ངྒ་ཏེ་སྭཱ་ཧཱ།",
@@ -195,7 +250,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "sakjamuni",
-    number: 51,
+    number: 52,
     name: "Sákjamuni Buddha mantrája",
     original: { text: "oṃ muni muni mahāmuni śākyamuni svāhā", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་མུ་ནེ་མུ་ནེ་མ་ཧཱ་མུ་ན་ཡེ་སྭཱ་ཧཱ།",
@@ -244,7 +299,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "mandzsusri",
-    number: 52,
+    number: 53,
     name: "Om á ra pa csa na dhí (Mandzsusrí)",
     original: { text: "oṃ a ra pa ca na dhīḥ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨ་ར་པ་ཙ་ན་དྷཱིཿ",
@@ -294,7 +349,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "vadzsra-guru",
-    number: 53,
+    number: 54,
     name: "Vadzsra Guru mantra (Padmaszambhava)",
     original: { text: "oṃ āḥ hūṃ vajra guru padma siddhi hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨཱཿཧཱུྃ་བཛྲ་གུ་རུ་པདྨ་སིདྡྷི་ཧཱུྃ།",
@@ -347,7 +402,7 @@ export const tibeti: Mantra[] = [
   },
   {
     slug: "om-a-hum",
-    number: 54,
+    number: 55,
     name: "Om á hum (a három szótag)",
     original: { text: "oṃ āḥ hūṃ", language: "szanszkrit (tibeti kiejtéssel)" },
     script: "ཨོཾ་ཨཱཿཧཱུྃ།",

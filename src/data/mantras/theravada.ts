@@ -61,7 +61,7 @@ export const theravada: Mantra[] = [
     indications: ["Meditációs ülés nyitása", "Közös gyakorlás kezdete", "A gyakorlás céljának felidézése"],
     cautions: { level: "alap", items: [CAUTION.religious, CAUTION.ocd], safety: SAFETY.basic },
     respect: PALI_RESPECT,
-    related: ["namo-tassza", "itipiszo", "navkar"],
+    related: ["namo-gurubhja", "namo-tassza", "itipiszo", "navkar"],
   },
   {
     slug: "namo-tassza",
