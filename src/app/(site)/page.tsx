@@ -16,7 +16,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 export const metadata = pageMeta({
   title: "Légzőgyakorlatok és meditáció online közösségben · Upāya Társaság",
   description:
-    "Ősi légző- és meditációs gyakorlatok modern tudományos alapon, a túlterhelt hétköznapokra. Heti élő közös gyakorlás, 7 napig ingyen kipróbálható.",
+    "Ősi légző- és meditációs gyakorlatok modern tudományos alapon, a túlterhelt hétköznapokra. Heti két élő jógaóra, heti közös meditáció és havi kihívás, 7 napig ingyen kipróbálható.",
   path: "/",
   shareTitle: "Ősi jógikus gyakorlatok modern tudományos alapon · Upāya Társaság",
 });
@@ -53,7 +53,7 @@ const PROMISES = [
 // A nyitó rész három pontja: mit kapsz, amikor csatlakozol.
 const HERO_POINTS = [
   "Az alapoktól felépített tananyag légzésről és meditációról",
-  "Heti élő közös gyakorlás online",
+  "Élő online jógaóra hetente kétszer, közös meditáció hetente egyszer",
   "Támogató közösség, amely hétről hétre megtart",
 ];
 
@@ -69,7 +69,7 @@ const PILLARS = [
   },
   {
     title: "Közösség",
-    text: "Heti élő közös gyakorlás és emberek, akik ugyanezen az úton járnak. Így akkor is folytatod, amikor nehezebb.",
+    text: "Heti élő jógaórák és meditáció, havi kihívás, és emberek, akik ugyanezen az úton járnak. Így akkor is folytatod, amikor nehezebb.",
   },
 ];
 
