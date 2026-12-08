@@ -76,7 +76,7 @@ export const MEMBERSHIPS = [
     trial: true,
     items: [
       "A Jelenlét modul (1.) azonnal, a további modulok aktivitással nyílnak meg",
-      "Részvétel a havi kihívásban (januárban: lótuszülés-kihívás)",
+      "Biztonságos lótuszülés mesterkurzus",
       "Heti élő közös gyakorlások (jógaóra kedden és csütörtökön, meditáció hetente egyszer), havi kérdezz-felelek",
       "Átmozgató ászana-gyakorlatok videótára: a saját rutinom és 10-30 perces gyakorlások",
       "Egészséges recepttár",
@@ -129,8 +129,8 @@ export const LIBRARY = [
     text: "Hetente kétszer élő, online ászana-gyakorlás. Ha nem tudsz élőben részt venni, a felvételt később is megnézheted.",
   },
   {
-    title: "Havi kihívás",
-    text: "Minden hónapnak saját kihívása van, januárban a lótuszülés. Az anyagát a heti két jógaórán adom át, közben pedig rövid írásos bejelentkezésekkel követjük egymás haladását a közösségben.",
+    title: "Biztonságos lótuszülés mesterkurzus",
+    text: "Lépésről lépésre, a térd és a csípő védelmével haladunk a lótuszülés felé. Az anyagát a heti két jógaórán adom át, közben pedig rövid írásos bejelentkezésekkel követjük egymás haladását a közösségben.",
   },
   {
     title: "Heti közös meditáció",
