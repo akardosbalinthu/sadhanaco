@@ -16,7 +16,7 @@ a feliratkozóból Skool-tag vagy Nyílt Est résztvevő.
 | Organikus kattintás / hó | 300 | 1 500 | 5 000 |
 | Top 10-es kulcsszavak száma | 20 | 80 | 200 |
 | Feliratkozás a blogról / hó | 10 | 50 | 150 |
-| Közzétett pillércikk / klasztercikk | 3 / 6 | 6 / 20 | 6 / 45 |
+| Közzétett pillércikk / klasztercikk | 6 / 20 | 6 / 50 | 6 / 110 |
 
 A számok becslések: keresési mennyiséget innen nem tudok mérni. Az első 6–8 hét Search Console-adatai után a célokat
 és a kulcsszavak sorrendjét pontosítjuk.
@@ -134,7 +134,7 @@ Bálintot, gyógyulást nem ígérünk. Betegségnél: „egészítse ki, ne hel
 
 ## 5. Ütem és frissítés
 
-- **Hetente egy cikk** (kedd reggel), az első két hónapban a három pillér után a klaszterek a pillérek sorrendjében.
+- **Hetente 2-3 cikk** (Bálint döntése, 2026. december 8.), például kedden és pénteken, jó héten csütörtökön is. Az első hónapban a hat pillér készül el, közben a klaszterek a pillérek sorrendjében.
 - **Negyedévente frissítés:** a legtöbb megjelenést hozó cikkeket (Search Console) átnézzük, kiegészítjük,
   a frissítés dátuma látszik. A régi, gyenge cikket inkább bővítjük vagy összevonjuk, mint hogy újat írjunk mellé.
 - **Újrahasznosítás:** minden cikkből 3–5 Instagram/Facebook-poszt és egy hírlevélrész; a posztban link a cikkre.
@@ -196,14 +196,11 @@ Ugyanaz segít, ami a hagyományos keresőnél: világos definíció az első be
 gyakori kérdések, forrásmegjelölés, a szerző neve és végzettsége minden cikken. A márkanevet (Upāya Társaság,
 Kardos Bálint) következetesen ugyanígy írjuk mindenhol, hogy a rendszerek egy entitásként ismerjék fel.
 
-## 11. Bálint döntésére vár
+## 11. Döntések (2026. december 8.)
 
-1. **Gyakorlatnevek a blogon.** A nyilvános oldalon a saját tananyag gyakorlatait nem nevezzük meg; az enciklopédiák
-   kivételt kaptak. A legtöbb keresés technikanévre jön („4-7-8 légzés”, „dobozlégzés”). Javaslat: a blog az
-   enciklopédiákhoz hasonlóan megnevezhet általánosan ismert technikákat, leírhatja a ritmusukat, a hatásukat és a
-   kockázataikat, és az adatlapra linkel; azt nem írja le, mi szerepel a Társaság programjában.
-   A három pillércikk már így készült; ha nem fogadod el, átírom őket.
-2. **Ütem:** heti egy cikk reális? Ha kevesebb, kéthetente egy is működik, csak lassabban.
-3. **Search Console és Google Cégprofil:** mindkettőt a te Google-fiókoddal kell létrehozni; végig tudlak vezetni rajta.
-4. **Fő felhívás a cikkek végén:** javaslom, hogy a Skool helyett az ingyenes 14 napos bevezető legyen az első
-   (a keresőből érkező olvasó még ismerkedik); a Skool másodikként marad.
+1. **Gyakorlatnevek a blogon: elfogadva.** A blog az enciklopédiákhoz hasonlóan megnevezhet általánosan ismert
+   technikákat, leírhatja a ritmusukat, a hatásukat és a kockázataikat, és az adatlapra linkel; azt nem írja le,
+   mi szerepel a Társaság programjában (CLAUDE.md 7.17).
+2. **Ütem:** heti 2-3 cikk.
+3. **Search Console és Google Cégprofil:** Bálint intézi a saját fiókjával.
+4. **Felhívás a cikkek végén:** marad a jelenlegi (a cikkszövegben az ingyenes bevezető, a cikk alatti dobozban a Skool).
