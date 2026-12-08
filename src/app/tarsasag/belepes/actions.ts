@@ -18,7 +18,7 @@ const schema = z.object({
 
 /** Csak belső, relatív útvonalra engedünk visszairányítani (open redirect ellen). */
 function safeNext(next: string | undefined) {
-  if (!next || !next.startsWith("/") || next.startsWith("//")) return tp("/program");
+  if (!next || !next.startsWith("/") || next.startsWith("//")) return tp("/admin");
   return next;
 }
 
@@ -35,10 +35,10 @@ export async function sendMagicLink(_prev: LoginState, formData: FormData): Prom
   const sent: LoginState = { status: "sent", email };
   const admin = createAdminClient();
 
-  // Fiókot csak sikeres fizetés hoz létre – belépéssel nem regisztrálunk. Ismeretlen címre nem
-  // küldünk levelet, de ugyanazt válaszoljuk, hogy ne derüljön ki, kinek van fiókja.
-  const { data: profile } = await admin.from("profiles").select("id, first_name").eq("email", email).maybeSingle();
-  if (!profile) return sent;
+  // Csak admin felület van: belépő linket kizárólag admin jogú fiók kap. Más címre nem küldünk levelet,
+  // de ugyanazt válaszoljuk, hogy ne derüljön ki, kinek van fiókja.
+  const { data: profile } = await admin.from("profiles").select("id, first_name, role").eq("email", email).maybeSingle();
+  if (!profile || (profile.role !== "admin" && profile.role !== "superadmin")) return sent;
 
   // Visszaélés ellen: egy címre legfeljebb percenként egy belépő levél.
   const { data: auth } = await admin.auth.admin.getUserById(profile.id);
@@ -51,10 +51,10 @@ export async function sendMagicLink(_prev: LoginState, formData: FormData): Prom
   }
   const res = await sendEmail(
     email,
-    "Belépő link a programodhoz",
+    "Belépő link az admin felülethez",
     [
-      profile.first_name ? `Kedves ${profile.first_name}!` : "Kedves Résztvevő!",
-      "Ezzel a linkkel léphetsz be a programod felületére. A link egyszer használható, és egy órán át érvényes – bármelyik eszközön megnyithatod.",
+      profile.first_name ? `Kedves ${profile.first_name}!` : "Szia!",
+      "Ezzel a linkkel léphetsz be az akardosbalint.hu admin felületére. A link egyszer használható, és egy órán át érvényes, bármelyik eszközön megnyithatod.",
       "Ha nem te kérted, nyugodtan hagyd figyelmen kívül ezt a levelet.",
     ],
     { href: link, label: "Belépek" },

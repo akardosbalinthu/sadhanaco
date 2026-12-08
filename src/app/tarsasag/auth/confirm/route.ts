@@ -8,8 +8,8 @@ export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
-  const nextParam = searchParams.get("next") ?? tp("/gyakorlas");
-  const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : tp("/gyakorlas");
+  const nextParam = searchParams.get("next") ?? tp("/admin");
+  const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : tp("/admin");
 
   const code = searchParams.get("code");
   const supabase = await createClient();

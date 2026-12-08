@@ -6,6 +6,13 @@ const TARSASAG_HOST_PREFIX = "tarsasag.";
 /** Élesben "" (aldomain), helyben "/tarsasag" – a NEXT_PUBLIC_TARSASAG_URL-ből. */
 const BASE = tarsasagBasePath();
 
+/**
+ * Az aldomain csak az admin felületet szolgálja ki. A megszűnt résztvevői oldalak (pl. régi levelekben
+ * szereplő /program, /gyakorlas linkek) az admin felületre visznek, ahonnan a belépés nélküli látogató
+ * a belépési oldalra kerül.
+ */
+const ADMIN_PATHS = /^\/tarsasag(\/(admin|belepes|auth)(\/.*)?|\/robots\.txt)?$/;
+
 export async function middleware(request: NextRequest) {
   const host = request.headers.get("host") ?? "";
   const { pathname } = request.nextUrl;
@@ -19,6 +26,12 @@ export async function middleware(request: NextRequest) {
     }
     if (pathname.startsWith("/api/")) return NextResponse.next();
     const internal = `/tarsasag${pathname === "/" ? "" : pathname}`;
+    if (!ADMIN_PATHS.test(internal)) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
     const rewrite = request.nextUrl.clone();
     rewrite.pathname = internal;
     return updateSession(request, internal, "", rewrite);
@@ -31,6 +44,12 @@ export async function middleware(request: NextRequest) {
       target.pathname = pathname.slice("/tarsasag".length) || "/";
       target.search = request.nextUrl.search;
       return NextResponse.redirect(target, 308);
+    }
+    if (!ADMIN_PATHS.test(pathname)) {
+      const url = request.nextUrl.clone();
+      url.pathname = `${BASE}/admin`;
+      url.search = "";
+      return NextResponse.redirect(url);
     }
     return updateSession(request, pathname, BASE);
   }

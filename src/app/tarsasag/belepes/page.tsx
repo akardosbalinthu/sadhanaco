@@ -1,8 +1,7 @@
 import { LoginForm } from "./login-form";
-import { skoolHref } from "@/components/skool-cta";
-import { GildedCard, linkClass } from "@/components/ornaments";
+import { GildedCard } from "@/components/ornaments";
 
-export const metadata = { title: "Belépés · Programom" };
+export const metadata = { title: "Belépés · Admin" };
 
 export default async function LoginPage({
   searchParams,
@@ -13,12 +12,10 @@ export default async function LoginPage({
   return (
     <main className="mx-auto flex max-w-sm flex-col justify-center px-6 py-24">
       <GildedCard className="p-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
-          Programom
-        </p>
+        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Admin</p>
         <h1 className="mt-3 font-serif text-3xl text-forest">Belépés</h1>
         <p className="mt-2 mb-8 text-sm text-ink-soft">
-          Jelszóra nincs szükség: egy egyszer használható belépő linket küldök az e-mail-címedre.
+          Az akardosbalint.hu admin felülete. Jelszó nincs: admin jogú e-mail-címre egy egyszer használható belépő linket küldök.
         </p>
         {hiba && (
           <p className="mb-6 rounded-md border border-gold/40 bg-gold-soft/20 p-3 text-sm text-ink-soft">
@@ -27,12 +24,6 @@ export default async function LoginPage({
         )}
         <LoginForm tovabb={tovabb} />
       </GildedCard>
-      <p className="mt-6 text-center text-sm text-ink-soft">
-        A Sādhana Társaság a Skoolon működik:{" "}
-        <a href={skoolHref()} className={linkClass}>
-          csatlakozom
-        </a>
-      </p>
     </main>
   );
 }

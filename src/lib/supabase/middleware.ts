@@ -1,8 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-/** A Társaság belső (átírt) útvonalai közül ezek nyilvánosak. */
-const PUBLIC_TARSASAG_PATHS = ["/tarsasag", "/tarsasag/belepes", "/tarsasag/auth", "/tarsasag/csatlakozas"];
+/** Az admin aldomain belső (átírt) útvonalai közül ezek érhetők el belépés nélkül. */
+const PUBLIC_TARSASAG_PATHS = ["/tarsasag/belepes", "/tarsasag/auth", "/tarsasag/robots.txt"];
 
 function isPublicTarsasagPath(pathname: string) {
   return PUBLIC_TARSASAG_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));

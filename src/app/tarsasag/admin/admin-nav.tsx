@@ -5,16 +5,10 @@ import { usePathname } from "next/navigation";
 
 const ITEMS = [
   { href: "", label: "Áttekintés" },
-  { href: "/jelentkezesek", label: "Jelentkezések" },
-  { href: "/idopontok", label: "Időpontok" },
-  { href: "/resztvevok", label: "Résztvevők" },
-  { href: "/ajanlatkeresek", label: "Ajánlatkérések" },
-  { href: "/tananyag", label: "Tananyag" },
-  { href: "/esemenyek", label: "Események" },
+  { href: "/esemenyek", label: "Nyílt Estek" },
   { href: "/blog", label: "Blog" },
-  { href: "/kedves-uzenetek", label: "Kedves Üzenetek" },
   { href: "/szamlak", label: "Számlák" },
-  { href: "/tagok", label: "Fiókok" },
+  { href: "/fiokok", label: "Fiókok" },
 ];
 
 /** Az admin alrészek menüje; a számok csak tájékoztatnak (nincs villogó jelvény). */
