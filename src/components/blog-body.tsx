@@ -1,4 +1,8 @@
 import { Fragment, type ReactNode } from "react";
+import { AUTO_LINK_LIMIT, findMentions, linkedTechHrefs } from "@/lib/blog-links";
+
+/** Az automatikus Tudástár-linkek állapota egy cikk megjelenítése alatt. */
+type Linker = { used: Set<string>; count: number; off: boolean };
 
 /**
  * A blogbejegyzés szövegének megjelenítése egyszerű jelölésekből (HTML nélkül, így nem lehet vele kódot becsempészni).
@@ -11,8 +15,13 @@ import { Fragment, type ReactNode } from "react";
  *   | fejléc | fejléc |  táblázat (a második sor | --- | --- |, külön bekezdésben)
  *   **félkövér**, *dőlt*, [link szövege](https://...), a sima webcímek is kattinthatók
  * Egy bekezdésen belül a sortörés megmarad.
+ *
+ * A Tudástár technikáinak első említése a bekezdésekben és a listákban automatikusan az adatlapra mutat
+ * (src/lib/blog-links.ts). A kézzel linkelt technikát nem linkeljük újra, az alcímekben, a táblázatban
+ * és a „Források” utáni részben nincs automatikus link.
  */
 export function BlogBody({ text }: { text: string }) {
+  const linker: Linker = { used: linkedTechHrefs(text), count: 0, off: false };
   const blocks = text
     .replace(/\r\n/g, "\n")
     .split(/\n\s*\n/)
@@ -59,7 +68,7 @@ export function BlogBody({ text }: { text: string }) {
             {para.map((l, k) => (
               <Fragment key={k}>
                 {k > 0 && <br />}
-                {inline(l)}
+                {inline(l, linker)}
               </Fragment>
             ))}
           </p>,
@@ -67,7 +76,7 @@ export function BlogBody({ text }: { text: string }) {
         para = [];
       }
       if (list) {
-        const items = list.items.map((it, k) => <li key={k}>{inline(it)}</li>);
+        const items = list.items.map((it, k) => <li key={k}>{inline(it, linker)}</li>);
         out.push(list.ordered ? <ol key={`${i}o${out.length}`}>{items}</ol> : <ul key={`${i}u${out.length}`}>{items}</ul>);
         list = null;
       }
@@ -77,7 +86,7 @@ export function BlogBody({ text }: { text: string }) {
             {quote.map((l, k) => (
               <Fragment key={k}>
                 {k > 0 && <br />}
-                {inline(l)}
+                {inline(l, linker)}
               </Fragment>
             ))}
           </blockquote>,
@@ -114,6 +123,7 @@ export function BlogBody({ text }: { text: string }) {
         quote.push(m[1]);
       } else {
         if (list || quote.length) flush();
+        if (/^(\*\*)?Források:?(\*\*)?$/i.test(l)) linker.off = true;
         para.push(l);
       }
     }
@@ -135,21 +145,42 @@ function Anchor({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-/** Soron belüli jelölések: link, félkövér, dőlt, sima webcím. */
-function inline(s: string): ReactNode[] {
+/** A szövegrészletben említett technikák első előfordulása link lesz (cikkenként legfeljebb AUTO_LINK_LIMIT). */
+function autolink(s: string, linker: Linker | undefined, keyBase: number): ReactNode[] {
+  if (!linker || linker.off || linker.count >= AUTO_LINK_LIMIT) return [s];
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of findMentions(s)) {
+    if (linker.used.has(m.href) || linker.count >= AUTO_LINK_LIMIT) continue;
+    linker.used.add(m.href);
+    linker.count++;
+    if (m.start > last) out.push(s.slice(last, m.start));
+    out.push(
+      <a key={`${keyBase}-${m.start}`} href={m.href} data-tudastar="">
+        {s.slice(m.start, m.end)}
+      </a>,
+    );
+    last = m.end;
+  }
+  if (last < s.length) out.push(s.slice(last));
+  return out;
+}
+
+/** Soron belüli jelölések: link, félkövér, dőlt, sima webcím; a sima szövegben automatikus Tudástár-linkek. */
+function inline(s: string, linker?: Linker): ReactNode[] {
   const re = /(\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\))|(\*\*([^*]+)\*\*)|(\*([^*\s][^*]*)\*)|(https?:\/\/[^\s)]+[^\s).,;!?])/g;
   const out: ReactNode[] = [];
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(s))) {
-    if (m.index > last) out.push(s.slice(last, m.index));
+    if (m.index > last) out.push(...autolink(s.slice(last, m.index), linker, out.length));
     const k = out.length;
     if (m[1]) out.push(<Anchor key={k} href={m[3]}>{inline(m[2])}</Anchor>);
-    else if (m[4]) out.push(<strong key={k}>{inline(m[5])}</strong>);
-    else if (m[6]) out.push(<em key={k}>{inline(m[7])}</em>);
+    else if (m[4]) out.push(<strong key={k}>{inline(m[5], linker)}</strong>);
+    else if (m[6]) out.push(<em key={k}>{inline(m[7], linker)}</em>);
     else if (m[8]) out.push(<Anchor key={k} href={m[8]}>{m[8].replace(/^https?:\/\/(www\.)?/, "")}</Anchor>);
     last = m.index + m[0].length;
   }
-  if (last < s.length) out.push(s.slice(last));
+  if (last < s.length) out.push(...autolink(s.slice(last), linker, out.length));
   return out;
 }

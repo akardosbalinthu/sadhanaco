@@ -10,6 +10,12 @@ import { PageHeader, linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { KnowledgeSearch, type KnowledgeItem } from "./search";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
+import { blogIndex } from "@/lib/blog-index";
+import { shortSummary } from "@/lib/blog-links";
+import { formatPostDate } from "@/lib/blog";
+
+// A „Legfrissebb írásaim” blokk miatt: cikk közzétételekor frissül, egyébként óránként.
+export const revalidate = 3600;
 
 export const metadata = pageMeta({
   title: "Tudástár: légzéstechnikai, meditációs és mantraenciklopédia · Kardos Bálint",
@@ -25,7 +31,8 @@ const NEEDS = [
   { title: "Fáradt vagy, lemerültél", breath: "faradt", med: "kimerult", mantra: "kimerult" },
 ] as const;
 
-export default function KnowledgePage() {
+export default async function KnowledgePage() {
+  const posts = (await blogIndex()).slice(0, 3);
   const items: KnowledgeItem[] = [
     ...BREATHWORKS.map((b) => ({
       kind: "b" as const,
@@ -205,6 +212,31 @@ export default function KnowledgePage() {
           ))}
         </ul>
       </section>
+
+      {posts.length > 0 && (
+        <section className="mt-16" aria-labelledby="a-blogon">
+          <h2 id="a-blogon" className="font-serif text-3xl text-forest">
+            Legfrissebb írásaim a blogon
+          </h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
+            A cikkekben a hétköznapi helyzetekből indulok ki, és ide, az adatlapokra linkelek.{" "}
+            <Link href="/blog" className={linkClass}>
+              Az összes írás
+            </Link>
+          </p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((p) => (
+              <li key={p.slug} className="min-w-0">
+                <Link href={`/blog/${p.slug}`} className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+                  <span className="block text-xs uppercase tracking-[0.14em] text-gold-ink">{p.published_at ? formatPostDate(p.published_at) : "Blog"}</span>
+                  <span className="mt-1 block font-serif text-xl leading-snug text-forest">{p.title}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-ink-soft">{shortSummary(p.excerpt, 140)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <aside className="mt-16 flex max-w-3xl gap-3 rounded-lg border border-alert/30 bg-paper-deep/50 p-4 text-sm leading-relaxed text-ink-soft">
         <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-alert" aria-hidden />

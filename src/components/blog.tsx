@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BlogBody } from "@/components/blog-body";
+import { MentionedTechniques } from "@/components/blog-links";
 import { excerptOf, formatPostDate, readingMinutes, type BlogListItem, type BlogPost } from "@/lib/blog";
 
 /** Bejegyzéskártya a bloglistán és a főoldalon; az egész kártya kattintható. */
@@ -57,6 +58,7 @@ export function BlogArticle({ post }: { post: Pick<BlogPost, "title" | "body" | 
       <div className="mt-10">
         <BlogBody text={post.body} />
       </div>
+      <MentionedTechniques body={post.body} />
     </article>
   );
 }

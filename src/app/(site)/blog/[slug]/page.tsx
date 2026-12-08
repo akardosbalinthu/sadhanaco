@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { BlogArticle, BlogPostCard } from "@/components/blog";
 import { SkoolCta } from "@/components/skool-cta";
 import { CompassDivider } from "@/components/ornaments";
-import { BLOG_LIST_COLUMNS, excerptOf } from "@/lib/blog";
+import { BLOG_LIST_COLUMNS, excerptOf, type BlogListItem } from "@/lib/blog";
+import { linkedBlogSlugs, techniquesIn } from "@/lib/blog-links";
 import { createPublicClient } from "@/lib/supabase/public";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 
@@ -32,16 +33,37 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
+/**
+ * Kapcsolódó cikkek: a közös Tudástár-technikák és a kölcsönös linkek alapján, egyenlőségnél a frissebb elöl
+ * (a lista már dátum szerint rendezett, a rendezés stabil). Ha kevés a kapcsolódó, a legfrissebbek töltik ki.
+ */
+function relatedPosts(post: { slug: string; body: string }, others: BlogListItem[], n: number): BlogListItem[] {
+  const mine = new Set(techniquesIn(post.body).map((t) => t.href));
+  const myLinks = linkedBlogSlugs(post.body);
+  const scored = others.map((o) => {
+    let score = 0;
+    for (const t of techniquesIn(o.body)) if (mine.has(t.href)) score += 2;
+    if (myLinks.has(o.slug)) score += 3;
+    if (linkedBlogSlugs(o.body).has(post.slug)) score += 3;
+    return { o, score };
+  });
+  return scored
+    .sort((a, b) => b.score - a.score)
+    .slice(0, n)
+    .map((s) => s.o);
+}
+
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
 
-  const { data: more } = await createPublicClient()
+  const { data: others } = await createPublicClient()
     .from("blog_posts")
     .select(BLOG_LIST_COLUMNS)
     .neq("id", post.id)
     .order("published_at", { ascending: false })
-    .limit(2);
+    .limit(60);
+  const more = relatedPosts(post, others ?? [], 3);
 
   const url = absoluteUrl(`/blog/${post.slug}`);
   const site = absoluteUrl("/").replace(/\/$/, "");
@@ -91,13 +113,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </div>
       </div>
 
-      {(more ?? []).length > 0 && (
+      {more.length > 0 && (
         <section className="mt-20" aria-labelledby="tovabbi">
           <h2 id="tovabbi" className="font-serif text-3xl text-forest">
             További írások
           </h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
-            {(more ?? []).map((p) => (
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {more.map((p) => (
               <BlogPostCard key={p.id} post={p} headingLevel="h3" />
             ))}
           </div>

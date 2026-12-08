@@ -9,9 +9,12 @@ import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { Crosslinks } from "@/components/crosslinks";
+import { FromTheBlog } from "@/components/blog-links";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const dynamicParams = false;
+// Az „Erről a blogon írtam” blokk miatt: cikk közzétételekor a blog címkéje frissíti, egyébként óránként.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return MEDITATIONS.map((m) => ({ slug: m.slug }));
@@ -288,6 +291,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
         </Section>
 
         <Crosslinks from={`m:${m.slug}`} targets={["b", "t"]} />
+        <FromTheBlog href={`/meditaciok/${m.slug}`} />
 
         {related.length > 0 && (
           <section aria-labelledby="rokon" className="space-y-4">

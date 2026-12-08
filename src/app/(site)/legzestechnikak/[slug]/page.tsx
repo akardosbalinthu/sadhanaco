@@ -6,6 +6,7 @@ import { cycleSeconds, formatSeconds, getBreathwork, levelOf, normalizeSearch, B
 import { lowerFirst } from "@/data/breathwork/format";
 import { BREATH_DIFFICULTY, CAUTION, EFFECTS, EVIDENCE, GOALS, LEVELS, RISKS, ROUTES, SCHOOLS } from "@/data/breathwork/taxonomy";
 import { Crosslinks } from "@/components/crosslinks";
+import { FromTheBlog } from "@/components/blog-links";
 import type { Breathwork } from "@/types/breathwork";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { RhythmBar } from "@/components/breath-rhythm";
@@ -21,6 +22,8 @@ function sameName(original: string, international: string): boolean {
 }
 
 export const dynamicParams = false;
+// Az „Erről a blogon írtam” blokk miatt: cikk közzétételekor a blog címkéje frissíti, egyébként óránként.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return BREATHWORKS.map((b) => ({ slug: b.slug }));
@@ -332,6 +335,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
         </Section>
 
         <Crosslinks from={`b:${b.slug}`} targets={["m", "t"]} />
+        <FromTheBlog href={`/legzestechnikak/${b.slug}`} />
 
         {related.length > 0 && (
           <section aria-labelledby="rokon" className="space-y-4">

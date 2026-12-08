@@ -4,6 +4,7 @@ import { z } from "zod";
 import { fmtDateTime, requireAdmin } from "@/lib/admin";
 import { resolvedSiteUrl, tp } from "@/lib/site";
 import { readingMinutes } from "@/lib/blog";
+import { techniquesIn } from "@/lib/blog-links";
 import { GildedCard } from "@/components/ornaments";
 import { deletePost, savePost, uploadInlineImage } from "../actions";
 import { Flash, label, one, smallButton, smallInput, smallPrimary, type SP } from "../../ui";
@@ -22,6 +23,7 @@ const HELP: [string, string][] = [
   ["![képleírás](https://...)", "kép (külön sorban)"],
   ["---", "elválasztó vonal"],
   ["| A | B |  (új sor)  | --- | --- |", "táblázat"],
+  ["Tudástár", "a technikák első említése magától az adatlapra mutat (pl. „dobozlégzés”, „testpásztázás”); a cikk alján és az adatlapokon is megjelenik a kapcsolat"],
 ];
 
 export default async function AdminBlogEditPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: SP }) {
@@ -128,6 +130,25 @@ export default async function AdminBlogEditPage({ params, searchParams }: { para
             className={`${smallInput} mt-1 w-full font-serif text-lg leading-relaxed`}
           />
         </label>
+
+        {(() => {
+          const techs = techniquesIn(post.body);
+          return (
+            <p className="text-sm text-ink-soft">
+              <span className="text-forest">Tudástár-linkek (a mentett szöveg alapján):</span>{" "}
+              {techs.length === 0
+                ? "a szöveg még nem említ technikát a Tudástárból."
+                : techs.map((t, i) => (
+                    <span key={t.href}>
+                      {i > 0 && ", "}
+                      <a href={resolvedSiteUrl().replace(/\/$/, "") + t.href} target="_blank" rel="noopener noreferrer" className="underline decoration-gold/50 underline-offset-4">
+                        {t.name}
+                      </a>
+                    </span>
+                  ))}
+            </p>
+          );
+        })()}
 
         <details className="text-sm text-ink-soft">
           <summary className="cursor-pointer text-forest">Formázási segítség</summary>

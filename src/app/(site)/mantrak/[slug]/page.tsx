@@ -6,6 +6,7 @@ import { getMantra, MANTRAS } from "@/data/mantras";
 import { FORMS, GOALS, MODES, TRADITIONS } from "@/data/mantras/taxonomy";
 import { CAUTION, DIFFICULTY, EVIDENCE } from "@/data/meditations/taxonomy";
 import { Crosslinks } from "@/components/crosslinks";
+import { FromTheBlog } from "@/components/blog-links";
 import type { Mantra } from "@/types/mantra";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
@@ -13,6 +14,8 @@ import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const dynamicParams = false;
+// Az „Erről a blogon írtam” blokk miatt: cikk közzétételekor a blog címkéje frissíti, egyébként óránként.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return MANTRAS.map((m) => ({ slug: m.slug }));
@@ -314,6 +317,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
         </Section>
 
         <Crosslinks from={`t:${m.slug}`} targets={["b", "m"]} />
+        <FromTheBlog href={`/mantrak/${m.slug}`} />
 
         {related.length > 0 && (
           <section aria-labelledby="rokon" className="space-y-4">

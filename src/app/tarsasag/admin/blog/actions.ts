@@ -1,9 +1,10 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 import { back, requireAdmin } from "@/lib/admin";
 import { slugify } from "@/lib/blog";
+import { BLOG_TAG } from "@/lib/blog-index";
 import { tp } from "@/lib/site";
 
 type Admin = Awaited<ReturnType<typeof requireAdmin>>["supabase"];
@@ -13,8 +14,9 @@ const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
-/** A nyilvános oldalak frissítése mentés után (bloglista, bejegyzés, főoldal). */
+/** A nyilvános oldalak frissítése mentés után (bloglista, bejegyzés, főoldal, a Tudástár „Erről a blogon” blokkjai). */
 function refresh(...slugs: (string | null | undefined)[]) {
+  revalidateTag(BLOG_TAG);
   revalidatePath("/blog");
   revalidatePath("/");
   revalidatePath("/sitemap.xml");

@@ -167,7 +167,13 @@ mobilbarát felület, magyar nyelvi jelölés.
 - [ ] **Google Search Console:** a webhely ellenőrzése (DNS-rekord a domainre), az oldaltérkép beküldése
   (`https://akardosbalint.hu/sitemap.xml`). Ez Bálint fiókjával végezhető el; utána havonta átnézzük.
 - [ ] **Bing Webmaster Tools:** importálás a Search Console-ból (5 perc; a ChatGPT keresése a Bing indexét is használja).
-- [ ] **Belső linkek az enciklopédiából:** az adatlapok aljára „Erről a blogon” blokk, ha van kapcsolódó cikk.
+- [x] **Belső linkhálózat blog ↔ Tudástár (2026. december 8.):**
+  - a cikk szövegében a Tudástár technikáinak első említése automatikusan az adatlapra mutat (cikkenként legfeljebb 12, a kézzel linkelt technikát nem linkeli újra; alcímben, táblázatban és a „Források” után nincs automatikus link). Felismerés: `src/lib/blog-links.ts` (ékezet- és toldalékfüggetlen; köznapi megfogalmazások a `CURATED`, a kizárt túl általános nevek a `STOP` listában);
+  - a cikk alján „A cikkben említett technikák a Tudástárban” kártyák;
+  - az adatlapokon „Erről a blogon írtam” blokk az adott technikát említő cikkekkel (`src/lib/blog-index.ts`, közzétételkor frissül);
+  - a „További írások” a közös technikák és a kölcsönös linkek alapján választ;
+  - a `/tudastar` oldalon „Legfrissebb írásaim a blogon”;
+  - az admin szerkesztő mutatja, mely technikákat ismerte fel a rendszer a szövegben.
 - [ ] **A blogcikk végi felhívás** mérése: melyik visz több feliratkozót, az ingyenes bevezető vagy a Skool.
 - [ ] Ha a forgalom megjön: a blog kategóriák (Légzés, Meditáció, Stressz, Alvás, Életmód) külön oldalai.
 
