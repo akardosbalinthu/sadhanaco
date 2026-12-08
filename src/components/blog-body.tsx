@@ -8,6 +8,7 @@ import { Fragment, type ReactNode } from "react";
  *   > idézet
  *   ![képleírás](https://...) önálló sorban: kép
  *   --- elválasztó vonal
+ *   | fejléc | fejléc |  táblázat (a második sor | --- | --- |, külön bekezdésben)
  *   **félkövér**, *dőlt*, [link szövege](https://...), a sima webcímek is kattinthatók
  * Egy bekezdésen belül a sortörés megmarad.
  */
@@ -20,6 +21,34 @@ export function BlogBody({ text }: { text: string }) {
 
   const out: ReactNode[] = [];
   blocks.forEach((lines, i) => {
+    // Táblázat: a bekezdés minden sora „|” jellel kezdődik, a második sor az elválasztó.
+    if (lines.length >= 2 && lines.every((l) => l.trim().startsWith("|")) && /^\|?\s*:?-{3,}/.test(lines[1].trim())) {
+      const cells = (l: string) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      const [head, , ...rows] = lines;
+      out.push(
+        <div key={`${i}t`} className="blog-table">
+          <table>
+            <thead>
+              <tr>
+                {cells(head).map((c, k) => (
+                  <th key={k}>{inline(c)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r, k) => (
+                <tr key={k}>
+                  {cells(r).map((c, j) => (
+                    <td key={j}>{inline(c)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>,
+      );
+      return;
+    }
     let para: string[] = [];
     let list: { ordered: boolean; items: string[] } | null = null;
     let quote: string[] = [];

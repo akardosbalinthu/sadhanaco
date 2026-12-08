@@ -21,6 +21,7 @@ const HELP: [string, string][] = [
   ["[szöveg](https://...)", "link"],
   ["![képleírás](https://...)", "kép (külön sorban)"],
   ["---", "elválasztó vonal"],
+  ["| A | B |  (új sor)  | --- | --- |", "táblázat"],
 ];
 
 export default async function AdminBlogEditPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: SP }) {

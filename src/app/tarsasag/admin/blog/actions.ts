@@ -104,6 +104,8 @@ export async function savePost(formData: FormData) {
 
   const publish = intent === "kozzetesz";
   if (publish && !d.body) back(path, { hiba: "Üres szöveggel nem tehető közzé a bejegyzés." });
+  // A piszkozatokban a saját élményre váró helyek jelölése: ilyen szöveg nem kerülhet ki.
+  if (publish && /\[SAJÁT TAPASZTALAT/i.test(d.body)) back(path, { hiba: "A szövegben még van [SAJÁT TAPASZTALAT] jelölés. Írd meg vagy töröld, és utána tedd közzé." });
   const status = publish ? "published" : intent === "visszavon" ? "draft" : current.status;
 
   const { error } = await supabase
