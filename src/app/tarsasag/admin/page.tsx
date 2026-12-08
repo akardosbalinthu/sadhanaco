@@ -22,7 +22,7 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
   const sp = await searchParams;
   const { supabase } = await requireAdmin();
   const nowIso = new Date().toISOString();
-  const [{ data: notes }, { data: nextEvents }, { count: published }, { count: drafts }] = await Promise.all([
+  const [{ data: notes }, { data: nextEvents }, { count: published }, { count: drafts }, { data: recent }] = await Promise.all([
     supabase.from("admin_notifications").select("*").is("read_at", null).order("created_at", { ascending: false }).limit(20),
     supabase
       .from("events")
@@ -34,6 +34,12 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
       .limit(1),
     supabase.from("blog_posts").select("id", { count: "exact", head: true }).eq("status", "published"),
     supabase.from("blog_posts").select("id", { count: "exact", head: true }).eq("status", "draft"),
+    supabase
+      .from("event_registrations")
+      .select("id, event_id, guest_name, guest_email, seats, created_at, events(title, starts_at)")
+      .eq("status", "confirmed")
+      .order("created_at", { ascending: false })
+      .limit(8),
   ]);
   const next = nextEvents?.[0];
   const { data: nextRegs } = next
@@ -77,6 +83,29 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
             Írások
           </Link>
         </GildedCard>
+      </section>
+
+      <section>
+        <H2>Legutóbbi Nyílt Est jelentkezések</H2>
+        {(recent ?? []).length === 0 ? (
+          <Empty>Még nincs fizetett jelentkezés.</Empty>
+        ) : (
+          <ul className="mt-6 space-y-2 text-sm">
+            {recent!.map((r) => {
+              const ev = r.events as unknown as { title: string; starts_at: string } | null;
+              return (
+                <li key={r.id} className="flex flex-wrap gap-x-3 border-b border-line/60 pb-2">
+                  <span className="w-40 text-ink-soft">{fmtDateTime(r.created_at)}</span>
+                  <span className="text-forest">{r.guest_name ?? r.guest_email}</span>
+                  {r.seats === 2 && <span className="text-ink-soft">2 jegy</span>}
+                  <Link href={tp(`/admin/esemenyek?esemeny=${r.event_id}`)} className="ml-auto text-ink-soft hover:text-gold-ink">
+                    {ev ? `${ev.title} · ${fmtDateTime(ev.starts_at)}` : "Nyílt Est"}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </section>
 
       <section>

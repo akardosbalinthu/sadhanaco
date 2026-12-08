@@ -88,8 +88,8 @@ const sections: LegalSection[] = [
       <>
         <p id="nyilt-est" className="scroll-mt-24">
           A Nyílt Estekre a weboldal űrlapján lehet jelentkezni, a részvételi díjat a Stripe fizetési oldalán fizeted meg.
-          A fizetésig a jelentkezésed adatait a weboldal adatbázisa tárolja (így tudjuk megtartani a helyedet), a sikeres
-          fizetés után pedig egy Google-űrlapba (Google Forms) és a hozzá tartozó táblázatba továbbítjuk őket. A
+          A jelentkezésed adatait a weboldal saját adatbázisa tárolja (a fizetésig így tudjuk megtartani a helyedet), és
+          csak a szervező látja őket a weboldal védett admin felületén; külső űrlapba vagy táblázatba nem kerülnek. A
           bankkártyád adatait csak a Stripe kezeli, mi nem látjuk.
         </p>
         <ul>
@@ -149,7 +149,7 @@ const sections: LegalSection[] = [
           <li><strong>Stripe Payments Europe Ltd.</strong> (a Nyílt Estek és a korábbi szolgáltatások bankkártyás fizetése, Írország)</li>
           <li><strong>Resend</strong> (tranzakciós e-mailek, USA; az EU és az USA közötti adatvédelmi keretrendszer alapján)</li>
           <li><strong>BunnyWay d.o.o. (bunny.net)</strong> (hang- és videóanyagok, Szlovénia)</li>
-          <li><strong>Google Ireland Ltd.</strong> (Google Meet: élő online alkalmak és konzultációk; Google Forms és Táblázatok: a Nyílt Est jelentkezések; Írország)</li>
+          <li><strong>Google Ireland Ltd.</strong> (Google Meet: élő online alkalmak; Írország)</li>
           <li><strong>Google</strong> (Gmail: levelezés)</li>
           <li><strong>Zoho</strong> (a domaines levelezési cím)</li>
           <li><strong>Billingo</strong> (a korábbi szolgáltatások számlázása)</li>

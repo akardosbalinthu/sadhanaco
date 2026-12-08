@@ -26,7 +26,7 @@ export interface WebhookDeps {
   sendProgramWelcome: (email: string, name: string, startsOn: string, created: boolean) => Promise<void>;
   /** Egyéni program: sikertelen részlet — levél az ügyfélnek és Bálintnak. */
   sendProgramPaymentFailed: (email: string, name: string) => Promise<void>;
-  /** Nyílt Est: a fizetett jelentkezés továbbítása a Google-űrlapba és a visszaigazoló levél (egyszer). */
+  /** Nyílt Est: a fizetett jelentkezés visszaigazoló levele (egyszer). */
   finalizeOpenEvening: (registrationId: string) => Promise<void>;
 }
 

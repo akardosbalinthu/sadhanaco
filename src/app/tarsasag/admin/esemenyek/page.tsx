@@ -112,7 +112,8 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
                       {REG_STATUS[r.status]}
                       {r.price_huf > 0 && ` · ${huf(r.price_huf)}`}
                       {r.seats === 2 && ` · 2 jegy${r.companion_name ? ` (kísérő: ${r.companion_name})` : ""}`}
-                      {r.form_forwarded_at && " · Google-űrlapba továbbítva"}
+                      {r.status === "confirmed" && (r.confirmation_sent_at ? " · visszaigazolva" : " · a visszaigazoló levél nem ment ki")}
+                      {` · ${fmtDateTime(r.created_at)}`}
                     </span>
                     {(r.phone || r.safety_note) && (
                       <span className="basis-full text-xs text-ink-soft">

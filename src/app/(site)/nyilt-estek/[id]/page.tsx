@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createPublicClient } from "@/lib/supabase/public";
 import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
-import { OpenEveningForm, TrackPaidRegistration } from "./google-form";
+import { OpenEveningForm, TrackPaidRegistration } from "./registration-form";
 import { CompassDivider, GildedCard } from "@/components/ornaments";
 import { EventDescription } from "@/components/event-description";
 import { jsonLd, openEveningLd, pageMeta } from "@/lib/seo";

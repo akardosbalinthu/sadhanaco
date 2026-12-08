@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { OPEN_EVENING_FORM } from "@/lib/open-evening-form";
+import { OPEN_EVENING_HEADCOUNTS } from "@/lib/open-evening-form";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getStripe } from "@/lib/stripe";
 import { resolvedSiteUrl, SITE } from "@/lib/site";
@@ -17,7 +17,7 @@ const schema = z
     firstName: z.string().trim().min(1).max(60),
     email: z.string().trim().toLowerCase().email(),
     phone: z.string().trim().max(30).regex(/^\+?[0-9 ()/-]{6,30}$/).optional(),
-    headcount: z.enum(OPEN_EVENING_FORM.headcountOptions),
+    headcount: z.enum(OPEN_EVENING_HEADCOUNTS),
     companion: z.string().trim().max(120).optional(),
     health: z.string().trim().min(2).max(1000),
     privacy: z.literal("on"),
@@ -55,7 +55,7 @@ const HINTS: Record<string, string> = {
 /**
  * Nyílt Est jelentkezés (2026. januártól fizetős): hely tartása az adatbázisban
  * (reserve_open_evening, 1 vagy 2 hely) → a feltételek elfogadásának rögzítése → Stripe Checkout.
- * Bálint Google-űrlapjába a jelentkezés csak a sikeres fizetés után kerül (Stripe webhook).
+ * A sikeres fizetést a Stripe webhook véglegesíti (visszaigazoló levél); a jelentkezők az admin felületen látszanak.
  */
 export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): Promise<OpenEveningState> {
   if (typeof fd.get("website") === "string" && (fd.get("website") as string).length > 0) {

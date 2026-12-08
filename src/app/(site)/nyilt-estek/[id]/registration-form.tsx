@@ -5,14 +5,14 @@ import { track } from "@/components/analytics";
 import { buttonPrimary, inputClass } from "@/components/ornaments";
 import { keepFields } from "@/lib/keep-fields";
 import { formatHuf } from "@/lib/site";
-import { OPEN_EVENING_FORM } from "@/lib/open-evening-form";
-import { submitOpenEvening, type OpenEveningState } from "./google-form-actions";
+import { OPEN_EVENING_HEADCOUNTS } from "@/lib/open-evening-form";
+import { submitOpenEvening, type OpenEveningState } from "./registration-actions";
 
 const label = "mb-1.5 block text-sm text-ink";
 const hint = "mt-1 block text-xs text-ink-soft";
 
 /**
- * A Nyílt Est jelentkezési űrlapja: ugyanazok a kérdések, mint Bálint Google-űrlapján.
+ * A Nyílt Est jelentkezési űrlapja; a jelentkezés az adatbázisba kerül, és az admin felületen látszik.
  * Elküldés után a Stripe fizetési oldalára visz; az űrlapba a jelentkezés a fizetés után kerül.
  */
 export function OpenEveningForm({ eventId, price }: { eventId: string; price: number }) {
@@ -67,7 +67,7 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
       <fieldset>
         <legend className={label}>Hány főre szeretnél regisztrálni?</legend>
         <div className="flex gap-6">
-          {OPEN_EVENING_FORM.headcountOptions.map((o) => (
+          {OPEN_EVENING_HEADCOUNTS.map((o) => (
             <label key={o} className="flex items-center gap-2 text-ink-soft">
               <input
                 type="radio"
