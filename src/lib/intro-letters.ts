@@ -234,7 +234,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       {
         p: "Ezekre az alapokra épül az Upāya Társaság első szakasza, a Jelenlét. Ez egy online közösség a Skoolon, ahol ősi jógikus légző- és meditációs gyakorlatokat tanítok modern, tudományos magyarázattal. Az első héten megérted, mi történik benned stressz alatt, és megtanulod az első légzőgyakorlatokat és egy alapmeditációt, vezetett hanganyagokkal.",
       },
-      { p: "Mellette hetente két élő jógaóra és egy közös meditáció, biztonságos lótuszülés mesterkurzus, havi kérdezz-felelek, és egy közösség, ahol a tagok a saját tapasztalataikat osztják meg egymással." },
+      { p: "Mellette heti élő közös meditáció, biztonságos lótuszülés mesterkurzus, havi kérdezz-felelek, és egy közösség, ahol a tagok a saját tapasztalataikat osztják meg egymással." },
       { p: "A Skool-tagság 7 napig díjmentesen kipróbálható, és bármikor lemondható." },
       { button: { label: "Kipróbálom a Skool-tagságot 7 napig ingyen", href: skool } },
       {

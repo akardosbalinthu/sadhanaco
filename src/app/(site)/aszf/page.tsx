@@ -268,7 +268,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Az élő alkalmak (heti jógaórák és közös meditáció, havi kérdezz-felelek, a {premium.name} és a {vip.name} tagoknak havi
+          Az élő alkalmak (heti közös meditáció, havi kérdezz-felelek, a {premium.name} és a {vip.name} tagoknak havi
           extra workshop) online zajlanak; időpontjukat a szolgáltató a Társaság
           naptárában teszi közzé. Az alkalmakról felvétel készülhet, amelyet a közösség tagjai visszanézhetnek. Ha nem szeretnél a
           felvételen szerepelni, kapcsold ki a kamerádat és a mikrofonodat, és kérdéseidet írásban tedd fel. Ha egy
