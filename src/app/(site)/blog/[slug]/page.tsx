@@ -43,17 +43,36 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     .order("published_at", { ascending: false })
     .limit(2);
 
+  const url = absoluteUrl(`/blog/${post.slug}`);
+  const site = absoluteUrl("/").replace(/\/$/, "");
+  // A szerző és a kiadó a gyökér gráfjára hivatkozik (src/app/layout.tsx: #balint, #organization).
   const ld = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: excerptOf(post, 160),
-    datePublished: post.published_at,
-    dateModified: post.updated_at,
-    inLanguage: "hu",
-    mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
-    ...(post.cover_image_url ? { image: [post.cover_image_url] } : {}),
-    author: { "@type": "Person", name: "Kardos Bálint", url: absoluteUrl("/rolam") },
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: post.title,
+        description: excerptOf(post, 160),
+        datePublished: post.published_at,
+        dateModified: post.updated_at,
+        inLanguage: "hu-HU",
+        mainEntityOfPage: url,
+        wordCount: post.body.split(/\s+/).filter(Boolean).length,
+        ...(post.cover_image_url ? { image: [post.cover_image_url] } : {}),
+        author: { "@type": "Person", "@id": `${site}/#balint`, name: "Kardos Bálint", url: absoluteUrl("/rolam") },
+        publisher: { "@id": `${site}/#organization` },
+        isPartOf: { "@type": "Blog", "@id": `${absoluteUrl("/blog")}#blog`, name: "Kardos Bálint blogja", url: absoluteUrl("/blog") },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Kezdőlap", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Blog", item: absoluteUrl("/blog") },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
   };
 
   return (

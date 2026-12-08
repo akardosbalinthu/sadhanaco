@@ -2,13 +2,16 @@ import { PageHeader } from "@/components/ornaments";
 import { BlogPostCard } from "@/components/blog";
 import { BLOG_LIST_COLUMNS } from "@/lib/blog";
 import { createPublicClient } from "@/lib/supabase/public";
-import { pageMeta } from "@/lib/seo";
+import { absoluteUrl, pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({
-  title: "Blog · Kardos Bálint",
-  description: "Rövid írások a légzésről, a meditációról és arról, hogyan tarthatod meg a nyugalmad a hétköznapokban.",
-  path: "/blog",
-});
+export const metadata = {
+  ...pageMeta({
+    title: "Blog: légzés, meditáció, nyugalom a hétköznapokban · Kardos Bálint",
+    description: "Írások a légzőgyakorlatokról, a meditációról és a stresszről, az életmódorvoslás szemével. Hogyan tarthatod meg a nyugalmad a hétköznapokban.",
+    path: "/blog",
+  }),
+  alternates: { canonical: absoluteUrl("/blog"), types: { "application/rss+xml": absoluteUrl("/blog/rss.xml") } },
+};
 
 // Közzétételkor az admin azonnal frissíti (revalidatePath); ez csak a biztonsági frissítés.
 export const revalidate = 300;
