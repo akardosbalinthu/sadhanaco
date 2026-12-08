@@ -59,19 +59,6 @@ export async function setRole(formData: FormData) {
 }
 
 // ---------------------------------------------------------------------------
-// Számlák
-// ---------------------------------------------------------------------------
-
-export async function setInvoiceNumber(formData: FormData) {
-  const { supabase } = await requireAdmin();
-  const id = uuid.parse(formData.get("id"));
-  const number = z.string().trim().min(1).max(100).safeParse(formData.get("number"));
-  if (!number.success) back("/szamlak", { hiba: "Add meg a számla sorszámát." });
-  const { error } = await supabase.from("invoices").update({ provider_invoice_number: number.data }).eq("id", id);
-  done("/szamlak", error, `A sorszám rögzítve: ${number.data}`);
-}
-
-// ---------------------------------------------------------------------------
 // Nyílt Estek
 // ---------------------------------------------------------------------------
 

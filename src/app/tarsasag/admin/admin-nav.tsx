@@ -7,7 +7,6 @@ const ITEMS = [
   { href: "", label: "Áttekintés" },
   { href: "/esemenyek", label: "Nyílt Estek" },
   { href: "/blog", label: "Blog" },
-  { href: "/szamlak", label: "Számlák" },
   { href: "/fiokok", label: "Fiókok" },
 ];
 
