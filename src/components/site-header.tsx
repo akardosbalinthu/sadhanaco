@@ -14,6 +14,7 @@ const nav = [
   { href: "/nyilt-estek", label: "Nyílt Estek" },
   { href: "/ingyenes", label: "Ingyenes" },
   { href: "/tudastar", label: "Tudástár" },
+  { href: "/blog", label: "Blog" },
 ];
 
 const navLink = "transition-colors duration-300 hover:text-gold-ink";
@@ -115,6 +116,7 @@ export function SiteFooter() {
             ["/nyilt-estek", "Nyílt Meditációs Estek"],
             ["/ingyenes", "Ingyenes bevezető"],
             ["/tudastar", "Tudástár"],
+            ["/blog", "Blog"],
             ["/legzestechnikak", "A Világ Légzéstechnikai Enciklopédiája"],
             ["/meditaciok", "A Világ Meditációs Enciklopédiája"],
             ["/mantrak", "A Világ Mantraenciklopédiája"],

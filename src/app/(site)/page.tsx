@@ -8,6 +8,9 @@ import { SkoolCta } from "@/components/skool-cta";
 import { INTRO } from "@/lib/intro";
 import { formatHuf } from "@/lib/site";
 import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
+import { BlogPostCard } from "@/components/blog";
+import { BLOG_LIST_COLUMNS } from "@/lib/blog";
+import { createPublicClient } from "@/lib/supabase/public";
 
 // A cím kulcsszóval indul (a márkanévre még nincs keresés), a leírás legfeljebb kb. 155 karakter.
 export const metadata = pageMeta({
@@ -151,7 +154,21 @@ function usd(n: number): string {
   return "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
-export default function HomePage() {
+// A legfrissebb blogbejegyzések miatt időnként újraépül; közzétételkor az admin azonnal frissíti.
+export const revalidate = 300;
+
+/** A legutóbbi három közzétett blogbejegyzés; hiba esetén (például ha a tábla még nincs kint) üres lista. */
+async function latestPosts() {
+  try {
+    const { data } = await createPublicClient().from("blog_posts").select(BLOG_LIST_COLUMNS).order("published_at", { ascending: false }).limit(3);
+    return data ?? [];
+  } catch {
+    return [];
+  }
+}
+
+export default async function HomePage() {
+  const posts = await latestPosts();
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
@@ -398,6 +415,32 @@ export default function HomePage() {
       </section>
 
       <CompassDivider className="my-20" />
+
+      {posts.length > 0 && (
+        <>
+          {/* Legfrissebb blogbejegyzések */}
+          <section data-reveal aria-labelledby="blog-friss">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Blog</p>
+                <h2 id="blog-friss" className="mt-2 text-balance font-serif text-3xl leading-snug text-forest">
+                  Legfrissebb írásaim
+                </h2>
+              </div>
+              <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm text-forest underline decoration-gold/50 underline-offset-4 hover:decoration-gold">
+                Minden írás <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {posts.map((p) => (
+                <BlogPostCard key={p.id} post={p} headingLevel="h3" />
+              ))}
+            </div>
+          </section>
+
+          <CompassDivider className="my-20" />
+        </>
+      )}
 
       {/* Gyakori kérdések */}
       <section data-reveal>

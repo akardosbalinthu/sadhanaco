@@ -1,0 +1,89 @@
+import { cache } from "react";
+import { notFound } from "next/navigation";
+import { BlogArticle, BlogPostCard } from "@/components/blog";
+import { SkoolCta } from "@/components/skool-cta";
+import { CompassDivider } from "@/components/ornaments";
+import { BLOG_LIST_COLUMNS, excerptOf } from "@/lib/blog";
+import { createPublicClient } from "@/lib/supabase/public";
+import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+
+export const revalidate = 300;
+
+// Az oldalak az első megnyitáskor készülnek el, és közzétételkor frissülnek.
+export function generateStaticParams() {
+  return [];
+}
+
+const getPost = cache(async (slug: string) => {
+  const { data } = await createPublicClient().from("blog_posts").select("*").eq("slug", slug).maybeSingle();
+  return data;
+});
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const post = await getPost((await params).slug);
+  if (!post) return {};
+  return pageMeta({
+    title: `${post.title} · Kardos Bálint`,
+    description: excerptOf(post, 160),
+    path: `/blog/${post.slug}`,
+    shareTitle: post.title,
+    image: post.cover_image_url ? { url: post.cover_image_url, alt: post.cover_alt ?? post.title } : undefined,
+    article: { publishedTime: post.published_at ?? post.created_at, modifiedTime: post.updated_at },
+  });
+}
+
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const post = await getPost((await params).slug);
+  if (!post) notFound();
+
+  const { data: more } = await createPublicClient()
+    .from("blog_posts")
+    .select(BLOG_LIST_COLUMNS)
+    .neq("id", post.id)
+    .order("published_at", { ascending: false })
+    .limit(2);
+
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: excerptOf(post, 160),
+    datePublished: post.published_at,
+    dateModified: post.updated_at,
+    inLanguage: "hu",
+    mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+    ...(post.cover_image_url ? { image: [post.cover_image_url] } : {}),
+    author: { "@type": "Person", name: "Kardos Bálint", url: absoluteUrl("/rolam") },
+  };
+
+  return (
+    <main className="py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
+      <BlogArticle post={post} />
+
+      <div className="mx-auto mt-16 max-w-2xl">
+        <CompassDivider className="mx-auto max-w-xs" />
+        <div className="mt-10 rounded-lg border border-line bg-paper-deep/50 p-8 text-center">
+          <p className="font-serif text-2xl text-forest">Gyakorolj velem rendszeresen</p>
+          <p className="mx-auto mt-3 max-w-md leading-relaxed text-ink-soft">
+            Az Upāya Társaságban hétről hétre együtt gyakorlunk, lépésről lépésre haladva a légzéstől a meditációig.
+          </p>
+          <SkoolCta className="mt-6" event="skool-blog" />
+        </div>
+      </div>
+
+      {(more ?? []).length > 0 && (
+        <section className="mt-20" aria-labelledby="tovabbi">
+          <h2 id="tovabbi" className="font-serif text-3xl text-forest">
+            További írások
+          </h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {(more ?? []).map((p) => (
+              <BlogPostCard key={p.id} post={p} headingLevel="h3" />
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}

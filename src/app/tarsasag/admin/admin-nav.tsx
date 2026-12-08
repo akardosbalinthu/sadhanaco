@@ -11,6 +11,7 @@ const ITEMS = [
   { href: "/ajanlatkeresek", label: "Ajánlatkérések" },
   { href: "/tananyag", label: "Tananyag" },
   { href: "/esemenyek", label: "Események" },
+  { href: "/blog", label: "Blog" },
   { href: "/kedves-uzenetek", label: "Kedves Üzenetek" },
   { href: "/szamlak", label: "Számlák" },
   { href: "/tagok", label: "Fiókok" },

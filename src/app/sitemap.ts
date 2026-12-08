@@ -16,6 +16,7 @@ const PAGES: {
   { path: "/ingyenes", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/nyilt-estek", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-12-07" },
   { path: "/rolam", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
+  { path: "/blog", priority: 0.7, changeFrequency: "weekly", lastModified: "2026-12-08" },
   { path: "/tudastar", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/legzestechnikak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/legzestechnikak/iranyzatok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
@@ -48,6 +49,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch {
     events = [];
   }
+  // A közzétett blogbejegyzések.
+  let posts: MetadataRoute.Sitemap = [];
+  try {
+    const { data } = await createPublicClient().from("blog_posts").select("slug, updated_at").order("published_at", { ascending: false });
+    posts = (data ?? []).map((p) => ({ url: `${base}/blog/${p.slug}`, lastModified: p.updated_at, changeFrequency: "monthly" as const, priority: 0.6 }));
+  } catch {
+    posts = [];
+  }
   // A Világ Meditációs Enciklopédiája adatlapjai (statikusak).
   const meditations: MetadataRoute.Sitemap = MEDITATIONS.map((m) => ({
     url: `${base}/meditaciok/${m.slug}`,
@@ -67,5 +76,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
-  return [...pages, ...breathworks, ...meditations, ...mantras, ...events];
+  return [...pages, ...posts, ...breathworks, ...meditations, ...mantras, ...events];
 }

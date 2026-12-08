@@ -20,6 +20,8 @@ export function pageMeta({
   shareTitle,
   shareDescription,
   noindex = false,
+  image,
+  article,
 }: {
   title: string;
   description: string;
@@ -29,22 +31,27 @@ export function pageMeta({
   shareTitle?: string;
   shareDescription?: string;
   noindex?: boolean;
+  /** Saját megosztási kép (például a blogbejegyzés borítóképe); alapból a közös kép. */
+  image?: { url: string; alt: string };
+  /** Blogbejegyzésnél: a megosztási adatok cikként jelennek meg. */
+  article?: { publishedTime: string; modifiedTime?: string };
 }): Metadata {
   const url = absoluteUrl(path);
+  const shareImage = image ? { url: image.url, alt: image.alt } : SHARE_IMAGE;
   return {
     title,
     description,
     alternates: { canonical: url },
     openGraph: {
-      type: "website",
+      ...(article ? { type: "article" as const, publishedTime: article.publishedTime, modifiedTime: article.modifiedTime, authors: ["Kardos Bálint"] } : { type: "website" as const }),
       locale: "hu_HU",
       siteName: "Kardos Bálint · Upāya Társaság",
       url,
       title: shareTitle ?? title,
       description: shareDescription ?? description,
-      images: [SHARE_IMAGE],
+      images: [shareImage],
     },
-    twitter: { card: "summary_large_image", title: shareTitle ?? title, description: shareDescription ?? description, images: [SHARE_IMAGE.url] },
+    twitter: { card: "summary_large_image", title: shareTitle ?? title, description: shareDescription ?? description, images: [shareImage.url] },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }
