@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { buttonSecondary, CompassDivider, GildedCard, SectionTitle } from "@/components/ornaments";
 import { Portrait } from "@/components/portrait";
+import { Testimonials } from "@/components/testimonials";
 import { DawnLandscape, Sprout, WindingPath } from "@/components/illustrations";
 import { approxHuf, COMMUNITY, MEMBERSHIPS, STAGES } from "@/lib/community";
 import { SkoolCta } from "@/components/skool-cta";
@@ -73,8 +74,7 @@ const PILLARS = [
   },
 ];
 
-// Tudományos háttér (2026. december 7.): amíg a Nyílt Estek résztvevőinek visszajelzései meg nem érkeznek,
-// a bizalmat publikált kutatások adják. Csak óvatos, a forrással egyező állítás; gyakorlatnév nem szerepelhet.
+// Tudományos háttér (2026. december 7.): a résztvevői visszajelzések mellett publikált kutatások is erősítik a bizalmat. Csak óvatos, a forrással egyező állítás; gyakorlatnév nem szerepelhet.
 const RESEARCH = [
   {
     stat: "Napi 5 perc",
@@ -272,7 +272,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Társadalmi bizonyíték: publikált kutatások (amíg a résztvevői visszajelzések meg nem érkeznek) */}
+      {/* Társadalmi bizonyíték: a Nyílt Est résztvevőinek valódi visszajelzései (2026. december 9.) */}
+      <section data-reveal className="pb-20">
+        <Testimonials />
+      </section>
+
+      {/* Tudományos háttér: publikált kutatások */}
       <section data-reveal className="band py-14">
         <SectionTitle eyebrow="Tudományos háttér" title="Amit a kutatások mutatnak" />
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">

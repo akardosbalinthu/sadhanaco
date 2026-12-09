@@ -5,6 +5,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
 import { buttonPrimary, CompassDivider, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
 import { EveningLamp } from "@/components/illustrations";
+import { Testimonials } from "@/components/testimonials";
 import { OpenEveningWaitlistForm } from "./waitlist-form";
 import { jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
 import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
@@ -144,6 +145,11 @@ export default async function OpenEveningsPage() {
         </ol>
       </section>
 
+      <CompassDivider className="my-20" />
+
+      <section data-reveal>
+        <Testimonials eyebrow="Visszajelzések" title="Így élték meg a résztvevők" />
+      </section>
       <CompassDivider className="my-20" />
 
       <section data-reveal>

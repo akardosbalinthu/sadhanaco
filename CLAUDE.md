@@ -274,7 +274,7 @@ A tananyag négy egymásra épülő lépcsőből áll. A belépő tagok látják
 - **Megszólítás:** a felületen és a levelekben Bálint egyes szám első személyben beszél („küldöm”, „várlak”); a jogi szövegek maradnak többes számban. Megszólítás a levelekben: „Kedves Tagtárs!”. Kerülendő: tükörfordítás („földelés”, „1-on-1”, „&”), „csomag” helyett „tagság”, „Q&A” helyett „kérdezz-felelek”, „egyéni konzultáció”.
 - **Arculat:** a meleg törtfehér–erdőzöld–arany paletta marad, de kevesebb keret és díszítés (a sarokdísz csak kiemelt elemen: `GildedCard ornate`), lassú, csak színátmenetes mozgás, nagyobb levegő; saját vonalas illusztrációk: `src/components/illustrations.tsx`.
 - **Bemutatkozás:** soha nem „Kardos Bálint vagyok” — Bálint nem a neve. Helyette: „A nevem Kardos Bálint” vagy „Kardos Bálintnak hívnak”.
-- **Valós vélemények nélkül** — kitalált ajánlást nem használunk; a bizalmat a végzettségek, a módszer és a feltételek (próbaidő, bármikor lemondható) adják.
+- **Csak valós vélemények** — kitalált ajánlást nem használunk. 2026. december 9-től a Nyílt Est résztvevőinek valódi, névtelen visszajelzései szerepelnek a főoldalon és a Nyílt Estek oldalon (összesített átlag 1-10-es skálán és százalékban, három szó szerinti idézet; `src/lib/testimonials.ts`, `src/components/testimonials.tsx`). Új visszajelzés csak szó szerint, az űrlapból kerülhet be.
 
 ### 7.7 Nyitott kérdések (implementáció előtt egyeztetni)
 - A kereten felüli Kedves Üzenetek és a Nyílt Estek „hozzájárulása” is szabadon választott összegű szolgáltatási díjként, AAM számlával megy-e (feltételezés: igen).
