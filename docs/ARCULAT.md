@@ -34,7 +34,7 @@ A weboldal egyetlen célja a konzultációfoglalás az **Acélidegek Mentorprogr
 - **Konzultáció:** ingyenes, 55 perces, online (az időpontok alapból 55 percesek, 028-as migráció). A „Foglalj konzultációt” gomb a kérdőívre visz (`/jelentkezes`, 4. változat, 2026. november 28.): 14 kérdés (megnyugvás, alvás, kikapcsolás, reakciók, figyelem, döntés nyomás alatt + szándék és kezdés), „Mi az, amin a legjobban szeretnél változtatni?”, név, e-mail, telefon. Az eredmény az **Idegrendszer-térkép** egy első lépéssel; aki most kezdene (14. kérdés 8–10), időpontot választ, a többieket a Nyílt Estre hívjuk. A `/konzultacio` a kérdőívre irányít.
 - **Nem központi üzenet:** a magány és a „kapcsolódás”; A Társaság nem szerepel.
 - **Lábléc:** „A program életmód- és stresszkezelési mentorálás, nem orvosi vagy pszichológiai kezelés, és nem helyettesíti azt.”
-- **Visszajelzés-szakasz:** kitalált vélemény nem lehet. 2026. december 9-től a Nyílt Est valódi, névtelen visszajelzései látszanak (főoldal, Nyílt Estek oldal): összesített átlag és szó szerinti idézetek, adatok: `src/lib/testimonials.ts`.
+- **Visszajelzés-szakasz:** kitalált vélemény nem lehet. 2026. december 9-től a Nyílt Est valódi, névtelen visszajelzései látszanak (főoldal, Nyílt Estek oldal): rövid blokk: csak az összesített átlagpontszám zölddel és szó szerinti idézetek, adatok: `src/lib/testimonials.ts`.
 - A Nyílt Estek, az Egy Kedves Üzenet és a Cégeknek oldal megmarad, a kezdőlap csak a záró részben említi a Nyílt Estet.
 
 ## 1. A fő üzenet (2026. november 25.; a 0. pont felülírja)
