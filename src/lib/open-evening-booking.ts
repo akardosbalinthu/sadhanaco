@@ -2,7 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 import { sendEmail } from "@/lib/email";
-import { formatEventDate, formatHuf, formatTime, resolvedSiteUrl } from "@/lib/site";
+import { SITE, formatEventDate, formatHuf, formatTime, resolvedSiteUrl, resolvedTarsasagUrl } from "@/lib/site";
 import { techEntry, techHrefOf, type TechEntry } from "@/lib/blog-links";
 
 type Admin = SupabaseClient<Database>;
@@ -15,13 +15,13 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
   const { data: reg, error } = await admin
     .from("event_registrations")
     .select(
-      "id, status, guest_name, guest_first_name, guest_email, seats, companion_name, phone, safety_note, price_huf, confirmation_sent_at, events(id, title, description, starts_at, ends_at, location, is_online)",
+      "id, status, guest_name, guest_first_name, guest_email, seats, companion_name, phone, safety_note, price_huf, confirmation_sent_at, events(id, title, description, starts_at, ends_at, location, is_online, capacity)",
     )
     .eq("id", registrationId)
     .maybeSingle();
   if (error || !reg) throw new Error(`Ismeretlen Nyílt Est foglalás: ${registrationId}`);
   if (reg.status !== "confirmed" || !reg.guest_email || !reg.guest_name) return;
-  const ev = reg.events as unknown as { id: string; description: string | null; title: string; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean };
+  const ev = reg.events as unknown as { id: string; description: string | null; title: string; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean; capacity: number | null };
 
   if (!reg.confirmation_sent_at) {
     const site = resolvedSiteUrl().replace(/\/$/, "");
@@ -34,7 +34,41 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
     } else {
       console.error("Nyílt Est visszaigazolás nem ment ki", reg.id, mail.error);
     }
+    // Értesítő Bálintnak; ugyanabban az ágban, hogy foglalásonként egyszer menjen (a webhook-újrapróbálkozásnál ne ismétlődjön).
+    await notifyAdmin(admin, { ...reg, guest_name: reg.guest_name, guest_email: reg.guest_email }, ev, mail.ok).catch((e) =>
+      console.error("Nyílt Est admin-értesítő nem ment ki", reg.id, e),
+    );
   }
+}
+
+async function notifyAdmin(
+  admin: Admin,
+  reg: { id: string; guest_name: string; guest_email: string; seats: number; companion_name: string | null; phone: string | null; safety_note: string | null; price_huf: number },
+  ev: { id: string; title: string; starts_at: string; capacity: number | null },
+  guestMailOk: boolean,
+): Promise<void> {
+  const { data: regs } = await admin.from("event_registrations").select("seats").eq("event_id", ev.id).neq("status", "cancelled");
+  const taken = (regs ?? []).reduce((n, r) => n + (r.seats ?? 1), 0);
+  const left = ev.capacity == null ? null : Math.max(ev.capacity - taken, 0);
+  const tarsasag = resolvedTarsasagUrl().replace(/\/$/, "");
+  const res = await sendEmail(
+    SITE.adminEmail,
+    `Új Nyílt Est jelentkezés: ${reg.guest_name} (${reg.seats} jegy)`,
+    [
+      `Új jelentkezés érkezett, a fizetés sikeres volt.`,
+      `Az est: ${ev.title}, ${formatEventDate(ev.starts_at)}, ${formatTime(ev.starts_at)}`,
+      `Jelentkező: ${reg.guest_name} (${reg.guest_email})${reg.phone ? `, telefon: ${reg.phone}` : ""}`,
+      `Jegyek: ${reg.seats}${reg.seats === 2 ? `, kísérő: ${reg.companion_name ?? "nincs megadva"}` : ""}`,
+      `Fizetett összeg: ${formatHuf(reg.price_huf)}`,
+      reg.safety_note?.trim() && !/^nincs\.?$/i.test(reg.safety_note.trim())
+        ? "Egészségi megjegyzést is írt, az admin felületen a jelentkezők között látod."
+        : "Egészségi megjegyzést nem írt.",
+      left == null ? `Eddig ${taken} hely foglalt.` : `Foglalt helyek: ${taken} / ${ev.capacity}, szabad: ${left}.`,
+      ...(guestMailOk ? [] : ["Figyelem: a jelentkezőnek a visszaigazoló levél nem ment ki, kérlek, írj neki."]),
+    ],
+    { href: `${tarsasag}/admin/esemenyek`, label: "Jelentkezők az admin felületen" },
+  );
+  if (!res.ok) throw new Error(String(res.error));
 }
 
 type ConfirmEvent = { title: string; description: string | null; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean };
