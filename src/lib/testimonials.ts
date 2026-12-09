@@ -33,15 +33,14 @@ export const FEEDBACK: { scores: Scores; quote: string }[] = [
 const all = FEEDBACK.flatMap((f) => Object.values(f.scores));
 const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
-/** Összesített átlag (minden kérdés, minden kitöltés) és százalékban; a kijelzés két tizedesre kerekít. */
+/** Összesített átlag (minden kérdés, minden kitöltés), 1-10-es pontszámként; a kijelzés két tizedesre kerekít. */
 export const FEEDBACK_SUMMARY = {
   count: FEEDBACK.length,
   average: avg(all),
-  percent: avg(all) * 10,
   perQuestion: FEEDBACK_QUESTIONS.map((q) => ({ ...q, average: avg(FEEDBACK.map((f) => f.scores[q.key])) })),
 };
 
-/** Magyar tizedesvesszős formázás két tizedesre: 9.8888 → „9,89”, 98.888 → „98,89”, 10 → „10”. */
+/** Magyar tizedesvesszős formázás két tizedesre: 9.8888 → „9,89”, 10 → „10”. */
 export function fmtScore(n: number): string {
   const r = Math.round(n * 100) / 100;
   return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(".", ",");

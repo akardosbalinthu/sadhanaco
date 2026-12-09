@@ -13,7 +13,6 @@ export function Testimonials({ eyebrow = "Visszajelzések", title = "Akik már e
             {fmtScore(s.average)}
             <span className="text-2xl text-ink-soft"> / 10</span>
           </p>
-          <p className="mt-1 font-serif text-lg text-forest">{fmtScore(s.percent)}% elégedettség</p>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">
             {s.count} résztvevő névtelen visszajelzésének átlaga, 1-10-es skálán.
           </p>
