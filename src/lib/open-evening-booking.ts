@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 import { sendEmail } from "@/lib/email";
 import { formatEventDate, formatHuf, formatTime, resolvedSiteUrl } from "@/lib/site";
+import { techEntry, techHrefOf, type TechEntry } from "@/lib/blog-links";
 
 type Admin = SupabaseClient<Database>;
 
@@ -23,10 +24,11 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
   const ev = reg.events as unknown as { id: string; description: string | null; title: string; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean };
 
   if (!reg.confirmation_sent_at) {
-    const mail = await sendEmail(reg.guest_email, `Visszaigazolás: ${ev.title}`, confirmationParagraphs({ ...reg, guest_name: reg.guest_name }, ev), {
-      href: `${resolvedSiteUrl().replace(/\/$/, "")}/nyilt-estek/${ev.id}`,
-      label: "Az est részletei",
-    });
+    const site = resolvedSiteUrl().replace(/\/$/, "");
+    const mail = await sendEmail(reg.guest_email, `Visszaigazolás: ${ev.title}`, confirmationParagraphs({ ...reg, guest_name: reg.guest_name }, ev), [
+      { href: `${site}/nyilt-estek/${ev.id}`, label: "Az est részletei" },
+      ...encyclopediaEntries(ev.description).map((t) => ({ href: `${site}${t.href}`, label: `${t.name}: ismertető (${ENCYCLOPEDIA[t.kind]})` })),
+    ]);
     if (mail.ok) {
       await admin.from("event_registrations").update({ confirmation_sent_at: new Date().toISOString() }).eq("id", reg.id);
     } else {
@@ -46,6 +48,11 @@ export function confirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent): strin
   const place = rawPlace.replace(/\s*\([^)]*\)\s*$/, "").trim();
   const pending = /egyeztet|hamarosan|később/i.test(rawPlace) || !place;
   const bring = sectionOf(ev.description, /^mit hozz magaddal\??$/i);
+  // A „jelentkezés előtt írj nekem” mondat a fizetés után már nem illik; helyette a levél saját kérése szerepel.
+  const notFor = sectionOf(ev.description, /^kinek nem ajánlott\??$/i)
+    ?.replace(/\s*Ha bizonytalan vagy[^.]*\./i, "")
+    .trim();
+  const entries = encyclopediaEntries(ev.description);
 
   const two = reg.seats === 2;
   return [
@@ -57,9 +64,35 @@ export function confirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent): strin
     `Időpont: ${time}`,
     `Helyszín: ${place || "Budapest"}${pending ? ". A pontos helyszínt e-mailben megírom, amint véglegessé válik." : ""}`,
     ...(bring ? [`Mit hozz magaddal? ${bring}`] : []),
+    "Óvintézkedések:",
+    ...(notFor ? [`${notFor} Ha ezek közül bármelyik érint, kérlek, az est előtt válaszolj erre a levélre, és átbeszéljük, hogyan vehetsz részt biztonságosan.`] : []),
+    "Az esten mindenki a saját tempójában és a saját határain belül gyakorol: bármikor lassíthatsz, megállhatsz, vagy átválthatsz nyugodt légzésre. Ha szédülsz, zsibbadást vagy rosszullétet érzel, állj meg, ülj le, és szólj nekem.",
+    ...(entries.length
+      ? [
+          `Ha előre olvasnál a gyakorlatról, a lenti ${entries.length > 1 ? "linkeken" : "linken"} megtalálod az ismertetőjét az enciklopédiámban: eredete, menete, tudományos háttere és a kockázatai.`,
+        ]
+      : []),
     `${two ? "Ha valamelyikőtök mégsem tud eljönni, a jegyet" : "Ha mégsem tudsz eljönni, a jegyedet"} átadhatod valaki másnak: elég, ha válaszolsz erre a levélre, és megírod az új résztvevő nevét és e-mail-címét.`,
     "Szeretettel várlak!",
   ];
+}
+
+const ENCYCLOPEDIA: Record<TechEntry["kind"], string> = {
+  m: "Meditációs Enciklopédia",
+  b: "Légzéstechnikai Enciklopédia",
+  t: "Mantraenciklopédia",
+};
+
+/** Az est leírásában linkelt Tudástár-adatlapok (meditáció, légzéstechnika, mantra), ismétlés nélkül. */
+function encyclopediaEntries(description: string | null): TechEntry[] {
+  if (!description) return [];
+  const out = new Map<string, TechEntry>();
+  for (const url of description.match(/(?:https?:\/\/(?:www\.)?akardosbalint\.hu)?\/(?:meditaciok|legzestechnikak|mantrak)\/[a-z0-9-]+/gi) ?? []) {
+    const href = techHrefOf(url);
+    const entry = href && techEntry(href);
+    if (entry) out.set(entry.href, entry);
+  }
+  return [...out.values()];
 }
 
 /** Az est leírásából egy címsoros szakasz szövege (például a „Mit hozz magaddal?” rész). */
