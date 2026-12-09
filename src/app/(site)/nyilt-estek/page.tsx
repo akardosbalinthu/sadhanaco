@@ -18,7 +18,7 @@ const FLOW = [
 ];
 
 const GOOD_TO_KNOW = [
-  { Icon: Users, title: "Kis csoport", text: "Legfeljebb 15 fő, hogy mindenkire jusson figyelem." },
+  { Icon: Users, title: "Kis csoport", text: "Legfeljebb 8 fő, hogy mindenkire jusson figyelem." },
   { Icon: SproutIcon, title: "Nem kell tapasztalat", text: "Ha még sosem meditáltál, éppen jó helyen vagy. Ha már gyakorolsz, itt elmélyítheted a gyakorlásodat." },
   { Icon: Shirt, title: "Kényelmes ruha", text: "Olyat vegyél fel, amelyben nyugodtan tudsz ülni és szabadon lélegezni." },
   {
@@ -31,7 +31,7 @@ const GOOD_TO_KNOW = [
 export const metadata = pageMeta({
   title: "Meditáció Budapesten: Nyílt Meditációs Estek · Kardos Bálint",
   description:
-    "Havonta egy nyugodt este Budapesten, legfeljebb 15 fővel: vezetett légzés- és figyelemgyakorlás, előzetes tapasztalat nélkül. Meditáció kezdőknek is.",
+    "Havonta egy nyugodt este Budapesten, legfeljebb 8 fővel: vezetett légzés- és figyelemgyakorlás, előzetes tapasztalat nélkül. Meditáció kezdőknek is.",
   path: "/nyilt-estek",
   shareTitle: "Nyílt Meditációs Estek Budapesten · Kardos Bálint",
 });
