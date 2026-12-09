@@ -14,7 +14,10 @@ export function Testimonials({ eyebrow = "Visszajelzések", title = "Akik már e
         {FEEDBACK.map((f, i) => (
           <li key={i}>
             <figure className="flex h-full flex-col rounded-lg border border-line bg-paper px-5 py-5">
-              <blockquote className="flex-1 font-serif text-lg leading-relaxed text-forest">„{f.quote}”</blockquote>
+              <div className="flex-1">
+                <blockquote className="font-serif text-lg leading-relaxed text-forest">„{f.quote}”</blockquote>
+                {f.summary && <p className="mt-3 text-sm leading-relaxed text-ink-soft">Pontszámai alapján {f.summary}</p>}
+              </div>
               <figcaption className="mt-4 text-sm text-ink-soft">Nyílt Est résztvevő</figcaption>
             </figure>
           </li>
