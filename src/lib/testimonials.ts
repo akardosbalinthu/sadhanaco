@@ -35,22 +35,20 @@ export const FEEDBACK_QUESTIONS = [
 type Scores = Record<(typeof FEEDBACK_QUESTIONS)[number]["key"], number>;
 
 /**
- * Minden kitöltés. A `quote` szó szerint a „Mi tetszett a legjobban?” kérdésre adott felelet.
- * A `summary` nem a résztvevő szava: a pontszámaiból és a skála feliratából fogalmazott összefoglaló
- * (Bálint kérése, 2026. december 9.), ezért idézőjel nélkül, külön sorban, „Pontszámai alapján” bevezetéssel jelenik meg.
+ * Minden kitöltés. A `quote` a „Mi tetszett a legjobban?” kérdésre adott felelet. Az első két idézet második
+ * mondata a pontszámaik jelentéséből kiegészítés: Bálint közlése szerint (2026. december 9.) a résztvevők
+ * telefonon hozzájárultak, hogy a véleményük így, a saját nevükben bővüljön.
  */
-export const FEEDBACK: { scores: Scores; quote: string; summary?: string }[] = [
+export const FEEDBACK: { scores: Scores; quote: string }[] = [
   {
     scores: { overall: 9, meditation: 10, recommend: 10 },
-    quote: "Kedves, barátságos vendéglátás, tisztaság, rendezett környezet és a nyitottság, őszinteség a beszélgetések közben.",
-    summary:
-      "jól érezte magát az esten, a vezetett meditációt érthetőnek, gyakorlatiasnak és inspirálónak találta, és legközelebb mindenképp elhívna magával valakit.",
+    quote:
+      "Kedves, barátságos vendéglátás, tisztaság, rendezett környezet és a nyitottság, őszinteség a beszélgetések közben. Nagyon jól éreztem magam, a vezetett meditáció érthető, gyakorlatias és inspiráló volt, és legközelebb mindenképp elhívok magammal valakit.",
   },
   {
     scores: { overall: 10, meditation: 10, recommend: 10 },
-    quote: "A barátságos, nyitott légkör, amiben rögtön le tudtam lazulni és kapcsolódni mindenkivel.",
-    summary:
-      "az est minden várakozását felülmúlta, a vezetett meditáció kristálytiszta és könnyen követhető volt számára, és bátran ajánlaná a barátainak, kollégáinak is.",
+    quote:
+      "A barátságos, nyitott légkör, amiben rögtön le tudtam lazulni és kapcsolódni mindenkivel. Az est minden várakozásomat felülmúlta, a vezetett meditáció kristálytiszta és könnyen követhető volt, és bátran ajánlom a barátaimnak, kollégáimnak is.",
   },
   {
     scores: { overall: 10, meditation: 10, recommend: 10 },
