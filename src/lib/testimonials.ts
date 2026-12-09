@@ -53,7 +53,7 @@ export const FEEDBACK: { scores: Scores; quote: string }[] = [
   {
     scores: { overall: 10, meditation: 10, recommend: 10 },
     quote:
-      "Maga a meditáció, a társaság, illetve az, hogy nem kimondottan egy formális esemény volt olyan értelemben, hogy nem volt feltétlenül szigorú időkeretekhez kötve. Nyugodtan volt idő arra, hogy fejben is megérkezz, illetve a meditáció után is volt bőven idő visszatérni, feldolgozni a tapasztalást, beszélgetni, megismerni a másikat.",
+      "Ami a legjobban tetszett: maga a meditáció, a társaság, illetve az, hogy nem kimondottan egy formális esemény volt olyan értelemben, hogy nem volt feltétlenül szigorú időkeretekhez kötve. Nyugodtan volt idő arra, hogy fejben is megérkezz, illetve a meditáció után is volt bőven idő visszatérni, feldolgozni a tapasztalást, beszélgetni, megismerni a másikat.",
   },
 ];
 
