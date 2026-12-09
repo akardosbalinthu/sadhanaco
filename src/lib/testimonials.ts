@@ -4,11 +4,32 @@
  * kitalált vagy szerkesztett vélemény nem kerülhet ide (ARCULAT.md, hangnem.md).
  */
 
-/** Az űrlap három pontozós kérdése (1-10), a 10-es skálavég eredeti feliratával. */
+/**
+ * Az űrlap három pontozós kérdése (1-10), a 10-es skálavég eredeti feliratával (`top`) és a 10 pont
+ * közérthető jelentésével (`meaning`, Bálint kérése, 2026. december 9.; a skálavég feliratából és a kérdésből).
+ */
 export const FEEDBACK_QUESTIONS = [
-  { key: "overall", label: "Összbenyomás", question: "Mennyire érezted jól magad összességében az eseményen?", top: "Remek volt, minden várakozásomat felülmúlta" },
-  { key: "meditation", label: "Vezetett meditáció", question: "Mennyire találtad hasznosnak és érthetőnek a vezetett meditációt?", top: "Gyakorlatias, inspiráló és kristálytiszta volt" },
-  { key: "recommend", label: "Ajánlás", question: "Mennyire ajánlanád a következő Nyílt Estünket egy barátodnak vagy kollégádnak?", top: "Mindenképp elhívnám magammal legközelebb" },
+  {
+    key: "overall",
+    label: "Összbenyomás",
+    question: "Mennyire érezted jól magad összességében az eseményen?",
+    top: "Remek volt, minden várakozásomat felülmúlta",
+    meaning: "jól érezte magát, az est minden várakozását felülmúlta",
+  },
+  {
+    key: "meditation",
+    label: "Vezetett meditáció",
+    question: "Mennyire találtad hasznosnak és érthetőnek a vezetett meditációt?",
+    top: "Gyakorlatias, inspiráló és kristálytiszta volt",
+    meaning: "a meditáció érthető, követhető, gyakorlatias, inspiráló és kristálytiszta volt",
+  },
+  {
+    key: "recommend",
+    label: "Ajánlás",
+    question: "Mennyire ajánlanád a következő Nyílt Estünket egy barátodnak vagy kollégádnak?",
+    top: "Mindenképp elhívnám magammal legközelebb",
+    meaning: "ajánlaná másnak, és legközelebb mindenképp elhívna magával valakit",
+  },
 ] as const;
 
 type Scores = Record<(typeof FEEDBACK_QUESTIONS)[number]["key"], number>;
