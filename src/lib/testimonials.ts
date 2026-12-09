@@ -53,7 +53,7 @@ export const FEEDBACK: { scores: Scores; quote: string }[] = [
   {
     scores: { overall: 10, meditation: 10, recommend: 10 },
     quote:
-      "Ami a legjobban tetszett: maga a meditáció, a társaság, illetve az, hogy nem kimondottan egy formális esemény volt olyan értelemben, hogy nem volt feltétlenül szigorú időkeretekhez kötve. Nyugodtan volt idő arra, hogy fejben is megérkezz, illetve a meditáció után is volt bőven idő visszatérni, feldolgozni a tapasztalást, beszélgetni, megismerni a másikat.",
+      "A legjobban a meditáció, a társaság tetszett, illetve az, hogy nem volt egy szigorú, percre pontos menetrend. Nyugodtan volt idő fejben is megérkezni, illetve a meditáció után is volt bőven idő visszatérni, feldolgozni a tapasztalást, beszélgetni, megismerni a másikat.",
   },
 ];
 
