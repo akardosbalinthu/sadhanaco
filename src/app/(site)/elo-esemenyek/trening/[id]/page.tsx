@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Building2, CalendarDays, CalendarPlus, Clock, MapPin, ShieldCheck, Ticket } from "lucide-react";
+import { CalendarDays, CalendarPlus, Clock, MapPin, ShieldCheck, Ticket } from "lucide-react";
 import { formatEventDate, formatHuf, resolvedSiteUrl } from "@/lib/site";
 import { OpenEveningForm, TrackPaidRegistration } from "../../../nyilt-estek/[id]/registration-form";
 import { CompassDivider, GildedCard } from "@/components/ornaments";
@@ -13,13 +13,11 @@ import {
   loadTraining,
   TRAINING_BENEFITS,
   TRAINING_FLOW,
-  TRAINING_FOR_COMPANIES,
   TRAINING_GUARANTEE,
   TRAINING_INCLUDES,
   TRAINING_SCHEDULE,
   trainingPath,
 } from "@/lib/trainings";
-import { CompanyInquiryForm } from "../company-inquiry-form";
 
 export const dynamic = "force-dynamic"; // a szabad helyek mindig frissek legyenek
 
@@ -32,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!t) return { title: "A tréning nem található · Kardos Bálint", robots: { index: false, follow: true } };
   return pageMeta({
     title: `${t.title}: egynapos tréning Budapesten, ${formatEventDate(t.starts_at)} · Kardos Bálint`,
-    description: `Egynapos élő tréning (${t.location ?? "Budapest"}, ${formatEventDate(t.starts_at)}): a légzés, a figyelem és a testérzékelés alapjai kis csoportban, előzetes tapasztalat nélkül. Cégeknek is.`,
+    description: `Egynapos élő tréning (${t.location ?? "Budapest"}, ${formatEventDate(t.starts_at)}): a légzés, a figyelem és a testérzékelés alapjai kis csoportban, előzetes tapasztalat nélkül.`,
     path: trainingPath(id),
   });
 }
@@ -123,9 +121,6 @@ export default async function TrainingPage({
             <MapPin className="h-4 w-4" aria-hidden /> Megnyitom a térképen
           </a>
         )}
-        <a href="#cegeknek" className={link}>
-          <Building2 className="h-4 w-4" aria-hidden /> Cégeknek
-        </a>
       </p>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1.2fr_1fr]">
@@ -249,34 +244,6 @@ export default async function TrainingPage({
         </div>
       </GildedCard>
 
-      <CompassDivider className="my-14" />
-
-      <section id="cegeknek" aria-labelledby="cegeknek-cim" className="scroll-mt-24">
-        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Cégeknek</p>
-        <h2 id="cegeknek-cim" className="mt-3 text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">
-          Ugyanez a nap a csapatodnak
-        </h2>
-        <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
-          A „{t.title}” tréninget cégeknek is megtartom. A csapat egy napra kilép a teendők közül, és olyan eszközökkel tér
-          vissza, amelyekkel a nyomás alatt is nyugodtabban, tisztább fejjel dolgozik.
-        </p>
-        <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-3">
-          {TRAINING_FOR_COMPANIES.map((c) => (
-            <div key={c.title}>
-              <h3 className="font-serif text-xl text-forest">{c.title}</h3>
-              <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{c.text}</p>
-            </div>
-          ))}
-        </div>
-        <GildedCard className="mt-10 max-w-2xl p-8">
-          <h3 className="font-serif text-2xl text-forest">Ajánlatkérés</h3>
-          <p className="mb-6 mt-2 text-sm leading-relaxed text-ink-soft">
-            Írd meg, kik vennének részt és mit szeretnétek elérni. Néhány munkanapon belül válaszolok, és a csapatotokra
-            szabott ajánlatot küldök.
-          </p>
-          <CompanyInquiryForm />
-        </GildedCard>
-      </section>
     </main>
   );
 }

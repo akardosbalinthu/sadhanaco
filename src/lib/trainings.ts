@@ -62,13 +62,6 @@ export const TRAINING_FLOW = [
   { title: "Hazavihető gyakorlás", text: "Összerakjuk a saját rövid napi gyakorlásodat, hogy holnap reggel már tudd, hogyan kezdj hozzá." },
 ] as const;
 
-/** A céges változat (ugyanaz a nap, csapatra szabva). */
-export const TRAINING_FOR_COMPANIES = [
-  { title: "A ti helyszíneteken vagy külső helyen", text: "Megtartom az irodátokban, egy csendes külső helyszínen, igény szerint online is." },
-  { title: "A csapatotokra szabva", text: "A példák és a hétköznapi eszközök a ti munkátokhoz igazodnak: értekezletek, határidők, ügyfélhelyzetek." },
-  { title: "Kis csoportban", text: "Legfeljebb 15 fővel, hogy mindenkire jusson figyelem. Nagyobb csapatnál több csoportot tartok." },
-] as const;
-
 export type TrainingItem = {
   /** Az adatbázisbeli esemény azonosítója; tartalék adatnál null (ilyenkor nincs online jelentkezés). */
   id: string | null;
