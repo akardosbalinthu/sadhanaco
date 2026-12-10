@@ -21,7 +21,7 @@ A meditáció a figyelem gyakorlása. Ahogy az izmaidat edzed az edzőteremben, 
 
 Ez a visszahozás maga a gyakorlás. Nem a hiba. Minden alkalom, amikor észreveszed, hogy elkalandoztál, és visszatérsz, egy ismétlés. Mintha egy súlyzót emelnél fel újra és újra.
 
-A kutatók szerint az emberek ébren töltött idejük közel felében máshol járnak gondolatban, mint ahol éppen vannak. Egy ismert harvardi vizsgálatban ez az arány kb. 47% volt, és a résztvevők akkor voltak a legkevésbé elégedettek, amikor a gondolataik elkalandoztak. A meditáció ennek a fordítottját gyakoroltatja: jelen lenni abban, ami éppen történik.
+A kutatók szerint az emberek ébren töltött idejük közel felében máshol járnak gondolatban, mint ahol éppen vannak. Egy ismert [harvardi vizsgálatban](https://doi.org/10.1126/science.1192439) ez az arány kb. 47% volt, és a résztvevők akkor voltak a legkevésbé elégedettek, amikor a gondolataik elkalandoztak. A meditáció ennek a fordítottját gyakoroltatja: jelen lenni abban, ami éppen történik.
 
 ## A 6 lépés: így ülj le először
 
@@ -55,7 +55,7 @@ Amikor szól az időzítő, ne pattanj fel azonnal. Figyeld meg néhány lélegz
 
 ## Mennyi ideig meditálj?
 
-Kezdőként napi 5-10 perc bőven elég. Egy 2019-ben megjelent vizsgálatban már napi 13 perc meditáció 8 héten át javította a résztvevők figyelmét, munkamemóriáját és hangulatát. Négy hét után még nem jelentkezett a hatás, nyolc hét után igen. A rendszeresség tehát fontosabb, mint a hossz.
+Kezdőként napi 5-10 perc bőven elég. Egy [2019-ben megjelent vizsgálatban](https://doi.org/10.1016/j.bbr.2018.08.023) már napi 13 perc meditáció 8 héten át javította a résztvevők figyelmét, munkamemóriáját és hangulatát. Négy hét után még nem jelentkezett a hatás, nyolc hét után igen. A rendszeresség tehát fontosabb, mint a hossz.
 
 Egy reális ív:
 
@@ -65,7 +65,7 @@ Egy reális ív:
 | 3-4. hét | 8-10 perc |
 | 2. hónaptól | 10-20 perc, ahogy jólesik |
 
-Ha egy nap kimarad, nem baj. Másnap folytasd. A szokáskutatás szerint egy-egy kihagyott nap nem rontja el a szokás kialakulását.
+Ha egy nap kimarad, nem baj. Másnap folytasd. A [szokáskutatás](https://doi.org/10.1002/ejsp.674) szerint egy-egy kihagyott nap nem rontja el a szokás kialakulását.
 
 ## A leggyakoribb tévhitek
 
@@ -87,17 +87,17 @@ A meditáció gyökerei vallási hagyományokban vannak, de a figyelemgyakorlás
 
 ## Mit mond a kutatás a meditáció hatásairól?
 
-- A JAMA Internal Medicine 2014-es metaanalízise (47 vizsgálat) szerint a figyelemmeditációs programok mérsékelten csökkentik a szorongást, a lehangoltságot és a fájdalmat.
-- A figyelem elkalandozása és visszahozása mérhető agyi folyamat: egy 2012-es képalkotó vizsgálat a meditáció közbeni elkalandozás, észrevétel és visszatérés szakaszait egymástól elkülöníthető agyhálózati mintázatként írta le.
-- A napi rövid meditáció 8 hét után javította a figyelmet és a hangulatot a korábban nem meditáló résztvevőknél.
+- A JAMA Internal Medicine [2014-es metaanalízise](https://doi.org/10.1001/jamainternmed.2013.13018) (47 vizsgálat) szerint a figyelemmeditációs programok mérsékelten csökkentik a szorongást, a lehangoltságot és a fájdalmat.
+- A figyelem elkalandozása és visszahozása mérhető agyi folyamat: egy [2012-es képalkotó vizsgálat](https://doi.org/10.1016/j.neuroimage.2011.07.008) a meditáció közbeni elkalandozás, észrevétel és visszatérés szakaszait egymástól elkülöníthető agyhálózati mintázatként írta le.
+- A [napi rövid meditáció](https://doi.org/10.1016/j.bbr.2018.08.023) 8 hét után javította a figyelmet és a hangulatot a korábban nem meditáló résztvevőknél.
 
-A meditáció nem csodaszer, és nem helyettesíti a kezelést, ha arra szükség van. Jól alátámasztott, biztonságos eszköz a figyelem és a stressz kezeléséhez.
+A meditáció nem csodaszer, és nem helyettesíti a kezelést, ha arra szükség van. Ez egy jól alátámasztott, biztonságos eszköz a figyelem és a stressz kezeléséhez.
 
 ## Milyen meditációval kezdj?
 
 Kezdőknek három forma a legkönnyebb:
 
-1. **Légzésfigyelő meditáció:** amit fent leírtam. A légzés mindig veled van, ezért ez a legjobb kiindulópont. A legrégebbi leírt formája a buddhista [ánápánaszati](/meditaciok/anapanaszati).
+1. **Légzésfigyelő meditáció:** amit fent leírtam. A légzés mindig veled van, ezért ez a legjobb kiindulópont. A legrégebbi leírt formája a buddhista gyökerekkel rendelkező [ánápánaszati](/meditaciok/anapanaszati).
 2. **Testpásztázás:** a figyelmet lassan végigvezeted a testeden, a talpadtól a fejed búbjáig. Jó, ha a gondolataid nagyon pörögnek, mert a testérzetek kapaszkodót adnak. Az adatlap: [testpásztázás](/meditaciok/body-scan).
 3. **Mantrameditáció:** egy szót vagy rövid hangsort ismételsz magadban. Ha a légzésfigyelés túl finom, a mantra erősebb fókuszt ad. Az adatlap: [dzsapa](/meditaciok/japa).
 
@@ -109,7 +109,7 @@ Két dolog, ami a tapasztalatom szerint sokat könnyít az első heteken.
 
 **Néhány perc mozgás.** Ha a tested merev vagy feszült, az ülés első percei a kényelmetlenségről szólnak. A jóga hagyományában ezért jönnek a testhelyzetek a meditáció előtt: átmozgatják a csípőt, a gerincet, és a test utána szívesebben marad nyugton. Ha szeretnél egy rövid, saját sorozatot, az [ászana-gyakorlástervező](/asanak/tervezo) 8 kérdés alapján összeállítja.
 
-**Egy-két perc lassú légzés.** A hosszabb kilégzés lecsendesíti a testet, és a figyelem utána könnyebben megmarad a légzésen. A [megnyújtott kilégzés](/legzestechnikak/megnyujtott-kilegzes) adatlapján beépített ütemező vezeti a ritmust, 1 perctől. A légzőgyakorlatokról részletesen itt írtam: [Légzőgyakorlatok stressz és szorongás ellen](/blog/legzogyakorlatok-stressz-szorongas-ellen).
+**Egy-két perc lassú légzés.** A hosszabb kilégzés lecsendesíti a testet, és a figyelem utána könnyebben megmarad a légzésen. A [megnyújtott kilégzés](/legzestechnikak/megnyujtott-kilegzes) adatlapján beépített ütemező vezeti a ritmust, 1 perctől.
 
 ## Hogyan tarts ki?
 

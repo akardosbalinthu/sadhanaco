@@ -14,20 +14,22 @@ export function MentionedTechniques({ body }: { body: string }) {
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
         Ritmus, élettani háttér és ellenjavallatok az adatlapokon. Az összes technikát a{" "}
-        <Link href="/tudastar" className="underline decoration-gold/50 underline-offset-4 hover:decoration-gold">
+        <Link href="/tudastar" target="_blank" rel="noopener noreferrer" className="underline decoration-gold/50 underline-offset-4 hover:decoration-gold">
           Tudástárban
+          <span className="sr-only"> (új lapon nyílik meg)</span>
         </Link>{" "}
         találod.
       </p>
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {items.map((t) => (
           <li key={t.href} className="min-w-0">
-            <Link href={t.href} className="block h-full rounded-lg border border-line p-4 transition-colors duration-500 hover:border-gold/60">
+            <Link href={t.href} target="_blank" rel="noopener noreferrer" className="block h-full rounded-lg border border-line p-4 transition-colors duration-500 hover:border-gold/60">
               <span className="block text-xs uppercase tracking-[0.14em] text-gold-ink">
                 {KIND_LABEL[t.kind]} · {t.tradition}
               </span>
               <span className="mt-1 block text-forest">{t.name}</span>
               <span className="mt-1 block text-sm leading-relaxed text-ink-soft">{shortSummary(t.summary, 130)}</span>
+              <span className="sr-only"> (új lapon nyílik meg)</span>
             </Link>
           </li>
         ))}
