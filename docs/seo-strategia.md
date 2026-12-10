@@ -6,7 +6,7 @@
 
 ## 1. Cél és mérce
 
-**Üzleti cél:** a keresőből érkező olvasóból feliratkozó legyen (ingyenes 14 napos bevezető, `/ingyenes`),
+**Üzleti cél:** a keresőből érkező olvasóból feliratkozó legyen (ingyenes 7 napos bevezető, `/ingyenes`),
 a feliratkozóból Skool-tag vagy Nyílt Est résztvevő.
 
 **Mérőszámok** (Search Console + a meglévő analitika, havonta egyszer átnézve):
@@ -123,7 +123,7 @@ az mutatja, mit vár az olvasó (útmutató, lista, magyarázat). Ennél jobbat 
 7. **Gyakori kérdések** a végén (3–5 kérdés, rövid válasszal).
 8. **Források:** 3–8 tudományos vagy szakmai hivatkozás, linkkel (PubMed, egyetemek, szakmai szervezetek).
 9. **Belső linkek:** legalább 5 (pillér, 2–3 klaszter, enciklopédia-adatlap, `/ingyenes`).
-10. **Felhívás:** az ingyenes 14 napos bevezető (fő), a Skool (másodlagos), Budapest esetén a Nyílt Est.
+10. **Felhívás:** az ingyenes 7 napos bevezető (fő), a Skool (másodlagos), Budapest esetén a Nyílt Est.
 
 **Webcím:** rövid, ékezet nélkül, a kulcsszóval (`/blog/hasi-legzes`). Közzététel után nem változtatjuk.
 

@@ -81,7 +81,7 @@ export function IntroSignupForm({ source, onDone }: { source: string; onDone?: (
         </p>
       )}
       <button type="submit" disabled={pending} className={buttonPrimary}>
-        {pending ? "Küldöm…" : "Kérem az ingyenes 14 napos bevezetőt"}
+        {pending ? "Küldöm…" : "Kérem az ingyenes 7 napos bevezetőt"}
       </button>
     </form>
   );
@@ -101,10 +101,10 @@ export function IntroSignupSection() {
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ingyenes bevezető</p>
             <h2 className="mt-3 text-balance font-serif text-3xl leading-snug text-forest">
-              {INTRO.name}: 14 nap, {INTRO.letters} rövid levél.
+              {INTRO.name}: {INTRO.days} nap, {INTRO.letters} rövid levél.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-              Ha még ismerkedsz a témával, kezdd itt. Kétnaponta küldök egy rövid levelet, 14 napon át, egy egyszerű, pár perces
+              Ha még ismerkedsz a témával, kezdd itt. Egy héten át minden nap küldök egy rövid levelet, egy egyszerű, pár perces
               feladattal: hogyan vedd észre a feszültséget a testedben, hol és hogyan ülj, és hogyan tartsd a figyelmed egy dolgon.
               A végére felkészülten kezdheted a légzőgyakorlatokat és a meditációt.
             </p>

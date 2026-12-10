@@ -7,17 +7,17 @@ import { INTRO_LETTERS } from "@/lib/intro-letters";
 import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 
 /**
- * Az ingyenes, 14 napos e-mailes bevezető saját értékesítő oldala (2026. december 5.), hirdetésekhez.
+ * Az ingyenes, 7 napos e-mailes bevezető saját értékesítő oldala (2026. december 5.), hirdetésekhez.
  * Egyetlen cél: a feliratkozás. A lábléc feliratkozó része és a kilépési ablak itt nem jelenik meg
  * (INTRO_HIDDEN_PATHS), mert az űrlap az oldal tetején és alján is ott van.
  */
 export const metadata = pageMeta({
-  title: "Meditáció kezdőknek: ingyenes, 14 napos bevezető · Kardos Bálint",
+  title: "Meditáció kezdőknek: ingyenes, 7 napos bevezető · Kardos Bálint",
   description:
-    "Ingyenes, 14 napos e-mailes bevezető a légzőgyakorlatokhoz és a meditációhoz. Kétnaponta egy rövid levél, egy pár perces feladattal, előképzettség nélkül.",
+    "Ingyenes, 7 napos e-mailes bevezető a légzőgyakorlatokhoz és a meditációhoz. Naponta egy rövid levél, egy pár perces feladattal, előképzettség nélkül.",
   path: "/ingyenes",
-  shareTitle: "A nyugalom alapjai: ingyenes, 14 napos e-mailes bevezető",
-  shareDescription: "Kétnaponta egy rövid levél, egy pár perces feladattal. Előképzettség és eszköz nélkül.",
+  shareTitle: "A nyugalom alapjai: ingyenes, 7 napos e-mailes bevezető",
+  shareDescription: "Naponta egy rövid levél, egy pár perces feladattal. Előképzettség és eszköz nélkül.",
 });
 
 const FOR_YOU = [
@@ -29,7 +29,7 @@ const FOR_YOU = [
 
 const HOW = [
   { title: "Feliratkozol", text: "Megadod a keresztneved és az e-mail-címed, aztán egy kattintással megerősíted a feliratkozást." },
-  { title: "Kétnaponta kapsz egy levelet", text: "14 napon át, összesen 8 rövid levél. Mindegyik 2 perc alatt elolvasható." },
+  { title: "Naponta kapsz egy levelet", text: "Egy héten át, összesen 8 rövid levél. Mindegyik 2 perc alatt elolvasható." },
   { title: "Elvégzed a pár perces feladatot", text: "Nem kell hozzá eszköz vagy előképzettség. A végére minden alap a helyére kerül." },
 ];
 
@@ -40,7 +40,7 @@ const FAQ = [
   },
   {
     q: "Mennyi időt igényel?",
-    a: "Kétnaponta egy rövid levél és egy pár perces feladat. A legtöbb feladat 1 és 5 perc között van, a végén 10 percig tart.",
+    a: "Naponta egy rövid levél és egy pár perces feladat. A legtöbb feladat 1 és 5 perc között van, a végén 10 percig tart.",
   },
   {
     q: "Kell hozzá tapasztalat?",
@@ -64,9 +64,9 @@ const FAQ = [
   },
 ];
 
-/** Melyik napon érkezik a levél (az első a megerősítéskor, utána kétnaponta). */
+/** Melyik napon érkezik a levél (az első a megerősítéskor, utána naponta). */
 function dayLabel(i: number) {
-  return i === 0 ? "Azonnal" : `${i * 2}. nap`;
+  return i === 0 ? "Azonnal" : `${i}. nap`;
 }
 
 function SignupCard({ source, id }: { source: string; id?: string }) {
@@ -96,7 +96,7 @@ export default function FreeIntroPage() {
             {INTRO.name}: kezdd jól megalapozva.
           </h1>
           <p className="mt-4 hidden max-w-xl font-serif text-xl leading-snug text-ink sm:block sm:text-2xl">
-            Kétnaponta egy rövid levél, egy pár perces feladattal.{" "}
+            Naponta egy rövid levél, egy pár perces feladattal.{" "}
             <span className="hidden sm:inline">
               Felkészít arra, hogy a légzőgyakorlatokat és a meditációt nyugodtan és magabiztosan kezdhesd.
             </span>

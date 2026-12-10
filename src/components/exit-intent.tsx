@@ -225,7 +225,7 @@ export function ExitIntent() {
 
         <p className="pr-10 text-xs uppercase tracking-[0.18em] text-gold-ink">Mielőtt elmész</p>
         <h2 id="exit-intent-title" className="mt-1.5 pr-8 text-balance font-serif text-[1.45rem] leading-snug text-forest sm:mt-2 sm:text-[1.7rem]">
-          {INTRO.name}: 14 nap, {INTRO.letters} rövid levél.
+          {INTRO.name}: {INTRO.days} nap, {INTRO.letters} rövid levél.
         </h2>
         <p id="exit-intent-desc" className="mt-2 text-[15px] leading-relaxed text-ink-soft sm:mt-3 sm:text-base">
           Ha még ismerkedsz a témával, kezdd itt, díjmentesen.{" "}
@@ -234,7 +234,7 @@ export function ExitIntent() {
           </span>
         </p>
         <ul className="mt-4 hidden space-y-1.5 text-[15px] text-ink sm:block">
-          {["Kétnaponta egy rövid levél, egy pár perces feladattal", "Nem kell hozzá előképzettség vagy eszköz", "Bármikor leiratkozhatsz"].map(
+          {["Naponta egy rövid levél, egy pár perces feladattal", "Nem kell hozzá előképzettség vagy eszköz", "Bármikor leiratkozhatsz"].map(
             (t) => (
               <li key={t} className="flex items-start gap-2.5">
                 <Check className="mt-1 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden />

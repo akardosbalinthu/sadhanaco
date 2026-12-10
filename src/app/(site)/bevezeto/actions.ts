@@ -60,7 +60,7 @@ export async function subscribeIntro(_prev: IntroState, fd: FormData): Promise<I
     "Erősítsd meg a feliratkozásod",
     [
       `Kedves ${r.first_name ?? d.firstName}!`,
-      `Köszönöm, hogy feliratkoztál az ingyenes, 14 napos bevezetőre (${INTRO.name}).`,
+      `Köszönöm, hogy feliratkoztál az ingyenes, 7 napos bevezetőre (${INTRO.name}).`,
       "Egy kattintás még hiányzik: erősítsd meg, hogy ez a te e-mail-címed. Utána rögtön indul az első levél.",
       "Ha nem te iratkoztál fel, nyugodtan hagyd figyelmen kívül ezt a levelet, és nem kapsz tőlem többet.",
       "Bálint",

@@ -132,7 +132,7 @@ Sokaknak segít, de van, akinél a befelé figyelés eleinte felerősíti a nyug
 
 ## Kezdd el ma
 
-Ha lépésről lépésre szeretnéd elkezdeni, iratkozz fel az [ingyenes, 14 napos bevezetőre](/ingyenes). Kétnaponta küldök egy rövid levelet egy egyszerű, pár perces feladattal: hogyan vedd észre a feszültséget a testedben, hol és hogyan ülj, és hogyan tartsd a figyelmed egy dolgon.
+Ha lépésről lépésre szeretnéd elkezdeni, iratkozz fel az [ingyenes, 7 napos bevezetőre](/ingyenes). Naponta küldök egy rövid levelet egy egyszerű, pár perces feladattal: hogyan vedd észre a feszültséget a testedben, hol és hogyan ülj, és hogyan tartsd a figyelmed egy dolgon.
 
 ---
 

@@ -152,7 +152,7 @@ A légzőgyakorlat aktívan alakítja a légzés ritmusát. A légzésfigyelő m
 
 ## Kezdd el ma
 
-Ha szeretnéd lépésről lépésre, egyedül is gyakorolható módon elkezdeni, iratkozz fel az [ingyenes, 14 napos bevezetőre](/ingyenes). Kétnaponta küldök egy rövid levelet egy egyszerű, pár perces feladattal.
+Ha szeretnéd lépésről lépésre, egyedül is gyakorolható módon elkezdeni, iratkozz fel az [ingyenes, 7 napos bevezetőre](/ingyenes). Naponta küldök egy rövid levelet egy egyszerű, pár perces feladattal.
 
 A légzéstechnikák teljes gyűjteményét a [Légzéstechnikai Enciklopédiában](/legzestechnikak) találod, és ha a krónikus stressz háttere is érdekel, olvasd el ezt: [Krónikus stressz: tünetek és út vissza a nyugalomhoz](/blog/kronikus-stressz-tunetei).
 

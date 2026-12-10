@@ -2,8 +2,8 @@ import "server-only";
 import { COMMUNITY } from "@/lib/community";
 
 /**
- * „A nyugalom alapjai”: az ingyenes, 14 napos e-mailes bevezető 8 levele (2026. december 5.).
- * Ütemezés: 1. levél a megerősítéskor, utána kétnaponta (2., 4., 6., 8., 10., 12., 14. nap).
+ * „A nyugalom alapjai”: az ingyenes, 7 napos e-mailes bevezető 8 levele (2026. december 5.).
+ * Ütemezés: 1. levél a megerősítéskor, utána naponta (1–7. nap; 2026. december 10. előtt kétnaponta, 14 nap alatt).
  * Nem a Skool-tananyagot tanítják, hanem felkészítenek rá (hely, időpont, ülés, testérzékelés, figyelem); gyakorlatnév nem szerepel bennük.
  * A {név} helyére a feliratkozó keresztneve kerül.
  */
@@ -22,12 +22,12 @@ const skool = COMMUNITY.skoolUrl ?? "https://akardosbalint.hu/#tagsag";
 export const INTRO_LETTERS: IntroLetter[] = [
   {
     subject: "Kezdjük egy perccel",
-    preview: "14 nap, 8 levél, és felkészülten kezdhetsz.",
+    preview: "7 nap, 8 levél, és felkészülten kezdhetsz.",
     blocks: [
       { p: "Kedves {név}!" },
       { p: "Örülök, hogy itt vagy. A nevem Kardos Bálint. Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok." },
       {
-        p: "A következő 14 napban 8 rövid levelet küldök. Ezekben még nem tanítok légzőgyakorlatokat és meditációt. Azt készítjük elő, amire ezekhez szükséged lesz: egy helyet és egy időpontot a gyakorláshoz, egy kényelmes ülést, és azt a képességet, hogy észrevedd, mi történik a testedben.",
+        p: "A következő 7 napban minden nap küldök egy rövid levelet. Ezekben még nem tanítok légzőgyakorlatokat és meditációt. Azt készítjük elő, amire ezekhez szükséged lesz: egy helyet és egy időpontot a gyakorláshoz, egy kényelmes ülést, és azt a képességet, hogy észrevedd, mi történik a testedben.",
       },
       {
         p: "Sokan ott akadnak el, hogy rögtön egy húszperces meditációval kezdenek, és a harmadik napon feladják. Ha az alapok megvannak, a gyakorlatok sokkal könnyebben mennek.",
@@ -43,7 +43,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { p: "Nincs jó vagy rossz válasz. Ha furcsa, hogy figyelni kezded, és ettől kicsit megváltozik a légzésed, az teljesen természetes." },
       { p: "Ha van kedved, írd meg válaszlevélben, mit vettél észre. Minden levelet elolvasok, és nekem is segít, ha tudom, honnan indulsz." },
-      { p: "Holnapután jelentkezem.\nBálint" },
+      { p: "Holnap jelentkezem.\nBálint" },
       {
         small:
           "Ha bármelyik feladat közben szédülsz vagy kellemetlenül érzed magad, hagyd abba, és lélegezz természetesen. A levelek nem helyettesítik az orvosi vizsgálatot és kezelést.",
@@ -284,7 +284,7 @@ export function renderIntroLetter(step: number, firstName: string, unsubscribeUr
     `<p style="margin:28px 0 0;padding-top:16px;border-top:1px solid #e4e0d6;font-size:15px">${esc(joinLead)} <a href="${esc(skool)}" style="color:#1c2520;font-weight:bold">${esc(joinLabel)}</a></p>`,
   );
   text.push(`${joinLead}\n${joinLabel}: ${skool}`);
-  const footerText = `Ezt a levelet azért kapod, mert feliratkoztál az ingyenes, 14 napos bevezetőre (${step}/8. levél).`;
+  const footerText = `Ezt a levelet azért kapod, mert feliratkoztál az ingyenes, 7 napos bevezetőre (${step}/8. levél).`;
   const body = `<div style="display:none;max-height:0;overflow:hidden">${esc(letter.preview)}</div>
 <div style="background:#faf9f6;padding:32px 20px"><div style="max-width:600px;margin:0 auto;${font}">
 ${html.join("\n")}

@@ -40,7 +40,7 @@ export default async function IntroConfirmPage({ searchParams }: { searchParams:
         {ok ? (
           <p>
             {r.status === "already" ? "A feliratkozásodat már korábban megerősítetted." : "A feliratkozásod megerősítve, az első levelet már el is küldtem."}{" "}
-            Utána 14 napon át kétnaponta jelentkezem egy rövid levéllel és egy pár perces feladattal.
+            Utána egy héten át minden nap jelentkezem egy rövid levéllel és egy pár perces feladattal.
           </p>
         ) : (
           <p>
