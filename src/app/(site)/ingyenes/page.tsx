@@ -16,7 +16,7 @@ export const metadata = pageMeta({
   description:
     "Ingyenes, 14 napos e-mailes bevezető a jóga sorrendjében: mozgás, légzés, meditáció, életmódorvoslási háttérrel. Naponta egy rövid levél, egy pár perces feladattal, előképzettség nélkül.",
   path: "/ingyenes",
-  shareTitle: "A nyugalom alapjai: ingyenes, 14 napos e-mailes bevezető",
+  shareTitle: "A Jelenlét Alapjai: ingyenes, 14 napos e-mailes bevezető",
   shareDescription: "Mozgás, légzés, meditáció: naponta egy rövid levél, egy pár perces feladattal. Előképzettség és eszköz nélkül.",
 });
 

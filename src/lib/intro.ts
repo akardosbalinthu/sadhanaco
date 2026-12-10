@@ -4,7 +4,7 @@
  * kétlépcsős feliratkozással (a levelek a megerősítés után indulnak).
  */
 export const INTRO = {
-  name: "A nyugalom alapjai",
+  name: "A Jelenlét Alapjai",
   anchor: "bevezeto",
   letters: 15,
   days: 14,

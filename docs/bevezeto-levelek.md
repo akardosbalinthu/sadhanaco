@@ -1,4 +1,4 @@
-# A nyugalom alapjai: az ingyenes bevezető 15 levele
+# A Jelenlét Alapjai: az ingyenes bevezető 15 levele
 
 Ütemezés: 1. levél a megerősítéskor, utána naponta (1–14. nap). Forrás: `src/lib/intro-letters.ts`. Minden levél alján a Skool-meghívó és a leiratkozó link.
 

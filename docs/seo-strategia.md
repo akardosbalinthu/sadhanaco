@@ -9,7 +9,7 @@
 
 ## 1. Cél és mérce
 
-**Üzleti cél:** a keresőből érkező olvasóból feliratkozó legyen (ingyenes 14 napos bevezető, „A nyugalom alapjai”,
+**Üzleti cél:** a keresőből érkező olvasóból feliratkozó legyen (ingyenes 14 napos bevezető, „A Jelenlét Alapjai”,
 a menüben „Alapozó”, `/ingyenes`; vagy az Életmód-térkép és az ászanatervező e-mailes eredménye),
 a feliratkozóból Skool-tag (7 napos próbaidő, `/upaya-tarsasag`) vagy Nyílt Est résztvevő.
 
@@ -135,7 +135,7 @@ Minden cikkben legalább egy ingyenes eszköz szerepel, a témához illő helyen
 
 | Eszköz | Webcím | Melyik cikkekben |
 |---|---|---|
-| Alapozó (A nyugalom alapjai, 14 nap) | `/ingyenes` | mindegyik cikk végén a fő felhívás |
+| Alapozó (A Jelenlét Alapjai, 14 nap) | `/ingyenes` | mindegyik cikk végén a fő felhívás |
 | Életmód-térkép | `/eletmod-terkep` | E pillér és klaszterei, C pillér, D pillér, szokásépítés |
 | Ászanatervező | `/asanak/tervezo` (előtöltve: `?cel=0` nyugalom, `?cel=5&napszak=2` esti levezetés) | G témakör, C és D pillér, meditáció előtti mozgás |
 | Légzésütemező | a légzéstechnika-adatlapokon (csak ahol `pacer: true`, magas kockázatúnál nincs) | A témakör minden cikke, D pillér |

@@ -168,7 +168,7 @@ A légzőgyakorlat aktívan alakítja a légzés ritmusát. A légzésfigyelő m
 
 ## Kezdd el ma
 
-Ha szeretnéd lépésről lépésre elkezdeni, iratkozz fel az ingyenes, 14 napos bevezetőre: [A nyugalom alapjai](/ingyenes). Két héten át naponta küldök egy rövid levelet egy pár perces feladattal. Mozgás, légzés, meditáció, eszköz és előképzettség nélkül.
+Ha szeretnéd lépésről lépésre elkezdeni, iratkozz fel az ingyenes, 14 napos bevezetőre: [A Jelenlét Alapjai](/ingyenes). Két héten át naponta küldök egy rövid levelet egy pár perces feladattal. Mozgás, légzés, meditáció, eszköz és előképzettség nélkül.
 
 Ha utána társaságban folytatnád, az [Upāya Társaság](/upaya-tarsasag) online közösségében 7 napos próbaidővel csatlakozhatsz. Ott a légzés és a meditáció rendszerezett, egymásra épülő szakaszokban folytatódik, hetente élő közös meditációval. Ha Budapesten élsz, személyesen is gyakorolhatunk együtt egy [Nyílt Meditációs Esten](/nyilt-estek).
 

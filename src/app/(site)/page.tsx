@@ -37,7 +37,7 @@ const FREE_TOOLS = [
     href: "/ingyenes",
     event: "fooldal-bevezeto",
     tag: "E-mailben · 14 nap",
-    title: "A nyugalom alapjai",
+    title: "A Jelenlét Alapjai",
     text: "Naponta egy rövid levél, egy pár perces feladattal: mozgás, légzés, meditáció, a tudományos háttérrel.",
     cta: "Kérem a bevezetőt",
   },

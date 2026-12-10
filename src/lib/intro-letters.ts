@@ -3,7 +3,7 @@ import { COMMUNITY } from "@/lib/community";
 import { INTRO } from "@/lib/intro";
 
 /**
- * „A nyugalom alapjai”: az ingyenes, 14 napos e-mailes bevezető 15 levele (2026. december 5.; 2026. december 10-től
+ * „A Jelenlét Alapjai”: az ingyenes, 14 napos e-mailes bevezető 15 levele (2026. december 5.; 2026. december 10-től
  * Bálint kérésére a jóga sorrendjében: mozgás (ászana), légzés (pránájáma), meditáció, életmódorvoslási háttérrel).
  * Ütemezés: 1. levél a megerősítéskor, utána naponta (1., 2., … 14. nap).
  * Nem a Skool-tananyagot tanítják, hanem felkészítenek rá; gyakorlatnév nem szerepel bennük.

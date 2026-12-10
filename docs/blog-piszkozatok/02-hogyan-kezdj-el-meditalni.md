@@ -150,7 +150,7 @@ Sokaknak segít, de van, akinél a befelé figyelés eleinte felerősíti a nyug
 
 ## Kezdd el ma
 
-Ha lépésről lépésre szeretnéd elkezdeni, iratkozz fel az ingyenes, 14 napos bevezetőre: [A nyugalom alapjai](/ingyenes). Két héten át naponta küldök egy rövid levelet egy pár perces feladattal: mozgás, légzés, meditáció. Megtanulod észrevenni a feszültséget a testedben, megtalálod, hol és hogyan ülj, és gyakorlod, hogyan tartsd a figyelmed egy dolgon.
+Ha lépésről lépésre szeretnéd elkezdeni, iratkozz fel az ingyenes, 14 napos bevezetőre: [A Jelenlét Alapjai](/ingyenes). Két héten át naponta küldök egy rövid levelet egy pár perces feladattal: mozgás, légzés, meditáció. Megtanulod észrevenni a feszültséget a testedben, megtalálod, hol és hogyan ülj, és gyakorlod, hogyan tartsd a figyelmed egy dolgon.
 
 Ha a két hét után is folytatnád, az [Upāya Társaságban](/upaya-tarsasag) 7 napos próbaidővel csatlakozhatsz, és együtt gyakorolhatunk tovább.
 
