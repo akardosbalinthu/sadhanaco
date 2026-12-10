@@ -42,7 +42,7 @@ export function SessionView({ session, locked = false }: { session: Session; loc
                     {it.asana.common && <span className="text-ink-soft"> ({it.asana.common[0]})</span>}
                     {locked ? (
                       <p className="mt-1 flex items-center gap-1 text-ink-soft/80">
-                        <Lock className="h-3 w-3" aria-hidden /> Kitartás a teljes tervben
+                        <Lock className="h-3 w-3" aria-hidden /> Részletes információk a teljes tervben
                       </p>
                     ) : (
                       <>
