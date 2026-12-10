@@ -1,6 +1,6 @@
 /**
  * Ingyenes, 14 napos e-mailes bevezető (2026. december 5.).
- * Azoknak, akik érdeklődnek, de a Skoolhoz még nem csatlakoznának. 15 levél 14 nap alatt, naponta (2026. december 10-től: mozgás, légzés, meditáció),
+ * Azoknak, akik érdeklődnek, de a Skoolhoz még nem csatlakoznának. 15 levél 14 nap alatt: az 1. a megerősítéskor azonnal, a többi minden reggel 4:30-kor a feliratkozó helyi ideje szerint, ha nem ismert, Budapest szerint (2026. december 10-től: mozgás, légzés, meditáció),
  * kétlépcsős feliratkozással (a levelek a megerősítés után indulnak).
  */
 export const INTRO = {

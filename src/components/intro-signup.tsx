@@ -105,7 +105,7 @@ export function IntroSignupSection() {
               {INTRO.name}: {`${INTRO.days}\u00a0nap, ${INTRO.letters}\u00a0rövid levél.`}
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-              Ha még ismerkedsz a témával, kezdd itt. Két héten át minden nap küldök egy rövid levelet, egy egyszerű, pár perces
+              Ha még ismerkedsz a témával, kezdd itt. Két héten át minden reggel küldök egy rövid levelet, egy egyszerű, pár perces
               feladattal, a jóga sorrendjében: előbb a tested átmozgatása, aztán a nyugodt, lassú légzés, végül a meditáció alapjai.
               Mindegyikhez elmondom, mit mond róla az életmódorvoslás.
             </p>

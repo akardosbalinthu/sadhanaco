@@ -95,14 +95,14 @@ export type Database = {
                   ]
                 },"intro_subscribers": {
                   Row: {
-                    "confirm_reminders": number,"last_reminder_at": string | null,"confirm_sent_at": string | null,"confirm_token": string,"confirmed_at": string | null,"created_at": string,"email": string,"first_name": string,"id": string,"last_sent_at": string | null,"next_send_at": string | null,"next_step": number | null,"privacy_consent_at": string,"source": string | null,"unsubscribe_token": string,"unsubscribed_at": string | null
+                    "confirm_reminders": number,"last_reminder_at": string | null,"confirm_sent_at": string | null,"confirm_token": string,"confirmed_at": string | null,"created_at": string,"email": string,"first_name": string,"id": string,"last_sent_at": string | null,"next_send_at": string | null,"next_step": number | null,"privacy_consent_at": string,"source": string | null,"time_zone": string | null,"unsubscribe_token": string,"unsubscribed_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
                   }
                   Update: {
-                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
                   }
                   Relationships: [
                     
@@ -2035,7 +2035,7 @@ isOneToOne: false
 { Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_source": string }; Returns: Json
                            },
 "confirm_intro":
-{ Args: { "p_token": string }; Returns: Json
+{ Args: { "p_time_zone"?: string; "p_token": string }; Returns: Json
                            },
 "claim_intro_due":
 { Args: { "p_horizon": string,"p_limit": number }; Returns: { "email": string,"first_name": string,"id": string,"step": number,"unsubscribe_token": string }[]

@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { z } from "zod";
 import { PathCta } from "@/components/path-cta-server";
 import { GildedCard, PageHeader } from "@/components/ornaments";
@@ -16,11 +17,29 @@ type Result = {
   unsubscribe_token?: string;
 };
 
-/** Megerősítés; az első megerősítéskor az 1. levél azonnal kimegy (hiba esetén a napi kiküldő pótolja). */
+/** A látogató időzónája az IP-címe alapján (Vercel); ha nem ismert vagy érvénytelen, null (ilyenkor Budapest szerint megy). */
+async function visitorTimeZone(): Promise<string | null> {
+  const tz = (await headers()).get("x-vercel-ip-timezone");
+  if (!tz || tz.length > 64) return null;
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: tz });
+    return tz;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Megerősítés; az első megerősítéskor az 1. levél azonnal kimegy (hiba esetén a kiküldő pótolja), a többi minden reggel
+ * 4:30-kor a feliratkozó helyi ideje szerint.
+ */
 async function confirm(raw: unknown): Promise<Result> {
   const token = z.string().uuid().safeParse(raw);
   if (!token.success) return { status: "invalid" };
-  const { data, error } = await createAdminClient().rpc("confirm_intro", { p_token: token.data });
+  const { data, error } = await createAdminClient().rpc("confirm_intro", {
+    p_token: token.data,
+    p_time_zone: (await visitorTimeZone()) ?? undefined,
+  });
   if (error || !data) return { status: "invalid" };
   const r = data as Result;
   if (r.status === "confirmed" && r.id && r.email && r.first_name && r.unsubscribe_token) {
@@ -40,7 +59,7 @@ export default async function IntroConfirmPage({ searchParams }: { searchParams:
         {ok ? (
           <p>
             {r.status === "already" ? "A feliratkozásodat már korábban megerősítetted." : "A feliratkozásod megerősítve, az első levelet már el is küldtem."}{" "}
-            Utána két héten át minden nap jelentkezem egy rövid levéllel és egy pár perces feladattal.
+            Utána két héten át minden reggel fél ötkor (a te időd szerint) érkezik egy rövid levél, egy pár perces feladattal, hogy már a nap elején ott legyen.
           </p>
         ) : (
           <p>

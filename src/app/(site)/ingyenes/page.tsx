@@ -39,6 +39,10 @@ const FAQ = [
     a: "Igen, teljesen díjmentes, és nem kérek hozzá bankkártyát. Az utolsó levélben elmondom, hogyan lehet továbblépni az Upāya Társaságba, de ez csak egy lehetőség, semmire nem kötelez.",
   },
   {
+    q: "Mikor érkeznek a levelek?",
+    a: "Az első levél azonnal megérkezik, amint megerősítetted a feliratkozást. A többi két héten át minden reggel fél ötkor jön, a te helyi időd szerint, így reggel már ott vár a postafiókodban.",
+  },
+  {
     q: "Mennyi időt igényel?",
     a: "Naponta egy rövid levél és egy pár perces feladat. A legtöbb feladat 2 és 7 perc között van, a végén 10 percig tart.",
   },
@@ -64,7 +68,7 @@ const FAQ = [
   },
 ];
 
-/** Melyik napon érkezik a levél (az első a megerősítéskor, utána naponta). */
+/** Melyik napon érkezik a levél (az első a megerősítéskor, utána minden reggel 4:30-kor, helyi idő szerint). */
 function dayLabel(i: number) {
   return i === 0 ? "Azonnal" : `${i}. nap`;
 }
