@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const a = getAsana((await params).slug);
   if (!a) return {};
   return pageMeta({
-    title: `${a.name} (${a.international.split(" · ")[0]}): anatómia, hatások, ellenjavallatok · ${ASANA_COLLECTION}`,
+    title: `${a.name}${a.common ? `, köznapi nevén ${a.common[0]}` : ""} (${a.international.split(" · ")[0]}): anatómia, hatások, ellenjavallatok · ${ASANA_COLLECTION}`,
     description: a.summary.length > 155 ? `${a.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : a.summary,
     path: `/asanak/${a.slug}`,
     shareTitle: `${a.name} · ${ASANA_COLLECTION}`,
@@ -127,6 +127,7 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
   const base = a.variantOf ? getAsana(a.variantOf) : undefined;
   const variants = variantsOf(a.slug);
   const styles = stylesOf(a);
+  const otherNames = a.synonyms.filter((x) => !(a.common ?? []).some((c) => c.toLowerCase() === x.toLowerCase()));
   const shown = new Set([base?.slug, ...variants.map((v) => v.slug)]);
   const related = (a.related ?? []).filter((r) => !shown.has(r)).map(getAsana).filter((r): r is Asana => Boolean(r));
   const url = absoluteUrl(`/asanak/${a.slug}`);
@@ -145,7 +146,7 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
               description: a.summary,
               url,
               inLanguage: "hu-HU",
-              about: { "@type": "ExercisePlan", name: a.international, alternateName: [a.name, a.original, ...a.synonyms] },
+              about: { "@type": "ExercisePlan", name: a.international, alternateName: [a.name, ...(a.common ?? []), a.original, ...otherNames] },
               author: { "@id": absoluteUrl("/#balint") },
               publisher: { "@id": absoluteUrl("/#organization") },
               isPartOf: { "@type": "CollectionPage", name: ASANA_COLLECTION, url: absoluteUrl("/asanak") },
@@ -198,7 +199,13 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
             <span aria-hidden> · </span>
             <span>{a.international}</span>
           </p>
-          {a.synonyms.length > 0 && <p className="mt-2 text-sm text-ink-soft">Más néven: {a.synonyms.join(", ")}</p>}
+          {a.common && (
+            <p className="mt-3 text-lg text-forest">
+              <span className="text-sm uppercase tracking-[0.14em] text-gold-ink">Köznapi nevén </span>
+              <span className="font-serif text-xl">{a.common.join(", ")}</span>
+            </p>
+          )}
+          {otherNames.length > 0 && <p className="mt-2 text-sm text-ink-soft">Más néven: {otherNames.join(", ")}</p>}
 
           <figure className="mt-6 rounded-lg border border-line bg-paper-deep/30 p-4 sm:p-6">
             <AsanaFigure pose={a.pose} title={`${a.name}: vonalas illusztráció`} size="lg" className="mx-auto h-auto w-full max-w-md" />

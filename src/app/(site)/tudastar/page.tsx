@@ -40,9 +40,9 @@ export default async function KnowledgePage() {
       kind: "a" as const,
       slug: a.slug,
       name: a.name,
-      international: a.international,
+      international: a.common ? `${a.common.join(", ")} · ${a.international}` : a.international,
       group: ASANA_CATEGORIES[a.category].short,
-      search: normalizeSearch([a.name, a.original, a.international, ...a.synonyms, ASANA_CATEGORIES[a.category].label].join(" ")),
+      search: normalizeSearch([a.name, ...(a.common ?? []), a.original, a.international, ...a.synonyms, ASANA_CATEGORIES[a.category].label].join(" ")),
     })),
     ...BREATHWORKS.map((b) => ({
       kind: "b" as const,

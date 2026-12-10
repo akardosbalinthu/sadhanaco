@@ -87,7 +87,7 @@ export function AsanaBrowser({ cards }: { cards: AsanaCard[] }) {
             type="search"
             value={f.q}
             onChange={(e) => set("q", e.target.value)}
-            placeholder="Keresés névre, szanszkrit vagy angol névre (pl. lefelé néző kutya, Tree Pose, galamb)"
+            placeholder="Keresés magyar, köznapi, szanszkrit vagy angol névre (pl. gyertya, Tree Pose, galamb)"
             className="w-full rounded-lg border border-line bg-paper-deep/60 py-3 pl-10 pr-3.5 text-[15px] outline-none transition-colors duration-500 focus:border-gold"
           />
         </label>
@@ -188,6 +188,7 @@ export function AsanaBrowser({ cards }: { cards: AsanaCard[] }) {
                       {c.name}
                     </Link>
                   </h3>
+                  {c.common && <p className="mt-1 text-sm text-forest">Köznapi nevén: {c.common.join(", ")}</p>}
                   <p className="mt-0.5 text-sm text-ink-soft">{c.international}</p>
                   <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-ink-soft">{c.summary}</p>
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">

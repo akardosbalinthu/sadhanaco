@@ -69,7 +69,10 @@ export default function CategoriesPage() {
                           <span className="text-forest">
                             {a.number}. {a.name}
                           </span>
-                          <span className="block text-sm text-ink-soft">{a.international}</span>
+                          <span className="block text-sm text-ink-soft">
+                            {a.common && <span className="text-forest">{a.common.join(", ")} · </span>}
+                            {a.international}
+                          </span>
                         </span>
                         <span className="flex shrink-0 items-center gap-3">
                           {a.contraindications.level === "magas" && <TriangleAlert className="h-4 w-4 text-alert" aria-label="Felügyeletet igényel" />}

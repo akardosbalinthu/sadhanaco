@@ -9,9 +9,12 @@ import { klasszikus } from "./klasszikus";
 import { astanga } from "./astanga";
 import { modern } from "./modern";
 import { stylesOf } from "./styles";
+import { COMMON_NAMES } from "./common";
 
 /** A teljes gyűjtemény, sorszám szerint. */
-export const ASANAS: Asana[] = [...allo, ...ulo, ...tamasz, ...fekvo, ...allo2, ...klasszikus, ...astanga, ...modern].sort((a, b) => a.number - b.number);
+export const ASANAS: Asana[] = [...allo, ...ulo, ...tamasz, ...fekvo, ...allo2, ...klasszikus, ...astanga, ...modern]
+  .map((a) => (COMMON_NAMES[a.slug] ? { ...a, common: COMMON_NAMES[a.slug] } : a))
+  .sort((a, b) => a.number - b.number);
 
 const BY_SLUG = new Map(ASANAS.map((a) => [a.slug, a]));
 
@@ -28,6 +31,7 @@ export function toAsanaCard(a: Asana): AsanaCard {
     slug: a.slug,
     number: a.number,
     name: a.name,
+    common: a.common,
     international: a.international,
     category: a.category,
     difficulty: a.difficulty,
@@ -39,7 +43,7 @@ export function toAsanaCard(a: Asana): AsanaCard {
     pose: a.pose,
     cautionLevel: a.contraindications.level,
     risks: a.contraindications.risks,
-    search: normalizeSearch([a.name, a.original, a.international, ...a.synonyms, a.summary, ...a.history.texts, ...a.indications].join(" ")),
+    search: normalizeSearch([a.name, ...(a.common ?? []), a.original, a.international, ...a.synonyms, a.summary, ...a.history.texts, ...a.indications].join(" ")),
   };
 }
 

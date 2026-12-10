@@ -33,6 +33,8 @@ export type Asana = {
   original: string;
   /** Nemzetközi (angol) név. */
   international: string;
+  /** Köznapi név, ha eltér a magyar névtől (pl. Gyertya); a `common.ts` tölti ki. */
+  common?: string[];
   /** Ismert szinonimák (a kereső ezeket is figyeli). */
   synonyms: string[];
   category: AsanaCategoryId;
@@ -68,7 +70,7 @@ export type AshtangaSeriesId = "napudvozlet" | "allo" | "elso" | "masodik" | "za
 export type AsanaStyleId = "klasszikus" | "iyengar" | `astanga-${AshtangaSeriesId}`;
 
 /** A kliensoldali kereső könnyített adata. */
-export type AsanaCard = Pick<Asana, "slug" | "number" | "name" | "international" | "category" | "difficulty" | "goals" | "areas" | "summary" | "pose"> & {
+export type AsanaCard = Pick<Asana, "slug" | "number" | "name" | "common" | "international" | "category" | "difficulty" | "goals" | "areas" | "summary" | "pose"> & {
   level: AsanaLevelId;
   styles: AsanaStyleId[];
   cautionLevel: CautionLevel;
