@@ -4,7 +4,7 @@ import { buttonPrimary, CompassDivider, GildedCard } from "@/components/ornament
 import { Portrait } from "@/components/portrait";
 import { StartGuide } from "@/components/start-guide";
 import { SkoolCta } from "@/components/skool-cta";
-import { MEMBERSHIPS } from "@/lib/community";
+import { approxHuf, MEMBERSHIPS } from "@/lib/community";
 import { pageMeta } from "@/lib/seo";
 import { BlogPostCard } from "@/components/blog";
 import { BLOG_LIST_COLUMNS } from "@/lib/blog";
@@ -338,9 +338,13 @@ export default async function HomePage() {
           </div>
           <div className="rounded-xl border border-line bg-paper p-6 sm:p-8">
             <p className="font-serif text-3xl text-ink">
-              ${fromUsd}-tól <span className="text-base text-ink-soft">/ hó</span>
+              <span className="text-xl text-ink-soft">kb.</span> {formatHuf(approxHuf(fromUsd))}-tól{" "}
+              <span className="text-base text-ink-soft">/ hó</span>
             </p>
-            <p className="mt-1 text-sm text-ink-soft">Három tagsági szint, mindegyik 7 napig ingyen kipróbálható, és bármikor lemondható.</p>
+            <p className="mt-1 text-sm text-ink-soft">
+              Három tagsági szint, mindegyik 7 napig ingyen kipróbálható, és bármikor lemondható. A Skool dollárban terhel
+              (${fromUsd}), a forintösszeg tájékoztató.
+            </p>
             <SkoolCta className="mt-6" fullWidth note={false} label="Kipróbálom 7 napig ingyen" event="skool-csatlakozas-fooldal" />
             <Link href="/upaya-tarsasag" data-umami-event="fooldal-tarsasag-reszletek" className={`${linkArrow} mt-5 text-sm`}>
               Szakaszok, tagsági szintek, gyakori kérdések <ArrowRight className="h-4 w-4" aria-hidden />
