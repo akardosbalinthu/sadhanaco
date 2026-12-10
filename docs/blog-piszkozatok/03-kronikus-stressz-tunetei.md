@@ -64,11 +64,15 @@ A stressz forrását nem mindig tudod megszüntetni. A gyerek nem lesz kevésbé
 
 Az életmódorvoslás hat pillére (táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok, káros szerek kerülése) mind ide tartozik. Most a négy leghatékonyabb kapaszkodót mutatom meg.
 
+Ha előbb azt szeretnéd látni, nálad melyik pillér a leggyengébb, töltsd ki az [Életmód-térképet](/eletmod-terkep). 14 rövid kérdés, kb. 3 perc. Az eredmény egy ábra a hat pillérről, és mindegyikhez egy első lépés, ami a te szintedhez illik. Négy hét múlva visszamérheted, és az ábrán látod, mi változott.
+
 ### 1. A légzés: a fék, amit bármikor behúzhatsz
 
 A légzés az egyetlen része a stresszválasznak, amit akaratlagosan, azonnal meg tudsz változtatni. A lassú légzés, főleg a megnyújtott kilégzés, néhány perc alatt lassítja a szívet, és erősíti a paraszimpatikus hatást. A rendszeres gyakorlás a HRV-t is növeli.
 
 Ha csak egyet viszel el ebből az írásból: amikor feszült vagy, lélegezz ki hosszabban, mint ahogy belélegzel. Például 4 másodperc be, 6-8 másodperc ki, néhány percig.
+
+Ha nem szeretnél számolni, a [megnyújtott kilégzés](/legzestechnikak/megnyujtott-kilegzes) adatlapján egy ütemező vezeti a ritmust, 1, 3, 5 vagy 10 percig.
 
 Részletesen: [Légzőgyakorlatok stressz és szorongás ellen: a teljes útmutató](/blog/legzogyakorlatok-stressz-szorongas-ellen).
 
@@ -86,9 +90,11 @@ A stressz rontja az alvást, a rossz alvás pedig érzékenyebbé tesz a stressz
 - este egy rövid, nyugtató rutin: tompított fény, néhány perc lassú légzés
 - lehetőleg minden nap ugyanabban az időben kelj, hétvégén is
 
+Ha este nehezen kapcsolsz ki, a fekve végzett, vezetett mély pihenés jó átmenet lehet a nap és az alvás között. Két ismert formáját a Meditációk Enciklopédiájában találod: [jóga nidra](/meditaciok/joga-nidra) és [NSDR](/meditaciok/nsdr). A testhelyzetek közül a [lábak a falon](/asanak/viparita-karani) helyzet sokaknak a legegyszerűbb esti levezetés.
+
 ### 4. A mozgás és a kapcsolatok
 
-A mozgás a stresszhormonok természetes „levezetője”: már egy 20-30 perces séta is csökkenti a feszültséget. A kapcsolatok pedig az egyik legerősebb védőfaktor: egy beszélgetés valakivel, aki meghallgat, élettanilag is nyugtat.
+A mozgás a stresszhormonok természetes „levezetője”: már egy 20-30 perces séta is csökkenti a feszültséget. Ha otthon, kevés időben mozognál, egy nyugodt, kitartott ászanasorozat jó választás. Az [ászana-gyakorlástervező](/asanak/tervezo?cel=0) 8 kérdés alapján összeállít egyet a szintedhez, az idődhöz és a panaszaidhoz igazítva, esti levezetésre [külön beállítással](/asanak/tervezo?cel=5&napszak=2). A kapcsolatok pedig az egyik legerősebb védőfaktor: egy beszélgetés valakivel, aki meghallgat, élettanilag is nyugtat.
 
 Ha mindenkiért helytállsz, ezek a dolgok kerülnek legelőször a lista aljára. Pedig nem luxusok, hanem a teherbírásod alapjai.
 
@@ -104,6 +110,8 @@ Nem kell egyszerre mindent megváltoztatnod. Kezdd ennyivel:
 | Lefekvés előtt | képernyő nélkül, néhány perc lassú légzés | 30-60 perc |
 
 Két hét után figyeld meg: hogyan alszol, milyen gyorsan nyugszol meg egy feszült helyzet után, mennyi a türelmed. A változás ritkán látványos. Inkább apró: egy nyugodtabb reggel, egy beszélgetés, amiben nem csattantál fel.
+
+Az Életmód-térkép részletes eredményében a leggyengébb pillérhez hétnapos tervet is küldök, egy oldalra nyomtatható formában. Ha a hűtőn vagy az íróasztalon látod, könnyebb megtartani.
 
 ## Mikor kérj segítséget?
 
@@ -135,7 +143,9 @@ A vagus ideg a paraszimpatikus idegrendszer fő idege. Működését legegyszer�
 
 ## A következő lépés
 
-Ha szeretnéd lépésről lépésre, a saját tempódban elkezdeni, iratkozz fel az [ingyenes, 14 napos bevezetőre](/ingyenes). Naponta küldök egy rövid levelet egy egyszerű, pár perces feladattal, amellyel megtanulod észrevenni a feszültséget a testedben, és visszatalálni a nyugalomhoz.
+Ha szeretnéd lépésről lépésre, a saját tempódban elkezdeni, iratkozz fel az ingyenes, 14 napos bevezetőre: [A nyugalom alapjai](/ingyenes). Két héten át naponta küldök egy rövid levelet egy pár perces feladattal (mozgás, légzés, meditáció), amellyel megtanulod észrevenni a feszültséget a testedben, és visszatalálni a nyugalomhoz.
+
+Ha nem szeretnéd egyedül csinálni, az [Upāya Társaság](/upaya-tarsasag) online közösségében 7 napos próbaidővel csatlakozhatsz. Mindenkiért helytállsz. Ott valaki rád is figyel.
 
 ---
 

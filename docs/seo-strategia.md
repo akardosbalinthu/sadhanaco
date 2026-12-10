@@ -2,12 +2,16 @@
 
 > 2026. december 8. Kiindulás: a blog élesben van (admin: Blog menüpont), a Tudástár három enciklopédiája
 > (84 légzéstechnika, 118 meditáció, 77 mantra) már indexelhető, a technikai alap erős.
+> **Frissítve: 2026. december 10.** Azóta elkészült az Ászanák Enciklopédiája (164 testhelyzet, így a Tudástár 443 adatlap),
+> az ászana-gyakorlástervező, az Életmód-térkép, a légzésütemező, a „Hol kezdjem?” útválasztó, a fejléc keresője és
+> az `/upaya-tarsasag` oldal. A cikkek ezekre az ingyenes eszközökre visznek (lásd 3/a és 12. pont).
 > A dokumentum a tartalmi és a technikai teendőket egy helyen tartja; a blog cikkeinek sorrendje és állapota a 6. pontban.
 
 ## 1. Cél és mérce
 
-**Üzleti cél:** a keresőből érkező olvasóból feliratkozó legyen (ingyenes 14 napos bevezető, `/ingyenes`),
-a feliratkozóból Skool-tag vagy Nyílt Est résztvevő.
+**Üzleti cél:** a keresőből érkező olvasóból feliratkozó legyen (ingyenes 14 napos bevezető, „A nyugalom alapjai”,
+a menüben „Alapozó”, `/ingyenes`; vagy az Életmód-térkép és az ászanatervező e-mailes eredménye),
+a feliratkozóból Skool-tag (7 napos próbaidő, `/upaya-tarsasag`) vagy Nyílt Est résztvevő.
 
 **Mérőszámok** (Search Console + a meglévő analitika, havonta egyszer átnézve):
 
@@ -27,7 +31,8 @@ A számok becslések: keresési mennyiséget innen nem tudok mérni. Az első 6�
 - Gyors, szerveroldalon renderelt Next.js oldal, canonical, oldaltérkép, robots.txt, megosztási adatok minden oldalon.
 - Strukturált adat: WebSite + Organization + Person (végzettségekkel), Event (Nyílt Estek), FAQ (főoldal),
   Article + BreadcrumbList (enciklopédia-adatlapok), BlogPosting + BreadcrumbList (blog), RSS (`/blog/rss.xml`).
-- Egyedülálló, mély tartalom a Tudástárban (279 adatlap), ilyen magyarul nincs máshol.
+- Egyedülálló, mély tartalom a Tudástárban (443 adatlap: 164 ászana, 84 légzéstechnika, 118 meditáció, 77 mantra),
+  ilyen magyarul nincs máshol. Mellette ingyenes, interaktív eszközök: légzésütemező, ászanatervező, Életmód-térkép.
 - Hiteles szerző: RYT-500 jógaoktató és életmódorvoslás-alapú életmód-tanácsadó. Az egészségtémában ez a döntő
   (Google: „Your Money or Your Life” téma, a szakértelem és a hitelesség kiemelten számít).
 
@@ -106,6 +111,42 @@ Fő kulcsszavak: pránájáma, jógalégzés, jóga nyolc ága.
 Klaszterek: a jóga nyolc ága érthetően · váltott orrlyukas légzés · méhzümmögő légzés · kapálabháti: kinek nem való ·
 ujjáji légzés · reggeli 10 perces rutin.
 
+### G) Jóga otthon, ászanák · pillér: `/blog/joga-otthon-kezdoknek` (új, 2026. december 10.)
+Fő kulcsszavak: jóga otthon, jóga kezdőknek, jógagyakorlatok, jóga gyakorlatsor.
+Az Ászanák Enciklopédiája és az ászanatervező miatt itt a legerősebb a kínálatunk: minden cikk a tervezőre visz.
+
+| Klasztercikk | Fő kulcsszó |
+|---|---|
+| Hogyan épül fel egy biztonságos ászanasorozat? | jóga sorrend, jóga felépítése |
+| Esti jóga: 15 perc a jobb alvásért | esti jóga, jóga alvás előtt |
+| Reggeli jóga: amikor kevés az idő | reggeli jóga |
+| A napüdvözlet: két hagyomány, egy mozdulatsor | napüdvözlet |
+| Jóga ülőmunka mellé: csípő, hát, nyak | jóga hátfájás ellen, irodai jóga |
+| Lótuszülés: kinek való, és hogyan közelíts hozzá biztonságosan | lótuszülés |
+| Fordított helyzetek: mit tudunk a hasznukról és a kockázataikról | fejenállás jóga, vállállás |
+| A jóga és a kutatás: mi bizonyított, és mi nem | jóga hatásai |
+
+Kannibalizáció: az ászana nevére az adatlap rangsorol (pl. „lefelé néző kutya”), a cikk a problémára vagy
+a helyzetre (pl. „esti jóga”).
+
+### 3/a) Belső linkterv: melyik cikk melyik eszközre visz
+
+Minden cikkben legalább egy ingyenes eszköz szerepel, a témához illő helyen, a szövegben (nem csak a végén).
+
+| Eszköz | Webcím | Melyik cikkekben |
+|---|---|---|
+| Alapozó (A nyugalom alapjai, 14 nap) | `/ingyenes` | mindegyik cikk végén a fő felhívás |
+| Életmód-térkép | `/eletmod-terkep` | E pillér és klaszterei, C pillér, D pillér, szokásépítés |
+| Ászanatervező | `/asanak/tervezo` (előtöltve: `?cel=0` nyugalom, `?cel=5&napszak=2` esti levezetés) | G témakör, C és D pillér, meditáció előtti mozgás |
+| Légzésütemező | a légzéstechnika-adatlapokon (csak ahol `pacer: true`, magas kockázatúnál nincs) | A témakör minden cikke, D pillér |
+| Tudástár, Hol kezdjem? | `/tudastar`, `/tudastar#hol-kezdjem` | a „melyiket válaszd” jellegű részeknél |
+| Módszertan | `/tudastar/modszertan` | biztonsági részek, „mit mond a kutatás” részek |
+| Upāya Társaság | `/upaya-tarsasag` | másodlagos felhívás (7 napos próbaidő, heti élő közös meditáció) |
+| Nyílt Est | `/nyilt-estek` | meditációs és budapesti témájú cikkek |
+
+Amit a blog nem ír le: mi szerepel a Társaság szakaszaiban (Jelenlét, Tudatosság, Szabadság), milyen gyakorlatok
+és milyen sorrendben (CLAUDE.md 7.17).
+
 ## 4. Minden cikkre érvényes sablon
 
 **Keresési szándék előbb:** mielőtt megírod, keress rá a kulcsszóra inkognitó ablakban. Ami az első 5 helyen van,
@@ -143,16 +184,10 @@ Bálintot, gyógyulást nem ígérünk. Betegségnél: „egészítse ki, ne hel
 
 | # | Cikk | Típus | Állapot |
 |---|---|---|---|
-| 1 | Légzőgyakorlatok stressz és szorongás ellen | A pillér | piszkozat az adminban, Bálint átnézésére vár |
-| 2 | Hogyan kezdj el meditálni? | B pillér | piszkozat az adminban, Bálint átnézésére vár |
-| 3 | Krónikus stressz: tünetek és út vissza a nyugalomhoz | C pillér | piszkozat az adminban, Bálint átnézésére vár |
-| 4 | Hasi légzés | A klaszter | tervezett |
-| 5 | Elkalandoznak a gondolataid meditáció közben? | B klaszter | tervezett |
-| 6 | Hajnali 3-kor felébredsz? | C klaszter | tervezett |
-| 7 | Nem tudok elaludni | D pillér | tervezett |
-| 8 | Életmódorvoslás: a hat pillér | E pillér | tervezett |
-| 9 | Pánikroham és légzés | A klaszter | tervezett |
-| 10 | A vagus ideg | C klaszter | tervezett |
+| 1 | Légzőgyakorlatok stressz és szorongás ellen | A pillér | piszkozat, 2026. december 10-én frissítve az új eszközökkel (a `docs/` változat; az admin másolata még a régi), Bálint átnézésére vár |
+| 2 | Hogyan kezdj el meditálni? | B pillér | ugyanígy |
+| 3 | Krónikus stressz: tünetek és út vissza a nyugalomhoz | C pillér | ugyanígy |
+| 4–30 | lásd a 12. pontot | | tervezett |
 
 A cikkek forrásai a szövegek mellett: `docs/blog-piszkozatok/`. A piszkozatok átnézésekor Bálint saját tapasztalattal egészíti ki a `[SAJÁT TAPASZTALAT]` jelölésű helyeket,
 és saját borítóképet tölt fel. Közzététel csak ezután.
@@ -210,3 +245,92 @@ Kardos Bálint) következetesen ugyanígy írjuk mindenhol, hogy a rendszerek eg
 2. **Ütem:** heti 2-3 cikk.
 3. **Search Console és Google Cégprofil:** Bálint intézi a saját fiókjával.
 4. **Felhívás a cikkek végén:** marad a jelenlegi (a cikkszövegben az ingyenes bevezető, a cikk alatti dobozban a Skool).
+
+## 12. Tartalomterv: az első 12 hét (2026. december 15. – 2027. március 5.)
+
+### Mitől lesz erős egy cikk (a te hangodon)
+
+1. **Saját helyzettel nyit,** konkrétan: időpont, hely, szám. („Hajnali 3:12 volt, és a plafont néztem.”)
+   Utána jön az első bekezdésbeli válasz. A `[SAJÁT TAPASZTALAT]` helyekre ezért mindig valódi történet kerül.
+2. **Két irányból vizsgálom ugyanazt:** minden cikkben egyszerre van jelen a jógikus gyakorlat (mit tanít a
+   hagyomány, hogyan csinálják) és az életmódorvoslás, az élettan (mi történik a testben, mit mér a kutatás).
+   Ez a megkülönböztető érték, ezt egy Healthline-cikk sem tudja.
+3. **Őszinte bizonyítékszint:** a módszertani oldal szóhasználatával („erős”, „mérsékelt”, „korlátozott”,
+   „hagyományos tapasztalat”). Ahol a közösségi médiában túlzás terjed (vagus-trükkök, „méregtelenítő” légzés),
+   kimondjuk, mit tudunk és mit nem. Ez épít a legtöbb bizalmat.
+4. **Valami, amit már ma kipróbálhat:** egy 1–5 perces gyakorlat, ütemezővel vagy tervezővel, a cikk közepén.
+5. **Rövid, tiszta mondatok,** egy-egy rövid, leütő mondattal. Tegezés, egyes szám első személy, nyugodt,
+   professzionális regiszter (`docs/hangnem.md`): nincs gondolatjel, nincs „nemcsak… hanem”, nincs sürgetés,
+   nincs gyógyulási ígéret.
+6. **Biztonság mindig:** ellenjavallat, „mikor kérj segítséget”, és a felügyeletet igénylő technikáknál a kifejezett
+   figyelmeztetés.
+
+### Ütemterv (kedd és péntek, jó héten csütörtök is)
+
+| Hét | Kedd | Péntek | (Csütörtök) |
+|---|---|---|---|
+| 1. (dec. 15.) | **A1** Légzőgyakorlatok stressz ellen (pillér, kész) | **B1** Hogyan kezdj el meditálni? (pillér, kész) | **C1** Krónikus stressz (pillér, kész) |
+| 2. (dec. 22.) | **D1** Nem tudok elaludni (pillér) | **G2** Esti jóga: 15 perc a jobb alvásért | |
+| 3. (dec. 29.) | **E1** Életmódorvoslás: a hat pillér (pillér) | **E2** Hogyan építs be egy új szokást, ami januárban is megmarad | |
+| 4. (jan. 5.) | **G1** Jóga otthon kezdőknek (pillér) | **A2** Hasi légzés: hogyan lélegzel valójában | **G3** Hogyan épül fel egy biztonságos ászanasorozat? |
+| 5. (jan. 12.) | **F1** Pránájáma: a jógalégzés útmutatója (pillér) | **B2** Elkalandoznak a gondolataid meditáció közben? | |
+| 6. (jan. 19.) | **C2** Hajnali 3-kor felébredsz? | **A3** Mit kezdj a légzéseddel, amikor rád tör a pánik | **G4** Reggeli jóga, amikor kevés az idő |
+| 7. (jan. 26.) | **C3** A vagus ideg: mit tudunk róla, és mit nem | **A4** Koherens légzés és HRV | |
+| 8. (feb. 2.) | **E3** Alvás az életmódorvoslásban | **B3** Hogyan ülj meditációhoz | **G6** Lótuszülés biztonságosan |
+| 9. (feb. 9.) | **C4** Mindenkiért helytállsz: a láthatatlan teher | **A5** Wim Hof légzés: amit érdemes tudni, mielőtt kipróbálod | |
+| 10. (feb. 16.) | **F2** Váltott orrlyukas légzés | **B4** Testpásztázás | **G5** Jóga ülőmunka mellé |
+| 11. (feb. 23.) | **E4** Kapcsolatok mint egészségtényező | **F3** A jóga nyolc ága érthetően | |
+| 12. (márc. 2.) | **C5** Kiégés vagy túlterheltség? | **B5** Mi a mantra, és hogyan használják a meditációban? | **G8** A jóga és a kutatás: mi bizonyított |
+
+Az ünnepi hetekben (2–3. hét) a téma tudatosan alvás, esti levezetés és újévi szokásépítés: erre ilyenkor
+keresnek a legtöbben.
+
+### A cikkek vázlata (szög, saját tapasztalat, eszköz)
+
+**D1 · Nem tudok elaludni: mit tehetsz ma este** (`/blog/nem-tudok-elaludni`)
+- Szög: az elalvás élettana (alvásnyomás, cirkadián ritmus, a stressz mint fék), utána egy 20 perces esti sorrend.
+- Saját tapasztalat: egy időszak, amikor rosszul aludtál, és mi segített (vagy mi nem).
+- Gyakorlat: megnyújtott kilégzés fekve (ütemező, esti mód), lábak a falon, jóga nidra vagy NSDR.
+- Eszköz: ászanatervező `?cel=5&napszak=2`; Életmód-térkép (alvás pillér). Források: AASM/SRS, CBT-I mint első vonal.
+- Biztonság: tartós álmatlanságnál orvos; a CBT-I a bizonyítottan leghatékonyabb.
+
+**G2 · Esti jóga: 15 perc a jobb alvásért** (`/blog/esti-joga`)
+- Szög: miért nincs napüdvözlet este, miért a talajon végzett, kitartott helyzetek (a tervező szabályai, érthetően).
+- Gyakorlat: egy 15 perces minta a tervezőből, linkekkel az adatlapokra. Eszköz: tervező, nyomtatható lap.
+
+**E1 · Életmódorvoslás: a hat pillér** (`/blog/eletmodorvoslas-hat-pillere`)
+- Szög: mi az életmódorvoslás (ACLM-definíció), a hat pillér bizonyítékokkal, és hogyan látom ezt jógaoktatóként.
+  Itt szerepel a legerősebben a „Két irányból vizsgálom ugyanazt” gondolat.
+- Saját tapasztalat: hogyan jutottál a jógától az életmódorvosláshoz.
+- Eszköz: Életmód-térkép (fő felhívás a cikk közepén), visszamérés négy hét múlva.
+
+**E2 · Új szokás, ami januárban is megmarad** (`/blog/uj-szokas-kialakitasa`)
+- Szög: a szokáskutatás (Lally 2010: átlag 66 nap, nagy szórás; a kihagyott nap nem rontja el), apró lépések,
+  meglévő szokáshoz kötés. Eszköz: Életmód-térkép hétnapos terve, Alapozó (14 nap, napi pár perc).
+
+**G1 · Jóga otthon kezdőknek** (`/blog/joga-otthon-kezdoknek`)
+- Szög: mire van szükség (és mire nincs), hogyan válassz szintet és időt, mi a biztonságos sorrend, mikor kell oktató.
+- Eszköz: ászanatervező (fő felhívás), Ászanák Enciklopédiája (164 helyzet, „felügyeletet igényel” jelölés).
+
+**G3 · Hogyan épül fel egy biztonságos ászanasorozat?** (`/blog/asanasorozat-felepitese`)
+- Szög: a sorozatépítés elvei, ahogy a tervező is követi: ráhangolódás → bemelegítés → álló → egyensúly →
+  hátrahajlás előkészítéssel → semlegesítő csavarás → előrehajlás átmelegített combbal → levezetés → pihenés.
+  Miért nem kezdünk mély előrehajlással, miért kell ellenhelyzet. Szakmai mélyfúrás, jógaoktatók is linkelhetik.
+
+**F1 · Pránájáma** (`/blog/pranajama`)
+- Szög: a jóga negyedik ága, a hagyományos szövegek (Hatha-jóga-pradípiká) és a mai élettan; a lassú és a gyors
+  technikák különbsége; miért a testhelyzetek után jön. Eszköz: Légzéstechnikák Enciklopédiája, ütemező.
+- Biztonság: kapálabháti, bhasztriká, hosszú visszatartás: kinek nem való.
+
+**C3 · A vagus ideg: mit tudunk róla, és mit nem** (`/blog/vagus-ideg`)
+- Szög: anatómia, a légzési szinusz-aritmia, HRV; és őszintén: a „vagus-hackek” bizonyítéka. A polivagális
+  elmélet vitatott pontjait is megemlítjük (bizonyítékszinttel).
+
+**A5 · Wim Hof légzés** (`/blog/wim-hof-legzes`)
+- Szög: mi történik a testben a hiperventilláció és a visszatartás alatt (a Kox 2014-es vizsgálat), mi bizonyított,
+  és a vízbe fulladásos esetek miatt a legfontosabb szabály. Az adatlap magas kockázatú, ütemező nincs hozzá:
+  ezt a cikkben ki is mondjuk.
+
+A többi klasztercikk a 3. pont táblázatai szerint, ugyanezzel a vázlattal (szög, saját tapasztalat, gyakorlat,
+eszköz, források, biztonság). Egy cikk elkészítése: vázlat → Claude megírja a piszkozatot `docs/blog-piszkozatok/`
+alá → Bálint kiegészíti a saját tapasztalatokkal és a borítóképpel → közzététel az adminban.

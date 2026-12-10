@@ -27,6 +27,8 @@ A legjobb a reggel, mielőtt a nap elkezd húzni. De az a jó időpont, amit tar
 
 Nem kell lótuszülés. Egy szék tökéletes: talpak a földön, a hát egyenes, de nem merev, a kezek a combodon. Ha a földön ülsz, tegyél egy párnát a feneked alá, hogy a térded a csípőd alatt legyen. A cél: éber és kényelmes testtartás. Fekve is lehet, csak könnyebb elaludni.
 
+Ha a földön szeretnél ülni, az Ászanák Enciklopédiájában megnézheted, hogyan vedd fel a [kényelmes ülést](/asanak/sukhasana) vagy a [gyémántülést](/asanak/vajrasana), mire figyelj közben, és kinek nem ajánlott. A lótuszülés nem feltétele a meditációnak. Ha a térded vagy a csípőd nincs rá felkészülve, kifejezetten kerülendő.
+
 ### 3. Állíts be egy időzítőt
 
 Kezdj 5 perccel. Komolyan. Az 5 perc, amit minden nap megcsinálsz, többet ér, mint a 30 perc, amit egyszer. Egy időzítő azért fontos, hogy ne kelljen az órát figyelned.
@@ -89,13 +91,19 @@ A meditáció nem csodaszer, és nem helyettesíti a kezelést, ha arra szüksé
 
 Kezdőknek három forma a legkönnyebb:
 
-1. **Légzésfigyelő meditáció:** amit fent leírtam. A légzés mindig veled van, ezért ez a legjobb kiindulópont.
-2. **Testpásztázás:** a figyelmet lassan végigvezeted a testeden, a talpadtól a fejed búbjáig. Jó, ha a gondolataid nagyon pörögnek, mert a testérzetek kapaszkodót adnak.
-3. **Mantrameditáció:** egy szót vagy rövid hangsort ismételsz magadban. Ha a légzésfigyelés túl finom, a mantra erősebb fókuszt ad.
+1. **Légzésfigyelő meditáció:** amit fent leírtam. A légzés mindig veled van, ezért ez a legjobb kiindulópont. A legrégebbi leírt formája a buddhista [ánápánaszati](/meditaciok/anapanaszati).
+2. **Testpásztázás:** a figyelmet lassan végigvezeted a testeden, a talpadtól a fejed búbjáig. Jó, ha a gondolataid nagyon pörögnek, mert a testérzetek kapaszkodót adnak. Az adatlap: [testpásztázás](/meditaciok/body-scan).
+3. **Mantrameditáció:** egy szót vagy rövid hangsort ismételsz magadban. Ha a légzésfigyelés túl finom, a mantra erősebb fókuszt ad. Az adatlap: [dzsapa](/meditaciok/japa).
 
-A világ meditációs hagyományait (118 technikát, 13 hagyományból) a [Meditációk Enciklopédiájában](/meditaciok) találod, a mantrákat pedig a [Mantrák Enciklopédiájában](/mantrak).
+A világ meditációs hagyományait (118 technikát, 13 hagyományból) a [Meditációk Enciklopédiájában](/meditaciok) találod, a mantrákat (77 nyílt mantrát, szöveggel, kiejtéssel és jelentéssel) a [Mantrák Enciklopédiájában](/mantrak). Mindkettő a [Tudástár](/tudastar) része, ahol egy keresővel a 443 adatlap mindegyikét eléred.
 
-Ha a légzés aktívabb szabályozása is érdekel, olvasd el ezt: [Légzőgyakorlatok stressz és szorongás ellen](/blog/legzogyakorlatok-stressz-szorongas-ellen). Sokan egy-két perc lassú légzéssel kezdik, és utána ülnek le meditálni.
+## Mi segít, mielőtt leülsz?
+
+Két dolog, ami a tapasztalatom szerint sokat könnyít az első heteken.
+
+**Néhány perc mozgás.** Ha a tested merev vagy feszült, az ülés első percei a kényelmetlenségről szólnak. A jóga hagyományában ezért jönnek a testhelyzetek a meditáció előtt: átmozgatják a csípőt, a gerincet, és a test utána szívesebben marad nyugton. Ha szeretnél egy rövid, saját sorozatot, az [ászana-gyakorlástervező](/asanak/tervezo) 8 kérdés alapján összeállítja.
+
+**Egy-két perc lassú légzés.** A hosszabb kilégzés lecsendesíti a testet, és a figyelem utána könnyebben megmarad a légzésen. A [megnyújtott kilégzés](/legzestechnikak/megnyujtott-kilegzes) adatlapján beépített ütemező vezeti a ritmust, 1 perctől. A légzőgyakorlatokról részletesen itt írtam: [Légzőgyakorlatok stressz és szorongás ellen](/blog/legzogyakorlatok-stressz-szorongas-ellen).
 
 ## Hogyan tarts ki?
 
@@ -104,7 +112,7 @@ A legtöbben a második-harmadik héten hagyják abba. Nem azért, mert nem műk
 - **Ugyanabban az időben, ugyanott.** A test és az elme gyorsan megtanulja a mintát.
 - **Kösd egy meglévő szokáshoz:** reggeli kávé vagy tea után, fogmosás után.
 - **Tedd könnyűvé:** a párna vagy a szék legyen kéznél, az időzítő beállítva.
-- **Gyakorolj másokkal.** A közös gyakorlás az egyik legerősebb motiváció. Ezért tartok Budapesten [Nyílt Meditációs Esteket](/nyilt-estek), és ezért működik közösségként az Upāya Társaság.
+- **Gyakorolj másokkal.** A közös gyakorlás az egyik legerősebb motiváció. Ezért tartok Budapesten [Nyílt Meditációs Esteket](/nyilt-estek), és ezért működik online közösségként az [Upāya Társaság](/upaya-tarsasag), hetente élő közös meditációval.
 
 [SAJÁT TAPASZTALAT: egy rövid gondolat arról, mit adott neked a rendszeres gyakorlás, vagy mit látsz azoknál, akikkel együtt gyakorolsz.]
 
@@ -132,7 +140,9 @@ Sokaknak segít, de van, akinél a befelé figyelés eleinte felerősíti a nyug
 
 ## Kezdd el ma
 
-Ha lépésről lépésre szeretnéd elkezdeni, iratkozz fel az [ingyenes, 14 napos bevezetőre](/ingyenes). Naponta küldök egy rövid levelet egy egyszerű, pár perces feladattal: hogyan vedd észre a feszültséget a testedben, hol és hogyan ülj, és hogyan tartsd a figyelmed egy dolgon.
+Ha lépésről lépésre szeretnéd elkezdeni, iratkozz fel az ingyenes, 14 napos bevezetőre: [A nyugalom alapjai](/ingyenes). Két héten át naponta küldök egy rövid levelet egy pár perces feladattal: mozgás, légzés, meditáció. Megtanulod észrevenni a feszültséget a testedben, megtalálod, hol és hogyan ülj, és gyakorlod, hogyan tartsd a figyelmed egy dolgon.
+
+Ha a két hét után is folytatnád, az [Upāya Társaságban](/upaya-tarsasag) 7 napos próbaidővel csatlakozhatsz, és együtt gyakorolhatunk tovább.
 
 ---
 
