@@ -225,7 +225,7 @@ export function ExitIntent() {
 
         <p className="pr-10 text-xs uppercase tracking-[0.18em] text-gold-ink">Mielőtt elmész</p>
         <h2 id="exit-intent-title" className="mt-1.5 pr-8 text-balance font-serif text-[1.45rem] leading-snug text-forest sm:mt-2 sm:text-[1.7rem]">
-          {INTRO.name}: {INTRO.days} nap, {INTRO.letters} rövid levél.
+          {INTRO.name}: {`${INTRO.days}\u00a0nap, ${INTRO.letters}\u00a0rövid levél.`}
         </h2>
         <p id="exit-intent-desc" className="mt-2 text-[15px] leading-relaxed text-ink-soft sm:mt-3 sm:text-base">
           Ha még ismerkedsz a témával, kezdd itt, díjmentesen.{" "}

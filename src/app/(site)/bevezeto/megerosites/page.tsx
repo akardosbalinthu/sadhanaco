@@ -1,6 +1,6 @@
 import { z } from "zod";
+import { PathCta } from "@/components/path-cta-server";
 import { GildedCard, PageHeader } from "@/components/ornaments";
-import { SkoolCta } from "@/components/skool-cta";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { INTRO } from "@/lib/intro";
 import { sendIntroLetters } from "@/lib/intro-send";
@@ -57,9 +57,9 @@ export default async function IntroConfirmPage({ searchParams }: { searchParams:
             első levélben találod.
           </p>
           <p className="mt-6 text-sm leading-relaxed text-ink-soft">
-            Ha már most szeretnél továbblépni, az Upāya Társaság 7 napig díjmentesen kipróbálható.
+            Ha személyesen is szeretnéd megtanulni az alapokat, gyere el egy teljes napra.
           </p>
-          <SkoolCta className="mt-4" variant="secondary" label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} />
+          <PathCta className="mt-4" event="bevezeto-megerosites" />
         </GildedCard>
       )}
     </main>

@@ -342,7 +342,7 @@ export default async function HomePage() {
               <span className="text-base text-ink-soft">/ hó</span>
             </p>
             <p className="mt-1 text-sm text-ink-soft">
-              Három tagsági szint, mindegyik 7 napig ingyen kipróbálható, és bármikor lemondható. A Skool dollárban terhel
+              Két tagsági szint, mindkettő 7 napig ingyen kipróbálható, és bármikor lemondható. A Skool dollárban terhel
               (${fromUsd}), a forintösszeg tájékoztató.
             </p>
             <SkoolCta className="mt-6" fullWidth note={false} label="Kipróbálom 7 napig ingyen" event="skool-csatlakozas-fooldal" />

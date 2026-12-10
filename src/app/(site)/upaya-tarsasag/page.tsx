@@ -107,12 +107,12 @@ const FAQ = [
     a: "Nem szükséges. A Jelenlét az alapoktól indul. Ha már gyakorolsz, arra is tudsz építeni.",
   },
   {
-    q: "Mi a különbség a három tagsági szint között?",
-    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét szakasz. A Premium ehhez havi egyéni konzultációt, élő kérdezési lehetőséget, havi workshopot és saját ritmusú haladást ad. A VIP-ben kéthetente egyéni alkalmon dolgozunk együtt, és hétköznapokon közvetlenül is írhatsz nekem. A részleteket a tagsági kártyákon látod.",
+    q: "Mi a különbség a két tagsági szint között?",
+    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét szakasz. A Premium ehhez havi egyéni konzultációt, élő kérdezési lehetőséget, havi workshopot és saját ritmusú haladást ad. A részleteket a tagsági kártyákon látod.",
   },
   {
     q: "Hogyan nyílik meg a Tudatosság és a Szabadság?",
-    a: "Belépéskor a Jelenlét (a tréning és az integrációs program) azonnal elérhető. Standard tagságban a Tudatosság és a Szabadság díj nélkül, a közösségi aktivitásod alapján, automatikusan nyílik meg. Külön teendőd nincs vele: ha végigcsinálod az integrációs programot, és hetente megírod a beszámolódat, mire a tananyagban odaérsz, a következő szakasz magától megnyílik. Premium és VIP tagságban a szakaszok az aktivitástól függetlenül, a saját ritmusodban nyílnak meg.",
+    a: "Belépéskor a Jelenlét (a tréning és az integrációs program) azonnal elérhető. Standard tagságban a Tudatosság és a Szabadság díj nélkül, a közösségi aktivitásod alapján, automatikusan nyílik meg. Külön teendőd nincs vele: ha végigcsinálod az integrációs programot, és hetente megírod a beszámolódat, mire a tananyagban odaérsz, a következő szakasz magától megnyílik. Premium tagságban a szakaszok az aktivitástól függetlenül, a saját ritmusodban nyílnak meg.",
   },
   {
     q: "Mit jelent a közösségi aktivitás?",
@@ -120,11 +120,11 @@ const FAQ = [
   },
   {
     q: "Van éves tagság?",
-    a: "Igen. Mindhárom szint havonta és évente is fizethető. Az éves díj 10 havi díjnak felel meg, vagyis 2 hónapot ajándékba kapsz: a Standard évente $270, a Premium évente $670, a VIP évente $2 970.",
+    a: "Igen. Mindkét szint havonta és évente is fizethető. Az éves díj 10 havi díjnak felel meg, vagyis 2 hónapot ajándékba kapsz: a Standard évente $270, a Premium évente $670.",
   },
   {
     q: "Ki lehet próbálni?",
-    a: "Igen, mindhárom szint 7 napig díjmentesen kipróbálható. Ha ezalatt lemondod, nem fizetsz semmit.",
+    a: "Igen, mindkét szint 7 napig díjmentesen kipróbálható. Ha ezalatt lemondod, nem fizetsz semmit.",
   },
   {
     q: "Lemondhatom bármikor?",
@@ -140,7 +140,7 @@ const FAQ = [
   },
   {
     q: "Ez terápia?",
-    a: "Nem. A Társaság életmód- és stresszkezelési közösség, nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt. Ez a Premium és a VIP egyéni alkalmaira is vonatkozik. Ha kezelés alatt állsz, a gyakorlást azzal együtt, kiegészítésként érdemes végezni.",
+    a: "Nem. A Társaság életmód- és stresszkezelési közösség, nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt. Ez a Premium egyéni konzultációira is vonatkozik. Ha kezelés alatt állsz, a gyakorlást azzal együtt, kiegészítésként érdemes végezni.",
   },
 ];
 
@@ -213,7 +213,7 @@ export default function UpayaTarsasagPage() {
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {PILLARS.map((pillar) => (
-              <div key={pillar.title} className="rounded-lg bg-paper-deep/70 px-5 py-4">
+              <div key={pillar.title} className="rounded-xl bg-paper-deep/70 p-6">
                 <p className="font-serif text-lg text-forest">{pillar.title}</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{pillar.text}</p>
               </div>
@@ -241,7 +241,7 @@ export default function UpayaTarsasagPage() {
         </p>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2">
           {RESEARCH.map((r) => (
-            <li key={r.title} className="flex flex-col rounded-lg bg-paper px-5 py-5 sm:px-6">
+            <li key={r.title} className="flex flex-col rounded-xl bg-paper p-6 sm:p-8">
               <p className="font-serif text-3xl text-gold-ink">{r.stat}</p>
               <p className="mt-1 font-serif text-lg text-forest">{r.title}</p>
               <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-soft">{r.text}</p>
@@ -252,7 +252,7 @@ export default function UpayaTarsasagPage() {
       </section>
 
       {/* A három szakasz */}
-      <section data-reveal id="szakaszok" className="scroll-mt-24">
+      <section data-reveal id="szakaszok" className="mt-20 scroll-mt-24">
         <SectionTitle eyebrow="Mi van benne" title="Három szakasz: jelenlét, tudatosság, szabadság." />
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">
           Mindegyik szakasznak két része van. A <strong className="font-normal text-forest">tréning</strong> adja a
@@ -276,7 +276,7 @@ export default function UpayaTarsasagPage() {
         </div>
         <p className="mt-8 max-w-3xl text-ink-soft">
           A következő szakasz magától jön: ahogy gyakorolsz és megírod a heti beszámolódat, a Tudatosság, majd a Szabadság
-          díj nélkül megnyílik. Premium és VIP tagként a saját ritmusodban haladsz.
+          díj nélkül megnyílik. Premium tagként a saját ritmusodban haladsz.
         </p>
       </section>
 
@@ -284,8 +284,8 @@ export default function UpayaTarsasagPage() {
 
       {/* Tagsági szintek */}
       <section data-reveal id="tagsag" className="band scroll-mt-24 py-16">
-        <SectionTitle eyebrow="Tagság" title="Három tagsági szint, átlátható áron" />
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        <SectionTitle eyebrow="Tagság" title="Két tagsági szint, átlátható áron" />
+        <div className="mt-10 grid max-w-4xl gap-5 md:grid-cols-2">
           {MEMBERSHIPS.map((m, i) => (
             <GildedCard key={m.key} ornate={i === 1} className="relative flex flex-col p-8 transition-colors duration-500 hover:border-gold/60">
               <h3 className="font-serif text-2xl text-forest">{m.name}</h3>
@@ -316,12 +316,10 @@ export default function UpayaTarsasagPage() {
           ))}
         </div>
         <p className="mt-6 max-w-3xl text-sm text-ink-soft">
-          A Skoolon dollárban fizetsz; a forintösszeg tájékoztató jellegű, a pontos összeg az árfolyamtól függ. Mindhárom szint
+          A Skoolon dollárban fizetsz; a forintösszeg tájékoztató jellegű, a pontos összeg az árfolyamtól függ. Mindkét szint
           7 napig díjmentesen kipróbálható, utána havonta vagy évente megújul, és bármikor lemondható.
         </p>
       </section>
-
-      <CompassDivider className="my-20" />
 
       <CompassDivider className="my-20" />
 
@@ -358,8 +356,8 @@ export default function UpayaTarsasagPage() {
         </div>
         <p className="mx-auto mt-10 max-w-xl text-sm text-ink-soft">
           Ha előbb személyesen ismerkednél, gyere el egy{" "}
-          <Link href="/elo-esemenyek#nyilt-estek" className="text-forest underline decoration-gold/50 underline-offset-4">
-            Nyílt Meditációs Estre
+          <Link href="/elo-esemenyek" className="text-forest underline decoration-gold/50 underline-offset-4">
+            egynapos élő tréningre vagy egy Nyílt Meditációs Estre
           </Link>{" "}
           Budapesten.
         </p>

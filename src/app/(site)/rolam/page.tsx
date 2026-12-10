@@ -1,10 +1,9 @@
 import Image from "next/image";
+import { PathCta } from "@/components/path-cta-server";
 import { CertificateGallery } from "@/components/certificate-gallery";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { buttonSecondary, CompassDivider, CrestMagusok, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
+import { CompassDivider, CrestMagusok, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
 import { Sprout, WindingPath } from "@/components/illustrations";
-import { SkoolCta } from "@/components/skool-cta";
 import { Portrait } from "@/components/portrait";
 import { pageMeta } from "@/lib/seo";
 
@@ -275,15 +274,10 @@ export default function AboutPage() {
         <div className="mt-14 max-w-3xl rounded-2xl bg-paper-deep/70 px-6 py-7 sm:px-8">
           <p className="font-serif text-2xl leading-snug text-forest">Ha magadra ismertél, gyakoroljunk együtt.</p>
           <p className="mt-2 leading-relaxed text-ink-soft">
-            Az Upāya Társaságban mindazt tanítom, ami nekem segített. 7 napig ingyen kipróbálhatod, vagy kezdheted az ingyenes,
-            e-mailes bevezetővel.
+            Mindazt tanítom, ami nekem segített. Kezdd ingyenes eszközökkel otthon, vagy gyere el egy teljes napra, és tanuld
+            meg személyesen, velem.
           </p>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <SkoolCta label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} event="skool-csatlakozas-rolam-kozep" />
-            <Link href="/ingyenes" className={buttonSecondary} data-umami-event="bevezeto-rolam">
-              Kérem az ingyenes bevezetőt
-            </Link>
-          </div>
+          <PathCta className="mt-5" event="rolam-kozep" />
         </div>
       </section>
 
@@ -414,15 +408,10 @@ export default function AboutPage() {
           Kezdjük el együtt.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
-          Ha valamelyik történetben magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, csatlakozz
-          az Upāya Társasághoz. Ha előbb személyesen ismerkednél, gyere el egy Nyílt Meditációs Estre. Szeretettel várlak.
+          Ha valamelyik történetben magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, kezdd az
+          ingyenes eszközökkel, vagy gyere el egy egynapos élő tréningre Budapesten. Szeretettel várlak.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <SkoolCta note={false} />
-          <Link href="/elo-esemenyek" className={buttonSecondary}>
-            Közelgő Nyílt Estek
-          </Link>
-        </div>
+        <PathCta className="mt-8" center event="rolam-zaro" />
       </section>
 
       <footer className="mt-20 border-t border-line pt-6 text-xs text-ink-soft">

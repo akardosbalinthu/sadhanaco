@@ -37,7 +37,7 @@ export const STAGES = [
   {
     key: "tudatossag",
     n: 2,
-    access: "Aktivitással nyílik, Premiumban és VIP-ben a saját ritmusodban",
+    access: "Aktivitással nyílik, Premiumban a saját ritmusodban",
     title: "Tudatosság",
     training: "A reakcióid, a figyelmed, a döntéseid. Hogyan maradsz tiszta fejjel akkor is, amikor nagy a nyomás.",
     integration: "8 hét hosszabb gyakorlással és valódi helyzetekkel, a tárgyalóasztaltól az esti hazaérkezésig.",
@@ -45,7 +45,7 @@ export const STAGES = [
   {
     key: "szabadsag",
     n: 3,
-    access: "Aktivitással nyílik, Premiumban és VIP-ben a saját ritmusodban",
+    access: "Aktivitással nyílik, Premiumban a saját ritmusodban",
     title: "Szabadság",
     training: "A figyelem legfinomabb rétegei. Megtanulod úgy megfigyelni a gondolataidat és az állapotaidat, hogy ne sodorjanak el, és meglátod, mi áll a tiszta jelenlét útjában.",
     integration: "8 hét, amely alatt a tréningen tanultakat gyakorlod, hogy a belső szabadság a hétköznapjaid része legyen.",
@@ -64,8 +64,8 @@ export function approxHuf(usd: number): number {
 }
 
 /**
- * Tagsági szintek a Skoolon (2026. december 4.): Standard, Premium, VIP. Dollárban.
- * Az éves díj 10 havi díj (2 hónap ajándék), mindhárom szinten. A 7 napos próbaidő mindhárom szintre érvényes (2026. december 4.).
+ * Tagsági szintek a Skoolon: Standard és Premium (a VIP szint 2026. december 10-én megszűnt). Dollárban.
+ * Az éves díj 10 havi díj (2 hónap ajándék), mindkét szinten. A 7 napos próbaidő mindkét szintre érvényes.
  */
 export const MEMBERSHIPS = [
   {
@@ -97,25 +97,11 @@ export const MEMBERSHIPS = [
       "A Tudatosság és a Szabadság aktivitástól függetlenül, a saját ritmusodban nyílik meg",
     ],
   },
-  {
-    key: "vip",
-    name: "VIP",
-    monthlyUsd: 297,
-    yearlyUsd: 2970,
-    trial: true,
-    items: [
-      "Minden, ami a Premium tagságban benne van",
-      "Kéthetente egy 55 perces egyéni online alkalom velem",
-      "90 perces első alkalom, ahol közösen kijelöljük a célokat és a gyakorlási tervet",
-      "Közvetlen üzenetváltás velem hétköznapokon, 24 órán belüli válasszal",
-      "Negyedévente 90 perces áttekintés: hol tartasz, mi változott, merre tovább",
-    ],
-  },
 ] as const;
 
 /**
  * A 2. és a 3. szakasz feloldása Standard tagságban: automatikusan, a megadott Skool-szint elérésével, díj nélkül.
- * Premium és VIP tagságban a szakaszok az aktivitástól függetlenül nyílnak meg. A fizetős gyorsítás 2026. december 4-én megszűnt.
+ * Premium tagságban a szakaszok az aktivitástól függetlenül nyílnak meg. A fizetős gyorsítás 2026. december 4-én megszűnt.
  */
 export const UNLOCK = {
   /** Javasolt szintküszöbök (a Skool alapbeállítása szerint a 4. szint 65, az 5. szint 155 pontnál van). */

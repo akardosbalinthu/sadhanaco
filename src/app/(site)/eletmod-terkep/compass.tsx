@@ -1,12 +1,12 @@
 "use client";
 
 import { EmailInput } from "@/components/email-input";
+import { PathCtaView, SkoolLink } from "@/components/path-cta";
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Mail } from "lucide-react";
 import { track } from "@/components/analytics";
 import { buttonPrimary, inputClass, linkClass } from "@/components/ornaments";
 import { CompassPillars, CompassRadar } from "@/components/compass-view";
-import { SkoolCta } from "@/components/skool-cta";
 import { keepFields } from "@/lib/keep-fields";
 import { INTRO } from "@/lib/intro";
 import { INTRO_SUBSCRIBED_KEY } from "@/components/intro-signup";
@@ -84,9 +84,21 @@ export function Compass({ links, previous }: { links: Record<PillarId, CompassLi
 
         <div className="rounded-lg border border-gold/50 bg-paper p-6 sm:p-8">
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha továbblépnél: {weak.name.toLowerCase()}</p>
-          <h3 className="mt-2 font-serif text-2xl text-forest">Az Upāya Társaságban: {weak.skool.title}</h3>
-          <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">{weak.skool.text}</p>
-          <SkoolCta className="mt-5" label="Megnézem az Upāya Társaságot" event="terkep-skool" />
+          <h3 className="mt-2 font-serif text-2xl text-forest">Egy nap élőben, velem</h3>
+          <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">
+            Egy teljes napon személyesen, kis csoportban tanulod meg a légzés és a figyelem alapjait. Otthon a többi ingyenes
+            eszközzel is folytathatod.
+          </p>
+          <PathCtaView
+            className="mt-5"
+            event="terkep"
+            skoolNote={
+              <>
+                Ha inkább online, hétről hétre haladnál: <SkoolLink event="terkep">az Upāya Társaságban</SkoolLink>{" "}
+                {weak.skool.title.toLowerCase()} is vár. {weak.skool.text}
+              </>
+            }
+          />
         </div>
 
         <ResultGate code={encodeCompass(answers)} weakName={weak.name.toLowerCase()} previous={prevResult ? previous : null} />

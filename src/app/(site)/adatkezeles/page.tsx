@@ -69,7 +69,6 @@ const sections: LegalSection[] = [
       <ul>
         <Row what="Az élő online alkalmakon (heti gyakorlás, kérdezz-felelek) a képed, hangod és a kérdéseid, ha a kamerád vagy a mikrofonod be van kapcsolva" why="a felvétel, amelyet a közösség tagjai visszanézhetnek" basis="jogos érdek (6. cikk (1) f)); tiltakozhatsz, és a kamerád, mikrofonod kikapcsolásával a felvételen való szereplést elkerülheted; kérésedre a felvételből kivágjuk a részedet" until="a Társaság működése alatt, amíg a felvétel elérhető" />
         <Row what="Premium konzultáció: név, e-mail-cím, a lefoglalt időpont és amit a konzultáción megosztasz" why="a konzultáció megszervezése és lebonyolítása" basis="szerződés teljesítése; az egészségi adatok esetén kifejezett hozzájárulásod (9. cikk (2) a)), amely bármikor visszavonható" until="a konzultációt követő 1 év" />
-        <Row what="VIP tagság: név, e-mail-cím, az egyeztetett időpontok, a közösen kijelölt célok és a gyakorlási terv, amit az egyéni alkalmakon megosztasz, valamint a közvetlen üzenetváltás tartalma" why="az egyéni alkalmak, a személyre szabott gyakorlási terv és a közvetlen kapcsolattartás biztosítása" basis="szerződés teljesítése; az egészségi adatok esetén kifejezett hozzájárulásod (9. cikk (2) a)), amely bármikor visszavonható" until="a VIP tagság megszűnését követő 1 év" />
       </ul>
     ),
   },

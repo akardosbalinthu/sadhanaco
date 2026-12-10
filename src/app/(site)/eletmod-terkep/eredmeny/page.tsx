@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { PathCta } from "@/components/path-cta-server";
+import { SkoolLink } from "@/components/path-cta";
 import { PageHeader, buttonSecondary, linkClass } from "@/components/ornaments";
 import { CompassPillars, CompassRadar } from "@/components/compass-view";
 import { PrintButton } from "@/components/print-button";
-import { SkoolCta } from "@/components/skool-cta";
 import { decodeCompass, PILLAR_BY_ID, scoreCompass } from "@/lib/lifestyle-compass";
 import { verifyCode } from "@/lib/signed-code";
 import { compassLinks } from "@/data/compass-links";
@@ -102,14 +103,22 @@ export default async function CompassResultPage({ searchParams }: { searchParams
         <div className="max-w-3xl">
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha továbblépnél</p>
           <h2 id="tovabb-cim" className="mt-2 font-serif text-2xl leading-snug text-forest sm:text-3xl">
-            Az Upāya Társaságban: {weak.skool.title}
+            Egy nap élőben, velem
           </h2>
-          <p className="mt-4 leading-relaxed text-ink-soft">{weak.skool.text}</p>
-          <p className="mt-3 leading-relaxed text-ink-soft">
-            A közösségben a légzés és a meditáció áll a középpontban, az életmódorvoslás hat pillérének keretében, és olyanok
-            társaságában gyakorolhatsz, akik szintén a mindennapjaikba építik a változást.
+          <p className="mt-4 leading-relaxed text-ink-soft">
+            Egy teljes napon személyesen, kis csoportban tanulod meg a légzés és a figyelem alapjait, amelyekre a hat pillér
+            mindegyike épülhet. Otthon a többi ingyenes eszközzel is folytathatod.
           </p>
-          <SkoolCta className="mt-6" event="terkep-reszletes-skool" />
+          <PathCta
+            className="mt-6"
+            event="terkep-reszletes"
+            skoolNote={
+              <>
+                Ha inkább online, hétről hétre haladnál: <SkoolLink event="terkep-reszletes">az Upāya Társaságban</SkoolLink>{" "}
+                {weak.skool.title.toLowerCase()} is vár. {weak.skool.text}
+              </>
+            }
+          />
           <p className="mt-6 text-sm text-ink-soft">
             Vagy nézz körül a <Link href="/tudastar" className={linkClass}>Tudástárban</Link>.
           </p>

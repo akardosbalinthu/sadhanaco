@@ -14,9 +14,10 @@ export const metadata = pageMeta({
  * Jogásszal átnézendő. A szolgáltató adatai: LEGAL (src/lib/site.ts); a tagsági szintek és árak: src/lib/community.ts.
  * 2026-11-29: a Skool-közösségre átírt változat; 2026-12-01: a név Upāya Társaság (korábban Sādhana Társaság);
  * 2026-12-04: Standard / Premium / VIP szintek, éves díj, a fizetős szakaszfeloldás megszűnése.
+ * 2026-12-10: a VIP szint megszűnt (Standard és Premium marad).
  * 2026-12-10: egynapos tréningek (Bevezetés a Jelenlétbe), online jelentkezés és fizetés.
  */
-const [standard, premium, vip] = MEMBERSHIPS;
+const [standard, premium] = MEMBERSHIPS;
 
 /** Dolláros díj ezres tagolással: 27 USD, 2 970 USD. */
 const usd = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")} USD`;
@@ -77,7 +78,7 @@ const sections: LegalSection[] = [
           (napi gyakorlás, heti beszámoló a közösségben, a +1. hét a lezárás) áll. A sorrend kötött: előbb a tréning,
           utána az integrációs program, és csak ezután a következő szakasz.
         </p>
-        <p>A Társaságnak három tagsági szintje van; mindhárom havi vagy éves díjjal vehető igénybe.</p>
+        <p>A Társaságnak két tagsági szintje van; mindkettő havi vagy éves díjjal vehető igénybe.</p>
         <p>
           <strong>{standard.name}</strong>:
         </p>
@@ -95,14 +96,6 @@ const sections: LegalSection[] = [
           ))}
         </ul>
         <p>
-          <strong>{vip.name}</strong>: a {premium.name} tagság minden eleme, továbbá:
-        </p>
-        <ul>
-          {vip.items.slice(1).map((x) => (
-            <li key={x}>{x}</li>
-          ))}
-        </ul>
-        <p>
           A tartalmak folyamatosan bővülnek. A szolgáltató a tartalmakat frissítheti és átrendezheti, a tagsági
           szintek lényeges elemeit (a fenti felsorolást) azonban csak a 13. pont szerint, előzetes értesítéssel
           változtatja meg.
@@ -115,7 +108,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Csatlakozáskor mindhárom tagsági szinten az <strong>1. szakasz (Jelenlét)</strong> érhető el. A{" "}
+          Csatlakozáskor mindkét tagsági szinten az <strong>1. szakasz (Jelenlét)</strong> érhető el. A{" "}
           <strong>2. (Tudatosság)</strong> és a <strong>3. (Szabadság)</strong> szakasz így nyílik meg:
         </p>
         <ul>
@@ -126,9 +119,7 @@ const sections: LegalSection[] = [
             szintküszöböket a szolgáltató módosíthatja, a már megnyílt szakaszokat ez nem érinti;
           </li>
           <li>
-            <strong>
-              {premium.name} és {vip.name} tagságban a közösségi aktivitástól függetlenül
-            </strong>
+            <strong>{premium.name} tagságban a közösségi aktivitástól függetlenül</strong>
             , a tag saját ritmusában, a 4. pontban írt sorrendben.
           </li>
         </ul>
@@ -149,7 +140,7 @@ const sections: LegalSection[] = [
           szolgáltató és a tag között a csatlakozással jön létre; a szolgáltatás nyelve magyar.
         </p>
         <p>
-          <strong>7 napos próbaidő:</strong> a Társasághoz mindhárom tagsági szinten 7 napos próbaidővel lehet
+          <strong>7 napos próbaidő:</strong> a Társasághoz mindkét tagsági szinten 7 napos próbaidővel lehet
           csatlakozni. A próbaidő alatt a választott tagsági szint tartalmai díj nélkül elérhetők. Ha a próbaidő végéig
           nem mondod le a tagságot a Skoolon, a próbaidő leteltével megkezdődik a választott havi vagy éves díj
           terhelése.
@@ -205,7 +196,7 @@ const sections: LegalSection[] = [
           9. pontot) másként rendelkezik.
         </p>
         <p>
-          Szintváltás (a {standard.name}, a {premium.name} és a {vip.name} tagság között) a Skoolon lehetséges, a Skool által alkalmazott elszámolás
+          Szintváltás (a {standard.name} és a {premium.name} tagság között) a Skoolon lehetséges, a Skool által alkalmazott elszámolás
           szerint.
         </p>
         <p>
@@ -269,7 +260,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Az élő alkalmak (heti közös meditáció, havi kérdezz-felelek, a {premium.name} és a {vip.name} tagoknak havi
+          Az élő alkalmak (heti közös meditáció, havi kérdezz-felelek, a {premium.name} tagoknak havi
           extra workshop) online zajlanak; időpontjukat a szolgáltató a Társaság
           naptárában teszi közzé. Az alkalmakról felvétel készülhet, amelyet a közösség tagjai visszanézhetnek. Ha nem szeretnél a
           felvételen szerepelni, kapcsold ki a kamerádat és a mikrofonodat, és kérdéseidet írásban tedd fel. Ha egy
@@ -281,14 +272,6 @@ const sections: LegalSection[] = [
           felületén közzétett módon, a beérkezés sorrendjében lehet időpontot foglalni; a helyek száma az adott nap
           időkeretéhez igazodik. A lefoglalt időpont legkésőbb 24 órával a kezdés előtt mondható le; a később lemondott
           vagy elmulasztott időpont nem pótolható. A fel nem használt havi lehetőség nem vihető át a következő hónapra.
-        </p>
-        <p>
-          <strong>{vip.name}:</strong> a 90 perces első alkalom, a kéthetente esedékes 55 perces egyéni online alkalmak
-          és a negyedéves 90 perces áttekintés időpontját a tag és a szolgáltató közösen egyezteti. A lefoglalt időpont
-          legkésőbb 24 órával a kezdés előtt mondható le vagy helyezhető át; a később lemondott vagy elmulasztott alkalom
-          nem pótolható. Ha egy alkalom a szolgáltató miatt marad el, a szolgáltató új időpontot egyeztet. A közvetlen
-          üzenetekre a szolgáltató munkanapokon 24 órán belül válaszol; az előre bejelentett szabadsága idején a válasz
-          a visszatérését követő munkanapokon érkezik.
         </p>
       </>
     ),
@@ -438,8 +421,8 @@ export default function TermsPage() {
       intro={
         <p>
           Igyekeztem érthetően fogalmazni. A legfontosabbak röviden: csak magánszemélyek csatlakozhatnak; a tagság
-          mindhárom szinten 7 napos próbaidővel indul, havonta vagy évente megújul és bármikor lemondható; a 2. és a 3.
-          szakasz {standard.name} tagságban közösségi aktivitással, {premium.name} és {vip.name} tagságban a saját
+          mindkét szinten 7 napos próbaidővel indul, havonta vagy évente megújul és bármikor lemondható; a 2. és a 3.
+          szakasz {standard.name} tagságban közösségi aktivitással, {premium.name} tagságban a saját
           ritmusodban nyílik meg, külön díj nélkül; a gyakorlás nem helyettesíti az orvosi kezelést.
         </p>
       }

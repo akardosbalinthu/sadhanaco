@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { PathCta } from "@/components/path-cta-server";
+import { SkoolLink } from "@/components/path-cta";
 import { planAsanas } from "@/data/asanas";
 import { ASANA_COLLECTION } from "@/data/asanas/taxonomy";
 import { PageHeader, buttonSecondary, linkClass } from "@/components/ornaments";
 import { SafetyBox, SessionView } from "@/components/plan-view";
-import { SkoolCta } from "@/components/skool-cta";
 import { PROGRESSION, WEEKDAYS, buildPlan, decodeAnswers, GOAL_OPTIONS } from "@/lib/asana-planner";
 import { verifyPlanCode } from "@/lib/plan-link";
 import { PrintButton } from "@/components/print-button";
@@ -114,10 +115,19 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
             Ha vezetve gyakorolnál
           </h2>
           <p className="mt-4 leading-relaxed text-ink-soft">
-            Az Upāya Társaság közösségében átmozgató ászana-gyakorlások videótára vár (reggeli és esti rutin, 10, 15 és 30 perces
-            gyakorlások), hetente élő közös meditáció, és olyanok társasága, akik szintén a mindennapjaikba építik a gyakorlást.
+            Egy teljes napon személyesen, kis csoportban tanulod meg a légzés és a figyelem alapjait, és azonnal kapsz
+            visszajelzést. Otthon a többi ingyenes eszközzel is folytathatod.
           </p>
-          <SkoolCta className="mt-6" event="tervezo-skool" />
+          <PathCta
+            className="mt-6"
+            event="tervezo"
+            skoolNote={
+              <>
+                Vezetett ászana-gyakorlásokat keresel? <SkoolLink event="tervezo">Az Upāya Társaságban</SkoolLink> átmozgató
+                videótár vár (reggeli és esti rutin, 10, 15 és 30 perces gyakorlások), és hetente élő közös meditáció.
+              </>
+            }
+          />
           <p className="mt-6 text-sm text-ink-soft">
             Vagy böngészd tovább <Link href="/asanak" className={linkClass}>Az Ászanák Enciklopédiáját</Link>.
           </p>

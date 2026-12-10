@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SkoolCta } from "@/components/skool-cta";
+import { PathCta } from "@/components/path-cta-server";
 import { ArrowRight, CalendarDays, HeartHandshake, Lightbulb, Mail, MapPin, Shirt, Sprout as SproutIcon, Sunrise, Ticket, Users, Waves } from "lucide-react";
 import { createPublicClient } from "@/lib/supabase/public";
 import { formatEventDate, formatHuf, formatTime, SITE } from "@/lib/site";
@@ -233,12 +233,10 @@ export default async function LiveEventsPage() {
           Vidd haza a nyugalmat, és tartsd is meg.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
-          Egy este jó kezdet. De a nyugalom a hétköznapokban dől el. Az Upāya Társaságban hétről hétre együtt gyakorlunk
-          online, tréningekkel, integrációs programokkal és élő közös alkalmakkal.
+          Egy este jó kezdet. De a nyugalom a hétköznapokban dől el. Otthon az ingyenes eszközökkel folytathatod, egy teljes
+          napon pedig személyesen, velem tanulod meg az alapokat.
         </p>
-        <div className="mt-8 flex justify-center">
-          <SkoolCta variant="secondary" />
-        </div>
+        <PathCta className="mt-8" center event="elo-esemenyek" />
       </section>
     </main>
   );

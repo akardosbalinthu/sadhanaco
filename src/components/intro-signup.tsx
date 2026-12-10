@@ -102,7 +102,7 @@ export function IntroSignupSection() {
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ingyenes bevezető</p>
             <h2 id="bevezeto-cim" className="mt-3 text-balance font-serif text-3xl leading-snug text-forest">
-              {INTRO.name}: {INTRO.days} nap, {INTRO.letters} rövid levél.
+              {INTRO.name}: {`${INTRO.days}\u00a0nap, ${INTRO.letters}\u00a0rövid levél.`}
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
               Ha még ismerkedsz a témával, kezdd itt. Két héten át minden nap küldök egy rövid levelet, egy egyszerű, pár perces
