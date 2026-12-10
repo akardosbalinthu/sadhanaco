@@ -107,6 +107,20 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"asana_plan_requests": {
+                  Row: {
+                    "created_at": string,"email": string,"first_name": string,"id": string,"intro_requested": boolean,"last_requested_at": string,"plan_code": string,"privacy_consent_at": string,"request_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"email": string,"first_name": string,"id"?: string,"intro_requested"?: boolean,"last_requested_at"?: string,"plan_code": string,"privacy_consent_at": string,"request_count"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"intro_requested"?: boolean,"last_requested_at"?: string,"plan_code"?: string,"privacy_consent_at"?: string,"request_count"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"business_inquiries": {
                   Row: {
                     "admin_note": string | null,"budget": string | null,"company_name": string,"company_size": number,"contact_name": string,"contact_role": string | null,"created_at": string,"email": string,"formats": (string)[],"goal": string,"hq_city": string,"id": string,"locations": (string)[],"participants": number | null,"phone": string | null,"privacy_consent_at": string,"status": Database["public"]['Enums']["business_inquiry_status"],"timing": string
@@ -1980,6 +1994,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"record_asana_plan_request":
+{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_intro": boolean,"p_plan_code": string }; Returns: undefined
+                           },
 "subscribe_intro":
 { Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_source": string }; Returns: Json
                            },

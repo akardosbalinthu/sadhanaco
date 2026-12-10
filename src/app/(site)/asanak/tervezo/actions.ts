@@ -6,6 +6,7 @@ import { sendEmail } from "@/lib/email";
 import { resolvedSiteUrl } from "@/lib/site";
 import { signPlanCode } from "@/lib/plan-link";
 import { requestIntroSubscription } from "@/lib/intro-subscribe";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { decodeAnswers, GOAL_OPTIONS, TIME_OPTIONS } from "@/lib/asana-planner";
 
 export type PlanSendState =
@@ -79,6 +80,17 @@ export async function sendPlan(_prev: PlanSendState, fd: FormData): Promise<Plan
   if (!sent.ok) {
     return { status: "error", message: "Most nem sikerült elküldeni a levelet. Kérlek, próbáld újra pár perc múlva." };
   }
+
+  // A tervkérők listája (Bálint kérése, 2026. december 10.): a panaszok jelzője (egészségi adat) nélkül.
+  // Ha a rögzítés nem sikerül, a terv attól még elment; csak naplózzuk.
+  const { error: recErr } = await createAdminClient().rpc("record_asana_plan_request", {
+    p_email: d.email,
+    p_first_name: d.firstName,
+    p_plan_code: d.code.slice(0, 7),
+    p_intro: Boolean(d.intro),
+    p_consent: true,
+  });
+  if (recErr) console.error("record_asana_plan_request", recErr.message);
 
   let intro: "none" | "pending" | "already" | "failed" = "none";
   if (d.intro) {

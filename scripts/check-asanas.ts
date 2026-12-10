@@ -6,7 +6,7 @@ import { ASANAS } from "../src/data/asanas";
 import { FIGURE, figureGeometry } from "../src/lib/asana-figure";
 import { SEQUENCES, SEQUENCE_GROUPS, CLASSIC } from "../src/data/asanas/styles";
 
-const expected = Number(process.argv[2] ?? 127);
+const expected = Number(process.argv[2] ?? 164);
 const errors: string[] = [];
 const slugs = new Set<string>();
 

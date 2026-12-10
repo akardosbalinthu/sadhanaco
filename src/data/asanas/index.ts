@@ -9,11 +9,12 @@ import { allo2 } from "./allo2";
 import { klasszikus } from "./klasszikus";
 import { astanga } from "./astanga";
 import { modern } from "./modern";
+import { halado } from "./halado";
 import { sequencesOf, stylesOf } from "./styles";
 import { COMMON_NAMES } from "./common";
 
 /** A teljes gyűjtemény, sorszám szerint. */
-export const ASANAS: Asana[] = [...allo, ...ulo, ...tamasz, ...fekvo, ...allo2, ...klasszikus, ...astanga, ...modern]
+export const ASANAS: Asana[] = [...allo, ...ulo, ...tamasz, ...fekvo, ...allo2, ...klasszikus, ...astanga, ...modern, ...halado]
   .map((a) => (COMMON_NAMES[a.slug] ? { ...a, common: COMMON_NAMES[a.slug] } : a))
   .sort((a, b) => a.number - b.number);
 

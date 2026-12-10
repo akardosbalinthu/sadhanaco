@@ -66,7 +66,7 @@ export type Asana = {
 /** Nevezetes sorozatok: az astanga vinjásza sorozatai és a hatha nevezetes sorrendjei. */
 export type SequenceGroupId = "astanga" | "hatha";
 export type SequenceId =
-  | "astanga-napudvozlet" | "astanga-allo" | "astanga-elso" | "astanga-masodik" | "astanga-harmadik" | "astanga-zaro"
+  | "astanga-napudvozlet" | "astanga-allo" | "astanga-elso" | "astanga-masodik" | "astanga-harmadik" | "astanga-negyedik" | "astanga-zaro"
   | "hatha-szurja-namaszkar" | "hatha-sivananda" | "hatha-pradipika" | "hatha-gheranda";
 
 /** Hagyomány szerinti szűrő értéke. */

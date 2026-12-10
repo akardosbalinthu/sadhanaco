@@ -285,7 +285,8 @@ function PlanGate({ code, sessions }: { code: string; sessions: number }) {
                 <a href="/adatkezeles" className={linkClass} target="_blank" rel="noopener">
                   adatkezelési tájékoztatót
                 </a>
-                .
+                , és hozzájárulok, hogy a tervet elküldd, a nevemet és az e-mail-címemet pedig megőrizd, hogy a tervvel
+                kapcsolatban írhass nekem. A megjelölt panaszaimat nem tárolod.
               </span>
             </label>
             {state.status === "error" && (

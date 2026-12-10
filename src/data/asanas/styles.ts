@@ -36,17 +36,25 @@ export const SEQUENCES: Record<SequenceId, { group: SequenceGroupId; label: stri
     group: "astanga",
     label: "Második sorozat (Intermediate Series, Nádí sódhana)",
     short: "Astanga II.",
-    description: "A „csatornatisztító” második sorozat hátrahajlásokra, csavarásokra és kartámaszokra épül; az első sorozat biztos ismeretét feltételezi.",
-    note: "A láb a fej mögött helyzetek és több kartámasz nem szerepel külön adatlapon.",
-    slugs: ["pasasana", "krounchasana", "shalabhasana", "bhekasana", "dhanurasana", "ustrasana", "laghu-vajrasana", "kapotasana", "supta-vajrasana", "bakasana", "bharadvajasana", "ardha-matsyendrasana", "tittibhasana", "pincha-mayurasana", "mayurasana", "gomukhasana"],
+    description: "A „csatornatisztító” második sorozat hátrahajlásokra, láb a fej mögött helyzetekre, csavarásokra és kartámaszokra épül; az első sorozat biztos ismeretét feltételezi.",
+    note: "Mind a 27 helyzet külön adatlapon szerepel, a sorozat sorrendjében. A sáska és a láb a fej mögött helyzetek a sorozatban több változatban (A, B, C) követik egymást; ezeket az adatlap írja le.",
+    slugs: ["pasasana", "krounchasana", "shalabhasana", "bhekasana", "dhanurasana", "parsva-dhanurasana", "ustrasana", "laghu-vajrasana", "kapotasana", "supta-vajrasana", "bakasana", "bharadvajasana", "ardha-matsyendrasana", "eka-pada-sirsasana", "dwi-pada-sirsasana", "yoga-nidrasana", "tittibhasana", "pincha-mayurasana", "karandavasana", "mayurasana", "nakrasana", "vatayanasana", "parighasana-astanga", "gomukhasana", "supta-urdhva-pada-vajrasana", "mukta-hasta-sirsasana", "baddha-hasta-sirsasana"],
   },
   "astanga-harmadik": {
     group: "astanga",
     label: "Harmadik sorozat (Advanced A, Szthira bhága)",
     short: "Astanga III.",
-    description: "Az első haladó sorozat nagy erőt és mozgásteret igénylő kartámaszokra, láb a fej mögött helyzetekre és mély hátrahajlásokra épül; csak a második sorozat biztos ismerete után tanítják. Utána további haladó sorozatok következnek (a régebbi felosztásban Advanced B, az újabban a negyediktől a hatodikig).",
-    note: "A sorozat legtöbb helyzete nem szerepel külön adatlapon; itt azok látszanak, amelyek az enciklopédiában megtalálhatók, alapformájukban (a sorozatban egyesek fogással vagy más lábhelyzettel szerepelnek). A további haladó sorozatok helyzeteit az enciklopédia nem dolgozza fel.",
-    slugs: ["vasisthasana", "eka-pada-koundinyasana", "astavakrasana", "hanumanasana", "natarajasana", "eka-pada-rajakapotasana"],
+    description: "Az első haladó sorozat nagy erőt és mozgásteret igénylő kartámaszokra, láb a fej mögött helyzetekre és mély hátrahajlásokra épül; csak a második sorozat biztos ismerete után tanítják.",
+    note: "A sorozat helyzetei a leggyakrabban közölt sorrendben. Több helyzet a sorozatban két vagy három változatban (A, B, C) szerepel; ezeket az adatlap írja le. A tanárok listái kisebb pontokban eltérnek egymástól.",
+    slugs: ["vasisthasana", "vishvamitrasana", "kasyapasana", "chakorasana", "bhairavasana", "skandasana-astanga", "durvasasana", "urdhva-kukkutasana", "galavasana", "eka-pada-bakasana", "eka-pada-koundinyasana", "astavakrasana", "purna-matsyendrasana", "viranchyasana", "viparita-dandasana", "eka-pada-viparita-dandasana", "viparita-shalabhasana", "ganda-bherundasana", "hanumanasana", "supta-trivikramasana", "dighasana", "trivikramasana", "natarajasana", "raja-kapotasana", "eka-pada-rajakapotasana"],
+  },
+  "astanga-negyedik": {
+    group: "astanga",
+    label: "Negyedik sorozat (Advanced B, Szthira bhága)",
+    short: "Astanga IV.",
+    description: "A második haladó sorozat a harmadikra épül: még mélyebb hátrahajlásokat, a test mögé kulcsolt kéztartásokat és láb a fej mögött kartámaszokat tartalmaz. Nagyon kevesen gyakorolják, és csak tanári engedéllyel.",
+    note: "A negyedik sorozatnak nincs egységesen közölt listája; itt azok a helyzetek látszanak, amelyekben a források egyeznek, a gyakori sorrendben. Nem szerepel külön adatlapon a Nahusászana (A, B, C), a Sajanászana, a Buddhászana, a Kapilászana, a Marícsjászana E, F, G és H, a Bhudzsa-, a Parsva- és az Adho-dandászana, valamint az Omkárászana. A régi felosztás a harmadik utáni részt egyetlen Advanced B sorozatként, az újabb a negyedik, ötödik és hatodik sorozatként tanítja; az ötödik és a hatodik sorozat teljes listáját nyilvánosan nem közlik egységesen, ezért az enciklopédia nem dolgozza fel.",
+    slugs: ["mulabandhasana", "vrschikasana", "akarna-dhanurasana", "padangustha-dhanurasana", "yoga-dandasana", "urdhva-dandasana", "samakonasana"],
   },
   "astanga-zaro": {
     group: "astanga",
@@ -90,7 +98,7 @@ export const SEQUENCES: Record<SequenceId, { group: SequenceGroupId; label: stri
 };
 
 export const SEQUENCE_GROUPS: Record<SequenceGroupId, { label: string; order: SequenceId[] }> = {
-  astanga: { label: "Astanga vinjásza", order: ["astanga-napudvozlet", "astanga-allo", "astanga-elso", "astanga-masodik", "astanga-harmadik", "astanga-zaro"] },
+  astanga: { label: "Astanga vinjásza", order: ["astanga-napudvozlet", "astanga-allo", "astanga-elso", "astanga-masodik", "astanga-harmadik", "astanga-negyedik", "astanga-zaro"] },
   hatha: { label: "Hatha", order: ["hatha-szurja-namaszkar", "hatha-sivananda", "hatha-pradipika", "hatha-gheranda"] },
 };
 
