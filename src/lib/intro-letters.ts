@@ -19,7 +19,7 @@ type Block =
 
 export type IntroLetter = { subject: string; preview: string; blocks: Block[] };
 
-const skool = COMMUNITY.skoolUrl ?? "https://akardosbalint.hu/#tagsag";
+const skool = COMMUNITY.skoolUrl ?? "https://akardosbalint.hu/upaya-tarsasag#tagsag";
 
 export const INTRO_LETTERS: IntroLetter[] = [
   // 1. Indulás (azonnal, a megerősítéskor)

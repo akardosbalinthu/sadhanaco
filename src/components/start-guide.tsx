@@ -100,7 +100,7 @@ function recommend(need: Need, time: Time): Pick {
         text: "Havonta egy este kis csoportban, vezetett légzéssel és meditációval. Nem kell hozzá tapasztalat.",
         href: "/nyilt-estek",
         cta: "Megnézem az időpontokat",
-        also: { href: "/#tagsag", label: "Online, hétről hétre: az Upāya Társaság" },
+        also: { href: "/upaya-tarsasag", label: "Online, hétről hétre: az Upāya Társaság" },
       };
   }
 }

@@ -9,12 +9,13 @@ import { ConsentSettingsButton } from "@/components/analytics";
 import { MobileMenu } from "@/components/mobile-menu";
 import { SiteSearch, SiteSearchRow } from "@/components/site-search";
 
+// A menü (2026. december 10.): a főoldal elosztóoldal, a logó visz rá; a fizetős ajánlat saját menüpontot kapott.
 const nav = [
-  { href: "/", label: "Kezdőlap" },
-  { href: "/rolam", label: "Rólam" },
-  { href: "/nyilt-estek", label: "Nyílt Estek" },
   { href: "/ingyenes", label: "Ingyenes" },
   { href: "/tudastar", label: "Tudástár" },
+  { href: "/upaya-tarsasag", label: "Upāya Társaság" },
+  { href: "/nyilt-estek", label: "Nyílt Estek" },
+  { href: "/rolam", label: "Rólam" },
   { href: "/blog", label: "Blog" },
 ];
 
@@ -36,7 +37,7 @@ export function SiteHeader() {
         {/* Az Upāya Társaság menüpontja: a Skool-közösségre visz; amíg nincs link, a kezdőlap tagsági részére. */}
         <div className="flex items-center gap-2 md:order-3 md:gap-3">
           <a
-            href={COMMUNITY.skoolUrl ?? "/#tagsag"}
+            href={COMMUNITY.skoolUrl ?? "/upaya-tarsasag#tagsag"}
             {...(COMMUNITY.skoolUrl ? { target: "_blank", rel: "noopener" } : {})}
             aria-label="Az Upāya Társaság közössége a Skoolon"
             data-umami-event="skool-fejlec"
@@ -56,7 +57,7 @@ export function SiteHeader() {
           <div className="hidden min-[380px]:block">
             <ThemeToggle />
           </div>
-          <MobileMenu items={nav} extra={<ThemeToggle />} search={<SiteSearchRow />} />
+          <MobileMenu items={[{ href: "/", label: "Kezdőlap" }, ...nav]} extra={<ThemeToggle />} search={<SiteSearchRow />} />
         </div>
         <nav
           aria-label="Fő menü"
@@ -106,7 +107,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-0">
-          <a href={COMMUNITY.skoolUrl ?? "/#tagsag"} className={navLink} data-umami-event="skool-lablec">
+          <a href={COMMUNITY.skoolUrl ?? "/upaya-tarsasag#tagsag"} className={navLink} data-umami-event="skool-lablec">
             Upāya Társaság a Skoolon
           </a>
           <a href={`mailto:${SITE.email}`} className={navLink}>
@@ -114,6 +115,7 @@ export function SiteFooter() {
           </a>
           {/* Abszolút címek: a tarsasag. aldomainről is a fő oldalra vigyenek. A tartalmi oldalak a belső linkelést is erősítik. */}
           {[
+            ["/upaya-tarsasag", "Az Upāya Társaság"],
             ["/rolam", "Rólam"],
             ["/nyilt-estek", "Nyílt Meditációs Estek"],
             ["/ingyenes", "Ingyenes bevezető"],

@@ -6,5 +6,5 @@ import { COMMUNITY } from "@/lib/community";
  * Az eredmény- és időpontoldalak (/jelentkezes/eredmeny, /jelentkezes/idopont) a korábbi jelentkezőknek tovább működnek.
  */
 export default function ApplyRedirect() {
-  redirect(COMMUNITY.skoolUrl ?? "/#tagsag");
+  redirect(COMMUNITY.skoolUrl ?? "/upaya-tarsasag#tagsag");
 }
