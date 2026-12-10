@@ -118,7 +118,21 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
   try {
     const h = await headers();
     const { data: settings } = await admin.from("app_settings").select("terms_version").single();
-    const { data: product } = await admin.from("price_catalog").select("stripe_product_id").eq("code", productCode).maybeSingle();
+    const { data: product } = await admin.from("price_catalog").select("stripe_product_id, label").eq("code", productCode).maybeSingle();
+    // Ha a terméknek még nincs Stripe-megfelelője (a képzésnél az első fizetéskor), létrehozzuk és elmentjük.
+    // Az idempotenciakulcs miatt párhuzamos jelentkezésekből sem lesz két termék.
+    if (product && !product.stripe_product_id) {
+      try {
+        const created = await getStripe().products.create(
+          { name: training ? "Upāya egynapos képzés" : product.label, metadata: { code: productCode } },
+          { idempotencyKey: `price-catalog-product-${productCode}` },
+        );
+        await admin.from("price_catalog").update({ stripe_product_id: created.id, updated_at: new Date().toISOString() }).eq("code", productCode);
+        product.stripe_product_id = created.id;
+      } catch (e) {
+        console.error("A Stripe-termék létrehozása nem sikerült, termék nélkül folytatom", e);
+      }
+    }
     const base = resolvedSiteUrl().replace(/\/$/, "");
     const session = await getStripe().checkout.sessions.create({
       mode: "payment",

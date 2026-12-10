@@ -274,7 +274,7 @@ function NewEventForm({ kind }: { kind: "nyilt_est" | "kepzes" }) {
         </label>
         <label className="sm:col-span-2">
           <span className={label}>Létszám (üres = korlátlan)</span>
-          <input type="number" name="capacity" min={1} defaultValue={training ? 12 : 15} className={`${smallInput} mt-1 w-full`} />
+          <input type="number" name="capacity" min={1} defaultValue={15} className={`${smallInput} mt-1 w-full`} />
         </label>
         <label className="sm:col-span-4">
           <span className={label}>Helyszín</span>

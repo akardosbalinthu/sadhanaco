@@ -218,7 +218,7 @@ insert into public.events (
 select 'kepzes', 'Upāya Jelenlét modul',
        'Mit hozz magaddal?' || chr(10) || 'Kényelmes ruhát, amelyben nyugodtan tudsz ülni és szabadon lélegezni, jegyzetfüzetet, tollat és vizet.',
        'Udgama ECO Központ, Budapest', false,
-       '2027-01-30 09:00:00+01', '2027-01-30 18:00:00+01', 12, false,
+       '2027-01-30 09:00:00+01', '2027-01-30 18:00:00+01', 15, false,
        array['tarsasagi', 'belso_kor']::public.membership_tier[], false, now(), '2027-01-29 12:00:00+01',
        39960, 39960, 39960, false, true
  where not exists (select 1 from public.events where kind = 'kepzes' and starts_at::date = date '2027-01-30');
