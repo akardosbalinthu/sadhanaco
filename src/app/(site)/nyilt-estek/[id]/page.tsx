@@ -48,7 +48,7 @@ export default async function OpenEveningPage({
   return (
     <main className="py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(openEveningLd(event)) }} />
-      <Link href="/nyilt-estek" className="text-sm text-ink-soft transition-colors duration-300 hover:text-gold-ink">
+      <Link href="/elo-esemenyek#nyilt-estek" className="text-sm text-ink-soft transition-colors duration-300 hover:text-gold-ink">
         ← Vissza az alkalmakhoz
       </Link>
       <p className="mt-10 text-xs uppercase tracking-[0.18em] text-gold-ink">

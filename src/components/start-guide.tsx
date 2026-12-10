@@ -98,7 +98,7 @@ function recommend(need: Need, time: Time): Pick {
       return {
         title: "Nyílt Meditációs Est Budapesten",
         text: "Havonta egy este kis csoportban, vezetett légzéssel és meditációval. Nem kell hozzá tapasztalat.",
-        href: "/nyilt-estek",
+        href: "/elo-esemenyek#nyilt-estek",
         cta: "Megnézem az időpontokat",
         also: { href: "/upaya-tarsasag", label: "Online, hétről hétre: az Upāya Társaság" },
       };

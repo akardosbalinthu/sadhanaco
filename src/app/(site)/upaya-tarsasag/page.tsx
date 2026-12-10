@@ -358,7 +358,7 @@ export default function UpayaTarsasagPage() {
         </div>
         <p className="mx-auto mt-10 max-w-xl text-sm text-ink-soft">
           Ha előbb személyesen ismerkednél, gyere el egy{" "}
-          <Link href="/nyilt-estek" className="text-forest underline decoration-gold/50 underline-offset-4">
+          <Link href="/elo-esemenyek#nyilt-estek" className="text-forest underline decoration-gold/50 underline-offset-4">
             Nyílt Meditációs Estre
           </Link>{" "}
           Budapesten.

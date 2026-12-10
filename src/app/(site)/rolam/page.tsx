@@ -419,7 +419,7 @@ export default function AboutPage() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <SkoolCta note={false} />
-          <Link href="/nyilt-estek" className={buttonSecondary}>
+          <Link href="/elo-esemenyek" className={buttonSecondary}>
             Közelgő Nyílt Estek
           </Link>
         </div>

@@ -48,7 +48,7 @@ export default async function BookingPage({ searchParams }: { searchParams: SP }
           </p>
         </PageHeader>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/nyilt-estek" className={buttonPrimary}>Közelgő Nyílt Estek</Link>
+          <Link href="/elo-esemenyek#nyilt-estek" className={buttonPrimary}>Közelgő Nyílt Estek</Link>
           <a href={skoolHref()} className={buttonSecondary}>Az Upāya Társaság a Skoolon</a>
         </div>
       </main>

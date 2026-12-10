@@ -8,6 +8,7 @@ import { MEMBERSHIPS } from "@/lib/community";
 import { pageMeta } from "@/lib/seo";
 import { BlogPostCard } from "@/components/blog";
 import { BLOG_LIST_COLUMNS } from "@/lib/blog";
+import { trainingDate, upcomingTrainings } from "@/lib/trainings";
 import { createPublicClient } from "@/lib/supabase/public";
 import { FEEDBACK_SUMMARY, fmtScore } from "@/lib/testimonials";
 import { ASANAS } from "@/data/asanas";
@@ -88,6 +89,7 @@ const eyebrow = "text-xs uppercase tracking-[0.18em] text-gold-ink";
 const linkArrow = "inline-flex items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-300 hover:decoration-gold";
 
 export default async function HomePage() {
+  const nextTraining = upcomingTrainings()[0];
   const posts = await latestPosts();
   const fromUsd = Math.min(...MEMBERSHIPS.map((m) => m.monthlyUsd));
   return (
@@ -220,23 +222,28 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Személyesen: Nyílt Meditációs Est */}
+      {/* Személyesen: élő események (egynapos képzés, Nyílt Est) */}
       <section aria-labelledby="nyilt-est-cim" className="mt-16">
         <Link
-          href="/nyilt-estek"
+          href="/elo-esemenyek"
           data-umami-event="fooldal-nyilt-est"
           className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-gold/50 p-6 transition-colors duration-300 hover:border-gold"
         >
           <span className="max-w-2xl">
             <span className="block text-xs uppercase tracking-[0.16em] text-gold-ink">Személyesen, Budapesten</span>
-            <span id="nyilt-est-cim" className="mt-1 block font-serif text-2xl text-forest">Nyílt Meditációs Est</span>
+            <span id="nyilt-est-cim" className="mt-1 block font-serif text-2xl text-forest">Élő események</span>
+            {nextTraining && (
+              <span className="mt-1 block leading-relaxed text-ink-soft">
+                {trainingDate(nextTraining)}: egynapos {nextTraining.stage}-képzés, {nextTraining.location}.
+              </span>
+            )}
             <span className="mt-1 block leading-relaxed text-ink-soft">
-              Havonta egy este kis csoportban, telefon nélkül, vezetett légzéssel és meditációval. A résztvevők átlagosan{" "}
+              Havonta Nyílt Meditációs Est kis csoportban, telefon nélkül, vezetett légzéssel és meditációval. A résztvevők átlagosan{" "}
               {fmtScore(FEEDBACK_SUMMARY.average)} pontra értékelték a 10-ből.
             </span>
           </span>
           <span className="inline-flex items-center gap-1.5 text-sm font-medium text-forest">
-            Megnézem az időpontokat <ArrowRight className="h-4 w-4" aria-hidden />
+            Megnézem az eseményeket <ArrowRight className="h-4 w-4" aria-hidden />
           </span>
         </Link>
       </section>

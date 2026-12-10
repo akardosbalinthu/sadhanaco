@@ -15,7 +15,7 @@ const nav = [
   { href: "/ingyenes", label: "Alapozó" },
   { href: "/tudastar", label: "Tudástár" },
   { href: "/upaya-tarsasag", label: "Upāya Társaság" },
-  { href: "/nyilt-estek", label: "Nyílt Estek" },
+  { href: "/elo-esemenyek", label: "Élő események" },
   { href: "/rolam", label: "Rólam" },
   { href: "/blog", label: "Blog" },
 ];
@@ -118,7 +118,7 @@ export function SiteFooter() {
           {[
             ["/upaya-tarsasag", "Az Upāya Társaság"],
             ["/rolam", "Rólam"],
-            ["/nyilt-estek", "Nyílt Meditációs Estek"],
+            ["/elo-esemenyek", "Élő események"],
             ["/ingyenes", "Ingyenes bevezető"],
             ["/tudastar", "Tudástár"],
             ["/blog", "Blog"],

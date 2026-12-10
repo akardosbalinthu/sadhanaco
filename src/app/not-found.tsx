@@ -25,7 +25,7 @@ export default function NotFound() {
         </div>
         <nav className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft" aria-label="További oldalak">
           {[
-            ["/nyilt-estek", "Nyílt Estek"],
+            ["/elo-esemenyek", "Élő események"],
             ["/rolam", "Rólam"],
           ].map(([path, label]) => (
             <a key={path} href={`${site}${path}`} className="underline decoration-gold/50 underline-offset-4 transition-colors duration-300 hover:text-gold-ink">
