@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Search, TriangleAlert, X } from "lucide-react";
-import type { AsanaCard, AsanaCategoryId, AsanaGoalId, AsanaLevelId, BodyAreaId } from "@/types/asana";
+import type { AsanaCard, AsanaCategoryId, AsanaGoalId, AsanaLevelId, AsanaStyleId, AshtangaSeriesId, BodyAreaId } from "@/types/asana";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { AsanaFigure } from "@/components/asana-figure";
 import { AREAS, CATEGORIES, CATEGORY_ORDER, GOALS, LEVELS } from "@/data/asanas/taxonomy";
+import { ASHTANGA_SERIES, STYLES, STYLE_ORDER } from "@/data/asanas/styles";
 
-type Filters = { q: string; csoport: AsanaCategoryId | ""; szint: AsanaLevelId | ""; cel: AsanaGoalId | ""; testtaj: BodyAreaId | "" };
+type Filters = { q: string; csoport: AsanaCategoryId | ""; szint: AsanaLevelId | ""; cel: AsanaGoalId | ""; testtaj: BodyAreaId | ""; hagyomany: AsanaStyleId | "" };
 
-const EMPTY: Filters = { q: "", csoport: "", szint: "", cel: "", testtaj: "" };
+const EMPTY: Filters = { q: "", csoport: "", szint: "", cel: "", testtaj: "", hagyomany: "" };
 const KEYS = Object.keys(EMPTY) as (keyof Filters)[];
 
 /** Ugyanaz a normalizálás, mint a szerveren: kisbetű, ékezet és diakritika nélkül. */
@@ -54,14 +55,21 @@ export function AsanaBrowser({ cards }: { cards: AsanaCard[] }) {
 
   const results = useMemo(() => {
     const terms = normalize(f.q).split(" ").filter(Boolean);
-    return cards.filter(
+    const list = cards.filter(
       (c) =>
+        (!f.hagyomany || c.styles.includes(f.hagyomany)) &&
         (!f.csoport || c.category === f.csoport) &&
         (!f.szint || c.level === f.szint) &&
         (!f.cel || c.goals.includes(f.cel)) &&
         (!f.testtaj || c.areas.includes(f.testtaj)) &&
         terms.every((t) => c.search.includes(t)),
     );
+    // Astanga-sorozatnál a gyakorlási sorrend szerint.
+    if (f.hagyomany.startsWith("astanga-")) {
+      const order = ASHTANGA_SERIES[f.hagyomany.slice(8) as AshtangaSeriesId].slugs;
+      list.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+    }
+    return list;
   }, [cards, f]);
 
   const active = KEYS.some((k) => f[k]);
@@ -103,7 +111,18 @@ export function AsanaBrowser({ cards }: { cards: AsanaCard[] }) {
           </div>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="block text-sm text-ink-soft">
+            Hagyomány
+            <select value={f.hagyomany} onChange={(e) => set("hagyomany", e.target.value as AsanaStyleId | "")} className={`${selectClass} mt-1`}>
+              <option value="">Mind</option>
+              {STYLE_ORDER.map((id) => (
+                <option key={id} value={id}>
+                  {STYLES[id].label}
+                </option>
+              ))}
+            </select>
+          </label>
           <label className="block text-sm text-ink-soft">
             Nehézségi szint
             <select value={f.szint} onChange={(e) => set("szint", e.target.value as AsanaLevelId | "")} className={`${selectClass} mt-1`}>
@@ -142,6 +161,7 @@ export function AsanaBrowser({ cards }: { cards: AsanaCard[] }) {
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-ink-soft">
           <p aria-live="polite">
             {results.length} ászana a {cards.length}-ből
+            {f.hagyomany.startsWith("astanga-") && " · a sorozat gyakorlási sorrendjében"}
           </p>
           {active && (
             <button type="button" onClick={() => setF(EMPTY)} className="inline-flex min-h-10 items-center gap-1.5 text-forest hover:text-gold-ink">
@@ -156,12 +176,12 @@ export function AsanaBrowser({ cards }: { cards: AsanaCard[] }) {
           <p className="rounded-lg border border-line p-6 text-ink-soft">Ezekkel a feltételekkel nincs találat. Próbálj kevesebb szűrőt, vagy egy másik kifejezést.</p>
         ) : (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {results.map((c) => (
+            {results.map((c, i) => (
               <li key={c.slug}>
                 <article className="group relative flex h-full flex-col rounded-lg border border-line bg-paper p-5 transition-colors duration-500 hover:border-gold/60">
                   <AsanaFigure pose={c.pose} title={c.name} size="sm" className="-mx-1 -mt-1 mb-3 h-36 w-full" />
                   <p className="text-xs uppercase tracking-[0.14em] text-gold-ink">
-                    {c.number} · {CATEGORIES[c.category].short}
+                    {f.hagyomany.startsWith("astanga-") ? `${i + 1}. a sorozatban` : c.number} · {CATEGORIES[c.category].short}
                   </p>
                   <h3 className="mt-2 font-serif text-xl leading-snug text-forest">
                     <Link href={`/asanak/${c.slug}`} className="after:absolute after:inset-0 after:rounded-lg">

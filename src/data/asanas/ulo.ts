@@ -360,6 +360,7 @@ export const ulo: Asana[] = [
     difficulty: 2,
     goals: ["mobilitas", "hat", "legzes"],
     areas: ["gerinc", "csipo", "vall"],
+    variantOf: "matsyendrasana",
     pose: { view: "side", torso: [-88, -92], head: -95, arms: [{ a: 20, b: -80 }, { a: 118, b: 96, c: 180 }], legs: [{ a: -40, b: 98, c: 0 }, { a: 5, b: 178 }] },
     summary:
       "Ülő csavarás: az egyik térd felhúzva, a lábfej a másik comb mellett, a törzs a felhúzott térd felé fordul. A háti gerincszakasz forgását és a csípő külső oldalát mozgatja.",
@@ -377,7 +378,7 @@ export const ulo: Asana[] = [
     indications: ["Háti gerinc mozgékonysága", "Csípő külső oldalának nyújtása", "Ülőmunka utáni átmozgatás"],
     contraindications: { level: "alap", risks: ["derek", "varandossag"], items: ["Porckorongsérvnél óvatosan, kis forgással.", "Várandósság alatt csak nyitott csavarás (a has felé nem szorít)."] },
     variations: { easier: "Az alsó láb nyújtva; kar a térd köré ölelve.", harder: "Kötött változat, a karok a hát mögött kapaszkodnak.", props: "Takaró a fenék alatt." },
-    related: ["jathara-parivartanasana", "gomukhasana"],
+    related: ["matsyendrasana", "marichyasana-c", "jathara-parivartanasana"],
   },
   {
     slug: "jathara-parivartanasana",

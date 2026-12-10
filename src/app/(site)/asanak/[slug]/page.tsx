@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, ShieldAlert, TriangleAlert } from "lucide-react";
-import { ASANAS, asanaLevelOf, getAsana } from "@/data/asanas";
+import { ASANAS, asanaLevelOf, getAsana, variantsOf } from "@/data/asanas";
+import { STYLES, stylesOf } from "@/data/asanas/styles";
 import { AREAS, ASANA_CAUTION, ASANA_COLLECTION, ASANA_DIFFICULTY, ASANA_EVIDENCE, CATEGORIES, GOALS, LEVELS, RISKS } from "@/data/asanas/taxonomy";
 import { lowerFirst } from "@/data/breathwork/format";
 import type { Asana } from "@/types/asana";
@@ -123,7 +124,11 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
   const idx = ASANAS.indexOf(a);
   const prev = ASANAS[idx - 1];
   const next = ASANAS[idx + 1];
-  const related = (a.related ?? []).map(getAsana).filter((r): r is Asana => Boolean(r));
+  const base = a.variantOf ? getAsana(a.variantOf) : undefined;
+  const variants = variantsOf(a.slug);
+  const styles = stylesOf(a);
+  const shown = new Set([base?.slug, ...variants.map((v) => v.slug)]);
+  const related = (a.related ?? []).filter((r) => !shown.has(r)).map(getAsana).filter((r): r is Asana => Boolean(r));
   const url = absoluteUrl(`/asanak/${a.slug}`);
   const safetyFirst = a.contraindications.level !== "alap";
 
@@ -222,6 +227,33 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
             ))}
           </ul>
 
+          {(styles.length > 0 || base) && (
+            <div className="mt-4 space-y-2 text-sm text-ink-soft">
+              {base && (
+                <p>
+                  Alapforma:{" "}
+                  <Link href={`/asanak/${base.slug}`} className={linkClass}>
+                    {base.name}
+                  </Link>
+                </p>
+              )}
+              {styles.length > 0 && (
+                <p className="flex flex-wrap items-center gap-1.5">
+                  <span>Hagyomány:</span>
+                  {styles.map((st) => (
+                    <Link
+                      key={st}
+                      href={`/asanak?hagyomany=${st}`}
+                      className="rounded-full border border-gold/50 px-2.5 py-1 text-xs text-gold-ink transition-colors duration-300 hover:border-forest hover:text-forest"
+                    >
+                      {STYLES[st].short}
+                    </Link>
+                  ))}
+                </p>
+              )}
+            </div>
+          )}
+
           <p className="mt-8 font-serif text-xl leading-relaxed text-ink">{a.summary}</p>
           <p className="mt-4 text-sm text-ink-soft">Céljai: {a.goals.map((g) => lowerFirst(GOALS[g])).join(", ")}.</p>
         </header>
@@ -278,6 +310,28 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
             ]}
           />
         </Section>
+
+        {(base || variants.length > 0) && (
+          <section aria-labelledby="csalad" className="space-y-4">
+            <h2 id="csalad" className="font-serif text-2xl text-forest">
+              {variants.length > 0 ? "Változatai az enciklopédiában" : "Az alapforma és társai"}
+            </h2>
+            <ul className="grid gap-3 sm:grid-cols-3">
+              {(variants.length > 0 ? variants : [base!, ...variantsOf(base!.slug).filter((v) => v.slug !== a.slug)]).map((v) => (
+                <li key={v.slug}>
+                  <Link href={`/asanak/${v.slug}`} className="block h-full rounded-lg border border-line p-3 transition-colors duration-500 hover:border-gold/60">
+                    <AsanaFigure pose={v.pose} title={v.name} size="sm" className="h-24 w-full" />
+                    <span className="mt-2 block text-forest">{v.name}</span>
+                    {v.slug === base?.slug && <span className="block text-xs text-gold-ink">Alapforma</span>}
+                    <span className="mt-1 block">
+                      <DifficultyMeter value={v.difficulty} />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <Crosslinks from={`a:${a.slug}`} targets={["b", "m", "t"]} />
         <FromTheBlog href={`/asanak/${a.slug}`} />

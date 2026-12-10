@@ -4,9 +4,14 @@ import { allo } from "./allo";
 import { ulo } from "./ulo";
 import { tamasz } from "./tamasz";
 import { fekvo } from "./fekvo";
+import { allo2 } from "./allo2";
+import { klasszikus } from "./klasszikus";
+import { astanga } from "./astanga";
+import { modern } from "./modern";
+import { stylesOf } from "./styles";
 
 /** A teljes gyűjtemény, sorszám szerint. */
-export const ASANAS: Asana[] = [...allo, ...ulo, ...tamasz, ...fekvo].sort((a, b) => a.number - b.number);
+export const ASANAS: Asana[] = [...allo, ...ulo, ...tamasz, ...fekvo, ...allo2, ...klasszikus, ...astanga, ...modern].sort((a, b) => a.number - b.number);
 
 const BY_SLUG = new Map(ASANAS.map((a) => [a.slug, a]));
 
@@ -27,6 +32,7 @@ export function toAsanaCard(a: Asana): AsanaCard {
     category: a.category,
     difficulty: a.difficulty,
     level: asanaLevelOf(a.difficulty),
+    styles: stylesOf(a),
     goals: a.goals,
     areas: a.areas,
     summary: a.summary,
@@ -35,4 +41,9 @@ export function toAsanaCard(a: Asana): AsanaCard {
     risks: a.contraindications.risks,
     search: normalizeSearch([a.name, a.original, a.international, ...a.synonyms, a.summary, ...a.history.texts, ...a.indications].join(" ")),
   };
+}
+
+/** Az ászana változatai (amelyeknek ez az alapformája). */
+export function variantsOf(slug: string): Asana[] {
+  return ASANAS.filter((a) => a.variantOf === slug);
 }

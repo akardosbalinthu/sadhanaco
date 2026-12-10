@@ -4,8 +4,9 @@
  */
 import { ASANAS } from "../src/data/asanas";
 import { FIGURE, figureGeometry } from "../src/lib/asana-figure";
+import { ASHTANGA_SERIES, CLASSIC } from "../src/data/asanas/styles";
 
-const expected = Number(process.argv[2] ?? 55);
+const expected = Number(process.argv[2] ?? 127);
 const errors: string[] = [];
 const slugs = new Set<string>();
 
@@ -44,6 +45,9 @@ ASANAS.forEach((a, i) => {
   walk(a, "", a.slug);
 });
 for (const a of ASANAS) for (const r of a.related ?? []) if (!slugs.has(r)) errors.push(`${a.slug}: ismeretlen rokon slug: ${r}`);
+for (const a of ASANAS) if (a.variantOf && (!slugs.has(a.variantOf) || a.variantOf === a.slug)) errors.push(`${a.slug}: hibás alapforma: ${a.variantOf}`);
+for (const [id, s] of Object.entries(ASHTANGA_SERIES)) for (const x of s.slugs) if (!slugs.has(x)) errors.push(`astanga ${id}: ismeretlen slug: ${x}`);
+for (const x of CLASSIC) if (!slugs.has(x)) errors.push(`klasszikus: ismeretlen slug: ${x}`);
 if (ASANAS.length !== expected) errors.push(`darabszám: ${ASANAS.length}, várt ${expected}`);
 
 console.log(`${ASANAS.length} adatlap, ${errors.length} hiba`);

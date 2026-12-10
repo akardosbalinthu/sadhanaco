@@ -57,11 +57,20 @@ export type Asana = {
   contraindications: { level: CautionLevel; risks: AsanaRiskId[]; items: string[] };
   variations: { easier: string; harder?: string; props?: string };
   related?: string[];
+  /** Ha egy másik ászana változata: az alapforma slugja. */
+  variantOf?: string;
 };
+
+/** Az astanga vinjásza sorozatai. */
+export type AshtangaSeriesId = "napudvozlet" | "allo" | "elso" | "masodik" | "zaro";
+
+/** Hagyomány szerinti szűrő értéke. */
+export type AsanaStyleId = "klasszikus" | "iyengar" | `astanga-${AshtangaSeriesId}`;
 
 /** A kliensoldali kereső könnyített adata. */
 export type AsanaCard = Pick<Asana, "slug" | "number" | "name" | "international" | "category" | "difficulty" | "goals" | "areas" | "summary" | "pose"> & {
   level: AsanaLevelId;
+  styles: AsanaStyleId[];
   cautionLevel: CautionLevel;
   risks: AsanaRiskId[];
   search: string;
