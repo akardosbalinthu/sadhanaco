@@ -7,7 +7,13 @@ Meditálni egyszerű. Leülsz, a figyelmedet egy dologra irányítod (például 
 
 Ami nehéz, az a rendszeresség. Ebben az írásban abban segítek, hogyan kezdj hozzá úgy, hogy hetek múlva is csináld.
 
-[SAJÁT TAPASZTALAT: hogyan kezdtél te meditálni? Mi volt a legnehezebb az elején, és mi segített át rajta? 3-5 mondat.]
+Van egy 10 évvel fiatalabb húgom és egy 11 évvel fiatalabb öcsém. Velük nőttem fel, nagyon szeretem őket. De amikor még mindannyian gyerekek voltunk, nagyon könnyen fel tudtak idegesíteni, szinte bármilyen apróság miatt.
+
+14 éves voltam, amikor magamtól rájöttem valamire. Ha ilyenkor bemegyek a szobámba, leülök az ágyamra, becsukom a szemem, és csak a légzésemre figyelek, közben elképzelem, ahogy a levegő ki-be áramlik a tüdőmből, akkor 10-15 perc után sokkal nyugodtabb leszek. És ezen keresztül szeretetteljesebb is velük.
+
+Annyira rákaptam, hogy napi gyakorlat lett belőle: minden reggel, ébredés után.
+
+Évekkel később az akkori barátnőmtől kaptam egy könyvet a buddhizmusról (Láma Ole Nydahl: Ahogy a dolgok vannak). A végén a meditációról ír. Ekkor döbbentem rá, hogy amit én már évek óta magamtól gyakorlok, az az emberiség egyik legősibb spirituális gyakorlatának a kezdő változata.
 
 ## Mi a meditáció valójában?
 
