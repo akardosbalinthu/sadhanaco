@@ -90,7 +90,7 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
         <H2>Ingyenes eszközök</H2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">
           Kik kérték e-mailben az eredményt vagy a tervet, és közülük hányan iratkoztak fel a bevezetőre. A kitöltések számát (akik
-          nem kértek levelet) a látogatottságmérő eseményei mutatják: iranytu-kitoltes, iranytu-visszameres, tervezo-kitoltes.
+          nem kértek levelet) a látogatottságmérő eseményei mutatják: terkep-kitoltes, terkep-visszameres, tervezo-kitoltes.
         </p>
         <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
@@ -122,7 +122,7 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
         </div>
         {tools.reminders && (
           <p className="mt-3 text-sm text-ink-soft">
-            Iránytű négyhetes emlékeztető: {tools.reminders.waiting} vár kiküldésre, {tools.reminders.sent} már kiment.
+            Életmód-térkép, négyhetes emlékeztető: {tools.reminders.waiting} vár kiküldésre, {tools.reminders.sent} már kiment.
           </p>
         )}
         {tools.sources.length > 0 && (
@@ -211,7 +211,7 @@ async function freeToolsFunnel(supabase: Admin) {
   const sourceCount = (prefix: string) => (subs.data ? [...confirmedBy].filter(([k]) => k.startsWith(prefix)).reduce((n, [, v]) => n + v, 0) : null);
   return {
     rows: [
-      { name: "Életmód-iránytű", href: "/admin/iranytu", ...summarize(compass.data), confirmed: sourceCount("/eletmod-iranytu") },
+      { name: "Életmód-térkép", href: "/admin/terkep", ...summarize(compass.data), confirmed: sourceCount("/eletmod-terkep") },
       { name: "Ászana-gyakorlástervező", href: "/admin/tervezo", ...summarize(plans.data), confirmed: sourceCount("/asanak/tervezo") },
     ],
     reminders: compass.data

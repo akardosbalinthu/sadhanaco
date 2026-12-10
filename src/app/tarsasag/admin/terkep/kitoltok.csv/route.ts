@@ -11,7 +11,7 @@ function cell(v: string | number | null | undefined) {
   return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-/** Az Életmód-iránytű részletes eredményét kérők listája CSV-ben (csak admin). */
+/** Az Életmód-térkép részletes eredményét kérők listája CSV-ben (csak admin). */
 export async function GET() {
   const supabase = await createClient();
   const { data: isAdmin } = await supabase.rpc("is_admin");
@@ -37,7 +37,7 @@ export async function GET() {
   return new NextResponse(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="iranytu-${day}.csv"`,
+      "Content-Disposition": `attachment; filename="terkep-${day}.csv"`,
       "Cache-Control": "no-store",
     },
   });

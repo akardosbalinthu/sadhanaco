@@ -1,5 +1,5 @@
 /**
- * Életmód-iránytű (2026. december 10., Bálint kérése): 3 perces önfelmérés az életmódorvoslás hat pillére mentén.
+ * Életmód-térkép (2026. december 10., Bálint kérése): 3 perces önfelmérés az életmódorvoslás hat pillére mentén.
  * 14 kérdés, mindegyik konkrét, viselkedéshez kötött válaszokkal. Pillérenként 0–10 pont, pókhálóábra,
  * pillérenként egy kutatási háttérmondat és a szinthez illő első lépés.
  * Determinisztikus, adatbázis nélkül: a válaszokat a böngésző dolgozza fel, az eredmény linkje egy 14 jegyű kódot visz

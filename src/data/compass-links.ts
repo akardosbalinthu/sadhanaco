@@ -5,7 +5,7 @@ import { getMeditation } from "@/data/meditations";
 import type { PillarId } from "@/lib/lifestyle-compass";
 
 /**
- * Az Életmód-iránytű „kezdőcsomagja” (2026. december 10.): pillérenként néhány, kezdőnek is biztonságos adatlap
+ * Az Életmód-térkép „kezdőcsomagja” (2026. december 10.): pillérenként néhány, kezdőnek is biztonságos adatlap
  * az enciklopédiákból (csak 1–2-es nehézségű, nem magas kockázatú tétel), és ahol illik, az előre kitöltött
  * ászana-gyakorlástervező. Kézzel válogatva; az indoklás rövid, és nem ígér többet, mint az adatlap.
  * Ellenőrzés: a slugok létezését a build közben a `compassLinks` dobja, ha egy hiányzik.

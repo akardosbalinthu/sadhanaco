@@ -7,7 +7,7 @@ import type { CompassLink } from "@/data/compass-links";
 
 const toneClass = { low: "bg-gold-soft/60 text-gold-ink", mid: "bg-moss-tint text-forest", high: "bg-forest text-paper" } as const;
 
-/** Az Életmód-iránytű pókhálóábrája. */
+/** Az Életmód-térkép pókhálóábrája. */
 export function CompassRadar({ result, previous }: { result: CompassResult; previous?: CompassResult | null }) {
   const prev = previous ? result.pillars.map((p) => previous.pillars.find((q) => q.id === p.id)?.value ?? 0) : undefined;
   return (

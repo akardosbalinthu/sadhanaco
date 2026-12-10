@@ -97,7 +97,7 @@ export default function MethodologyPage() {
             <li>A légzésütemező csak a biztonsági tájékoztató elfogadása után indul, és a felügyeletet igénylő technikáknál nem jelenik meg.</li>
             <li>Az ászana-gyakorlástervező felügyeletet igénylő helyzetet soha nem tesz a tervbe, a megjelölt panaszhoz tartozó terhelő helyzeteket kihagyja, várandósságnál pedig nem készít tervet.</li>
             <li>A kapcsolódó gyakorlatok ajánlásánál kezdő adatlap mellé nem kerül haladó, meditáció és mantra mellé pedig nem kerül magas kockázatú légzéstechnika.</li>
-            <li>Az Életmód-iránytű kezdőlépései között csak kezdőknek is biztonságos, alap óvatosságú gyakorlat szerepel.</li>
+            <li>Az Életmód-térkép kezdőlépései között csak kezdőknek is biztonságos, alap óvatosságú gyakorlat szerepel.</li>
           </ul>
         </section>
 

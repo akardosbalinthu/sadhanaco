@@ -30,10 +30,10 @@ export function Compass({ links, previous }: { links: Record<PillarId, CompassLi
   const result = useMemo(() => (done ? scoreCompass(answers) : null), [done, answers]);
 
   useEffect(() => {
-    if (step === 1 && answers.length === 1) track("iranytu-kezdes");
+    if (step === 1 && answers.length === 1) track("terkep-kezdes");
     if (done) {
-      track(prevResult ? "iranytu-visszameres" : "iranytu-kitoltes");
-      document.getElementById("iranytu")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      track(prevResult ? "terkep-visszameres" : "terkep-kitoltes");
+      document.getElementById("terkep")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }, [done, step, answers.length, prevResult]);
 
@@ -53,7 +53,7 @@ export function Compass({ links, previous }: { links: Record<PillarId, CompassLi
   if (result) {
     const weak = PILLAR_BY_ID[result.weakest];
     return (
-      <section id="iranytu" className="scroll-mt-28 space-y-12" aria-labelledby="eredmeny-cim">
+      <section id="terkep" className="scroll-mt-28 space-y-12" aria-labelledby="eredmeny-cim">
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
           <CompassRadar result={result} previous={prevResult} />
           <div>
@@ -85,13 +85,13 @@ export function Compass({ links, previous }: { links: Record<PillarId, CompassLi
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha tovább lépnél: {weak.name.toLowerCase()}</p>
           <h3 className="mt-2 font-serif text-2xl text-forest">Az Upāya Társaságban: {weak.skool.title}</h3>
           <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">{weak.skool.text}</p>
-          <SkoolCta className="mt-5" label="Megnézem az Upāya Társaságot" event="iranytu-skool" />
+          <SkoolCta className="mt-5" label="Megnézem az Upāya Társaságot" event="terkep-skool" />
         </div>
 
         <ResultGate code={encodeCompass(answers)} weakName={weak.name.toLowerCase()} previous={prevResult ? previous : null} />
 
         <p className="max-w-3xl text-sm leading-relaxed text-ink-soft">
-          Az Életmód-iránytű önfelmérés, nem orvosi vizsgálat, és nem helyettesíti az orvosi tanácsot. Ha egészségi panaszod van, vagy
+          Az Életmód-térkép önfelmérés, nem orvosi vizsgálat, és nem helyettesíti az orvosi tanácsot. Ha egészségi panaszod van, vagy
           a szerekkel kapcsolatban segítségre van szükséged, fordulj a háziorvosodhoz.
         </p>
       </section>
@@ -100,7 +100,7 @@ export function Compass({ links, previous }: { links: Record<PillarId, CompassLi
 
   const q = QUESTIONS[step];
   return (
-    <section id="iranytu" className="mx-auto max-w-2xl scroll-mt-28" aria-live="polite">
+    <section id="terkep" className="mx-auto max-w-2xl scroll-mt-28" aria-live="polite">
       <div className="mb-6 flex items-center justify-between gap-3 text-sm text-ink-soft">
         {step > 0 ? (
           <button type="button" onClick={() => setStep((s) => s - 1)} className="inline-flex min-h-10 items-center gap-1.5 text-forest hover:text-gold-ink">
@@ -157,7 +157,7 @@ function ResultGate({ code, weakName, previous }: { code: string; weakName: stri
   const [state, action, pending] = useActionState(sendCompassResult, { status: "idle" } as CompassSendState);
   useEffect(() => {
     if (state.status !== "done") return;
-    track("iranytu-eredmeny-keres");
+    track("terkep-eredmeny-keres");
     if (state.intro === "pending" || state.intro === "already") {
       track("bevezeto-feliratkozas");
       try {
@@ -251,7 +251,7 @@ function ResultGate({ code, weakName, previous }: { code: string; weakName: stri
                 <a href="/adatkezeles" className={linkClass} target="_blank" rel="noopener">
                   adatkezelési tájékoztatót
                 </a>
-                , és hozzájárulok, hogy az eredményt elküldd, a nevemet és az e-mail-címemet pedig megőrizd, hogy az iránytűvel
+                , és hozzájárulok, hogy az eredményt elküldd, a nevemet és az e-mail-címemet pedig megőrizd, hogy a térképpel
                 kapcsolatban írhass nekem. A válaszaimat nem tárolod (kivéve, ha fent kérem az emlékeztetőt).
               </span>
             </label>

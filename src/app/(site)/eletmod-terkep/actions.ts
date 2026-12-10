@@ -72,22 +72,22 @@ export async function sendCompassResult(_prev: CompassSendState, fd: FormData): 
   const strongest = PILLAR_BY_ID[result.strongest];
   // visszamérésnél az előző kitöltés is a linkbe kerül (csak ha az aláírása érvényes), így a részletes oldal összeveti a kettőt
   const prevPart = d.prev && d.prevSig && verifyCode("lifestyle-compass", d.prev, d.prevSig) ? `&e=${d.prev}&es=${d.prevSig}` : "";
-  const link = `${resolvedSiteUrl().replace(/\/$/, "")}/eletmod-iranytu/eredmeny?k=${d.code}&s=${signCode("lifestyle-compass", d.code)}${prevPart}`;
+  const link = `${resolvedSiteUrl().replace(/\/$/, "")}/eletmod-terkep/eredmeny?k=${d.code}&s=${signCode("lifestyle-compass", d.code)}${prevPart}`;
   const sent = await sendEmail(
     d.email,
-    "Az Életmód-iránytűd részletes eredménye",
+    "Az Életmód-térképed részletes eredménye",
     [
       `Kedves ${d.firstName}!`,
       result.even
-        ? `Elkészült az Életmód-iránytűd. A hat pillér most egyforma szinten áll; azt javaslom, itt kezdd: ${weakest.name.toLowerCase()}.`
-        : `Elkészült az Életmód-iránytűd. A legerősebb pontod most: ${strongest.name.toLowerCase()}. A legtöbb lehetőség itt van: ${weakest.name.toLowerCase()}.`,
+        ? `Elkészült az Életmód-térképed. A hat pillér most egyforma szinten áll; azt javaslom, itt kezdd: ${weakest.name.toLowerCase()}.`
+        : `Elkészült az Életmód-térképed. A legerősebb pontod most: ${strongest.name.toLowerCase()}. A legtöbb lehetőség itt van: ${weakest.name.toLowerCase()}.`,
       "A linken megtalálod a részletes eredményt: a pókhálóábrát, pillérenként három konkrét lépést a saját szintedhez, a kutatási hátteret a forrásokkal, és egy hétnapos tervet ahhoz a pillérhez, ahol most a legtöbbet nyerhetsz.",
       prevPart
         ? "A részletes oldalon pillérenként azt is látod, mi változott az előző kitöltésed óta."
         : d.remind
           ? "Mentsd el ezt a levelet. Négy hét múlva, ahogy kérted, egy rövid levélben emlékeztetlek, hogy töltsd ki újra, és nézd meg, mi változott."
-          : "Mentsd el ezt a levelet. Négy hét múlva töltsd ki újra az iránytűt, és nézd meg, mi változott.",
-      "Az iránytű önfelmérés, nem orvosi vizsgálat. Ha egészségi panaszod van, előbb beszélj az orvosoddal.",
+          : "Mentsd el ezt a levelet. Négy hét múlva töltsd ki újra a térképet, és nézd meg, mi változott.",
+      "A térkép önfelmérés, nem orvosi vizsgálat. Ha egészségi panaszod van, előbb beszélj az orvosoddal.",
       "Bálint",
     ],
     { href: link, label: "Megnyitom a részletes eredményt" },
@@ -109,7 +109,7 @@ export async function sendCompassResult(_prev: CompassSendState, fd: FormData): 
 
   let intro: "none" | "pending" | "already" | "failed" = "none";
   if (d.intro) {
-    const r = await requestIntroSubscription({ email: d.email, firstName: d.firstName, source: "/eletmod-iranytu" });
+    const r = await requestIntroSubscription({ email: d.email, firstName: d.firstName, source: "/eletmod-terkep" });
     intro = !r.ok ? "failed" : r.already ? "already" : "pending";
   }
   return { status: "done", email: d.email, intro };

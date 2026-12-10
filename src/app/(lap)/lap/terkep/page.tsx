@@ -3,7 +3,7 @@ import { PaperBox, SheetToolbar } from "@/components/sheet-toolbar";
 import { decodeCompass, LEVEL_LABEL, PILLAR_BY_ID, scoreCompass } from "@/lib/lifestyle-compass";
 import { verifyCode } from "@/lib/signed-code";
 
-export const metadata = { title: "Életmód-iránytű: az első heted (nyomtatható lap) · Kardos Bálint" };
+export const metadata = { title: "Életmód-térkép: az első heted (nyomtatható lap) · Kardos Bálint" };
 
 const DAYS = ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"];
 
@@ -14,7 +14,7 @@ export default async function CompassSheet({ searchParams }: { searchParams: Pro
   if (!answers) {
     return (
       <p className="leading-relaxed text-ink-soft">
-        Ez a link nem érvényes. <Link href="/eletmod-iranytu" className="text-forest underline">Kitöltöm az iránytűt</Link>
+        Ez a link nem érvényes. <Link href="/eletmod-terkep" className="text-forest underline">Kitöltöm a térképet</Link>
       </p>
     );
   }
@@ -22,10 +22,10 @@ export default async function CompassSheet({ searchParams }: { searchParams: Pro
   const weak = PILLAR_BY_ID[result.weakest];
   return (
     <main className="text-ink">
-      <SheetToolbar back={`/eletmod-iranytu/eredmeny?k=${k}&s=${encodeURIComponent(s)}`} backLabel="Vissza a részletes eredményhez" />
+      <SheetToolbar back={`/eletmod-terkep/eredmeny?k=${k}&s=${encodeURIComponent(s)}`} backLabel="Vissza a részletes eredményhez" />
       <header className="flex items-baseline justify-between gap-4 border-b-2 border-forest pb-2">
         <h1 className="font-serif text-2xl text-forest">Az első heted: {weak.name.toLowerCase()}</h1>
-        <p className="text-xs text-ink-soft">Életmód-iránytű · akardosbalint.hu</p>
+        <p className="text-xs text-ink-soft">Életmód-térkép · akardosbalint.hu</p>
       </header>
       <p className="mt-3 text-sm leading-relaxed text-ink-soft">
         Naponta egy apró lépés. Ha megvan, pipáld ki. Ha egy nap kimarad, másnap folytasd onnan, ahol tartasz: a cél nem a tökéletes
@@ -58,7 +58,7 @@ export default async function CompassSheet({ searchParams }: { searchParams: Pro
         })}
       </div>
       <p className="mt-6 text-[11px] leading-relaxed text-ink-soft">
-        Az Életmód-iránytű önfelmérés, nem orvosi vizsgálat, és nem helyettesíti az orvosi tanácsot. Négy hét múlva töltsd ki újra,
+        Az Életmód-térkép önfelmérés, nem orvosi vizsgálat, és nem helyettesíti az orvosi tanácsot. Négy hét múlva töltsd ki újra,
         és vesd össze az eredményt.
       </p>
     </main>

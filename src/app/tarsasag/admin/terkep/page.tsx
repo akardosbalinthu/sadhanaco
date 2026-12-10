@@ -3,7 +3,7 @@ import { tp } from "@/lib/site";
 import { Empty, H2 } from "../ui";
 
 /**
- * Az Életmód-iránytű kitöltői közül azok, akik a részletes eredményt e-mailben kérték (2026. december 10., Bálint kérése).
+ * Az Életmód-térkép kitöltői közül azok, akik a részletes eredményt e-mailben kérték (2026. december 10., Bálint kérése).
  * A válaszokat és a pontszámokat nem tároljuk; az adat az utolsó kérés után 2 évvel törlődik.
  */
 export const dynamic = "force-dynamic";
@@ -31,12 +31,12 @@ export default async function AdminCompass() {
   return (
     <div className="space-y-10">
       <section>
-        <H2>Életmód-iránytű: eredményt kérők</H2>
+        <H2>Életmód-térkép: eredményt kérők</H2>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">
-          Akik a részletes eredményt e-mailben kérték. A hozzájárulásuk arra szól, hogy az iránytűvel kapcsolatban írhatsz nekik;
+          Akik a részletes eredményt e-mailben kérték. A hozzájárulásuk arra szól, hogy a térképpel kapcsolatban írhatsz nekik;
           hírlevelet vagy ajánlatot csak annak küldj, aki a bevezetőre is feliratkozott (ott külön megerősítette). A válaszokat és a
           pontszámokat nem tároljuk. Az adat az utolsó kérés után 2 évvel automatikusan törlődik. A kitöltések számát (az
-          e-mailt nem kérőkkel együtt) a látogatottsági mérésben az „iranytu-kitoltes” esemény mutatja.
+          e-mailt nem kérőkkel együtt) a látogatottsági mérésben az „terkep-kitoltes” esemény mutatja.
         </p>
         <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {cards.map(([k, v]) => (
@@ -47,7 +47,7 @@ export default async function AdminCompass() {
           ))}
         </dl>
         {rows.length > 0 && (
-          <a href={tp("/admin/iranytu/kitoltok.csv")} className="mt-6 inline-block text-sm text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold-ink">
+          <a href={tp("/admin/terkep/kitoltok.csv")} className="mt-6 inline-block text-sm text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold-ink">
             Letöltés CSV-ben
           </a>
         )}

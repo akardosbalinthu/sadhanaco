@@ -12,7 +12,7 @@ export const metadata = pageMeta({
   path: "/asanak/tervezo",
 });
 
-/** Előtöltés más eszközökből (pl. az Életmód-iránytű kezdőcsomagjából): ?cel=N&napszak=N; csak érvényes indexet veszünk át. */
+/** Előtöltés más eszközökből (pl. az Életmód-térkép kezdőcsomagjából): ?cel=N&napszak=N; csak érvényes indexet veszünk át. */
 function prefill(q: { cel?: string; napszak?: string }) {
   const pick = (v: string | undefined, max: number) => {
     const n = Number(v);

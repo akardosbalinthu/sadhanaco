@@ -9,7 +9,7 @@ export const maxDuration = 60;
 /**
  * Napi ütemezett feladat (Vercel Cron, vercel.json): kiküldi a bevezető esedékes leveleit.
  * A 12 órás előretekintés miatt a napi futás nem csúsztat egy teljes napot.
- * Ugyanez a futás küldi ki az Életmód-iránytű esedékes négyhetes emlékeztetőit is (így nem kell újabb ütemezett feladat).
+ * Ugyanez a futás küldi ki az Életmód-térkép esedékes négyhetes emlékeztetőit is (így nem kell újabb ütemezett feladat).
  */
 export async function GET(req: NextRequest) {
   const secret = process.env.CRON_SECRET;

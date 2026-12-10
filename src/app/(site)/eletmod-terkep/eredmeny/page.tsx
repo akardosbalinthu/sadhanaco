@@ -8,7 +8,7 @@ import { verifyCode } from "@/lib/signed-code";
 import { compassLinks } from "@/data/compass-links";
 
 export const metadata = {
-  title: "Az Életmód-iránytűd részletes eredménye · Kardos Bálint",
+  title: "Az Életmód-térképed részletes eredménye · Kardos Bálint",
   robots: { index: false, follow: false },
 };
 
@@ -17,15 +17,15 @@ export default async function CompassResultPage({ searchParams }: { searchParams
   const answers = verifyCode("lifestyle-compass", k, s) ? decodeCompass(k) : null;
   const prevAnswers = e && es && verifyCode("lifestyle-compass", e, es) ? decodeCompass(e) : null;
   const previous = prevAnswers ? scoreCompass(prevAnswers) : null;
-  const retake = `/eletmod-iranytu?elozo=${k}&es=${encodeURIComponent(s)}`;
+  const retake = `/eletmod-terkep?elozo=${k}&es=${encodeURIComponent(s)}`;
 
   if (!answers) {
     return (
       <main className="py-16">
-        <PageHeader eyebrow="Életmód-iránytű" title="Ez a link nem érvényes">
-          <p>Az eredményhez tartozó link hiányos vagy hibás. Nézd meg, hogy a teljes linket nyitottad-e meg a levélből, vagy töltsd ki újra az iránytűt.</p>
+        <PageHeader eyebrow="Életmód-térkép" title="Ez a link nem érvényes">
+          <p>Az eredményhez tartozó link hiányos vagy hibás. Nézd meg, hogy a teljes linket nyitottad-e meg a levélből, vagy töltsd ki újra a térképet.</p>
         </PageHeader>
-        <Link href="/eletmod-iranytu" className={`${buttonSecondary} mt-8`}>
+        <Link href="/eletmod-terkep" className={`${buttonSecondary} mt-8`}>
           Kitöltöm újra
         </Link>
       </main>
@@ -36,7 +36,7 @@ export default async function CompassResultPage({ searchParams }: { searchParams
   const weak = PILLAR_BY_ID[result.weakest];
   return (
     <main className="py-16 print:py-0">
-      <PageHeader eyebrow="Életmód-iránytű" title="A részletes eredményed">
+      <PageHeader eyebrow="Életmód-térkép" title="A részletes eredményed">
         <p>
           A hat életmód-pillér a válaszaid alapján, 0-tól 10-ig. Pillanatkép arról, honnan indulsz, nem minősítés. A pillérek
           összefüggnek: ha egyiken javítasz, az a többire is hat, ezért elég egyetlen helyen elkezdeni.
@@ -44,7 +44,7 @@ export default async function CompassResultPage({ searchParams }: { searchParams
       </PageHeader>
       <div className="mt-6 flex flex-wrap gap-3 print:hidden">
         <PrintButton />
-        <Link href={`/lap/iranytu?k=${k}&s=${encodeURIComponent(s)}`} className={buttonSecondary}>
+        <Link href={`/lap/terkep?k=${k}&s=${encodeURIComponent(s)}`} className={buttonSecondary}>
           Egyoldalas lap a hűtőre
         </Link>
         <Link href={retake} className={buttonSecondary}>
@@ -89,11 +89,11 @@ export default async function CompassResultPage({ searchParams }: { searchParams
           Négy hét múlva
         </h2>
         <p className="mt-3 leading-relaxed text-ink-soft">
-          Négy hét múlva töltsd ki újra az iránytűt a fenti „Kitöltöm újra, és összevetem” gombbal: az új eredmény mellett ez is
+          Négy hét múlva töltsd ki újra a térképet a fenti „Kitöltöm újra, és összevetem” gombbal: az új eredmény mellett ez is
           látszik majd, szaggatott vonallal. Ezt a linket mentsd el: a levélből bármikor visszatalálsz ide.
         </p>
         <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-          Az Életmód-iránytű önfelmérés, nem orvosi vizsgálat, és nem helyettesíti az orvosi tanácsot. Ha egészségi panaszod van,
+          Az Életmód-térkép önfelmérés, nem orvosi vizsgálat, és nem helyettesíti az orvosi tanácsot. Ha egészségi panaszod van,
           vagy a szerekkel kapcsolatban segítségre van szükséged, fordulj a háziorvosodhoz.
         </p>
       </section>
@@ -109,7 +109,7 @@ export default async function CompassResultPage({ searchParams }: { searchParams
             A közösségben a légzés és a meditáció áll a középpontban, az életmódorvoslás hat pillérének keretében, és olyanok
             társaságában gyakorolhatsz, akik szintén a mindennapjaikba építik a változást.
           </p>
-          <SkoolCta className="mt-6" event="iranytu-reszletes-skool" />
+          <SkoolCta className="mt-6" event="terkep-reszletes-skool" />
           <p className="mt-6 text-sm text-ink-soft">
             Vagy nézz körül a <Link href="/tudastar" className={linkClass}>Tudástárban</Link>.
           </p>

@@ -346,13 +346,13 @@ export default async function HomePage() {
             A kettő együtt adja az Upāya-módszert: ősi gyakorlatok misztifikálás nélkül, tudományos magyarázattal.
           </p>
           <Link
-            href="/eletmod-iranytu"
-            data-umami-event="iranytu-fooldal"
+            href="/eletmod-terkep"
+            data-umami-event="terkep-fooldal"
             className="mx-auto mt-10 flex max-w-3xl items-center justify-between gap-4 rounded-lg border border-gold/50 bg-paper p-6 transition-colors duration-300 hover:border-gold"
           >
             <span>
               <span className="block text-xs uppercase tracking-[0.16em] text-gold-ink">Ingyenes önfelmérés · 3 perc</span>
-              <span className="mt-1 block font-serif text-xl text-forest">Életmód-iránytű: hol állsz a hat pillér mentén?</span>
+              <span className="mt-1 block font-serif text-xl text-forest">Életmód-térkép: hol állsz a hat pillér mentén?</span>
               <span className="mt-1 block text-sm leading-relaxed text-ink-soft">
                 Tizennégy rövid kérdés, és rögtön látod az eredményed pókhálóábrán, pillérenként egy első lépéssel.
               </span>

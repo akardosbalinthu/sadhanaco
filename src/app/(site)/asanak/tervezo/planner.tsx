@@ -138,7 +138,7 @@ export function Planner({ asanas, initial = {} }: { asanas: PlanAsana[]; initial
 
       {step === 0 && Object.keys(initial).length > 0 && (
         <p className="mb-6 rounded-lg border border-gold/40 bg-paper p-4 text-sm leading-relaxed text-ink-soft">
-          Az Életmód-iránytű eredményed alapján néhány választ előre bejelöltem. Mindegyiket megnézheted és módosíthatod.
+          Az Életmód-térkép eredményed alapján néhány választ előre bejelöltem. Mindegyiket megnézheted és módosíthatod.
         </p>
       )}
       {!isFlags ? (

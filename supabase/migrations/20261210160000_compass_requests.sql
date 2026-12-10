@@ -1,6 +1,6 @@
 -- =============================================================================
--- Életmód-iránytű: a részletes eredményt kérők listája (2026. december 10.)
---   * Bálint kérése: az iránytűt kitöltők közül azok címét is gyűjtjük, akik a
+-- Életmód-térkép: a részletes eredményt kérők listája (2026. december 10.)
+--   * Bálint kérése: a térképet kitöltők közül azok címét is gyűjtjük, akik a
 --     részletes eredményt e-mailben kérik.
 --   * Tárolt adat: keresztnév, e-mail-cím, a kérések száma és ideje, a
 --     hozzájárulás ideje, és hogy kérte-e a bevezetőt. A válaszokat és a

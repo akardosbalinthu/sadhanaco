@@ -2,7 +2,7 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "crypto";
 
 /**
- * Aláírt rövid kódok az e-mailben küldött eredménylinkekhez (gyakorlásterv, Életmód-iránytű):
+ * Aláírt rövid kódok az e-mailben küldött eredménylinkekhez (gyakorlásterv, Életmód-térkép):
  * az aláírást csak a szerver tudja előállítani, így a részletes eredmény csak a levélben kapott linkkel nyílik meg.
  * Nincs hozzá adatbázis. A `scope` elválasztja a különböző eszközök kódjait.
  */
