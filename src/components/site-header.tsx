@@ -11,7 +11,7 @@ import { SiteSearch, SiteSearchRow } from "@/components/site-search";
 
 // A menü (2026. december 10.): a főoldal elosztóoldal, a logó visz rá; a fizetős ajánlat saját menüpontot kapott.
 const nav = [
-  { href: "/ingyenes", label: "Ingyenes" },
+  { href: "/ingyenes", label: "Alapozó" },
   { href: "/tudastar", label: "Tudástár" },
   { href: "/upaya-tarsasag", label: "Upāya Társaság" },
   { href: "/nyilt-estek", label: "Nyílt Estek" },
