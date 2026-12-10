@@ -185,7 +185,7 @@ Bálintot, gyógyulást nem ígérünk. Betegségnél: „egészítse ki, ne hel
 | # | Cikk | Típus | Állapot |
 |---|---|---|---|
 | 1 | Légzőgyakorlatok stressz és szorongás ellen | A pillér | piszkozat az adminban, 2026. december 10-én frissítve az új eszközökkel (az admin és a `docs/` változat azonos), Bálint átnézésére vár |
-| 2 | Hogyan kezdj el meditálni? | B pillér | ugyanígy |
+| 2 | Hogyan kezdj el meditálni? | B pillér | **közzétéve 2026. december 10.** (Bálint két saját tapasztalatával; borítókép még nincs) |
 | 3 | Krónikus stressz: tünetek és út vissza a nyugalomhoz | C pillér | ugyanígy |
 | 4–30 | lásd a 12. pontot | | tervezett |
 
