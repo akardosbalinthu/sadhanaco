@@ -6,7 +6,7 @@ import { SafetyBox, SessionView } from "@/components/plan-view";
 import { SkoolCta } from "@/components/skool-cta";
 import { PROGRESSION, WEEKDAYS, buildPlan, decodeAnswers, GOAL_OPTIONS } from "@/lib/asana-planner";
 import { verifyPlanCode } from "@/lib/plan-link";
-import { PrintButton } from "./print-button";
+import { PrintButton } from "@/components/print-button";
 
 export const metadata = {
   title: `Az egyéni gyakorlásterved · ${ASANA_COLLECTION}`,

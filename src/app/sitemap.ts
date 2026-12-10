@@ -22,6 +22,7 @@ const PAGES: {
   { path: "/asanak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/asanak/csoportok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/asanak/tervezo", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-10" },
+  { path: "/eletmod-iranytu", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/legzestechnikak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/legzestechnikak/iranyzatok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/meditaciok", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
