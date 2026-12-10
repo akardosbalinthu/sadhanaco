@@ -127,7 +127,7 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
           , és tudomásul veszem, hogy a jegy meghatározott időpontra szóló {training ? "" : "szabadidős "}szolgáltatás, ezért elállási jog nem
           illet meg, és a részvételi díjat nem lehet visszakérni. A jegyem átadhatom valaki másnak. Ha {training ? "a tréninget" : "az estet"}{" "}
           a szervező mondja le, a teljes díjat visszakapom.
-          {training && " Ha a tréninggel nem vagyok elégedett, a tréning végén szóban, majd még aznap e-mailben visszakérhetem a teljes díjat."}
+          {training && " Ha a tréninggel nem vagyok elégedett, a tréning végén jelezve visszakérhetem a teljes díjat."}
         </span>
       </label>
 

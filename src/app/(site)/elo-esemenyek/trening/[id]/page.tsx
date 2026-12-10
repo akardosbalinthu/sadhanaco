@@ -201,8 +201,8 @@ export default async function TrainingPage({
             valaki másnak; ha a tréninget én mondom le, a teljes díjat visszakapod.
           </li>
           <li>
-            Ha a nap végén úgy érzed, nem érte meg, szólj nekem a tréning végén, majd még aznap írd meg e-mailben is: kérdés
-            nélkül visszautalom a teljes részvételi díjat.
+            Ha a nap végén úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül
+            visszautalom a teljes részvételi díjat.
           </li>
           <li>
             Ha a nap után tovább mennél, az{" "}
