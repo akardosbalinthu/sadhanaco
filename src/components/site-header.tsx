@@ -9,13 +9,13 @@ import { ConsentSettingsButton } from "@/components/analytics";
 import { MobileMenu } from "@/components/mobile-menu";
 import { SiteSearch, SiteSearchRow } from "@/components/site-search";
 
-// A menü (2026. december 10.): az első menüpont a Főoldal (Bálint kérése), a fizetős ajánlat saját menüpontot kapott.
+// A menü (2026. december 10.): az első menüpont a Főoldal (Bálint kérése), a fizetős ajánlat saját menüpontot kapott. Az Élő események a főoldali út sorrendjében az Upāya Társaság előtt áll.
 const nav = [
   { href: "/", label: "Főoldal" },
   { href: "/ingyenes", label: "Alapozó" },
   { href: "/tudastar", label: "Tudástár" },
-  { href: "/upaya-tarsasag", label: "Upāya Társaság" },
   { href: "/elo-esemenyek", label: "Élő események" },
+  { href: "/upaya-tarsasag", label: "Upāya Társaság" },
   { href: "/rolam", label: "Rólam" },
   { href: "/blog", label: "Blog" },
 ];
