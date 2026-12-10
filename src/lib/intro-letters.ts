@@ -211,10 +211,10 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   {
     subject: "Felkészültél. Hogyan tovább?",
-    preview: "Két hét után arról, mire építhetsz most.",
+    preview: "Egy hét után arról, mire építhetsz most.",
     blocks: [
       { p: "Kedves {név}!" },
-      { p: "Két hete kaptad az első levelet. Nézzük, mi minden van már meg:" },
+      { p: "Egy hete kaptad az első levelet. Nézzük, mi minden van már meg:" },
       {
         ul: [
           "észreveszed, hol jelenik meg a feszültség a testedben;",
@@ -238,7 +238,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       { p: "A Skool-tagság 7 napig díjmentesen kipróbálható, és bármikor lemondható." },
       { button: { label: "Kipróbálom a Skool-tagságot 7 napig ingyen", href: skool } },
       {
-        p: "Ha most még nem érzed időszerűnek, az is rendben van. Amit ebben a két hétben felépítettél, az így is a tiéd. Írd meg válaszlevélben, hogyan telt ez a két hét, és ha kérdésed van, azt is. Minden levelet elolvasok.",
+        p: "Ha most még nem érzed időszerűnek, az is rendben van. Amit ezen a héten felépítettél, az így is a tiéd. Írd meg válaszlevélben, hogyan telt ez a hét, és ha kérdésed van, azt is. Minden levelet elolvasok.",
       },
       { p: "Bálint" },
     ],
