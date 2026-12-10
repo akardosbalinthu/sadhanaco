@@ -7,7 +7,7 @@ import { CATEGORIES, CAUTION, DIFFICULTY, EVIDENCE, GOALS, LEVELS, TRADITIONS } 
 import type { Meditation } from "@/types/meditation";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
-import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+import { absoluteUrl, fitTitle, jsonLd, pageMeta } from "@/lib/seo";
 import { Crosslinks } from "@/components/crosslinks";
 import { FromTheBlog } from "@/components/blog-links";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
@@ -24,7 +24,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const m = getMeditation((await params).slug);
   if (!m) return {};
   return pageMeta({
-    title: `${m.name} (${m.international}): eredet, módszer, hatások · A Meditációk Enciklopédiája`,
+    title: fitTitle([
+      `${m.name} (${m.international.split(" · ")[0]}): eredet, módszer, hatások`,
+      `${m.name}: eredet, módszer, hatások`,
+      `${m.name} (${m.international.split(" · ")[0]})`,
+      m.name,
+    ]),
     description: m.summary.length > 155 ? `${m.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : m.summary,
     path: `/meditaciok/${m.slug}`,
     shareTitle: `${m.name} · A Meditációk Enciklopédiája`,

@@ -10,7 +10,7 @@ import { MANTRA_BASICS } from "@/data/encyclopedia-basics";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: `A Mantrák Enciklopédiája: ${MANTRAS.length} nyílt mantra, ${TRADITION_ORDER.length} hagyomány · Kardos Bálint`,
+  title: `A Mantrák Enciklopédiája: ${MANTRAS.length} nyílt mantra, ${TRADITION_ORDER.length} hagyomány`,
   description:
     "Védikus békefohászok, kírtanok, szikh, dzsain és buddhista recitációk: szöveg, kiejtés, jelentés, eredet és kutatások. Csak átadás nélkül is mondható, nyílt mantrák, köztük a Tina Turner által énekeltek is.",
   path: "/mantrak",

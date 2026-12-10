@@ -22,7 +22,7 @@ import { formatPostDate } from "@/lib/blog";
 export const revalidate = 3600;
 
 export const metadata = pageMeta({
-  title: "Tudástár: ászana-, légzéstechnikai, meditációs és mantraenciklopédia · Kardos Bálint",
+  title: "Tudástár: ászanák, légzéstechnikák, meditációk, mantrák",
   description: `${ASANAS.length} jógapóz rajzzal, ${BREATHWORKS.length} légzéstechnika, ${MEDITATIONS.length} meditációs technika és ${MANTRAS.length} nyílt mantra egy helyen: eredet, módszer, hatások, ellenjavallatok, közös keresővel.`,
   path: "/tudastar",
   shareTitle: "Tudástár · Kardos Bálint",

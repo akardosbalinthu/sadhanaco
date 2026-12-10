@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: "A légzéstechnikák irányzatai: a pránájámától a szabadtüdős merülésig · A Légzéstechnikák Enciklopédiája",
+  title: "A légzéstechnikák irányzatai: a pránájámától a merülésig",
   description:
     "Nyolc légzéstechnikai irányzat térképe: eredet, jellemző élettani hatások, és az egyes irányzatok technikái nehézség szerint.",
   path: "/legzestechnikak/iranyzatok",

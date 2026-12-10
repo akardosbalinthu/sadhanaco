@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: "A meditáció hagyományvonalai: a théravádától a klinikai mindfulnessig · A Meditációk Enciklopédiája",
+  title: "A meditáció hagyományvonalai: a théravádától a mindfulnessig",
   description:
     "Tizenegy kontemplatív hagyomány térképe: eredet, földrajz, jellegzetes módszerek, és az egyes hagyományok meditációs technikái nehézség szerint.",
   path: "/meditaciok/hagyomanyok",

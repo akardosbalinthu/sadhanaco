@@ -7,7 +7,7 @@ import { REVISIONS, huDate } from "@/data/revisions";
 
 /** A Tudástár módszertana (2026. december 10.): hogyan készülnek az adatlapok, mit jelentenek a jelölések, mire nem valók. */
 export const metadata = pageMeta({
-  title: "Hogyan készülnek az adatlapok? A Tudástár módszertana · Kardos Bálint",
+  title: "Hogyan készülnek az adatlapok? A Tudástár módszertana",
   description:
     "Források, bizonyítékszintek, óvatossági jelölések és javítási elvek: így készül az ászana-, légzéstechnikai, meditációs és mantraenciklopédia.",
   path: "/tudastar/modszertan",

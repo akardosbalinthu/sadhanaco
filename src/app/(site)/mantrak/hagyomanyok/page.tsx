@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: "A mantrák hagyományai: a Védáktól a zenig · A Mantrák Enciklopédiája",
+  title: "A mantrák hagyományai: a Védáktól a zenig",
   description:
     "Kilenc hagyomány térképe a védikus békefohászoktól a szikh, dzsain és buddhista recitációkig: eredet, földrajz, és az egyes hagyományok nyílt mantrái.",
   path: "/mantrak/hagyomanyok",

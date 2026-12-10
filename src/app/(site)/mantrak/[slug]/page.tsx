@@ -10,7 +10,7 @@ import { FromTheBlog } from "@/components/blog-links";
 import type { Mantra } from "@/types/mantra";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
-import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+import { absoluteUrl, fitTitle, jsonLd, pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const dynamicParams = false;
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const m = getMantra((await params).slug);
   if (!m) return {};
   return pageMeta({
-    title: `${m.name}: szöveg, kiejtés, jelentés · A Mantrák Enciklopédiája`,
+    title: fitTitle([`${m.name}: szöveg, kiejtés, jelentés`, `${m.name}: szöveg és jelentés`, m.name]),
     description: m.summary.length > 155 ? `${m.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : m.summary,
     path: `/mantrak/${m.slug}`,
     shareTitle: `${m.name} · A Mantrák Enciklopédiája`,

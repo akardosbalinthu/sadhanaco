@@ -11,7 +11,7 @@ import { ASANA_BASICS } from "@/data/encyclopedia-basics";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: `${ASANA_COLLECTION}: ${ASANAS.length} jógapóz rajzzal, anatómiával · Kardos Bálint`,
+  title: `${ASANA_COLLECTION}: ${ASANAS.length} jógapóz rajzzal`,
   description:
     "A hegytől a lótuszülésig: a jóga testhelyzetei vonalas illusztrációval, anatómiával, történettel, kutatási háttérrel és azzal, kinek nem ajánlott.",
   path: "/asanak",

@@ -12,7 +12,7 @@ import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
  * (INTRO_HIDDEN_PATHS), mert az űrlap az oldal tetején és alján is ott van.
  */
 export const metadata = pageMeta({
-  title: "Jóga, légzés, meditáció kezdőknek: ingyenes, 14 napos bevezető · Kardos Bálint",
+  title: "Légzés és meditáció kezdőknek: ingyenes 14 napos bevezető",
   description:
     "Ingyenes, 14 napos e-mailes bevezető a jóga sorrendjében: mozgás, légzés, meditáció, életmódorvoslási háttérrel. Naponta egy rövid levél, egy pár perces feladattal, előképzettség nélkül.",
   path: "/ingyenes",

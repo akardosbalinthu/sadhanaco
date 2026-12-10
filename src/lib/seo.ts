@@ -127,3 +127,11 @@ export function faqLd(items: readonly { q: string; a: string }[]) {
     mainEntity: items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
 }
+
+/**
+ * Keresőbarát böngészőcím: az első jelölt, amely belefér a keresőtalálatok
+ * megjelenítési hosszába (kb. 65 karakter); ha egyik sem fér bele, az utolsó.
+ */
+export function fitTitle(candidates: string[], max = 65): string {
+  return candidates.find((c) => c.length <= max) ?? candidates[candidates.length - 1];
+}

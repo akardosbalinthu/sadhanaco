@@ -10,7 +10,7 @@ import { BREATH_BASICS } from "@/data/encyclopedia-basics";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: `A Légzéstechnikák Enciklopédiája: ${BREATHWORKS.length} légzéstechnika · Kardos Bálint`,
+  title: `A Légzéstechnikák Enciklopédiája: ${BREATHWORKS.length} technika`,
   description:
     "A pránájámától a klinikai légzésterápiákon és a csikungon át a szabadtüdős merülésig: ritmus, mechanika, élettani hatások, kontraindikációk és légzésütemező.",
   path: "/legzestechnikak",

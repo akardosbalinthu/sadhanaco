@@ -11,7 +11,7 @@ import { Compass } from "./compass";
  * eredmény mellett az előző is látszik. Az aláírás miatt a link nem hamisítható.
  */
 export const metadata = pageMeta({
-  title: "Életmód-térkép: 3 perces önfelmérés a hat életmód-pillér mentén · Kardos Bálint",
+  title: "Életmód-térkép: 3 perces önfelmérés a hat életmód-pillérről",
   description:
     "Táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok, káros szerek: 14 rövid kérdés, és rögtön látod, hol állsz, mit mond a kutatás, és mivel érdemes kezdened. Ingyenes, regisztráció nélkül.",
   path: "/eletmod-terkep",

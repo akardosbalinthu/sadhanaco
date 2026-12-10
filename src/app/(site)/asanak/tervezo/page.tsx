@@ -6,7 +6,7 @@ import { GOAL_OPTIONS, MOMENT_OPTIONS } from "@/lib/asana-planner";
 import { Planner } from "./planner";
 
 export const metadata = pageMeta({
-  title: `Ászana-gyakorlástervező: egyéni jógaterv 8 kérdés alapján · ${ASANA_COLLECTION}`,
+  title: "Ászana-gyakorlástervező: egyéni jógaterv 8 kérdés alapján",
   description:
     "Nyolc rövid kérdés a szintedről, az idődről, a célodról és arról, mire kell figyelned: ebből készül egyéni ászanasorod, rajzokkal, kitartási időkkel és heti beosztással.",
   path: "/asanak/tervezo",

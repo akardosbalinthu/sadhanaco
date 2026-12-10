@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: `A jógapózok csoportjai: álló, ülő, hátrahajló és fordított helyzetek · ${ASANA_COLLECTION}`,
+  title: "A jógapózok csoportjai: álló, ülő, hátrahajló, fordított",
   description: "A jóga testhelyzeteinek kilenc csoportja, az astanga vinjásza sorozatai és a hatha nevezetes sorozatai: mit dolgoztatnak, honnan erednek, és melyik ászana milyen nehéz.",
   path: "/asanak/csoportok",
 });
