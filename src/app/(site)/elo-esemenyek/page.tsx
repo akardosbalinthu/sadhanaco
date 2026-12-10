@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { SkoolCta } from "@/components/skool-cta";
-import { CalendarDays, Eye, Hourglass, Mail, MapPin, MessageCircle, Shirt, Sprout as SproutIcon, Ticket, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, Eye, HeartHandshake, Mail, MapPin, MessageCircle, Shirt, Sprout as SproutIcon, Sun, Ticket, Users, Waves } from "lucide-react";
 import { createPublicClient } from "@/lib/supabase/public";
 import { formatEventDate, formatHuf, formatTime, SITE } from "@/lib/site";
 import { buttonPrimary, CompassDivider, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
 import { EveningLamp } from "@/components/illustrations";
 import { Testimonials } from "@/components/testimonials";
 import { OpenEveningWaitlistForm } from "../nyilt-estek/waitlist-form";
-import { absoluteUrl, jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
-import { trainingDate, upcomingTrainings, type Training } from "@/lib/trainings";
+import { jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
+import { loadTrainings, TRAINING_BENEFITS, TRAINING_SCHEDULE, trainingPath, type TrainingItem } from "@/lib/trainings";
 import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
 
 const FLOW = [
@@ -29,46 +29,21 @@ const GOOD_TO_KNOW = [
   },
 ];
 
-/** Miért érdemes élőben elvégezni a képzést (a Skoolon ugyanez a tananyag a saját tempódban is elérhető). */
-const WHY_LIVE = [
-  { Icon: Eye, title: "Látom, hogyan lélegzel", text: "A légzést és a testtartást videón nehéz ellenőrizni. Élőben észreveszem, ha valami nem úgy megy, ahogy kellene, és ott helyben segítek." },
-  { Icon: Hourglass, title: "Egy nap, megszakítás nélkül", text: "Telefon és teendők nélkül a figyelmed eljut olyan mélységig, ami rövid, napi alkalmakkal nehezen érhető el." },
-  { Icon: MessageCircle, title: "Kérdezhetsz, amikor felmerül", text: "A kérdések gyakorlás közben jönnek. Azonnal választ kapsz, és nem bizonytalanul gyakorolsz tovább." },
-];
+const BENEFIT_ICONS = [Sun, HeartHandshake, Eye, MessageCircle, Waves, Users];
 
 export const metadata = pageMeta({
-  title: "Élő események Budapesten: egynapos képzés és Nyílt Meditációs Estek · Kardos Bálint",
+  title: "Élő események Budapesten: Upāya Jelenlét modul és Nyílt Meditációs Estek · Kardos Bálint",
   description:
-    "Személyesen, Budapesten: egynapos Jelenlét-képzés a légzés, a figyelem és a testérzékelés alapjairól, és havonta Nyílt Meditációs Est kis csoportban, előzetes tapasztalat nélkül.",
+    "Személyesen, Budapesten: az Upāya Jelenlét modul egyetlen nap alatt, kis csoportban (a légzés, a figyelem és a testérzékelés alapjai), és havonta Nyílt Meditációs Est, előzetes tapasztalat nélkül.",
   path: "/elo-esemenyek",
   shareTitle: "Élő események Budapesten · Kardos Bálint",
 });
 
-/** Egynapos képzés strukturált adata (Event); a pontos időpont és a díj megadásáig csak a nap és a helyszín. */
-function trainingLd(t: Training) {
-  const url = absoluteUrl(`/elo-esemenyek#${t.id}`);
-  return {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: `${t.stage}: egynapos képzés`,
-    description: "Egynapos élő képzés kis csoportban a légzés, a figyelem és a testérzékelés alapjairól.",
-    startDate: t.date,
-    eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    location: { "@type": "Place", name: t.location, address: { "@type": "PostalAddress", streetAddress: t.location, addressLocality: "Budapest", addressCountry: "HU" } },
-    image: [absoluteUrl("/opengraph-image.png")],
-    url,
-    inLanguage: "hu-HU",
-    organizer: { "@type": "Person", name: "Kardos Bálint", url: absoluteUrl("/rolam") },
-    performer: { "@type": "Person", name: "Kardos Bálint" },
-  };
-}
 export const dynamic = "force-dynamic"; // a szabad helyek mindig frissek legyenek
 
 export default async function LiveEventsPage() {
   const supabase = createPublicClient();
-  const { data: events, error } = await supabase.rpc("public_open_evenings");
-  const trainings = upcomingTrainings();
+  const [{ data: events, error }, trainings] = await Promise.all([supabase.rpc("public_open_evenings"), loadTrainings()]);
 
   return (
     <main className="py-16">
@@ -76,15 +51,18 @@ export default async function LiveEventsPage() {
       {((events ?? []).length > 0 || trainings.length > 0) && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd([...trainings.map(trainingLd), ...(events ?? []).map(openEveningLd)]) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd([
+              ...trainings.filter((t): t is TrainingItem & { id: string } => t.id !== null).map((t) => openEveningLd(t, trainingPath(t.id))),
+              ...(events ?? []).map((e) => openEveningLd(e)),
+            ]) }}
         />
       )}
       <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <PageHeader eyebrow="Személyesen, Budapesten" title="Élő események">
           <p className="font-serif text-xl text-ink">Ahol együtt, egy teremben gyakorlunk.</p>
           <p>
-            Kétféle alkalmat tartok. Az <a href="#kepzes" className="text-forest underline decoration-gold/50 underline-offset-4">egynapos képzésen</a> egy
-            nap alatt, kis csoportban tanulod meg egy szakasz alapjait. A{" "}
+            Kétféle alkalmat tartok. Az <a href="#kepzes" className="text-forest underline decoration-gold/50 underline-offset-4">egynapos képzésen</a> egyetlen
+            nap alatt, személyesen és kis csoportban tanulod meg egy szakasz teljes anyagát. A{" "}
             <a href="#nyilt-estek" className="text-forest underline decoration-gold/50 underline-offset-4">Nyílt Meditációs Esten</a> egy estére
             leteszed a hetet, és megtapasztalod, milyen, amikor a tested a készenlétből visszavált nyugalomba.
           </p>
@@ -95,86 +73,39 @@ export default async function LiveEventsPage() {
 
       {trainings.length > 0 && (
         <section id="kepzes" aria-labelledby="kepzes-cim" className="mt-14 scroll-mt-24">
-          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Egynapos képzés</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Egynapos élő képzés</p>
           <h2 id="kepzes-cim" className="mt-3 text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">
             Egy nap alatt megtanulod. 8 hét alatt a tiéd lesz.
           </h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
+            Egyetlen nap, egy teremben, kis csoportban, velem. Reggel kezdőként érkezel, este úgy mész haza, hogy tudod, mit és
+            hogyan gyakorolj, és érted, miért működik.
+          </p>
           <div className="mt-8 space-y-4">
             {trainings.map((t) => (
-              <GildedCard key={t.id} ornate className="scroll-mt-24 sm:p-8">
-                <div id={t.id} className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Az Upāya Társaság első szakasza</p>
-                    <h3 className="mt-2 font-serif text-3xl text-forest">{t.stage}: egynapos képzés</h3>
-                    <p className="mt-4 leading-relaxed text-ink-soft">
-                      A Jelenlét az alap, amelyre minden további gyakorlás épül: a légzés, a figyelem és a testérzékelés. Ezen a napon
-                      élőben, kis csoportban, velem tanulod meg, telefon nélkül, egyetlen nyugodt napon.
-                    </p>
-                    <p className="mt-3 leading-relaxed text-ink-soft">
-                      A képzés után az Upāya Társaság Skool-közösségében folytathatod: a 8+1 hetes integrációs programban a tanultakból
-                      mindennapi gyakorlás lesz, heti élő közös meditációval.
-                    </p>
-                  </div>
-                  <dl className="space-y-4 border-t border-gold/30 pt-6 text-[15px] lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-                    <div className="flex gap-3">
-                      <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
-                      <div>
-                        <dt className="sr-only">Időpont</dt>
-                        <dd className="font-medium text-forest">{trainingDate(t)}</dd>
-                        <dd className="text-ink-soft">{t.time ?? "A pontos időbeosztást hamarosan közzéteszem."}</dd>
-                      </div>
-                    </div>
-                    <div className="flex gap-3">
-                      <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
-                      <div>
-                        <dt className="sr-only">Helyszín</dt>
-                        <dd className="text-forest">{t.location}</dd>
-                      </div>
-                    </div>
-                    <div className="flex gap-3">
-                      <Ticket className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
-                      <div>
-                        <dt className="sr-only">Részvétel</dt>
-                        <dd className="text-ink-soft">
-                          {t.priceHuf ? `${formatHuf(t.priceHuf)} / fő` : "A részvételi díjat és a jelentkezés módját hamarosan itt közzéteszem."}
-                        </dd>
-                      </div>
-                    </div>
-                    {t.registrationUrl ? (
-                      <a href={t.registrationUrl} className={buttonPrimary}>
-                        Jelentkezem
-                      </a>
-                    ) : (
-                      <a
-                        href={`mailto:${SITE.email}?subject=${encodeURIComponent(`${t.stage} képzés, ${trainingDate(t)}`)}`}
-                        className={buttonPrimary}
-                        data-umami-event="kepzes-erdeklodes"
-                      >
-                        <Mail className="h-4 w-4" aria-hidden /> Érdekel, szólj elsőként
-                      </a>
-                    )}
-                  </dl>
-                </div>
-              </GildedCard>
+              <TrainingCard key={t.id ?? t.starts_at} t={t} />
             ))}
           </div>
 
           <h3 className="mt-14 font-serif text-2xl text-forest">Miért érdemes élőben?</h3>
-          <div className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-3">
-            {WHY_LIVE.map(({ Icon, title, text }) => (
-              <div key={title}>
-                <Icon className="h-5 w-5 text-gold-ink" strokeWidth={1.25} aria-hidden />
-                <h4 className="mt-3 font-serif text-xl text-forest">{title}</h4>
-                <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{text}</p>
-              </div>
-            ))}
+          <div className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {TRAINING_BENEFITS.map(({ title, text }, i) => {
+              const Icon = BENEFIT_ICONS[i] ?? Sun;
+              return (
+                <div key={title}>
+                  <Icon className="h-5 w-5 text-gold-ink" strokeWidth={1.25} aria-hidden />
+                  <h4 className="mt-3 font-serif text-xl text-forest">{title}</h4>
+                  <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{text}</p>
+                </div>
+              );
+            })}
           </div>
           <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-ink-soft">
-            Ha nem tudsz eljönni, ugyanezt a tananyagot a saját tempódban, bárhonnan is elvégezheted az{" "}
+            A képzés után az{" "}
             <Link href="/upaya-tarsasag" className="text-forest underline decoration-gold/50 underline-offset-4">
               Upāya Társaságban
-            </Link>
-            .
+            </Link>{" "}
+            folytathatod: a 8+1 hetes integrációs programban, heti élő közös meditációval a tanultakból mindennapi gyakorlás lesz.
           </p>
         </section>
       )}
@@ -309,5 +240,70 @@ export default async function LiveEventsPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+/** Egy meghirdetett képzés kártyája: a lényeg és a jelentkezés gombja (a részletek a képzés saját oldalán). */
+function TrainingCard({ t }: { t: TrainingItem }) {
+  const price = t.price_external_huf ?? 0;
+  const full = t.seats_left === 0;
+  return (
+    <GildedCard ornate className="sm:p-8">
+      <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
+        <div>
+          <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Az Upāya Társaság első szakasza, élőben</p>
+          <h3 className="mt-2 font-serif text-3xl text-forest">{t.title}</h3>
+          <p className="mt-4 leading-relaxed text-ink-soft">
+            A Jelenlét az alap, amelyre minden további gyakorlás épül: a légzés, a figyelem és a testérzékelés. Ezen a napon
+            a teljes anyagot személyesen tanulod meg. Látom, hogyan lélegzel, ott helyben segítek, és minden kérdésedre azonnal
+            választ kapsz.
+          </p>
+          <p className="mt-3 leading-relaxed text-ink-soft">
+            Telefon és teendők nélkül, egy teljes napon át csak erre figyelsz. Ilyen mélységet rövid, napi alkalmakkal nehéz
+            elérni.
+          </p>
+        </div>
+        <dl className="space-y-4 border-t border-gold/30 pt-6 text-[15px] lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <div className="flex gap-3">
+            <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
+            <div>
+              <dt className="sr-only">Időpont</dt>
+              <dd className="font-medium text-forest">{formatEventDate(t.starts_at)}</dd>
+              <dd className="text-ink-soft">{TRAINING_SCHEDULE}</dd>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
+            <div>
+              <dt className="sr-only">Helyszín</dt>
+              <dd className="text-forest">{t.location ?? "Budapest"}</dd>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <Ticket className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
+            <div>
+              <dt className="sr-only">Részvételi díj</dt>
+              <dd className="text-forest">{formatHuf(price)} / fő</dd>
+              <dd className="text-ink-soft">
+                {full
+                  ? "Minden hely betelt."
+                  : t.seats_left !== null && t.seats_left <= 5
+                    ? `Már csak ${t.seats_left} szabad hely.`
+                    : "Bankkártyával fizetsz a jelentkezéskor."}
+              </dd>
+            </div>
+          </div>
+          {t.id ? (
+            <Link href={trainingPath(t.id)} className={buttonPrimary} data-umami-event="kepzes-reszletek">
+              {full || !t.registration_open ? "Részletek" : "Részletek és jelentkezés"} <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          ) : (
+            <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(t.title)}`} className={buttonPrimary}>
+              <Mail className="h-4 w-4" aria-hidden /> Írok, és jelentkezem
+            </a>
+          )}
+        </dl>
+      </div>
+    </GildedCard>
   );
 }

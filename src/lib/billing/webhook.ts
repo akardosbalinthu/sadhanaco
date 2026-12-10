@@ -209,7 +209,8 @@ async function onCheckoutCompleted(s: Stripe.Checkout.Session, d: WebhookDeps) {
     return;
   }
 
-  if (kind === "open_evening_guest") {
+  // Nyílt Est és egynapos képzés (2026. december 10.): ugyanaz a foglalás, külön számlatétel-kód.
+  if (kind === "open_evening_guest" || kind === "training_guest") {
     if (s.payment_status !== "paid" || !s.metadata?.registration_id) return;
     const regId = s.metadata.registration_id;
     await rpcOrThrow(d.admin.rpc("confirm_registration_payment", { p_registration_id: regId }), "Foglalás megerősítése");
@@ -219,7 +220,7 @@ async function onCheckoutCompleted(s: Stripe.Checkout.Session, d: WebhookDeps) {
     if (!existing?.length) {
       await recordInvoice(d.admin, {
         userId: null,
-        code: "nyilt_est_kulsos",
+        code: kind === "training_guest" ? "kepzes" : "nyilt_est_kulsos",
         amount: hufFromStripe(s.amount_total ?? 0),
         country: s.customer_details?.address?.country ?? null,
         stripeInvoiceId: null,

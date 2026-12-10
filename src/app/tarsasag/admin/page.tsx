@@ -8,7 +8,7 @@ import { Empty, Flash, H2, smallButton, type SP } from "./ui";
 const NOTE_LABEL: Record<string, string> = {
   chargeback: "Visszaterhelés (chargeback)",
   kind_message_followup: "Kedves Üzenet: utánkövetés kell (megszűnt)",
-  overbooking: "Túlfoglalás egy Nyílt Esten",
+  overbooking: "Túlfoglalás egy élő eseményen",
   payment_failed: "Sikertelen terhelés",
   // A megszűnt programrészek régi értesítései: már csak kipipálni kell őket.
   progression_request: "Továbblépési kérés (megszűnt)",
@@ -26,12 +26,12 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
     supabase.from("admin_notifications").select("*").is("read_at", null).order("created_at", { ascending: false }).limit(20),
     supabase
       .from("events")
-      .select("id, title, starts_at, capacity, is_published")
-      .eq("kind", "nyilt_est")
+      .select("id, kind, title, starts_at, capacity, is_published")
+      .in("kind", ["nyilt_est", "kepzes"])
       .is("cancelled_at", null)
       .gte("starts_at", nowIso)
       .order("starts_at")
-      .limit(1),
+      .limit(20),
     supabase.from("blog_posts").select("id", { count: "exact", head: true }).eq("status", "published"),
     supabase.from("blog_posts").select("id", { count: "exact", head: true }).eq("status", "draft"),
     supabase
@@ -41,11 +41,14 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
       .order("created_at", { ascending: false })
       .limit(8),
   ]);
-  const next = nextEvents?.[0];
-  const { data: nextRegs } = next
-    ? await supabase.from("event_registrations").select("seats").eq("event_id", next.id).eq("status", "confirmed")
-    : { data: [] as { seats: number | null }[] };
-  const nextSeats = (nextRegs ?? []).reduce((n, r) => n + (r.seats ?? 1), 0);
+  const next = nextEvents?.find((e) => e.kind === "nyilt_est");
+  const nextTraining = nextEvents?.find((e) => e.kind === "kepzes");
+  const nextIds = [next?.id, nextTraining?.id].filter((x): x is string => !!x);
+  const { data: nextRegs } = nextIds.length
+    ? await supabase.from("event_registrations").select("event_id, seats").in("event_id", nextIds).eq("status", "confirmed")
+    : { data: [] as { event_id: string; seats: number | null }[] };
+  const seatsOf = (id?: string) => (nextRegs ?? []).filter((r) => r.event_id === id).reduce((n, r) => n + (r.seats ?? 1), 0);
+  const nextSeats = seatsOf(next?.id);
 
   const tools = await freeToolsFunnel(supabase);
   const cardLink = "mt-4 inline-block text-sm text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold-ink";
@@ -54,7 +57,29 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
     <div className="space-y-14">
       <Flash sp={sp} />
 
-      <section className="grid gap-5 md:grid-cols-2">
+      <section className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <GildedCard>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Következő képzés</p>
+          {nextTraining ? (
+            <>
+              <p className="mt-3 font-serif text-2xl text-forest">{nextTraining.title}</p>
+              <p className="mt-1 text-sm text-ink-soft">
+                {fmtDateTime(nextTraining.starts_at)} · {seatsOf(nextTraining.id)}/{nextTraining.capacity ?? "korlátlan"} hely foglalt
+                {nextTraining.is_published ? "" : " · még piszkozat"}
+              </p>
+              <Link href={tp(`/admin/esemenyek?esemeny=${nextTraining.id}`)} className={cardLink}>
+                Jelentkezők
+              </Link>
+            </>
+          ) : (
+            <>
+              <p className="mt-3 text-sm text-ink-soft">Nincs kiírt képzés.</p>
+              <Link href={tp("/admin/esemenyek")} className={cardLink}>
+                Új képzés
+              </Link>
+            </>
+          )}
+        </GildedCard>
         <GildedCard>
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Következő Nyílt Est</p>
           {next ? (
@@ -137,7 +162,7 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
       </section>
 
       <section>
-        <H2>Legutóbbi Nyílt Est jelentkezések</H2>
+        <H2>Legutóbbi jelentkezések</H2>
         {(recent ?? []).length === 0 ? (
           <Empty>Még nincs fizetett jelentkezés.</Empty>
         ) : (
@@ -150,7 +175,7 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
                   <span className="text-forest">{r.guest_name ?? r.guest_email}</span>
                   {r.seats === 2 && <span className="text-ink-soft">2 jegy</span>}
                   <Link href={tp(`/admin/esemenyek?esemeny=${r.event_id}`)} className="ml-auto text-ink-soft hover:text-gold-ink">
-                    {ev ? `${ev.title} · ${fmtDateTime(ev.starts_at)}` : "Nyílt Est"}
+                    {ev ? `${ev.title} · ${fmtDateTime(ev.starts_at)}` : "Esemény"}
                   </Link>
                 </li>
               );

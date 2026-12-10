@@ -14,6 +14,7 @@ export const metadata = pageMeta({
  * Jogásszal átnézendő. A szolgáltató adatai: LEGAL (src/lib/site.ts); a tagsági szintek és árak: src/lib/community.ts.
  * 2026-11-29: a Skool-közösségre átírt változat; 2026-12-01: a név Upāya Társaság (korábban Sādhana Társaság);
  * 2026-12-04: Standard / Premium / VIP szintek, éves díj, a fizetős szakaszfeloldás megszűnése.
+ * 2026-12-10: egynapos képzések (Upāya Jelenlét modul), online jelentkezés és fizetés.
  */
 const [standard, premium, vip] = MEMBERSHIPS;
 
@@ -320,6 +321,36 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    title: "Egynapos képzések",
+    body: (
+      <ul id="kepzes" className="scroll-mt-24">
+        <li>
+          Az egynapos élő képzésekre (az első: Upāya Jelenlét modul) bárki jelentkezhet, aki magánszemélyként vásárol. A
+          részvételi díjat a képzés oldala tünteti fel (az Upāya Jelenlét modulé 39 960 Ft / fő), és a jelentkezéskor
+          bankkártyával kell megfizetni a Stripe fizetési oldalán. A díj szolgáltatási díj; a szolgáltató alanyi adómentes
+          (AAM), a díjról számlát állít ki.
+        </li>
+        <li>
+          Egy jelentkezéssel egy hely foglalható. A szerződés a sikeres fizetéssel jön létre, a helyfoglalás ekkor válik
+          véglegessé; a szolgáltató ezt e-mailben visszaigazolja. Ha a fizetés nem fejeződik be, a hely nem foglalható le.
+        </li>
+        <li>
+          A képzés meghatározott időpontra szóló szolgáltatás, ezért elállási jog nem illeti meg a vásárlót, és a részvételi
+          díj lemondás vagy távolmaradás esetén sem jár vissza. A hely átadható: ha a résztvevő mégsem tud eljönni, e-mailben
+          megírhatja a szolgáltatónak az új résztvevő nevét és e-mail-címét, aki így a helyére léphet.
+        </li>
+        <li>
+          Ha a képzést a szolgáltató mondja le, erről e-mailben értesíti a jelentkezőket, és a teljes részvételi díjat az
+          eredeti fizetési módra visszatéríti. Ha a szolgáltató a képzést másik időpontra helyezi át, a jelentkező
+          választhat: részt vesz az új időponton, vagy a teljes díjat visszakéri.
+        </li>
+        <li>
+          A képzés díja az Upāya Társaság tagságát nem tartalmazza; a tagság díját és feltételeit a Skool kezeli.
+        </li>
+      </ul>
+    ),
+  },
+  {
     title: "Az ÁSZF és a szolgáltatás módosítása",
     body: (
       <p>
@@ -400,7 +431,7 @@ export default function TermsPage() {
           ritmusodban nyílik meg, külön díj nélkül; a gyakorlás nem helyettesíti az orvosi kezelést.
         </p>
       }
-      meta={`Verzió: 2026-12-07 · Hatályos: 2026. december 7.`}
+      meta={`Verzió: 2026-12-10 · Hatályos: 2026. december 10.`}
       sections={sections}
     />
   );

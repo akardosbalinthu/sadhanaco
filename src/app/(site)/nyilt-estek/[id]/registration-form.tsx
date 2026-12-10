@@ -13,10 +13,10 @@ const label = "mb-1.5 block text-sm text-ink";
 const hint = "mt-1 block text-xs text-ink-soft";
 
 /**
- * A Nyílt Est jelentkezési űrlapja; a jelentkezés az adatbázisba kerül, és az admin felületen látszik.
- * Elküldés után a Stripe fizetési oldalára visz; az űrlapba a jelentkezés a fizetés után kerül.
+ * A Nyílt Est és az egynapos képzés jelentkezési űrlapja; a jelentkezés az adatbázisba kerül, és az admin felületen látszik.
+ * Elküldés után a Stripe fizetési oldalára visz. A képzésre jelentkezésenként egy hely foglalható (`training`).
  */
-export function OpenEveningForm({ eventId, price }: { eventId: string; price: number }) {
+export function OpenEveningForm({ eventId, price, training = false }: { eventId: string; price: number; training?: boolean }) {
   const [state, action, pending] = useActionState(submitOpenEvening, { status: "idle" } as OpenEveningState);
   const [headcount, setHeadcount] = useState<string>("1 fő");
 
@@ -65,6 +65,7 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
         </span>
       </label>
 
+      {!training && (
       <fieldset>
         <legend className={label}>Hány főre szeretnél regisztrálni?</legend>
         <div className="flex gap-6">
@@ -84,8 +85,9 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
           ))}
         </div>
       </fieldset>
+      )}
 
-      {headcount === "2 fő" && (
+      {!training && headcount === "2 fő" && (
         <label className="block">
           <span className={label}>Kísérő neve</span>
           <input name="companion" required minLength={2} maxLength={120} className={inputClass} />
@@ -107,7 +109,7 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
         <input type="checkbox" name="privacy" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
         <span>
           Elolvastam az{" "}
-          <a href="/adatkezeles#nyilt-est" target="_blank" className="text-forest underline decoration-gold/60 underline-offset-4">
+          <a href={training ? "/adatkezeles#kepzes" : "/adatkezeles#nyilt-est"} target="_blank" className="text-forest underline decoration-gold/60 underline-offset-4">
             adatkezelési tájékoztatót
           </a>
           , és kifejezetten hozzájárulok, hogy az egészségi állapotomra vonatkozó válaszomat a gyakorlás biztonságos
@@ -119,18 +121,18 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
         <input type="checkbox" name="terms" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
         <span>
           Elfogadom az{" "}
-          <a href="/aszf#nyilt-est" target="_blank" className="text-forest underline decoration-gold/60 underline-offset-4">
+          <a href={training ? "/aszf#kepzes" : "/aszf#nyilt-est"} target="_blank" className="text-forest underline decoration-gold/60 underline-offset-4">
             ÁSZF-et
           </a>
-          , és tudomásul veszem, hogy a jegy meghatározott időpontra szóló szabadidős szolgáltatás, ezért elállási jog
-          nem illet meg, és a részvételi díjat nem lehet visszakérni. A jegyem átadhatom valaki másnak. Ha az estet
+          , és tudomásul veszem, hogy a jegy meghatározott időpontra szóló {training ? "" : "szabadidős "}szolgáltatás, ezért elállási jog nem
+          illet meg, és a részvételi díjat nem lehet visszakérni. A jegyem átadhatom valaki másnak. Ha {training ? "a képzést" : "az estet"}{" "}
           a szervező mondja le, a teljes díjat visszakapom.
         </span>
       </label>
 
       <p className="flex items-baseline justify-between border-t border-line pt-4 text-ink">
-        <span>Fizetendő{headcount === "2 fő" ? " (2 jegy)" : ""}</span>
-        <span className="font-serif text-2xl text-forest">{formatHuf(price * (headcount === "2 fő" ? 2 : 1))}</span>
+        <span>Fizetendő{!training && headcount === "2 fő" ? " (2 jegy)" : ""}</span>
+        <span className="font-serif text-2xl text-forest">{formatHuf(price * (!training && headcount === "2 fő" ? 2 : 1))}</span>
       </p>
 
       {state.status === "error" && (
@@ -147,12 +149,12 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
 }
 
 /** A sikeres fizetés után egyszer méri a jelentkezést (a mérés csak a hozzájárulás szerint fut). */
-export function TrackPaidRegistration() {
+export function TrackPaidRegistration({ event = "nyilt-est-jelentkezes" }: { event?: string }) {
   useEffect(() => {
-    const key = "nyilt-est-fizetve:" + location.pathname;
+    const key = `${event}:` + location.pathname;
     if (sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, "1");
-    track("nyilt-est-jelentkezes");
-  }, []);
+    track(event);
+  }, [event]);
   return null;
 }

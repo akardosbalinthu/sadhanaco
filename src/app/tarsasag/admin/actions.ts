@@ -5,6 +5,7 @@ import { z } from "zod";
 import { back, budapestLocalToIso, requireAdmin } from "@/lib/admin";
 import { announceOpenEveningToWaitlist } from "@/lib/announce";
 import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
+import { TRAINING_PRICE_HUF } from "@/lib/training-path";
 import { formatHuf, tp } from "@/lib/site";
 
 const uuid = z.string().uuid();
@@ -27,11 +28,15 @@ function done(path: string, error: { message: string } | null, ok: string): neve
   back(path, error ? { hiba: error.message } : { ok });
 }
 
-/** A nyilvános Nyílt Est oldal frissítése esemény-módosítás után. */
+/** A nyilvános oldalak (Élő események, Nyílt Est és képzés oldalai, főoldal) frissítése esemény-módosítás után. */
 function refreshPublic() {
-  revalidatePath("/nyilt-estek");
+  revalidatePath("/elo-esemenyek", "layout");
+  revalidatePath("/nyilt-estek", "layout");
   revalidatePath("/");
 }
+
+const eventKind = z.enum(["nyilt_est", "kepzes"]);
+const kindName = (k: string) => (k === "kepzes" ? "A képzés" : "A Nyílt Est");
 
 // ---------------------------------------------------------------------------
 // Áttekintés
@@ -59,7 +64,7 @@ export async function setRole(formData: FormData) {
 }
 
 // ---------------------------------------------------------------------------
-// Nyílt Estek
+// Élő események: Nyílt Estek és egynapos képzések (2026. december 10.)
 // ---------------------------------------------------------------------------
 
 export async function createEvent(formData: FormData) {
@@ -68,19 +73,20 @@ export async function createEvent(formData: FormData) {
   const title = str(formData, "title");
   if (!startsAt || !title) back("/esemenyek", { hiba: "A cím és a kezdés időpontja kötelező." });
 
-  // Adomány alapú: a részvétel díjmentes, a helyszínen belátás szerint támogatható (online fizetés nincs).
-  const donation = bool(formData, "donation_based");
+  const kind = eventKind.catch("nyilt_est").parse(formData.get("kind"));
+  // Adomány alapú: a részvétel díjmentes, a helyszínen belátás szerint támogatható (online fizetés nincs; képzésnél nincs ilyen).
+  const donation = kind === "nyilt_est" && bool(formData, "donation_based");
   const priceInput = intOrNull(formData, "price_huf");
-  const price = donation ? 0 : (priceInput ?? OPEN_EVENING_PRICE_HUF);
+  const price = donation ? 0 : (priceInput ?? (kind === "kepzes" ? TRAINING_PRICE_HUF : OPEN_EVENING_PRICE_HUF));
   const capacity = intOrNull(formData, "capacity");
   if (Number.isNaN(price) || Number.isNaN(capacity)) back("/esemenyek", { hiba: "A létszám és a díj csak szám lehet." });
 
   const row = {
-    kind: "nyilt_est" as const,
+    kind,
     title,
     description: optStr(formData, "description"),
     location: optStr(formData, "location"),
-    is_online: bool(formData, "is_online"),
+    is_online: kind === "nyilt_est" && bool(formData, "is_online"),
     starts_at: startsAt,
     ends_at: budapestLocalToIso(str(formData, "ends_at")),
     capacity,
@@ -101,7 +107,14 @@ export async function createEvent(formData: FormData) {
   refreshPublic();
   revalidatePath(tp("/admin"), "layout");
   back(`/esemenyek?esemeny=${data.id}`, {
-    ok: row.is_published ? "A Nyílt Est létrejött és kikerült az oldalra; az értesítési listán szereplők levelet kapnak." : "A Nyílt Est létrejött piszkozatként.",
+    ok:
+      kind === "kepzes"
+        ? row.is_published
+          ? "A képzés létrejött, és kikerült az Élő események oldalra."
+          : "A képzés létrejött piszkozatként."
+        : row.is_published
+          ? "A Nyílt Est létrejött és kikerült az oldalra; az értesítési listán szereplők levelet kapnak."
+          : "A Nyílt Est létrejött piszkozatként.",
   });
 }
 
@@ -121,14 +134,14 @@ async function setEventState(formData: FormData, op: "publish" | "unpublish" | "
   if (op === "cancel" && formData.get("confirm") !== "on") back(`/esemenyek?esemeny=${id}`, { hiba: "A lemondáshoz pipáld be a megerősítést." });
   const patch =
     op === "publish" ? { is_published: true } : op === "unpublish" ? { is_published: false } : { cancelled_at: new Date().toISOString() };
-  const { error } = await supabase.from("events").update(patch).eq("id", id);
+  const { data: ev, error } = await supabase.from("events").update(patch).eq("id", id).select("kind").single();
   if (!error && op === "publish") await announceEvent(supabase, id);
   refreshPublic();
   done(
     `/esemenyek?esemeny=${id}`,
     error,
     op === "cancel"
-      ? "A Nyílt Est lemondva. A résztvevőknek írj, és a befizetett díjat a Stripe-ban térítsd vissza."
+      ? `${kindName(ev?.kind ?? "")} lemondva. A résztvevőknek írj, és a befizetett díjat a Stripe-ban térítsd vissza.`
       : op === "publish"
         ? "Közzétéve; az értesítési listán szereplők levelet kapnak (ha még nem kaptak róla)."
         : "Visszavonva piszkozatba.",
@@ -167,4 +180,36 @@ export async function setDonationBased(formData: FormData) {
     error,
     on ? "Az est adomány alapú lett; a részvétel díjmentes." : "Az est már nem adomány alapú. Ha díjat kérnél, hozz létre új estet a díjjal.",
   );
+}
+
+/**
+ * Meglévő esemény adatainak módosítása (cím, leírás, helyszín, időpontok, létszám, díj, jelentkezési határidő).
+ * A díj csak az új jelentkezésekre vonatkozik; a már fizetett jelentkezések összege nem változik.
+ */
+export async function updateEvent(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = uuid.parse(formData.get("id"));
+  const path = `/esemenyek?esemeny=${id}`;
+  const startsAt = budapestLocalToIso(str(formData, "starts_at"));
+  const title = str(formData, "title");
+  if (!startsAt || !title) back(path, { hiba: "A cím és a kezdés időpontja kötelező." });
+  const capacity = intOrNull(formData, "capacity");
+  const price = intOrNull(formData, "price_huf");
+  if (Number.isNaN(price) || Number.isNaN(capacity) || (price !== null && price < 0) || (capacity !== null && capacity < 1)) {
+    back(path, { hiba: "A létszám és a díj csak pozitív szám lehet." });
+  }
+  const { data: current } = await supabase.from("events").select("donation_based").eq("id", id).single();
+  const patch = {
+    title,
+    description: optStr(formData, "description"),
+    location: optStr(formData, "location"),
+    starts_at: startsAt,
+    ends_at: budapestLocalToIso(str(formData, "ends_at")),
+    capacity,
+    registration_closes_at: budapestLocalToIso(str(formData, "registration_closes_at")),
+    ...(current?.donation_based || price === null ? {} : { price_external_huf: price, price_tarsasagi_huf: price, price_belso_kor_huf: price }),
+  };
+  const { error } = await supabase.from("events").update(patch).eq("id", id);
+  refreshPublic();
+  done(path, error, "Az adatok elmentve.");
 }

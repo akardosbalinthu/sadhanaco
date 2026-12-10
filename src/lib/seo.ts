@@ -85,8 +85,8 @@ type OpenEvening = {
  * Egy Nyílt Est strukturált adatként (Event), hogy a Google eseménytalálatai között is megjelenhessen.
  * A helyszín szövegként érkezik (például „Udgama ECO Központ, Budapest”), ezért név és cím is ez lesz.
  */
-export function openEveningLd(e: OpenEvening) {
-  const url = absoluteUrl(`/nyilt-estek/${e.id}`);
+export function openEveningLd(e: OpenEvening, path = `/nyilt-estek/${e.id}`) {
+  const url = absoluteUrl(path);
   const free = e.donation_based || e.price_external_huf === 0;
   return {
     "@context": "https://schema.org",

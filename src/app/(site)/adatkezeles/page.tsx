@@ -78,16 +78,18 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <Row what="Az Upāya Társaság díjfizetése és számlázása" why="a díjak beszedése és a bizonylatok kiállítása" basis="ezt a Skool végzi, a saját adatvédelmi tájékoztatója szerint" until="a Skool szabályai szerint" />
-        <Row what="A Nyílt Estek részvételi díjainak és a korábbi szolgáltatásoknak (egyéni program) a számlázási adatai: név, cím, e-mail-cím, összeg, a tétel megnevezése" why="a kiállított számlák megőrzése" basis="jogi kötelezettség (a számvitelről szóló 2000. évi C. törvény 169. §)" until="8 év" />
+        <Row what="A Nyílt Estek és az egynapos képzések részvételi díjainak és a korábbi szolgáltatásoknak (egyéni program) a számlázási adatai: név, cím, e-mail-cím, összeg, a tétel megnevezése" why="a kiállított számlák megőrzése" basis="jogi kötelezettség (a számvitelről szóló 2000. évi C. törvény 169. §)" until="8 év" />
       </ul>
     ),
   },
   {
-    title: "Nyílt Meditációs Estek",
+    title: "Nyílt Meditációs Estek és egynapos képzések",
     body: (
       <>
         <p id="nyilt-est" className="scroll-mt-24">
-          A Nyílt Estekre a weboldal űrlapján lehet jelentkezni, a részvételi díjat a Stripe fizetési oldalán fizeted meg.
+          <span id="kepzes" className="scroll-mt-24" />
+          A Nyílt Estekre és az egynapos képzésekre a weboldal űrlapján lehet jelentkezni (az alábbiak mindkettőre
+          vonatkoznak; a képzésre egy jelentkezéssel egy hely foglalható), a részvételi díjat a Stripe fizetési oldalán fizeted meg.
           A jelentkezésed adatait a weboldal saját adatbázisa tárolja (a fizetésig így tudjuk megtartani a helyedet), és
           csak a szervező látja őket a weboldal védett admin felületén; külső űrlapba vagy táblázatba nem kerülnek. A
           bankkártyád adatait csak a Stripe kezeli, mi nem látjuk.
@@ -235,7 +237,7 @@ export default function PrivacyPage() {
       eyebrow="Jogi tudnivalók"
       title="Adatkezelési tájékoztató"
       intro={<p>Röviden: csak a szolgáltatáshoz szükséges adatokat kezeljük, nem adjuk el őket, és nincs követő süti.</p>}
-      meta={`Verzió: 2026-12-07 · Hatályos: 2026. december 7.`}
+      meta={`Verzió: 2026-12-10 · Hatályos: 2026. december 10.`}
       sections={sections}
     />
   );

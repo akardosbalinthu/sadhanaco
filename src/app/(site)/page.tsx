@@ -8,7 +8,8 @@ import { MEMBERSHIPS } from "@/lib/community";
 import { pageMeta } from "@/lib/seo";
 import { BlogPostCard } from "@/components/blog";
 import { BLOG_LIST_COLUMNS } from "@/lib/blog";
-import { trainingDate, upcomingTrainings } from "@/lib/trainings";
+import { loadTrainings } from "@/lib/trainings";
+import { formatEventDate } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
 import { FEEDBACK_SUMMARY, fmtScore } from "@/lib/testimonials";
 import { ASANAS } from "@/data/asanas";
@@ -89,8 +90,8 @@ const eyebrow = "text-xs uppercase tracking-[0.18em] text-gold-ink";
 const linkArrow = "inline-flex items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-300 hover:decoration-gold";
 
 export default async function HomePage() {
-  const nextTraining = upcomingTrainings()[0];
-  const posts = await latestPosts();
+  const [trainings, posts] = await Promise.all([loadTrainings(), latestPosts()]);
+  const nextTraining = trainings[0];
   const fromUsd = Math.min(...MEMBERSHIPS.map((m) => m.monthlyUsd));
   return (
     <main>
@@ -234,7 +235,7 @@ export default async function HomePage() {
             <span id="nyilt-est-cim" className="mt-1 block font-serif text-2xl text-forest">Élő események</span>
             {nextTraining && (
               <span className="mt-1 block leading-relaxed text-ink-soft">
-                {trainingDate(nextTraining)}: egynapos {nextTraining.stage}-képzés, {nextTraining.location}.
+                {nextTraining.title}: egynapos élő képzés, {formatEventDate(nextTraining.starts_at)}, {nextTraining.location}.
               </span>
             )}
             <span className="mt-1 block leading-relaxed text-ink-soft">

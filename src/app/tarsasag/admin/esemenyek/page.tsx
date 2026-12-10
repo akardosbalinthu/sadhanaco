@@ -1,13 +1,15 @@
 import Link from "next/link";
-import { fmtDateTime, huf, requireAdmin } from "@/lib/admin";
+import { fmtDateTime, huf, isoToBudapestLocal, requireAdmin } from "@/lib/admin";
 import { resolvedSiteUrl, tp } from "@/lib/site";
 import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
+import { TRAINING_PRICE_HUF, trainingPath } from "@/lib/training-path";
 import { GildedCard } from "@/components/ornaments";
-import { cancelEvent, createEvent, publishEvent, setDonationBased, unpublishEvent } from "../actions";
+import { cancelEvent, createEvent, publishEvent, setDonationBased, unpublishEvent, updateEvent } from "../actions";
 import { Empty, Flash, H2, label, one, smallButton, smallInput, smallPrimary, type SP } from "../ui";
 import { SubmitButton } from "../submit-button";
 
 const REG_STATUS = { pending_payment: "fizetésre vár", confirmed: "fizetve", cancelled: "lemondva" } as const;
+const KIND_LABEL: Record<string, string> = { nyilt_est: "Nyílt Meditációs Est", kepzes: "Egynapos képzés" };
 
 export default async function AdminEvents({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
@@ -16,7 +18,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
   const since = new Date(Date.now() - 45 * 86400000).toISOString();
 
   const [{ data: events }, selected, regs] = await Promise.all([
-    supabase.from("events").select("*").eq("kind", "nyilt_est").gte("starts_at", since).order("starts_at"),
+    supabase.from("events").select("*").in("kind", ["nyilt_est", "kepzes"]).gte("starts_at", since).order("starts_at"),
     eventId ? supabase.from("events").select("*").eq("id", eventId).maybeSingle() : Promise.resolve({ data: null }),
     eventId
       ? supabase.from("event_registrations").select("*").eq("event_id", eventId).order("created_at")
@@ -26,6 +28,8 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
   const registrations = regs.data ?? [];
   const confirmedSeats = registrations.filter((r) => r.status === "confirmed").reduce((n, r) => n + (r.seats ?? 1), 0);
   const site = resolvedSiteUrl().replace(/\/$/, "");
+  const isTraining = e?.kind === "kepzes";
+  const publicPath = e ? (isTraining ? trainingPath(e.id) : `/nyilt-estek/${e.id}`) : "";
 
   // A lista a helyfoglalásokat is összesíti, hogy egy pillantással látszódjon, hol tart a jelentkezés.
   const ids = (events ?? []).map((ev) => ev.id);
@@ -44,7 +48,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
           <GildedCard className="p-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Nyílt Meditációs Est</p>
+                <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">{KIND_LABEL[e.kind] ?? e.kind}</p>
                 <h2 className="mt-2 font-serif text-2xl text-forest">{e.title}</h2>
                 <p className="mt-2 text-sm text-ink-soft">
                   {fmtDateTime(e.starts_at)} · {e.is_online ? "online" : e.location ?? "helyszín nincs megadva"} · foglalt hely:{" "}
@@ -62,7 +66,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
                   {e.is_published && !e.cancelled_at && (
                     <>
                       {" · "}
-                      <a href={`${site}/nyilt-estek/${e.id}`} target="_blank" rel="noopener noreferrer" className="text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold-ink">
+                      <a href={`${site}${publicPath}`} target="_blank" rel="noopener noreferrer" className="text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold-ink">
                         Megnézem az oldalon
                       </a>
                     </>
@@ -80,12 +84,58 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
                   <input type="hidden" name="id" value={e.id} />
                   <button className={e.is_published ? smallButton : smallPrimary}>{e.is_published ? "Visszavonás piszkozatba" : "Közzététel"}</button>
                 </form>
-                <form action={setDonationBased}>
-                  <input type="hidden" name="id" value={e.id} />
-                  <input type="hidden" name="on" value={e.donation_based ? "false" : "true"} />
-                  <button className={smallButton}>{e.donation_based ? "Már nem adomány alapú" : "Adomány alapúvá teszem"}</button>
-                </form>
+                {!isTraining && (
+                  <form action={setDonationBased}>
+                    <input type="hidden" name="id" value={e.id} />
+                    <input type="hidden" name="on" value={e.donation_based ? "false" : "true"} />
+                    <button className={smallButton}>{e.donation_based ? "Már nem adomány alapú" : "Adomány alapúvá teszem"}</button>
+                  </form>
+                )}
               </div>
+            )}
+
+            {!e.cancelled_at && (
+              <details className="mt-6 border-t border-line pt-6">
+                <summary className="cursor-pointer font-serif text-lg text-forest">Adatok módosítása</summary>
+                <form action={updateEvent} className="mt-4 grid gap-3 sm:grid-cols-6">
+                  <input type="hidden" name="id" value={e.id} />
+                  <label className="sm:col-span-6">
+                    <span className={label}>Cím</span>
+                    <input name="title" required maxLength={200} defaultValue={e.title} className={`${smallInput} mt-1 w-full`} />
+                  </label>
+                  <label className="sm:col-span-6">
+                    <span className={label}>Leírás (a „Mit hozz magaddal?” szakasz a visszaigazoló levélbe is bekerül)</span>
+                    <textarea name="description" rows={4} defaultValue={e.description ?? ""} className={`${smallInput} mt-1 w-full`} />
+                  </label>
+                  <label className="sm:col-span-2">
+                    <span className={label}>Kezdés</span>
+                    <input type="datetime-local" name="starts_at" required defaultValue={isoToBudapestLocal(e.starts_at)} className={`${smallInput} mt-1 w-full`} />
+                  </label>
+                  <label className="sm:col-span-2">
+                    <span className={label}>Vége</span>
+                    <input type="datetime-local" name="ends_at" defaultValue={isoToBudapestLocal(e.ends_at)} className={`${smallInput} mt-1 w-full`} />
+                  </label>
+                  <label className="sm:col-span-2">
+                    <span className={label}>Létszám (üres = korlátlan)</span>
+                    <input type="number" name="capacity" min={1} defaultValue={e.capacity ?? ""} className={`${smallInput} mt-1 w-full`} />
+                  </label>
+                  <label className="sm:col-span-4">
+                    <span className={label}>Helyszín</span>
+                    <input name="location" defaultValue={e.location ?? ""} className={`${smallInput} mt-1 w-full`} />
+                  </label>
+                  <label className="sm:col-span-2">
+                    <span className={label}>Díj (Ft / fő, új jelentkezésekre)</span>
+                    <input type="number" name="price_huf" min={0} disabled={e.donation_based} defaultValue={e.donation_based ? "" : (e.price_external_huf ?? "")} className={`${smallInput} mt-1 w-full`} />
+                  </label>
+                  <label className="sm:col-span-3">
+                    <span className={label}>Jelentkezés zárul (üres = a kezdésig)</span>
+                    <input type="datetime-local" name="registration_closes_at" defaultValue={isoToBudapestLocal(e.registration_closes_at)} className={`${smallInput} mt-1 w-full`} />
+                  </label>
+                  <div className="flex items-end justify-end sm:col-span-3">
+                    <SubmitButton className={smallPrimary}>Mentés</SubmitButton>
+                  </div>
+                </form>
+              </details>
             )}
 
             <div className="mt-8 flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-6">
@@ -127,7 +177,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
                         )}
                       </span>
                     )}
-                    {r.details_purged_at && <span className="basis-full text-xs text-ink-soft">A telefonszám és a megjegyzés az est után törlődött.</span>}
+                    {r.details_purged_at && <span className="basis-full text-xs text-ink-soft">A telefonszám és a megjegyzés az esemény után törlődött.</span>}
                   </li>
                 ))}
               </ul>
@@ -137,9 +187,9 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
               <form action={cancelEvent} className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6 text-sm text-ink-soft">
                 <input type="hidden" name="id" value={e.id} />
                 <label className="flex items-center gap-2">
-                  <input type="checkbox" name="confirm" className="accent-[var(--color-gold)]" /> Biztosan lemondom ezt az estet
+                  <input type="checkbox" name="confirm" className="accent-[var(--color-gold)]" /> Biztosan lemondom {isTraining ? "ezt a képzést" : "ezt az estet"}
                 </label>
-                <button className={smallButton}>Est lemondása</button>
+                <button className={smallButton}>{isTraining ? "Képzés lemondása" : "Est lemondása"}</button>
               </form>
             )}
           </GildedCard>
@@ -147,15 +197,16 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
       )}
 
       <section>
-        <H2>Nyílt Estek</H2>
-        <p className="mt-2 text-sm text-ink-soft">A közelgő és az elmúlt 45 nap estjei.</p>
+        <H2>Élő események</H2>
+        <p className="mt-2 text-sm text-ink-soft">A közelgő és az elmúlt 45 nap Nyílt Estjei és egynapos képzései.</p>
         {(events ?? []).length === 0 ? (
-          <Empty>Nincs kiírt Nyílt Est.</Empty>
+          <Empty>Nincs kiírt esemény.</Empty>
         ) : (
           <ul className="mt-6 space-y-2 text-sm">
             {events!.map((ev) => (
               <li key={ev.id} className="flex flex-wrap gap-x-3 border-b border-line/60 pb-2">
                 <span className="w-44 text-ink-soft">{fmtDateTime(ev.starts_at)}</span>
+                <span className="w-32 text-xs uppercase tracking-[0.12em] text-gold-ink">{ev.kind === "kepzes" ? "képzés" : "Nyílt Est"}</span>
                 <Link href={tp(`/admin/esemenyek?esemeny=${ev.id}`)} className="text-forest hover:text-gold-ink">
                   {ev.title}
                 </Link>
@@ -172,49 +223,77 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
       </section>
 
       <section>
+        <H2>Új egynapos képzés</H2>
+        <p className="mt-2 max-w-2xl text-sm text-ink-soft">
+          Az üresen hagyott díj {huf(TRAINING_PRICE_HUF)} / fő, a jelentkezéskor Stripe-on fizetve; jelentkezésenként egy hely. Az
+          időpontok Budapest-idő szerint értendők. A képzés oldala a nap ritmusát (9:00 és 18:00 között, ebédszünettel és öt rövid
+          szünettel) és a Jelenlét szakasz leírását mutatja.
+        </p>
+        <NewEventForm kind="kepzes" />
+      </section>
+
+      <section>
         <H2>Új Nyílt Est</H2>
         <p className="mt-2 max-w-2xl text-sm text-ink-soft">
           Az üresen hagyott díj {huf(OPEN_EVENING_PRICE_HUF)} / fő, a jelentkezéskor Stripe-on fizetve. Az időpontok Budapest-idő szerint
           értendők. Közzétételkor az értesítési listán szereplők levelet kapnak.
         </p>
-        <GildedCard className="mt-6">
-          <form action={createEvent} className="grid gap-3 sm:grid-cols-6">
-            <label className="sm:col-span-6">
-              <span className={label}>Cím</span>
-              <input name="title" required maxLength={200} defaultValue="Nyílt Meditációs Est" className={`${smallInput} mt-1 w-full`} />
-            </label>
-            <label className="sm:col-span-6">
-              <span className={label}>Leírás</span>
-              <textarea name="description" rows={3} className={`${smallInput} mt-1 w-full`} />
-            </label>
-            <label className="sm:col-span-2">
-              <span className={label}>Kezdés</span>
-              <input type="datetime-local" name="starts_at" required className={`${smallInput} mt-1 w-full`} />
-            </label>
-            <label className="sm:col-span-2">
-              <span className={label}>Vége</span>
-              <input type="datetime-local" name="ends_at" className={`${smallInput} mt-1 w-full`} />
-            </label>
-            <label className="sm:col-span-2">
-              <span className={label}>Létszám (üres = korlátlan)</span>
-              <input type="number" name="capacity" min={1} defaultValue={15} className={`${smallInput} mt-1 w-full`} />
-            </label>
-            <label className="sm:col-span-4">
-              <span className={label}>Helyszín</span>
-              <input name="location" placeholder="pl. Udgama ECO Központ" className={`${smallInput} mt-1 w-full`} />
-            </label>
-            <label className="sm:col-span-2">
-              <span className={label}>Díj (Ft / fő)</span>
-              <input type="number" name="price_huf" min={0} placeholder={String(OPEN_EVENING_PRICE_HUF)} className={`${smallInput} mt-1 w-full`} />
-            </label>
-            <label className="sm:col-span-3">
-              <span className={label}>Jelentkezés nyílik (üres = most)</span>
-              <input type="datetime-local" name="registration_opens_at" className={`${smallInput} mt-1 w-full`} />
-            </label>
-            <label className="sm:col-span-3">
-              <span className={label}>Jelentkezés zárul</span>
-              <input type="datetime-local" name="registration_closes_at" className={`${smallInput} mt-1 w-full`} />
-            </label>
+        <NewEventForm kind="nyilt_est" />
+      </section>
+    </div>
+  );
+}
+
+/** Új esemény űrlapja; a két típus csak az alapértékekben és a Nyílt Est saját beállításaiban (online, adomány) tér el. */
+function NewEventForm({ kind }: { kind: "nyilt_est" | "kepzes" }) {
+  const training = kind === "kepzes";
+  return (
+    <GildedCard className="mt-6">
+      <form action={createEvent} className="grid gap-3 sm:grid-cols-6">
+        <input type="hidden" name="kind" value={kind} />
+        <label className="sm:col-span-6">
+          <span className={label}>Cím</span>
+          <input name="title" required maxLength={200} defaultValue={training ? "Upāya Jelenlét modul" : "Nyílt Meditációs Est"} className={`${smallInput} mt-1 w-full`} />
+        </label>
+        <label className="sm:col-span-6">
+          <span className={label}>Leírás</span>
+          <textarea
+            name="description"
+            rows={3}
+            defaultValue={training ? "Mit hozz magaddal?\nKényelmes ruhát, amelyben nyugodtan tudsz ülni és szabadon lélegezni, jegyzetfüzetet, tollat és vizet." : undefined}
+            className={`${smallInput} mt-1 w-full`}
+          />
+        </label>
+        <label className="sm:col-span-2">
+          <span className={label}>Kezdés</span>
+          <input type="datetime-local" name="starts_at" required className={`${smallInput} mt-1 w-full`} />
+        </label>
+        <label className="sm:col-span-2">
+          <span className={label}>Vége</span>
+          <input type="datetime-local" name="ends_at" className={`${smallInput} mt-1 w-full`} />
+        </label>
+        <label className="sm:col-span-2">
+          <span className={label}>Létszám (üres = korlátlan)</span>
+          <input type="number" name="capacity" min={1} defaultValue={training ? 12 : 15} className={`${smallInput} mt-1 w-full`} />
+        </label>
+        <label className="sm:col-span-4">
+          <span className={label}>Helyszín</span>
+          <input name="location" placeholder="pl. Udgama ECO Központ, Budapest" className={`${smallInput} mt-1 w-full`} />
+        </label>
+        <label className="sm:col-span-2">
+          <span className={label}>Díj (Ft / fő)</span>
+          <input type="number" name="price_huf" min={0} placeholder={String(training ? TRAINING_PRICE_HUF : OPEN_EVENING_PRICE_HUF)} className={`${smallInput} mt-1 w-full`} />
+        </label>
+        <label className="sm:col-span-3">
+          <span className={label}>Jelentkezés nyílik (üres = most)</span>
+          <input type="datetime-local" name="registration_opens_at" className={`${smallInput} mt-1 w-full`} />
+        </label>
+        <label className="sm:col-span-3">
+          <span className={label}>Jelentkezés zárul</span>
+          <input type="datetime-local" name="registration_closes_at" className={`${smallInput} mt-1 w-full`} />
+        </label>
+        {!training && (
+          <>
             <label className="flex items-center gap-2 text-sm sm:col-span-6">
               <input type="checkbox" name="is_online" className="accent-[var(--color-gold)]" /> Online est
             </label>
@@ -222,15 +301,15 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
               <input type="checkbox" name="donation_based" className="mt-1 accent-[var(--color-gold)]" />
               <span>Adomány alapú: a részvétel díjmentes, a résztvevők a helyszínen, belátásuk szerint támogathatják</span>
             </label>
-            <div className="flex items-center justify-between gap-3 sm:col-span-6">
-              <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="is_published" className="accent-[var(--color-gold)]" /> Azonnal közzéteszem
-              </label>
-              <SubmitButton className={smallPrimary}>Nyílt Est létrehozása</SubmitButton>
-            </div>
-          </form>
-        </GildedCard>
-      </section>
-    </div>
+          </>
+        )}
+        <div className="flex items-center justify-between gap-3 sm:col-span-6">
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="is_published" className="accent-[var(--color-gold)]" /> Azonnal közzéteszem
+          </label>
+          <SubmitButton className={smallPrimary}>{training ? "Képzés létrehozása" : "Nyílt Est létrehozása"}</SubmitButton>
+        </div>
+      </form>
+    </GildedCard>
   );
 }

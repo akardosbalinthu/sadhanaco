@@ -53,6 +53,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const { data } = await createPublicClient().rpc("public_open_evenings");
     events = (data ?? []).map((e) => ({ url: `${base}/nyilt-estek/${e.id}`, changeFrequency: "weekly" as const, priority: 0.6 }));
+    // Az egynapos képzések saját oldalai.
+    const { data: trainings } = await createPublicClient().rpc("public_trainings");
+    events.push(...(trainings ?? []).map((t) => ({ url: `${base}/elo-esemenyek/kepzes/${t.id}`, changeFrequency: "weekly" as const, priority: 0.7 })));
   } catch {
     events = [];
   }

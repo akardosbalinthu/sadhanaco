@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 const ITEMS = [
   { href: "", label: "Áttekintés" },
-  { href: "/esemenyek", label: "Nyílt Estek" },
+  { href: "/esemenyek", label: "Élő események" },
   { href: "/blog", label: "Blog" },
   { href: "/bevezeto", label: "Bevezető" },
   { href: "/tervezo", label: "Tervkérők" },

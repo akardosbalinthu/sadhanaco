@@ -71,3 +71,17 @@ export function openEveningCalendar(ev: { id: string; title: string; starts_at: 
     url,
   };
 }
+
+/** Egynapos képzés naptáreseménye (2026. december 10.); ha nincs megadva vége, 9 órával számol. */
+export function trainingCalendar(ev: { id: string; title: string; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean }, url: string): CalendarEvent {
+  const start = new Date(ev.starts_at);
+  return {
+    uid: `kepzes-${ev.id}`,
+    title: ev.title,
+    start,
+    end: ev.ends_at ? new Date(ev.ends_at) : new Date(start.getTime() + 9 * 3_600_000),
+    description: "Egynapos élő képzés Kardos Bálinttal.",
+    location: ev.is_online ? "Online" : (ev.location ?? undefined),
+    url,
+  };
+}

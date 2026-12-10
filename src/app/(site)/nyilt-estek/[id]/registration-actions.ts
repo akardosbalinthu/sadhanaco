@@ -7,6 +7,7 @@ import { OPEN_EVENING_HEADCOUNTS } from "@/lib/open-evening-form";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getStripe } from "@/lib/stripe";
 import { resolvedSiteUrl, SITE } from "@/lib/site";
+import { trainingPath } from "@/lib/training-path";
 
 export type OpenEveningState = { status: "idle" } | { status: "error"; message: string } | { status: "done"; message: string };
 
@@ -17,7 +18,7 @@ const schema = z
     firstName: z.string().trim().min(1).max(60),
     email: z.string().trim().toLowerCase().email(),
     phone: z.string().trim().max(30).regex(/^\+?[0-9 ()/-]{6,30}$/).optional(),
-    headcount: z.enum(OPEN_EVENING_HEADCOUNTS),
+    headcount: z.enum(OPEN_EVENING_HEADCOUNTS).default("1 fő"),
     companion: z.string().trim().max(120).optional(),
     health: z.string().trim().min(2).max(1000),
     privacy: z.literal("on"),
@@ -49,12 +50,13 @@ const HINTS: Record<string, string> = {
   INVALID_PHONE: MESSAGES.phone,
   COMPANION_REQUIRED: MESSAGES.companion,
   NOTE_REQUIRED: MESSAGES.health,
+  INVALID_SEATS: "A képzésre jelentkezésenként egy helyet foglalhatsz. Ha valakivel együtt jönnél, ő is töltse ki az űrlapot.",
   CONSENT_REQUIRED: MESSAGES.privacy,
 };
 
 /**
- * Nyílt Est jelentkezés (2026. januártól fizetős): hely tartása az adatbázisban
- * (reserve_open_evening, 1 vagy 2 hely) → a feltételek elfogadásának rögzítése → Stripe Checkout.
+ * Nyílt Est és egynapos képzés jelentkezése (fizetős): hely tartása az adatbázisban
+ * (reserve_open_evening; Nyílt Estre 1 vagy 2 hely, képzésre 1) → a feltételek elfogadásának rögzítése → Stripe Checkout.
  * A sikeres fizetést a Stripe webhook véglegesíti (visszaigazoló levél); a jelentkezők az admin felületen látszanak.
  */
 export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): Promise<OpenEveningState> {
@@ -104,14 +106,19 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
   // A keresztnév a visszaigazoló levél megszólításához („Szia Anna!”).
   await admin.from("event_registrations").update({ guest_first_name: d.firstName }).eq("id", reg.id);
 
-  const { data: ev } = await admin.from("events").select("title, price_external_huf").eq("id", d.eventId).single();
+  const { data: ev } = await admin.from("events").select("title, kind, price_external_huf").eq("id", d.eventId).single();
   const unit = ev?.price_external_huf ?? 0;
+  // A képzés külön terméken, külön útvonalon és külön webhook-ágon fut (számlatétel: kepzes).
+  const training = ev?.kind === "kepzes";
+  const productCode = training ? "kepzes" : "nyilt_est_kulsos";
+  const metaKind = training ? "training_guest" : "open_evening_guest";
+  const pagePath = training ? trainingPath(d.eventId) : `/nyilt-estek/${d.eventId}`;
 
   let url: string | null = null;
   try {
     const h = await headers();
     const { data: settings } = await admin.from("app_settings").select("terms_version").single();
-    const { data: product } = await admin.from("price_catalog").select("stripe_product_id").eq("code", "nyilt_est_kulsos").maybeSingle();
+    const { data: product } = await admin.from("price_catalog").select("stripe_product_id").eq("code", productCode).maybeSingle();
     const base = resolvedSiteUrl().replace(/\/$/, "");
     const session = await getStripe().checkout.sessions.create({
       mode: "payment",
@@ -124,7 +131,7 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
             unit_amount: unit * 100,
             ...(product?.stripe_product_id
               ? { product: product.stripe_product_id }
-              : { product_data: { name: `Nyílt Meditációs Est: ${ev?.title ?? ""}` } }),
+              : { product_data: { name: training ? `${ev?.title ?? "Egynapos képzés"} (egynapos képzés)` : `Nyílt Meditációs Est: ${ev?.title ?? ""}` } }),
           },
         },
       ],
@@ -133,15 +140,15 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
       tax_id_collection: { enabled: false },
       // A Stripe minimum 30 perc; a helyet az adatbázis ennél tovább tartja (payment_hold_minutes).
       expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
-      metadata: { kind: "open_evening_guest", registration_id: reg.id, event_id: d.eventId, seats: String(seats) },
-      payment_intent_data: { metadata: { kind: "open_evening_guest", registration_id: reg.id } },
-      success_url: `${base}/nyilt-estek/${d.eventId}?fizetes=sikeres`,
-      cancel_url: `${base}/nyilt-estek/${d.eventId}?fizetes=megszakitva`,
+      metadata: { kind: metaKind, registration_id: reg.id, event_id: d.eventId, seats: String(seats) },
+      payment_intent_data: { metadata: { kind: metaKind, registration_id: reg.id } },
+      success_url: `${base}${pagePath}?fizetes=sikeres`,
+      cancel_url: `${base}${pagePath}?fizetes=megszakitva`,
     });
     await admin.from("purchase_consents").insert({
       email: d.email,
       consent_kind: "date_bound_event_no_withdrawal",
-      product_code: "nyilt_est_kulsos",
+      product_code: productCode,
       terms_version: settings?.terms_version ?? "ismeretlen",
       stripe_checkout_session_id: session.id,
       ip_address: h.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
@@ -149,7 +156,7 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
     });
     url = session.url;
   } catch (e) {
-    console.error("Nyílt Est fizetés indítása nem sikerült", e);
+    console.error("A jelentkezés fizetésének indítása nem sikerült", e);
   }
   if (!url) {
     // A tartott hely felszabadítása, hogy ne foglalja feleslegesen a létszámot.
