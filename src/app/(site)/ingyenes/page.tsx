@@ -206,7 +206,7 @@ export default function FreeIntroPage() {
             Az első levél a megerősítés után azonnal megérkezik.
           </h2>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
-            Két hét múlva lesz egy helyed és egy időpontod a gyakorláshoz, egy kényelmes ülésed, és el tudsz ülni néhány percig
+            Egy hét múlva lesz egy helyed és egy időpontod a gyakorláshoz, egy kényelmes ülésed, és el tudsz ülni néhány percig
             nyugodtan. Erre épülnek a légzőgyakorlatok és a meditáció.
           </p>
         </div>
