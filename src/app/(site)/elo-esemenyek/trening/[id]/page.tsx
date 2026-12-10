@@ -201,8 +201,8 @@ export default async function TrainingPage({
             valaki másnak; ha a tréninget én mondom le, a teljes díjat visszakapod.
           </li>
           <li>
-            Ha eljöttél, és a nap után úgy érzed, nem érte meg, a tréninget követő 7 napon belül írj nekem: kérdés nélkül
-            visszautalom a teljes részvételi díjat.
+            Ha a nap végén úgy érzed, nem érte meg, szólj nekem a tréning végén, majd még aznap írd meg e-mailben is: kérdés
+            nélkül visszautalom a teljes részvételi díjat.
           </li>
           <li>
             Ha a nap után tovább mennél, az{" "}
@@ -238,7 +238,7 @@ export default async function TrainingPage({
               )}
               <p className="mb-6 text-sm leading-relaxed text-ink-soft">
                 A részvételi díj <span className="text-forest">{formatHuf(price)} / fő</span>, amelyet a jelentkezéskor bankkártyával
-                fizetsz (Stripe). Ha valakivel együtt jönnél, ő is töltse ki az űrlapot. Ha a nap után úgy érzed, nem érte meg,
+                fizetsz (Stripe). Ha valakivel együtt jönnél, ő is töltse ki az űrlapot. Ha a nap végén úgy érzed, nem érte meg,
                 visszakapod a teljes díjat.
               </p>
               <OpenEveningForm eventId={t.id} price={price} training />

@@ -141,7 +141,7 @@ export function trainingConfirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent
     "Egész nap a saját tempódban és a saját határaidon belül gyakorolsz: bármikor lassíthatsz, megállhatsz, vagy átválthatsz nyugodt légzésre. Ha szédülsz, zsibbadást vagy rosszullétet érzel, állj meg, ülj le, és szólj nekem.",
     "Ha van olyan egészségi állapotod, amelyről a jelentkezéskor nem írtál, de fontos lehet, kérlek, a tréning előtt válaszolj erre a levélre, és átbeszéljük.",
     "Ha mégsem tudsz eljönni, a helyedet átadhatod valaki másnak: elég, ha válaszolsz erre a levélre, és megírod az új résztvevő nevét és e-mail-címét.",
-    "Elégedettségi garancia: ha a nap után úgy érzed, nem érte meg, a tréninget követő 7 napon belül válaszolj erre a levélre, és kérdés nélkül visszautalom a teljes részvételi díjat.",
+    "Elégedettségi garancia: ha a nap végén úgy érzed, nem érte meg, szólj nekem a tréning végén, majd még aznap válaszolj erre a levélre, és kérdés nélkül visszautalom a teljes részvételi díjat.",
     "Szeretettel várlak!",
   ];
 }

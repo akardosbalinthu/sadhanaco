@@ -13,7 +13,7 @@ import { createPublicClient } from "@/lib/supabase/public";
  * A gyakorlatok nevét a nyilvános felületen nem soroljuk fel.
  */
 
-export { TRAINING_GUARANTEE, TRAINING_GUARANTEE_DAYS, TRAINING_PRICE_HUF, TRAINING_SCHEDULE, trainingPath } from "@/lib/training-path";
+export { TRAINING_GUARANTEE, TRAINING_PRICE_HUF, TRAINING_SCHEDULE, trainingPath } from "@/lib/training-path";
 
 /** Miért érdemes eljönni (a tréning oldalán és az Élő események oldalon). */
 export const TRAINING_BENEFITS = [

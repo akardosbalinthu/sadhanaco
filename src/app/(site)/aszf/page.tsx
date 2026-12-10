@@ -345,10 +345,12 @@ const sections: LegalSection[] = [
           választhat: részt vesz az új időponton, vagy a teljes díjat visszakéri.
         </li>
         <li>
-          Elégedettségi garancia: ha a résztvevő a tréningen részt vett, és nem elégedett vele, a tréning napját követő 7
-          napon belül e-mailben kérheti a részvételi díj visszafizetését. A szolgáltató ezt indoklás nélkül teljesíti: a
-          teljes díjat a kérés beérkezésétől számított 14 napon belül az eredeti fizetési módra visszatéríti. A garancia a
-          ténylegesen részt vett résztvevőt illeti meg, jelentkezésenként egyszer.
+          Elégedettségi garancia: ha a résztvevő a tréningen részt vett, és nem elégedett vele, a részvételi díj
+          visszafizetését kérheti. A kérést a tréning végén szóban kell jelezni a szolgáltatónak, majd a tréning napján
+          (legkésőbb 23:59-ig) írásban, e-mailben is meg kell erősíteni; később érkező kérésre a garancia nem vonatkozik. A
+          szolgáltató a kérést indoklás nélkül teljesíti, és a teljes részvételi díjat az írásbeli kérés beérkezésétől
+          számított legfeljebb 30 napon belül az eredeti fizetési módra visszatéríti. A garancia a ténylegesen részt vett
+          résztvevőt illeti meg, jelentkezésenként egyszer.
         </li>
         <li>
           A tréning díja az Upāya Társaság tagságát nem tartalmazza; a tagság díját és feltételeit a Skool kezeli.

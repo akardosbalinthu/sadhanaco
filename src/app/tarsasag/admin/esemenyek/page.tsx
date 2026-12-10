@@ -289,7 +289,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
         <p className="mt-2 max-w-2xl text-sm text-ink-soft">
           Az üresen hagyott díj {huf(TRAINING_PRICE_HUF)} / fő, a jelentkezéskor Stripe-on fizetve; jelentkezésenként egy hely. Az
           időpontok Budapest-idő szerint értendők. A tréning oldala a nap ritmusát (9:00 és 17:00 között, ebédszünettel és rövid
-          szünetekkel) és a „Bevezetés a Jelenlétbe” leírását mutatja. Elégedettségi garancia: a tréning után 7 napig bárki visszakérheti a díjat; a visszatérítést a Stripe-ban indítsd, és a számlatételt kezeld ennek megfelelően.
+          szünetekkel) és a „Bevezetés a Jelenlétbe” leírását mutatja. Elégedettségi garancia: a tréning végén szóban, majd aznap e-mailben lehet visszakérni a díjat (legfeljebb 30 napon belül kell visszautalni); a visszatérítést a Stripe-ban indítsd, és a számlatételt kezeld ennek megfelelően.
         </p>
         <NewEventForm kind="kepzes" />
       </section>
