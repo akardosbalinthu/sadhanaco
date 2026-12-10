@@ -127,7 +127,7 @@ export default async function TrainingPage({
         <section aria-labelledby="miert" className="space-y-4 leading-relaxed text-ink-soft">
           <h2 id="miert" className="font-serif text-3xl text-forest">Miről szól ez a nap?</h2>
           <p>
-            Mindenkiért helytállsz, és közben a tested folyamatos készenlétben van. Ezen a napon megtanulod, hogyan veszed ezt
+            Mindenki helyett helytállsz, és közben a tested folyamatos készenlétben van. Ezen a napon megtanulod, hogyan veszed ezt
             észre, és hogyan hozod vissza magad nyugalomba a légzéssel, a figyelemmel és a testérzékeléssel.
           </p>
           <p>

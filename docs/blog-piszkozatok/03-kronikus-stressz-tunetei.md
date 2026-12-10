@@ -3,7 +3,7 @@ title: Krónikus stressz: tünetek és út vissza a nyugalomhoz
 slug: kronikus-stressz-tunetei
 excerpt: Mi történik a testedben, ha a stressz nem múlik el? A krónikus stressz jelei, élettani háttere, és mit tehetsz a hétköznapokban a nyugalomért.
 ---
-Mindenkiért helytállsz. A munkában, otthon, a családban. Megoldod, amit meg kell oldani, és közben észre sem veszed, hogy a feszültség már nem múlik el estére. Reggel fáradtan ébredsz, este nem tudsz kikapcsolni, és egyre rövidebb a türelmed.
+Mindenki helyett helytállsz. A munkában, otthon, a családban. Megoldod, amit meg kell oldani, és közben észre sem veszed, hogy a feszültség már nem múlik el estére. Reggel fáradtan ébredsz, este nem tudsz kikapcsolni, és egyre rövidebb a türelmed.
 
 Ez a krónikus stressz. Nem egyetlen nagy esemény, hanem sok kicsi, amely nem enged pihenni. A jó hír: a test ugyanazokon az útvonalakon tud visszatalálni a nyugalomba, amelyeken a stressz kibillentette. Ebben az írásban azt mutatom meg, mi történik ilyenkor a testedben, milyen jelekre figyelj, és mit tehetsz a hétköznapokban.
 
@@ -96,7 +96,7 @@ Ha este nehezen kapcsolsz ki, a fekve végzett, vezetett mély pihenés jó átm
 
 A mozgás a stresszhormonok természetes „levezetője”: már egy 20-30 perces séta is csökkenti a feszültséget. Ha otthon, kevés időben mozognál, egy nyugodt, kitartott ászanasorozat jó választás. Az [ászana-gyakorlástervező](/asanak/tervezo?cel=0) 8 kérdés alapján összeállít egyet a szintedhez, az idődhöz és a panaszaidhoz igazítva, esti levezetésre [külön beállítással](/asanak/tervezo?cel=5&napszak=2). A kapcsolatok pedig az egyik legerősebb védőfaktor: egy beszélgetés valakivel, aki meghallgat, élettanilag is nyugtat.
 
-Ha mindenkiért helytállsz, ezek a dolgok kerülnek legelőször a lista aljára. Pedig nem luxusok, hanem a teherbírásod alapjai.
+Ha mindenki helyett helytállsz, ezek a dolgok kerülnek legelőször a lista aljára. Pedig nem luxusok, hanem a teherbírásod alapjai.
 
 ## Egy egyszerű napi keret
 
@@ -145,7 +145,7 @@ A vagus ideg a paraszimpatikus idegrendszer fő idege. Működését legegyszer�
 
 Ha szeretnéd lépésről lépésre, a saját tempódban elkezdeni, iratkozz fel az ingyenes, 14 napos bevezetőre: [A nyugalom alapjai](/ingyenes). Két héten át naponta küldök egy rövid levelet egy pár perces feladattal (mozgás, légzés, meditáció), amellyel megtanulod észrevenni a feszültséget a testedben, és visszatalálni a nyugalomhoz.
 
-Ha nem szeretnéd egyedül csinálni, az [Upāya Társaság](/upaya-tarsasag) online közösségében 7 napos próbaidővel csatlakozhatsz. Mindenkiért helytállsz. Ott valaki rád is figyel.
+Ha nem szeretnéd egyedül csinálni, az [Upāya Társaság](/upaya-tarsasag) online közösségében 7 napos próbaidővel csatlakozhatsz. Mindenki helyett helytállsz. Ott valaki rád is figyel.
 
 ---
 

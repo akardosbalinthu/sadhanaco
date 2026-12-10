@@ -126,7 +126,7 @@ export default async function HomePage() {
           Azonnal használható légzéstechnikák és meditációs eszközök a túlterhelt hétköznapokra.
         </p>
         <p className="mt-5 max-w-2xl leading-relaxed text-ink-soft sm:text-lg">
-          Mindenkiért helytállsz, de rád ki figyel? Itt megtalálod, hogyan csendesítheted le a légzéseddel a túlpörgött
+          Mindenki helyett helytállsz, de rád ki figyel? Itt megtalálod, hogyan csendesítheted le a légzéseddel a túlpörgött
           idegrendszert. Kezdd ingyenes eszközökkel otthon, vagy gyere el egy teljes napra, és tanuld meg személyesen, velem.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">

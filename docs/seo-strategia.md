@@ -83,7 +83,7 @@ Fő kulcsszavak: hogyan kell meditálni, meditálás, meditáció otthon, medit�
 
 ### C) Stressz és idegrendszer · pillér: `/blog/kronikus-stressz-tunetei`
 Fő kulcsszavak: krónikus stressz, krónikus stressz tünetei, stresszkezelés, túlterheltség.
-Ez a fő fájdalompont („Mindenkiért helytállsz, de rád ki figyel?”), a legtöbb vásárló innen érkezik.
+Ez a fő fájdalompont („Mindenki helyett helytállsz, de rád ki figyel?”), a legtöbb vásárló innen érkezik.
 
 | Klasztercikk | Fő kulcsszó |
 |---|---|
@@ -93,7 +93,7 @@ Ez a fő fájdalompont („Mindenkiért helytállsz, de rád ki figyel?”), a l
 | Paraszimpatikus idegrendszer: a test fékpedálja | paraszimpatikus idegrendszer |
 | Kiégés vagy túlterheltség? A különbség, és mikor kérj segítséget | kiégés jelei |
 | A polivagális elmélet: mit állít, és mennyire bizonyított | polivagális elmélet |
-| Mindenkiért helytállsz: a láthatatlan teher | túlterheltség |
+| Mindenki helyett helytállsz: a láthatatlan teher | túlterheltség |
 
 ### D) Alvás · pillér: `/blog/nem-tudok-elaludni`
 Fő kulcsszavak: nem tudok elaludni, hogyan aludjak el gyorsan, elalvási nehézség, esti rutin.
@@ -277,7 +277,7 @@ Kardos Bálint) következetesen ugyanígy írjuk mindenhol, hogy a rendszerek eg
 | 6. (jan. 19.) | **C2** Hajnali 3-kor felébredsz? | **A3** Mit kezdj a légzéseddel, amikor rád tör a pánik | **G4** Reggeli jóga, amikor kevés az idő |
 | 7. (jan. 26.) | **C3** A vagus ideg: mit tudunk róla, és mit nem | **A4** Koherens légzés és HRV | |
 | 8. (feb. 2.) | **E3** Alvás az életmódorvoslásban | **B3** Hogyan ülj meditációhoz | **G6** Lótuszülés biztonságosan |
-| 9. (feb. 9.) | **C4** Mindenkiért helytállsz: a láthatatlan teher | **A5** Wim Hof légzés: amit érdemes tudni, mielőtt kipróbálod | |
+| 9. (feb. 9.) | **C4** Mindenki helyett helytállsz: a láthatatlan teher | **A5** Wim Hof légzés: amit érdemes tudni, mielőtt kipróbálod | |
 | 10. (feb. 16.) | **F2** Váltott orrlyukas légzés | **B4** Testpásztázás | **G5** Jóga ülőmunka mellé |
 | 11. (feb. 23.) | **E4** Kapcsolatok mint egészségtényező | **F3** A jóga nyolc ága érthetően | |
 | 12. (márc. 2.) | **C5** Kiégés vagy túlterheltség? | **B5** Mi a mantra, és hogyan használják a meditációban? | **G8** A jóga és a kutatás: mi bizonyított |
