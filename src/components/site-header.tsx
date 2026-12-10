@@ -36,7 +36,7 @@ export function SiteHeader() {
           {SITE.name}
         </Link>
         {/* Az Upāya Társaság menüpontja: a Skool-közösségre visz; amíg nincs link, a kezdőlap tagsági részére. */}
-        <div className="flex items-center gap-2 md:order-3 md:gap-3">
+        <div className="flex items-center gap-2 lg:order-3 lg:gap-3">
           <a
             href={COMMUNITY.skoolUrl ?? "/upaya-tarsasag#tagsag"}
             {...(COMMUNITY.skoolUrl ? { target: "_blank", rel: "noopener" } : {})}
@@ -62,7 +62,7 @@ export function SiteHeader() {
         </div>
         <nav
           aria-label="Fő menü"
-          className="hidden items-center gap-x-1 text-sm text-ink-soft md:order-2 md:ml-auto md:flex"
+          className="hidden items-center gap-x-1 text-sm text-ink-soft lg:order-2 lg:ml-auto lg:flex"
         >
           {nav.map((item) => (
             <Link key={item.href} href={item.href} className={`${navLink} inline-flex min-h-11 items-center whitespace-nowrap px-2`}>

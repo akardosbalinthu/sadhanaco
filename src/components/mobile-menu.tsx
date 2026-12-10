@@ -24,7 +24,7 @@ export function MobileMenu({ items, extra, search }: { items: { href: string; la
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
