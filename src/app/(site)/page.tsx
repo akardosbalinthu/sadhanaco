@@ -247,14 +247,19 @@ export default async function HomePage() {
             <div className="max-w-2xl">
               <p className={eyebrow}>Blog</p>
               <h2 id="blog-friss" className="mt-2 text-balance font-serif text-3xl leading-snug text-forest">
-                Legfrissebb írásaim
+                Szakmai cikkek
               </h2>
+              <p className="mt-3 leading-relaxed text-ink-soft">
+                A légzésről, a meditációról, a stresszről és az alvásról: mit tanít a hagyomány, és mit mond róla a kutatás. Forrásokkal, gyakorlati tanácsokkal.
+              </p>
             </div>
             <Link href="/blog" className={`${linkArrow} text-sm`}>
-              Minden írás <ArrowRight className="h-4 w-4" aria-hidden />
+              Minden cikk <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={`mt-8 grid gap-6 ${posts.length === 1 ? "max-w-xl" : posts.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}
+          >
             {posts.map((p) => (
               <BlogPostCard key={p.id} post={p} headingLevel="h3" />
             ))}
