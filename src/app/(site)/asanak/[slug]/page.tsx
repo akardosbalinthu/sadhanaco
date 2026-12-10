@@ -8,6 +8,7 @@ import { AREAS, ASANA_CAUTION, ASANA_COLLECTION, ASANA_DIFFICULTY, ASANA_EVIDENC
 import { lowerFirst } from "@/data/breathwork/format";
 import type { Asana } from "@/types/asana";
 import { AsanaFigure } from "@/components/asana-figure";
+import { figureCues } from "@/lib/asana-figure";
 import { Crosslinks } from "@/components/crosslinks";
 import { FromTheBlog } from "@/components/blog-links";
 import { DifficultyMeter } from "@/components/difficulty-meter";
@@ -131,6 +132,7 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
   const shown = new Set([base?.slug, ...variants.map((v) => v.slug)]);
   const related = (a.related ?? []).filter((r) => !shown.has(r)).map(getAsana).filter((r): r is Asana => Boolean(r));
   const url = absoluteUrl(`/asanak/${a.slug}`);
+  const cues = figureCues(a.pose);
   const safetyFirst = a.contraindications.level !== "alap";
 
   return (
@@ -209,9 +211,43 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
 
           <figure className="mt-6 rounded-lg border border-line bg-paper-deep/30 p-4 sm:p-6">
             <AsanaFigure pose={a.pose} title={`${a.name}: vonalas illusztráció`} size="lg" className="mx-auto h-auto w-full max-w-md" />
-            <figcaption className="mt-2 text-center text-xs text-ink-soft">
-              Sematikus rajz a testhelyzet fő vonalairól{a.pose.view === "side" ? "; a távolabbi végtagok halványabbak" : ""}
-              {a.pose.view === "top" ? " (felülnézet)" : ""}.
+            <figcaption className="mt-3 space-y-2 text-xs text-ink-soft">
+              <p className="text-center">
+                Sematikus rajz a testhelyzet fő vonalairól{a.pose.view === "side" ? "; a távolabbi végtagok halványabbak" : ""}
+                {a.pose.view === "top" ? " (felülnézet)" : ""}.
+              </p>
+              <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1.5" aria-label="Jelmagyarázat">
+                <li className="inline-flex items-center gap-1.5">
+                  <svg viewBox="0 0 24 6" className="h-1.5 w-6" aria-hidden>
+                    <line x1="1" y1="3" x2="23" y2="3" stroke="var(--color-gold)" strokeWidth="2" strokeDasharray="4 3" strokeLinecap="round" />
+                  </svg>
+                  a gerinc íve
+                </li>
+                {cues.contacts && (
+                  <li className="inline-flex items-center gap-1.5">
+                    <svg viewBox="0 0 12 6" className="h-1.5 w-3" aria-hidden>
+                      <ellipse cx="6" cy="3" rx="5.5" ry="2.5" fill="var(--color-gold)" />
+                    </svg>
+                    a testsúlyt viselő talajpontok
+                  </li>
+                )}
+                {cues.plumb && (
+                  <li className="inline-flex items-center gap-1.5">
+                    <svg viewBox="0 0 6 14" className="h-3.5 w-1.5" aria-hidden>
+                      <line x1="3" y1="1" x2="3" y2="13" stroke="var(--color-gold)" strokeWidth="1.6" strokeDasharray="1 2.4" strokeLinecap="round" />
+                    </svg>
+                    térd a boka fölött
+                  </li>
+                )}
+                {cues.upright && (
+                  <li className="inline-flex items-center gap-1.5">
+                    <svg viewBox="0 0 10 12" className="h-3 w-2.5" aria-hidden>
+                      <path d="M5 11V2M2 5l3-3 3 3" fill="none" stroke="var(--color-gold)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    a gerinc nyúlásának iránya
+                  </li>
+                )}
+              </ul>
             </figcaption>
           </figure>
 
