@@ -1,5 +1,6 @@
 "use client";
 
+import { EmailInput } from "@/components/email-input";
 import { useActionState, useState } from "react";
 import { usePathname } from "next/navigation";
 import { buttonPrimary, inputClass, linkClass } from "@/components/ornaments";
@@ -52,9 +53,8 @@ export function EncyclopediaFeedback({ collection }: { collection: string }) {
             </label>
             <label className="block">
               <span className={label}>E-mail-címed, ha választ kérsz (nem kötelező)</span>
-              <input
+              <EmailInput
                 name="email"
-                type="email"
                 maxLength={200}
                 autoComplete="email"
                 value={email}

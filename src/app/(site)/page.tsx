@@ -1,3 +1,4 @@
+import { StartGuide } from "@/components/start-guide";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { buttonSecondary, CompassDivider, GildedCard, SectionTitle } from "@/components/ornaments";
@@ -222,6 +223,11 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* „Hol kezdjem?”: két kérdés, egy ingyenes eszköz ajánlása (2026. december 10.) */}
+      <div className="pb-20">
+        <StartGuide />
+      </div>
 
       {/* Miért működik, mit változtat meg, hogyan lesz tartós: bizalomépítés a csatlakozás előtt */}
       <section data-reveal className="pb-20">

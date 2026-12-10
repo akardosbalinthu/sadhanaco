@@ -1,4 +1,5 @@
 import "server-only";
+import { buildIcs, googleCalendarUrl, openEveningCalendar } from "@/lib/calendar";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 import { sendEmail } from "@/lib/email";
@@ -25,10 +26,19 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
 
   if (!reg.confirmation_sent_at) {
     const site = resolvedSiteUrl().replace(/\/$/, "");
-    const mail = await sendEmail(reg.guest_email, `Visszaigazolás: ${ev.title}`, confirmationParagraphs({ ...reg, guest_name: reg.guest_name }, ev), [
-      { href: `${site}/nyilt-estek/${ev.id}`, label: "Az est részletei" },
-      ...encyclopediaEntries(ev.description).map((t) => ({ href: `${site}${t.href}`, label: `${t.name}: ismertető (${ENCYCLOPEDIA[t.kind]})` })),
-    ]);
+    // Naptárba mentés: .ics melléklet (Apple, Outlook, Google is beolvassa) és Google Naptár link (2026. december 10.).
+    const cal = openEveningCalendar(ev, `${site}/nyilt-estek/${ev.id}`);
+    const mail = await sendEmail(
+      reg.guest_email,
+      `Visszaigazolás: ${ev.title}`,
+      confirmationParagraphs({ ...reg, guest_name: reg.guest_name }, ev),
+      [
+        { href: `${site}/nyilt-estek/${ev.id}`, label: "Az est részletei" },
+        { href: googleCalendarUrl(cal), label: "Hozzáadom a Google Naptárhoz" },
+        ...encyclopediaEntries(ev.description).map((t) => ({ href: `${site}${t.href}`, label: `${t.name}: ismertető (${ENCYCLOPEDIA[t.kind]})` })),
+      ],
+      [{ filename: "nyilt-est.ics", content: buildIcs(cal), contentType: "text/calendar; charset=utf-8; method=PUBLISH" }],
+    );
     if (mail.ok) {
       await admin.from("event_registrations").update({ confirmation_sent_at: new Date().toISOString() }).eq("id", reg.id);
     } else {

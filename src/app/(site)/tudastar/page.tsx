@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Music2, PersonStanding, TriangleAlert, Waves } from "lucide-react";
-import { MEDITATIONS, normalizeSearch } from "@/data/meditations";
+import { MEDITATIONS } from "@/data/meditations";
 import { STATES as MED_STATES, TRADITION_ORDER, TRADITIONS } from "@/data/meditations/taxonomy";
 import { BREATHWORKS } from "@/data/breathwork";
 import { SCHOOL_ORDER, SCHOOLS, STATES as BREATH_STATES } from "@/data/breathwork/taxonomy";
@@ -10,7 +10,9 @@ import { ASANA_COLLECTION, CATEGORIES as ASANA_CATEGORIES, CATEGORY_ORDER as ASA
 import { TRADITION_ORDER as MANTRA_TRADITION_ORDER, TRADITIONS as MANTRA_TRADITIONS } from "@/data/mantras/taxonomy";
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
-import { KnowledgeSearch, type KnowledgeItem } from "./search";
+import { KnowledgeSearch } from "./search";
+import { knowledgeItems } from "@/lib/knowledge-index";
+import { StartGuide } from "@/components/start-guide";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { blogIndex } from "@/lib/blog-index";
 import { shortSummary } from "@/lib/blog-links";
@@ -35,40 +37,7 @@ const NEEDS = [
 
 export default async function KnowledgePage() {
   const posts = (await blogIndex()).slice(0, 3);
-  const items: KnowledgeItem[] = [
-    ...ASANAS.map((a) => ({
-      kind: "a" as const,
-      slug: a.slug,
-      name: a.name,
-      international: a.common ? `${a.common.join(", ")} · ${a.international}` : a.international,
-      group: ASANA_CATEGORIES[a.category].short,
-      search: normalizeSearch([a.name, ...(a.common ?? []), a.original, a.international, ...a.synonyms, ASANA_CATEGORIES[a.category].label].join(" ")),
-    })),
-    ...BREATHWORKS.map((b) => ({
-      kind: "b" as const,
-      slug: b.slug,
-      name: b.name,
-      international: b.international,
-      group: SCHOOLS[b.school].short,
-      search: normalizeSearch([b.name, b.original.text, b.international, ...b.synonyms, b.lineage, SCHOOLS[b.school].label].join(" ")),
-    })),
-    ...MEDITATIONS.map((m) => ({
-      kind: "m" as const,
-      slug: m.slug,
-      name: m.name,
-      international: m.international,
-      group: TRADITIONS[m.tradition].short,
-      search: normalizeSearch([m.name, m.original.text, m.international, m.lineage, TRADITIONS[m.tradition].label].join(" ")),
-    })),
-    ...MANTRAS.map((m) => ({
-      kind: "t" as const,
-      slug: m.slug,
-      name: m.name,
-      international: m.international,
-      group: MANTRA_TRADITIONS[m.tradition].short,
-      search: normalizeSearch([m.name, m.original.text, m.international, ...m.synonyms, m.lineage, MANTRA_TRADITIONS[m.tradition].label].join(" ")),
-    })),
-  ];
+  const items = knowledgeItems();
 
   const collections = [
     {
@@ -162,6 +131,8 @@ export default async function KnowledgePage() {
       <section className="mt-12 max-w-5xl rounded-xl border border-line bg-paper-deep/40 p-5 sm:p-7" aria-label="Közös kereső">
         <KnowledgeSearch items={items} />
       </section>
+
+      <StartGuide className="mt-10 max-w-5xl" />
 
       <section className="mt-16" aria-labelledby="gyujtemenyek">
         <h2 id="gyujtemenyek" className="font-serif text-3xl text-forest">

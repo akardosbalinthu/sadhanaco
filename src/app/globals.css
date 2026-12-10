@@ -284,4 +284,23 @@ p, li {
   body {
     background: #fff !important;
   }
+  /* Sötét módban is a világos színekkel nyomtatunk, különben a világos szöveg a fehér papíron alig látszana. */
+  :root[data-theme="dark"] {
+    --color-paper: #ffffff;
+    --color-paper-deep: #f2efe8;
+    --color-moss: #2d4739;
+    --color-moss-soft: #4a6656;
+    --color-moss-tint: #e4ebe6;
+    --color-ink: #1f2421;
+    --color-ink-soft: #4d544f;
+    --color-line: #e3dfd6;
+    --color-forest: #1c2520;
+    --color-gold: #c5a059;
+    --color-gold-soft: #e9dcc0;
+    --color-gold-ink: #86662b;
+    --color-alert: #8a3b2e;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] .logo-light { display: block; }
+  :root[data-theme="dark"] .logo-dark { display: none; }
 }

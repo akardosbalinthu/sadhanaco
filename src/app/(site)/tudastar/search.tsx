@@ -3,44 +3,20 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
+import { KIND, searchKnowledge, type KnowledgeItem } from "@/lib/knowledge-search";
 
-export type KnowledgeItem = {
-  /** a = ászana, b = légzéstechnika, m = meditáció, t = mantra */
-  kind: "a" | "b" | "m" | "t";
-  slug: string;
-  name: string;
-  international: string;
-  group: string;
-  search: string;
-};
-
-const KIND = {
-  a: { label: "Az Ászanák Enciklopédiája", base: "/asanak", all: "/asanak?q=" },
-  b: { label: "A Légzéstechnikák Enciklopédiája", base: "/legzestechnikak", all: "/legzestechnikak?q=" },
-  m: { label: "A Meditációk Enciklopédiája", base: "/meditaciok", all: "/meditaciok?q=" },
-  t: { label: "A Mantrák Enciklopédiája", base: "/mantrak", all: "/mantrak?q=" },
-} as const;
+export type { KnowledgeItem };
 
 const LIMIT = 8;
-
-function normalize(text: string): string {
-  return text
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim();
-}
 
 /** Közös kereső a négy enciklopédiában: név, eredeti megnevezés, nemzetközi név, szinonimák és hagyomány szerint. */
 export function KnowledgeSearch({ items }: { items: KnowledgeItem[] }) {
   const [q, setQ] = useState("");
-  const terms = useMemo(() => normalize(q).split(" ").filter(Boolean), [q]);
   const results = useMemo(() => {
-    if (terms.join("").length < 2) return null;
-    const hit = items.filter((i) => terms.every((t) => i.search.includes(t)));
+    const hit = searchKnowledge(items, q);
+    if (!hit.length && q.trim().length < 2) return null;
     return { a: hit.filter((i) => i.kind === "a"), b: hit.filter((i) => i.kind === "b"), m: hit.filter((i) => i.kind === "m"), t: hit.filter((i) => i.kind === "t") };
-  }, [items, terms]);
+  }, [items, q]);
 
   return (
     <div>

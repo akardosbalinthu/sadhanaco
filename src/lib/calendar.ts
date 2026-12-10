@@ -52,3 +52,22 @@ export function buildIcs(e: CalendarEvent): string {
     "END:VCALENDAR",
   ].join("\r\n");
 }
+
+/** Útvonaltervezés a helyszín nevére (a pontos címet a térkép keresője adja; mi címet nem állítunk). */
+export function mapsUrl(location: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${location}, Budapest`)}`;
+}
+
+/** Nyílt Est naptáreseménye (2026. december 10.); ha nincs megadva vége, 90 perccel számol. */
+export function openEveningCalendar(ev: { id: string; title: string; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean }, url: string): CalendarEvent {
+  const start = new Date(ev.starts_at);
+  return {
+    uid: `nyilt-est-${ev.id}`,
+    title: `Nyílt Meditációs Est: ${ev.title}`,
+    start,
+    end: ev.ends_at ? new Date(ev.ends_at) : new Date(start.getTime() + 90 * 60_000),
+    description: "Nyílt Meditációs Est Kardos Bálinttal.",
+    location: ev.is_online ? "Online" : (ev.location ?? undefined),
+    url,
+  };
+}

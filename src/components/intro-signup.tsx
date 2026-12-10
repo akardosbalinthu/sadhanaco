@@ -1,5 +1,6 @@
 "use client";
 
+import { EmailInput } from "@/components/email-input";
 import { useActionState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { track } from "@/components/analytics";
@@ -62,7 +63,7 @@ export function IntroSignupForm({ source, onDone }: { source: string; onDone?: (
         </label>
         <label className="block">
           <span className={label}>E-mail-cím</span>
-          <input name="email" type="email" required maxLength={200} autoComplete="email" className={inputClass} />
+          <EmailInput name="email" required maxLength={200} autoComplete="email" className={inputClass} />
         </label>
       </div>
       <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">

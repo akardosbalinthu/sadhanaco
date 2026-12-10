@@ -1,5 +1,6 @@
 "use client";
 
+import { EmailInput } from "@/components/email-input";
 import { useActionState } from "react";
 import { Check } from "lucide-react";
 import { track } from "@/components/analytics";
@@ -46,7 +47,7 @@ export function OpenEveningWaitlistForm({ source }: { source: string }) {
         </label>
         <label className="block">
           <span className={label}>E-mail-cím</span>
-          <input name="email" type="email" required maxLength={200} autoComplete="email" className={inputClass} />
+          <EmailInput name="email" required maxLength={200} autoComplete="email" className={inputClass} />
         </label>
       </div>
       <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">

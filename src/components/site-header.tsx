@@ -7,6 +7,7 @@ import { CompassDivider } from "@/components/ornaments";
 import { ThemeToggle } from "@/components/theme";
 import { ConsentSettingsButton } from "@/components/analytics";
 import { MobileMenu } from "@/components/mobile-menu";
+import { SiteSearch, SiteSearchRow } from "@/components/site-search";
 
 const nav = [
   { href: "/", label: "Kezdőlap" },
@@ -51,10 +52,11 @@ export function SiteHeader() {
             </span>
           </a>
           {/* 380 px alatt a témaváltó a hamburgermenüben van, hogy a felső sor ne törjön meg. */}
+          <SiteSearch buttonClassName="hidden min-[380px]:inline-flex" />
           <div className="hidden min-[380px]:block">
             <ThemeToggle />
           </div>
-          <MobileMenu items={nav} extra={<ThemeToggle />} />
+          <MobileMenu items={nav} extra={<ThemeToggle />} search={<SiteSearchRow />} />
         </div>
         <nav
           aria-label="Fő menü"

@@ -8,6 +8,9 @@ import { OpenEveningForm, TrackPaidRegistration } from "./registration-form";
 import { CompassDivider, GildedCard } from "@/components/ornaments";
 import { EventDescription } from "@/components/event-description";
 import { jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
+import { googleCalendarUrl, mapsUrl, openEveningCalendar } from "@/lib/calendar";
+import { CalendarPlus, MapPin } from "lucide-react";
+import { resolvedSiteUrl } from "@/lib/site";
 
 /** Az alkalom adatai; a cache miatt a metaadat és az oldal egyetlen lekérdezésen osztozik. */
 const loadEvent = cache(async (id: string) => {
@@ -54,6 +57,24 @@ export default async function OpenEveningPage({
       </p>
       <h1 className="mt-3 font-serif text-4xl text-forest">{event.title}</h1>
       {event.location && <p className="mt-2 text-ink-soft">{event.is_online ? "Online" : event.location}</p>}
+      <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <a href={`/nyilt-estek/${event.id}/naptar.ics`} className="inline-flex min-h-10 items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
+          <CalendarPlus className="h-4 w-4" aria-hidden /> Naptárba mentem
+        </a>
+        <a
+          href={googleCalendarUrl(openEveningCalendar(event, `${resolvedSiteUrl().replace(/\/$/, "")}/nyilt-estek/${event.id}`))}
+          target="_blank"
+          rel="noopener"
+          className="inline-flex min-h-10 items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink"
+        >
+          Google Naptár
+        </a>
+        {!event.is_online && event.location && (
+          <a href={mapsUrl(event.location)} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
+            <MapPin className="h-4 w-4" aria-hidden /> Megnyitom a térképen
+          </a>
+        )}
+      </p>
       {event.description && <EventDescription text={event.description} className="mt-6 max-w-2xl" />}
 
       <CompassDivider className="my-12" />

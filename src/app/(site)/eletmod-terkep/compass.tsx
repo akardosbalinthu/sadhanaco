@@ -1,5 +1,6 @@
 "use client";
 
+import { EmailInput } from "@/components/email-input";
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Mail } from "lucide-react";
 import { track } from "@/components/analytics";
@@ -224,7 +225,7 @@ function ResultGate({ code, weakName, previous }: { code: string; weakName: stri
               </label>
               <label className="block">
                 <span className={label}>E-mail-cím</span>
-                <input name="email" type="email" required maxLength={200} autoComplete="email" className={inputClass} />
+                <EmailInput name="email" required maxLength={200} autoComplete="email" className={inputClass} />
               </label>
             </div>
             <label className="flex items-start gap-3 rounded-lg border border-gold/40 bg-paper p-4 text-sm leading-relaxed text-ink-soft">

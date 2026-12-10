@@ -9,7 +9,7 @@ import { Menu, X } from "lucide-react";
  * Telefonos hamburgermenü: a gomb a fejléc jobb felső sarkában, a lenyíló panel a fejléc alatt teljes szélességben.
  * Oldalváltáskor, Esc billentyűre és linkre kattintva bezárul. Animáció nincs, csak színátmenet.
  */
-export function MobileMenu({ items, extra }: { items: { href: string; label: string }[]; extra?: ReactNode }) {
+export function MobileMenu({ items, extra, search }: { items: { href: string; label: string }[]; extra?: ReactNode; search?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const panelId = useId();
@@ -42,6 +42,11 @@ export function MobileMenu({ items, extra }: { items: { href: string; label: str
         className="absolute inset-x-0 top-full border-b border-gold/30 bg-paper shadow-sm"
       >
         <ul className="mx-auto max-w-5xl px-5 py-2 min-[380px]:px-6">
+          {search && (
+            <li className="border-b border-line min-[380px]:hidden" onClick={() => setOpen(false)}>
+              {search}
+            </li>
+          )}
           {items.map((item, i) => {
             const current = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { EmailInput } from "@/components/email-input";
 import { useActionState, useEffect, useState } from "react";
 import { track } from "@/components/analytics";
 import { buttonPrimary, inputClass } from "@/components/ornaments";
@@ -51,7 +52,7 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
 
       <label className="block">
         <span className={label}>E-mail-cím</span>
-        <input name="email" type="email" required autoComplete="email" className={inputClass} />
+        <EmailInput name="email" required autoComplete="email" className={inputClass} />
         <span className={hint}>Ide küldöm a visszaigazolást és az esetleges utolsó információkat az esemény előtt.</span>
       </label>
 
