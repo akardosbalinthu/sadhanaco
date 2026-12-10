@@ -138,7 +138,7 @@ const WARMUP_FLOW = ["marjaryasana-bitilasana", "apanasana", "adho-mukha-svanasa
 /** A bemelegítés áramló változatában ezek ismétléssel mennek. */
 const REPEATED = new Set(["marjaryasana-bitilasana", "apanasana", "jathara-parivartanasana"]);
 /** Ezek a fő részben nem szerepelnek (nyitás, napüdvözlet, levezetés). */
-const RESERVED = new Set(["tadasana", "urdhva-hastasana", "savasana", "sukhasana", "vajrasana", "balasana", "makarasana", "dandasana"]);
+const RESERVED = new Set(["tadasana", "urdhva-hastasana", "savasana", "sukhasana", "vajrasana", "balasana", "makarasana", "dandasana", "ashtanga-namaskara"]);
 
 type SlotId = "allo" | "egyensuly" | "ero" | "hatra" | "csavar" | "elore" | "ford";
 const SLOTS: Record<SlotId, { title: string; description: string; cats: AsanaCategoryId[] }> = {
@@ -152,6 +152,27 @@ const SLOTS: Record<SlotId, { title: string; description: string; cats: AsanaCat
 };
 /** Álló előrehajlások: az álló részbe tartoznak, nem a talajon végzett levezetésbe. */
 const STANDING_FOLDS = new Set(["uttanasana", "padangusthasana", "padahastasana", "prasarita-padottanasana", "parsvottanasana", "ardha-uttanasana"]);
+/** Álló csavarások: az álló részben a helyük, nem a talajon végzett hátrahajlások után (ne kelljen újra felállni). */
+const STANDING_TWISTS = new Set(["parivrtta-trikonasana", "parivrtta-parsvakonasana", "parivrtta-utkatasana"]);
+/** A fő rész a fokozatosság elvét követi: a szakaszon belül mindig az egyszerűbbtől a nehezebb felé. */
+function slotOf(a: PlanAsana): SlotId | null {
+  if (STANDING_FOLDS.has(a.slug) || STANDING_TWISTS.has(a.slug)) return "allo";
+  return SLOT_ORDER.find((sl) => SLOTS[sl].cats.includes(a.category)) ?? null;
+}
+/**
+ * Sorrend a szakaszon belül (a jógaoktatásban általánosan tanított sorozatépítési elvek szerint):
+ * egyszerűbbtől a nehezebb felé; az álló részben a nyitott csípőjű helyzetek, majd a csavarások, végül az álló
+ * előrehajlások (átvezetés a talajra); a levezetésben előbb az ülő, utána a fekvő helyzetek.
+ */
+function orderInSlot(slot: SlotId, items: PlanItem[]): PlanItem[] {
+  const rank = (i: PlanItem) => {
+    const a = i.asana;
+    if (slot === "allo") return (STANDING_FOLDS.has(a.slug) ? 20 : STANDING_TWISTS.has(a.slug) ? 10 : 0) + a.difficulty;
+    if (slot === "elore") return (a.category === "fekvo" ? 10 : 0) + a.difficulty;
+    return a.difficulty;
+  };
+  return items.map((it, i) => ({ it, i })).sort((x, y) => rank(x.it) - rank(y.it) || x.i - y.i).map((x) => x.it);
+}
 const SLOT_ORDER: SlotId[] = ["allo", "egyensuly", "ero", "hatra", "csavar", "elore", "ford"];
 
 /** Célonként: mely testhelyzet-célok számítanak, és melyik szakasz hány „súlyt” kap. */
@@ -207,6 +228,8 @@ function item(ctx: Ctx, slug: string, hold: number, reps?: number, calm = false)
 
 /** Az erős, egyensúlyt vagy kartámaszt kívánó helyzetekben rövidebb a kitartás. */
 function capHold(slot: SlotId, a: PlanAsana, hold: number): number {
+  // Átvezető helyzet: erősítésként is csak néhány légzésig tartjuk ki.
+  if (a.slug === "chaturanga") return Math.min(hold, 15);
   if (slot === "ero") return Math.min(hold, 30);
   if (slot === "egyensuly") return Math.min(hold, 40);
   if (slot === "hatra" && a.difficulty >= 3) return Math.min(hold, 40);
@@ -247,7 +270,7 @@ function buildSession(ctx: Ctx, variant: "A" | "B", minutes: number): Session {
   phases.push({ id: "bemelegites", title: "Bemelegítés", description: "Lassú, könnyű mozdulatok: az ízületek és a gerinc átmozgatása.", items: warm });
 
   // 3. Napüdvözlet (reggel vagy áramló tempónál, ha minden helyzete belefér)
-  const sunOk = SUN.every((s) => ctx.pool.has(s)) && minutes >= 20 && (ctx.flow || ctx.mixed || ans.moment === 0) && !(ctx.evening && !ctx.flow);
+  const sunOk = SUN.every((s) => ctx.pool.has(s)) && minutes >= 20 && (ctx.flow || ctx.mixed || ans.moment === 0) && !ctx.evening && ans.goal !== 0;
   if (sunOk) {
     const rounds = minutes <= 20 ? 2 : minutes <= 30 ? 3 : minutes <= 45 ? 4 : 5;
     const items = SUN.map((s) => item(ctx, s, 5)!);
@@ -267,7 +290,7 @@ function buildSession(ctx: Ctx, variant: "A" | "B", minutes: number): Session {
   const ranked = Object.fromEntries(
     SLOT_ORDER.map((slot) => {
       const list = [...ctx.pool.values()]
-        .filter(({ a }) => (STANDING_FOLDS.has(a.slug) ? slot === "allo" : SLOTS[slot].cats.includes(a.category)) && !RESERVED.has(a.slug))
+        .filter(({ a }) => slotOf(a) === slot && !RESERVED.has(a.slug))
         .filter(({ a }) => slot !== "elore" || (a.goals.some((g) => ["mobilitas", "csipo", "lecsendesedes", "hat"].includes(g)) && !a.goals.includes("meditacio")))
         .filter(({ a }) => !((ctx.evening || ans.goal === 0) && slot === "hatra" && a.difficulty >= 3))
         .sort((x, y) => score(y.a, ans, ctx.evening) - score(x.a, ans, ctx.evening) || x.a.slug.localeCompare(y.a.slug));
@@ -280,13 +303,20 @@ function buildSession(ctx: Ctx, variant: "A" | "B", minutes: number): Session {
   // Csavarás a hajlások után mindig jár, ha van rá idő.
   if (weights.csavar === 0 && weights.hatra > 0) weights.csavar = 1;
   const budget = total - 30;
+  // Mély ülő előrehajlás csak átmelegített comb hátsó részével (napüdvözlet, álló rész vagy fekvő nyújtás után).
+  const legsWarm = () => sunOk || picked.allo.length > 0 || warm.some((w) => w.asana.slug === "supta-padangusthasana");
+  const tooDeep = (slot: SlotId, a: PlanAsana) => slot === "elore" && a.category === "eloredoles" && a.difficulty >= 2 && !legsWarm();
   // Körönként minden szakasz a súlyának megfelelő számú helyzetet kap, amíg az idő engedi (legfeljebb 3 kör).
   const maxW = Math.max(...SLOT_ORDER.map((sl) => weights[sl]));
   for (let cycle = 0; cycle < 3; cycle++) {
     for (let k = 0; k < maxW; k++) {
       for (const slot of SLOT_ORDER) {
         if (k >= weights[slot] || (slot === "ford" && picked.ford.length >= 1)) continue;
-        const next = ranked[slot].find(({ a }) => !taken.has(a.slug));
+        // A hátrahajlások mindig egy egyszerűbb előkészítő helyzettel indulnak (pl. kobra, sáska, híd).
+        const prepFirst = slot === "hatra" && picked.hatra.length === 0;
+        const next =
+          (prepFirst && ranked[slot].find(({ a }) => !taken.has(a.slug) && a.difficulty <= 2)) ||
+          ranked[slot].find(({ a }) => !taken.has(a.slug) && !tooDeep(slot, a) && !(prepFirst && a.difficulty >= 3));
         if (!next) continue;
         const it = item(ctx, next.a.slug, slot === "ford" ? 180 : capHold(slot, next.a, holdMain))!;
         if (used + cost(it) > budget) continue;
@@ -296,6 +326,20 @@ function buildSession(ctx: Ctx, variant: "A" | "B", minutes: number): Session {
       }
     }
   }
+  // Hátrahajlás után semleges gerinchelyzet (kíméletes fekvő csavarás) következik, mielőtt előrehajlás jönne.
+  if (picked.hatra.length && !picked.csavar.length && picked.elore.length) {
+    const neutral = ["jathara-parivartanasana", "parsva-balasana"].map((sl) => (taken.has(sl) ? null : item(ctx, sl, 30))).find(Boolean);
+    if (neutral) {
+      if (used + cost(neutral) > budget) {
+        const dropped = picked.elore.pop()!;
+        used -= cost(dropped);
+      }
+      picked.csavar.push(neutral);
+      taken.add(neutral.asana.slug);
+      used += cost(neutral);
+    }
+  }
+  for (const slot of SLOT_ORDER) picked[slot] = orderInSlot(slot, picked[slot]);
   for (const slot of SLOT_ORDER) {
     if (picked[slot].length) phases.push({ id: slot, title: SLOTS[slot].title, description: SLOTS[slot].description, items: picked[slot] });
   }
