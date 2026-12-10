@@ -105,16 +105,16 @@ export default function CategoriesPage() {
             {SEQUENCE_GROUPS[g].order.map((id) => {
               const s = SEQUENCES[id];
               return (
-                <div key={id} id={id} className="scroll-mt-28 rounded-lg border border-line p-5 sm:p-6">
+                <div key={id} id={id} className="relative scroll-mt-28 rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60 sm:p-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <h4 className="font-serif text-lg text-forest">{s.label}</h4>
-                    <Link href={`/asanak?sorozat=${id}`} className={`${linkClass} text-sm`}>
+                    <Link href={`/asanak?sorozat=${id}`} className={`${linkClass} text-sm after:absolute after:inset-0 after:rounded-lg`}>
                       Megnyitás a keresőben
                     </Link>
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.description}</p>
                   {s.note && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.note}</p>}
-                  <ol className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
+                  <ol className="relative z-10 mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
                     {s.slugs.map((slug, i) => {
                       const a = getAsana(slug)!;
                       return (

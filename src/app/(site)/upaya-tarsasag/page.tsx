@@ -287,7 +287,7 @@ export default function UpayaTarsasagPage() {
         <SectionTitle eyebrow="Tagság" title="Három tagsági szint, átlátható áron" />
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
           {MEMBERSHIPS.map((m, i) => (
-            <GildedCard key={m.key} ornate={i === 1} className="flex flex-col p-8">
+            <GildedCard key={m.key} ornate={i === 1} className="relative flex flex-col p-8 transition-colors duration-500 hover:border-gold/60">
               <h3 className="font-serif text-2xl text-forest">{m.name}</h3>
               <p className="mt-3 font-serif text-3xl text-ink">
                 {usd(m.monthlyUsd)} <span className="text-base text-ink-soft">/ hó</span>
@@ -306,6 +306,7 @@ export default function UpayaTarsasagPage() {
               <SkoolCta
                 className="mt-8"
                 fullWidth
+                stretched
                 note={false}
                 label="Kipróbálom 7 napig ingyen"
                 ariaLabel={`${m.name} tagság: kipróbálom 7 napig ingyen`}

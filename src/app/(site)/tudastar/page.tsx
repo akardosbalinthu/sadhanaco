@@ -140,10 +140,10 @@ export default async function KnowledgePage() {
         </h2>
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {collections.map((c) => (
-            <article key={c.id} className="flex min-w-0 flex-col rounded-xl border border-line p-5 sm:p-7">
+            <article key={c.id} className="group relative flex min-w-0 flex-col rounded-xl border border-line p-5 transition-colors duration-500 hover:border-gold/60 sm:p-7">
               <c.icon className="h-6 w-6 text-gold-ink" aria-hidden />
               <h3 className="mt-4 font-serif text-2xl leading-snug text-forest">
-                <Link href={c.href} className="transition-colors duration-300 hover:text-gold-ink">
+                <Link href={c.href} className="transition-colors duration-300 after:absolute after:inset-0 after:rounded-xl group-hover:text-gold-ink">
                   {c.title}
                 </Link>
               </h3>
@@ -156,14 +156,14 @@ export default async function KnowledgePage() {
                   <li key={g.id}>
                     <Link
                       href={g.href}
-                      className="inline-block rounded-full border border-line px-3 py-1 text-sm text-ink-soft transition-colors duration-300 hover:border-gold hover:text-forest"
+                      className="relative z-10 inline-block rounded-full border border-line px-3 py-1 text-sm text-ink-soft transition-colors duration-300 hover:border-gold hover:text-forest"
                     >
                       {g.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-6 text-sm">
+              <div className="relative z-10 mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-6 text-sm">
                 <Link href={c.href} className={`${linkClass} inline-flex items-center gap-1.5`}>
                   Böngészés és szűrés <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
