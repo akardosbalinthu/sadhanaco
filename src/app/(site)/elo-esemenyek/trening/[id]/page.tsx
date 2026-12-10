@@ -2,27 +2,37 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarDays, CalendarPlus, Clock, MapPin, Ticket } from "lucide-react";
+import { Building2, CalendarDays, CalendarPlus, Clock, MapPin, ShieldCheck, Ticket } from "lucide-react";
 import { formatEventDate, formatHuf, resolvedSiteUrl } from "@/lib/site";
 import { OpenEveningForm, TrackPaidRegistration } from "../../../nyilt-estek/[id]/registration-form";
 import { CompassDivider, GildedCard } from "@/components/ornaments";
 import { EventDescription } from "@/components/event-description";
 import { jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
 import { googleCalendarUrl, mapsUrl, trainingCalendar } from "@/lib/calendar";
-import { loadTraining, TRAINING_BENEFITS, TRAINING_FLOW, TRAINING_INCLUDES, TRAINING_SCHEDULE, trainingPath } from "@/lib/trainings";
+import {
+  loadTraining,
+  TRAINING_BENEFITS,
+  TRAINING_FLOW,
+  TRAINING_FOR_COMPANIES,
+  TRAINING_GUARANTEE,
+  TRAINING_INCLUDES,
+  TRAINING_SCHEDULE,
+  trainingPath,
+} from "@/lib/trainings";
+import { CompanyInquiryForm } from "../company-inquiry-form";
 
 export const dynamic = "force-dynamic"; // a szabad helyek mindig frissek legyenek
 
-/** A képzés adatai; a cache miatt a metaadat és az oldal egyetlen lekérdezésen osztozik. */
+/** A tréning adatai; a cache miatt a metaadat és az oldal egyetlen lekérdezésen osztozik. */
 const load = cache(loadTraining);
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const t = await load(id);
-  if (!t) return { title: "A képzés nem található · Kardos Bálint", robots: { index: false, follow: true } };
+  if (!t) return { title: "A tréning nem található · Kardos Bálint", robots: { index: false, follow: true } };
   return pageMeta({
-    title: `${t.title}: egynapos élő képzés, ${formatEventDate(t.starts_at)} · Kardos Bálint`,
-    description: `Egynapos élő képzés Budapesten (${t.location ?? "Budapest"}), ${formatEventDate(t.starts_at)}. A légzés, a figyelem és a testérzékelés alapjai egyetlen nap alatt, személyesen, kis csoportban.`,
+    title: `${t.title}: egynapos tréning Budapesten, ${formatEventDate(t.starts_at)} · Kardos Bálint`,
+    description: `Egynapos élő tréning (${t.location ?? "Budapest"}, ${formatEventDate(t.starts_at)}): a légzés, a figyelem és a testérzékelés alapjai kis csoportban, előzetes tapasztalat nélkül. Cégeknek is.`,
     path: trainingPath(id),
   });
 }
@@ -47,14 +57,14 @@ export default async function TrainingPage({
   return (
     <main className="py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(openEveningLd({ ...t, id: t.id }, trainingPath(t.id))) }} />
-      <Link href="/elo-esemenyek#kepzes" className="text-sm text-ink-soft transition-colors duration-300 hover:text-gold-ink">
+      <Link href="/elo-esemenyek#trening" className="text-sm text-ink-soft transition-colors duration-300 hover:text-gold-ink">
         ← Vissza az élő eseményekhez
       </Link>
 
-      <p className="mt-10 text-xs uppercase tracking-[0.18em] text-gold-ink">Egynapos élő képzés · Az Upāya Társaság első szakasza</p>
+      <p className="mt-10 text-xs uppercase tracking-[0.18em] text-gold-ink">Egynapos élő tréning · Budapest</p>
       <h1 className="mt-3 font-serif text-4xl text-forest sm:text-5xl">{t.title}</h1>
       <p className="mt-4 max-w-2xl text-balance font-serif text-xl leading-snug text-ink">
-        Egy nap alatt megtanulod. 8 hét alatt a tiéd lesz.
+        Egy nap, amely után másképp veszed a levegőt. Személyesen, kis csoportban, velem.
       </p>
 
       <dl className="mt-8 grid max-w-3xl gap-4 text-[15px] sm:grid-cols-2">
@@ -93,7 +103,15 @@ export default async function TrainingPage({
         </div>
       </dl>
 
+      <p className="mt-6 flex max-w-3xl gap-3 rounded-xl border border-gold/50 px-5 py-4 text-[15px] leading-relaxed text-ink">
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
+        <span>{TRAINING_GUARANTEE}</span>
+      </p>
+
       <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <a href="#jelentkezes" className={link}>
+          Jelentkezem
+        </a>
         <a href={`${trainingPath(t.id)}/naptar.ics`} className={link}>
           <CalendarPlus className="h-4 w-4" aria-hidden /> Naptárba mentem
         </a>
@@ -105,27 +123,25 @@ export default async function TrainingPage({
             <MapPin className="h-4 w-4" aria-hidden /> Megnyitom a térképen
           </a>
         )}
-        <a href="#jelentkezes" className={link}>
-          Jelentkezem
+        <a href="#cegeknek" className={link}>
+          <Building2 className="h-4 w-4" aria-hidden /> Cégeknek
         </a>
       </p>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1.2fr_1fr]">
         <section aria-labelledby="miert" className="space-y-4 leading-relaxed text-ink-soft">
-          <h2 id="miert" className="font-serif text-3xl text-forest">Egy nap, amely alapot ad</h2>
+          <h2 id="miert" className="font-serif text-3xl text-forest">Miről szól ez a nap?</h2>
           <p>
-            A Jelenlét az Upāya Társaság első szakasza, az alap, amelyre minden további gyakorlás épül: a légzés, a figyelem és a
-            testérzékelés. Ezen a napon a teljes anyagot egyetlen nap alatt, személyesen tanulod meg, egy teremben, kis
-            csoportban, velem.
+            Mindenkiért helytállsz, és közben a tested folyamatos készenlétben van. Ezen a napon megtanulod, hogyan veszed ezt
+            észre, és hogyan hozod vissza magad nyugalomba a légzéssel, a figyelemmel és a testérzékeléssel.
           </p>
           <p>
-            Videóról nehéz megítélni, jól csinálod-e. Itt látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden
-            kérdésedre azonnal választ kapsz. Telefon és teendők nélkül, egy teljes napon át csak erre figyelsz, és ez olyan
-            mélységet ad, amit rövid, napi alkalmakkal nehéz elérni.
+            Ősi jógikus gyakorlatokkal dolgozunk, de mindent az életmódorvoslás szemével magyarázok el: mi történik közben a
+            szívveréseddel, a légzéseddel, az idegrendszereddel, és miért működik. Nem kell hinned semmiben, elég kipróbálnod.
           </p>
           <p>
-            Este úgy mész haza, hogy tudod, mit és hogyan gyakorolj, és érted, miért működik. A következő 8 hétben pedig a
-            tanultakból mindennapi gyakorlás lesz.
+            A nap önmagában is kerek. Este úgy mész haza, hogy van néhány egyszerű eszközöd, amelyet másnap reggeltől használhatsz,
+            és tudod, hogyan kezdj hozzá a rendszeres gyakorláshoz.
           </p>
         </section>
         <section aria-labelledby="mit-kapsz">
@@ -159,7 +175,7 @@ export default async function TrainingPage({
           {TRAINING_SCHEDULE.charAt(0).toUpperCase() + TRAINING_SCHEDULE.slice(1)}. A gyakorlás és a rövid magyarázatok
           váltakoznak, hogy a figyelmed egész nap friss maradjon.
         </p>
-        <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {TRAINING_FLOW.map((s, i) => (
             <li key={s.title} className="border-t border-gold/40 pt-4">
               <span className="text-xs uppercase tracking-[0.16em] text-gold-ink">{i + 1}.</span>
@@ -179,35 +195,39 @@ export default async function TrainingPage({
       <section aria-labelledby="jo-tudni" className="mt-16">
         <h2 id="jo-tudni" className="font-serif text-3xl text-forest">Jó tudni</h2>
         <ul className="mt-4 max-w-2xl space-y-3 text-[15px] leading-relaxed text-ink-soft">
-          <li>Nem kell előzetes tapasztalat. Ha már gyakorolsz, ezen a napon rendbe teheted és elmélyítheted az alapokat.</li>
+          <li>Nem kell előzetes tapasztalat, és semmilyen különleges felszerelés.</li>
           <li>
             A részvételi díjat a jelentkezéskor bankkártyával fizeted (Stripe). Ha mégsem tudsz eljönni, a helyedet átadhatod
-            valaki másnak; ha a képzést én mondom le, a teljes díjat visszakapod.
+            valaki másnak; ha a tréninget én mondom le, a teljes díjat visszakapod.
           </li>
           <li>
-            A képzés után az{" "}
+            Ha eljöttél, és a nap után úgy érzed, nem érte meg, a tréninget követő 7 napon belül írj nekem: kérdés nélkül
+            visszautalom a teljes részvételi díjat.
+          </li>
+          <li>
+            Ha a nap után tovább mennél, az{" "}
             <Link href="/upaya-tarsasag" className="text-forest underline decoration-gold/50 underline-offset-4">
               Upāya Társaságban
             </Link>{" "}
-            folytathatod: a 8+1 hetes integrációs programban, heti élő közös meditációval.
+            hétről hétre, felépített programban és heti élő közös meditációval folytathatod.
           </li>
         </ul>
       </section>
 
       <CompassDivider className="my-14" />
 
-      <GildedCard ornate className="mx-auto max-w-lg scroll-mt-24 p-8">
+      <GildedCard ornate className="mx-auto max-w-lg p-8">
         <div id="jelentkezes" className="scroll-mt-24">
           {fizetes === "sikeres" ? (
             <div role="status" className="space-y-3 leading-relaxed">
-              <TrackPaidRegistration event="kepzes-jelentkezes" />
+              <TrackPaidRegistration event="trening-jelentkezes" />
               <p className="font-serif text-2xl text-forest">Köszönöm, megkaptam a jelentkezésed.</p>
               <p className="text-ink-soft">
                 A fizetés sikeres volt. Néhány percen belül e-mailben is elküldöm a visszaigazolást. Nagyon örülök, hogy jössz!
               </p>
             </div>
           ) : t.seats_left === 0 ? (
-            <p className="text-ink-soft">Erre a képzésre minden hely betelt. Ha szeretnél szólni, hogy legközelebb is érdekel, írj nekem.</p>
+            <p className="text-ink-soft">Erre a tréningre minden hely betelt. Ha szeretnéd, hogy szóljak a következőről, írj nekem.</p>
           ) : t.registration_open && price > 0 ? (
             <>
               <h2 className="mb-5 text-center font-serif text-3xl text-forest">Foglald le a helyed</h2>
@@ -218,15 +238,45 @@ export default async function TrainingPage({
               )}
               <p className="mb-6 text-sm leading-relaxed text-ink-soft">
                 A részvételi díj <span className="text-forest">{formatHuf(price)} / fő</span>, amelyet a jelentkezéskor bankkártyával
-                fizetsz (Stripe). Ha valakivel együtt jönnél, ő is töltse ki az űrlapot.
+                fizetsz (Stripe). Ha valakivel együtt jönnél, ő is töltse ki az űrlapot. Ha a nap után úgy érzed, nem érte meg,
+                visszakapod a teljes díjat.
               </p>
               <OpenEveningForm eventId={t.id} price={price} training />
             </>
           ) : (
-            <p className="text-ink-soft">Erre a képzésre most nem lehet jelentkezni.</p>
+            <p className="text-ink-soft">Erre a tréningre most nem lehet jelentkezni.</p>
           )}
         </div>
       </GildedCard>
+
+      <CompassDivider className="my-14" />
+
+      <section id="cegeknek" aria-labelledby="cegeknek-cim" className="scroll-mt-24">
+        <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Cégeknek</p>
+        <h2 id="cegeknek-cim" className="mt-3 text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">
+          Ugyanez a nap a csapatodnak
+        </h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
+          A „{t.title}” tréninget cégeknek is megtartom. A csapat egy napra kilép a teendők közül, és olyan eszközökkel tér
+          vissza, amelyekkel a nyomás alatt is nyugodtabban, tisztább fejjel dolgozik.
+        </p>
+        <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-3">
+          {TRAINING_FOR_COMPANIES.map((c) => (
+            <div key={c.title}>
+              <h3 className="font-serif text-xl text-forest">{c.title}</h3>
+              <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{c.text}</p>
+            </div>
+          ))}
+        </div>
+        <GildedCard className="mt-10 max-w-2xl p-8">
+          <h3 className="font-serif text-2xl text-forest">Ajánlatkérés</h3>
+          <p className="mb-6 mt-2 text-sm leading-relaxed text-ink-soft">
+            Írd meg, kik vennének részt és mit szeretnétek elérni. Néhány munkanapon belül válaszolok, és a csapatotokra
+            szabott ajánlatot küldök.
+          </p>
+          <CompanyInquiryForm />
+        </GildedCard>
+      </section>
     </main>
   );
 }

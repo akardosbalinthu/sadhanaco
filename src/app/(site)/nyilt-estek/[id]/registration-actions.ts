@@ -50,13 +50,13 @@ const HINTS: Record<string, string> = {
   INVALID_PHONE: MESSAGES.phone,
   COMPANION_REQUIRED: MESSAGES.companion,
   NOTE_REQUIRED: MESSAGES.health,
-  INVALID_SEATS: "A képzésre jelentkezésenként egy helyet foglalhatsz. Ha valakivel együtt jönnél, ő is töltse ki az űrlapot.",
+  INVALID_SEATS: "A tréningre jelentkezésenként egy helyet foglalhatsz. Ha valakivel együtt jönnél, ő is töltse ki az űrlapot.",
   CONSENT_REQUIRED: MESSAGES.privacy,
 };
 
 /**
- * Nyílt Est és egynapos képzés jelentkezése (fizetős): hely tartása az adatbázisban
- * (reserve_open_evening; Nyílt Estre 1 vagy 2 hely, képzésre 1) → a feltételek elfogadásának rögzítése → Stripe Checkout.
+ * Nyílt Est és egynapos tréning jelentkezése (fizetős): hely tartása az adatbázisban
+ * (reserve_open_evening; Nyílt Estre 1 vagy 2 hely, tréningre 1) → a feltételek elfogadásának rögzítése → Stripe Checkout.
  * A sikeres fizetést a Stripe webhook véglegesíti (visszaigazoló levél); a jelentkezők az admin felületen látszanak.
  */
 export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): Promise<OpenEveningState> {
@@ -108,7 +108,7 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
 
   const { data: ev } = await admin.from("events").select("title, kind, price_external_huf").eq("id", d.eventId).single();
   const unit = ev?.price_external_huf ?? 0;
-  // A képzés külön terméken, külön útvonalon és külön webhook-ágon fut (számlatétel: kepzes).
+  // A tréning külön terméken, külön útvonalon és külön webhook-ágon fut (számlatétel: kepzes).
   const training = ev?.kind === "kepzes";
   const productCode = training ? "kepzes" : "nyilt_est_kulsos";
   const metaKind = training ? "training_guest" : "open_evening_guest";
@@ -119,12 +119,12 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
     const h = await headers();
     const { data: settings } = await admin.from("app_settings").select("terms_version").single();
     const { data: product } = await admin.from("price_catalog").select("stripe_product_id, label").eq("code", productCode).maybeSingle();
-    // Ha a terméknek még nincs Stripe-megfelelője (a képzésnél az első fizetéskor), létrehozzuk és elmentjük.
+    // Ha a terméknek még nincs Stripe-megfelelője (a tréningnél az első fizetéskor), létrehozzuk és elmentjük.
     // Az idempotenciakulcs miatt párhuzamos jelentkezésekből sem lesz két termék.
     if (product && !product.stripe_product_id) {
       try {
         const created = await getStripe().products.create(
-          { name: training ? "Upāya egynapos képzés" : product.label, metadata: { code: productCode } },
+          { name: training ? "Egynapos tréning" : product.label, metadata: { code: productCode } },
           { idempotencyKey: `price-catalog-product-${productCode}` },
         );
         await admin.from("price_catalog").update({ stripe_product_id: created.id, updated_at: new Date().toISOString() }).eq("code", productCode);
@@ -145,7 +145,7 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
             unit_amount: unit * 100,
             ...(product?.stripe_product_id
               ? { product: product.stripe_product_id }
-              : { product_data: { name: training ? `${ev?.title ?? "Egynapos képzés"} (egynapos képzés)` : `Nyílt Meditációs Est: ${ev?.title ?? ""}` } }),
+              : { product_data: { name: training ? `${ev?.title ?? "Egynapos tréning"} (egynapos tréning)` : `Nyílt Meditációs Est: ${ev?.title ?? ""}` } }),
           },
         },
       ],

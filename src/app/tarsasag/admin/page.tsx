@@ -15,7 +15,7 @@ const NOTE_LABEL: Record<string, string> = {
   application: "Jelentkezés (megszűnt program)",
   consultation_booked: "Konzultáció lefoglalva (megszűnt program)",
   weekly_report: "Heti beszámoló (megszűnt program)",
-  business_inquiry: "Céges ajánlatkérés (megszűnt)",
+  business_inquiry: "Céges ajánlatkérés a tréningre",
 };
 
 export default async function AdminHome({ searchParams }: { searchParams: SP }) {
@@ -59,7 +59,7 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
 
       <section className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         <GildedCard>
-          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Következő képzés</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Következő tréning</p>
           {nextTraining ? (
             <>
               <p className="mt-3 font-serif text-2xl text-forest">{nextTraining.title}</p>
@@ -73,9 +73,9 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
             </>
           ) : (
             <>
-              <p className="mt-3 text-sm text-ink-soft">Nincs kiírt képzés.</p>
+              <p className="mt-3 text-sm text-ink-soft">Nincs kiírt tréning.</p>
               <Link href={tp("/admin/esemenyek")} className={cardLink}>
-                Új képzés
+                Új tréning
               </Link>
             </>
           )}

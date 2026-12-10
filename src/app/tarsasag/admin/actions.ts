@@ -28,7 +28,7 @@ function done(path: string, error: { message: string } | null, ok: string): neve
   back(path, error ? { hiba: error.message } : { ok });
 }
 
-/** A nyilvános oldalak (Élő események, Nyílt Est és képzés oldalai, főoldal) frissítése esemény-módosítás után. */
+/** A nyilvános oldalak (Élő események, Nyílt Est és tréning oldalai, főoldal) frissítése esemény-módosítás után. */
 function refreshPublic() {
   revalidatePath("/elo-esemenyek", "layout");
   revalidatePath("/nyilt-estek", "layout");
@@ -36,7 +36,7 @@ function refreshPublic() {
 }
 
 const eventKind = z.enum(["nyilt_est", "kepzes"]);
-const kindName = (k: string) => (k === "kepzes" ? "A képzés" : "A Nyílt Est");
+const kindName = (k: string) => (k === "kepzes" ? "A tréning" : "A Nyílt Est");
 
 // ---------------------------------------------------------------------------
 // Áttekintés
@@ -64,7 +64,7 @@ export async function setRole(formData: FormData) {
 }
 
 // ---------------------------------------------------------------------------
-// Élő események: Nyílt Estek és egynapos képzések (2026. december 10.)
+// Élő események: Nyílt Estek és egynapos tréningek (2026. december 10.)
 // ---------------------------------------------------------------------------
 
 export async function createEvent(formData: FormData) {
@@ -74,7 +74,7 @@ export async function createEvent(formData: FormData) {
   if (!startsAt || !title) back("/esemenyek", { hiba: "A cím és a kezdés időpontja kötelező." });
 
   const kind = eventKind.catch("nyilt_est").parse(formData.get("kind"));
-  // Adomány alapú: a részvétel díjmentes, a helyszínen belátás szerint támogatható (online fizetés nincs; képzésnél nincs ilyen).
+  // Adomány alapú: a részvétel díjmentes, a helyszínen belátás szerint támogatható (online fizetés nincs; tréningnél nincs ilyen).
   const donation = kind === "nyilt_est" && bool(formData, "donation_based");
   const priceInput = intOrNull(formData, "price_huf");
   const price = donation ? 0 : (priceInput ?? (kind === "kepzes" ? TRAINING_PRICE_HUF : OPEN_EVENING_PRICE_HUF));
@@ -110,8 +110,8 @@ export async function createEvent(formData: FormData) {
     ok:
       kind === "kepzes"
         ? row.is_published
-          ? "A képzés létrejött, és kikerült az Élő események oldalra."
-          : "A képzés létrejött piszkozatként."
+          ? "A tréning létrejött, és kikerült az Élő események oldalra."
+          : "A tréning létrejött piszkozatként."
         : row.is_published
           ? "A Nyílt Est létrejött és kikerült az oldalra; az értesítési listán szereplők levelet kapnak."
           : "A Nyílt Est létrejött piszkozatként.",
@@ -212,4 +212,14 @@ export async function updateEvent(formData: FormData) {
   const { error } = await supabase.from("events").update(patch).eq("id", id);
   refreshPublic();
   done(path, error, "Az adatok elmentve.");
+}
+
+/** Céges ajánlatkérés állapotának és jegyzetének módosítása (a „Bevezetés a Jelenlétbe” tréningre). */
+export async function setInquiryStatus(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = uuid.parse(formData.get("id"));
+  const status = z.enum(["uj", "folyamatban", "ajanlat_kiment", "megnyert", "nem_lett"]).parse(formData.get("status"));
+  const note = optStr(formData, "admin_note");
+  const { error } = await supabase.from("business_inquiries").update({ status, admin_note: note }).eq("id", id);
+  done("/esemenyek#ajanlatkeresek", error, "Az ajánlatkérés elmentve.");
 }

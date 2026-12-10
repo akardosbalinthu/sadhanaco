@@ -13,8 +13,8 @@ const label = "mb-1.5 block text-sm text-ink";
 const hint = "mt-1 block text-xs text-ink-soft";
 
 /**
- * A Nyílt Est és az egynapos képzés jelentkezési űrlapja; a jelentkezés az adatbázisba kerül, és az admin felületen látszik.
- * Elküldés után a Stripe fizetési oldalára visz. A képzésre jelentkezésenként egy hely foglalható (`training`).
+ * A Nyílt Est és az egynapos tréning jelentkezési űrlapja; a jelentkezés az adatbázisba kerül, és az admin felületen látszik.
+ * Elküldés után a Stripe fizetési oldalára visz. A tréningre jelentkezésenként egy hely foglalható (`training`).
  */
 export function OpenEveningForm({ eventId, price, training = false }: { eventId: string; price: number; training?: boolean }) {
   const [state, action, pending] = useActionState(submitOpenEvening, { status: "idle" } as OpenEveningState);
@@ -125,8 +125,9 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
             ÁSZF-et
           </a>
           , és tudomásul veszem, hogy a jegy meghatározott időpontra szóló {training ? "" : "szabadidős "}szolgáltatás, ezért elállási jog nem
-          illet meg, és a részvételi díjat nem lehet visszakérni. A jegyem átadhatom valaki másnak. Ha {training ? "a képzést" : "az estet"}{" "}
+          illet meg, és a részvételi díjat nem lehet visszakérni. A jegyem átadhatom valaki másnak. Ha {training ? "a tréninget" : "az estet"}{" "}
           a szervező mondja le, a teljes díjat visszakapom.
+          {training && " Ha a tréning után elégedetlen vagyok, a tréninget követő 7 napon belül visszakérhetem a teljes díjat."}
         </span>
       </label>
 

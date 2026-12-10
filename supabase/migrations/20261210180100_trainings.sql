@@ -1,7 +1,8 @@
 -- =============================================================================
 -- Egynapos képzések online jelentkezéssel és Stripe-fizetéssel (2026. december 10., Bálint döntése)
---   * Az első: Upāya Jelenlét modul, 2027. január 30., szombat, 9:00–18:00, Udgama ECO Központ, Budapest,
---     39 960 Ft / fő. Az esemény a meglévő events táblába kerül, kind = 'kepzes'.
+--   * Az első: Bevezetés a Jelenlétbe, 2027. január 30., szombat, 9:00–17:00, Udgama ECO Központ, Budapest,
+--     29 960 Ft / fő, 15 fő. Önálló bevezető nap, nem a Skool Jelenlét-tananyaga.
+--     Az esemény a meglévő events táblába kerül, kind = 'kepzes'.
 --   * A foglalás ugyanaz, mint a Nyílt Estnél (reserve_open_evening, hely tartása a fizetésig,
 --     confirm_registration_payment a webhookban), de jelentkezésenként csak egy hely.
 --   * A Nyílt Estek nyilvános listája csak a Nyílt Esteket adja (public_open_evenings),
@@ -11,7 +12,7 @@
 -- =============================================================================
 
 insert into public.price_catalog (code, label, amount_huf, is_active)
-values ('kepzes', 'Egynapos képzés részvételi díja', 39960, true)
+values ('kepzes', 'Egynapos tréning részvételi díja', 29960, true)
 on conflict (code) do update set label = excluded.label, amount_huf = excluded.amount_huf, updated_at = now();
 
 create or replace function public.reserve_open_evening(
@@ -69,7 +70,7 @@ begin
   end if;
   -- Az egynapos képzésre jelentkezésenként egy hely foglalható.
   if v_event.kind = 'kepzes' and p_seats <> 1 then
-    raise exception 'A képzésre jelentkezésenként egy hely foglalható.' using errcode = 'P0001', hint = 'INVALID_SEATS';
+    raise exception 'A tréningre jelentkezésenként egy hely foglalható.' using errcode = 'P0001', hint = 'INVALID_SEATS';
   end if;
   if v_event.members_only or v_event.price_external_huf is null or v_event.price_external_huf <= 0 then
     raise exception 'Erre az alkalomra online nem lehet jelentkezni.' using errcode = 'P0001', hint = 'NOT_PUBLIC_EVENT';
@@ -215,12 +216,12 @@ insert into public.events (
   allowed_tiers, requires_retreat_unlock, registration_opens_at, registration_closes_at,
   price_tarsasagi_huf, price_belso_kor_huf, price_external_huf, donation_based, is_published
 )
-select 'kepzes', 'Upāya Jelenlét modul',
+select 'kepzes', 'Bevezetés a Jelenlétbe',
        'Mit hozz magaddal?' || chr(10) || 'Kényelmes ruhát, amelyben nyugodtan tudsz ülni és szabadon lélegezni, jegyzetfüzetet, tollat és vizet.',
        'Udgama ECO Központ, Budapest', false,
-       '2027-01-30 09:00:00+01', '2027-01-30 18:00:00+01', 15, false,
+       '2027-01-30 09:00:00+01', '2027-01-30 17:00:00+01', 15, false,
        array['tarsasagi', 'belso_kor']::public.membership_tier[], false, now(), '2027-01-29 12:00:00+01',
-       39960, 39960, 39960, false, true
+       29960, 29960, 29960, false, true
  where not exists (select 1 from public.events where kind = 'kepzes' and starts_at::date = date '2027-01-30');
 
 update public.app_settings set terms_version = '2026-12-10', updated_at = now() where id;

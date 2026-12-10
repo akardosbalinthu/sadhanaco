@@ -14,7 +14,7 @@ export const metadata = pageMeta({
  * Jogásszal átnézendő. A szolgáltató adatai: LEGAL (src/lib/site.ts); a tagsági szintek és árak: src/lib/community.ts.
  * 2026-11-29: a Skool-közösségre átírt változat; 2026-12-01: a név Upāya Társaság (korábban Sādhana Társaság);
  * 2026-12-04: Standard / Premium / VIP szintek, éves díj, a fizetős szakaszfeloldás megszűnése.
- * 2026-12-10: egynapos képzések (Upāya Jelenlét modul), online jelentkezés és fizetés.
+ * 2026-12-10: egynapos tréningek (Bevezetés a Jelenlétbe), online jelentkezés és fizetés.
  */
 const [standard, premium, vip] = MEMBERSHIPS;
 
@@ -321,12 +321,12 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    title: "Egynapos képzések",
+    title: "Egynapos tréningek",
     body: (
       <ul id="kepzes" className="scroll-mt-24">
         <li>
-          Az egynapos élő képzésekre (az első: Upāya Jelenlét modul) bárki jelentkezhet, aki magánszemélyként vásárol. A
-          részvételi díjat a képzés oldala tünteti fel (az Upāya Jelenlét modulé 39 960 Ft / fő), és a jelentkezéskor
+          Az egynapos élő tréningekre (az első: Bevezetés a Jelenlétbe) bárki jelentkezhet, aki magánszemélyként vásárol. A
+          részvételi díjat a tréning oldala tünteti fel (a Bevezetés a Jelenlétbe tréningé 29 960 Ft / fő), és a jelentkezéskor
           bankkártyával kell megfizetni a Stripe fizetési oldalán. A díj szolgáltatási díj; a szolgáltató alanyi adómentes
           (AAM), a díjról számlát állít ki.
         </li>
@@ -335,17 +335,27 @@ const sections: LegalSection[] = [
           véglegessé; a szolgáltató ezt e-mailben visszaigazolja. Ha a fizetés nem fejeződik be, a hely nem foglalható le.
         </li>
         <li>
-          A képzés meghatározott időpontra szóló szolgáltatás, ezért elállási jog nem illeti meg a vásárlót, és a részvételi
-          díj lemondás vagy távolmaradás esetén sem jár vissza. A hely átadható: ha a résztvevő mégsem tud eljönni, e-mailben
+          A tréning meghatározott időpontra szóló szolgáltatás, ezért elállási jog nem illeti meg a vásárlót, és a részvételi
+          díj lemondás vagy távolmaradás esetén sem jár vissza (az alábbi elégedettségi garancia kivételével). A hely átadható: ha a résztvevő mégsem tud eljönni, e-mailben
           megírhatja a szolgáltatónak az új résztvevő nevét és e-mail-címét, aki így a helyére léphet.
         </li>
         <li>
-          Ha a képzést a szolgáltató mondja le, erről e-mailben értesíti a jelentkezőket, és a teljes részvételi díjat az
-          eredeti fizetési módra visszatéríti. Ha a szolgáltató a képzést másik időpontra helyezi át, a jelentkező
+          Ha a tréninget a szolgáltató mondja le, erről e-mailben értesíti a jelentkezőket, és a teljes részvételi díjat az
+          eredeti fizetési módra visszatéríti. Ha a szolgáltató a tréninget másik időpontra helyezi át, a jelentkező
           választhat: részt vesz az új időponton, vagy a teljes díjat visszakéri.
         </li>
         <li>
-          A képzés díja az Upāya Társaság tagságát nem tartalmazza; a tagság díját és feltételeit a Skool kezeli.
+          Elégedettségi garancia: ha a résztvevő a tréningen részt vett, és nem elégedett vele, a tréning napját követő 7
+          napon belül e-mailben kérheti a részvételi díj visszafizetését. A szolgáltató ezt indoklás nélkül teljesíti: a
+          teljes díjat a kérés beérkezésétől számított 14 napon belül az eredeti fizetési módra visszatéríti. A garancia a
+          ténylegesen részt vett résztvevőt illeti meg, jelentkezésenként egyszer.
+        </li>
+        <li>
+          A tréning díja az Upāya Társaság tagságát nem tartalmazza; a tagság díját és feltételeit a Skool kezeli.
+        </li>
+        <li>
+          A tréning cégeknek szóló, egyedi megtartására ezek a feltételek nem vonatkoznak: annak feltételeit a felek külön
+          írásos megállapodásban rögzítik.
         </li>
       </ul>
     ),

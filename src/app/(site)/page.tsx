@@ -223,7 +223,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Személyesen: élő események (egynapos képzés, Nyílt Est) */}
+      {/* Személyesen: élő események (egynapos tréning, Nyílt Est) */}
       <section aria-labelledby="nyilt-est-cim" className="mt-16">
         <Link
           href="/elo-esemenyek"
@@ -235,7 +235,7 @@ export default async function HomePage() {
             <span id="nyilt-est-cim" className="mt-1 block font-serif text-2xl text-forest">Élő események</span>
             {nextTraining && (
               <span className="mt-1 block leading-relaxed text-ink-soft">
-                {nextTraining.title}: egynapos élő képzés, {formatEventDate(nextTraining.starts_at)}, {nextTraining.location}.
+                {nextTraining.title}: egynapos tréning, {formatEventDate(nextTraining.starts_at)}, {nextTraining.location}.
               </span>
             )}
             <span className="mt-1 block leading-relaxed text-ink-soft">

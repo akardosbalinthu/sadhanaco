@@ -4,12 +4,21 @@ import { resolvedSiteUrl, tp } from "@/lib/site";
 import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
 import { TRAINING_PRICE_HUF, trainingPath } from "@/lib/training-path";
 import { GildedCard } from "@/components/ornaments";
-import { cancelEvent, createEvent, publishEvent, setDonationBased, unpublishEvent, updateEvent } from "../actions";
+import { cancelEvent, createEvent, publishEvent, setDonationBased, setInquiryStatus, unpublishEvent, updateEvent } from "../actions";
 import { Empty, Flash, H2, label, one, smallButton, smallInput, smallPrimary, type SP } from "../ui";
 import { SubmitButton } from "../submit-button";
 
 const REG_STATUS = { pending_payment: "fizetésre vár", confirmed: "fizetve", cancelled: "lemondva" } as const;
-const KIND_LABEL: Record<string, string> = { nyilt_est: "Nyílt Meditációs Est", kepzes: "Egynapos képzés" };
+const INQUIRY_STATUS = { uj: "új", folyamatban: "folyamatban", ajanlat_kiment: "ajánlat kiment", megnyert: "megnyert", nem_lett: "nem lett" } as const;
+const LOCATION_LABEL: Record<string, string> = { nalunk: "náluk", kulso: "külső helyszín", online: "online" };
+const TIMING_LABEL: Record<string, string> = {
+  "1_honapon_belul": "1 hónapon belül",
+  "1_3_honap": "1-3 hónap",
+  "3_6_honap": "3-6 hónap",
+  kesobb: "később",
+  nem_tudom: "még nem tudja",
+};
+const KIND_LABEL: Record<string, string> = { nyilt_est: "Nyílt Meditációs Est", kepzes: "Egynapos tréning" };
 
 export default async function AdminEvents({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
@@ -17,6 +26,13 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
   const eventId = one(sp.esemeny);
   const since = new Date(Date.now() - 45 * 86400000).toISOString();
 
+  const { data: inquiries } = await supabase
+    .from("business_inquiries")
+    .select("*")
+    .contains("formats", ["treningnap"])
+    .gte("created_at", "2026-12-10")
+    .order("created_at", { ascending: false })
+    .limit(50);
   const [{ data: events }, selected, regs] = await Promise.all([
     supabase.from("events").select("*").in("kind", ["nyilt_est", "kepzes"]).gte("starts_at", since).order("starts_at"),
     eventId ? supabase.from("events").select("*").eq("id", eventId).maybeSingle() : Promise.resolve({ data: null }),
@@ -187,9 +203,9 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
               <form action={cancelEvent} className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6 text-sm text-ink-soft">
                 <input type="hidden" name="id" value={e.id} />
                 <label className="flex items-center gap-2">
-                  <input type="checkbox" name="confirm" className="accent-[var(--color-gold)]" /> Biztosan lemondom {isTraining ? "ezt a képzést" : "ezt az estet"}
+                  <input type="checkbox" name="confirm" className="accent-[var(--color-gold)]" /> Biztosan lemondom {isTraining ? "ezt a tréninget" : "ezt az estet"}
                 </label>
-                <button className={smallButton}>{isTraining ? "Képzés lemondása" : "Est lemondása"}</button>
+                <button className={smallButton}>{isTraining ? "Tréning lemondása" : "Est lemondása"}</button>
               </form>
             )}
           </GildedCard>
@@ -198,7 +214,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
 
       <section>
         <H2>Élő események</H2>
-        <p className="mt-2 text-sm text-ink-soft">A közelgő és az elmúlt 45 nap Nyílt Estjei és egynapos képzései.</p>
+        <p className="mt-2 text-sm text-ink-soft">A közelgő és az elmúlt 45 nap Nyílt Estjei és egynapos tréningjei.</p>
         {(events ?? []).length === 0 ? (
           <Empty>Nincs kiírt esemény.</Empty>
         ) : (
@@ -206,7 +222,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
             {events!.map((ev) => (
               <li key={ev.id} className="flex flex-wrap gap-x-3 border-b border-line/60 pb-2">
                 <span className="w-44 text-ink-soft">{fmtDateTime(ev.starts_at)}</span>
-                <span className="w-32 text-xs uppercase tracking-[0.12em] text-gold-ink">{ev.kind === "kepzes" ? "képzés" : "Nyílt Est"}</span>
+                <span className="w-32 text-xs uppercase tracking-[0.12em] text-gold-ink">{ev.kind === "kepzes" ? "tréning" : "Nyílt Est"}</span>
                 <Link href={tp(`/admin/esemenyek?esemeny=${ev.id}`)} className="text-forest hover:text-gold-ink">
                   {ev.title}
                 </Link>
@@ -222,12 +238,58 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
         )}
       </section>
 
+      <section id="ajanlatkeresek" className="scroll-mt-24">
+        <H2>Céges ajánlatkérések</H2>
+        <p className="mt-2 text-sm text-ink-soft">A „Bevezetés a Jelenlétbe” tréning oldaláról érkezett kérések. Egy év után automatikusan törlődnek.</p>
+        {(inquiries ?? []).length === 0 ? (
+          <Empty>Még nincs ajánlatkérés.</Empty>
+        ) : (
+          <ul className="mt-6 space-y-4 text-sm">
+            {inquiries!.map((q) => (
+              <li key={q.id} className="border-b border-line/60 pb-4">
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                  <span className="font-serif text-lg text-forest">{q.company_name}</span>
+                  <span className="text-ink-soft">
+                    {q.hq_city} · kb. {q.company_size} fő{q.participants ? ` · résztvevők: kb. ${q.participants}` : ""}
+                  </span>
+                  <span className="ml-auto text-xs text-ink-soft">{fmtDateTime(q.created_at)}</span>
+                </div>
+                <p className="mt-1 text-ink-soft">
+                  {q.contact_name}
+                  {q.contact_role ? ` (${q.contact_role})` : ""} ·{" "}
+                  <a href={`mailto:${q.email}`} className="text-forest hover:text-gold-ink">
+                    {q.email}
+                  </a>
+                  {q.phone ? ` · ${q.phone}` : ""}
+                </p>
+                <p className="mt-1 text-ink-soft">
+                  Helyszín: {q.locations.map((l) => LOCATION_LABEL[l] ?? l).join(", ")} · időzítés: {TIMING_LABEL[q.timing] ?? q.timing}
+                </p>
+                <p className="mt-2 whitespace-pre-line text-ink">{q.goal}</p>
+                <form action={setInquiryStatus} className="mt-3 flex flex-wrap items-center gap-2">
+                  <input type="hidden" name="id" value={q.id} />
+                  <select name="status" defaultValue={q.status} className={smallInput}>
+                    {Object.entries(INQUIRY_STATUS).map(([v, t]) => (
+                      <option key={v} value={v}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                  <input name="admin_note" defaultValue={q.admin_note ?? ""} placeholder="Jegyzet" maxLength={4000} className={`${smallInput} min-w-0 flex-1`} />
+                  <button className={smallButton}>Mentés</button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
       <section>
-        <H2>Új egynapos képzés</H2>
+        <H2>Új egynapos tréning</H2>
         <p className="mt-2 max-w-2xl text-sm text-ink-soft">
           Az üresen hagyott díj {huf(TRAINING_PRICE_HUF)} / fő, a jelentkezéskor Stripe-on fizetve; jelentkezésenként egy hely. Az
-          időpontok Budapest-idő szerint értendők. A képzés oldala a nap ritmusát (9:00 és 18:00 között, ebédszünettel és öt rövid
-          szünettel) és a Jelenlét szakasz leírását mutatja.
+          időpontok Budapest-idő szerint értendők. A tréning oldala a nap ritmusát (9:00 és 17:00 között, ebédszünettel és rövid
+          szünetekkel) és a „Bevezetés a Jelenlétbe” leírását mutatja. Elégedettségi garancia: a tréning után 7 napig bárki visszakérheti a díjat; a visszatérítést a Stripe-ban indítsd, és a számlatételt kezeld ennek megfelelően.
         </p>
         <NewEventForm kind="kepzes" />
       </section>
@@ -253,7 +315,7 @@ function NewEventForm({ kind }: { kind: "nyilt_est" | "kepzes" }) {
         <input type="hidden" name="kind" value={kind} />
         <label className="sm:col-span-6">
           <span className={label}>Cím</span>
-          <input name="title" required maxLength={200} defaultValue={training ? "Upāya Jelenlét modul" : "Nyílt Meditációs Est"} className={`${smallInput} mt-1 w-full`} />
+          <input name="title" required maxLength={200} defaultValue={training ? "Bevezetés a Jelenlétbe" : "Nyílt Meditációs Est"} className={`${smallInput} mt-1 w-full`} />
         </label>
         <label className="sm:col-span-6">
           <span className={label}>Leírás</span>
@@ -307,7 +369,7 @@ function NewEventForm({ kind }: { kind: "nyilt_est" | "kepzes" }) {
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="is_published" className="accent-[var(--color-gold)]" /> Azonnal közzéteszem
           </label>
-          <SubmitButton className={smallPrimary}>{training ? "Képzés létrehozása" : "Nyílt Est létrehozása"}</SubmitButton>
+          <SubmitButton className={smallPrimary}>{training ? "Tréning létrehozása" : "Nyílt Est létrehozása"}</SubmitButton>
         </div>
       </form>
     </GildedCard>

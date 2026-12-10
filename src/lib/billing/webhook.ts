@@ -209,7 +209,7 @@ async function onCheckoutCompleted(s: Stripe.Checkout.Session, d: WebhookDeps) {
     return;
   }
 
-  // Nyílt Est és egynapos képzés (2026. december 10.): ugyanaz a foglalás, külön számlatétel-kód.
+  // Nyílt Est és egynapos tréning (2026. december 10.): ugyanaz a foglalás, külön számlatétel-kód.
   if (kind === "open_evening_guest" || kind === "training_guest") {
     if (s.payment_status !== "paid" || !s.metadata?.registration_id) return;
     const regId = s.metadata.registration_id;

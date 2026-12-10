@@ -78,18 +78,18 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <Row what="Az Upāya Társaság díjfizetése és számlázása" why="a díjak beszedése és a bizonylatok kiállítása" basis="ezt a Skool végzi, a saját adatvédelmi tájékoztatója szerint" until="a Skool szabályai szerint" />
-        <Row what="A Nyílt Estek és az egynapos képzések részvételi díjainak és a korábbi szolgáltatásoknak (egyéni program) a számlázási adatai: név, cím, e-mail-cím, összeg, a tétel megnevezése" why="a kiállított számlák megőrzése" basis="jogi kötelezettség (a számvitelről szóló 2000. évi C. törvény 169. §)" until="8 év" />
+        <Row what="A Nyílt Estek és az egynapos tréningek részvételi díjainak és a korábbi szolgáltatásoknak (egyéni program) a számlázási adatai: név, cím, e-mail-cím, összeg, a tétel megnevezése" why="a kiállított számlák megőrzése" basis="jogi kötelezettség (a számvitelről szóló 2000. évi C. törvény 169. §)" until="8 év" />
       </ul>
     ),
   },
   {
-    title: "Nyílt Meditációs Estek és egynapos képzések",
+    title: "Nyílt Meditációs Estek és egynapos tréningek",
     body: (
       <>
         <p id="nyilt-est" className="scroll-mt-24">
           <span id="kepzes" className="scroll-mt-24" />
-          A Nyílt Estekre és az egynapos képzésekre a weboldal űrlapján lehet jelentkezni (az alábbiak mindkettőre
-          vonatkoznak; a képzésre egy jelentkezéssel egy hely foglalható), a részvételi díjat a Stripe fizetési oldalán fizeted meg.
+          A Nyílt Estekre és az egynapos tréningekre a weboldal űrlapján lehet jelentkezni (az alábbiak mindkettőre
+          vonatkoznak; a tréningre egy jelentkezéssel egy hely foglalható), a részvételi díjat a Stripe fizetési oldalán fizeted meg.
           A jelentkezésed adatait a weboldal saját adatbázisa tárolja (a fizetésig így tudjuk megtartani a helyedet), és
           csak a szervező látja őket a weboldal védett admin felületén; külső űrlapba vagy táblázatba nem kerülnek. A
           bankkártyád adatait csak a Stripe kezeli, mi nem látjuk.
@@ -100,6 +100,13 @@ const sections: LegalSection[] = [
           <Row what="Telefonszám (nem kötelező)" why="gyors kapcsolatfelvétel, ha az utolsó pillanatban változás történik" basis="szerződés teljesítése" until="az esemény után 30 napon belül töröljük" />
           <Row what="Az egészségi állapotodra vonatkozó válaszod (meglévő egészségügyi állapot, krónikus betegség, friss sérülés)" why="hogy a gyakorlást biztonságosan, rád figyelve vezethessük" basis="kifejezett hozzájárulásod (GDPR 9. cikk (2) a)), amelyet a jelentkezéskor adsz meg, és bármikor visszavonhatsz egy e-maillel" until="az esemény után 30 napon belül töröljük; csak a szervező látja" />
           <Row what="Értesítéskérés az új Nyílt Estekről: keresztnév, e-mail-cím, a feliratkozás időpontja, és hogy mikor küldtünk értesítést" why="értesítő levél küldése, amikor új Nyílt Estet hirdetek meg" basis="hozzájárulásod (GDPR 6. cikk (1) a)), amelyet bármikor visszavonhatsz a levelekben lévő leiratkozó linkkel" until="leiratkozásig (az adat ezután 30 napon belül törlődik), legfeljebb a feliratkozástól számított 2 évig" />
+        </ul>
+        <p id="ceges-ajanlat" className="scroll-mt-24">
+          Céges ajánlatkérés a tréningre: ha a tréning oldalán ajánlatot kérsz a cégednek, az alábbi adatokat a weboldal saját
+          adatbázisában tároljuk, és csak a szervező látja őket a védett admin felületen.
+        </p>
+        <ul>
+          <Row what="A cég neve, városa és mérete, a várható létszám, a kapcsolattartó neve, beosztása, e-mail-címe és telefonszáma, a kért helyszín és időzítés, valamint a cél leírása" why="az ajánlat elkészítése és a tréning egyeztetése" basis="a szerződés megkötését megelőző lépések (GDPR 6. cikk (1) b)), illetve a cég jogos érdeke" until="az ajánlatkéréstől számított 1 év, utána automatikusan töröljük" />
         </ul>
       </>
     ),
