@@ -79,6 +79,34 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"intro_sends": {
+                  Row: {
+                    "bounced_at": string | null,"click_count": number,"clicked_at": string | null,"complained_at": string | null,"delivered_at": string | null,"id": number,"open_count": number,"opened_at": string | null,"resend_id": string | null,"sent_at": string,"skool_clicked_at": string | null,"step": number,"subscriber_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bounced_at"?: string | null,"click_count"?: number,"clicked_at"?: string | null,"complained_at"?: string | null,"delivered_at"?: string | null,"id"?: number,"open_count"?: number,"opened_at"?: string | null,"resend_id"?: string | null,"sent_at"?: string,"skool_clicked_at"?: string | null,"step": number,"subscriber_id"?: string | null
+                  }
+                  Update: {
+                    "bounced_at"?: string | null,"click_count"?: number,"clicked_at"?: string | null,"complained_at"?: string | null,"delivered_at"?: string | null,"id"?: number,"open_count"?: number,"opened_at"?: string | null,"resend_id"?: string | null,"sent_at"?: string,"skool_clicked_at"?: string | null,"step"?: number,"subscriber_id"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"intro_subscribers": {
+                  Row: {
+                    "confirm_sent_at": string | null,"confirm_token": string,"confirmed_at": string | null,"created_at": string,"email": string,"first_name": string,"id": string,"last_sent_at": string | null,"next_send_at": string | null,"next_step": number | null,"privacy_consent_at": string,"source": string | null,"unsubscribe_token": string,"unsubscribed_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                  }
+                  Update: {
+                    "confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"business_inquiries": {
                   Row: {
                     "admin_note": string | null,"budget": string | null,"company_name": string,"company_size": number,"contact_name": string,"contact_role": string | null,"created_at": string,"email": string,"formats": (string)[],"goal": string,"hq_city": string,"id": string,"locations": (string)[],"participants": number | null,"phone": string | null,"privacy_consent_at": string,"status": Database["public"]['Enums']["business_inquiry_status"],"timing": string
@@ -1960,6 +1988,9 @@ isOneToOne: false
                            },
 "claim_intro_due":
 { Args: { "p_horizon": string,"p_limit": number }; Returns: { "email": string,"first_name": string,"id": string,"step": number,"unsubscribe_token": string }[]
+                           },
+"record_intro_email_event":
+{ Args: { "p_at": string,"p_link": string,"p_resend_id": string,"p_type": string }; Returns: undefined
                            },
 "intro_retry":
 { Args: { "p_id": string,"p_step": number }; Returns: undefined

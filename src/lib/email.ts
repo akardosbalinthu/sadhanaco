@@ -40,21 +40,29 @@ export type BulkMessage = { to: string; subject: string; html: string; text: str
 /** Tömeges küldés 100-as csomagokban (Resend batch). Visszaadja, hány levél ment ki. */
 export async function sendBulk(messages: BulkMessage[]) {
   const key = process.env.RESEND_API_KEY;
-  if (!key || messages.length === 0) return { sent: 0, failed: messages.length };
+  if (!key || messages.length === 0) return { sent: 0, failed: messages.length, ids: messages.map(() => null) };
   const resend = new Resend(key);
   let sent = 0;
   let failed = 0;
+  /** A Resend levélazonosítói a küldés sorrendjében (null, ha az adott csomag nem ment ki); a statisztikához. */
+  const ids: (string | null)[] = [];
   for (let i = 0; i < messages.length; i += 100) {
     const chunk = messages.slice(i, i + 100);
     try {
-      const { error } = await resend.batch.send(chunk.map((m) => ({ from: FROM, replyTo: REPLY_TO, ...m })));
-      if (error) failed += chunk.length;
-      else sent += chunk.length;
+      const { data, error } = await resend.batch.send(chunk.map((m) => ({ from: FROM, replyTo: REPLY_TO, ...m })));
+      if (error) {
+        failed += chunk.length;
+        ids.push(...chunk.map(() => null));
+      } else {
+        sent += chunk.length;
+        ids.push(...chunk.map((_, n) => data?.data?.[n]?.id ?? null));
+      }
     } catch {
       failed += chunk.length;
+      ids.push(...chunk.map(() => null));
     }
   }
-  return { sent, failed };
+  return { sent, failed, ids };
 }
 
 /** Egyszerű, nyugodt hangú tranzakciós levél. Hiba esetén nem dob: a fizetés feldolgozását nem akaszthatja meg. */

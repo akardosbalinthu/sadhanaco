@@ -33,6 +33,11 @@ export async function sendIntroLetters(items: IntroDue[]) {
       await Promise.all(chunk.map((it) => admin.rpc("intro_retry", { p_id: it.id, p_step: it.step })));
     } else {
       sent += chunk.length;
+      // Kiküldési napló a statisztikához (megnyitás, kattintás a Resend webhookjából); hiba esetén a küldés így is rendben van.
+      const { error } = await admin
+        .from("intro_sends")
+        .insert(chunk.map((it, n) => ({ subscriber_id: it.id, step: it.step, resend_id: r.ids[n] ?? null })));
+      if (error) console.error("Bevezető kiküldési napló hiba", error.message);
     }
   }
   return { sent, failed };
