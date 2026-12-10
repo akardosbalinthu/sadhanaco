@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
-import { CompassDivider } from "@/components/ornaments";
+import { ArrowRight, CalendarDays, Check, Clock, MapPin, ShieldCheck, Star } from "lucide-react";
+import { buttonPrimary, CompassDivider, GildedCard } from "@/components/ornaments";
 import { Portrait } from "@/components/portrait";
 import { StartGuide } from "@/components/start-guide";
 import { SkoolCta } from "@/components/skool-cta";
@@ -8,8 +8,8 @@ import { MEMBERSHIPS } from "@/lib/community";
 import { pageMeta } from "@/lib/seo";
 import { BlogPostCard } from "@/components/blog";
 import { BLOG_LIST_COLUMNS } from "@/lib/blog";
-import { loadTrainings } from "@/lib/trainings";
-import { formatEventDate } from "@/lib/site";
+import { loadTrainings, TRAINING_SCHEDULE, trainingPath } from "@/lib/trainings";
+import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
 import { FEEDBACK_SUMMARY, fmtScore } from "@/lib/testimonials";
 import { ASANAS } from "@/data/asanas";
@@ -89,9 +89,24 @@ async function latestPosts() {
 const eyebrow = "text-xs uppercase tracking-[0.18em] text-gold-ink";
 const linkArrow = "inline-flex items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-300 hover:decoration-gold";
 
+/** A következő meghirdetett Nyílt Est (hiba esetén nincs). */
+async function nextOpenEvening() {
+  try {
+    const { data } = await createPublicClient().rpc("public_open_evenings");
+    return data?.[0] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** „január 30.” Budapest-idő szerint. */
+const shortDate = (iso: string) =>
+  new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", month: "long", day: "numeric" }).format(new Date(iso));
+
 export default async function HomePage() {
-  const [trainings, posts] = await Promise.all([loadTrainings(), latestPosts()]);
+  const [trainings, posts, nextEvening] = await Promise.all([loadTrainings(), latestPosts(), nextOpenEvening()]);
   const nextTraining = trainings[0];
+  const trainingHref = nextTraining?.id ? trainingPath(nextTraining.id) : "/elo-esemenyek#trening";
   const fromUsd = Math.min(...MEMBERSHIPS.map((m) => m.monthlyUsd));
   return (
     <main>
@@ -122,7 +137,24 @@ export default async function HomePage() {
           >
             Az Upāya Társaság
           </Link>
+          {nextTraining && (
+            <Link
+              href={trainingHref}
+              data-umami-event="fooldal-nyito-trening"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-gold/70 bg-paper-deep px-5 text-[15px] text-forest transition-colors duration-300 hover:border-gold"
+            >
+              <CalendarDays className="h-4 w-4 text-gold-ink" aria-hidden /> Élő tréning, {shortDate(nextTraining.starts_at)}
+            </Link>
+          )}
         </div>
+        {nextTraining && (
+          <p className="mt-4 text-sm text-ink-soft">
+            <Link href={trainingHref} className="underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
+              {nextTraining.title}
+            </Link>
+            : egynapos tréning személyesen, Budapesten, elégedettségi garanciával.
+          </p>
+        )}
       </section>
 
       {/* „Hol kezdjem?”: két kérdés, egy ajánlás */}
@@ -154,10 +186,113 @@ export default async function HomePage() {
         </ul>
       </section>
 
-      <CompassDivider className="my-20" />
+      {/* Személyesen: élő események (egynapos tréning, Nyílt Est) */}
+      <section id="elo" aria-labelledby="elo-cim" className="band mt-20 scroll-mt-24 py-16">
+        <div className="max-w-3xl">
+          <p className={eyebrow}>Személyesen, Budapesten</p>
+          <h2 id="elo-cim" className="mt-2 text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">
+            Élő események: ahol együtt, egy teremben gyakorlunk
+          </h2>
+          <p className="mt-4 leading-relaxed text-ink-soft sm:text-lg">
+            Amit egy képernyő nem ad meg: látom, hogyan lélegzel, ott helyben segítek, és a csoport megtart. Kis létszámmal,
+            telefon nélkül, előzetes tapasztalat nélkül is.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+          {nextTraining && (
+            <GildedCard ornate className="flex flex-col p-7 transition-colors duration-500 hover:border-gold/60 sm:p-9">
+              <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Egynapos élő tréning</p>
+              <h3 className="mt-2 font-serif text-3xl text-forest sm:text-4xl">
+                {/* Az egész kártya kattintható: a cím linkje kitölti a dobozt. */}
+                <Link href={trainingHref} className="after:absolute after:inset-0 after:rounded-lg">
+                  {nextTraining.title}
+                </Link>
+              </h3>
+              <p className="mt-3 leading-relaxed text-ink-soft">
+                Egy nap, amely után másképp veszed a levegőt. Megérted, mi történik a testedben feszültség alatt, és néhány
+                egyszerű eszközzel mész haza, amelyet másnap reggeltől használhatsz.
+              </p>
+              <ul className="mt-6 space-y-2.5 text-[15px] text-ink">
+                <li className="flex gap-3">
+                  <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
+                  {formatEventDate(nextTraining.starts_at)}
+                </li>
+                <li className="flex gap-3">
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
+                  {TRAINING_SCHEDULE}
+                </li>
+                <li className="flex gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
+                  {nextTraining.location ?? "Budapest"}
+                </li>
+                <li className="flex gap-3">
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
+                  Elégedettségi garanciával: ha nem érte meg, visszakapod a díjat.
+                </li>
+              </ul>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-auto lg:pt-8">
+                <Link href={trainingHref} className={`${buttonPrimary} relative z-10`} data-umami-event="fooldal-trening">
+                  Részletek és jelentkezés <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+                <span className="text-sm text-ink-soft">
+                  {nextTraining.price_external_huf ? `${formatHuf(nextTraining.price_external_huf)} / fő` : ""}
+                  {nextTraining.seats_left !== null && nextTraining.seats_left > 0 && nextTraining.seats_left <= 5
+                    ? ` · már csak ${nextTraining.seats_left} hely`
+                    : ""}
+                </span>
+              </div>
+            </GildedCard>
+          )}
+
+          <GildedCard className="flex flex-col p-7 transition-colors duration-500 hover:border-gold/60 sm:p-9">
+            <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Havonta egyszer</p>
+            <h3 className="mt-2 font-serif text-3xl text-forest">
+              <Link
+                href={nextEvening ? `/nyilt-estek/${nextEvening.id}` : "/elo-esemenyek#nyilt-estek"}
+                className="after:absolute after:inset-0 after:rounded-lg"
+              >
+                Nyílt Meditációs Est
+              </Link>
+            </h3>
+            <p className="mt-3 leading-relaxed text-ink-soft">
+              Egy este, amikor leteszed a hetet. Vezetett légzés és meditáció kis csoportban, kezdőknek is.
+            </p>
+            <p className="mt-5 flex items-center gap-2 text-[15px] text-ink">
+              <Star className="h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
+              <span>
+                A résztvevők értékelése: <span className="font-medium text-forest">{fmtScore(FEEDBACK_SUMMARY.average)}</span> / 10
+              </span>
+            </p>
+            {nextEvening && (
+              <p className="mt-2.5 flex gap-2 text-[15px] text-ink">
+                <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
+                <span>
+                  Következő: {formatEventDate(nextEvening.starts_at)}, {formatTime(nextEvening.starts_at)}
+                </span>
+              </p>
+            )}
+            <div className="mt-8 lg:mt-auto lg:pt-8">
+              <Link
+                href={nextEvening ? `/nyilt-estek/${nextEvening.id}` : "/elo-esemenyek#nyilt-estek"}
+                data-umami-event="fooldal-nyilt-est"
+                className="relative z-10 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-forest/40 px-5 text-[15px] text-forest transition-colors duration-300 hover:border-forest"
+              >
+                {nextEvening ? "Lefoglalom a helyem" : "Megnézem az esteket"} <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+          </GildedCard>
+        </div>
+
+        <p className="mt-8 text-sm">
+          <Link href="/elo-esemenyek" className={linkArrow}>
+            Minden élő esemény <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </p>
+      </section>
 
       {/* Bemutatkozás és a megkülönböztető érték */}
-      <section aria-labelledby="rolam-cim">
+      <section aria-labelledby="rolam-cim" className="mt-20">
         <div className="grid items-center gap-10 md:grid-cols-[15rem_1fr] lg:grid-cols-[17rem_1fr] lg:gap-14">
           <Portrait className="max-w-[13rem] md:max-w-none" sizes="(min-width: 1024px) 272px, (min-width: 768px) 240px, 208px" />
           <div>
@@ -223,31 +358,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Személyesen: élő események (egynapos tréning, Nyílt Est) */}
-      <section aria-labelledby="nyilt-est-cim" className="mt-16">
-        <Link
-          href="/elo-esemenyek"
-          data-umami-event="fooldal-nyilt-est"
-          className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-gold/50 p-6 transition-colors duration-300 hover:border-gold"
-        >
-          <span className="max-w-2xl">
-            <span className="block text-xs uppercase tracking-[0.16em] text-gold-ink">Személyesen, Budapesten</span>
-            <span id="nyilt-est-cim" className="mt-1 block font-serif text-2xl text-forest">Élő események</span>
-            {nextTraining && (
-              <span className="mt-1 block leading-relaxed text-ink-soft">
-                {nextTraining.title}: egynapos tréning, {formatEventDate(nextTraining.starts_at)}, {nextTraining.location}.
-              </span>
-            )}
-            <span className="mt-1 block leading-relaxed text-ink-soft">
-              Havonta Nyílt Meditációs Est kis csoportban, telefon nélkül, vezetett légzéssel és meditációval. A résztvevők átlagosan{" "}
-              {fmtScore(FEEDBACK_SUMMARY.average)} pontra értékelték a 10-ből.
-            </span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-forest">
-            Megnézem az eseményeket <ArrowRight className="h-4 w-4" aria-hidden />
-          </span>
-        </Link>
-      </section>
 
       {posts.length > 0 && (
         <section aria-labelledby="blog-friss" className="mt-20">

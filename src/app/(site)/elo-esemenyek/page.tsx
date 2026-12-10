@@ -249,11 +249,20 @@ function TrainingCard({ t }: { t: TrainingItem }) {
   const price = t.price_external_huf ?? 0;
   const full = t.seats_left === 0;
   return (
-    <GildedCard ornate className="sm:p-8">
+    <GildedCard ornate className="transition-colors duration-500 hover:border-gold/60 sm:p-8">
       <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
         <div>
           <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Egynapos tréning · előzetes tapasztalat nélkül</p>
-          <h3 className="mt-2 font-serif text-3xl text-forest">{t.title}</h3>
+          <h3 className="mt-2 font-serif text-3xl text-forest">
+            {/* Az egész kártya kattintható: a cím linkje kitölti a dobozt. */}
+            {t.id ? (
+              <Link href={trainingPath(t.id)} className="after:absolute after:inset-0 after:rounded-lg">
+                {t.title}
+              </Link>
+            ) : (
+              t.title
+            )}
+          </h3>
           <p className="mt-4 leading-relaxed text-ink-soft">
             A légzés, a figyelem és a testérzékelés alapjai egyetlen napon, ősi jógikus gyakorlatokkal és az életmódorvoslás
             érthető magyarázataival. Látom, hogyan lélegzel, ott helyben segítek, és minden kérdésedre azonnal választ kapsz.
@@ -294,7 +303,7 @@ function TrainingCard({ t }: { t: TrainingItem }) {
             </div>
           </div>
           {t.id ? (
-            <Link href={trainingPath(t.id)} className={buttonPrimary} data-umami-event="trening-reszletek">
+            <Link href={trainingPath(t.id)} className={`${buttonPrimary} relative z-10`} data-umami-event="trening-reszletek">
               {full || !t.registration_open ? "Részletek" : "Részletek és jelentkezés"} <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           ) : (
