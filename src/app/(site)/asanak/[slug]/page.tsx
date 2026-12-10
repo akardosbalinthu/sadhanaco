@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, ShieldAlert, TriangleAlert } from "lucide-react";
 import { ASANAS, asanaLevelOf, getAsana, variantsOf } from "@/data/asanas";
-import { STYLES, stylesOf } from "@/data/asanas/styles";
+import { SEQUENCES, STYLES, sequencesOf, stylesOf } from "@/data/asanas/styles";
 import { AREAS, ASANA_CAUTION, ASANA_COLLECTION, ASANA_DIFFICULTY, ASANA_EVIDENCE, CATEGORIES, GOALS, LEVELS, RISKS } from "@/data/asanas/taxonomy";
 import { lowerFirst } from "@/data/breathwork/format";
 import type { Asana } from "@/types/asana";
@@ -128,6 +128,7 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
   const base = a.variantOf ? getAsana(a.variantOf) : undefined;
   const variants = variantsOf(a.slug);
   const styles = stylesOf(a);
+  const sequences = sequencesOf(a.slug);
   const otherNames = a.synonyms.filter((x) => !(a.common ?? []).some((c) => c.toLowerCase() === x.toLowerCase()));
   const shown = new Set([base?.slug, ...variants.map((v) => v.slug)]);
   const related = (a.related ?? []).filter((r) => !shown.has(r)).map(getAsana).filter((r): r is Asana => Boolean(r));
@@ -270,7 +271,7 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
             ))}
           </ul>
 
-          {(styles.length > 0 || base) && (
+          {(styles.length > 0 || sequences.length > 0 || base) && (
             <div className="mt-4 space-y-2 text-sm text-ink-soft">
               {base && (
                 <p>
@@ -290,6 +291,20 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
                       className="rounded-full border border-gold/50 px-2.5 py-1 text-xs text-gold-ink transition-colors duration-300 hover:border-forest hover:text-forest"
                     >
                       {STYLES[st].short}
+                    </Link>
+                  ))}
+                </p>
+              )}
+              {sequences.length > 0 && (
+                <p className="flex flex-wrap items-center gap-1.5">
+                  <span>Sorozat:</span>
+                  {sequences.map((sq) => (
+                    <Link
+                      key={sq}
+                      href={`/asanak?sorozat=${sq}`}
+                      className="rounded-full border border-gold/50 px-2.5 py-1 text-xs text-gold-ink transition-colors duration-300 hover:border-forest hover:text-forest"
+                    >
+                      {SEQUENCES[sq].short}
                     </Link>
                   ))}
                 </p>

@@ -8,7 +8,7 @@ import { allo2 } from "./allo2";
 import { klasszikus } from "./klasszikus";
 import { astanga } from "./astanga";
 import { modern } from "./modern";
-import { stylesOf } from "./styles";
+import { sequencesOf, stylesOf } from "./styles";
 import { COMMON_NAMES } from "./common";
 
 /** A teljes gyűjtemény, sorszám szerint. */
@@ -37,6 +37,7 @@ export function toAsanaCard(a: Asana): AsanaCard {
     difficulty: a.difficulty,
     level: asanaLevelOf(a.difficulty),
     styles: stylesOf(a),
+    sequences: sequencesOf(a.slug),
     goals: a.goals,
     areas: a.areas,
     summary: a.summary,

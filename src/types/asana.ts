@@ -63,16 +63,20 @@ export type Asana = {
   variantOf?: string;
 };
 
-/** Az astanga vinjásza sorozatai. */
-export type AshtangaSeriesId = "napudvozlet" | "allo" | "elso" | "masodik" | "zaro";
+/** Nevezetes sorozatok: az astanga vinjásza sorozatai és a hatha nevezetes sorrendjei. */
+export type SequenceGroupId = "astanga" | "hatha";
+export type SequenceId =
+  | "astanga-napudvozlet" | "astanga-allo" | "astanga-elso" | "astanga-masodik" | "astanga-harmadik" | "astanga-zaro"
+  | "hatha-szurja-namaszkar" | "hatha-sivananda" | "hatha-pradipika" | "hatha-gheranda";
 
 /** Hagyomány szerinti szűrő értéke. */
-export type AsanaStyleId = "klasszikus" | "iyengar" | `astanga-${AshtangaSeriesId}`;
+export type AsanaStyleId = "klasszikus" | "iyengar" | "astanga";
 
 /** A kliensoldali kereső könnyített adata. */
 export type AsanaCard = Pick<Asana, "slug" | "number" | "name" | "common" | "international" | "category" | "difficulty" | "goals" | "areas" | "summary" | "pose"> & {
   level: AsanaLevelId;
   styles: AsanaStyleId[];
+  sequences: SequenceId[];
   cautionLevel: CautionLevel;
   risks: AsanaRiskId[];
   search: string;

@@ -4,7 +4,7 @@
  */
 import { ASANAS } from "../src/data/asanas";
 import { FIGURE, figureGeometry } from "../src/lib/asana-figure";
-import { ASHTANGA_SERIES, CLASSIC } from "../src/data/asanas/styles";
+import { SEQUENCES, SEQUENCE_GROUPS, CLASSIC } from "../src/data/asanas/styles";
 
 const expected = Number(process.argv[2] ?? 127);
 const errors: string[] = [];
@@ -46,7 +46,11 @@ ASANAS.forEach((a, i) => {
 });
 for (const a of ASANAS) for (const r of a.related ?? []) if (!slugs.has(r)) errors.push(`${a.slug}: ismeretlen rokon slug: ${r}`);
 for (const a of ASANAS) if (a.variantOf && (!slugs.has(a.variantOf) || a.variantOf === a.slug)) errors.push(`${a.slug}: hibás alapforma: ${a.variantOf}`);
-for (const [id, s] of Object.entries(ASHTANGA_SERIES)) for (const x of s.slugs) if (!slugs.has(x)) errors.push(`astanga ${id}: ismeretlen slug: ${x}`);
+for (const [id, s] of Object.entries(SEQUENCES)) {
+  for (const x of s.slugs) if (!slugs.has(x)) errors.push(`sorozat ${id}: ismeretlen slug: ${x}`);
+  if (new Set(s.slugs).size !== s.slugs.length) errors.push(`sorozat ${id}: ismétlődő slug`);
+  if (!SEQUENCE_GROUPS[s.group].order.includes(id as never)) errors.push(`sorozat ${id}: hiányzik a csoport sorrendjéből`);
+}
 for (const x of CLASSIC) if (!slugs.has(x)) errors.push(`klasszikus: ismeretlen slug: ${x}`);
 if (ASANAS.length !== expected) errors.push(`darabszám: ${ASANAS.length}, várt ${expected}`);
 

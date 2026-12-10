@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { TriangleAlert } from "lucide-react";
 import { ASANAS, getAsana } from "@/data/asanas";
-import { ASHTANGA_ORDER, ASHTANGA_SERIES } from "@/data/asanas/styles";
+import { SEQUENCES, SEQUENCE_GROUPS, SEQUENCE_GROUP_ORDER } from "@/data/asanas/styles";
 import { ASHTANGA } from "@/data/asanas/sources";
 import { ASANA_COLLECTION, CATEGORIES, CATEGORY_ORDER } from "@/data/asanas/taxonomy";
 import { AsanaFigure } from "@/components/asana-figure";
@@ -12,7 +12,7 @@ import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
   title: `A jógapózok csoportjai: álló, ülő, hátrahajló és fordított helyzetek · ${ASANA_COLLECTION}`,
-  description: "A jóga testhelyzeteinek kilenc csoportja és az astanga vinjásza sorozatai: mit dolgoztatnak, honnan erednek, és melyik ászana milyen nehéz.",
+  description: "A jóga testhelyzeteinek kilenc csoportja, az astanga vinjásza sorozatai és a hatha nevezetes sorozatai: mit dolgoztatnak, honnan erednek, és melyik ászana milyen nehéz.",
   path: "/asanak/csoportok",
 });
 
@@ -37,10 +37,10 @@ export default function CategoriesPage() {
           </a>
         ))}
         <a
-          href="#astanga"
+          href="#sorozatok"
           className="inline-flex min-h-10 items-center rounded-full border border-gold/50 px-3.5 text-sm text-gold-ink transition-colors duration-300 hover:border-forest hover:text-forest"
         >
-          Az astanga sorozatai
+          Nevezetes sorozatok
         </a>
       </nav>
 
@@ -87,45 +87,53 @@ export default function CategoriesPage() {
           );
         })}
       </div>
-      <section id="astanga" aria-labelledby="astanga-cim" className="mt-20 scroll-mt-28 space-y-8">
+      <section id="sorozatok" aria-labelledby="sorozatok-cim" className="mt-20 scroll-mt-28 space-y-8">
         <div className="max-w-3xl">
-          <h2 id="astanga-cim" className="font-serif text-2xl leading-snug text-forest sm:text-3xl">
-            Az astanga vinjásza sorozatai
+          <h2 id="sorozatok-cim" className="font-serif text-2xl leading-snug text-forest sm:text-3xl">
+            Nevezetes sorozatok
           </h2>
           <p className="mt-4 leading-relaxed text-ink-soft">
-            {ASHTANGA} Itt a sorozatok fő helyzeteit látod a gyakorlási sorrendben, egyszerűsítve: az enciklopédiában szereplő
-            ászanákkal, az ismétlődő átmenetek és a kisebb változatok nélkül.
+            Itt a sorozatok helyzeteit látod sorrendben, egyszerűsítve: az enciklopédiában szereplő ászanákkal, az ismétlődő
+            átmenetek és a kisebb változatok nélkül. A sorozatok áttekintést adnak, nem gyakorlási útmutatót; a haladó sorozatokat
+            tapasztalt tanár vezetésével tanulják.
           </p>
         </div>
-        {ASHTANGA_ORDER.map((id) => {
-          const s = ASHTANGA_SERIES[id];
-          return (
-            <div key={id} className="rounded-lg border border-line p-5 sm:p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h3 className="font-serif text-xl text-forest">{s.label}</h3>
-                <Link href={`/asanak?hagyomany=astanga-${id}`} className={`${linkClass} text-sm`}>
-                  Megnyitás a keresőben
-                </Link>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.description}</p>
-              <ol className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
-                {s.slugs.map((slug, i) => {
-                  const a = getAsana(slug)!;
-                  return (
-                    <li key={slug}>
-                      <Link href={`/asanak/${slug}`} className="block h-full rounded-md p-1.5 text-center transition-colors duration-300 hover:bg-paper-deep/60">
-                        <AsanaFigure pose={a.pose} title={a.name} size="xs" className="mx-auto h-14 w-20" />
-                        <span className="mt-1 block text-xs leading-snug text-ink-soft [overflow-wrap:anywhere]">
-                          {i + 1}. {a.name.replace(/\s*\(.*\)$/, "")}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          );
-        })}
+        {SEQUENCE_GROUP_ORDER.map((g) => (
+          <div key={g} id={g} className="scroll-mt-28 space-y-6">
+            <h3 className="font-serif text-xl text-forest sm:text-2xl">{SEQUENCE_GROUPS[g].label}</h3>
+            {g === "astanga" && <p className="max-w-3xl text-sm leading-relaxed text-ink-soft">{ASHTANGA}</p>}
+            {SEQUENCE_GROUPS[g].order.map((id) => {
+              const s = SEQUENCES[id];
+              return (
+                <div key={id} id={id} className="scroll-mt-28 rounded-lg border border-line p-5 sm:p-6">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3">
+                    <h4 className="font-serif text-lg text-forest">{s.label}</h4>
+                    <Link href={`/asanak?sorozat=${id}`} className={`${linkClass} text-sm`}>
+                      Megnyitás a keresőben
+                    </Link>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.description}</p>
+                  {s.note && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.note}</p>}
+                  <ol className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
+                    {s.slugs.map((slug, i) => {
+                      const a = getAsana(slug)!;
+                      return (
+                        <li key={slug}>
+                          <Link href={`/asanak/${slug}`} className="block h-full rounded-md p-1.5 text-center transition-colors duration-300 hover:bg-paper-deep/60">
+                            <AsanaFigure pose={a.pose} title={a.name} size="xs" className="mx-auto h-14 w-20" />
+                            <span className="mt-1 block text-xs leading-snug text-ink-soft [overflow-wrap:anywhere]">
+                              {i + 1}. {a.name.replace(/\s*\(.*\)$/, "")}
+                            </span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              );
+            })}
+          </div>
+        ))}
       </section>
 
       <EncyclopediaFeedback collection={`${ASANA_COLLECTION} · csoportok`} />
