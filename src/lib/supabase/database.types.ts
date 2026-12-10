@@ -123,14 +123,14 @@ export type Database = {
                   ]
                 },"compass_requests": {
                   Row: {
-                    "created_at": string,"email": string,"first_name": string,"id": string,"intro_requested": boolean,"last_requested_at": string,"privacy_consent_at": string,"request_count": number
+                    "created_at": string,"email": string,"first_name": string,"id": string,"intro_requested": boolean,"last_requested_at": string,"privacy_consent_at": string,"remind_at": string | null,"remind_code": string | null,"reminder_sent_at": string | null,"request_count": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"email": string,"first_name": string,"id"?: string,"intro_requested"?: boolean,"last_requested_at"?: string,"privacy_consent_at": string,"request_count"?: number
+                    "created_at"?: string,"email": string,"first_name": string,"id"?: string,"intro_requested"?: boolean,"last_requested_at"?: string,"privacy_consent_at": string,"remind_at"?: string | null,"remind_code"?: string | null,"reminder_sent_at"?: string | null,"request_count"?: number
                   }
                   Update: {
-                    "created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"intro_requested"?: boolean,"last_requested_at"?: string,"privacy_consent_at"?: string,"request_count"?: number
+                    "created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"intro_requested"?: boolean,"last_requested_at"?: string,"privacy_consent_at"?: string,"remind_at"?: string | null,"remind_code"?: string | null,"reminder_sent_at"?: string | null,"request_count"?: number
                   }
                   Relationships: [
                     
@@ -2012,7 +2012,10 @@ isOneToOne: false
 { Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_intro": boolean,"p_plan_code": string }; Returns: undefined
                            },
 "record_compass_request":
-{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_intro": boolean }; Returns: undefined
+{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_intro": boolean,"p_remind_code"?: string | null }; Returns: undefined
+                           },
+"claim_compass_reminders":
+{ Args: { "p_limit": number }; Returns: { "code": string,"email": string,"first_name": string }[]
                            },
 "subscribe_intro":
 { Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_source": string }; Returns: Json

@@ -5,15 +5,19 @@ import { PrintButton } from "@/components/print-button";
 import { SkoolCta } from "@/components/skool-cta";
 import { decodeCompass, PILLAR_BY_ID, scoreCompass } from "@/lib/lifestyle-compass";
 import { verifyCode } from "@/lib/signed-code";
+import { compassLinks } from "@/data/compass-links";
 
 export const metadata = {
   title: "Az Életmód-iránytűd részletes eredménye · Kardos Bálint",
   robots: { index: false, follow: false },
 };
 
-export default async function CompassResultPage({ searchParams }: { searchParams: Promise<{ k?: string; s?: string }> }) {
-  const { k = "", s = "" } = await searchParams;
+export default async function CompassResultPage({ searchParams }: { searchParams: Promise<{ k?: string; s?: string; e?: string; es?: string }> }) {
+  const { k = "", s = "", e = "", es = "" } = await searchParams;
   const answers = verifyCode("lifestyle-compass", k, s) ? decodeCompass(k) : null;
+  const prevAnswers = e && es && verifyCode("lifestyle-compass", e, es) ? decodeCompass(e) : null;
+  const previous = prevAnswers ? scoreCompass(prevAnswers) : null;
+  const retake = `/eletmod-iranytu?elozo=${k}&es=${encodeURIComponent(s)}`;
 
   if (!answers) {
     return (
@@ -40,13 +44,16 @@ export default async function CompassResultPage({ searchParams }: { searchParams
       </PageHeader>
       <div className="mt-6 flex flex-wrap gap-3 print:hidden">
         <PrintButton />
-        <Link href="/eletmod-iranytu" className={buttonSecondary}>
-          Kitöltöm újra
+        <Link href={`/lap/iranytu?k=${k}&s=${encodeURIComponent(s)}`} className={buttonSecondary}>
+          Egyoldalas lap a hűtőre
+        </Link>
+        <Link href={retake} className={buttonSecondary}>
+          Kitöltöm újra, és összevetem
         </Link>
       </div>
 
       <div className="mt-10 max-w-2xl">
-        <CompassRadar result={result} />
+        <CompassRadar result={result} previous={previous} />
       </div>
 
       <section className="mt-14" aria-labelledby="het-cim">
@@ -73,7 +80,7 @@ export default async function CompassResultPage({ searchParams }: { searchParams
           Pillérenként
         </h2>
         <div className="mt-6">
-          <CompassPillars result={result} detailed />
+          <CompassPillars result={result} detailed links={compassLinks()} previous={previous} />
         </div>
       </section>
 
@@ -82,8 +89,8 @@ export default async function CompassResultPage({ searchParams }: { searchParams
           Négy hét múlva
         </h2>
         <p className="mt-3 leading-relaxed text-ink-soft">
-          Töltsd ki újra az iránytűt négy hét múlva, és vesd össze ezzel az oldallal. Ezt a linket mentsd el: a levélből bármikor
-          visszatalálsz ide.
+          Négy hét múlva töltsd ki újra az iránytűt a fenti „Kitöltöm újra, és összevetem” gombbal: az új eredmény mellett ez is
+          látszik majd, szaggatott vonallal. Ezt a linket mentsd el: a levélből bármikor visszatalálsz ide.
         </p>
         <p className="mt-4 text-sm leading-relaxed text-ink-soft">
           Az Életmód-iránytű önfelmérés, nem orvosi vizsgálat, és nem helyettesíti az orvosi tanácsot. Ha egészségi panaszod van,

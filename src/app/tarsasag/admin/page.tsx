@@ -47,6 +47,7 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
     : { data: [] as { seats: number | null }[] };
   const nextSeats = (nextRegs ?? []).reduce((n, r) => n + (r.seats ?? 1), 0);
 
+  const tools = await freeToolsFunnel(supabase);
   const cardLink = "mt-4 inline-block text-sm text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold-ink";
 
   return (
@@ -83,6 +84,56 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
             Írások
           </Link>
         </GildedCard>
+      </section>
+
+      <section>
+        <H2>Ingyenes eszközök</H2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">
+          Kik kérték e-mailben az eredményt vagy a tervet, és közülük hányan iratkoztak fel a bevezetőre. A kitöltések számát (akik
+          nem kértek levelet) a látogatottságmérő eseményei mutatják: iranytu-kitoltes, iranytu-visszameres, tervezo-kitoltes.
+        </p>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-line text-ink-soft">
+                <th className="py-2 pr-4 font-normal">Eszköz</th>
+                <th className="py-2 pr-4 font-normal">Levelet kért (30 nap)</th>
+                <th className="py-2 pr-4 font-normal">Összesen</th>
+                <th className="py-2 pr-4 font-normal">Bevezetőt is kért</th>
+                <th className="py-2 font-normal">Megerősített feliratkozó</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tools.rows.map((r) => (
+                <tr key={r.name} className="border-b border-line/60">
+                  <td className="py-2 pr-4">
+                    <Link href={tp(r.href)} className="text-forest hover:text-gold-ink">
+                      {r.name}
+                    </Link>
+                  </td>
+                  <td className="py-2 pr-4">{r.recent ?? "nincs adat"}</td>
+                  <td className="py-2 pr-4">{r.total ?? "nincs adat"}</td>
+                  <td className="py-2 pr-4">{r.intro ?? "nincs adat"}</td>
+                  <td className="py-2">{r.confirmed ?? "nincs adat"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {tools.reminders && (
+          <p className="mt-3 text-sm text-ink-soft">
+            Iránytű négyhetes emlékeztető: {tools.reminders.waiting} vár kiküldésre, {tools.reminders.sent} már kiment.
+          </p>
+        )}
+        {tools.sources.length > 0 && (
+          <p className="mt-3 text-sm text-ink-soft">
+            A bevezető megerősített feliratkozói forrás szerint:{" "}
+            {tools.sources.map(([src, n]) => `${src} ${n}`).join(" · ")}
+          </p>
+        )}
+        {tools.missing && (
+          <p className="mt-3 text-sm text-alert">Az adatbázisban még nincs meg minden tábla (ahol nincs adat, ott a tábla még hiányzik).</p>
+        )}
       </section>
 
       <section>
@@ -136,4 +187,37 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
       </section>
     </div>
   );
+}
+
+type Admin = Awaited<ReturnType<typeof requireAdmin>>["supabase"];
+
+/** Az ingyenes eszközök tölcsére a meglévő táblákból; ha egy tábla még nincs élesítve, „nincs adat” jelenik meg. */
+async function freeToolsFunnel(supabase: Admin) {
+  const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
+  const [compass, plans, subs] = await Promise.all([
+    supabase.from("compass_requests").select("created_at, intro_requested, remind_code, reminder_sent_at").limit(10000),
+    supabase.from("asana_plan_requests").select("created_at, intro_requested").limit(10000),
+    supabase.from("intro_subscribers").select("source, confirmed_at").not("confirmed_at", "is", null).limit(20000),
+  ]);
+  const confirmedBy = new Map<string, number>();
+  for (const r of subs.data ?? []) {
+    const k = r.source ?? "ismeretlen";
+    confirmedBy.set(k, (confirmedBy.get(k) ?? 0) + 1);
+  }
+  const summarize = (rows: { created_at: string; intro_requested: boolean }[] | null) =>
+    rows
+      ? { total: rows.length, recent: rows.filter((r) => r.created_at >= since).length, intro: rows.filter((r) => r.intro_requested).length }
+      : { total: null, recent: null, intro: null };
+  const sourceCount = (prefix: string) => (subs.data ? [...confirmedBy].filter(([k]) => k.startsWith(prefix)).reduce((n, [, v]) => n + v, 0) : null);
+  return {
+    rows: [
+      { name: "Életmód-iránytű", href: "/admin/iranytu", ...summarize(compass.data), confirmed: sourceCount("/eletmod-iranytu") },
+      { name: "Ászana-gyakorlástervező", href: "/admin/tervezo", ...summarize(plans.data), confirmed: sourceCount("/asanak/tervezo") },
+    ],
+    reminders: compass.data
+      ? { waiting: compass.data.filter((r) => r.remind_code).length, sent: compass.data.filter((r) => r.reminder_sent_at).length }
+      : null,
+    sources: [...confirmedBy].sort((a, b) => b[1] - a[1]),
+    missing: Boolean(compass.error || plans.error || subs.error),
+  };
 }

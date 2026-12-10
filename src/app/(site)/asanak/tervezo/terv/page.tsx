@@ -50,6 +50,9 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
       </ul>
       <div className="mt-6 flex flex-wrap gap-3 print:hidden">
         <PrintButton />
+        <Link href={`/lap/aszanaterv?k=${k}&s=${encodeURIComponent(s)}`} className={buttonSecondary}>
+          Tömör lap a matrac mellé
+        </Link>
         <Link href="/asanak/tervezo" className={buttonSecondary}>
           Új terv más válaszokkal
         </Link>

@@ -1,0 +1,24 @@
+/**
+ * A Tudástár gyűjteményeinek utolsó tartalmi átdolgozása (a git-történetből, kézzel frissítve).
+ * Tartalmi változásnál (új adatlap, javított adat, új forrás) írd át a dátumot; a puszta formai módosítás nem számít.
+ */
+export const REVISIONS: { prefix: string; name: string; href: string; date: string; first: string }[] = [
+  { prefix: "Az Ászanák Enciklopédiája", name: "Az Ászanák Enciklopédiája", href: "/asanak", date: "2026-12-10", first: "2026-12-10" },
+  { prefix: "A Légzéstechnikák Enciklopédiája", name: "A Légzéstechnikák Enciklopédiája", href: "/legzestechnikak", date: "2026-12-07", first: "2026-12-07" },
+  { prefix: "A Meditációk Enciklopédiája", name: "A Meditációk Enciklopédiája", href: "/meditaciok", date: "2026-12-07", first: "2026-12-07" },
+  { prefix: "A Mantrák Enciklopédiája", name: "A Mantrák Enciklopédiája", href: "/mantrak", date: "2026-12-07", first: "2026-12-07" },
+];
+
+const MONTHS = ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"];
+
+/** 2026-12-10 → 2026. december 10. */
+export function huDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${y}. ${MONTHS[m - 1]} ${d}.`;
+}
+
+/** A gyűjtemény átdolgozási dátuma a visszajelző űrlap `collection` szövege alapján; a Tudástár egészére a legfrissebb. */
+export function revisionFor(collection: string): string {
+  const hit = REVISIONS.find((r) => collection.startsWith(r.prefix));
+  return hit ? hit.date : REVISIONS.map((r) => r.date).sort().at(-1)!;
+}

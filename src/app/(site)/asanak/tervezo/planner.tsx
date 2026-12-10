@@ -33,9 +33,9 @@ const TOTAL = STEPS.length + 1;
 const optionClass =
   "flex w-full items-start gap-3 rounded-lg border px-4 py-3.5 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-gold";
 
-export function Planner({ asanas }: { asanas: PlanAsana[] }) {
+export function Planner({ asanas, initial = {} }: { asanas: PlanAsana[]; initial?: Partial<Pick<Answers, SingleKey>> }) {
   const [step, setStep] = useState(0);
-  const [partial, setPartial] = useState<Partial<Answers>>({});
+  const [partial, setPartial] = useState<Partial<Answers>>(initial);
   const [flags, setFlags] = useState<AsanaRiskId[]>([]);
   const [done, setDone] = useState(false);
 
@@ -57,7 +57,7 @@ export function Planner({ asanas }: { asanas: PlanAsana[] }) {
   const restart = () => {
     setDone(false);
     setStep(0);
-    setPartial({});
+    setPartial(initial);
     setFlags([]);
   };
 
@@ -136,6 +136,11 @@ export function Planner({ asanas }: { asanas: PlanAsana[] }) {
         <div className="h-full bg-forest transition-all duration-500" style={{ width: `${((step + 1) / TOTAL) * 100}%` }} />
       </div>
 
+      {step === 0 && Object.keys(initial).length > 0 && (
+        <p className="mb-6 rounded-lg border border-gold/40 bg-paper p-4 text-sm leading-relaxed text-ink-soft">
+          Az Életmód-iránytű eredményed alapján néhány választ előre bejelöltem. Mindegyiket megnézheted és módosíthatod.
+        </p>
+      )}
       {!isFlags ? (
         <fieldset>
           <legend className="font-serif text-2xl leading-snug text-forest sm:text-3xl">{current.question}</legend>

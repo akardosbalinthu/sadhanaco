@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendIntroLetters } from "@/lib/intro-send";
+import { sendCompassReminders } from "@/lib/compass-reminders";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -8,6 +9,7 @@ export const maxDuration = 60;
 /**
  * Napi ütemezett feladat (Vercel Cron, vercel.json): kiküldi a bevezető esedékes leveleit.
  * A 12 órás előretekintés miatt a napi futás nem csúsztat egy teljes napot.
+ * Ugyanez a futás küldi ki az Életmód-iránytű esedékes négyhetes emlékeztetőit is (így nem kell újabb ütemezett feladat).
  */
 export async function GET(req: NextRequest) {
   const secret = process.env.CRON_SECRET;
@@ -17,5 +19,6 @@ export async function GET(req: NextRequest) {
   const { data, error } = await createAdminClient().rpc("claim_intro_due", { p_limit: 500, p_horizon: "12 hours" });
   if (error) return NextResponse.json({ error: "claim_failed" }, { status: 500 });
   const result = await sendIntroLetters(data ?? []);
-  return NextResponse.json({ due: data?.length ?? 0, ...result });
+  const compass = await sendCompassReminders();
+  return NextResponse.json({ due: data?.length ?? 0, ...result, ...compass });
 }

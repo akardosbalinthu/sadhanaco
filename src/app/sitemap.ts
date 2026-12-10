@@ -19,6 +19,7 @@ const PAGES: {
   { path: "/rolam", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly", lastModified: "2026-12-08" },
   { path: "/tudastar", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
+  { path: "/tudastar/modszertan", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/asanak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/asanak/csoportok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/asanak/tervezo", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-10" },

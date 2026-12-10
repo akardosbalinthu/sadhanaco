@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { sendEmail } from "@/lib/email";
 import { resolvedSiteUrl } from "@/lib/site";
-import { signCode } from "@/lib/signed-code";
+import { signCode, verifyCode } from "@/lib/signed-code";
 import { requestIntroSubscription } from "@/lib/intro-subscribe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { decodeCompass, PILLAR_BY_ID, scoreCompass } from "@/lib/lifestyle-compass";
@@ -20,6 +20,9 @@ const schema = z.object({
   email: z.string().trim().toLowerCase().email().max(200),
   privacy: z.literal("on"),
   intro: z.literal("on").optional(),
+  remind: z.literal("on").optional(),
+  prev: z.string().regex(/^\d{14}$/).optional(),
+  prevSig: z.string().max(40).optional(),
 });
 
 const MESSAGES: Record<string, string> = {
@@ -50,7 +53,8 @@ export async function sendCompassResult(_prev: CompassSendState, fd: FormData): 
     const v = fd.get(k);
     return typeof v === "string" && v.trim() !== "" ? v : undefined;
   };
-  const parsed = schema.safeParse({ code: str("code"), firstName: str("firstName"), email: str("email"), privacy: str("privacy"), intro: str("intro") });
+  const parsed = schema.safeParse({ code: str("code"), firstName: str("firstName"), email: str("email"), privacy: str("privacy"), intro: str("intro"),
+    remind: str("remind"), prev: str("prev"), prevSig: str("prevSig") });
   if (!parsed.success) {
     const k = String(parsed.error.issues[0]?.path?.[0] ?? "");
     return { status: "error", message: MESSAGES[k] ?? "Kérlek, ellenőrizd a megadott adatokat." };
@@ -66,7 +70,9 @@ export async function sendCompassResult(_prev: CompassSendState, fd: FormData): 
   const result = scoreCompass(answers);
   const weakest = PILLAR_BY_ID[result.weakest];
   const strongest = PILLAR_BY_ID[result.strongest];
-  const link = `${resolvedSiteUrl().replace(/\/$/, "")}/eletmod-iranytu/eredmeny?k=${d.code}&s=${signCode("lifestyle-compass", d.code)}`;
+  // visszamérésnél az előző kitöltés is a linkbe kerül (csak ha az aláírása érvényes), így a részletes oldal összeveti a kettőt
+  const prevPart = d.prev && d.prevSig && verifyCode("lifestyle-compass", d.prev, d.prevSig) ? `&e=${d.prev}&es=${d.prevSig}` : "";
+  const link = `${resolvedSiteUrl().replace(/\/$/, "")}/eletmod-iranytu/eredmeny?k=${d.code}&s=${signCode("lifestyle-compass", d.code)}${prevPart}`;
   const sent = await sendEmail(
     d.email,
     "Az Életmód-iránytűd részletes eredménye",
@@ -76,7 +82,11 @@ export async function sendCompassResult(_prev: CompassSendState, fd: FormData): 
         ? `Elkészült az Életmód-iránytűd. A hat pillér most egyforma szinten áll; azt javaslom, itt kezdd: ${weakest.name.toLowerCase()}.`
         : `Elkészült az Életmód-iránytűd. A legerősebb pontod most: ${strongest.name.toLowerCase()}. A legtöbb lehetőség itt van: ${weakest.name.toLowerCase()}.`,
       "A linken megtalálod a részletes eredményt: a pókhálóábrát, pillérenként három konkrét lépést a saját szintedhez, a kutatási hátteret a forrásokkal, és egy hétnapos tervet ahhoz a pillérhez, ahol most a legtöbbet nyerhetsz.",
-      "Mentsd el ezt a levelet. Négy hét múlva töltsd ki újra az iránytűt, és nézd meg, mi változott.",
+      prevPart
+        ? "A részletes oldalon pillérenként azt is látod, mi változott az előző kitöltésed óta."
+        : d.remind
+          ? "Mentsd el ezt a levelet. Négy hét múlva, ahogy kérted, egy rövid levélben emlékeztetlek, hogy töltsd ki újra, és nézd meg, mi változott."
+          : "Mentsd el ezt a levelet. Négy hét múlva töltsd ki újra az iránytűt, és nézd meg, mi változott.",
       "Az iránytű önfelmérés, nem orvosi vizsgálat. Ha egészségi panaszod van, előbb beszélj az orvosoddal.",
       "Bálint",
     ],
@@ -93,6 +103,7 @@ export async function sendCompassResult(_prev: CompassSendState, fd: FormData): 
     p_first_name: d.firstName,
     p_intro: Boolean(d.intro),
     p_consent: true,
+    p_remind_code: d.remind ? d.code : null,
   });
   if (recErr) console.error("record_compass_request", recErr.message);
 

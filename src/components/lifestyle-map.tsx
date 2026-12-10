@@ -4,9 +4,12 @@
  */
 export function LifestyleRadar({
   values,
+  previous,
   className = "",
 }: {
   values: { name: string; value: number }[];
+  /** Egy korábbi kitöltés értékei ugyanabban a sorrendben (szaggatott vonallal, az összevetéshez). */
+  previous?: number[];
   className?: string;
 }) {
   const w = 400;
@@ -24,7 +27,10 @@ export function LifestyleRadar({
   const ring = (v: number) => values.map((_, i) => pt(i, v).join(",")).join(" ");
   const shape = values.map((p, i) => pt(i, p.value).join(",")).join(" ");
   const label = values.map(({ name }, i) => [name, ...pt(i, 12.4)] as const);
-  const summary = values.map((p) => `${p.name}: ${p.value.toLocaleString("hu-HU")}`).join(", ");
+  const prevShape = previous?.length === n ? previous.map((v, i) => pt(i, v).join(",")).join(" ") : null;
+  const summary = values
+    .map((p, i) => `${p.name}: ${p.value.toLocaleString("hu-HU")}${prevShape ? ` (korábban ${previous![i].toLocaleString("hu-HU")})` : ""}`)
+    .join(", ");
 
   return (
     <svg
@@ -40,6 +46,9 @@ export function LifestyleRadar({
         const [x, y] = pt(i, 10);
         return <line key={i} x1={c} y1={cy} x2={x} y2={y} className="stroke-line" strokeWidth={0.8} />;
       })}
+      {prevShape && (
+        <polygon points={prevShape} fill="none" className="stroke-ink-soft" strokeWidth={1.5} strokeDasharray="5 4" strokeLinejoin="round" />
+      )}
       <polygon points={shape} className="fill-gold/25 stroke-gold" strokeWidth={2} strokeLinejoin="round" />
       {values.map((p, i) => {
         const [x, y] = pt(i, p.value);

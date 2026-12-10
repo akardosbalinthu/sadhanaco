@@ -273,3 +273,15 @@ p, li {
   padding: 0.6em 0.75em;
   vertical-align: top;
 }
+
+/* Nyomtatás (2026. december 10.): A4, takarékos margó; a nyomtatható lapokon (/lap/...) csak a tartalom látszik. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+}

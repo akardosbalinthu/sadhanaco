@@ -95,12 +95,12 @@ export function IntroSignupSection() {
   const pathname = usePathname();
   if (INTRO_HIDDEN_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"))) return null;
   return (
-    <section id={INTRO.anchor} className="mx-auto mt-24 max-w-5xl scroll-mt-24 px-6">
+    <aside id={INTRO.anchor} aria-labelledby="bevezeto-cim" className="mx-auto mt-24 max-w-5xl scroll-mt-24 px-6">
       <div className="band py-14">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ingyenes bevezető</p>
-            <h2 className="mt-3 text-balance font-serif text-3xl leading-snug text-forest">
+            <h2 id="bevezeto-cim" className="mt-3 text-balance font-serif text-3xl leading-snug text-forest">
               {INTRO.name}: {INTRO.days} nap, {INTRO.letters} rövid levél.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
@@ -113,6 +113,6 @@ export function IntroSignupSection() {
           <IntroSignupForm source={`${pathname}#${INTRO.anchor}`} />
         </div>
       </div>
-    </section>
+    </aside>
   );
 }

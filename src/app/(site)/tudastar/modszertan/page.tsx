@@ -1,0 +1,174 @@
+import Link from "next/link";
+import { PageHeader, linkClass } from "@/components/ornaments";
+import { pageMeta } from "@/lib/seo";
+import { EVIDENCE as BREATH_EVIDENCE, CAUTION as BREATH_CAUTION } from "@/data/breathwork/taxonomy";
+import { ASANA_CAUTION } from "@/data/asanas/taxonomy";
+import { REVISIONS, huDate } from "@/data/revisions";
+
+/** A Tudástár módszertana (2026. december 10.): hogyan készülnek az adatlapok, mit jelentenek a jelölések, mire nem valók. */
+export const metadata = pageMeta({
+  title: "Hogyan készülnek az adatlapok? A Tudástár módszertana · Kardos Bálint",
+  description:
+    "Források, bizonyítékszintek, óvatossági jelölések és javítási elvek: így készül az ászana-, légzéstechnikai, meditációs és mantraenciklopédia.",
+  path: "/tudastar/modszertan",
+});
+
+const h2 = "font-serif text-2xl text-forest sm:text-3xl";
+const p = "mt-3 leading-relaxed text-ink-soft";
+
+export default function MethodologyPage() {
+  return (
+    <main className="py-16">
+      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="Hogyan készülnek az adatlapok?">
+        <p>
+          A Tudástár négy gyűjteménye a jóga és a kontemplatív hagyományok gyakorlatait mutatja be: honnan erednek, hogyan működnek,
+          mit tudunk róluk a kutatásból, és kinek kell óvatosnak lennie. Ezen az oldalon leírom, milyen elvek szerint készülnek az
+          adatlapok, hogy tudd, mennyire támaszkodhatsz rájuk.
+        </p>
+      </PageHeader>
+
+      <div className="mt-12 max-w-3xl space-y-14">
+        <section aria-labelledby="forrasok">
+          <h2 id="forrasok" className={h2}>
+            Források
+          </h2>
+          <p className={p}>
+            Minden adatlap két forrástípusra épül. A hagyományról és az eredetről a gyakorlat saját klasszikus szövegei és elismert
+            tanítói szólnak (például a Hatha-jóga-pradípiká, a Ghéranda-szamhitá vagy a páli kánon), a hatásokról pedig a lektorált
+            tudományos irodalom: elsősorban összefoglaló vizsgálatok (metaanalízisek, szisztematikus áttekintések) és randomizált
+            kontrollált vizsgálatok. A tudományos részben a fontosabb vizsgálatokat szerzővel és évszámmal nevezem meg, hogy
+            visszakereshetők legyenek.
+          </p>
+          <p className={p}>
+            Ahol a hagyomány és a kutatás mást mond, mindkettőt leírom, és jelzem, melyik melyik. Hagyományos állítást (például egy
+            gyakorlat energetikai hatását) nem mutatok be tudományos tényként.
+          </p>
+        </section>
+
+        <section aria-labelledby="bizonyitek">
+          <h2 id="bizonyitek" className={h2}>
+            Bizonyítékszintek
+          </h2>
+          <p className={p}>
+            Mind a négy gyűjtemény adatlapján egy négyfokú jelölés mutatja, mennyire erős a kutatási háttér. A
+            besorolás a legjobb elérhető bizonyítékot veszi alapul, nem a legkedvezőbb egyedi vizsgálatot.
+          </p>
+          <dl className="mt-5 space-y-4">
+            {(Object.keys(BREATH_EVIDENCE) as (keyof typeof BREATH_EVIDENCE)[]).map((k) => (
+              <div key={k} className="rounded-lg border border-line bg-paper p-4">
+                <dt className="font-semibold text-forest">{BREATH_EVIDENCE[k].label}</dt>
+                <dd className="mt-1 leading-relaxed text-ink-soft">{BREATH_EVIDENCE[k].description}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={p}>
+            Az ászanáknál külön figyelek arra, hogy a kutatások többsége teljes jógaprogramokat vizsgál, nem egyetlen testhelyzetet.
+            Ezért egy önmagában ritkán vizsgált ászana akkor is legfeljebb mérsékelt jelölést kap, ha a jóga egészére erős a
+            bizonyíték. A mantráknál ugyanígy: a jelölés arra vonatkozik, mit tudunk az adott mantra vagy a hozzá hasonló hangzó
+            ismétlés hatásáról, nem a mantra hagyományos jelentőségére.
+          </p>
+        </section>
+
+        <section aria-labelledby="ovatossag">
+          <h2 id="ovatossag" className={h2}>
+            Óvatossági jelölések
+          </h2>
+          <p className={p}>
+            Minden légzéstechnika és ászana háromfokú óvatossági jelölést kap, és külön felsorolom azokat a helyzeteket (például
+            magas vérnyomás, várandósság, friss műtét), amelyekben módosítani kell, vagy kerülni a gyakorlatot.
+          </p>
+          <dl className="mt-5 space-y-4">
+            {(Object.keys(BREATH_CAUTION) as (keyof typeof BREATH_CAUTION)[]).map((k) => (
+              <div key={k} className="rounded-lg border border-line bg-paper p-4">
+                <dt className="font-semibold text-forest">{BREATH_CAUTION[k].label}</dt>
+                <dd className="mt-1 leading-relaxed text-ink-soft">
+                  Légzéstechnikánál: {BREATH_CAUTION[k].description} Ászanánál: {ASANA_CAUTION[k].description}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section aria-labelledby="biztonsag">
+          <h2 id="biztonsag" className={h2}>
+            Biztonsági elvek az eszközökben
+          </h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-ink-soft">
+            <li>A légzésütemező csak a biztonsági tájékoztató elfogadása után indul, és a felügyeletet igénylő technikáknál nem jelenik meg.</li>
+            <li>Az ászana-gyakorlástervező felügyeletet igénylő helyzetet soha nem tesz a tervbe, a megjelölt panaszhoz tartozó terhelő helyzeteket kihagyja, várandósságnál pedig nem készít tervet.</li>
+            <li>A kapcsolódó gyakorlatok ajánlásánál kezdő adatlap mellé nem kerül haladó, meditáció és mantra mellé pedig nem kerül magas kockázatú légzéstechnika.</li>
+            <li>Az Életmód-iránytű kezdőlépései között csak kezdőknek is biztonságos, alap óvatosságú gyakorlat szerepel.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="mire-nem">
+          <h2 id="mire-nem" className={h2}>
+            Mire nem való a Tudástár
+          </h2>
+          <p className={p}>
+            A Tudástár ismeretterjesztő gyűjtemény. Nem orvosi tanács, nem diagnózis, és nem helyettesíti a kezelést. Nem ad
+            lépésről lépésre vezetett gyakorlást, és nem írja le, mi szerepel az Upāya Társaság programjában. A haladó és felügyeletet
+            igénylő gyakorlatokat képzett oktatótól érdemes tanulni. Ha egészségi panaszod van, a gyakorlás előtt beszélj az
+            orvosoddal.
+          </p>
+          <p className={p}>
+            A Mantrák Enciklopédiájába csak nyílt mantrák kerülnek: olyanok, amelyeket a saját hagyományuk beavatás és személyes átadás
+            nélkül is mindenkinek tanít. Minden adatlapon leírom, miért tekintem nyíltnak, a vitatott vagy beavatáshoz kötött mantrák
+            pedig kimaradnak.
+          </p>
+        </section>
+
+        <section aria-labelledby="javitas">
+          <h2 id="javitas" className={h2}>
+            Javítás és frissítés
+          </h2>
+          <p className={p}>
+            Az adatlapokat folyamatosan átnézem. Ha hibát, elavult adatot vagy hiányzó forrást találsz, írd meg az adatlapok alján
+            lévő visszajelző űrlapon: minden üzenetet elolvasok, és a jogos javítást átvezetem. Tartalmi változásnál a gyűjtemény
+            átdolgozási dátuma is frissül.
+          </p>
+          <div className="mt-5 overflow-x-auto">
+            <table className="w-full min-w-[28rem] border-collapse text-left text-[15px]">
+              <thead>
+                <tr className="border-b border-line text-sm text-ink-soft">
+                  <th className="py-2 pr-4 font-normal">Gyűjtemény</th>
+                  <th className="py-2 pr-4 font-normal">Első közzététel</th>
+                  <th className="py-2 font-normal">Utolsó tartalmi átdolgozás</th>
+                </tr>
+              </thead>
+              <tbody>
+                {REVISIONS.map((r) => (
+                  <tr key={r.href} className="border-b border-line">
+                    <td className="py-2 pr-4">
+                      <Link href={r.href} className={linkClass}>
+                        {r.name}
+                      </Link>
+                    </td>
+                    <td className="py-2 pr-4 text-ink-soft">{huDate(r.first)}</td>
+                    <td className="py-2 text-ink-soft">{huDate(r.date)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="ki">
+          <h2 id="ki" className={h2}>
+            Ki írja?
+          </h2>
+          <p className={p}>
+            A nevem Kardos Bálint. Jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó vagyok (LifestylePro
+            Academy). Az adatlapokat én állítom össze és ellenőrzöm; orvos nem vagyok, ezért orvosi kérdésben mindig az orvosod szava
+            a döntő.
+          </p>
+          <p className="mt-6">
+            <Link href="/tudastar" className={linkClass}>
+              Vissza a Tudástárba
+            </Link>
+          </p>
+        </section>
+      </div>
+    </main>
+  );
+}

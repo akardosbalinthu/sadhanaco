@@ -9,14 +9,21 @@ import { SkoolCta } from "@/components/skool-cta";
 import { keepFields } from "@/lib/keep-fields";
 import { INTRO } from "@/lib/intro";
 import { INTRO_SUBSCRIBED_KEY } from "@/components/intro-signup";
-import { encodeCompass, PILLAR_BY_ID, QUESTIONS, scoreCompass } from "@/lib/lifestyle-compass";
+import { decodeCompass, encodeCompass, PILLAR_BY_ID, QUESTIONS, scoreCompass, type PillarId } from "@/lib/lifestyle-compass";
+import type { CompassLink } from "@/data/compass-links";
 import { sendCompassResult, type CompassSendState } from "./actions";
 
 const TOTAL = QUESTIONS.length;
 const optionClass =
   "flex w-full items-start gap-3 rounded-lg border px-4 py-3.5 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-gold";
 
-export function Compass() {
+type Previous = { code: string; sig: string } | null;
+
+export function Compass({ links, previous }: { links: Record<PillarId, CompassLink[]>; previous: Previous }) {
+  const prevResult = useMemo(() => {
+    const a = previous ? decodeCompass(previous.code) : null;
+    return a ? scoreCompass(a) : null;
+  }, [previous]);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const done = answers.length === TOTAL && step >= TOTAL;
@@ -25,10 +32,10 @@ export function Compass() {
   useEffect(() => {
     if (step === 1 && answers.length === 1) track("iranytu-kezdes");
     if (done) {
-      track("iranytu-kitoltes");
+      track(prevResult ? "iranytu-visszameres" : "iranytu-kitoltes");
       document.getElementById("iranytu")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-  }, [done, step, answers.length]);
+  }, [done, step, answers.length, prevResult]);
 
   const choose = (i: number) => {
     setAnswers((a) => {
@@ -48,7 +55,7 @@ export function Compass() {
     return (
       <section id="iranytu" className="scroll-mt-28 space-y-12" aria-labelledby="eredmeny-cim">
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
-          <CompassRadar result={result} />
+          <CompassRadar result={result} previous={prevResult} />
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Az eredményed</p>
             <h2 id="eredmeny-cim" className="mt-2 font-serif text-3xl leading-snug text-forest">
@@ -56,6 +63,12 @@ export function Compass() {
                 ? `A hat pillér most egyforma szinten áll. Kezdd itt: ${weak.name.toLowerCase()}.`
                 : `A legerősebb pontod: ${PILLAR_BY_ID[result.strongest].name.toLowerCase()}. A legtöbb lehetőség: ${weak.name.toLowerCase()}.`}
             </h2>
+            {prevResult && (
+              <p className="mt-4 leading-relaxed text-ink">
+                Az átlagod {prevResult.average.toLocaleString("hu-HU")} volt, most {result.average.toLocaleString("hu-HU")}. Fél pontnál
+                kisebb eltérést nem jelzek külön: egy önfelmérés ennyit a hangulattól is mozdulhat.
+              </p>
+            )}
             <p className="mt-4 leading-relaxed text-ink-soft">
               Ez pillanatkép arról, honnan indulsz, nem minősítés. A hat pillér összefügg: ha egyiken javítasz, az a többire is hat.
               Ezért elég egyetlen helyen elkezdeni.
@@ -66,7 +79,7 @@ export function Compass() {
           </div>
         </div>
 
-        <CompassPillars result={result} />
+        <CompassPillars result={result} links={links} previous={prevResult} />
 
         <div className="rounded-lg border border-gold/50 bg-paper p-6 sm:p-8">
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha tovább lépnél: {weak.name.toLowerCase()}</p>
@@ -75,7 +88,7 @@ export function Compass() {
           <SkoolCta className="mt-5" label="Megnézem az Upāya Társaságot" event="iranytu-skool" />
         </div>
 
-        <ResultGate code={encodeCompass(answers)} weakName={weak.name.toLowerCase()} />
+        <ResultGate code={encodeCompass(answers)} weakName={weak.name.toLowerCase()} previous={prevResult ? previous : null} />
 
         <p className="max-w-3xl text-sm leading-relaxed text-ink-soft">
           Az Életmód-iránytű önfelmérés, nem orvosi vizsgálat, és nem helyettesíti az orvosi tanácsot. Ha egészségi panaszod van, vagy
@@ -140,7 +153,7 @@ export function Compass() {
 const label = "mb-1.5 block text-sm text-ink";
 
 /** A részletes eredmény kérése e-mailben, és ha kéri, feliratkozás a bevezetőre. */
-function ResultGate({ code, weakName }: { code: string; weakName: string }) {
+function ResultGate({ code, weakName, previous }: { code: string; weakName: string; previous: Previous }) {
   const [state, action, pending] = useActionState(sendCompassResult, { status: "idle" } as CompassSendState);
   useEffect(() => {
     if (state.status !== "done") return;
@@ -167,7 +180,9 @@ function ResultGate({ code, weakName }: { code: string; weakName: string }) {
             <li>Pillérenként három konkrét lépés, a saját szintedhez igazítva</li>
             <li>Hétnapos terv napi egy apró lépéssel ahhoz a pillérhez, ahol most a legtöbbet nyerhetsz ({weakName})</li>
             <li>A kutatási háttér a forrásokkal együtt</li>
-            <li>Egy link, amellyel négy hét múlva összevetheted, mi változott</li>
+            <li>
+              {previous ? "Az összevetés az előző kitöltéseddel, pillérenként" : "Egy link, amellyel négy hét múlva összevetheted, mi változott"}
+            </li>
           </ul>
           <p className="mt-4 text-sm text-ink-soft">Díjmentes. A levélben egy link visz az eredményedhez, bármikor újra megnyithatod.</p>
         </div>
@@ -190,6 +205,12 @@ function ResultGate({ code, weakName }: { code: string; weakName: string }) {
         ) : (
           <form onSubmit={keepFields(action)} className="space-y-4">
             <input type="hidden" name="code" value={code} />
+            {previous && (
+              <>
+                <input type="hidden" name="prev" value={previous.code} />
+                <input type="hidden" name="prevSig" value={previous.sig} />
+              </>
+            )}
             <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
               <label>
                 Weboldal
@@ -217,6 +238,13 @@ function ResultGate({ code, weakName }: { code: string; weakName: string }) {
               </span>
             </label>
             <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
+              <input name="remind" type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+              <span>
+                Négy hét múlva emlékeztess egyetlen levélben, hogy töltsem ki újra, és vessem össze az eredményt. Ehhez a válaszaim
+                kódját az emlékeztető elküldéséig megőrizheted; utána törlöd.
+              </span>
+            </label>
+            <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
               <input name="privacy" type="checkbox" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
               <span>
                 Elolvastam az{" "}
@@ -224,7 +252,7 @@ function ResultGate({ code, weakName }: { code: string; weakName: string }) {
                   adatkezelési tájékoztatót
                 </a>
                 , és hozzájárulok, hogy az eredményt elküldd, a nevemet és az e-mail-címemet pedig megőrizd, hogy az iránytűvel
-                kapcsolatban írhass nekem. A válaszaimat nem tárolod.
+                kapcsolatban írhass nekem. A válaszaimat nem tárolod (kivéve, ha fent kérem az emlékeztetőt).
               </span>
             </label>
             {state.status === "error" && (
