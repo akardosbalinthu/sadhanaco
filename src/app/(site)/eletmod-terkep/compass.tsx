@@ -83,7 +83,7 @@ export function Compass({ links, previous }: { links: Record<PillarId, CompassLi
         <CompassPillars result={result} links={links} previous={prevResult} />
 
         <div className="rounded-lg border border-gold/50 bg-paper p-6 sm:p-8">
-          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha tovább lépnél: {weak.name.toLowerCase()}</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha továbblépnél: {weak.name.toLowerCase()}</p>
           <h3 className="mt-2 font-serif text-2xl text-forest">Az Upāya Társaságban: {weak.skool.title}</h3>
           <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">{weak.skool.text}</p>
           <SkoolCta className="mt-5" label="Megnézem az Upāya Társaságot" event="terkep-skool" />

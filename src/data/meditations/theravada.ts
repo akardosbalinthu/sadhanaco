@@ -406,7 +406,7 @@ export const theravada: Meditation[] = [
       items: [
         "Friss gyászban vagy traumában a szenvedés felé fordulás túl nehéz lehet; először a stabilizáló gyakorlatok javasoltak.",
         "Empatikus túlterheltségben (helper burnout) kis adagokban, mettával váltogatva érdemes kezdeni.",
-        "Depressziós állapotban a szenvedésre fókuszálás felerősítheti a reménytelenséget.",
+        "Depressziós állapotban a szenvedésre összpontosítás felerősítheti a reménytelenséget.",
       ],
       safety: "A gyakorlást mindig zárd egy megnyugtató elemmel (önmagad felé irányuló jóindulat, légzés), és figyeld, hogy a végén több vagy kevesebb erőd van-e.",
     },
@@ -679,7 +679,7 @@ export const theravada: Meditation[] = [
         "Ha a figyelem elkalandozik, a gyakorló megáll, észreveszi, hová ment a figyelme, majd újra a talpára irányítja, és folytatja a járást.",
     },
     science: {
-      body: "Prakhinkit és munkatársai (2014, Journal of Alternative and Complementary Medicine) idős, depressziós tünetekkel élő résztvevőknél a buddhista sétáló meditáció után a depresszió csökkenését és a fizikai erőnlét javulását írták le. A mozgásos mindfulness gyakorlatok ugyanazokat a figyelmi folyamatokat edzik, mint az ülők, de a mozgás többletelőnyeivel.\n\nA járás a vesztibuláris és propriocepciós rendszert is bevonja, ami a „földeltség” érzetét erősítheti szorongó állapotban.",
+      body: "Prakhinkit és munkatársai (2014, Journal of Alternative and Complementary Medicine) idős, depressziós tünetekkel élő résztvevőknél a buddhista sétáló meditáció után a depresszió csökkenését és a fizikai erőnlét javulását írták le. A mozgásos mindfulness gyakorlatok ugyanazokat a figyelmi folyamatokat edzik, mint az ülők, de a mozgás többletelőnyeivel.\n\nA járás a vesztibuláris és propriocepciós rendszert is bevonja, ami a stabilitás, a talaj érzetét erősítheti szorongó állapotban.",
       mechanisms: [
         "Propriocepció és testtudat erősödése",
         "Enyhe fizikai aktivitás hangulatjavító hatása",

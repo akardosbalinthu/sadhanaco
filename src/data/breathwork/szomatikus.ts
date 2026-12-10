@@ -182,7 +182,7 @@ export const szomatikus: Breathwork[] = [
       pacer: false,
     },
     summary:
-      "Mély, szabad légzés olyan álló testtartásokban, amelyek a lábak terhelésével „földelik” a testet, és spontán izomremegést (vibrációt) váltanak ki. Alexander Lowen a reichiánus vegetoterápiából alakította ki; a testi feszülés érzékelését, a test „élettel telítését” és a feszültség levezetését szolgálja.",
+      "Mély, szabad légzés olyan álló testtartásokban, amelyek a lábak terhelésével a talajhoz kötik a testet, és spontán izomremegést (vibrációt) váltanak ki. Alexander Lowen a reichiánus vegetoterápiából alakította ki; a testi feszülés érzékelését, a test „élettel telítését” és a feszültség levezetését szolgálja.",
     history: {
       period: "1956-tól (New York)",
       figures: ["Alexander Lowen (1910-2008)", "John Pierrakos (1921-2001)", "Leslie Lowen"],

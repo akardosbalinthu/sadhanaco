@@ -132,7 +132,7 @@ export const kundalini: Breathwork[] = [
     },
     indications: [
       "Összeszorított állkapocs, arc- és torokfeszültség",
-      "Bent rekedt feszültség, ingerlültség enyhe levezetése",
+      "Bent rekedt feszültség, ingerültség enyhe levezetése",
       "Játékos jógaórai elem, gyerekeknek is",
     ],
     contraindications: {

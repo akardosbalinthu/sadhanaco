@@ -19,7 +19,7 @@ export const QUESTIONS: CompassQuestion[] = [
   {
     pillar: "taplalkozas",
     text: "Egy átlagos napon hány adag zöldséget és gyümölcsöt eszel?",
-    hint: "Egy adag nagyjából egy marékkal: egy alma, egy répa, egy tál saláta.",
+    hint: "Egy adag nagyjából egy maréknyi: egy alma, egy répa, egy tál saláta.",
     options: [o("Egyet sem", 0), o("Egy adagot", 1), o("Két adagot", 2), o("Három vagy négy adagot", 3), o("Ötöt vagy többet", 4)],
   },
   {
@@ -79,8 +79,8 @@ export const QUESTIONS: CompassQuestion[] = [
   },
   {
     pillar: "szerek",
-    text: "Egy átlagos héten hány italt iszol?",
-    hint: "Egy ital: egy deci bor, egy kis pohár sör (2,5 dl) vagy egy kupica (3 cl) tömény.",
+    text: "Egy átlagos héten hány adag alkoholos italt iszol?",
+    hint: "Egy adag: egy deci bor, egy kis pohár sör (2,5 dl) vagy egy kupica (3 cl) tömény.",
     options: [o("Nem iszom alkoholt", 4), o("Egyet-hármat", 3), o("Négyet-hetet", 2), o("Nyolcat-tizennégyet", 1), o("Tizennégynél többet", 0)],
   },
   {
@@ -124,7 +124,7 @@ export const PILLARS: PillarText[] = [
     ],
     levels: {
       low: {
-        verdict: "Itt van a legtöbb lehetőséged.",
+        verdict: "Itt tudsz a legtöbbet javítani.",
         start: "Ne a teljes étrendedet akard átírni. Kezdd azzal, hogy minden ebédhez tegyél egy marék zöldséget.",
         steps: [
           "Minden ebédhez egy marék zöldség: nyersen, párolva vagy levesben, ahogy szereted.",
@@ -142,12 +142,12 @@ export const PILLARS: PillarText[] = [
         ],
       },
       high: {
-        verdict: "Ez erős pontod.",
+        verdict: "Ez az erősséged.",
         start: "Tartsd meg, ami működik, és figyeld meg, hogyan eszel stresszes napokon is.",
         steps: [
           "Figyeld meg, változik-e az étkezésed feszült napokon: ilyenkor érdemes egy egyszerű, előre eldöntött tervet tartani.",
           "Változatosság: hetente próbálj ki egy új zöldséget vagy hüvelyest.",
-          "Ha szeretnéd, a tapasztalataiddal másokat is segíthetsz: egy jó recept többet ér minden tanácsnál.",
+          "Ha szeretnéd, a tapasztalataiddal másoknak is segíthetsz: egy jó recept többet ér minden tanácsnál.",
         ],
       },
     },
@@ -173,7 +173,7 @@ export const PILLARS: PillarText[] = [
     sources: ["WHO: Irányelvek a fizikai aktivitásról és az ülő életmódról (2020)"],
     levels: {
       low: {
-        verdict: "Itt van a legtöbb lehetőséged.",
+        verdict: "Itt tudsz a legtöbbet javítani.",
         start: "Kezdd napi tíz perc tempós sétával. Nem az edzés a cél, hanem hogy a mozgás a napod része legyen.",
         steps: [
           "Napi tíz perc tempós séta, például ebéd után vagy a munka végén.",
@@ -191,7 +191,7 @@ export const PILLARS: PillarText[] = [
         ],
       },
       high: {
-        verdict: "Ez erős pontod.",
+        verdict: "Ez az erősséged.",
         start: "Figyelj a pihenésre és az átmozgatásra is, hogy a tested hosszú távon is bírja a terhelést.",
         steps: [
           "Hetente egy-két alkalom nyújtás vagy jóga a regenerációért.",
@@ -222,7 +222,7 @@ export const PILLARS: PillarText[] = [
     sources: ["Watson és mtsai: Sleep, 2015 (AASM és SRS közös állásfoglalás a felnőttek alvásigényéről)"],
     levels: {
       low: {
-        verdict: "Itt van a legtöbb lehetőséged.",
+        verdict: "Itt tudsz a legtöbbet javítani.",
         start: "Kezdd egy állandó lefekvési idővel és fél óra képernyőmentes idővel lefekvés előtt.",
         steps: [
           "Minden nap ugyanakkor kelj, hétvégén is legfeljebb egy órás eltéréssel.",
@@ -240,7 +240,7 @@ export const PILLARS: PillarText[] = [
         ],
       },
       high: {
-        verdict: "Ez erős pontod.",
+        verdict: "Ez az erősséged.",
         start: "Az alvásod jó alapot ad. Védd meg a stresszesebb időszakokban is.",
         steps: [
           "Tartsd meg a rendszeres ébredési időt akkor is, ha néha később fekszel.",
@@ -259,8 +259,8 @@ export const PILLARS: PillarText[] = [
       "Nézz vissza: melyik változtatás után ébredtél a legjobban? Azt tartsd meg.",
     ],
     skool: {
-      title: "Jelenlét modul",
-      text: "Az Upāya Társaság első modulja a légzés és a meditáció alapjait tanítja: megérted, mi történik a testedben feszültség alatt, és megtanulod néhány perc alatt megnyugtatni magad, este is.",
+      title: "A Jelenlét szakasz",
+      text: "Az Upāya Társaság első szakasza a légzés és a meditáció alapjait tanítja: megérted, mi történik a testedben feszültség alatt, és megtanulod néhány perc alatt megnyugtatni magad, este is.",
     },
   },
   {
@@ -274,8 +274,8 @@ export const PILLARS: PillarText[] = [
     ],
     levels: {
       low: {
-        verdict: "Itt van a legtöbb lehetőséged.",
-        start: "Kezdd napi két perccel: ülj le, és lassíts le a légzéseden úgy, hogy a kilégzés hosszabb legyen a belégzésnél.",
+        verdict: "Itt tudsz a legtöbbet javítani.",
+        start: "Kezdd napi két perccel: ülj le, és lassítsd le a légzésedet úgy, hogy a kilégzés hosszabb legyen a belégzésnél.",
         steps: [
           "Napi két perc lassú légzés, hosszabb kilégzéssel, mindig ugyanakkor, például a reggeli kávé vagy tea előtt.",
           "Feszült helyzetben, mielőtt reagálnál, állj meg egy lélegzetvételnyi időre, és vedd észre, hol érzed a feszültséget a testedben.",
@@ -292,7 +292,7 @@ export const PILLARS: PillarText[] = [
         ],
       },
       high: {
-        verdict: "Ez erős pontod.",
+        verdict: "Ez az erősséged.",
         start: "Hamar visszatalálsz a nyugalmadhoz. Ha szeretnéd, mélyítsd el a gyakorlásodat.",
         steps: [
           "Próbálj ki hosszabb, 15-20 perces meditációt hetente néhányszor.",
@@ -311,8 +311,8 @@ export const PILLARS: PillarText[] = [
       "Nézz vissza: mikor ment a legkönnyebben? Abból legyen a napi rutinod.",
     ],
     skool: {
-      title: "Jelenlét modul és heti közös meditáció",
-      text: "Az Upāya Társaság első modulja azt tanítja meg, hogyan nyugtathatod meg magad néhány perc alatt, bárhol. Hetente egyszer élőben, közösen is meditálunk.",
+      title: "A Jelenlét szakasz és a heti közös meditáció",
+      text: "Az Upāya Társaság első szakasza azt tanítja meg, hogyan nyugtathatod meg magad néhány perc alatt, bárhol. Hetente egyszer élőben, közösen is meditálunk.",
     },
   },
   {
@@ -326,7 +326,7 @@ export const PILLARS: PillarText[] = [
     ],
     levels: {
       low: {
-        verdict: "Itt van a legtöbb lehetőséged.",
+        verdict: "Itt tudsz a legtöbbet javítani.",
         start: "Kezdd egyetlen üzenettel: írj ma valakinek, akire rég gondoltál, csak hogy megkérdezd, hogy van.",
         steps: [
           "Hetente egyszer keress meg valakit, akire rég gondoltál: üzenet, hívás, közös séta.",
@@ -344,12 +344,12 @@ export const PILLARS: PillarText[] = [
         ],
       },
       high: {
-        verdict: "Ez erős pontod.",
+        verdict: "Ez az erősséged.",
         start: "Erős a támaszod. Tartsd életben a kapcsolataidat a sűrű időszakokban is.",
         steps: [
           "Figyeld meg, van-e körülötted valaki, akinek most te lehetnél a támasza.",
           "Tartsd meg a rendszeres közös alkalmakat akkor is, amikor sok a dolgod.",
-          "Ossz meg egy olyan tapasztalatot, ami neked segített: ez erősíti a kapcsolatot.",
+          "Ossz meg egy olyan tapasztalatot, amely neked segített: ez erősíti a kapcsolatot.",
         ],
       },
     },
@@ -378,7 +378,7 @@ export const PILLARS: PillarText[] = [
     ],
     levels: {
       low: {
-        verdict: "Itt van a legtöbb lehetőséged.",
+        verdict: "Itt tudsz a legtöbbet javítani.",
         start: "Kezdd megfigyeléssel: egy hétig jegyezd fel, mikor és milyen helyzetben nyúlsz a szerhez. A megértés az első lépés.",
         steps: [
           "Egy hétig jegyezd fel, mikor, mennyit és milyen helyzetben fogyasztasz.",
@@ -396,7 +396,7 @@ export const PILLARS: PillarText[] = [
         ],
       },
       high: {
-        verdict: "Ez erős pontod.",
+        verdict: "Ez az erősséged.",
         start: "Tudatosan döntesz arról, mihez nyúlsz. Ez a többi pillérnek is jó alapot ad.",
         steps: [
           "Figyeld meg, mi segít neked ellazulni szerek nélkül, és tartsd meg.",
@@ -415,8 +415,8 @@ export const PILLARS: PillarText[] = [
       "Nézz vissza: mi segített a legjobban? Azt tartsd meg a következő héten is.",
     ],
     skool: {
-      title: "Jelenlét modul",
-      text: "Ha a szer a feszültség levezetését szolgálja, az Upāya Társaság első modulja más eszközt ad: a légzés és a meditáció alapjait, amelyekkel néhány perc alatt megnyugtathatod magad. Függőség esetén orvosi segítség kell, ezt a közösség nem helyettesíti.",
+      title: "A Jelenlét szakasz",
+      text: "Ha a szer a feszültség levezetését szolgálja, az Upāya Társaság első szakasza más eszközt ad: a légzés és a meditáció alapjait, amelyekkel néhány perc alatt megnyugtathatod magad. Függőség esetén orvosi segítség kell, ezt a közösség nem helyettesíti.",
     },
   },
 ];
@@ -472,4 +472,4 @@ export function researchShort(p: PillarText): string {
   return i < 0 ? p.research : p.research.slice(0, i + 1);
 }
 
-export const LEVEL_LABEL: Record<Level, string> = { low: "Sok lehetőség", mid: "Jó alap", high: "Erős pont" };
+export const LEVEL_LABEL: Record<Level, string> = { low: "Sokat javíthatsz", mid: "Jó alap", high: "Erősség" };

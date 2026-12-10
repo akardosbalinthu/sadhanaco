@@ -66,7 +66,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         p: "Amikor sok minden nyom egyszerre, a tested reagál, gyakran már azelőtt, hogy tudatosan észrevennéd. Összeszorul az állkapocs, felhúzódik a váll, megfeszül a has, vagy egy pillanatra visszatartod a levegőt.",
       },
       {
-        p: "Az Upāya Társaságban az első leckében megnézzük, mi történik ilyenkor benned. Ahhoz, hogy ez a tudás a hétköznapokban is használható legyen, előbb meg kell tanulnod észrevenni a saját jelzéseidet. A következő napok mozgásos, légzős és figyelmes feladatai is erre a képességre épülnek.",
+        p: "Az Upāya Társaságban az első leckében megnézzük, mi történik ilyenkor benned. Ahhoz, hogy ez a tudás a hétköznapokban is használható legyen, előbb meg kell tanulnod észrevenni a saját jelzéseidet. A következő napok mozgásos, légzési és figyelemfejlesztő feladatai is erre a képességre épülnek.",
       },
       { h: "Mai feladat (3 × 30 másodperc)" },
       { p: "Ma háromszor állj meg egy pillanatra: reggel, napközben és este. Mindegyik alkalommal nézz végig a testeden:" },
@@ -78,7 +78,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
           "A légzésed: folyamatos, vagy néha visszatartod?",
         ],
       },
-      { p: "Ne javíts ki semmit, csak vedd észre. Ha valahol feszültséget találsz, az nem hiba. Egy jelzés, amit most már látsz." },
+      { p: "Ne javíts ki semmit, csak vedd észre. Ha valahol feszültséget találsz, az nem hiba. Egy jelzés, amelyet most már látsz." },
       { p: "Írd meg válaszlevélben, hol találtad a legtöbb feszültséget. Minden levelet elolvasok." },
       { p: "Bálint" },
     ],
@@ -94,7 +94,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { h: "Az időpont" },
       {
-        p: "Kösd egy szokáshoz, ami már most is minden nap megtörténik: reggel ébredés és a telefon előtt, ebédszünet után, vagy este fogmosás után. Válassz egyet, ami a te napodba illik.",
+        p: "Kösd egy szokáshoz, ami már most is minden nap megtörténik: reggel ébredés után, még a telefon előtt, ebédszünet után, vagy este fogmosás után. Válassz egyet, ami a te napodba illik.",
       },
       { h: "A hely" },
       {
@@ -242,7 +242,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         ],
       },
       {
-        p: "Ne akarj semmit elérni. Lehet, hogy az egyik helyen sokat érzel, a másikon szinte semmit. Ez pont az az információ, amit keresünk.",
+        p: "Ne akarj semmit elérni. Lehet, hogy az egyik helyen sokat érzel, a másikon szinte semmit. Éppen erre vagyunk kíváncsiak.",
       },
       { p: "Ha van kedved, a végén maradj még egy percig, a kezed nélkül, és figyeld az egész tested mozgását." },
       { p: "Írd meg válaszlevélben, hol érezted a legtöbb mozgást, és hol a legkevesebbet." },
@@ -330,7 +330,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   // 12. Meditáció 1
   {
     subject: "Egyszerre egy dolog",
-    preview: "Egy pohár víz, ami többet tanít, mint gondolnád.",
+    preview: "Egy pohár víz, amelyből sokat tanulhatsz.",
     blocks: [
       { p: "Kedves {név}!" },
       {
@@ -362,7 +362,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
     blocks: [
       { p: "Kedves {név}!" },
       {
-        p: "Egy több mint kétezer ember bevonásával készült vizsgálatban a résztvevők figyelme az ébren töltött idő közel felében máshol járt, mint amit éppen csináltak, és ezekben a pillanatokban általában kevésbé érezték jól magukat. Az agyban ilyenkor egy jellemző agyi hálózat, az úgynevezett alapértelmezett hálózat aktív: ez tervez, emlékezik, és sokszor rágódik.",
+        p: "Egy több mint kétezer ember bevonásával készült vizsgálatban a résztvevők figyelme az ébren töltött idő közel felében nem azon járt, amit éppen csináltak, és ezekben a pillanatokban általában kevésbé érezték jól magukat. Az agyban ilyenkor egy jellemző agyi hálózat, az úgynevezett alapértelmezett hálózat aktív: ez tervez, emlékezik, és sokszor rágódik.",
       },
       {
         p: "A meditáció nem kikapcsolja a gondolatokat, hanem gyakoroltatja a visszatérést. Egy nagy, a JAMA Internal Medicine folyóiratban megjelent összefoglaló szerint a figyelemre épülő meditációs programok mérsékelten csökkentették a szorongás, a lehangoltság és a fájdalom tüneteit. Az életmódorvoslásban ez a stresszkezelés pillérének egyik eszköze.",
@@ -376,7 +376,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
           "Folytasd 5 percig, egy halk időzítővel.",
         ],
       },
-      { p: "Lehet, hogy ötször, lehet, hogy ötvenszer kalandozol el. Mindegyik visszatérés egy ismétlés, ahogy egy guggolás is az az edzésben." },
+      { p: "Lehet, hogy ötször, lehet, hogy ötvenszer kalandozol el. Mindegyik visszatérés egy ismétlés, mint az edzésben egy-egy guggolás." },
       { p: "Írd meg válaszlevélben, hová kalandozott a legtöbbször a figyelmed: tervezésbe, emlékekbe vagy valami másba." },
       { p: "Bálint" },
     ],
@@ -399,7 +399,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         ],
       },
       { p: "Egyik sem jelenti azt, hogy rosszul csinálod. Ezek a gyakorlás részei." },
-      { h: "Mai feladat: a teljes sor (kb. 10 perc)" },
+      { h: "Mai feladat: a teljes sorozat (kb. 10 perc)" },
       {
         ol: [
           "Mozgás, 2 perc: vállkörzés és a gerinc hat iránya.",
@@ -423,7 +423,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         ul: [
           "észreveszed, hol jelenik meg a feszültség a testedben;",
           "van egy helyed és egy időpontod a gyakorláshoz;",
-          "van egy rövid átmozgató sorod a gerincedért, és két gyakorlatod az erőért és az egyensúlyért;",
+          "van egy rövid átmozgató sorozatod a gerincedért, és két gyakorlatod az erőért és az egyensúlyért;",
           "megtaláltad a neked kényelmes ülést;",
           "érzed, hogyan mozdul a tested, amikor lélegzel, és tudsz orron át, lassan, hosszabb kilégzéssel lélegezni;",
           "tudod, milyen egyetlen dologra figyelni, és visszatérni, ha elkalandozol;",
@@ -433,7 +433,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       { p: "Ha nem sikerült minden nap, semmi baj. Ez minden kezdőnél így van. A helyed és az időpontod ott vár, ahol abbahagytad." },
       { h: "Egy utolsó megfigyelés" },
       {
-        p: "A két hét alatt az életmódorvoslás hat pillére közül főleg a mozgással és a stresszkezeléssel foglalkoztunk. Most nézz rá a többire is: mikor fekszel le és mikor kelsz, mit és hogyan eszel, kikkel töltesz időt, és mennyi idő megy el képernyő előtt vagy szerekre, például alkoholra. Csak figyeld meg, ne változtass rajta. A nyugalmat a gyakorláson kívül ezek tartják meg.",
+        p: "A két hét alatt az életmódorvoslás hat pillére közül főleg a mozgással és a stresszkezeléssel foglalkoztunk. Most nézz rá a többire is: mikor fekszel le és mikor kelsz, mit és hogyan eszel, kikkel töltesz időt, mennyit ülsz képernyő előtt, és milyen gyakran nyúlsz szerekhez, például alkoholhoz. Csak figyeld meg, ne változtass rajta. A nyugalmat a gyakorláson kívül ezek tartják meg.",
       },
       { h: "Hogyan tovább?" },
       {

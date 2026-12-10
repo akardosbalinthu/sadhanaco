@@ -9,6 +9,7 @@ import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
 import { absoluteUrl, fitTitle, jsonLd, pageMeta } from "@/lib/seo";
 import { Crosslinks } from "@/components/crosslinks";
+import { PracticeCta } from "@/components/practice-cta";
 import { FromTheBlog } from "@/components/blog-links";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
@@ -295,6 +296,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
           />
         </Section>
 
+        <PracticeCta source="meditacio" />
         <Crosslinks from={`m:${m.slug}`} targets={["a", "b", "t"]} />
         <FromTheBlog href={`/meditaciok/${m.slug}`} />
 

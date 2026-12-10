@@ -231,7 +231,7 @@ function PlanGate({ code, sessions }: { code: string; sessions: number }) {
             </li>
             <li>Kitartási idő és légzésszám minden helyzethez</li>
             <li>A legfontosabb anatómiai tudnivalók helyzetenként, rajzzal</li>
-            <li>Heti beosztás és négyhetes ív a fokozatos mélyítéshez</li>
+            <li>Heti beosztás és négyhetes menetrend a fokozatos mélyítéshez</li>
           </ul>
           <p className="mt-4 text-sm text-ink-soft">Díjmentes. A levélben egy link visz a tervedhez, bármikor újra megnyithatod.</p>
         </div>

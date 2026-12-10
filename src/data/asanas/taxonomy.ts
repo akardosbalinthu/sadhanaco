@@ -24,8 +24,8 @@ export const CATEGORIES: Record<AsanaCategoryId, { label: string; short: string;
       "A klasszikus szövegek ászanái nagyrészt ülőhelyzetek: a jóga eredetileg a hosszú, mozdulatlan, meditatív üléshez keresett stabil és kényelmes tartást. Itt szerepelnek a meditációs ülések és az egyenes gerincű, ülő alaphelyzetek.",
   },
   eloredoles: {
-    label: "Előredőlések",
-    short: "Előredőlés",
+    label: "Előrehajlások",
+    short: "Előrehajlás",
     description:
       "A törzset a lábak felé hajlító helyzetek, ülve és állva. A csípőhajlítás és a comb hátsó izmainak nyújtása a fő mozgás; a gerinc ideálisan hosszú marad, a hajlás a csípőből indul.",
   },
@@ -51,7 +51,7 @@ export const CATEGORIES: Record<AsanaCategoryId, { label: string; short: string;
     label: "Fordított helyzetek",
     short: "Fordított",
     description:
-      "A medence a szív, a lábak a fej fölé kerülnek. A gyengéd változatok (például a lábak a falon) szinte mindenkinek elérhetők; a fej- és a vállállás terhelése a nyakon miatt tanári felügyeletet és felkészülést kíván.",
+      "A medence a szív, a lábak a fej fölé kerülnek. A gyengéd változatok (például a lábak a falon) szinte mindenkinek elérhetők; a fej- és a vállállás a nyakat terheli, ezért tanári felügyeletet és felkészülést kíván.",
   },
   fekvo: {
     label: "Fekvő és pihenő helyzetek",

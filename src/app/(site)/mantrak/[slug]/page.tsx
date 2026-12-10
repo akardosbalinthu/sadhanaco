@@ -6,6 +6,7 @@ import { getMantra, MANTRAS } from "@/data/mantras";
 import { FORMS, GOALS, MODES, TRADITIONS } from "@/data/mantras/taxonomy";
 import { CAUTION, DIFFICULTY, EVIDENCE } from "@/data/meditations/taxonomy";
 import { Crosslinks } from "@/components/crosslinks";
+import { PracticeCta } from "@/components/practice-cta";
 import { FromTheBlog } from "@/components/blog-links";
 import type { Mantra } from "@/types/mantra";
 import { DifficultyMeter } from "@/components/difficulty-meter";
@@ -316,6 +317,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
           <Paragraphs text={m.respect} />
         </Section>
 
+        <PracticeCta source="mantra" />
         <Crosslinks from={`t:${m.slug}`} targets={["a", "b", "m"]} />
         <FromTheBlog href={`/mantrak/${m.slug}`} />
 

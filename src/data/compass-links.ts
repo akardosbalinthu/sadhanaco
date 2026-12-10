@@ -19,19 +19,19 @@ const REFS: Record<PillarId, Ref[]> = {
     { kind: "meditacio", slug: "tudatos-eves", why: "Lassabb, figyelmesebb étkezés, hogy észrevedd, mikor laktál jól. Evészavar esetén előbb az adatlap kizáró okait olvasd el." },
   ],
   mozgas: [
-    { kind: "tervezo", query: "cel=2", title: "Ászana-gyakorlástervező", why: "Egyéni átmozgató sor a szintedhez és az idődhöz, az erő és a stabilitás céljával előre kitöltve." },
+    { kind: "tervezo", query: "cel=2", title: "Ászana-gyakorlástervező", why: "Egyéni átmozgató sorozat a szintedhez és az idődhöz, az erő és a stabilitás céljával előre kitöltve." },
     { kind: "meditacio", slug: "baduanjin", why: "Nyolc lassú, kíméletes mozdulatsor; idősebb korban és kezdőként is jól végezhető." },
     { kind: "meditacio", slug: "erdofurdo", why: "Lassú, figyelmes séta a természetben: mozgás és pihenés egyszerre." },
   ],
   alvas: [
     { kind: "legzes", slug: "megnyujtott-kilegzes", why: "Lefekvés előtt néhány perc hosszabb kilégzés segíthet lecsendesedni." },
     { kind: "meditacio", slug: "joga-nidra", why: "Fekve végzett, vezetett mély pihenés, a jóga hagyományából." },
-    { kind: "tervezo", query: "cel=5&napszak=2", title: "Ászana-gyakorlástervező", why: "Esti levezető sor csendesítő, földközeli helyzetekkel, előre kitöltve." },
+    { kind: "tervezo", query: "cel=5&napszak=2", title: "Ászana-gyakorlástervező", why: "Esti levezető sorozat csendesítő, talajon végzett helyzetekkel, előre kitöltve." },
   ],
   stressz: [
     { kind: "legzes", slug: "koherens-legzes", why: "Percenként nagyjából hat lassú légzés; a légzéstechnikák közül az egyik legjobban kutatott." },
     { kind: "legzes", slug: "fiziologias-sohaj", why: "Egy-két sóhaj feszült pillanatban, bárhol, észrevétlenül." },
-    { kind: "meditacio", slug: "mbsr", why: "A tudatos jelenlétre épülő nyolchetes program, amelyet a legtöbben kutattak." },
+    { kind: "meditacio", slug: "mbsr", why: "A legtöbbet kutatott nyolchetes meditációs program, a tudatos jelenlétre építve." },
   ],
   kapcsolatok: [
     { kind: "meditacio", slug: "metta", why: "A szerető kedvesség gyakorlata: jóindulat magunk és mások felé." },
@@ -39,7 +39,7 @@ const REFS: Record<PillarId, Ref[]> = {
   ],
   szerek: [
     { kind: "meditacio", slug: "rain", why: "Négy lépés egy erős késztetés vagy érzés megfigyeléséhez, mielőtt cselekednél." },
-    { kind: "legzes", slug: "fiziologias-sohaj", why: "Ha a szer a feszültség levezetését szolgálja, ez egy gyors, egészséges alternatíva." },
+    { kind: "legzes", slug: "fiziologias-sohaj", why: "Ha a szer a feszültség levezetését szolgálja, ez egy gyors, egészségesebb megoldás." },
   ],
 };
 

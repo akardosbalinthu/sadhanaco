@@ -426,7 +426,7 @@ export const osho: Meditation[] = [
       period: "1980-as évek vége, India (Púna)",
       figures: [OSHO_FIGURE],
       texts: [OSHO_BOOK, "Osho: No-Mind, a nap virágai"],
-      body: "A „meditációs terápiák” Osho életének utolsó éveiben születtek, és hosszabb, több napos vagy hetes folyamatként épülnek fel. Osho szerint a halandzsa egy 8. századi szúfi mistikus, Dzsabbar nevéhez köthető „Dzsibberis” gyakorlatára vezethető vissza; ez a történeti állítás nem igazolt.\n\nA halandzsa a dinamikus meditáció katarzisához hasonlóan a felgyűlt gondolati és érzelmi feszültség kiadására szolgál, a nyelv kontrolljának elengedésével.",
+      body: "A „meditációs terápiák” Osho életének utolsó éveiben születtek, és hosszabb, több napos vagy hetes folyamatként épülnek fel. Osho szerint a halandzsa egy 8. századi szúfi misztikus, Dzsabbar nevéhez köthető „Dzsibberis” gyakorlatára vezethető vissza; ez a történeti állítás nem igazolt.\n\nA halandzsa a dinamikus meditáció katarzisához hasonlóan a felgyűlt gondolati és érzelmi feszültség kiadására szolgál, a nyelv kontrolljának elengedésével.",
     },
     method: {
       anchor: "Az első órában az értelmetlen hangok szabad áradása és a test mozgása; a második órában a csend és a mozdulatlanság.",

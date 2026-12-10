@@ -15,7 +15,7 @@ export function Testimonials({ eyebrow = "Visszajelzések", title = "Akik már e
           <li key={i}>
             <figure className="flex h-full flex-col rounded-lg border border-line bg-paper px-5 py-5">
               <blockquote className="flex-1 font-serif text-lg leading-relaxed text-forest">„{f.quote}”</blockquote>
-              <figcaption className="mt-4 text-sm text-ink-soft">Nyílt Est résztvevő</figcaption>
+              <figcaption className="mt-4 text-sm text-ink-soft">Nyílt Est-résztvevő</figcaption>
             </figure>
           </li>
         ))}

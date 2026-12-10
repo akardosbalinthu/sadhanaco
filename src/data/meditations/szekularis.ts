@@ -21,7 +21,7 @@ export const szekularis: Meditation[] = [
       period: "1955-től India, 1959-től nemzetközileg; a nyugati népszerűség csúcsa az 1960-as, 1970-es években",
       figures: ["Mahariši Mahés Jógi (1918-2008)", "Szvámi Brahmánanda Szaraszvatí (Guru Dév)", "Robert Keith Wallace (kutató)", "Herbert Benson (kutató)"],
       texts: ["Mahariši Mahés Jógi: A létezés tudománya és az élet művészete (1963)", "Mahariši Mahés Jógi kommentárja a Bhagavad-gítához", "R. K. Wallace: Physiological effects of Transcendental Meditation (Science, 1970)"],
-      body: "Mahariši Mahés Jógi a jyotirmathi Sankarácsárja, Brahmánanda Szaraszvatí tanítványa volt, és mestere halála után kezdte tanítani a módszert, először Indiában, majd világkörüli utakon. A Beatles 1968-as rishikeshi látogatása világhírűvé tette.\n\nA TM volt az első meditációs módszer, amelyet tudományos folyóiratokban széles körben vizsgáltak: Wallace 1970-es Science-cikke, majd Herbert Benson kutatásai (amelyekből a „relaxációs válasz” fogalma született) a meditációkutatás kezdetét jelentik. A kutatások egy része a szervezethez kötődő intézményekben készült, ami a független megítélést nehezíti.",
+      body: "Mahariši Mahés Jógi a jyotirmathi Sankarácsárja, Brahmánanda Szaraszvatí tanítványa volt, és mestere halála után kezdte tanítani a módszert, először Indiában, majd világ körüli utakon. A Beatles 1968-as rishikeshi látogatása világhírűvé tette.\n\nA TM volt az első meditációs módszer, amelyet tudományos folyóiratokban széles körben vizsgáltak: Wallace 1970-es Science-cikke, majd Herbert Benson kutatásai (amelyekből a „relaxációs válasz” fogalma született) a meditációkutatás kezdetét jelentik. A kutatások egy része a szervezethez kötődő intézményekben készült, ami a független megítélést nehezíti.",
     },
     method: {
       anchor: "Egy személyesen kapott, jelentés nélküli hangsor (mantra), amelyet a gyakorló erőfeszítés nélkül, halkan idéz fel.",
@@ -84,7 +84,7 @@ export const szekularis: Meditation[] = [
     },
     method: {
       anchor: "A test érzetei, a légzés, a hangok, a gondolatok és az érzelmek, nyitott, ítéletmentes figyelemmel.",
-      body: "A program nyolc heti 2,5 órás csoportos alkalomból és egy egésznapos (6-7 órás) csendes gyakorlónapból áll, napi 45 perces otthoni gyakorlással, hanganyagok segítségével. A fő gyakorlatok: testpásztázás (body scan), ülő meditáció (légzés, majd a hangok, gondolatok, végül a választás nélküli tudatosság), tudatos jóga (lassú, gyengéd mozdulatok), sétáló meditáció és a hétköznapi tevékenységek (pl. evés, mosogatás) tudatos végzése.\n\nAz alkalmakon a csoport közösen elemzi a gyakorlás tapasztalatait (kérdező, „inquiry” beszélgetés), és témákat dolgoz fel: az észlelés és a stresszreakció, a kellemes és kellemetlen események naplója, a nehéz kommunikáció. A program nem terápia, hanem oktatási, készségfejlesztő keret.",
+      body: "A program nyolc heti 2,5 órás csoportos alkalomból és egy egész napos (6-7 órás) csendes gyakorlónapból áll, napi 45 perces otthoni gyakorlással, hanganyagok segítségével. A fő gyakorlatok: testpásztázás (body scan), ülő meditáció (légzés, majd a hangok, gondolatok, végül a választás nélküli tudatosság), tudatos jóga (lassú, gyengéd mozdulatok), sétáló meditáció és a hétköznapi tevékenységek (pl. evés, mosogatás) tudatos végzése.\n\nAz alkalmakon a csoport közösen elemzi a gyakorlás tapasztalatait (kérdező, „inquiry” beszélgetés), és témákat dolgoz fel: az észlelés és a stresszreakció, a kellemes és kellemetlen események naplója, a nehéz kommunikáció. A program nem terápia, hanem oktatási, készségfejlesztő keret.",
       handling:
         "A gondolatokat és érzelmeket a gyakorló kíváncsisággal, ítélkezés nélkül figyeli, mint a tudatban megjelenő eseményeket, és szelíden visszatér a horgonyhoz; a nehézségekhez való „közeledés” (approach) a program egyik fő tanulsága.",
     },
@@ -492,7 +492,7 @@ export const szekularis: Meditation[] = [
     goals: ["feszultsegoldas", "erzelmi", "testtudat"],
     states: ["befagyott", "tulporgott"],
     summary:
-      "Testközpontú traumaterápiás módszer, amely a test érzeteinek lassú, adagolt figyelésével segíti a stresszreakció során „elakadt” energia levezetését és az idegrendszer önszabályozásának helyreállítását. Nem önálló meditáció, hanem képzett szakember által kísért folyamat, amelynek egyes elemei (pl. erőforrás-keresés, földelő figyelem) önállóan is gyakorolhatók.",
+      "Testközpontú traumaterápiás módszer, amely a test érzeteinek lassú, adagolt figyelésével segíti a stresszreakció során „elakadt” energia levezetését és az idegrendszer önszabályozásának helyreállítását. Nem önálló meditáció, hanem képzett szakember által kísért folyamat, amelynek egyes elemei (pl. erőforrás-keresés, a talpra és az ülőfelületre irányuló figyelem) önállóan is gyakorolhatók.",
     history: {
       period: "1970-es évektől, Egyesült Államok",
       figures: ["Peter A. Levine (szül. 1942)", "Stephen Porges (a polyvagális elmélet szerzője)", "Bessel van der Kolk"],

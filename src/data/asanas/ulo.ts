@@ -1,7 +1,7 @@
 import type { Asana } from "@/types/asana";
 import { GS, HYP, LOY, YS, APMB } from "./sources";
 
-/** Ülőhelyzetek, előredőlések és csavarások (17–30.) */
+/** Ülőhelyzetek, előrehajlások és csavarások (17–30.) */
 export const ulo: Asana[] = [
   {
     slug: "dandasana",
@@ -209,7 +209,7 @@ export const ulo: Asana[] = [
     science: { body: "Célzott vizsgálat nincs; a vállízület mozgásterének mérésére használt teszt (Apley-féle karkulcsolás) hasonló helyzet.", evidence: "nincs" },
     indications: ["Vállízület mozgékonysága", "Csípő külső oldalának nyújtása", "Ülőmunka miatt előre eső vállak ellensúlyozása"],
     contraindications: { level: "alap", risks: ["vall", "terd"], items: ["Vállsérülésnél hevederrel, kis mozgással.", "Térdfájdalomnál az alsó láb nyújtva maradhat."] },
-    variations: { easier: "Heveder a kezek között; az alsó láb nyújtva.", harder: "Előredőlés a térdek fölé.", props: "Heveder, párna a fenék alatt." },
+    variations: { easier: "Heveder a kezek között; az alsó láb nyújtva.", harder: "Előrehajlás a térdek fölé.", props: "Heveder, párna a fenék alatt." },
     related: ["garudasana", "baddha-konasana"],
   },
   {
@@ -228,14 +228,14 @@ export const ulo: Asana[] = [
       "Ülés összeillesztett talpakkal, a térdek oldalra nyílnak. A belső combizmokat gyengéden nyújtja, és sokaknak kényelmes, nyitott ülés.",
     history: { period: "a 15. századtól", texts: [HYP, LOY], body: "A Hatha-jóga-pradípiká (1.53-54) bhadrászanája hasonló, összeillesztett talpú ülés. A baddha konászana nevet Iyengar tette ismertté; a hétköznapi nyelvben pillangónak hívják." },
     form: {
-      body: "A talpak összeérnek, a sarkak a medence felé húzódnak, a térdek oldalra nyílnak. A csípő hajlik, kifelé forog és távolít; a belső combizmok (adduktorok) nyúlnak.\n\nA medence egyenesen áll, a gerinc hosszú; előredőlésnél a hajlás a csípőből indul.",
+      body: "A talpak összeérnek, a sarkak a medence felé húzódnak, a térdek oldalra nyílnak. A csípő hajlik, kifelé forog és távolít; a belső combizmok (adduktorok) nyúlnak.\n\nA medence egyenesen áll, a gerinc hosszú; előrehajlásnál a hajlás a csípőből indul.",
       keyPoints: ["Csípő kifelé forgatás és távolítás", "Belső combizmok nyúlnak", "Medence egyenes", "Térdek nem nyomva lefelé"],
       breath: "Nyugodt orrlégzés.",
     },
     science: { body: "Célzott vizsgálat nincs; várandósságban a jógaprogramok gyakori, jól tűrt eleme.", evidence: "nincs" },
     indications: ["Belső combizmok nyújtása", "Csípő mozgékonysága", "Nyugodt, nyitott ülés"],
     contraindications: { level: "alap", risks: ["terd"], items: ["Térdfájdalomnál tégy párnát a térdek alá.", "Lágyéksérülésnél csak gyengéden."] },
-    variations: { easier: "Párnán ülve, a térdek alatt téglával.", harder: "Előredőlés hosszú gerinccel.", props: "Párna, jógatégla." },
+    variations: { easier: "Párnán ülve, a térdek alatt téglával.", harder: "Előrehajlás hosszú gerinccel.", props: "Párna, jógatégla." },
     related: ["supta-baddha-konasana", "upavistha-konasana", "malasana"],
   },
   {
@@ -251,11 +251,11 @@ export const ulo: Asana[] = [
     areas: ["comb-hata", "csipo"],
     pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 95 }, { a: 80, b: 85 }], legs: [{ a: 6, b: 6, c: -80 }, { a: 174, b: 174, c: -100 }] },
     summary:
-      "Ülés széles terpeszben nyújtott lábakkal, egyenes törzzsel vagy előredőléssel. A comb belső és hátsó oldalát egyszerre nyújtja.",
+      "Ülés széles terpeszben nyújtott lábakkal, egyenes törzzsel vagy előrehajlással. A comb belső és hátsó oldalát egyszerre nyújtja.",
     history: { period: "20. század", texts: [LOY], body: "Az upavistha „ülő”, a kona „szög”. A helyzet a 20. századi jógában lett önálló ászana." },
     form: {
       body: "A lábak széles terpeszben, a térd és a lábujjak felfelé néznek. A medence az ülőcsontokon előrebillen, a törzs egyenesen marad vagy előredől.\n\nA belső combizmok és a comb hátsó izmai nyúlnak. Ha a medence hátrabillen, a megemelt ülés segít.",
-      keyPoints: ["Térd és lábujjak felfelé", "Medence előrebillen", "Előredőlés a csípőből", "Comb belső és hátsó izmai nyúlnak"],
+      keyPoints: ["Térd és lábujjak felfelé", "Medence előrebillen", "Előrehajlás a csípőből", "Comb belső és hátsó izmai nyúlnak"],
       breath: "Lassú orrlégzés, kilégzéskor mélyülő hajlás.",
     },
     science: { body: "Célzott vizsgálat nincs.", evidence: "nincs" },

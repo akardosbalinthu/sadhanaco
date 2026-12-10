@@ -32,7 +32,7 @@ const PROMISES = [
   },
   {
     benefit: "kipihentebben ébredj",
-    deeper: "így a napot energiával kezded, nem túléléssel.",
+    deeper: "így frissen indul a napod, nem kimerülten.",
   },
   {
     benefit: "este valóban ki tudj kapcsolni",
@@ -40,7 +40,7 @@ const PROMISES = [
   },
   {
     benefit: "ritkábban reagálj túl",
-    deeper: "így a kapcsolataid nem a stressz árát fizetik meg.",
+    deeper: "így a stressz nem terheli meg a kapcsolataidat.",
   },
   {
     benefit: "nyugodt fejjel dönts akkor is, amikor nagy a nyomás",
@@ -114,7 +114,7 @@ const FAQ = [
   },
   {
     q: "Mi a különbség a három tagsági szint között?",
-    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét szakasz. A Premium ehhez havi egyéni konzultációt, élő kérdezési lehetőséget, havi workshopot és saját ritmusú haladást ad. A VIP-ben kéthetente egyéni alkalmon dolgozunk együtt, és hétköznap közvetlenül is írhatsz nekem. A részleteket a tagsági kártyákon látod.",
+    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét szakasz. A Premium ehhez havi egyéni konzultációt, élő kérdezési lehetőséget, havi workshopot és saját ritmusú haladást ad. A VIP-ben kéthetente egyéni alkalmon dolgozunk együtt, és hétköznapokon közvetlenül is írhatsz nekem. A részleteket a tagsági kártyákon látod.",
   },
   {
     q: "Hogyan nyílik meg a Tudatosság és a Szabadság?",
@@ -145,7 +145,7 @@ const FAQ = [
     a: "A közösség a Skoolon működik, amely dollárban számláz. A forintos összeg tájékoztató jellegű, a pontos díj az aktuális árfolyamtól függ.",
   },
   {
-    q: "Terápia ez?",
+    q: "Ez terápia?",
     a: "Nem. A Társaság életmód- és stresszkezelési közösség, nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt. Ez a Premium és a VIP egyéni alkalmaira is vonatkozik. Ha kezelés alatt állsz, a gyakorlást azzal együtt, kiegészítésként érdemes végezni.",
   },
 ];
@@ -223,11 +223,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* „Hol kezdjem?”: két kérdés, egy ingyenes eszköz ajánlása (2026. december 10.) */}
-      <div className="pb-20">
-        <StartGuide />
-      </div>
 
       {/* Miért működik, mit változtat meg, hogyan lesz tartós: bizalomépítés a csatlakozás előtt */}
       <section data-reveal className="pb-20">
@@ -506,6 +501,11 @@ export default async function HomePage() {
           Budapesten.
         </p>
       </section>
+
+      {/* „Hol kezdjem?” (2026. december 10.): a záró felhívás után, annak, aki még nem csatlakozna; a nyitó rész alatt elvitte volna a figyelmet a fő ajánlatról. */}
+      <div className="mt-16">
+        <StartGuide />
+      </div>
 
       <footer className="mt-16 border-t border-line pt-6 text-xs text-ink-soft">
         <p className="uppercase tracking-[0.16em] text-gold-ink">Források</p>

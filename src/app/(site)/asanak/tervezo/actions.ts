@@ -70,7 +70,7 @@ export async function sendPlan(_prev: PlanSendState, fd: FormData): Promise<Plan
     [
       `Kedves ${d.firstName}!`,
       `Elkészült az egyéni gyakorlásterved: ${TIME_OPTIONS[answers.time]} perces gyakorlások, a fő cél: ${GOAL_OPTIONS[answers.goal].label.toLowerCase()}.`,
-      "A linken megtalálod a teljes tervet: a két váltakozó gyakorlást (A és B) a kitartási időkkel, a heti beosztást, a négyhetes ívet, és minden helyzethez a rajzát és a legfontosabb tudnivalókat.",
+      "A linken megtalálod a teljes tervet: a két váltakozó gyakorlást (A és B) a kitartási időkkel, a heti beosztást, a négyhetes menetrendet, és minden helyzethez a rajzát és a legfontosabb tudnivalókat.",
       "Mentsd el ezt a levelet, hogy bármikor visszatalálj a tervhez. Ha egy helyzet fáj vagy szédít, hagyd ki; a terv nem helyettesíti a tanárt, és sérülés vagy betegség esetén előbb kérdezd meg az orvosod.",
       "Jó gyakorlást!",
       "Bálint",

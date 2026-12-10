@@ -23,7 +23,7 @@ const NEEDS: { id: Need; label: string }[] = [
 ];
 const TIMES: { id: Time; label: string }[] = [
   { id: "rovid", label: "Pár percem van" },
-  { id: "kozepes", label: "Nagyjából negyedórám" },
+  { id: "kozepes", label: "Nagyjából negyedórám van" },
   { id: "hosszu", label: "Szánnék rá rendszeresen időt" },
 ];
 
@@ -35,7 +35,7 @@ function recommend(need: Need, time: Time): Pick {
       return time === "rovid"
         ? {
             title: "Fiziológiás sóhaj",
-            text: "Két belégzés az orron, egy hosszú kilégzés a szájon. Egy-két perc alatt érezhetően csendesíti a feszültséget; az adatlapon a kutatási hátteret és az ütemezőt is megtalálod.",
+            text: "Két belégzés orron át, egy hosszú kilégzés szájon át. Egy-két perc alatt érezhetően oldja a feszültséget; az adatlapon a kutatási hátteret és az ütemezőt is megtalálod.",
             href: "/legzestechnikak/fiziologias-sohaj",
             cta: "Megnézem a technikát",
             also: { href: "/legzestechnikak/koherens-legzes", label: "Ha több időd van: koherens légzés, 5 perc ütemezővel" },
@@ -57,18 +57,18 @@ function recommend(need: Need, time: Time): Pick {
             also: { href: "/meditaciok/joga-nidra", label: "Ha van negyedórád: jóga nidra" },
           }
         : {
-            title: "Esti levezető ászanasor",
-            text: "Nyolc kérdés után összeállítom a csendesítő, földközeli helyzetekből álló esti sorodat, az alvás céljával előre kitöltve.",
+            title: "Esti levezető ászanasorozat",
+            text: "Nyolc kérdés után összeállítom a talajon végzett, csendesítő helyzetekből álló esti gyakorlásodat, az alvás céljával előre kitöltve.",
             href: "/asanak/tervezo?cel=5&napszak=2",
-            cta: "Összeállítom az esti sorom",
+            cta: "Összeállítom az esti gyakorlásom",
             also: { href: "/meditaciok/joga-nidra", label: "Lefekvéshez: jóga nidra" },
           };
     case "mozgas":
       return {
         title: "Ászana-gyakorlástervező",
-        text: "Nyolc rövid kérdés a szintedről, az idődről és a célodról, és kapsz egy egyéni ászanasort rajzokkal, kitartási időkkel.",
+        text: "Nyolc rövid kérdés a szintedről, az idődről és a célodról, és kapsz egy egyéni ászanasorozatot rajzokkal, kitartási időkkel.",
         href: "/asanak/tervezo",
-        cta: "Összeállítom a sorom",
+        cta: "Összeállítom a gyakorlásom",
         also: { href: "/asanak", label: "Vagy böngészd Az Ászanák Enciklopédiáját" },
       };
     case "meditacio":

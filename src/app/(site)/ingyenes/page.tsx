@@ -59,7 +59,7 @@ const FAQ = [
     a: "Igen, minden levél alján van egy leiratkozó link, egy kattintással működik. Az e-mail-címedet csak a bevezető leveleihez használom.",
   },
   {
-    q: "Terápia ez?",
+    q: "Ez terápia?",
     a: "Nem. A bevezető életmód- és stresszkezelési tananyag, nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt.",
   },
 ];
@@ -93,7 +93,7 @@ export default function FreeIntroPage() {
             Ingyenes <span className="hidden sm:inline">e-mailes bevezető </span>· {INTRO.days} nap, {INTRO.letters} levél
           </p>
           <h1 className="mt-2 text-balance font-serif text-[1.85rem] leading-tight text-forest sm:mt-3 sm:text-5xl">
-            {INTRO.name}: kezdd jól megalapozva.
+            {INTRO.name}: kezdd az elején, lépésről lépésre.
           </h1>
           <p className="mt-4 hidden max-w-xl font-serif text-xl leading-snug text-ink sm:block sm:text-2xl">
             Naponta egy rövid levél, egy pár perces feladattal.{" "}
@@ -102,7 +102,7 @@ export default function FreeIntroPage() {
             </span>
           </p>
           <ul className="mt-6 hidden max-w-xl space-y-2.5 text-ink sm:block">
-            {["Nem kell hozzá előképzettség vagy eszköz", "Naponta legfeljebb néhány perc", "Minden levélre válaszolhatsz, és én olvasom el"].map((t) => (
+            {["Nem kell hozzá előképzettség vagy eszköz", "Naponta legfeljebb néhány perc", "Minden levélre válaszolhatsz, és a válaszodat én magam olvasom el"].map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <Check className="mt-1.5 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden />
                 <span>{t}</span>
@@ -206,7 +206,7 @@ export default function FreeIntroPage() {
             Az első levél a megerősítés után azonnal megérkezik.
           </h2>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
-            Két hét múlva lesz egy rövid átmozgató sorod, egy nyugtató légzésritmusod, egy kényelmes ülésed, és el tudsz ülni néhány
+            Két hét múlva lesz egy rövid átmozgató sorozatod, egy nyugtató légzésritmusod, egy kényelmes ülésed, és el tudsz ülni néhány
             percig nyugodtan. Erre épül a rendszeres gyakorlás.
           </p>
         </div>

@@ -100,7 +100,7 @@ export default async function CompassResultPage({ searchParams }: { searchParams
 
       <section className="band mt-16 py-12 print:hidden" aria-labelledby="tovabb-cim">
         <div className="max-w-3xl">
-          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha tovább lépnél</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha továbblépnél</p>
           <h2 id="tovabb-cim" className="mt-2 font-serif text-2xl leading-snug text-forest sm:text-3xl">
             Az Upāya Társaságban: {weak.skool.title}
           </h2>

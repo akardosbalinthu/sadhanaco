@@ -178,7 +178,7 @@ export default async function KnowledgePage() {
 
       <section className="mt-16" aria-labelledby="hol-kezdj">
         <h2 id="hol-kezdj" className="font-serif text-3xl text-forest">
-          Hol kezdj?
+          Ajánló az állapotod szerint
         </h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
           Ha egy konkrét állapotból indulsz, a légzés-, a meditáció- és a mantragyűjtemény ajánlója a kezdőknek is biztonságos technikákat teszi előre.

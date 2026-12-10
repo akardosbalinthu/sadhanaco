@@ -6,6 +6,7 @@ import { cycleSeconds, formatSeconds, getBreathwork, levelOf, normalizeSearch, B
 import { lowerFirst } from "@/data/breathwork/format";
 import { BREATH_DIFFICULTY, CAUTION, EFFECTS, EVIDENCE, GOALS, LEVELS, RISKS, ROUTES, SCHOOLS } from "@/data/breathwork/taxonomy";
 import { Crosslinks } from "@/components/crosslinks";
+import { PracticeCta } from "@/components/practice-cta";
 import { FromTheBlog } from "@/components/blog-links";
 import type { Breathwork } from "@/types/breathwork";
 import { DifficultyMeter } from "@/components/difficulty-meter";
@@ -339,6 +340,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           />
         </Section>
 
+        <PracticeCta source="legzes" />
         <Crosslinks from={`b:${b.slug}`} targets={["a", "m", "t"]} />
         <FromTheBlog href={`/legzestechnikak/${b.slug}`} />
 

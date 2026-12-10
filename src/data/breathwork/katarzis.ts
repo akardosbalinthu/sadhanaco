@@ -34,7 +34,7 @@ export const katarzis: Breathwork[] = [
         "Balban és mtsai: Brief structured respiration practices enhance mood and reduce physiological arousal (Cell Reports Medicine, 2023)",
         "Laffey, Kavanagh: Hypocapnia (New England Journal of Medicine, 2002)",
       ],
-      body: "A gyors, mély légzéssel végzett körök a jógikus bhasztrika (6. tétel) és a tibeti tummo (30. tétel) elemeit idézik; a modern, szekuláris formákat Wim Hof tette világszerte ismertté a 2000-es években, és ebből számos irányzat (Soma Breath, különböző breathwork-iskolák) fejlődött ki. Az „alkaline breathing” kifejezés a vér pH-jának emelkedésére utal, és nem egy szerzőhöz kötött márkanév, hanem a ciklikus hiperventillációs módszerek gyűjtőfogalma.\n\nKox és munkatársai 2014-ben mutatták ki, hogy az ilyen légzéssel tréningezett résztvevők adrenalinszintje erősen megemelkedett, és gyulladásos válaszuk mérséklődött; Balban és munkatársai (2023) a ciklikus hiperventilláció energetizáló hatását is leírták.",
+      body: "A gyors, mély légzéssel végzett körök a jógikus bhasztrika (6. tétel) és a tibeti tummo (30. tétel) elemeit idézik; a modern, szekuláris formákat Wim Hof tette világszerte ismertté a 2000-es években, és ebből számos irányzat (Soma Breath, különböző breathwork-iskolák) fejlődött ki. Az „alkaline breathing” kifejezés a vér pH-jának emelkedésére utal, és nem egy szerzőhöz kötött márkanév, hanem a ciklikus hiperventillációs módszerek gyűjtőfogalma.\n\nKox és munkatársai 2014-ben mutatták ki, hogy az ilyen légzéssel tréningezett résztvevők adrenalinszintje erősen megemelkedett, és gyulladásos válaszuk mérséklődött; Balban és munkatársai (2023) a ciklikus hiperventilláció élénkítő hatását is leírták.",
     },
     method: {
       body: "A gyakorló kényelmes ülő vagy fekvő helyzetben, üres gyomorral mélyen, teljesen belélegzik (has, majd mellkas), és a kilégzést lazán, erőltetés nélkül engedi ki, felgyorsított tempóban, 30-40 alkalommal. A kör végén kilélegzik, és üres tüdővel tartja a levegőt, amíg az első erős légzési inger megjelenik; ezután mély helyreállító belégzés és kb. 15 másodperces tartás következik. Egy gyakorlás 3-4 körből áll.\n\nA körök alatt jellegzetes tünetek jelentkeznek: bizsergés az ujjakban és a száj körül, szédülés, könnyedség, izommerevség, akár görcs (tetánia) a kézben. Ezek a hipokapnia jelei. Egyes irányzatok a tartást elhagyják, és csak a légzési köröket végzik.",
@@ -57,7 +57,7 @@ export const katarzis: Breathwork[] = [
       evidence: "elozetes",
     },
     indications: [
-      "Egészséges felnőttek energetizáló, feszültségoldó gyakorlata, biztonságos keretben",
+      "Egészséges felnőttek élénkítő, feszültségoldó gyakorlata, biztonságos keretben",
       "Felgyűlt, elfojtott feszültség levezetése",
       "Tapasztalt oktató által vezetett csoportos vagy egyéni alkalmak",
     ],
@@ -138,7 +138,7 @@ export const katarzis: Breathwork[] = [
       evidence: "elozetes",
     },
     indications: [
-      "Egészséges felnőttek energetizáló gyakorlata, biztonságos, száraz környezetben",
+      "Egészséges felnőttek élénkítő gyakorlata, biztonságos, száraz környezetben",
       "Feszültség, elfojtott energia levezetése",
       "Hidegtűrés fejlesztése (a légzéstől külön, fokozatosan)",
     ],
@@ -286,7 +286,7 @@ export const katarzis: Breathwork[] = [
       cycle: "Egy ülés 45-90 perc; hagyományosan 10 vezetett ülés sorozata.",
     },
     science: {
-      body: "A rebirthingre nincs megbízható kontrollált kutatás. A tartósan összekapcsolt, fokozott légzés hipokapniát és légzési alkalózist okozhat, amely bizsergéssel, kéz- és szájkörüli görccsel (tetánia, a „rebirthing-irodalomban” sokszor energiablokként értelmezve), megváltozott tudatállapottal és felerősödött érzelmekkel jár. A születési élmény újraélésére vonatkozó elméletek nem igazoltak.",
+      body: "A rebirthingre nincs megbízható kontrollált kutatás. A tartósan összekapcsolt, fokozott légzés hipokapniát és légzési alkalózist okozhat, amely bizsergéssel, kéz- és száj körüli görccsel (tetánia, a „rebirthing-irodalomban” sokszor energiablokként értelmezve), megváltozott tudatállapottal és felerősödött érzelmekkel jár. A születési élmény újraélésére vonatkozó elméletek nem igazoltak.",
       mechanisms: [
         "Fokozott légzési perctérfogat: hipokapnia, alkalózis, tetánia",
         "Megváltozott tudatállapot, érzelmi felerősödés",
@@ -518,7 +518,7 @@ export const katarzis: Breathwork[] = [
       evidence: "nincs",
     },
     indications: [
-      "Egészséges felnőttek energetizáló, élménygazdag gyakorlata, biztonságos keretben",
+      "Egészséges felnőttek élénkítő, élménygazdag gyakorlata, biztonságos keretben",
       "Ritmikus légzés zenével (a lassú, ritmikus szakaszok önmagukban is)",
       "A légzés és a zenei ritmus összehangolásának gyakorlása",
     ],

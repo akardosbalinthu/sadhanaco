@@ -78,7 +78,7 @@ export default function AsanasPage() {
           <span className="block text-xs uppercase tracking-[0.18em] text-gold-ink">Újdonság · ingyenes</span>
           <span className="mt-1 block font-serif text-xl text-forest">Ászana-gyakorlástervező</span>
           <span className="mt-1 block text-[15px] leading-relaxed text-ink-soft">
-            Nyolc rövid kérdés a szintedről, az idődről és a célodról, és összeállítom az egyéni ászanasorodat, rajzokkal.
+            Nyolc rövid kérdés a szintedről, az idődről és a célodról, és összeállítom az egyéni ászanasorozatodat, rajzokkal.
           </span>
         </span>
         <ArrowRight className="h-5 w-5 shrink-0 text-gold-ink transition-transform duration-500 group-hover:translate-x-1" aria-hidden />

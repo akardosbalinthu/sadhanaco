@@ -494,7 +494,7 @@ export const tibeti: Mantra[] = [
         { term: "gyur cig", meaning: "legyen, váljék így" },
       ],
       translation:
-        "Legyen minden lénynek boldogsága és a boldogság oka. Szabaduljon meg minden lény a szenvedéstől és a szenvedés okától. Ne váljon el soha minden lény a szenvedés nélküli boldogságtól. Éljen minden lény kiegyensúlyozottságban, a közel- és távolállókhoz való kötődéstől és elutasítástól mentesen.",
+        "Legyen minden lénynek boldogsága és a boldogság oka. Szabaduljon meg minden lény a szenvedéstől és a szenvedés okától. Ne váljon el soha minden lény a szenvedés nélküli boldogságtól. Éljen minden lény kiegyensúlyozottságban, a hozzánk közel és távol állókhoz való kötődéstől és elutasítástól mentesen.",
     },
     summary:
       "Négysoros tibeti ima a négy mérhetetlen minőségről: szeretet, együttérzés, örömteliség és kiegyensúlyozottság minden lény iránt. A tibeti tanítások és gyakorlások szinte mindig ezzel kezdődnek.",

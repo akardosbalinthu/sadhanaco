@@ -92,7 +92,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
 
       <section className="mt-14" aria-labelledby="iv-cim">
         <h2 id="iv-cim" className="font-serif text-2xl text-forest sm:text-3xl">
-          A négyhetes ív
+          A négyhetes menetrend
         </h2>
         <ol className="mt-5 grid gap-3 sm:grid-cols-2">
           {PROGRESSION.map((p) => (

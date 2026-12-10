@@ -67,8 +67,8 @@ export const SEQUENCES: Record<SequenceId, { group: SequenceGroupId; label: stri
     group: "hatha",
     label: "Napüdvözlet, 12 lépéses (Szúrja namaszkár)",
     short: "Napüdvözlet (12 lépés)",
-    description: "A sivánanda és a bihari iskola tizenkét lépéses napüdvözlete: a lépések a légzés ritmusára követik egymást, és a sor a második felében visszafelé ismétlődik.",
-    note: "Az alacsony kitörés és az álló előrehajlás ebben a sorban kissé más kéztartással szerepel, mint az adatlapon.",
+    description: "A sivánanda és a bihari iskola tizenkét lépéses napüdvözlete: a lépések a légzés ritmusára követik egymást, és a sorozat a második felében visszafelé ismétlődik.",
+    note: "Az alacsony kitörés és az álló előrehajlás ebben a sorozatban kissé más kéztartással szerepel, mint az adatlapon.",
     slugs: ["tadasana", "urdhva-hastasana", "uttanasana", "anjaneyasana", "phalakasana", "ashtanga-namaskara", "bhujangasana", "adho-mukha-svanasana"],
   },
   "hatha-sivananda": {

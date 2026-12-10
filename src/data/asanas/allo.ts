@@ -478,14 +478,14 @@ export const allo: Asana[] = [
       body: "Garuda a hindu mitológia sasszerű madara, Visnu hátasa. A garudászana szerepel a Ghéranda-szamhitában, de ott a leírás egyszerűbb; a fonott karú és lábú mai formát Iyengar rögzítette.",
     },
     form: {
-      body: "A támaszkodó térd hajlik, a másik comb átkerül fölötte, a lábfej, ha elér, a vádli mögé akad. A csípő befelé forog és közelít (addukció), a külső csípőizmok nyúlnak. A karok a mellkas előtt keresztezik egymást, a könyökök vállmagasságban.\n\nA lapockák széthúzódnak, a felső hát középső része (rombuszizmok, csuklyásizom középső része) nyúlik.",
+      body: "A támaszkodó térd hajlik, a másik comb átkerül fölötte, a lábfej, ha elér, a vádli mögé akad. A csípő befelé forog és közelít (addukció), a külső csípőizmok nyúlnak. A karok a mellkas előtt keresztezik egymást, a könyökök vállmagasságban.\n\nA lapockák széthúzódnak, a felső hát középső része (rombuszizmok, csuklyás izom középső része) nyúlik.",
       keyPoints: ["Csípő befelé forgatás és közelítés", "Lapockák szétnyílnak", "Támaszkodó térd a lábfej fölött", "Medence vízszintes"],
       breath: "Rövidebb, de egyenletes orrlégzés; a fonás a mellkas elülső részét kissé szűkíti.",
     },
     science: { body: "Célzott vizsgálat nincs; az egyensúlygyakorlatok általános hatásai érvényesek.", evidence: "nincs" },
     indications: ["Vállak és felső hát nyújtása", "Csípő külső oldalának nyújtása", "Egyensúly, összpontosítás"],
     contraindications: { level: "alap", risks: ["terd", "egyensuly", "vall"], items: ["Térdfájdalomnál a láb csak keresztezve, lábujjhegy a talajon.", "Vállsérülésnél a karok csak keresztben, a vállakra téve."] },
-    variations: { easier: "A felső láb lábujja a talajon (rúgótámasz), karok keresztben a vállakon.", harder: "Mélyebb térdhajlítás, előredőlés.", props: "Fal a hát mögött." },
+    variations: { easier: "A felső láb lábujja a talajon (rúgótámasz), karok keresztben a vállakon.", harder: "Mélyebb térdhajlítás, előrehajlás.", props: "Fal a hát mögött." },
     related: ["vrksasana", "utkatasana", "gomukhasana"],
   },
   {

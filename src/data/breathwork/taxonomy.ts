@@ -109,8 +109,8 @@ export const EFFECTS: Record<BreathEffectId, { label: string; short: string; des
     description: "Lassú, megnyújtott kilégzésű légzés: erősíti a vagális szabályozást, csökkenti a szívfrekvenciát és az izgalmi szintet.",
   },
   szimpatikus: {
-    label: "Szimpatikus, energetizáló",
-    short: "Energetizáló",
+    label: "Szimpatikus, élénkítő",
+    short: "Élénkítő",
     description: "Gyors, aktív, hangsúlyos belégzésű vagy pumpáló légzés: emeli az éberséget és a szívfrekvenciát.",
   },
   egyensuly: {
@@ -197,7 +197,7 @@ export const CAUTION: Record<CautionLevel, { label: string; description: string 
   },
   fokozott: {
     label: "Fokozott óvatosság",
-    description: "Érezhető élettani hatású (vérnyomás, szívritmus, vér gázai); fokozatosan, a kizáró okok átgondolásával ajánlott.",
+    description: "Érezhető élettani hatású (vérnyomás, szívritmus, a vér oxigén- és szén-dioxid-szintje); fokozatosan, a kizáró okok átgondolásával ajánlott.",
   },
   magas: {
     label: "Magas kockázatú, felügyeletet igényel",
@@ -261,7 +261,7 @@ export const PHASES: Record<BreathPhaseKind, { label: string; short: string }> =
 /** Az állapot alapú ajánló. */
 export const STATES: Record<BreathStateId, { label: string; feeling: string; direction: string; why: string; caution?: string }> = {
   panik: {
-    label: "Akut stressz, pánik közeli állapot",
+    label: "Akut stressz, pánikközeli állapot",
     feeling: "Hevesen ver a szív, kapkodó, felső mellkasi légzés, szorító érzés, „nem kapok levegőt”.",
     direction: "Egy-két fiziológiás sóhaj, majd lassú, megnyújtott kilégzés orron át; semmi visszatartás, semmi gyorsítás.",
     why: "Pánik közelében a légzés gyakran túl gyors, és a vér CO2-szintje csökken, ami maga is fokozza a tüneteket. A hosszabb kilégzés a baroreflexen és a vagus-idegen át lassítja a szívet; a fiziológiás sóhaj egy-két ciklus alatt megnyitja az összeesett léghólyagocskákat, és csökkenti a légszomj érzését.",

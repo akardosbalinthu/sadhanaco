@@ -156,15 +156,15 @@ const CONVERGE = [
 const CERTIFICATES = [
   {
     src: "/images/oklevelek/rudra-yogpeeth-200.webp",
-    alt: "A Rudra Yogpeeth (Rishikesh) oklevele: Bálint Kardos sikeresen elvégezte a 200 órás jógaoktatói képzést, 2026. október 1. és 24. között.",
-    label: "Jógaoktató, 200 óra · Rudra Yogpeeth, Rishikesh",
+    alt: "A Rudra YogPeeth (Rishikesh) oklevele: Bálint Kardos sikeresen elvégezte a 200 órás jógaoktatói képzést, 2026. október 1. és 24. között.",
+    label: "Jógaoktató, 200 óra · Rudra YogPeeth, Rishikesh",
     w: 2000,
     h: 1373,
   },
   {
     src: "/images/oklevelek/rudra-yogpeeth-300.webp",
-    alt: "A Rudra Yogpeeth (Rishikesh) oklevele: Bálint Kardos sikeresen elvégezte a 300 órás jógaoktatói képzést, 2026. november 1. és 28. között.",
-    label: "Jógaoktató, 300 óra · Rudra Yogpeeth, Rishikesh",
+    alt: "A Rudra YogPeeth (Rishikesh) oklevele: Bálint Kardos sikeresen elvégezte a 300 órás jógaoktatói képzést, 2026. november 1. és 28. között.",
+    label: "Jógaoktató, 300 óra · Rudra YogPeeth, Rishikesh",
     w: 2000,
     h: 1355,
   },

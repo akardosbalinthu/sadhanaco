@@ -10,6 +10,7 @@ import type { Asana } from "@/types/asana";
 import { AsanaFigure } from "@/components/asana-figure";
 import { figureCues } from "@/lib/asana-figure";
 import { Crosslinks } from "@/components/crosslinks";
+import { PracticeCta } from "@/components/practice-cta";
 import { FromTheBlog } from "@/components/blog-links";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
@@ -397,6 +398,7 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
+        <PracticeCta source="aszana" />
         <Crosslinks from={`a:${a.slug}`} targets={["b", "m", "t"]} />
         <FromTheBlog href={`/asanak/${a.slug}`} />
 

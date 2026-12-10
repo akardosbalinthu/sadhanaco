@@ -23,7 +23,7 @@ export function SiteSearchRow() {
 }
 const QUICK = [
   { href: "/eletmod-terkep", label: "Életmód-térkép", note: "3 perces önfelmérés" },
-  { href: "/asanak/tervezo", label: "Ászana-gyakorlástervező", note: "egyéni ászanasor" },
+  { href: "/asanak/tervezo", label: "Ászana-gyakorlástervező", note: "egyéni ászanasorozat" },
   { href: "/nyilt-estek", label: "Nyílt Meditációs Estek", note: "Budapest" },
   { href: "/tudastar", label: "Tudástár", note: "mind a négy enciklopédia" },
 ];

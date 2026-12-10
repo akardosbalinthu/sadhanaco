@@ -112,7 +112,7 @@ export const klinikai: Breathwork[] = [
       pacer: true,
     },
     summary:
-      "Négy egyenlő szakasz (belégzés, tartás, kilégzés, tartás), mindegyik 4 másodperc, mintha egy négyzet oldalain haladnánk körbe. Az egyenletes, kiszámítható ritmus egyszerre nyugtat és fókuszál; a katonai és sürgősségi szakmák stresszkezelésében terjedt el.",
+      "Négy egyenlő szakasz (belégzés, tartás, kilégzés, tartás), mindegyik 4 másodperc, mintha egy négyzet oldalain haladnánk körbe. Az egyenletes, kiszámítható ritmus egyszerre nyugtat és összpontosít; a katonai és sürgősségi szakmák stresszkezelésében terjedt el.",
     history: {
       period: "Jógikus előzmény (szama vritti); modern formája a 2000-es évek, katonai képzésből",
       figures: ["Mark Divine (volt Navy SEAL parancsnok, SEALFIT)", "Dave Grossman (On Combat)"],
@@ -121,7 +121,7 @@ export const klinikai: Breathwork[] = [
         "Mark Divine: The Way of the SEAL (2013)",
         "Dave Grossman, Loren Christensen: On Combat (2004)",
       ],
-      body: "Az egyenlő arányú légzés (szama vritti, 16. tétel) a jógikus pránájáma ősi formája. A négy egyenlő fázisú dobozlégzést Mark Divine, az amerikai haditengerészet különleges egységének volt parancsnoka tette ismertté a 2010-es években, aki a jógából vette át, és a SEALFIT képzésben stresszkezelésre és fókuszálásra tanította.\n\nA rendőrségi, katonai és sürgősségi képzésekben a rokon „taktikai légzéssel” (68. tétel) együtt terjedt el, ma a klinikai stresszkezelésben is általános.",
+      body: "Az egyenlő arányú légzés (szama vritti, 16. tétel) a jógikus pránájáma ősi formája. A négy egyenlő fázisú dobozlégzést Mark Divine, az amerikai haditengerészet különleges egységének volt parancsnoka tette ismertté a 2010-es években, aki a jógából vette át, és a SEALFIT képzésben stresszkezelésre és összpontosításra tanította.\n\nA rendőrségi, katonai és sürgősségi képzésekben a rokon „taktikai légzéssel” (68. tétel) együtt terjedt el, ma a klinikai stresszkezelésben is általános.",
     },
     method: {
       body: "A gyakorló orron át 4 másodperc alatt belélegzik, 4 másodpercig tartja a levegőt teli tüdővel, 4 másodperc alatt kilélegzik, majd 4 másodpercig üres tüdővel tart. A tartások lazák: a gégefő nem zár erősen, a vállak és az arc ellazultak. Segíthet, ha a gyakorló egy négyzet oldalain vezeti végig a figyelmét vagy a tekintetét.\n\nA légzés nem kell, hogy mély legyen; a cél az egyenletes ritmus. Ha a 4 másodperces tartás nehéz, rövidebb (3 mp) fázisokkal érdemes kezdeni.",
@@ -134,7 +134,7 @@ export const klinikai: Breathwork[] = [
       cycle: "4-6 kör akut helyzetben, gyakorlásként 5 perc.",
     },
     science: {
-      body: "Balban és munkatársai (2023) vizsgálatában a dobozlégzés is javította a hangulatot és csökkentette a szorongást, bár a ciklikus sóhajtásnál kisebb mértékben. A percenkénti kb. 4 légzés a lassú légzés tartományába esik, amely növeli a HRV-t (Russo és mtsai, 2017). A rövid tartások enyhén emelik a CO2-szintet, ami a kemoreflexen át nyugtató hatású lehet.\n\nA fókuszra gyakorolt hatást főként a számolás és a ritmus kiszámíthatósága magyarázza, amely leköti a figyelmet és csökkenti a rágódást.",
+      body: "Balban és munkatársai (2023) vizsgálatában a dobozlégzés is javította a hangulatot és csökkentette a szorongást, bár a ciklikus sóhajtásnál kisebb mértékben. A percenkénti kb. 4 légzés a lassú légzés tartományába esik, amely növeli a HRV-t (Russo és mtsai, 2017). A rövid tartások enyhén emelik a CO2-szintet, ami a kemoreflexen át nyugtató hatású lehet.\n\nAz összpontosításra gyakorolt hatást főként a számolás és a ritmus kiszámíthatósága magyarázza, amely leköti a figyelmet és csökkenti a rágódást.",
       mechanisms: [
         "Lassú légzés: nagyobb HRV, paraszimpatikus aktiváció",
         "Rövid tartások: enyhe CO2-emelkedés",
@@ -143,7 +143,7 @@ export const klinikai: Breathwork[] = [
       evidence: "elozetes",
     },
     indications: [
-      "Stresszhelyzet előtti vagy közbeni fókuszálás (vizsga, előadás, sürgősségi helyzet)",
+      "Stresszhelyzet előtti vagy közbeni összpontosítás (vizsga, előadás, sürgősségi helyzet)",
       "Rágódás, szétszórt figyelem",
       "Mérsékelt szorongás",
       "A ritmikus, tartásos légzés kezdő gyakorlata",

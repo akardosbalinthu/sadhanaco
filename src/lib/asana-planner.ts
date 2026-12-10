@@ -33,12 +33,12 @@ export const LEVEL_OPTIONS: Option[] = [
 ];
 export const TIME_OPTIONS = [10, 20, 30, 45, 60] as const;
 export const GOAL_OPTIONS: Option[] = [
-  { label: "Nyugalom, stresszoldás", hint: "Lassabb tempó, több előredőlés és pihenés." },
+  { label: "Nyugalom, stresszoldás", hint: "Lassabb tempó, több előrehajlás és pihenés." },
   { label: "Hajlékonyság, mozgékonyság", hint: "Csípő, comb hátsó része, gerinc." },
   { label: "Erő és stabilitás", hint: "Álló helyzetek, kartámaszok, törzsizmok." },
   { label: "Egészséges hát és jobb testtartás", hint: "Kíméletes hátrahajlások és csavarások." },
   { label: "Több energia", hint: "Élénkítő, felfelé nyitó helyzetek." },
-  { label: "Jobb alvás, esti levezetés", hint: "Csendesítő, földközeli helyzetek." },
+  { label: "Jobb alvás, esti levezetés", hint: "Csendesítő, talajon végzett helyzetek." },
   { label: "Egyensúly és fókusz", hint: "Egy lábon álló helyzetek, figyelem." },
 ];
 export const AREA_OPTIONS: Option[] = [
@@ -147,10 +147,10 @@ const SLOTS: Record<SlotId, { title: string; description: string; cats: AsanaCat
   ero: { title: "Kartámasz és törzserő", description: "A vállöv és a törzs stabilitása.", cats: ["kartamasz"] },
   hatra: { title: "Hátrahajlás", description: "A törzs elejének nyitása, a hátizmok erősítése.", cats: ["hatrahajlas"] },
   csavar: { title: "Csavarás", description: "A gerinc forgása, a hátizmok kiegyensúlyozása a hajlások után.", cats: ["csavaras"] },
-  elore: { title: "Előredőlés és csípőnyitás", description: "Csendesítő nyújtás a comb hátsó részén és a csípő körül.", cats: ["eloredoles", "ulo", "fekvo"] },
+  elore: { title: "Előrehajlás és csípőnyitás", description: "Csendesítő nyújtás a comb hátsó részén és a csípő körül.", cats: ["eloredoles", "ulo", "fekvo"] },
   ford: { title: "Lábak fel", description: "Kíméletes fordított helyzet a levezetés előtt.", cats: ["forditott"] },
 };
-/** Álló előredőlések: az álló részbe tartoznak, nem a talajon végzett levezetésbe. */
+/** Álló előrehajlások: az álló részbe tartoznak, nem a talajon végzett levezetésbe. */
 const STANDING_FOLDS = new Set(["uttanasana", "padangusthasana", "padahastasana", "prasarita-padottanasana", "parsvottanasana", "ardha-uttanasana"]);
 const SLOT_ORDER: SlotId[] = ["allo", "egyensuly", "ero", "hatra", "csavar", "elore", "ford"];
 
@@ -251,7 +251,7 @@ function buildSession(ctx: Ctx, variant: "A" | "B", minutes: number): Session {
   if (sunOk) {
     const rounds = minutes <= 20 ? 2 : minutes <= 30 ? 3 : minutes <= 45 ? 4 : 5;
     const items = SUN.map((s) => item(ctx, s, 5)!);
-    phases.push({ id: "napudvozlet", title: "Napüdvözlet", description: "Egy légzés egy mozdulat; a sor második fele visszafelé ismétlődik (a kitörésben a másik láb lép hátra).", items, rounds });
+    phases.push({ id: "napudvozlet", title: "Napüdvözlet", description: "Egy légzés egy mozdulat; a sorozat második fele visszafelé ismétlődik (a kitörésben a másik láb lép hátra).", items, rounds });
     used += rounds * (ctx.flow ? 70 : 90);
   }
 
@@ -383,7 +383,7 @@ export const PROGRESSION = [
   { week: "1. hét", text: "Ismerkedés: a kitartások kétharmadáig maradj, és figyeld, melyik helyzet hogyan esik. Inkább kevesebb, mint túl sok." },
   { week: "2. hét", text: "A teljes kitartások. Ha egy helyzet fáj vagy szédít, hagyd ki, vagy válassz helyette egyszerűbbet az adatlapon." },
   { week: "3. hét", text: "Mélyítés: a fő rész helyzeteiben két légzéssel maradj tovább, ha a légzés közben is nyugodt és egyenletes marad." },
-  { week: "4. hét", text: "Összegzés: figyeld meg, mi változott (alvás, hangulat, mozgékonyság). Ha minden jól megy, kezdheted újra a tervezőt egy szinttel feljebb." },
+  { week: "4. hét", text: "Összegzés: figyeld meg, mi változott (alvás, hangulat, mozgékonyság). Ha minden jól megy, töltsd ki újra a tervezőt egy szinttel feljebb." },
 ];
 
 export function formatHold(i: PlanItem): string {

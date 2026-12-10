@@ -530,7 +530,7 @@ export const hatha: Breathwork[] = [
       evidence: "elozetes",
     },
     indications: [
-      "Akut szorongás, nyugtalanság, pánik közeli állapot",
+      "Akut szorongás, nyugtalanság, pánikközeli állapot",
       "Elalvási nehézség",
       "Rágódás, túlpörgés",
       "Orrmelléküregek szellőzésének támogatása (kiegészítőként)",
