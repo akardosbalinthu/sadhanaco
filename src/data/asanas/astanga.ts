@@ -1,9 +1,9 @@
 import type { Asana } from "@/types/asana";
 import { ASHTANGA, LOY, YMALA } from "./sources";
 
-const STRAIGHT = { a: 0, b: 0, c: -80 };
+const STRAIGHT = { a: 5, b: 5, c: -80 };
 const KNEE_UP = { a: -48, b: 96, c: 0 };
-const HALF_LOTUS = { a: 6, b: 172 };
+const HALF_LOTUS = { a: 10, b: -172 };
 
 /** Az astanga vinjásza első, második és záró sorozatának helyzetei (86–111.) */
 export const astanga: Asana[] = [
@@ -45,7 +45,7 @@ export const astanga: Asana[] = [
     goals: ["mobilitas"],
     areas: ["comb-hata", "labak"],
     variantOf: "paschimottanasana",
-    pose: { view: "side", torso: [-28, -12], head: 8, arms: [{ a: 18, b: 8 }, { a: 20, b: 10 }], legs: [STRAIGHT, { a: 4, b: 180, c: 180 }] },
+    pose: { view: "side", torso: [-28, -12], head: 8, arms: [{ a: 18, b: 8 }, { a: 20, b: 10 }], legs: [STRAIGHT, { a: 10, b: 178, c: 180 }] },
     summary: "Ülő előrehajlás, az egyik láb nyújtva, a másik a hős ülés szerint hátrahajlítva. A nyújtott láb hátsó oldalát és a hajlított láb elülső combját egyszerre dolgoztatja.",
     history: { period: "20. század", texts: [LOY, YMALA], body: `A név szó szerint: „három tag (lábfej, térd, ülőcsont) egy lábfej felé néző arccal”. ${ASHTANGA}` },
     form: {
@@ -609,7 +609,7 @@ export const astanga: Asana[] = [
     difficulty: 2,
     goals: ["mobilitas", "hat"],
     areas: ["gerinc", "csipo"],
-    pose: { view: "side", torso: [-88, -92], head: -96, arms: [{ a: 40, b: 70 }, { a: 130, b: 100, c: 180 }], legs: [{ a: 4, b: 178, c: 180 }, HALF_LOTUS] },
+    pose: { view: "side", torso: [-88, -92], head: -96, arms: [{ a: 40, b: 70 }, { a: 130, b: 100, c: 180 }], legs: [{ a: 10, b: 178, c: 180 }, HALF_LOTUS] },
     summary: "Ülve a lábak az egyik oldalra hajlítva (az egyik hős ülésben, a másik félig lótuszban vagy egyszerűen keresztben), a törzs a másik irányba fordul. Kíméletes, egyenes gerincű csavarás.",
     history: { period: "20. század", texts: [LOY, YMALA], body: `Bharadvádzsa a védikus hagyomány egyik bölcse. Iyengar két változatát írja le; a félig lótusz nélküli forma a mai órákon gyakori, várandósok számára is módosítható csavarás. ${ASHTANGA}` },
     form: {

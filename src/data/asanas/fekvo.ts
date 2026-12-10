@@ -158,7 +158,7 @@ export const fekvo: Asana[] = [
     difficulty: 1,
     goals: ["lecsendesedes", "hat", "legzes"],
     areas: ["gerinc", "csipo"],
-    pose: { view: "side", torso: [12, 22], head: 40, arms: [{ a: 8, b: 2 }, { a: 10, b: 4 }], legs: [{ a: 16, b: 180, c: 180 }, { a: 18, b: 178, c: 180 }] },
+    pose: { view: "side", torso: [-6, 14], head: 32, arms: [{ a: 8, b: 2 }, { a: 10, b: 4 }], legs: [{ a: 25, b: 177, c: 180 }, { a: 26, b: 178, c: 180 }] },
     summary:
       "Térdelésből a törzs a combokra hajlik, a homlok a talajon, a karok előre vagy a test mellé nyúlnak. A gyakorlás közbeni pihenés helyzete, amely a hátat gyengéden nyújtja.",
     history: { period: "20. század", texts: [], body: "A bála „gyermek”. A pihenő, összegömbölyödő térdelés a modern jógaórák alapvető pihenőhelyzetévé vált; a klasszikus szövegekben nem szerepel." },

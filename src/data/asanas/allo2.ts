@@ -70,7 +70,7 @@ export const allo2: Asana[] = [
     goals: ["mobilitas", "lecsendesedes"],
     areas: ["comb-hata", "gerinc"],
     variantOf: "uttanasana",
-    pose: { view: "side", torso: [70, 96], head: 104, arms: [{ a: 82, b: 96, c: 0 }, { a: 80, b: 94, c: 0 }], legs: [STAND, STAND2] },
+    pose: { view: "side", torso: [70, 96], head: 104, arms: [{ a: 143, b: 24, c: 0 }, { a: 143, b: 24, c: 0 }], legs: [{ a: 90, b: 90, c: 0 }, { a: 88, b: 90, c: 0 }] },
     summary: "Álló előrehajlás, amelyben a mutató- és középső ujjak a nagylábujjakat fogják. Az astanga álló sorozatának első helyzete.",
     history: { period: "20. század", texts: [LOY, YMALA], body: `A pádángustha „nagylábujj”. ${ASHTANGA} Az álló sorozat ezzel a helyzettel kezdődik.` },
     form: {
@@ -96,7 +96,7 @@ export const allo2: Asana[] = [
     goals: ["mobilitas", "lecsendesedes"],
     areas: ["comb-hata", "kar"],
     variantOf: "uttanasana",
-    pose: { view: "side", torso: [70, 96], head: 104, arms: [{ a: 88, b: 92, c: 180 }, { a: 86, b: 90, c: 180 }], legs: [STAND, STAND2] },
+    pose: { view: "side", torso: [70, 96], head: 104, arms: [{ a: 143, b: 24, c: 180 }, { a: 143, b: 24, c: 180 }], legs: [{ a: 90, b: 90, c: 0 }, { a: 88, b: 90, c: 0 }] },
     summary: "Álló előrehajlás, a tenyerek felfelé nézve a talpak alá csúsznak. Az astanga álló sorozatában a nagylábujj-fogást követi.",
     history: { period: "20. század", texts: [LOY, YMALA], body: `${ASHTANGA} Egyes hagyományokban (például a bihari iskolában) a pádahasztászana név az egyszerű álló előrehajlást jelöli.` },
     form: {
@@ -122,7 +122,7 @@ export const allo2: Asana[] = [
     goals: ["mobilitas", "egyensuly"],
     areas: ["comb-hata", "gerinc", "csipo"],
     variantOf: "trikonasana",
-    pose: { view: "side", torso: [32, 40], head: 40, arms: [{ a: 95, b: 90, c: 0 }, { a: -85, b: -85 }], legs: [{ a: 65, b: 65, c: 0 }, { a: 115, b: 115, c: 0 }] },
+    pose: { view: "side", torso: [18, 30], head: 30, arms: [{ a: 67, b: 64, c: 0 }, { a: -85, b: -85 }], legs: [{ a: 65, b: 65, c: 0 }, { a: 115, b: 115, c: 0 }] },
     summary: "Rövid terpeszben a törzs az elöl lévő láb fölé hajlik és megfordul: az ellentétes kéz a láb mellé kerül, a másik felfelé nyúlik. Csavarás, előrehajlás és egyensúly egyben.",
     history: { period: "20. század", texts: [LOY, YMALA], body: `A parivritta „megfordított, elcsavart”. ${MODERN_STANDING}` },
     form: {
@@ -148,7 +148,7 @@ export const allo2: Asana[] = [
     goals: ["mobilitas", "ero", "egyensuly"],
     areas: ["gerinc", "labak", "csipo"],
     variantOf: "parsvakonasana",
-    pose: { view: "side", torso: [-15, -10], head: -5, arms: [{ a: 95, b: 90, c: 0 }, { a: -25, b: -25 }], legs: [{ a: 5, b: 90, c: 0 }, { a: 140, b: 140, c: 180 }] },
+    pose: { view: "side", torso: [-15, -10], head: -5, arms: [{ a: 95, b: 90, c: 0 }, { a: -25, b: -25 }], legs: [{ a: 5, b: 90, c: 0 }, { a: 148, b: 148, c: 180 }] },
     summary: "Kitörésben a törzs az elöl lévő comb fölé hajlik és megfordul, az ellentétes könyök vagy kéz a térd külső oldalához kerül. Erős csavarás hajlított lábon.",
     history: { period: "20. század", texts: [LOY, YMALA], body: MODERN_STANDING },
     form: {
@@ -224,7 +224,7 @@ export const allo2: Asana[] = [
     difficulty: 2,
     goals: ["csipo", "mobilitas"],
     areas: ["csipo", "comb-hata", "labak"],
-    pose: { view: "front", torso: [-80, -85], head: -88, arms: [{ a: 100, b: -120 }, { a: 80, b: -60 }], legs: [{ a: 20, b: 110 }, { a: 150, b: 150 }] },
+    pose: { view: "front", torso: [-80, -85], head: -88, arms: [{ a: 100, b: -120 }, { a: 80, b: -60 }], legs: [{ a: 20, b: 110 }, { a: 141, b: 141 }] },
     summary: "Széles terpeszben az egyik térd mélyen hajlik, a másik láb nyújtva marad, lábujjai felfelé néznek. A nyújtott oldal belső combját és a hajlított oldal csípőjét és bokáját mozgatja.",
     history: { period: "20. század", texts: [LOY], body: "Szkanda a háború istene a hindu mitológiában. Iyengar ezen a néven egy egészen más, haladó helyzetet ír le; az oldalsó guggolás a mai órákon kapta a nevet." },
     form: {
@@ -326,7 +326,7 @@ export const allo2: Asana[] = [
     goals: ["egyensuly", "csipo"],
     areas: ["csipo", "comb-hata", "vall"],
     variantOf: "uttanasana",
-    pose: { view: "side", torso: [70, 96], head: 104, arms: [{ a: 95, b: 90, c: 0 }, { a: 150, b: 20 }], legs: [{ a: 30, b: 170 }, STAND] },
+    pose: { view: "side", torso: [70, 96], head: 104, arms: [{ a: 151, b: 32, c: 0 }, { a: -110, b: -60 }], legs: [{ a: 30, b: -172 }, { a: 90, b: 90, c: 0 }] },
     summary: "Egy lábon állva a másik láb félig lótuszhelyzetben, a kéz hátul fogja a lábfejet, a törzs előrehajlik. Az astanga álló sorozatának egyik nehéz eleme.",
     history: { period: "20. század", texts: [LOY, YMALA], body: ASHTANGA },
     form: {

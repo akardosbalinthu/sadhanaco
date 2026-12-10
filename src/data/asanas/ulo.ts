@@ -14,7 +14,7 @@ export const ulo: Asana[] = [
     difficulty: 1,
     goals: ["tartas", "hat"],
     areas: ["gerinc", "comb-hata", "torzs"],
-    pose: { view: "side", torso: [-90, -90], head: -90, arms: [{ a: 94, b: 90, c: 0 }, { a: 92, b: 88, c: 0 }], legs: [{ a: 0, b: 0, c: -80 }, { a: 2, b: 2, c: -80 }] },
+    pose: { view: "side", torso: [-90, -90], head: -90, arms: [{ a: 94, b: 90, c: 0 }, { a: 92, b: 88, c: 0 }], legs: [{ a: 5, b: 5, c: -80 }, { a: 6, b: 6, c: -80 }] },
     summary:
       "Egyenes ülés nyújtott lábakkal, a kezek a csípő mellett támaszkodnak. Az ülő helyzetek alapja: megmutatja, mennyire tud a medence függőlegesen állni, ha a comb hátsó izmai nyújtva vannak.",
     history: { period: "20. század", texts: [LOY], body: "A danda jelentése „bot”. Az egyenes ülés mint önálló ászana a modern jógában jelent meg; az ülő előrehajlások és csavarások kiinduló helyzete." },
@@ -40,7 +40,7 @@ export const ulo: Asana[] = [
     difficulty: 1,
     goals: ["meditacio", "lecsendesedes", "csipo"],
     areas: ["csipo", "gerinc"],
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 105, b: 30 }, { a: 75, b: 150 }], legs: [{ a: 20, b: 165 }, { a: 160, b: 15 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 105, b: 30 }, { a: 75, b: 150 }], legs: [{ a: 10, b: 172 }, { a: 170, b: 8 }] },
     summary:
       "Egyszerű, keresztezett lábú ülés, amelyben a lábfejek a térd alatt vagy előtt nyugszanak. A meditáció és a légzőgyakorlatok leggyakoribb ülése, amely a legtöbb ember számára kellékkel elérhető.",
     history: {
@@ -70,7 +70,7 @@ export const ulo: Asana[] = [
     difficulty: 2,
     goals: ["meditacio", "csipo"],
     areas: ["csipo", "gerinc"],
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 20 }, { a: 80, b: 160 }], legs: [{ a: 18, b: 170 }, { a: 162, b: 12 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 20 }, { a: 80, b: 160 }], legs: [{ a: 8, b: 174 }, { a: 172, b: 6 }] },
     summary:
       "Klasszikus meditációs ülés, amelyben az egyik sarok a gát közelében, a másik előtte vagy fölötte nyugszik. A hatha-jóga kézikönyvei a legfontosabb ászanának tartják.",
     history: {
@@ -100,7 +100,7 @@ export const ulo: Asana[] = [
     difficulty: 4,
     goals: ["meditacio", "csipo"],
     areas: ["csipo", "labak", "gerinc"],
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 30 }, { a: 80, b: 150 }], legs: [{ a: 25, b: 165 }, { a: 155, b: 15 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 30 }, { a: 80, b: 150 }], legs: [{ a: 12, b: -172 }, { a: 168, b: -8 }] },
     summary:
       "A meditáció jelképévé vált ülés, amelyben mindkét lábfej a szemközti comb tetején nyugszik. Rendkívül stabil, de a csípő nagy kifelé forgatását igényli; ha ez hiányzik, a térd fizeti meg az árát.",
     history: {
@@ -134,7 +134,7 @@ export const ulo: Asana[] = [
     difficulty: 1,
     goals: ["meditacio", "tartas"],
     areas: ["labak", "gerinc"],
-    pose: { view: "side", torso: [-90, -90], head: -90, arms: [{ a: 80, b: 10 }, { a: 82, b: 12 }], legs: [{ a: 0, b: 180, c: 180 }, { a: 2, b: 178, c: 180 }] },
+    pose: { view: "side", torso: [-90, -90], head: -90, arms: [{ a: 80, b: 10 }, { a: 82, b: 12 }], legs: [{ a: 12, b: 178, c: 180 }, { a: 13, b: 177, c: 180 }] },
     summary:
       "Térdelő ülés a sarkakon, egyenes gerinccel. Egyszerű, stabil meditációs ülés azoknak, akiknek a keresztezett lábú ülés nehéz; a japán szeiza ugyanez a testhelyzet.",
     history: {
@@ -171,7 +171,7 @@ export const ulo: Asana[] = [
     difficulty: 3,
     goals: ["meditacio", "mobilitas"],
     areas: ["labak", "csipo"],
-    pose: { view: "side", torso: [-90, -90], head: -90, arms: [{ a: 78, b: 6 }, { a: 80, b: 8 }], legs: [{ a: 0, b: 180, c: 180 }, { a: 2, b: 178, c: 180 }] },
+    pose: { view: "side", torso: [-90, -90], head: -90, arms: [{ a: 78, b: 6 }, { a: 80, b: 8 }], legs: [{ a: 12, b: 178, c: 180 }, { a: 13, b: 177, c: 180 }] },
     summary:
       "Térdelő ülés, amelyben a fenék a két sarok között, a talajon vagy egy téglán nyugszik. A comb elülső oldalát és a bokát nyújtja, és a meditáció egyik klasszikus ülése.",
     history: { period: "a 15. századtól", texts: [HYP, GS, LOY], body: "A Hatha-jóga-pradípiká (1.21) a korai ászanák között említi. A víra „hős”. Iyengar rendszerében a térd- és lábproblémák egyik alapvető, kellékkel módosított helyzete." },
@@ -197,7 +197,7 @@ export const ulo: Asana[] = [
     difficulty: 3,
     goals: ["mobilitas", "csipo", "tartas"],
     areas: ["vall", "csipo"],
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: -100, b: 100 }, { a: 100, b: -80 }], legs: [{ a: 150, b: 12 }, { a: 30, b: 168 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: -100, b: 100 }, { a: 100, b: -80 }], legs: [{ a: 165, b: 4 }, { a: 15, b: 176 }] },
     summary:
       "Ülés egymásra rakott térdekkel, miközben az egyik kéz felülről, a másik alulról a hát mögött kapaszkodik egymásba. A vállak és a csípő külső oldalának mozgékonyságát egyszerre mutatja meg.",
     history: { period: "a 15. századtól", texts: [HYP, GS], body: "A Hatha-jóga-pradípiká (1.20) a legkorábban leírt ászanák között említi. A név (gó: tehén, mukha: arc) az egymásra rakott térdek alakjára utal; a karok helyzete később került a leírásba." },
@@ -223,7 +223,7 @@ export const ulo: Asana[] = [
     difficulty: 1,
     goals: ["csipo", "mobilitas", "lecsendesedes"],
     areas: ["csipo"],
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 85, b: 95 }, { a: 95, b: 85 }], legs: [{ a: 20, b: 160 }, { a: 160, b: 20 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 85, b: 95 }, { a: 95, b: 85 }], legs: [{ a: -5, b: 160 }, { a: -175, b: 20 }] },
     summary:
       "Ülés összeillesztett talpakkal, a térdek oldalra nyílnak. A belső combizmokat gyengéden nyújtja, és sokaknak kényelmes, nyitott ülés.",
     history: { period: "a 15. századtól", texts: [HYP, LOY], body: "A Hatha-jóga-pradípiká (1.53-54) bhadrászanája hasonló, összeillesztett talpú ülés. A baddha konászana nevet Iyengar tette ismertté; a hétköznapi nyelvben pillangónak hívják." },
@@ -249,7 +249,7 @@ export const ulo: Asana[] = [
     difficulty: 2,
     goals: ["mobilitas", "csipo"],
     areas: ["comb-hata", "csipo"],
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 95 }, { a: 80, b: 85 }], legs: [{ a: 10, b: 10, c: -80 }, { a: 170, b: 170, c: -100 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 95 }, { a: 80, b: 85 }], legs: [{ a: 6, b: 6, c: -80 }, { a: 174, b: 174, c: -100 }] },
     summary:
       "Ülés széles terpeszben nyújtott lábakkal, egyenes törzzsel vagy előredőléssel. A comb belső és hátsó oldalát egyszerre nyújtja.",
     history: { period: "20. század", texts: [LOY], body: "Az upavistha „ülő”, a kona „szög”. A helyzet a 20. századi jógában lett önálló ászana." },
@@ -301,7 +301,7 @@ export const ulo: Asana[] = [
     difficulty: 2,
     goals: ["mobilitas", "lecsendesedes", "hat"],
     areas: ["comb-hata", "gerinc"],
-    pose: { view: "side", torso: [-25, -10], head: 10, arms: [{ a: 20, b: 10 }, { a: 22, b: 12 }], legs: [{ a: 0, b: 0, c: -80 }, { a: 2, b: 2, c: -80 }] },
+    pose: { view: "side", torso: [-25, -10], head: 10, arms: [{ a: 20, b: 10 }, { a: 22, b: 12 }], legs: [{ a: 5, b: 5, c: -80 }, { a: 6, b: 6, c: -80 }] },
     summary:
       "Nyújtott lábú ülésből a törzs a lábak fölé hajlik. A test teljes hátsó oldalát (a pascsima, „nyugati” oldalt) nyújtja, és a hatha-jóga egyik legrégebbi ászanája.",
     history: {
@@ -334,7 +334,7 @@ export const ulo: Asana[] = [
     difficulty: 2,
     goals: ["mobilitas", "lecsendesedes", "csipo"],
     areas: ["comb-hata", "csipo", "gerinc"],
-    pose: { view: "side", torso: [-28, -12], head: 8, arms: [{ a: 18, b: 8 }, { a: 20, b: 10 }], legs: [{ a: 0, b: 0, c: -80 }, { a: 30, b: 175 }] },
+    pose: { view: "side", torso: [-28, -12], head: 8, arms: [{ a: 18, b: 8 }, { a: 20, b: 10 }], legs: [{ a: 5, b: 5, c: -80 }, { a: 10, b: 176 }] },
     summary:
       "Az egyik láb nyújtva, a másik behajlítva, talpa a belső combhoz simul; a törzs a nyújtott láb fölé hajlik. Az ülő előrehajlás aszimmetrikus, könnyebben elérhető változata.",
     history: { period: "20. század", texts: [LOY, "K. Pattabhi Jois: Yoga Mala (1962)"], body: "A dzsánu „térd”, a sírsa „fej”. A 20. századi mysore-i hagyomány ülő sorozatainak alapeleme." },
@@ -361,7 +361,7 @@ export const ulo: Asana[] = [
     goals: ["mobilitas", "hat", "legzes"],
     areas: ["gerinc", "csipo", "vall"],
     variantOf: "matsyendrasana",
-    pose: { view: "side", torso: [-88, -92], head: -95, arms: [{ a: 20, b: -80 }, { a: 118, b: 96, c: 180 }], legs: [{ a: -40, b: 98, c: 0 }, { a: 5, b: 178 }] },
+    pose: { view: "side", torso: [-88, -92], head: -95, arms: [{ a: 20, b: -80 }, { a: 118, b: 96, c: 180 }], legs: [{ a: -40, b: 98, c: 0 }, { a: 10, b: 176 }] },
     summary:
       "Ülő csavarás: az egyik térd felhúzva, a lábfej a másik comb mellett, a törzs a felhúzott térd felé fordul. A háti gerincszakasz forgását és a csípő külső oldalát mozgatja.",
     history: {

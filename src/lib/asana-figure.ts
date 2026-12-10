@@ -28,6 +28,8 @@ export type Pose = {
   legs: [Limb, Limb];
   /** Szemből nézve a vállak és a csípők fél szélessége (alapból 12 és 8). */
   width?: { shoulder?: number; hip?: number };
+  /** Szemből nézve a néző felé hajló törzs rövidülése (0–1), például terpeszes előrehajlásban. */
+  torsoScale?: number;
   /** Kellék a rajzon: matrac helyett fal, szék vagy párna. */
   prop?: "fal" | "parna";
 };
@@ -82,9 +84,10 @@ export type Geometry = {
 
 export function figureGeometry(pose: Pose): Geometry {
   const hipC: P = { x: 0, y: 0 };
-  const mid = step(hipC, pose.torso[0], L.torsoLow);
-  const neck = step(mid, pose.torso[1], L.torsoHigh);
-  const head = step(neck, pose.head, L.neck);
+  const ts = pose.torsoScale ?? 1;
+  const mid = step(hipC, pose.torso[0], L.torsoLow * ts);
+  const neck = step(mid, pose.torso[1], L.torsoHigh * ts);
+  const head = step(neck, pose.head, L.neck * ts);
   const front = pose.view !== "side";
   const top = pose.view === "top";
   const sw = front ? (pose.width?.shoulder ?? 12) : 0;

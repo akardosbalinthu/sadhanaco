@@ -17,7 +17,7 @@ export const modern: Asana[] = [
     goals: ["hat", "tartas", "legzes"],
     areas: ["gerinc", "torzs"],
     variantOf: "bhujangasana",
-    pose: { view: "side", torso: [-8, -30], head: -36, arms: [{ a: 96, b: 0, c: 0 }, { a: 94, b: -2, c: 0 }], legs: [{ a: 180, b: 180, c: 180 }, { a: 178, b: 178, c: 180 }] },
+    pose: { view: "side", torso: [-16, -34], head: -40, arms: [{ a: 96, b: 0, c: 0 }, { a: 94, b: -2, c: 0 }], legs: [{ a: 174, b: 174, c: 180 }, { a: 174, b: 174, c: 180 }] },
     summary: "Hason fekve az alkarokon támaszkodva a mellkas felemelkedik, a könyökök a vállak alatt. A kobra kíméletes, támasztott változata, amely a gerinc nyújtását izomerő nélkül is lehetővé teszi.",
     history: { period: "20. század", texts: [], body: `A szálamba „támasztott”. ${MODERN_CLASS}` },
     form: {
@@ -195,7 +195,7 @@ export const modern: Asana[] = [
     goals: ["mobilitas", "energia"],
     areas: ["vall", "torzs", "gerinc"],
     variantOf: "vasisthasana",
-    pose: { view: "front", torso: [-12, -32], head: -40, width: { hip: 2 }, arms: [{ a: 86, b: 86 }, { a: -150, b: -165 }], legs: [{ a: 150, b: 150 }, { a: 170, b: 108 }] },
+    pose: { view: "front", torso: [-12, -32], head: -40, width: { hip: 2 }, arms: [{ a: 55, b: 54 }, { a: -150, b: -165 }], legs: [{ a: 150, b: 150 }, { a: 170, b: 108 }] },
     summary: "Oldalsó deszkából a felső láb hátralép, a medence megemelkedik, a test hátrahajlik, a felső kar ívben a fej fölé nyúlik. Dinamikus, nyitó mozdulat a modern vinjásza-órákról.",
     history: { period: "21. század", texts: [], body: `A „Wild Thing” nevet az anuszára jóga tette ismertté a 2000-es években, a szanszkrit név (csamatkára, „csoda”) utólagos. ${MODERN_CLASS}` },
     form: {
@@ -220,7 +220,7 @@ export const modern: Asana[] = [
     difficulty: 5,
     goals: ["mobilitas", "csipo"],
     areas: ["comb-hata", "csipo", "labak"],
-    pose: { view: "side", torso: [-90, -92], head: -95, arms: [{ a: -94, b: -96 }, { a: -92, b: -94 }], legs: [{ a: 0, b: 0, c: -80 }, { a: 180, b: 180, c: 180 }] },
+    pose: { view: "side", torso: [-90, -92], head: -95, arms: [{ a: -94, b: -96 }, { a: -92, b: -94 }], legs: [{ a: 5, b: 5, c: -80 }, { a: 175, b: 175, c: 180 }] },
     summary: "Előre-hátra spárga: az egyik láb előre, a másik hátra nyúlik a talajon, a törzs függőleges. Hanumán ugrását idézi; az egyik láb hátsó és a másik láb elülső oldalát egyszerre nyújtja végletesen.",
     history: { period: "20. század", texts: [LOY], body: "Hanumán, a Rámájana majomistene egyetlen ugrással szelte át a tengert Lankáig. Iyengar a Light on Yoga-ban írja le." },
     form: {
@@ -246,7 +246,7 @@ export const modern: Asana[] = [
     goals: ["mobilitas", "legzes"],
     areas: ["torzs", "comb-hata"],
     variantOf: "janu-sirsasana",
-    pose: { view: "front", torso: [-40, -14], head: -20, arms: [{ a: 20, b: 10 }, { a: -20, b: 0 }], legs: [{ a: 4, b: 4, c: -80 }, { a: 160, b: 20 }] },
+    pose: { view: "front", torso: [-40, -14], head: -20, arms: [{ a: 20, b: 10 }, { a: -20, b: 0 }], legs: [{ a: 5, b: 5, c: -80 }, { a: 174, b: 12 }] },
     summary: "Ülve az egyik láb nyújtva oldalra, a másik behajlítva; a törzs a nyújtott láb fölé oldalra hajlik és felfelé fordul, a felső kar a fej fölött nyúlik. A törzs oldalát és a bordaközi izmokat nyújtja.",
     history: { period: "20. század", texts: [LOY], body: "Iyengar a Light on Yoga-ban írja le a fejtérd-póz megfordított változataként." },
     form: {
@@ -349,7 +349,7 @@ export const modern: Asana[] = [
     goals: ["meditacio", "csipo"],
     areas: ["csipo"],
     variantOf: "padmasana",
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 30 }, { a: 80, b: 150 }], legs: [{ a: 25, b: 165 }, { a: 160, b: 14 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 30 }, { a: 80, b: 150 }], legs: [{ a: 10, b: 172 }, { a: 170, b: 8 }] },
     summary: "Meditációs ülés, az egyik lábfej a szemközti comb hajlatában, a másik a szemközti térd alatt. A lótuszülés előszobája; a csípő kifelé forgatásának fokozatos építése.",
     history: { period: "20. század", texts: [LOY, APMB], body: "A klasszikus kézikönyvek a teljes lótuszt írják le; a félig lótusz a 20. századi tanításban vált a fokozatos felkészülés lépcsőjévé." },
     form: {
@@ -400,7 +400,7 @@ export const modern: Asana[] = [
     goals: ["ero", "mobilitas", "legzes"],
     areas: ["labak", "torzs"],
     variantOf: "virabhadrasana-2",
-    pose: { view: "front", torso: [-104, -118], head: -122, arms: [{ a: -110, b: -116 }, { a: 100, b: 96 }], legs: [{ a: 0, b: 90 }, { a: 135, b: 135 }] },
+    pose: { view: "front", torso: [-104, -118], head: -122, arms: [{ a: -110, b: -116 }, { a: 100, b: 96 }], legs: [{ a: 0, b: 90 }, { a: 151, b: 151 }] },
     summary: "A második harcosból a törzs a hátsó láb felé dől, az elülső kar ívben a fej fölé nyúlik, a hátsó kéz a hátsó lábon csúszik. A test oldalát nyújtja, miközben a lábak erősen dolgoznak.",
     history: { period: "20. század", texts: [], body: `${MODERN_CLASS} A „békés harcos” név is elterjedt.` },
     form: {

@@ -140,7 +140,7 @@ export const allo: Asana[] = [
     difficulty: 2,
     goals: ["ero", "mobilitas", "energia"],
     areas: ["labak", "csipo", "vall"],
-    pose: { view: "side", torso: [-90, -92], head: -95, arms: [{ a: -96, b: -96 }, { a: -94, b: -94 }], legs: [{ a: 8, b: 90, c: 0 }, { a: 128, b: 128, c: 160 }] },
+    pose: { view: "side", torso: [-90, -92], head: -95, arms: [{ a: -96, b: -96 }, { a: -94, b: -94 }], legs: [{ a: 8, b: 90, c: 0 }, { a: 146, b: 146, c: 160 }] },
     summary:
       "Kitörésszerű állás, amelyben az elöl lévő térd hajlik, a hátsó láb nyújtva marad, a törzs és a karok felfelé nyúlnak. Erősíti a lábakat, és nyújtja a hátsó oldali csípőhajlító izmokat.",
     history: {
@@ -182,7 +182,7 @@ export const allo: Asana[] = [
     difficulty: 2,
     goals: ["ero", "csipo", "energia"],
     areas: ["labak", "csipo", "vall"],
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 0, b: 0 }, { a: 180, b: 180 }], legs: [{ a: 0, b: 90 }, { a: 135, b: 135 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 0, b: 0 }, { a: 180, b: 180 }], legs: [{ a: 0, b: 90 }, { a: 151, b: 151 }] },
     summary:
       "Széles terpeszben az elöl lévő térd hajlik, a medence és a mellkas oldalra néz, a karok vállmagasságban kinyúlnak. Erősíti a lábakat, és a csípő kifelé forgató mozgását nyitja.",
     history: {
@@ -224,7 +224,7 @@ export const allo: Asana[] = [
     difficulty: 2,
     goals: ["ero", "mobilitas", "legzes"],
     areas: ["labak", "torzs", "csipo"],
-    pose: { view: "front", torso: [-22, -20], head: -20, arms: [{ a: 90, b: 90 }, { a: -24, b: -24 }], legs: [{ a: 0, b: 90 }, { a: 138, b: 138 }] },
+    pose: { view: "front", torso: [-38, -28], head: -28, arms: [{ a: 85, b: 82 }, { a: -24, b: -24 }], legs: [{ a: 0, b: 90 }, { a: 151, b: 151 }] },
     summary:
       "A második harcos lábhelyzetéből a törzs az elöl lévő comb fölé hajlik, a felső kar a fül mellett átlósan előrenyúl. A test oldalán egy hosszú, átlós vonal nyúlik a hátsó sarkától az ujjhegyekig.",
     history: {
@@ -266,7 +266,7 @@ export const allo: Asana[] = [
     difficulty: 2,
     goals: ["mobilitas", "lecsendesedes", "hat"],
     areas: ["comb-hata", "csipo", "gerinc"],
-    pose: { view: "front", torso: [90, 90], head: 90, arms: [{ a: 92, b: 90 }, { a: 88, b: 90 }], legs: [{ a: 62, b: 62 }, { a: 118, b: 118 }] },
+    pose: { view: "front", torso: [90, 90], head: 90, torsoScale: 0.5, arms: [{ a: 145, b: 71 }, { a: 35, b: 109 }], legs: [{ a: 60, b: 60 }, { a: 120, b: 120 }] },
     summary:
       "Széles terpeszben a törzs a csípőből előrehajlik, a kezek a talajon támaszkodnak. A comb hátsó és belső oldalát nyújtja, a fej a szív alá kerül, ami sokaknak megnyugtató.",
     history: { period: "20. század", texts: [LOY], body: MODERN_STANDING },
@@ -299,7 +299,7 @@ export const allo: Asana[] = [
     difficulty: 1,
     goals: ["mobilitas", "lecsendesedes", "hat"],
     areas: ["comb-hata", "gerinc"],
-    pose: { view: "side", torso: [62, 96], head: 104, arms: [{ a: 150, b: 104 }, { a: 148, b: 102 }], legs: [{ a: 88, b: 90, c: 0 }, { a: 90, b: 92, c: 0 }] },
+    pose: { view: "side", torso: [70, 96], head: 104, arms: [{ a: 143, b: 24 }, { a: 141, b: 22 }], legs: [{ a: 88, b: 90, c: 0 }, { a: 90, b: 92, c: 0 }] },
     summary:
       "Állásból a törzs a csípőből előre és lefelé hajlik, a fej elernyed. A comb hátsó oldalát és a hát hosszanti izmait nyújtja, és a napüdvözlet egyik alaphelyzete.",
     history: {
@@ -336,7 +336,7 @@ export const allo: Asana[] = [
     difficulty: 3,
     goals: ["mobilitas", "egyensuly"],
     areas: ["comb-hata", "csipo", "vall"],
-    pose: { view: "side", torso: [52, 62], head: 70, arms: [{ a: 86, b: 88, c: 0 }, { a: 84, b: 86, c: 0 }], legs: [{ a: 72, b: 72, c: 0 }, { a: 112, b: 112, c: 0 }] },
+    pose: { view: "side", torso: [42, 62], head: 75, arms: [{ a: 150, b: 10 }, { a: 148, b: 8 }], legs: [{ a: 72, b: 72, c: 0 }, { a: 112, b: 112, c: 0 }] },
     summary:
       "Rövid terpeszben a törzs az elöl lévő nyújtott láb fölé hajlik. Az elöl lévő comb hátsó oldalát erősen nyújtja, és a keskeny alátámasztás miatt az egyensúlyt is próbára teszi.",
     history: { period: "20. század", texts: [LOY], body: MODERN_STANDING },
@@ -403,7 +403,7 @@ export const allo: Asana[] = [
     difficulty: 2,
     goals: ["csipo", "mobilitas", "legzes"],
     areas: ["csipo", "labak", "vall"],
-    pose: { view: "side", torso: [-88, -92], head: -95, arms: [{ a: -94, b: -96 }, { a: -92, b: -94 }], legs: [{ a: 4, b: 90, c: 0 }, { a: 128, b: 180, c: 180 }] },
+    pose: { view: "side", torso: [-88, -92], head: -95, arms: [{ a: -94, b: -96 }, { a: -92, b: -94 }], legs: [{ a: 2, b: 90, c: 0 }, { a: 110, b: 180, c: 180 }] },
     summary:
       "Kitörés, amelyben a hátsó térd a talajon nyugszik. A hátsó oldali csípőhajlítókat nyújtja, ezért a sok üléssel járó életmód egyik leghasznosabb ellensúlya.",
     history: {

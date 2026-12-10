@@ -14,7 +14,7 @@ export const klasszikus: Asana[] = [
     difficulty: 2,
     goals: ["meditacio", "csipo", "tartas"],
     areas: ["csipo", "gerinc"],
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 25 }, { a: 80, b: 155 }], legs: [{ a: 20, b: 168 }, { a: 160, b: 12 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 25 }, { a: 80, b: 155 }], legs: [{ a: 10, b: 172 }, { a: 170, b: 8 }] },
     summary: "Keresztezett lábú meditációs ülés, a lábfejek a szemközti comb és lábszár közé simulnak. A Hatha-jóga-pradípiká elsőként leírt ászanája; a sziddhászanánál kíméletesebb, mert a sarkak nem nyomódnak a gáthoz.",
     history: {
       period: "15. század",
@@ -44,7 +44,7 @@ export const klasszikus: Asana[] = [
     goals: ["csipo", "meditacio"],
     areas: ["csipo"],
     variantOf: "baddha-konasana",
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 88, b: 95 }, { a: 92, b: 85 }], legs: [{ a: 25, b: 158 }, { a: 155, b: 22 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 88, b: 95 }, { a: 92, b: 85 }], legs: [{ a: -5, b: 160 }, { a: -175, b: 20 }] },
     summary: "A talpak összeérnek a gát előtt, a kezek a lábfejeket fogják, a térdek oldalra nyílnak. A klasszikus kézikönyvek négy fő ülése közé tartozik, a pillangó-ülés ősi rokona.",
     history: {
       period: "15. század",
@@ -73,7 +73,7 @@ export const klasszikus: Asana[] = [
     difficulty: 1,
     goals: ["energia", "legzes"],
     areas: ["nyak", "torzs"],
-    pose: { view: "side", torso: [-82, -84], head: -78, arms: [{ a: 72, b: 60, c: 70 }, { a: 74, b: 62, c: 72 }], legs: [{ a: 0, b: 180, c: 180 }, { a: 2, b: 178, c: 180 }] },
+    pose: { view: "side", torso: [-82, -84], head: -78, arms: [{ a: 72, b: 60, c: 70 }, { a: 74, b: 62, c: 72 }], legs: [{ a: 12, b: 178, c: 180 }, { a: 13, b: 177, c: 180 }] },
     summary: "Térdelő ülés, a kezek a térdeken szétterpesztett ujjakkal; a száj nyitva, a nyelv kiöltve, a tekintet felfelé, erőteljes kilégzéssel. Az arc, a torok és a szem izmait mozgatja, és a feszültség oldásának játékos eszköze.",
     history: {
       period: "15. század",
@@ -102,7 +102,7 @@ export const klasszikus: Asana[] = [
     difficulty: 2,
     goals: ["csipo", "mobilitas"],
     areas: ["csipo", "labak"],
-    pose: { view: "side", torso: [-86, -88], head: -90, arms: [{ a: 82, b: 70 }, { a: 84, b: 72 }], legs: [{ a: 5, b: 178, c: 180 }, { a: 7, b: 176, c: 180 }] },
+    pose: { view: "side", torso: [-86, -88], head: -90, arms: [{ a: 82, b: 70 }, { a: 84, b: 72 }], legs: [{ a: 13, b: 178, c: 180 }, { a: 14, b: 177, c: 180 }] },
     summary: "Térdelő ülés, a nagylábujjak összeérnek, a sarkak szétnyílnak, és a medence a sarkak közé ereszkedik, a térdek szélesen. A Ghéranda-szamhitá békapóza; a mai órák „békája” (széles térd, alkartámasz) egy másik, mélyebb csípőnyújtás.",
     history: {
       period: "17. század",
@@ -131,7 +131,7 @@ export const klasszikus: Asana[] = [
     difficulty: 4,
     goals: ["mobilitas", "csipo", "lecsendesedes"],
     areas: ["comb-hata", "csipo", "gerinc", "vall"],
-    pose: { view: "side", torso: [-6, 2], head: 8, arms: [{ a: 170, b: 176, c: 180 }, { a: 168, b: 174, c: 180 }], legs: [{ a: -6, b: 4, c: -80 }, { a: -4, b: 6, c: -80 }] },
+    pose: { view: "side", torso: [-6, 2], head: 8, arms: [{ a: 170, b: 176, c: 180 }, { a: 168, b: 174, c: 180 }], legs: [{ a: 4, b: 2, c: -80 }, { a: 5, b: 3, c: -80 }] },
     summary: "Ülő terpeszben a törzs előre a talajra simul, a karok a térdek alatt oldalra és hátra nyúlnak, a lábak a vállakon nyugszanak. Mély előrehajlás, amelyet a hagyomány az érzékek visszahúzásának (pratjáhára) képéhez köt.",
     history: {
       period: "15. század",
@@ -187,7 +187,7 @@ export const klasszikus: Asana[] = [
     goals: ["csipo", "tartas", "meditacio"],
     areas: ["csipo", "vall"],
     variantOf: "padmasana",
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 115, b: 50 }, { a: 65, b: 130 }], legs: [{ a: 25, b: 165 }, { a: 155, b: 15 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 115, b: 50 }, { a: 65, b: 130 }], legs: [{ a: 12, b: -172 }, { a: 168, b: -8 }] },
     summary: "Lótuszülés, a karok a hát mögött keresztezve, a kezek a nagylábujjakat fogják. A váll és a mellkas elülső oldalát nyitja, a klasszikus kézikönyvek egyik legrégebbi leírt helyzete.",
     history: {
       period: "15. század",
@@ -217,7 +217,7 @@ export const klasszikus: Asana[] = [
     goals: ["lecsendesedes", "csipo"],
     areas: ["csipo", "gerinc", "vall"],
     variantOf: "padmasana",
-    pose: { view: "side", torso: [-20, 20], head: 70, arms: [{ a: 140, b: 175 }, { a: 138, b: 173 }], legs: [{ a: 0, b: 175 }, { a: 4, b: 172 }] },
+    pose: { view: "side", torso: [-10, 0], head: 15, arms: [{ a: -172, b: -176 }, { a: -170, b: -174 }], legs: [{ a: 10, b: -172 }, { a: 12, b: -170 }] },
     summary: "Kötött lótuszban a törzs előrehajlik, a homlok vagy az áll a talajhoz ér. A záró sorozat elcsendesítő előrehajlása, amelyet a hagyomány a figyelem befelé fordításával köt össze.",
     history: { period: "20. század", texts: [LOY, YMALA, APMB], body: `A mudrá „pecsét”: olyan testhelyzet, amely a figyelmet egy irányba zárja. ${ASHTANGA} Szatjánanda iskolájában kezdő változata is van, a kezek a hát mögött összefonva.` },
     form: {
@@ -242,7 +242,7 @@ export const klasszikus: Asana[] = [
     difficulty: 4,
     goals: ["mobilitas", "hat"],
     areas: ["gerinc", "csipo"],
-    pose: { view: "side", torso: [-88, -92], head: -95, arms: [{ a: 20, b: -80 }, { a: 118, b: 96, c: 180 }], legs: [{ a: -40, b: 98, c: 0 }, { a: 5, b: 172 }] },
+    pose: { view: "side", torso: [-88, -92], head: -95, arms: [{ a: 20, b: -80 }, { a: 118, b: 96, c: 180 }], legs: [{ a: -40, b: 98, c: 0 }, { a: 10, b: -172 }] },
     summary: "Ülő csavarás, az egyik láb lótuszhelyzetben a szemközti csípőhajlatban, a másik láb átlép fölötte; a törzs a felhúzott térd felé fordul. A félig csavarás (ardha macsjéndrászana) teljes, klasszikus formája.",
     history: {
       period: "15. század",

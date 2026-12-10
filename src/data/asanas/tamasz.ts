@@ -17,7 +17,7 @@ export const tamasz: Asana[] = [
     difficulty: 1,
     goals: ["hat", "mobilitas", "legzes"],
     areas: ["gerinc", "nyak"],
-    pose: { view: "side", torso: [-14, 14], head: 45, arms: [{ a: 90, b: 90, c: 0 }, { a: 88, b: 88, c: 0 }], legs: [{ a: 90, b: 180, c: 180 }, { a: 88, b: 178, c: 180 }] },
+    pose: { view: "side", torso: [-22, -6], head: 37, arms: [{ a: 90, b: 90, c: 0 }, { a: 88, b: 88, c: 0 }], legs: [{ a: 88, b: 178, c: 180 }, { a: 88, b: 178, c: 180 }] },
     summary:
       "Négykézláb a gerinc lassan, ritmusosan váltakozik a domború (macska) és a homorú (tehén) helyzet között. A gerinc egészét átmozgató, a légzéshez kapcsolt gyakorlat, amely szinte mindenkinek elérhető.",
     history: { period: "20. század", texts: [], body: "A négykézlábas gerincmozgatás a modern jógában és a fizioterápiában egyaránt elterjedt; a mardzsári „macska”, a bitila a tehén szó egyik alakja. A klasszikus szövegekben nem szerepel." },
@@ -79,7 +79,7 @@ export const tamasz: Asana[] = [
     difficulty: 2,
     goals: ["ero", "tartas"],
     areas: ["torzs", "vall", "kar"],
-    pose: { view: "side", torso: [-24, -24], head: -24, arms: [{ a: 90, b: 90, c: 0 }, { a: 88, b: 88, c: 0 }], legs: [{ a: 156, b: 156, c: 100 }, { a: 154, b: 154, c: 100 }] },
+    pose: { view: "side", torso: [-19, -24], head: -19, arms: [{ a: 90, b: 90, c: 0 }, { a: 88, b: 88, c: 0 }], legs: [{ a: 161, b: 161, c: 100 }, { a: 159, b: 159, c: 100 }] },
     summary:
       "Nyújtott karú fekvőtámasz, a test egyenes vonalat alkot a sarkaktól a fejtetőig. A törzs, a vállöv és a karok erejének alapgyakorlata.",
     history: { period: "20. század", texts: [], body: `A phalaka „deszka”. ${MODERN_FLOW}` },
@@ -105,7 +105,7 @@ export const tamasz: Asana[] = [
     difficulty: 3,
     goals: ["ero"],
     areas: ["kar", "vall", "torzs"],
-    pose: { view: "side", torso: [-14, -14], head: -14, arms: [{ a: 168, b: 90, c: 0 }, { a: 166, b: 88, c: 0 }], legs: [{ a: 166, b: 166, c: 100 }, { a: 164, b: 164, c: 100 }] },
+    pose: { view: "side", torso: [-8, -8], head: -8, arms: [{ a: 173, b: 90, c: 0 }, { a: 173, b: 88, c: 0 }], legs: [{ a: 172, b: 172, c: 100 }, { a: 170, b: 170, c: 100 }] },
     summary:
       "A deszkából a test hajlított könyökkel, egyenes vonalban a talaj fölé ereszkedik. Jelentős erőt kíván a karoktól, a mellkastól és a törzstől, és a dinamikus jógasorozatok egyik leggyakrabban ismételt helyzete.",
     history: { period: "20. század", texts: [YM, LOY], body: MODERN_FLOW },
@@ -131,7 +131,7 @@ export const tamasz: Asana[] = [
     difficulty: 3,
     goals: ["ero", "egyensuly"],
     areas: ["torzs", "vall", "kar"],
-    pose: { view: "front", torso: [-26, -26], head: -26, width: { hip: 2 }, arms: [{ a: 90, b: 90 }, { a: -90, b: -90 }], legs: [{ a: 154, b: 154 }, { a: 155, b: 155 }] },
+    pose: { view: "front", torso: [-42, -34], head: -34, width: { hip: 2 }, arms: [{ a: 66, b: 84 }, { a: -90, b: -90 }], legs: [{ a: 154, b: 154 }, { a: 155, b: 155 }] },
     summary:
       "Egy kézen és egy talp külső élén támaszkodva a test oldalra fordulva egyenes vonalat alkot. A törzs oldalsó izmait, a vállövet és az egyensúlyt egyszerre építi.",
     history: { period: "20. század", texts: [LOY], body: "A helyzet Vaszistha bölcsről, a védikus hagyomány egyik hét látnokáról kapta a nevét. A 20. századi jógában lett önálló ászana." },
@@ -183,7 +183,7 @@ export const tamasz: Asana[] = [
     difficulty: 1,
     goals: ["hat", "tartas", "legzes"],
     areas: ["gerinc", "vall"],
-    pose: { view: "side", torso: [-25, -55], head: -65, arms: [{ a: 95, b: 88, c: 0 }, { a: 93, b: 86, c: 0 }], legs: [{ a: 180, b: 180, c: 180 }, { a: 178, b: 178, c: 180 }] },
+    pose: { view: "side", torso: [-52, -73], head: -83, arms: [{ a: 96, b: 88, c: 0 }, { a: 95, b: 86, c: 0 }], legs: [{ a: 173, b: 173, c: 180 }, { a: 173, b: 173, c: 180 }] },
     summary:
       "Hason fekve a mellkas felemelkedik, a kezek a vállak mellett támaszkodnak, a medence a talajon marad. A legszelídebb hátrahajlás, amely a gerinc nyújtását és a mellkas nyitását gyakorolja.",
     history: { period: "a 17. századtól", texts: [GS, LOY], body: "A Ghéranda-szamhitá 32 ászanája között szerepel; a bhudzsanga „kígyó”. A napüdvözlet egyes változataiban is része a sorozatnak." },
@@ -313,7 +313,7 @@ export const tamasz: Asana[] = [
     difficulty: 1,
     goals: ["hat", "ero", "lecsendesedes"],
     areas: ["gerinc", "csipo", "labak"],
-    pose: { view: "side", torso: [150, 168], head: 180, arms: [{ a: 15, b: 0 }, { a: 17, b: 2 }], legs: [{ a: -35, b: 80, c: 0 }, { a: -33, b: 82, c: 0 }] },
+    pose: { view: "side", torso: [166, 168], head: 180, arms: [{ a: 15, b: 0 }, { a: 17, b: 2 }], legs: [{ a: -27, b: 83, c: 0 }, { a: -25, b: 74, c: 0 }] },
     summary:
       "Háton fekve, hajlított térddel a medence felemelkedik, a test a vállaktól a térdig ívet alkot. Elérhető hátrahajlás, amely a farizmokat erősíti és a csípő elülső oldalát nyitja.",
     history: { period: "20. század", texts: [LOY], body: "A szétu bandha „hídépítés”. Iyengar a vállállás változataként írja le, ezért szerepel a nevében a szarvángászana; a mai órákon a kéztámasz nélküli, egyszerű változat terjedt el." },
@@ -339,7 +339,7 @@ export const tamasz: Asana[] = [
     difficulty: 5,
     goals: ["mobilitas", "ero", "energia"],
     areas: ["gerinc", "vall", "kar"],
-    pose: { view: "side", torso: [168, 138], head: 118, arms: [{ a: 102, b: 96, c: 180 }, { a: 100, b: 94, c: 180 }], legs: [{ a: 48, b: 96, c: 0 }, { a: 50, b: 98, c: 0 }] },
+    pose: { view: "side", torso: [168, 138], head: 118, arms: [{ a: 111, b: 118, c: 180 }, { a: 122, b: 103, c: 180 }], legs: [{ a: 48, b: 91, c: 0 }, { a: 50, b: 98, c: 0 }] },
     summary:
       "Háton fekvésből kézzel és lábbal a test teljes ívbe emelkedik. A hátrahajlások egyik csúcsa: a vállak, a mellkas és a csípő teljes nyitottságát és jelentős erőt kíván.",
     history: { period: "20. század", texts: [LOY], body: "Az úrdhva „felfelé”, a dhanus „íj”. Csakrászana (kerék) néven is ismert. A 20. századi jógában terjedt el." },
