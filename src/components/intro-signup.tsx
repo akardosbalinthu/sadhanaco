@@ -81,7 +81,7 @@ export function IntroSignupForm({ source, onDone }: { source: string; onDone?: (
         </p>
       )}
       <button type="submit" disabled={pending} className={buttonPrimary}>
-        {pending ? "Küldöm…" : "Kérem az ingyenes 7 napos bevezetőt"}
+        {pending ? "Küldöm…" : "Kérem az ingyenes 14 napos bevezetőt"}
       </button>
     </form>
   );
@@ -104,9 +104,9 @@ export function IntroSignupSection() {
               {INTRO.name}: {INTRO.days} nap, {INTRO.letters} rövid levél.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-              Ha még ismerkedsz a témával, kezdd itt. Egy héten át minden nap küldök egy rövid levelet, egy egyszerű, pár perces
-              feladattal: hogyan vedd észre a feszültséget a testedben, hol és hogyan ülj, és hogyan tartsd a figyelmed egy dolgon.
-              A végére felkészülten kezdheted a légzőgyakorlatokat és a meditációt.
+              Ha még ismerkedsz a témával, kezdd itt. Két héten át minden nap küldök egy rövid levelet, egy egyszerű, pár perces
+              feladattal, a jóga sorrendjében: előbb a tested átmozgatása, aztán a nyugodt, lassú légzés, végül a meditáció alapjai.
+              Mindegyikhez elmondom, mit mond róla az életmódorvoslás.
             </p>
             <p className="mt-4 text-sm text-ink-soft">Díjmentes, és bármikor leiratkozhatsz.</p>
           </div>

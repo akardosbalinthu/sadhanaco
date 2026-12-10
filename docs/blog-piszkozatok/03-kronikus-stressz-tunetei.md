@@ -135,7 +135,7 @@ A vagus ideg a paraszimpatikus idegrendszer fő idege. Működését legegyszer�
 
 ## A következő lépés
 
-Ha szeretnéd lépésről lépésre, a saját tempódban elkezdeni, iratkozz fel az [ingyenes, 7 napos bevezetőre](/ingyenes). Naponta küldök egy rövid levelet egy egyszerű, pár perces feladattal, amellyel megtanulod észrevenni a feszültséget a testedben, és visszatalálni a nyugalomhoz.
+Ha szeretnéd lépésről lépésre, a saját tempódban elkezdeni, iratkozz fel az [ingyenes, 14 napos bevezetőre](/ingyenes). Naponta küldök egy rövid levelet egy egyszerű, pár perces feladattal, amellyel megtanulod észrevenni a feszültséget a testedben, és visszatalálni a nyugalomhoz.
 
 ---
 

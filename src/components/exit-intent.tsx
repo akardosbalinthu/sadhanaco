@@ -230,7 +230,7 @@ export function ExitIntent() {
         <p id="exit-intent-desc" className="mt-2 text-[15px] leading-relaxed text-ink-soft sm:mt-3 sm:text-base">
           Ha még ismerkedsz a témával, kezdd itt, díjmentesen.{" "}
           <span className="hidden sm:inline">
-            Felkészít arra, hogy nyugodtan, magabiztosan kezdhesd a légzőgyakorlatokat és a meditációt.
+            A jóga sorrendjében: mozgás, légzés, meditáció, az életmódorvoslás tudományos hátterével.
           </span>
         </p>
         <ul className="mt-4 hidden space-y-1.5 text-[15px] text-ink sm:block">

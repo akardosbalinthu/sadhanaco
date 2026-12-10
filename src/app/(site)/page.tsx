@@ -189,7 +189,7 @@ export default async function HomePage() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
             <SkoolCta label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} event="skool-csatlakozas-hero" />
             <a href={`#${INTRO.anchor}`} className={buttonSecondary} data-umami-event="bevezeto-hero">
-              Kérem az ingyenes 7 napos bevezetőt
+              Kérem az ingyenes 14 napos bevezetőt
             </a>
           </div>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">

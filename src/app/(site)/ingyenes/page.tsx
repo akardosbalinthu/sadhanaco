@@ -7,17 +7,17 @@ import { INTRO_LETTERS } from "@/lib/intro-letters";
 import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 
 /**
- * Az ingyenes, 7 napos e-mailes bevezető saját értékesítő oldala (2026. december 5.), hirdetésekhez.
+ * Az ingyenes, 14 napos e-mailes bevezető saját értékesítő oldala (2026. december 5.), hirdetésekhez.
  * Egyetlen cél: a feliratkozás. A lábléc feliratkozó része és a kilépési ablak itt nem jelenik meg
  * (INTRO_HIDDEN_PATHS), mert az űrlap az oldal tetején és alján is ott van.
  */
 export const metadata = pageMeta({
-  title: "Meditáció kezdőknek: ingyenes, 7 napos bevezető · Kardos Bálint",
+  title: "Jóga, légzés, meditáció kezdőknek: ingyenes, 14 napos bevezető · Kardos Bálint",
   description:
-    "Ingyenes, 7 napos e-mailes bevezető a légzőgyakorlatokhoz és a meditációhoz. Naponta egy rövid levél, egy pár perces feladattal, előképzettség nélkül.",
+    "Ingyenes, 14 napos e-mailes bevezető a jóga sorrendjében: mozgás, légzés, meditáció, életmódorvoslási háttérrel. Naponta egy rövid levél, egy pár perces feladattal, előképzettség nélkül.",
   path: "/ingyenes",
-  shareTitle: "A nyugalom alapjai: ingyenes, 7 napos e-mailes bevezető",
-  shareDescription: "Naponta egy rövid levél, egy pár perces feladattal. Előképzettség és eszköz nélkül.",
+  shareTitle: "A nyugalom alapjai: ingyenes, 14 napos e-mailes bevezető",
+  shareDescription: "Mozgás, légzés, meditáció: naponta egy rövid levél, egy pár perces feladattal. Előképzettség és eszköz nélkül.",
 });
 
 const FOR_YOU = [
@@ -29,26 +29,26 @@ const FOR_YOU = [
 
 const HOW = [
   { title: "Feliratkozol", text: "Megadod a keresztneved és az e-mail-címed, aztán egy kattintással megerősíted a feliratkozást." },
-  { title: "Naponta kapsz egy levelet", text: "Egy héten át, összesen 8 rövid levél. Mindegyik 2 perc alatt elolvasható." },
+  { title: "Naponta kapsz egy levelet", text: "Két héten át, összesen 15 rövid levél. Mindegyik pár perc alatt elolvasható." },
   { title: "Elvégzed a pár perces feladatot", text: "Nem kell hozzá eszköz vagy előképzettség. A végére minden alap a helyére kerül." },
 ];
 
 const FAQ = [
   {
     q: "Tényleg ingyenes?",
-    a: "Igen, teljesen díjmentes, és nem kérek hozzá bankkártyát. A nyolcadik levélben elmondom, hogyan lehet továbblépni az Upāya Társaságba, de ez csak egy lehetőség, semmire nem kötelez.",
+    a: "Igen, teljesen díjmentes, és nem kérek hozzá bankkártyát. Az utolsó levélben elmondom, hogyan lehet továbblépni az Upāya Társaságba, de ez csak egy lehetőség, semmire nem kötelez.",
   },
   {
     q: "Mennyi időt igényel?",
-    a: "Naponta egy rövid levél és egy pár perces feladat. A legtöbb feladat 1 és 5 perc között van, a végén 10 percig tart.",
+    a: "Naponta egy rövid levél és egy pár perces feladat. A legtöbb feladat 2 és 7 perc között van, a végén 10 percig tart.",
   },
   {
     q: "Kell hozzá tapasztalat?",
-    a: "Nem. Kifejezetten azoknak készült, akik most ismerkednek a légzőgyakorlatokkal és a meditációval.",
+    a: "Nem. Kifejezetten azoknak készült, akik most ismerkednek a jógával, a légzőgyakorlatokkal és a meditációval. A mozgásos feladatok széken ülve vagy állva is elvégezhetők.",
   },
   {
     q: "Miben más, mint egy meditációs alkalmazás?",
-    a: "Nem rögtön egy hosszú meditációval kezdünk. Előbb azt építjük fel, ami a rendszeres gyakorláshoz kell: egy helyet és egy időpontot, egy kényelmes ülést, és azt, hogy észrevedd, mi történik a testedben. Ezen a ponton szokott a legtöbben elakadni.",
+    a: "Nem rögtön egy hosszú meditációval kezdünk. A jóga sorrendjét követjük: előbb átmozgatjuk a testet, aztán a légzéssel foglalkozunk, és csak utána jön a meditáció. Minden lépésnél elmondom, mit mond róla az életmódorvoslás, és közben felépítjük, ami a rendszeres gyakorláshoz kell: egy helyet, egy időpontot és egy kényelmes ülést.",
   },
   {
     q: "Kérdezhetek közben?",
@@ -72,7 +72,7 @@ function dayLabel(i: number) {
 function SignupCard({ source, id }: { source: string; id?: string }) {
   return (
     <div id={id} className="scroll-mt-24 rounded-2xl border border-line bg-paper px-4 py-4 shadow-sm sm:px-8 sm:py-8">
-      <p className="font-serif text-xl leading-snug text-forest sm:text-2xl">Kérem a 8 levelet</p>
+      <p className="font-serif text-xl leading-snug text-forest sm:text-2xl">Kérem a {INTRO.letters} levelet</p>
       {/* Telefonon rövid marad, hogy a küldés gomb görgetés nélkül is látsszon (a részletek a cím fölött és lejjebb állnak). */}
       <p className="mt-1 text-[15px] leading-snug text-ink-soft">Díjmentes, és bármikor leiratkozhatsz.</p>
       <div className="mt-3 sm:mt-5">
@@ -98,7 +98,7 @@ export default function FreeIntroPage() {
           <p className="mt-4 hidden max-w-xl font-serif text-xl leading-snug text-ink sm:block sm:text-2xl">
             Naponta egy rövid levél, egy pár perces feladattal.{" "}
             <span className="hidden sm:inline">
-              Felkészít arra, hogy a légzőgyakorlatokat és a meditációt nyugodtan és magabiztosan kezdhesd.
+              A jóga sorrendjében haladunk: mozgás, légzés, meditáció, mindegyikhez az életmódorvoslás tudományos hátterével.
             </span>
           </p>
           <ul className="mt-6 hidden max-w-xl space-y-2.5 text-ink sm:block">
@@ -132,9 +132,9 @@ export default function FreeIntroPage() {
 
       <CompassDivider className="mb-20" />
 
-      {/* A 8 levél */}
+      {/* A levelek */}
       <section data-reveal className="pb-20">
-        <SectionTitle eyebrow="Mit kapsz" title="A 8 levél, egymásra épülve" />
+        <SectionTitle eyebrow="Mit kapsz" title={`A ${INTRO.letters} levél, egymásra épülve`} />
         <ol className="mt-8 max-w-3xl divide-y divide-line border-y border-line">
           {INTRO_LETTERS.map((l, i) => (
             <li key={l.subject} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
@@ -206,8 +206,8 @@ export default function FreeIntroPage() {
             Az első levél a megerősítés után azonnal megérkezik.
           </h2>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
-            Egy hét múlva lesz egy helyed és egy időpontod a gyakorláshoz, egy kényelmes ülésed, és el tudsz ülni néhány percig
-            nyugodtan. Erre épülnek a légzőgyakorlatok és a meditáció.
+            Két hét múlva lesz egy rövid átmozgató sorod, egy nyugtató légzésritmusod, egy kényelmes ülésed, és el tudsz ülni néhány
+            percig nyugodtan. Erre épül a rendszeres gyakorlás.
           </p>
         </div>
         <SignupCard source="/ingyenes#lent" />
