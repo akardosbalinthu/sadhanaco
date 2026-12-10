@@ -78,7 +78,7 @@ Fő kulcsszavak: hogyan kell meditálni, meditálás, meditáció otthon, medit�
 
 ### C) Stressz és idegrendszer · pillér: `/blog/kronikus-stressz-tunetei`
 Fő kulcsszavak: krónikus stressz, krónikus stressz tünetei, stresszkezelés, túlterheltség.
-Ez a fő fájdalompont („Mindenkiért helytállsz, de ki figyel rád?”), a legtöbb vásárló innen érkezik.
+Ez a fő fájdalompont („Mindenkiért helytállsz, de rád ki figyel?”), a legtöbb vásárló innen érkezik.
 
 | Klasztercikk | Fő kulcsszó |
 |---|---|
