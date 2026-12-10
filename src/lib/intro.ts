@@ -10,5 +10,5 @@ export const INTRO = {
   days: 14,
 } as const;
 
-/** Ezeken az oldalakon nem jelenik meg a lábléc feliratkozó része és a kilépési ablak (a folyamat saját oldalai, és az /ingyenes, ahol az űrlap már ott van). */
-export const INTRO_HIDDEN_PATHS = ["/bevezeto", "/leiratkozas", "/ingyenes", "/nyilt-estek/leiratkozas"];
+/** Ezeken az oldalakon nem jelenik meg a lábléc feliratkozó része és a kilépési ablak (a folyamat saját oldalai, az /ingyenes és a gyakorlástervező, ahol az űrlap már ott van). */
+export const INTRO_HIDDEN_PATHS = ["/bevezeto", "/leiratkozas", "/ingyenes", "/nyilt-estek/leiratkozas", "/asanak/tervezo"];

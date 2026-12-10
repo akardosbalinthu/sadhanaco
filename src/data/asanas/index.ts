@@ -1,4 +1,5 @@
 import type { Asana, AsanaCard, AsanaLevelId, Difficulty } from "@/types/asana";
+import type { PlanAsana } from "@/lib/asana-planner";
 import { normalizeSearch } from "@/data/breathwork";
 import { allo } from "./allo";
 import { ulo } from "./ulo";
@@ -51,4 +52,21 @@ export function toAsanaCard(a: Asana): AsanaCard {
 /** Az ászana változatai (amelyeknek ez az alapformája). */
 export function variantsOf(slug: string): Asana[] {
   return ASANAS.filter((a) => a.variantOf === slug);
+}
+
+/** A gyakorlástervező könnyített adatai (a kliensnek kulcspontok nélkül). */
+export function planAsanas(withKeyPoints: boolean): PlanAsana[] {
+  return ASANAS.map((a) => ({
+    slug: a.slug,
+    name: a.name,
+    common: a.common,
+    category: a.category,
+    difficulty: a.difficulty,
+    goals: a.goals,
+    areas: a.areas,
+    risks: a.contraindications.risks,
+    caution: a.contraindications.level,
+    pose: a.pose,
+    keyPoints: withKeyPoints ? a.form.keyPoints : [],
+  }));
 }

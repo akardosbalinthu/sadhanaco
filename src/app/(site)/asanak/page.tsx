@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, TriangleAlert } from "lucide-react";
+import { ArrowRight, BookOpen, TriangleAlert } from "lucide-react";
 import { ASANAS, toAsanaCard } from "@/data/asanas";
 import { ASANA_COLLECTION, CATEGORIES, CATEGORY_ORDER } from "@/data/asanas/taxonomy";
 import { PageHeader, linkClass } from "@/components/ornaments";
@@ -69,6 +69,20 @@ export default function AsanasPage() {
           zöldhályog vagy várandósság esetén előbb egyeztess orvosoddal; a fordított és a haladó helyzeteket tanártól tanuld.
         </p>
       </aside>
+
+      <Link
+        href="/asanak/tervezo"
+        className="group mt-8 flex max-w-3xl items-center justify-between gap-4 rounded-lg border border-gold/50 bg-paper p-5 transition-colors duration-500 hover:border-forest"
+      >
+        <span>
+          <span className="block text-xs uppercase tracking-[0.18em] text-gold-ink">Újdonság · ingyenes</span>
+          <span className="mt-1 block font-serif text-xl text-forest">Ászana-gyakorlástervező</span>
+          <span className="mt-1 block text-[15px] leading-relaxed text-ink-soft">
+            Nyolc rövid kérdés a szintedről, az idődről és a célodról, és összeállítom az egyéni ászanasorodat, rajzokkal.
+          </span>
+        </span>
+        <ArrowRight className="h-5 w-5 shrink-0 text-gold-ink transition-transform duration-500 group-hover:translate-x-1" aria-hidden />
+      </Link>
 
       <EncyclopediaBasics {...ASANA_BASICS} />
 
