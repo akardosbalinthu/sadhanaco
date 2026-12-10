@@ -16,9 +16,9 @@ export type KnowledgeItem = {
 
 const KIND = {
   a: { label: "Az Ászanák Enciklopédiája", base: "/asanak", all: "/asanak?q=" },
-  b: { label: "A Világ Légzéstechnikai Enciklopédiája", base: "/legzestechnikak", all: "/legzestechnikak?q=" },
-  m: { label: "A Világ Meditációs Enciklopédiája", base: "/meditaciok", all: "/meditaciok?q=" },
-  t: { label: "A Világ Mantraenciklopédiája", base: "/mantrak", all: "/mantrak?q=" },
+  b: { label: "A Légzéstechnikák Enciklopédiája", base: "/legzestechnikak", all: "/legzestechnikak?q=" },
+  m: { label: "A Meditációk Enciklopédiája", base: "/meditaciok", all: "/meditaciok?q=" },
+  t: { label: "A Mantrák Enciklopédiája", base: "/mantrak", all: "/mantrak?q=" },
 } as const;
 
 const LIMIT = 8;

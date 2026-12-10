@@ -90,7 +90,7 @@ export default async function KnowledgePage() {
       map: "/legzestechnikak/iranyzatok",
       mapLabel: "Az irányzatok térképe",
       icon: Waves,
-      title: "A Világ Légzéstechnikai Enciklopédiája",
+      title: "A Légzéstechnikák Enciklopédiája",
       count: BREATHWORKS.length,
       unit: "légzéstechnika",
       groups: SCHOOL_ORDER.map((s) => ({ id: s, label: SCHOOLS[s].short, href: `/legzestechnikak?iranyzat=${s}` })),
@@ -103,7 +103,7 @@ export default async function KnowledgePage() {
       map: "/meditaciok/hagyomanyok",
       mapLabel: "A hagyományok térképe",
       icon: BookOpen,
-      title: "A Világ Meditációs Enciklopédiája",
+      title: "A Meditációk Enciklopédiája",
       count: MEDITATIONS.length,
       unit: "meditációs technika",
       groups: TRADITION_ORDER.map((t) => ({ id: t, label: TRADITIONS[t].short, href: `/meditaciok?hagyomany=${t}` })),
@@ -116,7 +116,7 @@ export default async function KnowledgePage() {
       map: "/mantrak/hagyomanyok",
       mapLabel: "A hagyományok térképe",
       icon: Music2,
-      title: "A Világ Mantraenciklopédiája",
+      title: "A Mantrák Enciklopédiája",
       count: MANTRAS.length,
       unit: "nyílt mantra",
       groups: MANTRA_TRADITION_ORDER.map((t) => ({ id: t, label: MANTRA_TRADITIONS[t].short, href: `/mantrak?hagyomany=${t}` })),
@@ -139,9 +139,9 @@ export default async function KnowledgePage() {
             author: { "@id": absoluteUrl("/#balint") },
             hasPart: [
               { "@type": "CollectionPage", name: ASANA_COLLECTION, url: absoluteUrl("/asanak") },
-              { "@type": "CollectionPage", name: "A Világ Légzéstechnikai Enciklopédiája", url: absoluteUrl("/legzestechnikak") },
-              { "@type": "CollectionPage", name: "A Világ Meditációs Enciklopédiája", url: absoluteUrl("/meditaciok") },
-              { "@type": "CollectionPage", name: "A Világ Mantraenciklopédiája", url: absoluteUrl("/mantrak") },
+              { "@type": "CollectionPage", name: "A Légzéstechnikák Enciklopédiája", url: absoluteUrl("/legzestechnikak") },
+              { "@type": "CollectionPage", name: "A Meditációk Enciklopédiája", url: absoluteUrl("/meditaciok") },
+              { "@type": "CollectionPage", name: "A Mantrák Enciklopédiája", url: absoluteUrl("/mantrak") },
             ],
           }),
         }}
@@ -149,7 +149,7 @@ export default async function KnowledgePage() {
       <PageHeader eyebrow="Tudástár" title="A mozgás, a légzés, a meditáció és a mantrák világtérképe">
         <p>
           Négy gyűjtemény, egy helyen: {ASANAS.length} ászana, {BREATHWORKS.length} légzéstechnika, {MEDITATIONS.length} meditációs
-          technika és {MANTRAS.length} mantra a világ hagyományaiból és a mai kutatásokból. A sorrend a jóga útját követi:
+          technika és {MANTRAS.length} mantra a nagy hagyományokból és a mai kutatásokból. A sorrend a jóga útját követi:
           a testhelyzetek előkészítik a légzést, a légzés a meditációt. Minden adatlapon megtalálod, honnan ered a gyakorlat, hogyan működik, mit
           mond róla a tudomány, és kinek nem ajánlott.
         </p>

@@ -44,11 +44,11 @@ Stressz alatt a légzés gyakran feljebb csúszik a mellkasba, és a nyak, a vá
 
 Egy egyszerű megfigyelés: tedd az egyik kezed a mellkasodra, a másikat a hasadra, és lélegezz néhányat úgy, ahogy szoktál. Melyik kéz mozdul többet? Ha a felső, az nem hiba. Csak információ arról, hogy a tested most milyen üzemmódban van.
 
-Részletesebben: [rekeszlégzés a Légzéstechnikai Enciklopédiában](/legzestechnikak/rekeszlegzes).
+Részletesebben: [rekeszlégzés a Légzéstechnikák Enciklopédiájában](/legzestechnikak/rekeszlegzes).
 
 ## A legfontosabb légzőgyakorlatok stressz és szorongás ellen
 
-Az alábbi technikák egészséges felnőtteknek biztonságosak, és a legjobban kutatottak közé tartoznak. Mindegyik adatlapját megtalálod a [Légzéstechnikai Enciklopédiában](/legzestechnikak), részletes ritmussal, élettani magyarázattal és ellenjavallatokkal.
+Az alábbi technikák egészséges felnőtteknek biztonságosak, és a legjobban kutatottak közé tartoznak. Mindegyik adatlapját megtalálod a [Légzéstechnikák Enciklopédiájában](/legzestechnikak), részletes ritmussal, élettani magyarázattal és ellenjavallatokkal.
 
 ### Megnyújtott kilégzés: a leggyorsabb fék
 
@@ -154,7 +154,7 @@ A légzőgyakorlat aktívan alakítja a légzés ritmusát. A légzésfigyelő m
 
 Ha szeretnéd lépésről lépésre, egyedül is gyakorolható módon elkezdeni, iratkozz fel az [ingyenes, 14 napos bevezetőre](/ingyenes). Naponta küldök egy rövid levelet egy egyszerű, pár perces feladattal.
 
-A légzéstechnikák teljes gyűjteményét a [Légzéstechnikai Enciklopédiában](/legzestechnikak) találod, és ha a krónikus stressz háttere is érdekel, olvasd el ezt: [Krónikus stressz: tünetek és út vissza a nyugalomhoz](/blog/kronikus-stressz-tunetei).
+A légzéstechnikák teljes gyűjteményét a [Légzéstechnikák Enciklopédiájában](/legzestechnikak) találod, és ha a krónikus stressz háttere is érdekel, olvasd el ezt: [Krónikus stressz: tünetek és út vissza a nyugalomhoz](/blog/kronikus-stressz-tunetei).
 
 ---
 

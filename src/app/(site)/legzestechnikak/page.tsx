@@ -10,11 +10,11 @@ import { BREATH_BASICS } from "@/data/encyclopedia-basics";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: `A Világ Légzéstechnikai Enciklopédiája: ${BREATHWORKS.length} légzéstechnika · Kardos Bálint`,
+  title: `A Légzéstechnikák Enciklopédiája: ${BREATHWORKS.length} légzéstechnika · Kardos Bálint`,
   description:
     "A pránájámától a klinikai légzésterápiákon és a csikungon át a szabadtüdős merülésig: ritmus, mechanika, élettani hatások, kontraindikációk és légzésütemező.",
   path: "/legzestechnikak",
-  shareTitle: "A Világ Légzéstechnikai Enciklopédiája · Kardos Bálint",
+  shareTitle: "A Légzéstechnikák Enciklopédiája · Kardos Bálint",
 });
 
 export default function BreathworkPage() {
@@ -29,7 +29,7 @@ export default function BreathworkPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            name: "A Világ Légzéstechnikai Enciklopédiája",
+            name: "A Légzéstechnikák Enciklopédiája",
             url: absoluteUrl("/legzestechnikak"),
             inLanguage: "hu-HU",
             author: { "@id": absoluteUrl("/#balint") },
@@ -46,7 +46,7 @@ export default function BreathworkPage() {
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="A Világ Légzéstechnikai Enciklopédiája">
+      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="A Légzéstechnikák Enciklopédiája">
         <p>
           {BREATHWORKS.length} légzéstechnika {SCHOOL_ORDER.length} irányzatból, a hatha-jóga ősforrásaitól a klinikai
           légzésterápiákon át a szabadtüdős merülésig. Minden adatlapon megtalálod a technika ritmusát, mechanikáját,
@@ -107,11 +107,11 @@ export default function BreathworkPage() {
       <p className="mt-16 max-w-3xl text-sm text-ink-soft">
         A meditációs hagyományokról külön gyűjtemény szól:{" "}
         <Link href="/meditaciok" className={linkClass}>
-          A Világ Meditációs Enciklopédiája
+          A Meditációk Enciklopédiája
         </Link>
         .
       </p>
-      <EncyclopediaFeedback collection={"A Világ Légzéstechnikai Enciklopédiája"} />
+      <EncyclopediaFeedback collection={"A Légzéstechnikák Enciklopédiája"} />
     </main>
   );
 }

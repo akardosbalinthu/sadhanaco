@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: "A mantrák hagyományai: a Védáktól a zenig · A Világ Mantraenciklopédiája",
+  title: "A mantrák hagyományai: a Védáktól a zenig · A Mantrák Enciklopédiája",
   description:
     "Kilenc hagyomány térképe a védikus békefohászoktól a szikh, dzsain és buddhista recitációkig: eredet, földrajz, és az egyes hagyományok nyílt mantrái.",
   path: "/mantrak/hagyomanyok",
@@ -16,7 +16,7 @@ export const metadata = pageMeta({
 export default function MantraTraditionsPage() {
   return (
     <main className="py-16">
-      <PageHeader eyebrow="Tudástár · A Világ Mantraenciklopédiája" eyebrowHref="/mantrak" title="A mantrák hagyományai">
+      <PageHeader eyebrow="Tudástár · A Mantrák Enciklopédiája" eyebrowHref="/mantrak" title="A mantrák hagyományai">
         <p>
           Minden mantra egy élő hagyományból érkezik, a saját nyelvével, történetével és szokásaival. Itt hagyományonként
           látod, honnan erednek, mi jellemzi őket, és mely mantráik nyitottak mindenki számára.
@@ -87,7 +87,7 @@ export default function MantraTraditionsPage() {
           );
         })}
       </div>
-      <EncyclopediaFeedback collection={"A Világ Mantraenciklopédiája · hagyományok"} />
+      <EncyclopediaFeedback collection={"A Mantrák Enciklopédiája · hagyományok"} />
     </main>
   );
 }

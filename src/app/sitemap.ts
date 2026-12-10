@@ -62,7 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch {
     posts = [];
   }
-  // A Világ Meditációs Enciklopédiája adatlapjai (statikusak).
+  // A Meditációk Enciklopédiája adatlapjai (statikusak).
   const meditations: MetadataRoute.Sitemap = MEDITATIONS.map((m) => ({
     url: `${base}/meditaciok/${m.slug}`,
     lastModified: "2026-12-07",

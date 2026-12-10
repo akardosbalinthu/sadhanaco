@@ -1,5 +1,5 @@
 /**
- * A Meditációs Enciklopédia adatainak ellenőrzése: npx tsx scripts/check-meditations.ts [várt darabszám]
+ * A Meditációk Enciklopédiája adatainak ellenőrzése: npx tsx scripts/check-meditations.ts [várt darabszám]
  * Sorszámok, egyedi slugok, rokon hivatkozások, kötelező mezők és a hangnemszabályok (nincs gondolatjel, nincs „nemcsak… hanem”).
  */
 import { MEDITATIONS } from "../src/data/meditations";

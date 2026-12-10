@@ -24,10 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const m = getMeditation((await params).slug);
   if (!m) return {};
   return pageMeta({
-    title: `${m.name} (${m.international}): eredet, módszer, hatások · A Világ Meditációs Enciklopédiája`,
+    title: `${m.name} (${m.international}): eredet, módszer, hatások · A Meditációk Enciklopédiája`,
     description: m.summary.length > 155 ? `${m.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : m.summary,
     path: `/meditaciok/${m.slug}`,
-    shareTitle: `${m.name} · A Világ Meditációs Enciklopédiája`,
+    shareTitle: `${m.name} · A Meditációk Enciklopédiája`,
   });
 }
 
@@ -134,7 +134,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
               about: { "@type": "Thing", name: m.international, alternateName: [m.name, m.original.text] },
               author: { "@id": absoluteUrl("/#balint") },
               publisher: { "@id": absoluteUrl("/#organization") },
-              isPartOf: { "@type": "CollectionPage", name: "A Világ Meditációs Enciklopédiája", url: absoluteUrl("/meditaciok") },
+              isPartOf: { "@type": "CollectionPage", name: "A Meditációk Enciklopédiája", url: absoluteUrl("/meditaciok") },
               image: [absoluteUrl("/opengraph-image.png")],
             },
             {
@@ -142,7 +142,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
               "@type": "BreadcrumbList",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Tudástár", item: absoluteUrl("/tudastar") },
-                { "@type": "ListItem", position: 2, name: "A Világ Meditációs Enciklopédiája", item: absoluteUrl("/meditaciok") },
+                { "@type": "ListItem", position: 2, name: "A Meditációk Enciklopédiája", item: absoluteUrl("/meditaciok") },
                 { "@type": "ListItem", position: 3, name: t.label, item: absoluteUrl(`/meditaciok/hagyomanyok#${m.tradition}`) },
                 { "@type": "ListItem", position: 4, name: m.name, item: url },
               ],
@@ -161,7 +161,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
           <li aria-hidden>·</li>
           <li>
             <Link href="/meditaciok" className={linkClass}>
-              A Világ Meditációs Enciklopédiája
+              A Meditációk Enciklopédiája
             </Link>
           </li>
           <li aria-hidden>·</li>
@@ -334,7 +334,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
           </Link>
         )}
       </nav>
-      <EncyclopediaFeedback collection={`A Világ Meditációs Enciklopédiája · ${m.name}`} />
+      <EncyclopediaFeedback collection={`A Meditációk Enciklopédiája · ${m.name}`} />
     </main>
   );
 }

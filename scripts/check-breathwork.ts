@@ -1,5 +1,5 @@
 /**
- * A Légzéstechnikai Enciklopédia adatainak ellenőrzése: npx tsx scripts/check-breathwork.ts [várt darabszám]
+ * A Légzéstechnikák Enciklopédiája adatainak ellenőrzése: npx tsx scripts/check-breathwork.ts [várt darabszám]
  * Sorszámok, slugok, hivatkozások, kötelező mezők, ritmusadatok, biztonsági szabályok és hangnemszabályok.
  */
 import { BREATHWORKS } from "../src/data/breathwork";

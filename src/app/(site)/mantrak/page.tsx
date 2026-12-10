@@ -10,11 +10,11 @@ import { MANTRA_BASICS } from "@/data/encyclopedia-basics";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: `A Világ Mantraenciklopédiája: ${MANTRAS.length} nyílt mantra, ${TRADITION_ORDER.length} hagyomány · Kardos Bálint`,
+  title: `A Mantrák Enciklopédiája: ${MANTRAS.length} nyílt mantra, ${TRADITION_ORDER.length} hagyomány · Kardos Bálint`,
   description:
     "Védikus békefohászok, kírtanok, szikh, dzsain és buddhista recitációk: szöveg, kiejtés, jelentés, eredet és kutatások. Csak átadás nélkül is mondható, nyílt mantrák, köztük a Tina Turner által énekeltek is.",
   path: "/mantrak",
-  shareTitle: "A Világ Mantraenciklopédiája · Kardos Bálint",
+  shareTitle: "A Mantrák Enciklopédiája · Kardos Bálint",
 });
 
 export default function MantraEncyclopediaPage() {
@@ -29,7 +29,7 @@ export default function MantraEncyclopediaPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            name: "A Világ Mantraenciklopédiája",
+            name: "A Mantrák Enciklopédiája",
             url: absoluteUrl("/mantrak"),
             inLanguage: "hu-HU",
             author: { "@id": absoluteUrl("/#balint") },
@@ -46,7 +46,7 @@ export default function MantraEncyclopediaPage() {
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title={"A Világ Mantra\u00ADenciklopédiája"}>
+      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title={"A Mantrák Enciklopédiája"}>
         <p>
           {MANTRAS.length} mantra {TRADITION_ORDER.length} hagyományból, a védikus békefohászoktól a kírtanokon át a
           szikh, dzsain és buddhista recitációkig. Minden adatlapon megtalálod a mantra szövegét, magyar kiejtését,
@@ -157,7 +157,7 @@ export default function MantraEncyclopediaPage() {
           ))}
         </ul>
       </section>
-      <EncyclopediaFeedback collection={"A Világ Mantraenciklopédiája"} />
+      <EncyclopediaFeedback collection={"A Mantrák Enciklopédiája"} />
     </main>
   );
 }

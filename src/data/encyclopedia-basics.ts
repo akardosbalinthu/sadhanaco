@@ -89,7 +89,7 @@ export const MANTRA_BASICS: Basics = {
       title: "Honnan erednek?",
       text: [
         "A legrégebbi ismert mantrák az indiai Védák himnuszai, amelyeket több ezer éve hagyományoznak szájhagyomány útján. Innen terjedt tovább a hindu, a dzsain és a szikh hagyományba, a buddhizmussal pedig Tibetbe, Kínába és Japánba.",
-        "Más vallásokban is van hasonló gyakorlat: a keresztény Jézus-ima vagy a szúfi zikr ugyanígy egy rövid szöveg ismétlésére épül, ezek a Meditációs Enciklopédiában szerepelnek.",
+        "Más vallásokban is van hasonló gyakorlat: a keresztény Jézus-ima vagy a szúfi zikr ugyanígy egy rövid szöveg ismétlésére épül, ezek a Meditációk Enciklopédiájában szerepelnek.",
       ],
     },
     {

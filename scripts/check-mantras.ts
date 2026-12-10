@@ -1,5 +1,5 @@
 /**
- * A Mantraenciklopédia adatainak ellenőrzése: npx tsx scripts/check-mantras.ts [várt darabszám]
+ * A Mantrák Enciklopédiája adatainak ellenőrzése: npx tsx scripts/check-mantras.ts [várt darabszám]
  * Sorszámok, egyedi slugok, hivatkozások (rokon mantra, meditáció, légzéstechnika), kötelező mezők
  * és a hangnemszabályok (nincs gondolatjel, nincs „nemcsak… hanem”).
  */

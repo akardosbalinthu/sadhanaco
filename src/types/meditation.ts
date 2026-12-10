@@ -1,5 +1,5 @@
 /**
- * A Világ Meditációs Enciklopédiája adatmodellje (2026. december 7.).
+ * A Meditációk Enciklopédiája adatmodellje (2026. december 7.).
  * Ismeretterjesztő gyűjtemény a világ kontemplatív hagyományairól: a technikák módszertani szerkezetét,
  * történetét, élettani hátterét és biztonsági kereteit írja le, lépésről lépésre vezetett gyakorlást nem ad.
  */

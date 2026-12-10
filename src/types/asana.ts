@@ -1,5 +1,5 @@
 /**
- * A Világ Ászana-enciklopédiája adatmodellje (2026. december 10.).
+ * Az Ászanák Enciklopédiája adatmodellje (2026. december 10.).
  * Ismeretterjesztő gyűjtemény: a testhelyzetek anatómiáját, történetét, élettani hátterét és biztonsági kereteit írja le,
  * vonalas illusztrációval. Nem vezetett gyakorlás: lépésről lépésre bevezető útmutatót nem ad.
  */

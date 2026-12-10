@@ -113,9 +113,9 @@ export function confirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent): strin
 
 const ENCYCLOPEDIA: Record<TechEntry["kind"], string> = {
   a: "Ászanák Enciklopédiája",
-  m: "Meditációs Enciklopédia",
-  b: "Légzéstechnikai Enciklopédia",
-  t: "Mantraenciklopédia",
+  m: "Meditációk Enciklopédiája",
+  b: "Légzéstechnikák Enciklopédiája",
+  t: "Mantrák Enciklopédiája",
 };
 
 /** Az est leírásában linkelt Tudástár-adatlapok (ászana, meditáció, légzéstechnika, mantra), ismétlés nélkül. */

@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: "A légzéstechnikák irányzatai: a pránájámától a szabadtüdős merülésig · A Világ Légzéstechnikai Enciklopédiája",
+  title: "A légzéstechnikák irányzatai: a pránájámától a szabadtüdős merülésig · A Légzéstechnikák Enciklopédiája",
   description:
     "Nyolc légzéstechnikai irányzat térképe: eredet, jellemző élettani hatások, és az egyes irányzatok technikái nehézség szerint.",
   path: "/legzestechnikak/iranyzatok",
@@ -18,7 +18,7 @@ export const metadata = pageMeta({
 export default function SchoolsPage() {
   return (
     <main className="py-16">
-      <PageHeader eyebrow="Tudástár · A Világ Légzéstechnikai Enciklopédiája" eyebrowHref="/legzestechnikak" title="Az irányzatok térképe">
+      <PageHeader eyebrow="Tudástár · A Légzéstechnikák Enciklopédiája" eyebrowHref="/legzestechnikak" title="Az irányzatok térképe">
         <p>
           Ugyanaz a légzőrendszer, nyolc különböző kérdés: a jógi a figyelem befelé fordítását, a fizioterapeuta a
           diszfunkcionális légzés javítását, a búvár a hipoxia tűrését keresi. Itt irányzatonként látod, honnan erednek a
@@ -101,7 +101,7 @@ export default function SchoolsPage() {
           );
         })}
       </div>
-      <EncyclopediaFeedback collection={"A Világ Légzéstechnikai Enciklopédiája · irányzatok"} />
+      <EncyclopediaFeedback collection={"A Légzéstechnikák Enciklopédiája · irányzatok"} />
     </main>
   );
 }

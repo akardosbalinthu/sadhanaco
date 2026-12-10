@@ -1,5 +1,5 @@
 /**
- * A Világ Mantraenciklopédiája adatmodellje (2026. december 7.).
+ * A Mantrák Enciklopédiája adatmodellje (2026. december 7.).
  * Kizárólag nyílt mantrák: olyanok, amelyeket a saját hagyományuk élő intézményei és tanítói nyilvánosan, beavatás
  * (díksá, lung, upanajana) nélkül is ajánlanak. Ahol a hagyomány megosztott, a mantra kimarad (lásd EXCLUDED).
  * Az adatlap a szöveget, a kiejtést, a jelentést, a történetet és a hagyományos gyakorlási formákat írja le.
@@ -48,7 +48,7 @@ export type Mantra = {
   forms: MantraFormId[];
   modes: MantraModeId[];
   goals: MantraGoalId[];
-  /** Az ajánló állapotai (a Meditációs Enciklopédia állapotaival közösek). */
+  /** Az ajánló állapotai (a Meditációk Enciklopédiája állapotaival közösek). */
   states: StateId[];
   difficulty: Difficulty;
   /** Miért nyílt: ki tanítja nyilvánosan, beavatás nélkül, és milyen alapon. Kötelező. */
@@ -83,9 +83,9 @@ export type Mantra = {
   /** A hagyomány és a vallási kontextus tisztelete. */
   respect: string;
   related?: string[];
-  /** Kapcsolódó adatlap a Meditációs Enciklopédiában. */
+  /** Kapcsolódó adatlap a Meditációk Enciklopédiájában. */
   meditation?: string;
-  /** Kapcsolódó adatlap a Légzéstechnikai Enciklopédiában. */
+  /** Kapcsolódó adatlap a Légzéstechnikák Enciklopédiájában. */
   breathwork?: string;
 };
 

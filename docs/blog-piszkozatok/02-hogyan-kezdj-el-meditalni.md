@@ -93,7 +93,7 @@ Kezdőknek három forma a legkönnyebb:
 2. **Testpásztázás:** a figyelmet lassan végigvezeted a testeden, a talpadtól a fejed búbjáig. Jó, ha a gondolataid nagyon pörögnek, mert a testérzetek kapaszkodót adnak.
 3. **Mantrameditáció:** egy szót vagy rövid hangsort ismételsz magadban. Ha a légzésfigyelés túl finom, a mantra erősebb fókuszt ad.
 
-A világ meditációs hagyományait (118 technikát, 13 hagyományból) a [Meditációs Enciklopédiában](/meditaciok) találod, a mantrákat pedig a [Mantraenciklopédiában](/mantrak).
+A világ meditációs hagyományait (118 technikát, 13 hagyományból) a [Meditációk Enciklopédiájában](/meditaciok) találod, a mantrákat pedig a [Mantrák Enciklopédiájában](/mantrak).
 
 Ha a légzés aktívabb szabályozása is érdekel, olvasd el ezt: [Légzőgyakorlatok stressz és szorongás ellen](/blog/legzogyakorlatok-stressz-szorongas-ellen). Sokan egy-két perc lassú légzéssel kezdik, és utána ülnek le meditálni.
 
