@@ -120,7 +120,13 @@ A legtöbben a második-harmadik héten hagyják abba. Nem azért, mert nem műk
 - **Tedd könnyűvé:** a párna vagy a szék legyen kéznél, az időzítő beállítva.
 - **Gyakorolj másokkal.** A közös gyakorlás az egyik legerősebb motiváció. Ezért tartok Budapesten [Nyílt Meditációs Esteket](/nyilt-estek), és ezért működik online közösségként az [Upāya Társaság](/upaya-tarsasag), hetente élő közös meditációval.
 
-[SAJÁT TAPASZTALAT: egy rövid gondolat arról, mit adott neked a rendszeres gyakorlás, vagy mit látsz azoknál, akikkel együtt gyakorolsz.]
+Az elején nehéz lehet leülni és „semmit sem tenni”, miközben annyi mindenre kellene figyelni. Rendszeresen előfordul, hogy már a meditáció első perceiben jön egy ötlet, ami sürgős, fontos, és azonnal végre kell hajtani. Úgy érzed, muszáj megszakítani a gyakorlást...
+
+Ez a legnehezebb. Ilyenkor nem venni túl komolyan a gondolataidat és az érzéseidet, és egyszerűen tovább ülni.
+
+Valahol ez a gyakorlás egyik lényege: nem reagálok azonnal minden ingerre, ami ér. Ha az ötlet tényleg fontos, megvár. 15, 30 vagy 60 perc múlva is ott lesz, és akkor lehet vele foglalkozni, sőt kell is. De ha hagyod, hogy kiugrasszon a gyakorlásból, épp az a jelenlét és tudatosság törik ketté, amit gyakorolni szeretnél. Azért gyakoroljuk, hogy egyszer az alapállapotoddá váljon, és ne kelljen külön időt szánni rá.
+
+Ilyenkor az ego első hadurával állsz szemben: a gondolatok és a felismerések urával.
 
 ## Gyakori kérdések
 
