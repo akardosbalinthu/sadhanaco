@@ -334,7 +334,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           />
         </Section>
 
-        <Crosslinks from={`b:${b.slug}`} targets={["m", "t"]} />
+        <Crosslinks from={`b:${b.slug}`} targets={["a", "m", "t"]} />
         <FromTheBlog href={`/legzestechnikak/${b.slug}`} />
 
         {related.length > 0 && (

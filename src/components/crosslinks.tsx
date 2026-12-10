@@ -3,12 +3,13 @@ import type { CrossKind, CrossRef } from "@/data/crosslinks";
 import { crosslinksFor } from "@/lib/crosslinks";
 
 const TITLES: Record<CrossKind, string> = {
+  a: "Kapcsolódó ászanák",
   b: "Kapcsolódó légzéstechnikák",
   m: "Kapcsolódó meditációk",
   t: "Kapcsolódó mantrák",
 };
 
-/** A másik két enciklopédia kapcsolódó tételei; az üres blokk nem jelenik meg. */
+/** A többi enciklopédia kapcsolódó tételei; az üres blokk nem jelenik meg. */
 export function Crosslinks({ from, targets }: { from: CrossRef; targets: CrossKind[] }) {
   const blocks = targets.map((k) => ({ k, items: crosslinksFor(from, k) })).filter((b) => b.items.length > 0);
   if (blocks.length === 0) return null;

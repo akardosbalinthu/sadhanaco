@@ -5,8 +5,8 @@ import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 
 export type KnowledgeItem = {
-  /** b = légzéstechnika, m = meditáció, t = mantra */
-  kind: "b" | "m" | "t";
+  /** a = ászana, b = légzéstechnika, m = meditáció, t = mantra */
+  kind: "a" | "b" | "m" | "t";
   slug: string;
   name: string;
   international: string;
@@ -15,6 +15,7 @@ export type KnowledgeItem = {
 };
 
 const KIND = {
+  a: { label: "Az Ászanák Enciklopédiája", base: "/asanak", all: "/asanak?q=" },
   b: { label: "A Világ Légzéstechnikai Enciklopédiája", base: "/legzestechnikak", all: "/legzestechnikak?q=" },
   m: { label: "A Világ Meditációs Enciklopédiája", base: "/meditaciok", all: "/meditaciok?q=" },
   t: { label: "A Világ Mantraenciklopédiája", base: "/mantrak", all: "/mantrak?q=" },
@@ -31,20 +32,20 @@ function normalize(text: string): string {
     .trim();
 }
 
-/** Közös kereső a három enciklopédiában: név, eredeti megnevezés, nemzetközi név, szinonimák és hagyomány szerint. */
+/** Közös kereső a négy enciklopédiában: név, eredeti megnevezés, nemzetközi név, szinonimák és hagyomány szerint. */
 export function KnowledgeSearch({ items }: { items: KnowledgeItem[] }) {
   const [q, setQ] = useState("");
   const terms = useMemo(() => normalize(q).split(" ").filter(Boolean), [q]);
   const results = useMemo(() => {
     if (terms.join("").length < 2) return null;
     const hit = items.filter((i) => terms.every((t) => i.search.includes(t)));
-    return { b: hit.filter((i) => i.kind === "b"), m: hit.filter((i) => i.kind === "m"), t: hit.filter((i) => i.kind === "t") };
+    return { a: hit.filter((i) => i.kind === "a"), b: hit.filter((i) => i.kind === "b"), m: hit.filter((i) => i.kind === "m"), t: hit.filter((i) => i.kind === "t") };
   }, [items, terms]);
 
   return (
     <div>
       <label htmlFor="tudastar-kereso" className="text-sm font-medium text-forest">
-        Keresés mindhárom enciklopédiában
+        Keresés mind a négy enciklopédiában
       </label>
       <div className="relative mt-2">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" aria-hidden />
@@ -53,7 +54,7 @@ export function KnowledgeSearch({ items }: { items: KnowledgeItem[] }) {
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="pl. dobozlégzés, Wim Hof, vipasszaná, zazen, Óm"
+          placeholder="pl. lefelé néző kutya, dobozlégzés, vipasszaná, Óm"
           className="w-full rounded-lg border border-line bg-paper py-3 pl-10 pr-10 text-base text-ink placeholder:text-ink-soft/70 focus:border-forest focus:outline-none"
           autoComplete="off"
         />
@@ -71,8 +72,8 @@ export function KnowledgeSearch({ items }: { items: KnowledgeItem[] }) {
 
       <div aria-live="polite">
         {results && (
-          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {(["b", "m", "t"] as const).map((k) => {
+          <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {(["a", "b", "m", "t"] as const).map((k) => {
               const list = results[k];
               return (
                 <section key={k} aria-label={`Találatok: ${KIND[k].label}`} className="min-w-0">

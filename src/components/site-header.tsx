@@ -117,6 +117,7 @@ export function SiteFooter() {
             ["/ingyenes", "Ingyenes bevezető"],
             ["/tudastar", "Tudástár"],
             ["/blog", "Blog"],
+            ["/asanak", "Az Ászanák Enciklopédiája"],
             ["/legzestechnikak", "A Világ Légzéstechnikai Enciklopédiája"],
             ["/meditaciok", "A Világ Meditációs Enciklopédiája"],
             ["/mantrak", "A Világ Mantraenciklopédiája"],

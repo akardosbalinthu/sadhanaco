@@ -2,6 +2,8 @@ import { CROSSLINKS, type CrossKind, type CrossRef } from "@/data/crosslinks";
 import { getBreathwork } from "@/data/breathwork";
 import { getMeditation } from "@/data/meditations";
 import { getMantra } from "@/data/mantras";
+import { getAsana } from "@/data/asanas";
+import { CATEGORIES as ASANA_CATEGORIES } from "@/data/asanas/taxonomy";
 import { SCHOOLS } from "@/data/breathwork/taxonomy";
 import { TRADITIONS as MED_TRADITIONS } from "@/data/meditations/taxonomy";
 import { TRADITIONS as MANTRA_TRADITIONS } from "@/data/mantras/taxonomy";
@@ -13,6 +15,10 @@ export const CROSS_LIMIT = 3;
 
 export function resolveRef(ref: CrossRef): Omit<CrossItem, "reason"> | undefined {
   const [kind, slug] = ref.split(":") as [CrossKind, string];
+  if (kind === "a") {
+    const a = getAsana(slug);
+    return a && { kind, slug, name: a.name, tradition: ASANA_CATEGORIES[a.category].label, href: `/asanak/${slug}` };
+  }
   if (kind === "b") {
     const b = getBreathwork(slug);
     return b && { kind, slug, name: b.name, tradition: SCHOOLS[b.school].short, href: `/legzestechnikak/${slug}` };

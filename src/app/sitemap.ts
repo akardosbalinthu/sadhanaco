@@ -3,6 +3,7 @@ import { resolvedSiteUrl } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
 import { MEDITATIONS } from "@/data/meditations";
 import { BREATHWORKS } from "@/data/breathwork";
+import { ASANAS } from "@/data/asanas";
 import { MANTRAS } from "@/data/mantras";
 
 /** A nyilvános, keresőben megjelenő oldalak. A lastModified az oldal utolsó lényeges tartalmi változása. */
@@ -18,6 +19,8 @@ const PAGES: {
   { path: "/rolam", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly", lastModified: "2026-12-08" },
   { path: "/tudastar", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
+  { path: "/asanak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-10" },
+  { path: "/asanak/csoportok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/legzestechnikak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/legzestechnikak/iranyzatok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/meditaciok", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
@@ -64,6 +67,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
+  const asanas: MetadataRoute.Sitemap = ASANAS.map((a) => ({
+    url: `${base}/asanak/${a.slug}`,
+    lastModified: "2026-12-10",
+    changeFrequency: "yearly" as const,
+    priority: 0.5,
+  }));
   const breathworks: MetadataRoute.Sitemap = BREATHWORKS.map((b) => ({
     url: `${base}/legzestechnikak/${b.slug}`,
     lastModified: "2026-12-07",
@@ -76,5 +85,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
-  return [...pages, ...posts, ...breathworks, ...meditations, ...mantras, ...events];
+  return [...pages, ...posts, ...asanas, ...breathworks, ...meditations, ...mantras, ...events];
 }

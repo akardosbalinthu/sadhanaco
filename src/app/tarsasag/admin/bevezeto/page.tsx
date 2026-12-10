@@ -48,7 +48,7 @@ function sourceLabel(src: string | null) {
   if (!src) return "–";
   const [path, anchor] = src.split("#");
   const page =
-    path === "/" ? "Főoldal" : path.startsWith("/meditaciok") ? "Meditációk" : path.startsWith("/legzestechnikak") ? "Légzéstechnikák" : path.startsWith("/mantrak") ? "Mantrák" : path.startsWith("/tudastar") ? "Tudástár" : path.startsWith("/ingyenes") ? "/ingyenes" : path.startsWith("/blog") ? "Blog" : path;
+    path === "/" ? "Főoldal" : path.startsWith("/asanak") ? "Ászanák" : path.startsWith("/meditaciok") ? "Meditációk" : path.startsWith("/legzestechnikak") ? "Légzéstechnikák" : path.startsWith("/mantrak") ? "Mantrák" : path.startsWith("/tudastar") ? "Tudástár" : path.startsWith("/ingyenes") ? "/ingyenes" : path.startsWith("/blog") ? "Blog" : path;
   const where = anchor === "exit" ? "kilépési ablak" : anchor === "bevezeto" ? "lábléc" : anchor === "fent" || anchor === "lent" ? "űrlap" : anchor ?? "";
   return where ? `${page} · ${where}` : page;
 }

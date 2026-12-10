@@ -112,16 +112,17 @@ export function confirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent): strin
 }
 
 const ENCYCLOPEDIA: Record<TechEntry["kind"], string> = {
+  a: "Ászanák Enciklopédiája",
   m: "Meditációs Enciklopédia",
   b: "Légzéstechnikai Enciklopédia",
   t: "Mantraenciklopédia",
 };
 
-/** Az est leírásában linkelt Tudástár-adatlapok (meditáció, légzéstechnika, mantra), ismétlés nélkül. */
+/** Az est leírásában linkelt Tudástár-adatlapok (ászana, meditáció, légzéstechnika, mantra), ismétlés nélkül. */
 function encyclopediaEntries(description: string | null): TechEntry[] {
   if (!description) return [];
   const out = new Map<string, TechEntry>();
-  for (const url of description.match(/(?:https?:\/\/(?:www\.)?akardosbalint\.hu)?\/(?:meditaciok|legzestechnikak|mantrak)\/[a-z0-9-]+/gi) ?? []) {
+  for (const url of description.match(/(?:https?:\/\/(?:www\.)?akardosbalint\.hu)?\/(?:asanak|meditaciok|legzestechnikak|mantrak)\/[a-z0-9-]+/gi) ?? []) {
     const href = techHrefOf(url);
     const entry = href && techEntry(href);
     if (entry) out.set(entry.href, entry);

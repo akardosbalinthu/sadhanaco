@@ -290,7 +290,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
           />
         </Section>
 
-        <Crosslinks from={`m:${m.slug}`} targets={["b", "t"]} />
+        <Crosslinks from={`m:${m.slug}`} targets={["a", "b", "t"]} />
         <FromTheBlog href={`/meditaciok/${m.slug}`} />
 
         {related.length > 0 && (

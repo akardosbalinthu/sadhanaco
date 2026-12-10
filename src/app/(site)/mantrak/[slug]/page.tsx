@@ -316,7 +316,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
           <Paragraphs text={m.respect} />
         </Section>
 
-        <Crosslinks from={`t:${m.slug}`} targets={["b", "m"]} />
+        <Crosslinks from={`t:${m.slug}`} targets={["a", "b", "m"]} />
         <FromTheBlog href={`/mantrak/${m.slug}`} />
 
         {related.length > 0 && (

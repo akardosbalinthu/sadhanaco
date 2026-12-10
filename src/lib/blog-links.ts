@@ -1,6 +1,8 @@
 import { BREATHWORKS } from "@/data/breathwork";
 import { MEDITATIONS } from "@/data/meditations";
 import { MANTRAS } from "@/data/mantras";
+import { ASANAS } from "@/data/asanas";
+import { CATEGORIES as ASANA_CATEGORIES } from "@/data/asanas/taxonomy";
 import { SCHOOLS } from "@/data/breathwork/taxonomy";
 import { TRADITIONS as MED_TRADITIONS } from "@/data/meditations/taxonomy";
 import { TRADITIONS as MANTRA_TRADITIONS } from "@/data/mantras/taxonomy";
@@ -17,7 +19,7 @@ import { TRADITIONS as MANTRA_TRADITIONS } from "@/data/mantras/taxonomy";
  * a gyakori köznapi megfogalmazásokat a CURATED térkép adja.
  */
 
-export type TechKind = "b" | "m" | "t";
+export type TechKind = "a" | "b" | "m" | "t";
 
 export type TechEntry = {
   kind: TechKind;
@@ -28,7 +30,7 @@ export type TechEntry = {
   summary: string;
 };
 
-export const KIND_LABEL: Record<TechKind, string> = { b: "Légzéstechnika", m: "Meditáció", t: "Mantra" };
+export const KIND_LABEL: Record<TechKind, string> = { a: "Ászana", b: "Légzéstechnika", m: "Meditáció", t: "Mantra" };
 
 /** Egy cikkben legfeljebb ennyi automatikus link (a kézzel írt linkek ezen felül). */
 export const AUTO_LINK_LIMIT = 12;
@@ -138,6 +140,15 @@ function build(): Index {
     candidates.get(a)!.add(href);
   };
 
+  // Ászanák: a magyar nevek egy része köznapi szó („hegy”, „fa”, „híd”), ezért csak a szanszkrit név, az angol név
+  // és a több szóból álló vagy „póz”, „ászana” végű alakok kerülnek a felismerésbe.
+  const asanaAlias = (x: string) => /\s/.test(x.trim()) || /ászana|póz|pose/i.test(x);
+  for (const a of ASANAS) {
+    const href = `/asanak/${a.slug}`;
+    entries.set(href, { kind: "a", slug: a.slug, name: a.name, href, tradition: ASANA_CATEGORIES[a.category].short, summary: a.summary });
+    const sanskrit = /\(([^)]+)\)/.exec(a.name)?.[1];
+    [stripParens(a.name), ...(sanskrit ? [sanskrit] : []), ...a.international.split("·"), ...a.synonyms].filter(asanaAlias).forEach((x) => add(x, href));
+  }
   for (const b of BREATHWORKS) {
     const href = `/legzestechnikak/${b.slug}`;
     entries.set(href, { kind: "b", slug: b.slug, name: b.name, href, tradition: SCHOOLS[b.school].short, summary: b.summary });

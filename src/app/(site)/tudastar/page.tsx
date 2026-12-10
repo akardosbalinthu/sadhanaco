@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Music2, TriangleAlert, Waves } from "lucide-react";
+import { ArrowRight, BookOpen, Music2, PersonStanding, TriangleAlert, Waves } from "lucide-react";
 import { MEDITATIONS, normalizeSearch } from "@/data/meditations";
 import { STATES as MED_STATES, TRADITION_ORDER, TRADITIONS } from "@/data/meditations/taxonomy";
 import { BREATHWORKS } from "@/data/breathwork";
 import { SCHOOL_ORDER, SCHOOLS, STATES as BREATH_STATES } from "@/data/breathwork/taxonomy";
 import { MANTRAS } from "@/data/mantras";
+import { ASANAS } from "@/data/asanas";
+import { ASANA_COLLECTION, CATEGORIES as ASANA_CATEGORIES, CATEGORY_ORDER as ASANA_CATEGORY_ORDER } from "@/data/asanas/taxonomy";
 import { TRADITION_ORDER as MANTRA_TRADITION_ORDER, TRADITIONS as MANTRA_TRADITIONS } from "@/data/mantras/taxonomy";
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
@@ -18,8 +20,8 @@ import { formatPostDate } from "@/lib/blog";
 export const revalidate = 3600;
 
 export const metadata = pageMeta({
-  title: "Tudástár: légzéstechnikai, meditációs és mantraenciklopédia · Kardos Bálint",
-  description: `${BREATHWORKS.length} légzéstechnika, ${MEDITATIONS.length} meditációs technika és ${MANTRAS.length} nyílt mantra egy helyen: eredet, módszer, élettani hatások, ellenjavallatok, közös keresővel.`,
+  title: "Tudástár: ászana-, légzéstechnikai, meditációs és mantraenciklopédia · Kardos Bálint",
+  description: `${ASANAS.length} jógapóz rajzzal, ${BREATHWORKS.length} légzéstechnika, ${MEDITATIONS.length} meditációs technika és ${MANTRAS.length} nyílt mantra egy helyen: eredet, módszer, hatások, ellenjavallatok, közös keresővel.`,
   path: "/tudastar",
   shareTitle: "Tudástár · Kardos Bálint",
 });
@@ -34,6 +36,14 @@ const NEEDS = [
 export default async function KnowledgePage() {
   const posts = (await blogIndex()).slice(0, 3);
   const items: KnowledgeItem[] = [
+    ...ASANAS.map((a) => ({
+      kind: "a" as const,
+      slug: a.slug,
+      name: a.name,
+      international: a.international,
+      group: ASANA_CATEGORIES[a.category].short,
+      search: normalizeSearch([a.name, a.original, a.international, ...a.synonyms, ASANA_CATEGORIES[a.category].label].join(" ")),
+    })),
     ...BREATHWORKS.map((b) => ({
       kind: "b" as const,
       slug: b.slug,
@@ -61,6 +71,19 @@ export default async function KnowledgePage() {
   ];
 
   const collections = [
+    {
+      id: "asanak",
+      href: "/asanak",
+      map: "/asanak/csoportok",
+      mapLabel: "A csoportok térképe",
+      icon: PersonStanding,
+      title: ASANA_COLLECTION,
+      count: ASANAS.length,
+      unit: "ászana",
+      groups: ASANA_CATEGORY_ORDER.map((c) => ({ id: c, label: ASANA_CATEGORIES[c].short, href: `/asanak?csoport=${c}` })),
+      groupLabel: "csoport",
+      text: "A klasszikus meditációs ülésektől a modern állóhelyzeteken, hátrahajlásokon és fordított helyzeteken át a pihenő helyzetekig. Minden testhelyzet vonalas rajzzal, anatómiával, kutatási háttérrel és ellenjavallatokkal.",
+    },
     {
       id: "legzestechnikak",
       href: "/legzestechnikak",
@@ -115,6 +138,7 @@ export default async function KnowledgePage() {
             inLanguage: "hu-HU",
             author: { "@id": absoluteUrl("/#balint") },
             hasPart: [
+              { "@type": "CollectionPage", name: ASANA_COLLECTION, url: absoluteUrl("/asanak") },
               { "@type": "CollectionPage", name: "A Világ Légzéstechnikai Enciklopédiája", url: absoluteUrl("/legzestechnikak") },
               { "@type": "CollectionPage", name: "A Világ Meditációs Enciklopédiája", url: absoluteUrl("/meditaciok") },
               { "@type": "CollectionPage", name: "A Világ Mantraenciklopédiája", url: absoluteUrl("/mantrak") },
@@ -122,10 +146,11 @@ export default async function KnowledgePage() {
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" title="A légzés, a meditáció és a mantrák világtérképe">
+      <PageHeader eyebrow="Tudástár" title="A mozgás, a légzés, a meditáció és a mantrák világtérképe">
         <p>
-          Három gyűjtemény, egy helyen: {BREATHWORKS.length} légzéstechnika, {MEDITATIONS.length} meditációs technika és{" "}
-          {MANTRAS.length} mantra a világ hagyományaiból és a mai kutatásokból. Minden adatlapon megtalálod, honnan ered a gyakorlat, hogyan működik, mit
+          Négy gyűjtemény, egy helyen: {ASANAS.length} ászana, {BREATHWORKS.length} légzéstechnika, {MEDITATIONS.length} meditációs
+          technika és {MANTRAS.length} mantra a világ hagyományaiból és a mai kutatásokból. A sorrend a jóga útját követi:
+          a testhelyzetek előkészítik a légzést, a légzés a meditációt. Minden adatlapon megtalálod, honnan ered a gyakorlat, hogyan működik, mit
           mond róla a tudomány, és kinek nem ajánlott.
         </p>
         <p>
@@ -140,9 +165,9 @@ export default async function KnowledgePage() {
 
       <section className="mt-16" aria-labelledby="gyujtemenyek">
         <h2 id="gyujtemenyek" className="font-serif text-3xl text-forest">
-          A három gyűjtemény
+          A négy gyűjtemény
         </h2>
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {collections.map((c) => (
             <article key={c.id} className="flex min-w-0 flex-col rounded-xl border border-line p-5 sm:p-7">
               <c.icon className="h-6 w-6 text-gold-ink" aria-hidden />
@@ -185,7 +210,7 @@ export default async function KnowledgePage() {
           Hol kezdj?
         </h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
-          Ha egy konkrét állapotból indulsz, mindhárom gyűjtemény ajánlója a kezdőknek is biztonságos technikákat teszi előre.
+          Ha egy konkrét állapotból indulsz, a légzés-, a meditáció- és a mantragyűjtemény ajánlója a kezdőknek is biztonságos technikákat teszi előre.
         </p>
         <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
           {NEEDS.map((n) => (
