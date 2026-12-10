@@ -9,8 +9,9 @@ import { ConsentSettingsButton } from "@/components/analytics";
 import { MobileMenu } from "@/components/mobile-menu";
 import { SiteSearch, SiteSearchRow } from "@/components/site-search";
 
-// A menü (2026. december 10.): a főoldal elosztóoldal, a logó visz rá; a fizetős ajánlat saját menüpontot kapott.
+// A menü (2026. december 10.): az első menüpont a Főoldal (Bálint kérése), a fizetős ajánlat saját menüpontot kapott.
 const nav = [
+  { href: "/", label: "Főoldal" },
   { href: "/ingyenes", label: "Alapozó" },
   { href: "/tudastar", label: "Tudástár" },
   { href: "/upaya-tarsasag", label: "Upāya Társaság" },
@@ -57,7 +58,7 @@ export function SiteHeader() {
           <div className="hidden min-[380px]:block">
             <ThemeToggle />
           </div>
-          <MobileMenu items={[{ href: "/", label: "Kezdőlap" }, ...nav]} extra={<ThemeToggle />} search={<SiteSearchRow />} />
+          <MobileMenu items={nav} extra={<ThemeToggle />} search={<SiteSearchRow />} />
         </div>
         <nav
           aria-label="Fő menü"
