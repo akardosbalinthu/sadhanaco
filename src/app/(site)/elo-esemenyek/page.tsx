@@ -34,7 +34,7 @@ const BENEFIT_ICONS = [Lightbulb, HeartHandshake, Sunrise, Waves, SproutIcon, Us
 export const metadata = pageMeta({
   title: "Élő események Budapesten: Bevezetés a Jelenlétbe tréning és Nyílt Meditációs Estek · Kardos Bálint",
   description:
-    "Személyesen, Budapesten: Bevezetés a Jelenlétbe, egynapos tréning a légzés, a figyelem és a testérzékelés alapjairól (cégeknek is), és havonta Nyílt Meditációs Est kis csoportban, előzetes tapasztalat nélkül.",
+    "Személyesen, Budapesten: Bevezetés a Jelenlétbe, egynapos tréning a légzés, a figyelem és a testérzékelés alapjairól, és havonta Nyílt Meditációs Est kis csoportban, előzetes tapasztalat nélkül.",
   path: "/elo-esemenyek",
   shareTitle: "Élő események Budapesten · Kardos Bálint",
 });
@@ -102,7 +102,7 @@ export default async function LiveEventsPage() {
             })}
           </div>
           <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-ink-soft">
-            A tréninget cégeknek is megtartom, a csapatotokra szabva. Ha a nap után tovább mennél, az{" "}
+            Ha a nap után tovább mennél, az{" "}
             <Link href="/upaya-tarsasag" className="text-forest underline decoration-gold/50 underline-offset-4">
               Upāya Társaságban
             </Link>{" "}

@@ -5,7 +5,7 @@ import { createPublicClient } from "@/lib/supabase/public";
  * Egynapos élő tréning (2026. december 10., Bálint döntése): „Bevezetés a Jelenlétbe”, 9:00 és 17:00 között,
  * 29 960 Ft / fő, jelentkezés a weboldalon, bankkártyás fizetéssel. Bevezető nap, amelynek anyaga nem ütközik
  * az Upāya Társaság (Skool) tananyagával: a Társaság szakaszai erre építenek, de a tréning önmagában is kerek.
- * Cégeknek is megtartható (ajánlatkérés: business_inquiries, formats = treningnap).
+ * A céges szakasz 2026. december 10-én lekerült (a korábbi ajánlatkérések az adminban maradnak).
  *
  * Az időpont, a helyszín, a díj és a létszám az adatbázisban van (events, kind = 'kepzes'; admin: Élő események),
  * a jelentkezés és a fizetés ugyanúgy működik, mint a Nyílt Esteknél. Ez a fájl a szöveges tartalmat adja,
