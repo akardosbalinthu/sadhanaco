@@ -81,10 +81,13 @@ body {
 }
 
 /* A címek: nyugodt, elegáns talpas betű, kissé szorosabb sorközzel. */
-h1, h2, h3, .font-serif {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  letter-spacing: -0.005em;
+/* Alaprétegben, hogy a címeken megadott osztályok (pl. font-sans) felülírhassák. */
+@layer base {
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
 }
 
 /* Billentyűzetes használatnál jól látható, de nem harsány fókuszjelzés. */

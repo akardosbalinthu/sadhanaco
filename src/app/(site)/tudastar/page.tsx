@@ -163,7 +163,7 @@ export default async function KnowledgePage() {
                   </li>
                 ))}
               </ul>
-              <div className="relative z-10 mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-6 text-sm">
+              <div className="relative z-10 mt-auto flex flex-wrap gap-x-6 gap-y-1 pt-5 text-sm [&>a]:min-h-11 [&>a]:inline-flex [&>a]:items-center">
                 <Link href={c.href} className={`${linkClass} inline-flex items-center gap-1.5`}>
                   Böngészés és szűrés <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>

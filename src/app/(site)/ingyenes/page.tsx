@@ -75,7 +75,7 @@ function dayLabel(i: number) {
 
 function SignupCard({ source, id }: { source: string; id?: string }) {
   return (
-    <div id={id} className="scroll-mt-24 rounded-2xl border border-line bg-paper px-4 py-4 shadow-sm sm:px-8 sm:py-8">
+    <div id={id} className="scroll-mt-24 rounded-2xl border border-line bg-paper px-5 py-5 shadow-sm sm:px-8 sm:py-8">
       <p className="font-serif text-xl leading-snug text-forest sm:text-2xl">Kérem a {INTRO.letters} levelet</p>
       {/* Telefonon rövid marad, hogy a küldés gomb görgetés nélkül is látsszon (a részletek a cím fölött és lejjebb állnak). */}
       <p className="mt-1 text-[15px] leading-snug text-ink-soft">Díjmentes, és bármikor leiratkozhatsz.</p>
@@ -91,7 +91,7 @@ export default function FreeIntroPage() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
       {/* Nyitó rész: ígéret balra, űrlap jobbra; telefonon az űrlap közvetlenül a cím alatt. */}
-      <section className="grid gap-4 pb-16 pt-4 sm:gap-8 sm:pt-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:pb-12 lg:pt-4">
+      <section className="grid gap-5 pb-16 pt-8 sm:gap-8 sm:pt-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:pb-12 lg:pt-4">
         <div>
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
             Ingyenes <span className="hidden sm:inline">e-mailes bevezető </span>· {INTRO.days} nap, {INTRO.letters} levél

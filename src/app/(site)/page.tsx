@@ -133,14 +133,14 @@ export default async function HomePage() {
           <a
             href="#ingyenes"
             data-umami-event="fooldal-nyito-ingyenes"
-            className="inline-flex min-h-11 items-center rounded-lg bg-forest px-5 text-[15px] font-medium text-paper transition-colors duration-300 hover:bg-forest/85"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg min-[440px]:w-auto bg-forest px-5 text-[15px] font-medium text-paper transition-colors duration-300 hover:bg-forest/85"
           >
             Ingyenes eszközök
           </a>
           <Link
             href={trainingHref}
             data-umami-event="fooldal-nyito-trening"
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-gold/70 bg-paper-deep px-5 text-[15px] text-forest transition-colors duration-300 hover:border-gold"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 min-[440px]:w-auto rounded-lg border border-gold/70 bg-paper-deep px-5 text-[15px] text-forest transition-colors duration-300 hover:border-gold"
           >
             <CalendarDays className="h-4 w-4 text-gold-ink" aria-hidden />
             {nextTraining ? `Élő tréning, ${shortDate(nextTraining.starts_at)}` : "Élő tréning"}
@@ -308,8 +308,8 @@ export default async function HomePage() {
           <ArrowRight className="h-5 w-5 text-forest" aria-hidden />
         </div>
 
-        <p className="mt-8 text-sm">
-          <Link href="/elo-esemenyek" className={linkArrow}>
+        <p className="mt-6 text-sm">
+          <Link href="/elo-esemenyek" className={`${linkArrow} min-h-11`}>
             Minden élő esemény <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </p>

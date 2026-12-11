@@ -30,14 +30,14 @@ export function PathCtaView({
         <Link
           href="/#ingyenes"
           data-umami-event={`${event}-ingyenes`}
-          className="inline-flex min-h-11 items-center rounded-lg bg-forest px-5 text-[15px] font-medium text-paper transition-colors duration-300 hover:bg-forest/85"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-forest px-5 min-[440px]:w-auto text-[15px] font-medium text-paper transition-colors duration-300 hover:bg-forest/85"
         >
           Ingyenes eszközök
         </Link>
         <Link
           href={trainingHref}
           data-umami-event={`${event}-trening`}
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-gold/70 bg-paper-deep px-5 text-[15px] text-forest transition-colors duration-300 hover:border-gold"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-gold/70 min-[440px]:w-auto bg-paper-deep px-5 text-[15px] text-forest transition-colors duration-300 hover:border-gold"
         >
           <CalendarDays className="h-4 w-4 text-gold-ink" aria-hidden />
           {trainingLabel}

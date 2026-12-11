@@ -106,7 +106,7 @@ function recommend(need: Need, time: Time): Pick {
 }
 
 const chip =
-  "inline-flex min-h-11 items-center rounded-full border px-4 text-left text-[15px] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-gold";
+  "inline-flex min-h-11 items-center rounded-3xl border px-4 py-2 text-left text-[15px] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-gold";
 
 export function StartGuide({ className = "" }: { className?: string }) {
   const [need, setNeed] = useState<Need | null>(null);

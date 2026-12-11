@@ -36,7 +36,7 @@ export function SiteHeader() {
           {SITE.name}
         </Link>
         {/* Az Upāya Társaság menüpontja: a Skool-közösségre visz; amíg nincs link, a kezdőlap tagsági részére. */}
-        <div className="flex items-center gap-2 lg:order-3 lg:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2 lg:order-3 lg:gap-3">
           <a
             href={COMMUNITY.skoolUrl ?? "/upaya-tarsasag#tagsag"}
             {...(COMMUNITY.skoolUrl ? { target: "_blank", rel: "noopener" } : {})}
@@ -53,9 +53,9 @@ export function SiteHeader() {
               <span style={{ color: "#C85640" }}>l</span>
             </span>
           </a>
-          {/* 380 px alatt a témaváltó a hamburgermenüben van, hogy a felső sor ne törjön meg. */}
+          {/* Telefonon a témaváltó a hamburgermenüben van, hogy a felső sor ne törjön meg. */}
           <SiteSearch buttonClassName="hidden min-[380px]:inline-flex" />
-          <div className="hidden min-[380px]:block">
+          <div className="hidden sm:block">
             <ThemeToggle />
           </div>
           <MobileMenu items={nav} extra={<ThemeToggle />} search={<SiteSearchRow />} />
