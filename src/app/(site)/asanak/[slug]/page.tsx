@@ -16,6 +16,7 @@ import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
 import { absoluteUrl, fitTitle, jsonLd, pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
+import { BREATH_REASON, DRISHTI } from "@/data/asanas/breath-gaze";
 
 export const dynamicParams = false;
 // Az „Erről a blogon írtam” blokk miatt: cikk közzétételekor a blog címkéje frissíti, egyébként óránként.
@@ -336,6 +337,7 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
             <span className="font-medium text-forest">Légzés: </span>
             {a.form.breath}
           </p>
+          {a.practice && <BreathGaze p={a.practice} />}
         </Section>
 
         <Section id="eredet" title="Eredet és szakirodalmi háttér">
@@ -445,5 +447,29 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
       </nav>
       <EncyclopediaFeedback collection={`${ASANA_COLLECTION} · ${a.name}`} />
     </main>
+  );
+}
+
+const BREATH_WORD = { be: "belégzéssel", ki: "kilégzéssel" } as const;
+
+/** Belépési és kilépési légzés és a tekintetpont (drishti), egy kis táblázatban. */
+function BreathGaze({ p }: { p: NonNullable<Asana["practice"]> }) {
+  const d = DRISHTI[p.drishti];
+  return (
+    <div className="rounded-lg border border-line bg-paper-deep/50 px-5 py-4 text-[15px]">
+      <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-[auto_1fr]">
+        <dt className="font-medium text-forest">Belépés</dt>
+        <dd>
+          {BREATH_WORD[p.entry]} <span className="text-ink-soft">({BREATH_REASON[p.entry]})</span>
+        </dd>
+        <dt className="font-medium text-forest">Kilépés</dt>
+        <dd>{BREATH_WORD[p.exit]}</dd>
+        <dt className="font-medium text-forest">Tekintet (drishti)</dt>
+        <dd>
+          {d.name} <span className="italic text-ink-soft">({d.sanskrit})</span>
+        </dd>
+      </dl>
+      {p.note && <p className="mt-3 text-sm text-ink-soft">{p.note}</p>}
+    </div>
   );
 }

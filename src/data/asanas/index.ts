@@ -12,10 +12,17 @@ import { modern } from "./modern";
 import { halado } from "./halado";
 import { sequencesOf, stylesOf } from "./styles";
 import { COMMON_NAMES } from "./common";
+import { BREATH_GAZE } from "./breath-gaze";
 
 /** A teljes gyűjtemény, sorszám szerint. */
 export const ASANAS: Asana[] = [...allo, ...ulo, ...tamasz, ...fekvo, ...allo2, ...klasszikus, ...astanga, ...modern, ...halado]
   .map((a) => (COMMON_NAMES[a.slug] ? { ...a, common: COMMON_NAMES[a.slug] } : a))
+  .map((a) => {
+    const bg = BREATH_GAZE[a.slug];
+    if (!bg) return a;
+    const [entry, drishti, note] = bg;
+    return { ...a, practice: { entry, exit: entry === "be" ? ("ki" as const) : ("be" as const), drishti, note } };
+  })
   .sort((a, b) => a.number - b.number);
 
 const BY_SLUG = new Map(ASANAS.map((a) => [a.slug, a]));
@@ -69,5 +76,6 @@ export function planAsanas(withKeyPoints: boolean): PlanAsana[] {
     caution: a.contraindications.level,
     pose: a.pose,
     keyPoints: withKeyPoints ? a.form.keyPoints : [],
+    practice: withKeyPoints ? a.practice : undefined,
   }));
 }

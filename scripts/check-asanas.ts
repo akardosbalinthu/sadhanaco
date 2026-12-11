@@ -7,6 +7,16 @@ import { FIGURE, figureGeometry } from "../src/lib/asana-figure";
 import { SEQUENCES, SEQUENCE_GROUPS, CLASSIC } from "../src/data/asanas/styles";
 
 const expected = Number(process.argv[2] ?? 164);
+/** Kivételek: sík vetületben nem ábrázolható ízületi helyzetek (lótusz, láb a fej mögött, kötés, oldalra nyúló végtag) és valódi, erős csípőfeszítés. */
+const PROJECTION = new Set([
+  "tittibhasana", "astavakrasana", "supta-kurmasana", "sucirandhrasana", "yoga-nidrasana", "bhairavasana", "skandasana-astanga",
+  "akarna-dhanurasana", "yoga-dandasana", "urdhva-padmasana", "karandavasana", "eka-pada-sirsasana", "dwi-pada-sirsasana",
+  "chakorasana", "durvasasana", "urdhva-kukkutasana", "viranchyasana", "trivikramasana", "ardha-baddha-padmottanasana",
+  "marichyasana-a", "marichyasana-b", "parsva-balasana", "pasasana", "baddha-hasta-sirsasana", "parivrtta-utkatasana",
+  "bharadvajasana", "parighasana-astanga", "supta-urdhva-pada-vajrasana",
+  // Valódi, erős csípőfeszítés a hátsó lábon (spárga, galamb, táncos, hídból emelt láb).
+  "natarajasana", "urdhva-dhanurasana", "eka-pada-rajakapotasana", "hanumanasana", "eka-pada-viparita-dandasana", "raja-kapotasana",
+]);
 const errors: string[] = [];
 const slugs = new Set<string>();
 
@@ -42,6 +52,26 @@ ASANAS.forEach((a, i) => {
   const g = figureGeometry(a.pose);
   const out = g.segments.some((s) => [s.x1, s.x2].some((x) => x < 0 || x > FIGURE.width) || [s.y1, s.y2].some((y) => y < 0 || y > FIGURE.height));
   if (out) e("az illusztráció kilóg a rajzterületről");
+  // Légzés és tekintetpont: minden adatlapon.
+  if (!a.practice) e("hiányzó belépési légzés és drishti (breath-gaze.ts)");
+  // Anatómiai irány (oldalnézet): a csípő nem feszül túl erősen hátra, a térd és a könyök nem hajlik visszafelé.
+  // Így derül ki egy tükrözött rajz is (pl. ha a lefelé néző kutya orra és lábfeje rossz irányba áll).
+  // A lótusz, a fej mögötti láb és a kötések sík vetülete kivétel (PROJECTION).
+  if (a.pose.view === "side" && !PROJECTION.has(a.slug)) {
+    const n = (d: number) => ((((d % 360) + 540) % 360) - 180);
+    const wrap = (x: number) => Math.abs(x) > 150;
+    const [t0] = a.pose.torso;
+    a.pose.legs.forEach((l, i) => {
+      const hip = n(t0 + 180 - l.a);
+      const knee = n(l.b - l.a);
+      if (hip < -60 && !wrap(hip)) e(`${i}. láb: csípő ${hip}° hátrafeszítés (tükrözött rajz?)`);
+      if (knee < -15 && !wrap(knee)) e(`${i}. láb: térd ${knee}° visszahajlás`);
+    });
+    a.pose.arms.forEach((m, i) => {
+      const elbow = n(m.a - m.b);
+      if (elbow < -20 && !wrap(elbow)) e(`${i}. kar: könyök ${elbow}° visszahajlás`);
+    });
+  }
   walk(a, "", a.slug);
 });
 for (const a of ASANAS) for (const r of a.related ?? []) if (!slugs.has(r)) errors.push(`${a.slug}: ismeretlen rokon slug: ${r}`);

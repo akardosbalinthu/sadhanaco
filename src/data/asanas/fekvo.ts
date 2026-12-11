@@ -17,7 +17,7 @@ export const fekvo: Asana[] = [
     difficulty: 1,
     goals: ["lecsendesedes", "legzes"],
     areas: ["labak", "gerinc"],
-    pose: { view: "side", torso: [180, 180], head: 180, arms: [{ a: 160, b: 180 }, { a: 162, b: 182 }], legs: [{ a: -90, b: -90 }, { a: -88, b: -88 }], prop: "fal" },
+    pose: { view: "side", torso: [180, 180], head: 180, arms: [{ a: 0, b: 0 }, { a: 2, b: 2 }], legs: [{ a: -90, b: -90 }, { a: -88, b: -88 }], prop: "fal" },
     summary:
       "Háton fekve a lábak függőlegesen a falnak támaszkodnak. A legszelídebb fordított helyzet: izommunka nélkül tartható, ezért a pihentető gyakorlások és az esti lecsendesedés kedvelt eleme.",
     history: {
@@ -117,7 +117,7 @@ export const fekvo: Asana[] = [
     difficulty: 5,
     goals: ["ero", "egyensuly"],
     areas: ["nyak", "vall", "torzs"],
-    pose: { view: "side", torso: [90, 90], head: 90, arms: [{ a: 58, b: 175 }, { a: 60, b: 177 }], legs: [{ a: -90, b: -90 }, { a: -88, b: -88 }] },
+    pose: { view: "side", torso: [90, 90], head: 90, arms: [{ a: 122, b: 2 }, { a: 120, b: 0 }], legs: [{ a: -90, b: -90, c: -90 }, { a: -88, b: -88, c: -88 }] },
     summary:
       "Alkartámaszos fejállás, a test függőlegesen felfelé nyúlik. A modern jóga legismertebb haladó helyzete; a nyakra nehezedő súly miatt csak alapos felkészítés után, tanárral érdemes megtanulni.",
     history: {
@@ -184,7 +184,7 @@ export const fekvo: Asana[] = [
     difficulty: 1,
     goals: ["hat", "lecsendesedes"],
     areas: ["gerinc", "csipo"],
-    pose: { view: "side", torso: [180, 180], head: 180, arms: [{ a: -40, b: -20 }, { a: -38, b: -18 }], legs: [{ a: -122, b: 8, c: -80 }, { a: -120, b: 10, c: -80 }] },
+    pose: { view: "side", torso: [180, 180], head: 180, arms: [{ a: -25, b: -75 }, { a: -23, b: -73 }], legs: [{ a: -122, b: 8, c: -80 }, { a: -120, b: 10, c: -80 }] },
     summary:
       "Háton fekve a térdek a mellkashoz húzódnak, a karok átölelik a lábszárakat. Egyszerű, gyengéd helyzet a derék elernyesztésére.",
     history: { period: "20. század", texts: ["Szvámí Szatjánanda Szaraszvatí: Asana Pranayama Mudra Bandha (1969)"], body: "Az apána a hagyományban a lefelé áramló életerő neve. A bihari iskola pavanamuktászana („szélmentesítő”) néven írja le az egylábas és kétlábas változatot." },

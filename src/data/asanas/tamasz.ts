@@ -46,7 +46,7 @@ export const tamasz: Asana[] = [
     difficulty: 2,
     goals: ["mobilitas", "ero", "energia"],
     areas: ["comb-hata", "vall", "kar"],
-    pose: { view: "side", torso: [138, 140], head: 130, arms: [{ a: 140, b: 140, c: 180 }, { a: 138, b: 138, c: 180 }], legs: [{ a: 58, b: 58, c: 0 }, { a: 60, b: 60, c: 0 }] },
+    pose: { view: "side", torso: [42, 40], head: 50, arms: [{ a: 40, b: 40, c: 0 }, { a: 42, b: 42, c: 0 }], legs: [{ a: 122, b: 122, c: 0 }, { a: 120, b: 120, c: 0 }] },
     summary:
       "A test fordított V alakot formál: kezek és talpak a talajon, a medence a legmagasabb pont. A comb hátsó oldalát és a vádlit nyújtja, a vállövet és a karokat erősíti, és a napüdvözlet központi helyzete.",
     history: { period: "20. század", texts: [YM, LOY], body: MODERN_FLOW },

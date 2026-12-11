@@ -148,8 +148,8 @@ export function figureGeometry(pose: Pose): Geometry {
     const caps = [cap(base, knee, RADII.thigh[0], RADII.thigh[1]), cap(knee, ankle, RADII.shin[0], RADII.shin[1])];
     push(base, knee, far, "limb");
     push(knee, ankle, far, "limb");
-    // Lábfej: a sarok kissé a boka mögé nyúlik. Szemből (c nélkül) rövid, lefelé álló lábfej.
-    const fc = leg.c ?? (front ? leg.b : leg.b + 90);
+    // Lábfej: a sarok kissé a boka mögé nyúlik. Oldalnézetben c nélkül semleges bokával, a test eleje felé mutat; szemből rövid, lefelé álló lábfej.
+    const fc = leg.c ?? (front ? leg.b : leg.b - 90);
     const flen = leg.c === undefined && front ? L.foot * 0.45 : L.foot;
     const heel = step(ankle, fc + 180, 2.5);
     const toe = step(ankle, fc, flen);

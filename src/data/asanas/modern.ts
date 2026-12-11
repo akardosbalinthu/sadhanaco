@@ -43,7 +43,7 @@ export const modern: Asana[] = [
     goals: ["ero", "mobilitas"],
     areas: ["vall", "comb-hata"],
     variantOf: "adho-mukha-svanasana",
-    pose: { view: "side", torso: [128, 132], head: 115, arms: [{ a: 100, b: 180, c: 180 }, { a: 98, b: 178, c: 180 }], legs: [{ a: 60, b: 60, c: 0 }, { a: 62, b: 62, c: 0 }] },
+    pose: { view: "side", torso: [52, 48], head: 68, arms: [{ a: 80, b: 0, c: 0 }, { a: 82, b: 2, c: 0 }], legs: [{ a: 120, b: 120, c: 0 }, { a: 118, b: 118, c: 0 }] },
     summary: "A lefelé néző kutya alkarokon: a medence magasan, a test fordított V alakot formál. A vállöv erejét és mozgásterét építi, az alkarállás fő előkészítője.",
     history: { period: "20. század", texts: [], body: `A név „félig alkarállás”. ${MODERN_CLASS}` },
     form: {
@@ -93,7 +93,7 @@ export const modern: Asana[] = [
     difficulty: 4,
     goals: ["ero", "csipo"],
     areas: ["kar", "torzs", "comb-hata"],
-    pose: { view: "side", torso: [24, 30], head: 30, arms: [{ a: 108, b: 92, c: 0 }, { a: 106, b: 90, c: 0 }], legs: [{ a: -8, b: -4, c: -40 }, { a: -6, b: -2, c: -40 }] },
+    pose: { view: "side", torso: [30, 25], head: 10, arms: [{ a: 110, b: 80, c: 0 }, { a: 108, b: 78, c: 0 }], legs: [{ a: 12, b: 8, c: -70 }, { a: 14, b: 10, c: -70 }] },
     summary: "Kartámaszban a lábak az egyik felkar fölött összekulcsolva oldalra nyúlnak, a törzs előre dől. Erőt és csípőmozgékonyságot kíván, inkább technikai, mint nyers erő kérdése.",
     history: { period: "20. század", texts: [LOY], body: "Astávakra a hindu hagyomány bölcse, aki a legenda szerint nyolc helyen görbe testtel született. Iyengar a Light on Yoga-ban írja le." },
     form: {
@@ -169,7 +169,7 @@ export const modern: Asana[] = [
     difficulty: 4,
     goals: ["ero"],
     areas: ["kar", "torzs"],
-    pose: { view: "side", torso: [-72, -82], head: -84, arms: [{ a: 92, b: 90, c: 0 }, { a: 90, b: 88, c: 0 }], legs: [{ a: 50, b: 170, c: 170 }, { a: 52, b: 168, c: 170 }] },
+    pose: { view: "side", torso: [-50, -30], head: -10, arms: [{ a: 95, b: 90, c: 0 }, { a: 93, b: 88, c: 0 }], legs: [{ a: -20, b: 140, c: 130 }, { a: -18, b: 142, c: 132 }] },
     summary: "Térdelésből keresztezett lábszárakkal a test a kezeken felemelkedik, a térdek a mellkashoz húzódnak, a test lebegve himbálózik. A vinjásza-átmenetek (hátra ugrás) alapereje.",
     history: { period: "20. század", texts: [LOY], body: "A lola „ingó, függő”. Iyengar a Light on Yoga-ban írja le." },
     form: {

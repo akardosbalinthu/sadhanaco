@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Lock, TriangleAlert } from "lucide-react";
 import { AsanaFigure } from "@/components/asana-figure";
 import { RISKS } from "@/data/asanas/taxonomy";
+import { DRISHTI } from "@/data/asanas/breath-gaze";
 import { formatHold, type Session } from "@/lib/asana-planner";
 
 /** Rövid név: a zárójeles szanszkrit név nélkül. */
@@ -47,6 +48,11 @@ export function SessionView({ session, locked = false }: { session: Session; loc
                     ) : (
                       <>
                         <p className="mt-0.5 text-gold-ink">{formatHold(it)}</p>
+                        {it.asana.practice && (
+                          <p className="mt-0.5 text-ink-soft">
+                            Belépés {it.asana.practice.entry === "be" ? "belégzéssel" : "kilégzéssel"} · tekintet: {DRISHTI[it.asana.practice.drishti].name}
+                          </p>
+                        )}
                         {it.asana.keyPoints.slice(0, 2).map((k) => (
                           <p key={k} className="mt-1 text-ink-soft">
                             {k}

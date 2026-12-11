@@ -173,7 +173,7 @@ export const astanga: Asana[] = [
     difficulty: 4,
     goals: ["ero", "egyensuly"],
     areas: ["kar", "csipo", "torzs"],
-    pose: { view: "side", torso: [-28, -16], head: -10, arms: [{ a: 92, b: 90, c: 0 }, { a: 90, b: 88, c: 0 }], legs: [{ a: 14, b: 26, c: 0 }, { a: 16, b: 28, c: 0 }] },
+    pose: { view: "side", torso: [-28, -16], head: -10, arms: [{ a: 92, b: 90, c: 0 }, { a: 90, b: 88, c: 0 }], legs: [{ a: -5, b: 15, c: -60 }, { a: -3, b: 17, c: -58 }] },
     summary: "A combok a felkarokon nyugszanak, a bokák elöl keresztezik egymást, a test a kezeken emelkedik. Az astanga első sorozatában a teknős előtti kartámasz.",
     history: { period: "20. század", texts: [LOY, YMALA], body: `A bhudzsa „kar, váll”, a pída „nyomás”. ${ASHTANGA}` },
     form: {
@@ -431,7 +431,7 @@ export const astanga: Asana[] = [
     difficulty: 3,
     goals: ["ero"],
     areas: ["kar", "torzs"],
-    pose: { view: "side", torso: [-94, -94], head: -94, arms: [{ a: 92, b: 90, c: 0 }, { a: 90, b: 88, c: 0 }], legs: [{ a: -8, b: 170 }, { a: -6, b: 166 }] },
+    pose: { view: "side", torso: [-94, -94], head: -94, arms: [{ a: 92, b: 90, c: 0 }, { a: 90, b: 88, c: 0 }], legs: [{ a: -25, b: 160 }, { a: -23, b: 158 }] },
     summary: "Lótuszülésből a kezek a csípő mellett a talajra nyomnak, és az egész test felemelkedik. Az astanga záró sorozatában utpluthih néven a gyakorlás utolsó erőkifejtése.",
     history: { period: "20. század", texts: [LOY, YMALA], body: `A tolá „mérleg”. ${ASHTANGA} A záró sorozatban (utpluthih, „felemelkedés”) a pihenés előtti utolsó helyzet.` },
     form: {
@@ -506,7 +506,7 @@ export const astanga: Asana[] = [
     difficulty: 4,
     goals: ["mobilitas"],
     areas: ["labak", "gerinc", "vall"],
-    pose: { view: "side", torso: [-14, -22], head: -28, arms: [{ a: 150, b: 110 }, { a: 148, b: 108 }], legs: [{ a: 180, b: -60, c: -150 }, { a: 178, b: -58, c: -150 }] },
+    pose: { view: "side", torso: [-14, -22], head: -28, arms: [{ a: -160, b: 130, c: 0 }, { a: -158, b: 132, c: 0 }], legs: [{ a: 180, b: -50, c: -100 }, { a: 178, b: -48, c: -98 }] },
     summary: "Hason fekve a térdek hajlanak, a kezek felülről a lábfejeket a csípő mellé nyomják, a mellkas emelkedik. A comb elülső oldalát és a bokát erősen nyújtja.",
     history: { period: "20. század", texts: [LOY, YMALA], body: `A bhéka „béka”. ${ASHTANGA}` },
     form: {
@@ -634,7 +634,7 @@ export const astanga: Asana[] = [
     difficulty: 4,
     goals: ["ero", "mobilitas"],
     areas: ["kar", "comb-hata", "torzs"],
-    pose: { view: "side", torso: [-14, -8], head: -4, arms: [{ a: 92, b: 90, c: 0 }, { a: 90, b: 88, c: 0 }], legs: [{ a: -38, b: -40, c: -80 }, { a: -36, b: -38, c: -80 }] },
+    pose: { view: "side", torso: [25, 15], head: 0, arms: [{ a: 96, b: 88, c: 0 }, { a: 94, b: 86, c: 0 }], legs: [{ a: -14, b: -14, c: -24 }, { a: -12, b: -12, c: -22 }] },
     summary: "A kezek a lábak között a talajon, a combok a felkarokon, a nyújtott lábak előre és felfelé emelkednek. Erőt és a comb hátsó oldalának nagy mozgásterét kívánja.",
     history: { period: "20. század", texts: [LOY, YMALA], body: `A tittibha egy rovar (más értelmezés szerint gázlómadár) neve. ${ASHTANGA}` },
     form: {

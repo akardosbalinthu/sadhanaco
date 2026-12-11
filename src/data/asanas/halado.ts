@@ -254,7 +254,7 @@ export const halado: Asana[] = [
     goals: ["egyensuly", "ero"],
     areas: ["nyak", "vall", "torzs"],
     variantOf: "sirsasana",
-    pose: { view: "side", torso: [90, 90], head: 90, arms: [{ a: 0, b: 0, c: 0 }, { a: 180, b: 180, c: 180 }], legs: [{ a: -90, b: -90 }, { a: -88, b: -88 }] },
+    pose: { view: "side", torso: [90, 90], head: 90, arms: [{ a: 150, b: 150, c: 180 }, { a: 152, b: 152, c: 180 }], legs: [{ a: -90, b: -90, c: -90 }, { a: -88, b: -88, c: -88 }] },
     summary: "Fejállás, amelyben a kezek a fejtől távolabb, nyitott tenyérrel támaszkodnak (három változatban: előre, oldalra, hátra). A fej több súlyt kap, ezért az egyensúly finomabb.",
     history: { period: "20. század", texts: [LOY], body: `A mukta haszta „szabad kéz”. ${IYENGAR} ${SECOND} A sorozat végén a fejállás-változatok sora.` },
     form: {
@@ -280,7 +280,7 @@ export const halado: Asana[] = [
     goals: ["egyensuly", "ero"],
     areas: ["nyak", "vall", "torzs"],
     variantOf: "sirsasana",
-    pose: { view: "side", torso: [90, 90], head: 90, arms: [{ a: 40, b: 150 }, { a: 140, b: 30 }], legs: [{ a: -90, b: -90 }, { a: -88, b: -88 }] },
+    pose: { view: "side", torso: [90, 90], head: 90, arms: [{ a: 125, b: 180, c: 180 }, { a: 123, b: 178, c: 178 }], legs: [{ a: -90, b: -90, c: -90 }, { a: -88, b: -88, c: -88 }] },
     summary: "Fejállás különböző kartartásokkal (négy változat: kulcsolt kéz, keresztbe tett alkarok, a fej mögé nyújtott karok, könyökfogás). Az alap kiszélesítése és szűkítése az egyensúlyt próbálja.",
     history: { period: "20. század", texts: [LOY], body: `A baddha haszta „kötött kéz”. ${IYENGAR} ${SECOND}` },
     form: {
@@ -590,7 +590,7 @@ export const halado: Asana[] = [
     difficulty: 5,
     goals: ["mobilitas", "legzes"],
     areas: ["gerinc", "vall", "labak"],
-    pose: { view: "side", torso: [160, 132], head: 100, arms: [{ a: 60, b: 180, c: 180 }, { a: 62, b: 178, c: 180 }], legs: [{ a: 20, b: 20, c: -80 }, { a: 22, b: 22, c: -80 }] },
+    pose: { view: "side", torso: [160, 132], head: 100, arms: [{ a: 120, b: 0 }, { a: 118, b: 2 }], legs: [{ a: 20, b: 20, c: -80 }, { a: 22, b: 22, c: -80 }] },
     summary: "Mély hátrahajlás alkarokon, a fejtető a talajon, a lábak előre nyújtva. A kerék-póz alkartámaszos, a vállövet erősen nyitó változata.",
     history: { period: "20. század", texts: [LOY], body: `A viparíta „fordított”, a danda „bot”. ${IYENGAR} (dví páda viparíta dandászana néven). ${ADV}` },
     form: {
@@ -616,7 +616,7 @@ export const halado: Asana[] = [
     goals: ["mobilitas", "egyensuly"],
     areas: ["gerinc", "vall", "labak"],
     variantOf: "viparita-dandasana",
-    pose: { view: "side", torso: [160, 132], head: 100, arms: [{ a: 60, b: 180, c: 180 }, { a: 62, b: 178, c: 180 }], legs: [{ a: 50, b: 90, c: 0 }, { a: -70, b: -70, c: -80 }] },
+    pose: { view: "side", torso: [160, 132], head: 100, arms: [{ a: 120, b: 0 }, { a: 118, b: 2 }], legs: [{ a: 50, b: 90, c: 0 }, { a: -70, b: -70, c: -80 }] },
     summary: "A fordított bot helyzetéből az egyik láb a magasba emelkedik. A hátrahajlás mellé egyensúlyt is kíván.",
     history: { period: "20. század", texts: [LOY], body: `${IYENGAR} ${ADV}` },
     form: {
@@ -642,7 +642,7 @@ export const halado: Asana[] = [
     goals: ["mobilitas", "ero"],
     areas: ["gerinc", "nyak", "vall"],
     variantOf: "shalabhasana",
-    pose: { view: "side", torso: [-30, -70], head: 20, arms: [{ a: 172, b: 176 }, { a: 170, b: 174 }], legs: [{ a: -120, b: -60, c: -40 }, { a: -118, b: -58, c: -40 }] },
+    pose: { view: "side", torso: [100, 80], head: 0, arms: [{ a: 176, b: 178, c: 180 }, { a: 174, b: 176, c: 180 }], legs: [{ a: -45, b: 55, c: 45 }, { a: -43, b: 57, c: 47 }] },
     summary: "Hason fekve az áll és a mellkas a talajon, a test a vállakig emelkedik, és a lábak a fej fölé, előre ereszkednek. A hátrahajlások egyik szélső formája.",
     history: { period: "20. század", texts: [LOY], body: `${IYENGAR} ${ADV}` },
     form: {
@@ -668,7 +668,7 @@ export const halado: Asana[] = [
     goals: ["mobilitas"],
     areas: ["gerinc", "nyak", "vall"],
     variantOf: "viparita-shalabhasana",
-    pose: { view: "side", torso: [-30, -80], head: 20, arms: [{ a: 90, b: 20, c: 0 }, { a: 92, b: 22, c: 0 }], legs: [{ a: -130, b: -40, c: -40 }, { a: -128, b: -38, c: -40 }] },
+    pose: { view: "side", torso: [130, 55], head: 0, arms: [{ a: -125, b: 100, c: 180 }, { a: -123, b: 102, c: 180 }], legs: [{ a: -5, b: 100, c: 0 }, { a: -3, b: 102, c: 0 }] },
     summary: "A fordított sáskából a térdek hajlanak, a lábfejek a fej mellé ereszkednek, a kezek a talajt nyomják. A hátrahajlás egyik végpontja.",
     history: { period: "20. század", texts: [LOY], body: `A ganda bhérunda kétfejű mitikus madár. ${IYENGAR} ${ADV}` },
     form: {
@@ -826,7 +826,7 @@ export const halado: Asana[] = [
     goals: ["egyensuly", "mobilitas", "ero"],
     areas: ["vall", "gerinc", "torzs"],
     variantOf: "pincha-mayurasana",
-    pose: { view: "side", torso: [110, 160], head: 60, arms: [{ a: 88, b: 0, c: 0 }, { a: 90, b: 2, c: 0 }], legs: [{ a: -40, b: 60, c: 90 }, { a: -38, b: 62, c: 90 }] },
+    pose: { view: "side", torso: [120, 75], head: 10, arms: [{ a: 95, b: 0, c: 0 }, { a: 93, b: 2, c: 0 }], legs: [{ a: -40, b: 100, c: 90 }, { a: -38, b: 102, c: 92 }] },
     summary: "Alkarállásból a gerinc hátrahajlik, a térdek hajlanak, és a talpak a fejtető felé ereszkednek. A fordított helyzet és a hátrahajlás ötvözete.",
     history: { period: "20. század", texts: [LOY], body: `A vriscsika „skorpió”: a felívelő lábak a skorpió farkára emlékeztetnek. ${IYENGAR} ${ADV_B}` },
     form: {
@@ -928,7 +928,7 @@ export const halado: Asana[] = [
     goals: ["ero", "egyensuly"],
     areas: ["torzs", "vall", "comb-hata"],
     variantOf: "sirsasana",
-    pose: { view: "side", torso: [90, 90], head: 90, arms: [{ a: 58, b: 175 }, { a: 60, b: 177 }], legs: [{ a: 0, b: 0, c: -80 }, { a: 2, b: 2, c: -80 }] },
+    pose: { view: "side", torso: [90, 90], head: 90, arms: [{ a: 122, b: 2 }, { a: 120, b: 0 }], legs: [{ a: 180, b: 180, c: -100 }, { a: 178, b: 178, c: -102 }] },
     summary: "Fejállásból a nyújtott lábak vízszintesig ereszkednek, a test derékszöget formál. A has és a vállöv ereje tartja a helyzetet.",
     history: { period: "20. század", texts: [LOY], body: `Az úrdhva danda „felemelt bot”. ${IYENGAR} (a fejállás változataként). ${ADV_B} Az astangában az első sorozat záró fejállásában is megjelenik a lábak leengedése.` },
     form: {

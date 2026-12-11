@@ -6,6 +6,7 @@
 import type { Difficulty } from "./meditation";
 import type { CautionLevel, EvidenceLevel } from "./breathwork";
 import type { Pose } from "@/lib/asana-figure";
+import type { BreathDir, DrishtiId } from "@/data/asanas/breath-gaze";
 
 export type { Difficulty, CautionLevel, EvidenceLevel, Pose };
 
@@ -54,6 +55,8 @@ export type Asana = {
     /** A légzés jellege a testhelyzetben. */
     breath: string;
   };
+  /** Belépési és kilépési légzés (a gravitációhoz viszonyított mozdulatirány szerint) és a tekintetpont; a `breath-gaze.ts` tölti ki. */
+  practice?: { entry: BreathDir; exit: BreathDir; drishti: DrishtiId; note?: string };
   science: { body: string; evidence: EvidenceLevel };
   indications: string[];
   contraindications: { level: CautionLevel; risks: AsanaRiskId[]; items: string[] };

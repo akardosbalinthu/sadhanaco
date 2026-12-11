@@ -161,7 +161,7 @@ export const klasszikus: Asana[] = [
     goals: ["mobilitas", "csipo"],
     areas: ["csipo", "comb-hata", "vall", "gerinc"],
     variantOf: "kurmasana",
-    pose: { view: "side", torso: [-4, 10], head: 30, arms: [{ a: 160, b: 30 }, { a: 158, b: 28 }], legs: [{ a: -40, b: -150, c: -150 }, { a: -38, b: -148, c: -150 }] },
+    pose: { view: "side", torso: [-4, 10], head: 30, arms: [{ a: 175, b: 180, c: 180 }, { a: 173, b: 178, c: 180 }], legs: [{ a: -55, b: 30, c: 60 }, { a: -53, b: 32, c: 62 }] },
     summary: "A teknősből a lábfejek a tarkó mögött keresztezik egymást, a kezek a hát mögött kulcsolódnak, a homlok a talajon. Az astanga első sorozatának egyik legnehezebb eleme.",
     history: { period: "20. század", texts: [LOY, YMALA], body: ASHTANGA },
     form: {
@@ -300,7 +300,7 @@ export const klasszikus: Asana[] = [
     difficulty: 4,
     goals: ["ero", "csipo"],
     areas: ["kar", "csipo"],
-    pose: { view: "side", torso: [-92, -92], head: -92, arms: [{ a: 92, b: 90, c: 0 }, { a: 90, b: 88, c: 0 }], legs: [{ a: -10, b: 172 }, { a: -8, b: 168 }] },
+    pose: { view: "side", torso: [-92, -92], head: -92, arms: [{ a: 92, b: 90, c: 0 }, { a: 90, b: 88, c: 0 }], legs: [{ a: -25, b: 160 }, { a: -23, b: 158 }] },
     summary: "Lótuszülésből a karok a comb és a lábszár között átfűzve a talajra támaszkodnak, és a test felemelkedik. A Hatha-jóga-pradípiká egyik ősi kartámaszos helyzete.",
     history: { period: "15. század", texts: [HYP, GS, YMALA], body: `A kukkuta „kakas”. A Hatha-jóga-pradípiká (1.23) írja le. ${ASHTANGA} Az első sorozatban az anyaméhben lévő magzat (garbha pindászana) után következik.` },
     form: {

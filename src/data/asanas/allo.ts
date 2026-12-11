@@ -299,7 +299,7 @@ export const allo: Asana[] = [
     difficulty: 1,
     goals: ["mobilitas", "lecsendesedes", "hat"],
     areas: ["comb-hata", "gerinc"],
-    pose: { view: "side", torso: [70, 96], head: 104, arms: [{ a: 143, b: 24 }, { a: 141, b: 22 }], legs: [{ a: 88, b: 90, c: 0 }, { a: 90, b: 92, c: 0 }] },
+    pose: { view: "side", torso: [35, 85], head: 95, arms: [{ a: 100, b: 60, c: 0 }, { a: 98, b: 58, c: 0 }], legs: [{ a: 78, b: 82, c: 0 }, { a: 80, b: 84, c: 0 }] },
     summary:
       "Állásból a törzs a csípőből előre és lefelé hajlik, a fej elernyed. A comb hátsó oldalát és a hát hosszanti izmait nyújtja, és a napüdvözlet egyik alaphelyzete.",
     history: {
@@ -336,7 +336,7 @@ export const allo: Asana[] = [
     difficulty: 3,
     goals: ["mobilitas", "egyensuly"],
     areas: ["comb-hata", "csipo", "vall"],
-    pose: { view: "side", torso: [42, 62], head: 75, arms: [{ a: 150, b: 10 }, { a: 148, b: 8 }], legs: [{ a: 72, b: 72, c: 0 }, { a: 112, b: 112, c: 0 }] },
+    pose: { view: "side", torso: [42, 62], head: 75, arms: [{ a: -140, b: 40, c: 40 }, { a: -138, b: 42, c: 42 }], legs: [{ a: 72, b: 72, c: 0 }, { a: 112, b: 112, c: 30 }] },
     summary:
       "Rövid terpeszben a törzs az elöl lévő nyújtott láb fölé hajlik. Az elöl lévő comb hátsó oldalát erősen nyújtja, és a keskeny alátámasztás miatt az egyensúlyt is próbára teszi.",
     history: { period: "20. század", texts: [LOY], body: MODERN_STANDING },

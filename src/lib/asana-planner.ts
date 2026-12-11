@@ -5,7 +5,7 @@
  * Biztonság: a „felügyeletet igényel” helyzetek soha nem kerülnek bele; a megjelölt panaszokhoz tartozó helyzetek
  * közül a fokozott óvatosságot kívánók és a haladók kimaradnak, az alapszintűek módosítási tanáccsal maradnak.
  */
-import type { AsanaCategoryId, AsanaGoalId, AsanaRiskId, BodyAreaId, CautionLevel, Difficulty, Pose } from "@/types/asana";
+import type { Asana, AsanaCategoryId, AsanaGoalId, AsanaRiskId, BodyAreaId, CautionLevel, Difficulty, Pose } from "@/types/asana";
 
 /** A tervezőhöz elég könnyített ászana-adat. */
 export type PlanAsana = {
@@ -20,6 +20,8 @@ export type PlanAsana = {
   caution: CautionLevel;
   pose: Pose;
   keyPoints: string[];
+  /** Belépési légzés és tekintetpont (csak a teljes tervben). */
+  practice?: Asana["practice"];
 };
 
 /* ---------------------------------------------------------------- kérdések */
