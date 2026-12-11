@@ -62,7 +62,7 @@ export async function sendIntroConfirmReminders(limit = 200) {
     const res = await sendEmail(r.email, letter.subject, letter.body(r.first_name), {
       href: `${site}/bevezeto/megerosites?t=${r.confirm_token}`,
       label: letter.label,
-    });
+    }, undefined, { category: "bevezeto_megerosites" });
     if (res.ok) {
       sent++;
     } else {

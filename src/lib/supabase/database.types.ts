@@ -79,6 +79,62 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"email_log": {
+                  Row: {
+                    "id": number,"resend_id": string | null,"category": string,"to_email": string,"subject": string,"sent_at": string,"failed": boolean,"error": string | null,"delivered_at": string | null,"delayed_at": string | null,"opened_at": string | null,"open_count": number,"clicked_at": string | null,"click_count": number,"bounced_at": string | null,"complained_at": string | null,"suppressed_at": string | null,"last_event_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: number,"resend_id"?: string | null,"category"?: string,"to_email": string,"subject"?: string,"sent_at"?: string,"failed"?: boolean,"error"?: string | null,"delivered_at"?: string | null,"delayed_at"?: string | null,"opened_at"?: string | null,"open_count"?: number,"clicked_at"?: string | null,"click_count"?: number,"bounced_at"?: string | null,"complained_at"?: string | null,"suppressed_at"?: string | null,"last_event_at"?: string | null
+                  }
+                  Update: {
+                    "id"?: number,"resend_id"?: string | null,"category"?: string,"to_email"?: string,"subject"?: string,"sent_at"?: string,"failed"?: boolean,"error"?: string | null,"delivered_at"?: string | null,"delayed_at"?: string | null,"opened_at"?: string | null,"open_count"?: number,"clicked_at"?: string | null,"click_count"?: number,"bounced_at"?: string | null,"complained_at"?: string | null,"suppressed_at"?: string | null,"last_event_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"email_log_events": {
+                  Row: {
+                    "id": number,"log_id": number,"type": string,"at": string,"link": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: number,"log_id": number,"type": string,"at": string,"link"?: string | null
+                  }
+                  Update: {
+                    "id"?: number,"log_id"?: number,"type"?: string,"at"?: string,"link"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"site_views": {
+                  Row: {
+                    "id": string,"at": string,"visitor": string,"session": string,"is_entry": boolean,"path": string,"title": string | null,"ref_host": string | null,"ref_path": string | null,"utm_source": string | null,"utm_medium": string | null,"utm_campaign": string | null,"country": string | null,"device": string | null,"browser": string | null,"os": string | null,"duration_ms": number,"scroll_pct": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id": string,"at"?: string,"visitor": string,"session": string,"is_entry"?: boolean,"path": string,"title"?: string | null,"ref_host"?: string | null,"ref_path"?: string | null,"utm_source"?: string | null,"utm_medium"?: string | null,"utm_campaign"?: string | null,"country"?: string | null,"device"?: string | null,"browser"?: string | null,"os"?: string | null,"duration_ms"?: number,"scroll_pct"?: number
+                  }
+                  Update: {
+                    "id"?: string,"at"?: string,"visitor"?: string,"session"?: string,"is_entry"?: boolean,"path"?: string,"title"?: string | null,"ref_host"?: string | null,"ref_path"?: string | null,"utm_source"?: string | null,"utm_medium"?: string | null,"utm_campaign"?: string | null,"country"?: string | null,"device"?: string | null,"browser"?: string | null,"os"?: string | null,"duration_ms"?: number,"scroll_pct"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"site_events": {
+                  Row: {
+                    "id": number,"at": string,"visitor": string,"session": string | null,"path": string,"name": string,"label": string | null,"value": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: number,"at"?: string,"visitor": string,"session"?: string | null,"path": string,"name": string,"label"?: string | null,"value"?: number | null
+                  }
+                  Update: {
+                    "id"?: number,"at"?: string,"visitor"?: string,"session"?: string | null,"path"?: string,"name"?: string,"label"?: string | null,"value"?: number | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"intro_sends": {
                   Row: {
                     "bounced_at": string | null,"click_count": number,"clicked_at": string | null,"complained_at": string | null,"delivered_at": string | null,"id": number,"open_count": number,"opened_at": string | null,"resend_id": string | null,"sent_at": string,"skool_clicked_at": string | null,"step": number,"subscriber_id": string | null
@@ -2039,6 +2095,30 @@ isOneToOne: false
                            },
 "claim_intro_due":
 { Args: { "p_horizon": string,"p_limit": number }; Returns: { "email": string,"first_name": string,"id": string,"step": number,"unsubscribe_token": string }[]
+                           },
+"log_emails":
+{ Args: { "p_rows": Json }; Returns: undefined
+                           },
+"record_email_event":
+{ Args: { "p_at": string,"p_link": string,"p_resend_id": string,"p_type": string,"p_to": string,"p_subject": string,"p_category": string }; Returns: undefined
+                           },
+"record_page_view":
+{ Args: { "p_id": string,"p_visitor": string,"p_path": string,"p_title": string | null,"p_ref_host": string | null,"p_ref_path": string | null,"p_utm_source": string | null,"p_utm_medium": string | null,"p_utm_campaign": string | null,"p_country": string | null,"p_device": string | null,"p_browser": string | null,"p_os": string | null }; Returns: undefined
+                           },
+"record_page_engagement":
+{ Args: { "p_id": string,"p_visitor": string,"p_duration_ms": number,"p_scroll": number }; Returns: undefined
+                           },
+"record_site_event":
+{ Args: { "p_visitor": string,"p_path": string,"p_name": string,"p_label": string | null,"p_value": number | null }; Returns: undefined
+                           },
+"admin_site_stats":
+{ Args: { "p_from": string,"p_to": string,"p_path"?: string | null,"p_prefix"?: string | null }; Returns: Json
+                           },
+"admin_site_live":
+{ Args: never; Returns: Json
+                           },
+"purge_site_stats":
+{ Args: never; Returns: undefined
                            },
 "record_intro_email_event":
 { Args: { "p_at": string,"p_link": string,"p_resend_id": string,"p_type": string }; Returns: undefined

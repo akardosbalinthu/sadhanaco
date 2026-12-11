@@ -33,6 +33,8 @@ export async function requestIntroSubscription(d: { email: string; firstName: st
       "Bálint",
     ],
     { href: link, label: "Megerősítem a feliratkozást" },
+    undefined,
+    { category: "bevezeto_megerosites" },
   );
   if (!sent.ok) {
     return { ok: false, message: "Most nem sikerült elküldeni a megerősítő levelet. Kérlek, próbáld újra pár perc múlva." };

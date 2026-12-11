@@ -1,0 +1,89 @@
+import { createHmac } from "node:crypto";
+import { NextResponse, type NextRequest } from "next/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { parseUserAgent, isBot, cleanReferrer, campaignFrom, cleanPath } from "@/lib/site-metrics";
+
+export const dynamic = "force-dynamic";
+
+/**
+ * Sütimentes oldalmérés (2026. december 11.): oldalmegtekintés („v”), az oldalon töltött idő és görgetés („x”),
+ * esemény („e”). Nem használ sütit és helyi tárolást; az IP-címet és a teljes böngészőazonosítót nem tároljuk,
+ * csak egy naponta változó, titkos kulccsal képzett kivonatot (látogató), az országot és a böngésző típusát.
+ */
+type Payload =
+  | { t: "v"; id: string; p: string; ti?: string; r?: string; q?: string }
+  | { t: "x"; id: string; d: number; s: number }
+  | { t: "e"; p: string; n: string; l?: string; v?: number };
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const EVENT_NAME = /^[a-z0-9][a-z0-9:_-]{0,59}$/i;
+
+function visitorId(req: NextRequest, ua: string) {
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "";
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Budapest" }).format(new Date());
+  const key = `latogato:${process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.CRON_SECRET ?? "fejlesztoi-kulcs"}`;
+  return createHmac("sha256", key).update(`${day}|${ip}|${ua}`).digest("base64url").slice(0, 16);
+}
+
+export async function POST(req: NextRequest) {
+  const ok = new NextResponse(null, { status: 204 });
+  const ua = req.headers.get("user-agent") ?? "";
+  if (!ua || isBot(ua) || !process.env.SUPABASE_SERVICE_ROLE_KEY) return ok;
+
+  let body: Payload;
+  try {
+    const raw = await req.text();
+    if (raw.length > 4000) return ok;
+    body = JSON.parse(raw);
+  } catch {
+    return ok;
+  }
+
+  const visitor = visitorId(req, ua);
+  const db = createAdminClient();
+  try {
+    if (body.t === "v" && UUID.test(body.id)) {
+      const path = cleanPath(body.p);
+      if (!path) return ok;
+      const ref = cleanReferrer(body.r, req.headers.get("host"));
+      const utm = campaignFrom(body.q);
+      const agent = parseUserAgent(ua);
+      await db.rpc("record_page_view", {
+        p_id: body.id,
+        p_visitor: visitor,
+        p_path: path,
+        p_title: (body.ti ?? "").replace(/\s*[|·]\s*(Kardos Bálint|Upāya Társaság)[^|·]*$/, "").slice(0, 200) || null,
+        p_ref_host: ref?.host ?? null,
+        p_ref_path: ref?.path ?? null,
+        p_utm_source: utm.source,
+        p_utm_medium: utm.medium,
+        p_utm_campaign: utm.campaign,
+        p_country: (req.headers.get("x-vercel-ip-country") ?? "").slice(0, 2).toUpperCase() || null,
+        p_device: agent.device,
+        p_browser: agent.browser,
+        p_os: agent.os,
+      });
+    } else if (body.t === "x" && UUID.test(body.id)) {
+      await db.rpc("record_page_engagement", {
+        p_id: body.id,
+        p_visitor: visitor,
+        p_duration_ms: Math.round(Number(body.d) || 0),
+        p_scroll: Math.round(Number(body.s) || 0),
+      });
+    } else if (body.t === "e" && EVENT_NAME.test(body.n ?? "")) {
+      const path = cleanPath(body.p);
+      if (!path) return ok;
+      const value = Number(body.v);
+      await db.rpc("record_site_event", {
+        p_visitor: visitor,
+        p_path: path,
+        p_name: body.n.toLowerCase(),
+        p_label: typeof body.l === "string" && body.l ? body.l.slice(0, 300) : null,
+        p_value: Number.isFinite(value) ? value : null,
+      });
+    }
+  } catch {
+    /* a mérés hibája soha nem jut el a látogatóhoz */
+  }
+  return ok;
+}

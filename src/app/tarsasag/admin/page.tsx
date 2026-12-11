@@ -51,6 +51,13 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
   const nextSeats = seatsOf(next?.id);
 
   const tools = await freeToolsFunnel(supabase);
+  const weekFrom = new Date(Date.now() - 7 * 86_400_000).toISOString();
+  const [weekStats, mailsWeek] = await Promise.all([
+    supabase.rpc("admin_site_stats", { p_from: weekFrom, p_to: new Date(Date.now() + 60_000).toISOString() }),
+    supabase.from("email_log").select("id", { count: "exact", head: true }).gte("sent_at", weekFrom),
+  ]);
+  const week = weekStats.error ? null : ((weekStats.data as unknown as { totals: { visitors: number; views: number } } | null)?.totals ?? null);
+  const mails7 = mailsWeek.error ? null : mailsWeek.count;
   const cardLink = "mt-4 inline-block text-sm text-forest underline decoration-gold/60 underline-offset-4 hover:text-gold-ink";
 
   return (
@@ -100,6 +107,16 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
               </Link>
             </>
           )}
+        </GildedCard>
+        <GildedCard>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Az elmúlt 7 nap</p>
+          <p className="mt-3 font-serif text-3xl text-forest">{week ? week.visitors.toLocaleString("hu-HU") : "–"}</p>
+          <p className="mt-1 text-sm text-ink-soft">
+            látogató · {week ? week.views.toLocaleString("hu-HU") : "–"} oldalmegtekintés · {mails7 ?? "–"} kiküldött levél
+          </p>
+          <Link href={tp("/admin/statisztika?n=7")} className={cardLink}>
+            Statisztika
+          </Link>
         </GildedCard>
         <GildedCard>
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Blog</p>

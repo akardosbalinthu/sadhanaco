@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { KIND, searchKnowledge, type KnowledgeItem } from "@/lib/knowledge-search";
+import { sendEvent } from "@/lib/metrics-client";
 
 const LIMIT = 10;
 const OPEN_EVENT = "kereses:megnyitas";
@@ -88,7 +89,11 @@ export function SiteSearch({ buttonClassName = "" }: { buttonClassName?: string 
         ref={dialog}
         aria-label="Keresés a Tudástárban"
         onClick={(e) => e.target === dialog.current && close()}
-        onClose={() => setQ("")}
+        onClose={() => {
+          // A keresett szó a statisztikába (mit keresnek, és van-e rá találat).
+          if (q.trim().length >= 2) sendEvent("kereses", q.trim().toLowerCase().slice(0, 80), results.length);
+          setQ("");
+        }}
         className="m-0 mx-auto mt-[8vh] w-[min(40rem,calc(100vw-2rem))] max-w-none rounded-xl border border-line bg-paper p-0 text-ink shadow-lg backdrop:bg-ink/40"
       >
         <form

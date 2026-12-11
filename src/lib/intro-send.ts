@@ -24,6 +24,7 @@ export async function sendIntroLetters(items: IntroDue[]) {
         subject,
         html,
         text,
+        category: "bevezeto",
         headers: { "List-Unsubscribe": `<${oneClick}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
       };
     });

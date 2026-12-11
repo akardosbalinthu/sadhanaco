@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ANALYTICS } from "@/lib/analytics-config";
+import { sendEvent } from "@/lib/metrics-client";
+import { SiteTracker } from "@/components/site-tracker";
 
 /** A két hozzájárulási gomb egyenrangú méretű; a színük a weboldal elsődleges és másodlagos gombjáét követi. */
 function consentButton(primary: boolean) {
@@ -27,8 +29,9 @@ declare global {
   }
 }
 
-/** Esemény küldése a mérőeszközöknek (Umami mindig, a GTM csak hozzájárulás után van betöltve). */
-export function track(event: string) {
+/** Esemény küldése a mérőeszközöknek (saját mérés és Umami mindig, a GTM csak hozzájárulás után van betöltve). */
+export function track(event: string, label?: string) {
+  sendEvent(event, label);
   try {
     window.umami?.track(event);
     window.dataLayer?.push({ event });
@@ -62,6 +65,11 @@ function saveConsent(v: Consent) {
   } catch {
     /* privát mód: csak erre a látogatásra érvényes */
   }
+}
+
+/** Az admin felületen (aldomain vagy helyben /tarsasag) nincs hozzájárulási sáv. */
+function isAdminArea(pathname: string) {
+  return pathname.startsWith("/tarsasag") || (typeof window !== "undefined" && window.location.hostname.startsWith("tarsasag."));
 }
 
 let loaded = false;
@@ -148,12 +156,13 @@ export function Analytics() {
 
   return (
     <>
+      <SiteTracker />
       <Script
         src="https://cloud.umami.is/script.js"
         data-website-id={ANALYTICS.umamiWebsiteId}
         strategy="afterInteractive"
       />
-      {consent === null && (
+      {consent === null && !isAdminArea(pathname) && (
         // Telefonon kompakt sáv a képernyő alján (a nyitó rész gombjai látszanak mellette); gépen kártya.
         <div
           role="dialog"

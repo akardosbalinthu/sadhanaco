@@ -1,15 +1,25 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { categoryFromSubject } from "@/lib/email-categories";
+import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Resend webhook (2026. december 10.): a bevezető leveleinek kézbesítése, megnyitása, kattintása,
- * visszapattanása és spamjelentése az admin statisztikához (intro_sends). Más levelek eseményeit figyelmen kívül hagyja.
+ * Resend webhook: a levelek kiküldése, kézbesítése, késése, megnyitása, kattintása, visszapattanása, spamjelentése,
+ * letiltása és hibája az admin statisztikához. 2026. december 10.: a bevezető levelei (intro_sends);
+ * 2026. december 11.: minden levél a közös levélnaplóba (email_log, email_log_events).
  * Aláírás: Svix (svix-id, svix-timestamp, svix-signature), titok: RESEND_WEBHOOK_SECRET (whsec_…).
  */
-const EVENTS = new Set(["email.delivered", "email.opened", "email.clicked", "email.bounced", "email.complained"]);
+const INTRO_EVENTS = new Set(["email.delivered", "email.opened", "email.clicked", "email.bounced", "email.complained"]);
+const EVENTS = new Set([
+  ...INTRO_EVENTS,
+  "email.sent",
+  "email.delivery_delayed",
+  "email.failed",
+  "email.suppressed",
+]);
 
 function verify(body: string, id: string, ts: string, sigHeader: string, secret: string): boolean {
   const age = Math.abs(Date.now() / 1000 - Number(ts));
@@ -35,7 +45,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "invalid_signature" }, { status: 401 });
   }
 
-  let event: { type?: string; created_at?: string; data?: { email_id?: string; click?: { link?: string } } };
+  let event: {
+    type?: string;
+    created_at?: string;
+    data?: { email_id?: string; to?: string[] | string; subject?: string; click?: { link?: string } };
+  };
   try {
     event = JSON.parse(body);
   } catch {
@@ -45,12 +59,26 @@ export async function POST(req: NextRequest) {
   const emailId = event.data?.email_id;
   if (!EVENTS.has(type) || !emailId) return NextResponse.json({ ignored: true });
 
-  const { error } = await createAdminClient().rpc("record_intro_email_event", {
-    p_resend_id: emailId,
-    p_type: type,
-    p_at: event.created_at ?? new Date().toISOString(),
-    p_link: event.data?.click?.link ?? "",
-  });
-  if (error) return NextResponse.json({ error: "record_failed" }, { status: 500 });
+  const db = createAdminClient();
+  const at = event.created_at ?? new Date().toISOString();
+  const link = event.data?.click?.link ?? "";
+  const rawTo = event.data?.to;
+  const to = (Array.isArray(rawTo) ? rawTo[0] : rawTo) ?? "";
+  const subject = event.data?.subject ?? "";
+  const [intro, log] = await Promise.all([
+    INTRO_EVENTS.has(type)
+      ? db.rpc("record_intro_email_event", { p_resend_id: emailId, p_type: type, p_at: at, p_link: link })
+      : Promise.resolve({ error: null }),
+    db.rpc("record_email_event", {
+      p_resend_id: emailId,
+      p_type: type,
+      p_at: at,
+      p_link: link,
+      p_to: to,
+      p_subject: subject,
+      p_category: categoryFromSubject(subject, to.toLowerCase() === SITE.adminEmail.toLowerCase()),
+    }),
+  ]);
+  if (intro.error || log.error) return NextResponse.json({ error: "record_failed" }, { status: 500 });
   return NextResponse.json({ ok: true });
 }

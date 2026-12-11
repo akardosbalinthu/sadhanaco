@@ -40,6 +40,7 @@ export function announceToMembers(
         subject: content.subject,
         html,
         text,
+        category: "tag_ertesito",
         headers: {
           "List-Unsubscribe": `<${site}/api/leiratkozas?t=${r.email_token}>`,
           "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
@@ -75,6 +76,7 @@ export function announceOpenEveningToWaitlist(id: string, content: { subject: st
         subject: content.subject,
         html,
         text,
+        category: "nyilt_est_ertesito",
         headers: { "List-Unsubscribe": `<${unsubPage}>` },
       };
     });

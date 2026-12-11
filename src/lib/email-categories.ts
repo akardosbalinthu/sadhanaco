@@ -1,0 +1,39 @@
+/**
+ * A kiküldött levelek kategóriái a statisztikához (2026. december 11.). A kiküldő adja meg a kategóriát;
+ * ha nem adja meg (vagy a levél csak a Resend webhookjából ismert), a tárgyból következtetünk.
+ */
+export const EMAIL_CATEGORIES = {
+  bevezeto: "A Jelenlét Alapjai (bevezető levelek)",
+  bevezeto_megerosites: "Feliratkozás megerősítése és emlékeztetők",
+  tervezo: "Ászana-gyakorlásterv",
+  terkep: "Életmód-térkép",
+  nyilt_est: "Nyílt Est és tréning: visszaigazolás",
+  nyilt_est_ertesito: "Nyílt Est értesítési lista",
+  tag_ertesito: "Értesítő a résztvevőknek",
+  fizetes: "Fizetés és tagság",
+  konzultacio: "Konzultáció",
+  belepes: "Admin belépő link",
+  admin: "Értesítés nekem (admin)",
+  visszajelzes: "Tudástár-visszajelzés",
+  egyeb: "Egyéb",
+} as const;
+
+export type EmailCategory = keyof typeof EMAIL_CATEGORIES;
+
+export const categoryLabel = (c: string) => (EMAIL_CATEGORIES as Record<string, string>)[c] ?? c;
+
+/** Kategória a tárgyból (tartalék, ha a kiküldő nem adta meg). */
+export function categoryFromSubject(subject: string, toAdmin = false): EmailCategory {
+  const s = subject.toLowerCase();
+  if (s.startsWith("enciklopédia-visszajelzés")) return "visszajelzes";
+  if (toAdmin) return "admin";
+  if (s.includes("erősítsd meg") || s.includes("megerősít")) return "bevezeto_megerosites";
+  if (s.includes("ászana-gyakorlásterv")) return "tervezo";
+  if (s.includes("életmód-térkép") || s.includes("négy hét telt el")) return "terkep";
+  if (s.startsWith("visszaigazolás: ismerkedő") || s.includes("konzultáció")) return "konzultacio";
+  if (s.startsWith("visszaigazolás")) return "nyilt_est";
+  if (s.includes("nyílt est")) return "nyilt_est_ertesito";
+  if (s.includes("belépő link")) return "belepes";
+  if (s.includes("fizetés") || s.includes("terhelése") || s.includes("társaságban")) return "fizetes";
+  return "egyeb";
+}

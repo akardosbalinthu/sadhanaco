@@ -1,6 +1,8 @@
 import "server-only";
 import { Resend } from "resend";
 import { SITE } from "@/lib/site";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { categoryFromSubject, type EmailCategory } from "@/lib/email-categories";
 
 const FROM = process.env.RESEND_FROM_EMAIL || "Kardos Bálint <balint@akardosbalint.hu>";
 /** A válaszok ide érkeznek (a feladó a hitelesített domaines cím marad). */
@@ -35,7 +37,31 @@ ${footer ? `<p style="margin:16px 0 0;color:#4d544f;font-size:12px">${esc(footer
   return { html, text };
 }
 
-export type BulkMessage = { to: string; subject: string; html: string; text: string; headers?: Record<string, string> };
+export type BulkMessage = {
+  to: string;
+  subject: string;
+  html: string;
+  text: string;
+  headers?: Record<string, string>;
+  /** A statisztika kategóriája (ha nincs megadva, a tárgyból következtetünk). */
+  category?: EmailCategory;
+};
+
+type LogRow = { resend_id: string | null; category: string; to: string; subject: string; failed?: boolean; error?: string };
+
+/** Levélnapló a statisztikához (email_log). Soha nem dob: a naplózás nem akaszthatja meg a küldést. */
+async function logEmails(rows: LogRow[]) {
+  if (!rows.length || !process.env.SUPABASE_SERVICE_ROLE_KEY) return;
+  try {
+    const { error } = await createAdminClient().rpc("log_emails", { p_rows: rows });
+    if (error) console.error("Levélnapló hiba", error.message);
+  } catch (e) {
+    console.error("Levélnapló hiba", e instanceof Error ? e.message : String(e));
+  }
+}
+
+const categoryOf = (to: string, subject: string, given?: EmailCategory) =>
+  given ?? categoryFromSubject(subject, to.trim().toLowerCase() === SITE.adminEmail.toLowerCase());
 
 /** Tömeges küldés 100-as csomagokban (Resend batch). Visszaadja, hány levél ment ki. */
 export async function sendBulk(messages: BulkMessage[]) {
@@ -49,17 +75,24 @@ export async function sendBulk(messages: BulkMessage[]) {
   for (let i = 0; i < messages.length; i += 100) {
     const chunk = messages.slice(i, i + 100);
     try {
-      const { data, error } = await resend.batch.send(chunk.map((m) => ({ from: FROM, replyTo: REPLY_TO, ...m })));
+      const { data, error } = await resend.batch.send(
+        chunk.map(({ category: _c, ...m }) => ({ from: FROM, replyTo: REPLY_TO, ...m })),
+      );
       if (error) {
         failed += chunk.length;
         ids.push(...chunk.map(() => null));
+        await logEmails(chunk.map((m) => ({ resend_id: null, category: categoryOf(m.to, m.subject, m.category), to: m.to, subject: m.subject, failed: true, error: error.message })));
       } else {
         sent += chunk.length;
-        ids.push(...chunk.map((_, n) => data?.data?.[n]?.id ?? null));
+        const got = chunk.map((_, n) => data?.data?.[n]?.id ?? null);
+        ids.push(...got);
+        await logEmails(chunk.map((m, n) => ({ resend_id: got[n], category: categoryOf(m.to, m.subject, m.category), to: m.to, subject: m.subject })));
       }
-    } catch {
+    } catch (e) {
       failed += chunk.length;
       ids.push(...chunk.map(() => null));
+      const msg = e instanceof Error ? e.message : String(e);
+      await logEmails(chunk.map((m) => ({ resend_id: null, category: categoryOf(m.to, m.subject, m.category), to: m.to, subject: m.subject, failed: true, error: msg })));
     }
   }
   return { sent, failed, ids };
@@ -74,13 +107,14 @@ export async function sendEmail(
   paragraphs: string[],
   link?: Link | Link[],
   attachments?: Attachment[],
-  opts?: { replyTo?: string },
+  opts?: { replyTo?: string; category?: EmailCategory },
 ) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return { ok: false as const, error: "RESEND_API_KEY nincs beállítva" };
   const { html, text } = renderEmail(paragraphs, link);
   try {
-    const { error } = await new Resend(key).emails.send({
+    const category = categoryOf(to, subject, opts?.category);
+    const { data, error } = await new Resend(key).emails.send({
       from: FROM,
       replyTo: opts?.replyTo ?? REPLY_TO,
       to,
@@ -91,8 +125,15 @@ export async function sendEmail(
         ? { attachments: attachments.map((a) => ({ filename: a.filename, content: Buffer.from(a.content, "utf-8"), contentType: a.contentType })) }
         : {}),
     });
+    await logEmails([
+      error
+        ? { resend_id: null, category, to, subject, failed: true, error: error.message }
+        : { resend_id: data?.id ?? null, category, to, subject },
+    ]);
     return error ? { ok: false as const, error: error.message } : { ok: true as const };
   } catch (e) {
-    return { ok: false as const, error: e instanceof Error ? e.message : String(e) };
+    const msg = e instanceof Error ? e.message : String(e);
+    await logEmails([{ resend_id: null, category: categoryOf(to, subject, opts?.category), to, subject, failed: true, error: msg }]);
+    return { ok: false as const, error: msg };
   }
 }
