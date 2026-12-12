@@ -1,291 +1,268 @@
-# Weboldal-audit, 2. kör: akardosbalint.hu (Upāya Társaság)
+# Weboldal-audit, 3. kör: akardosbalint.hu
 
-Készült: 2026. december 12. · Vizsgált állapot: `claude/vibrant-franklin-yxh4jo` ág, `9423029` commit (az első audit javításaival; élesben még nincs fent)
-Módszer: csak olvasás, forrásfájl nem változott. Az előző riport a Git-történetben megvan (`6e656b5`, `9423029`).
+Készült: 2026. december 12. · Vizsgált állapot: `claude/vibrant-franklin-yxh4jo` ág, `6e62bf1` commit (a szakmai lektori audit javításai után)
+Módszer: csak olvasás. Forrásfájl nem változott, egyedül ez a riport készült el; az előző két kör riportja a git-történetben van meg (`6e656b5`, `9045d96`).
 
-**Ebben a körben a kódvizsgálat mellett a lefordított oldalt is mértem:**
-- **Linkbejárás:** a sitemap 465 URL-je és minden belső link (468 oldal).
-- **Automatikus akadálymentességi teszt:** axe-core 4, WCAG 2.1 A/AA szabályok és ajánlott gyakorlat, 19 fő oldalon, 360 px-es mobilnézetben, 1280 px-es gépi nézetben és sötét témában.
-- **Mobilnézet:** vízszintes túlcsúszás és érintési célpontok mérése.
-- **Metaadatok:** címek és leírások hossza, ismétlődések.
-- **Bundleméret:** a főoldal JavaScriptje.
+**Hogyan mértem**
 
-> **Gondolatjel:** az audit-utasítás nagykötőjelet kér, a projekt szabálya (CLAUDE.md 7. pont) viszont a látható szövegben tiltja a gondolatjelet. A projekt szabályát követtem. A nyilvános szövegben továbbra sincs gondolatjel.
+- Helyi production build (`next build`, 501 oldal), `next start`. Az adatbázisból jövő eseményekhez helyi mock szervert használtam, az éles adatbázist csak olvasó lekérdezésekkel néztem meg (`events`, `blog_posts`).
+- A sitemap mind a 465 URL-jét lekértem: cím, leírás, ismétlődés.
+- Belső linkbejárás: 468 oldal.
+- A 465 oldal látható szövegét kimentettem, és mintakereséssel átnéztem: gondolatjel, kötőjel, idézőjel, angol szavak, dátumok, mértékegységek, magázás.
+- axe-core és saját mérések 19 kulcsoldalon, három nézetben (mobil 360 px, gép 1280 px, sötét mód): `h1`, `main`, vízszintes görgetés, érintési célpontok.
+- Billentyűzetes fókuszjelzés mérése böngészőben.
+- Kézzel: `package.json`, layoutok, oldalak, komponensek, `next.config.ts`, `robots.txt`, `sitemap.ts`, JSON-LD.
+
+**Fontos háttér.** A ház szabálya (`CLAUDE.md` 7. pont, `docs/hangnem.md`) szerint a felhasználónak látható szövegben **nem szerepelhet gondolatjel** (–, —). Az audit-sablon nagykötőjelre vonatkozó pontját ezért úgy értelmeztem, hogy a mínuszjelet (-) se használjuk gondolatjel helyett. Ez teljesül: a kimentett szövegben 0 találat. Tartományokra a ház a „9:00 és 17:00 között” formát használja.
 
 ---
 
-## 1. Vezetői összefoglaló
+## 1. Vezetői összefoglaló és pontszámok
 
-Az első kör hibái (hibás sitemap-URL-ek, ellentmondó ÁSZF-nyilatkozat, biztonsági fejlécek, elavult megosztókép, hiányzó bizalmi elemek) javítva vannak. Ebben a körben **nem találtam P0-s, működést vagy indexelést blokkoló hibát**.
+Két javítási kör után a weboldal technikailag és nyelvileg jó állapotban van.
 
-**Mérési eredmények:**
-- A 468 bejárt oldalon nincs törött belső link.
-- Nincs vízszintes túlcsúszás 360 px-en.
-- Minden oldalon pontosan egy `<h1>` és egy `<main>` van.
-- Nincs ismétlődő cím és leírás.
-- Minden biztonsági fejléc él.
+- Nincs törött belső link.
+- Nincs ismétlődő cím vagy leírás.
+- Minden oldalon egy `h1` és egy `main` van, vízszintes görgetés nincs.
+- A JSON-LD escape-elve van, a biztonsági fejlécek megvannak, `console.log` nincs.
 
-A legnagyobb hátralévő tétel konverziós:
-- **Tréningoldal:** a legdrágább termék oldalán az első képernyőn a jelentkezés csak egy szöveges link, az űrlap pedig 8 szakasszal lejjebb van.
+A megmaradt hibák nagyobb része nem a kódban van, hanem az adatban és a működésben:
 
-Utána akadálymentességi és SEO-finomhangolás következik:
-- **Akadálymentesség:** hibás definíciós listák, egy kontrasztban elbukó szám.
-- **SEO:** túl hosszú leírások, és 145 ászanacím két egymás utáni zárójellel.
+- **minden javítás csak a fejlesztői ágon van, az éles oldal a `d716866` állapotot mutatja;**
+- az éles adatbázisban a tréning eseményleírása a strukturált adatba a „Mit hozz magaddal?” szöveget teszi;
+- egyetlen blogcikk van közzétéve.
 
-| Pillér | 1. kör | **2. kör** | Röviden |
+| Pillér | Pont |
+|---|---|
+| Technikai és tartalmi SEO | **8/10** |
+| CRO és szövegírás | **8/10** |
+| UI / UX | **8/10** |
+| Magyar nyelvhelyesség és lokalizáció | **9/10** |
+| Teljesítmény, akadálymentesség és kódminőség | **8/10** |
+
+### Top 5 kritikus hiba
+
+1. **A javítások nincsenek élesítve (P0, működés).** Az éles oldalon a három audit egyetlen javítása sincs kint, a biztonsági (lektori) javítások sem. Kivétel a blogcikk, amelyet adatbázis-migráció javított.
+2. **A tréning Event JSON-LD leírása a „Mit hozz magaddal?…” szöveg (P1, SEO).** Ez jelenik meg a Google eseménytalálatában a fő termék bemutatása helyett. `src/lib/seo.ts:137`
+3. **A helyszín utcacíme hiányzik az esemény strukturált adatából (P1, SEO).** Bálinttól kell a megerősített cím. `src/lib/seo.ts:103-105`
+4. **Vékony blogtartalom, és a cikk strukturált adataiból hiányzik a kép (P1, SEO).** 1 közzétett cikk mellett 2 kész piszkozat vár; borítókép nélkül az Article JSON-LD-ben nincs `image`. `src/app/(site)/blog/[slug]/page.tsx:84`
+5. **Az egészségi kérdés kötelező szabad szöveg „írd be: Nincs” utasítással (P1, CRO).** A fizetés előtti utolsó lépésen ez súrlódást okoz. `src/app/(site)/nyilt-estek/[id]/registration-form.tsx:98-106`
+
+---
+
+## 2. Priorizált akcióterv (hatás és ráfordítás)
+
+| # | Prioritás | Tétel | Hatás | Ráfordítás |
+|---|---|---|---|---|
+| 1 | 🔴 P0 | Élesítés Bálint jóváhagyásával | nagyon nagy | kicsi |
+| 2 | 🟠 P1 | Tréning JSON-LD leírása | nagy | kicsi |
+| 3 | 🟠 P1 | Udgama utcacím a `VENUES`-ban | közepes | kicsi (adat kell) |
+| 4 | 🟠 P1 | Két kész blogcikk közzététele + Article kép tartalékkal | nagy | kicsi |
+| 5 | 🟠 P1 | Egészségi kérdés: választógomb + feltételes szövegmező | közepes | közepes |
+| 6 | 🟡 P2 | Kis érintési célpontok (szöveges linkek) | kicsi | kicsi |
+| 7 | 🟡 P2 | Árformátum: „$27 /hó” → „27 USD/hó” | kicsi | kicsi |
+| 8 | 🟡 P2 | „regisztrálni” → „jelentkezni” | kicsi | kicsi |
+| 9 | 🟡 P2 | ISO dátum a jogi oldalakon | kicsi | kicsi |
+| 10 | 🟡 P2 | „tizennégy” és „14” vegyesen a főoldalon | kicsi | kicsi |
+| 11 | 🟡 P2 | Szabad helyszámot elárul a „már csak egy hely” üzenet | kicsi | kicsi |
+| 12 | 🟡 P2 | Kettős „a nap végén / a tréning végén” | kicsi | kicsi |
+| 13 | 🟡 P2 | Egészségi hozzájárulás külön jelölőnégyzetben | kicsi (jogi) | kicsi |
+| 14 | 🟡 P2 | Két sütimentes mérő fut egyszerre (Umami + saját) | kicsi | kicsi |
+| 15 | 🟡 P2 | A fejléc logója `loading="lazy"` a hajtás felett | nagyon kicsi | kicsi |
+| 16 | 🟡 P2 | 3 cím 65 karakter fölött | kicsi | kicsi |
+| 17 | 🟡 P2 | Fix `lastModified` a blog sitemap-sorában | nagyon kicsi | kicsi |
+
+---
+
+## 3. Részletes találati lista
+
+### 3.1 Technikai és tartalmi SEO
+
+**🟠 [P1] A tréning Event JSON-LD leírása a „Mit hozz magaddal?” szöveg**
+- **Hely:** `src/lib/seo.ts:137-141`, felhasználja: `src/app/(site)/elo-esemenyek/trening/[id]/page.tsx:64`, `src/app/(site)/elo-esemenyek/page.tsx:56`
+- **Jelenlegi állapot:**
+  ```ts
+  description:
+    e.description?.slice(0, 500) ||
+    (training ? "Egynapos élő tréning a légzés és a figyelem alapjairól, …" : …),
+  ```
+  Az éles adatbázisban a tréning (`events.kind = 'kepzes'`) leírása: `"Mit hozz magaddal?\nKényelmes ruhát, amelyben nyugodtan tudsz ülni …"`. Ez a generált JSON-LD-ben szó szerint így jelenik meg (helyi mérés, mock adattal).
+- **Probléma:** a Google eseménytalálata és a megosztási előnézetek a gyakorlati tudnivalót mutatják a tréning értékajánlata helyett. Az oldal `<meta description>`-je (`page.tsx:37`) jó, csak a strukturált adat rossz.
+- **Javasolt javítás:** tréningnél mindig a gondozott leírás legyen az elsődleges, és az adatbázis szövegét ne használjuk leírásnak:
+  ```ts
+  description: training
+    ? "Egynapos élő tréning Budapesten: egy biztonságos légzés, egy kezdőbarát meditáció és egy vezetett mély pihenés, kis csoportban, előzetes tapasztalat nélkül."
+    : e.description?.slice(0, 500) || "Vezetett légzés- és figyelemgyakorlás kis csoportban, …",
+  ```
+
+**🟠 [P1] A helyszín utcacíme hiányzik az esemény strukturált adatából**
+- **Hely:** `src/lib/seo.ts:103-105`
+- **Jelenlegi állapot:** `{ match: /udgama/i, name: "Udgama ECO Központ" }` (nincs `streetAddress`, `postalCode`)
+- **Probléma:** a Google eseménytalálatai teljes címet ajánlanak; enélkül a gazdag találat kevésbé valószínű, és a térképes megjelenés pontatlan. (A 2. kör óta nyitott; adat kell hozzá.)
+- **Javasolt javítás:** Bálint megerősített adatával: `{ match: /udgama/i, name: "Udgama ECO Központ", streetAddress: "…", postalCode: "…" }`. Kitalált cím nem kerülhet bele.
+
+**🟠 [P1] Vékony blogtartalom, és a cikkek strukturált adataiból hiányzik a kép**
+- **Hely:** éles adatbázis `blog_posts` (1 közzétett: `hogyan-kezdj-el-meditalni`; 2 piszkozat: `legzogyakorlatok-stressz-szorongas-ellen`, `kronikus-stressz-tunetei`); `src/app/(site)/blog/[slug]/page.tsx:84`
+- **Jelenlegi állapot:** `...(post.cover_image_url ? { image: [post.cover_image_url] } : {}),`; egyik cikknek sincs borítóképe.
+- **Probléma:** a `docs/seo-strategia.md` heti 2-3 cikket tervez, de csak egy cikk van kint. A két kész pillércikk (14 és 11 ezer karakter) keresési forgalmat hozhatna. Kép nélkül az Article gazdag találat nem jelenik meg.
+- **Javasolt javítás:** a két piszkozat közzététele (előtte a lektori audit biztonsági szempontjai szerint egy átolvasás). Tartalék kép a kódban:
+  ```ts
+  image: [post.cover_image_url ?? absoluteUrl("/opengraph-image.png")],
+  ```
+
+**🟡 [P2] Három cím 65 karakter fölött**
+- **Hely:** `/meditaciok/nadi-shodhana` (70), `/` (66), `/blog` (66)
+- **Jelenlegi állapot:** „Nádí sódhana, szúrja és csandra bhédana alapú meditatív légzésfigyelés”; „Meditáció és légzőgyakorlatok Budapesten és online · Kardos Bálint”; „Blog: légzés, meditáció, nyugalom a hétköznapokban · Kardos Bálint”
+- **Probléma:** a keresőtalálatban a cím vége levágódhat.
+- **Javasolt javítás:** „Nádí sódhana alapú meditatív légzésfigyelés”; „Meditáció és légzés Budapesten és online · Kardos Bálint”; „Blog: légzés, meditáció, nyugalom · Kardos Bálint”.
+
+**🟡 [P2] Fix `lastModified` a blog sitemap-sorában**
+- **Hely:** `src/app/sitemap.ts:23`
+- **Jelenlegi állapot:** `{ path: "/blog", …, lastModified: "2026-12-08" }`
+- **Probléma:** új cikk megjelenésekor a bloglista dátuma nem frissül.
+- **Javasolt javítás:** a legutóbbi `published_at` vagy `updated_at` értéke a bejegyzés-lekérdezésből (`sitemap.ts:67`).
+
+**Rendben lévő pontok (bizonyítékkal):**
+- `<html lang="hu">`.
+- Minden vizsgált oldalon egyedi canonical, `og:image` és `twitter:card`.
+- `robots.txt` tiltja az `/api/`, `/fizetes`, `/leiratkozas` útvonalakat, és megadja a sitemapet.
+- 465 sitemap-URL; 0 ismétlődő cím vagy leírás; 0 leírás 160 karakter fölött.
+- 468 bejárt oldalon nincs törött belső link; a 404-oldal valódi 404-es kódot ad.
+- JSON-LD: `Organization`, `Person`, `WebSite`, `FAQPage` (`/ut`, `/upaya-tarsasag`), `Event` + `Offer`, `Article` + `BreadcrumbList`.
+- Escape-elés: `src/lib/seo.ts:79-81`.
+
+### 3.2 CRO és szövegírás
+
+**🟠 [P1] Kötelező szabad szöveges egészségi kérdés a fizetés előtt**
+- **Hely:** `src/app/(site)/nyilt-estek/[id]/registration-form.tsx:98-106`
+- **Jelenlegi állapot:** „A fizikai, mentális és érzelmi biztonságod a legfontosabb számomra. Van olyan meglévő egészségügyi állapotod, krónikus betegséged vagy friss sérülésed, amelyről fontos tudnom a gyakorlatok megkezdése előtt? (Ha nincs, kérlek, írd be: Nincs.)” `<textarea name="health" required minLength={2} …>`
+- **Probléma:** a többség válasza „nincs”, mégis gépelnie kell. Mobilon ez a legtöbb súrlódást okozó mező a fizetés előtt, és a hosszú kérdés a címke helyén van. A biztonsági cél fontos, de egy kattintással is elérhető.
+- **Javasolt javítás:** választógomb, és szövegmező csak „Van” esetén:
+  - Kérdés: „Van olyan egészségi állapotod vagy friss sérülésed, amelyről tudnom kell?”
+  - Választás: ◯ „Nincs ilyen” ◯ „Van, leírom”
+  - A szövegmező csak „Van” esetén jelenik meg, és csak akkor kötelező. Segédszöveg: „Például asztma, szívpanaszok, pánikbetegség, friss műtét.”
+  - A szerveroldalon a „Nincs ilyen” választás a `health = "Nincs"` értéket rögzíti, így az admin felület és a levelek változatlanok maradnak.
+
+**🟡 [P2] Kettős időpont a garanciamondatban**
+- **Hely:** `src/lib/training-path.ts:16`, `src/lib/open-evening-booking.ts:144`, `src/app/(site)/elo-esemenyek/trening/[id]/page.tsx:255`
+- **Jelenlegi állapot:** „ha a nap végén úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszautalom a teljes részvételi díjat.”
+- **Probléma:** „a nap végén” és „a tréning végén” ugyanazt jelenti egy mondaton belül, ez nehézkes. A „visszautalom” banki átutalást sugall, pedig a visszatérítés a kártyára megy (ÁSZF).
+- **Javasolt javítás:** „Elégedettségi garancia: ha úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszaadom a teljes részvételi díjat.”
+
+**Rendben lévő pontok:**
+- A főoldal nyitása 5 másodperc alatt érthető: cím, egy rövid alcím, bizalmi sor (RYT-500, életmódorvoslás-alapú életmód-tanácsadó, 14 éves kora óta meditál, Budapesten tanít).
+- A gombok a ház ajánlási sorrendjét követik: tréning (dátummal), Meditációs Est, Skool.
+- Ár és garancia látszik; valódi, szó szerinti visszajelzések szerepelnek 9,89-es átlaggal.
+- A tréningoldal elején, közepén és végén is van jelentkezési gomb.
+- A gombfeliratok cselekvők („Jelentkezem a tréningre · január 30.”, „Kérem a bevezetőt”, „Tovább a fizetéshez”).
+
+### 3.3 UI / UX
+
+**🟡 [P2] Kis érintési célpontok (szöveges linkek, kb. 20 px magasak)**
+- **Hely:**
+  - `src/app/(site)/ut/page.tsx:165-171` („Innen is átléphetsz az Upāya Társaságba”, 3×)
+  - `src/app/(site)/upaya-tarsasag/page.tsx:70-73` („Tagsági szintek és árak”) és `:200-203` („Vissza az úthoz”)
+  - `src/app/(site)/page.tsx:353-355` („Modulok, tagsági szintek, gyakori kérdések”)
+- **Jelenlegi állapot:** `className="text-sm text-forest underline …"`, magasság kb. 20 px (mérés: 360 és 1280 px széles nézetben).
+- **Probléma:** a WCAG 2.5.8 (AA) a térköz miatt teljesül, de a mobilon ajánlott 44 px-es célméret nem; telefonon könnyű mellényúlni.
+- **Javasolt javítás:** `inline-flex min-h-11 items-center` a linkekre (a megjelenés nem változik, csak a kattintható terület nő).
+
+A jelölőnégyzetek (`INPUT:privacy`, `INPUT:marketing`) 16 px-esek, de a teljes `<label>` kattintható, így ez nem hiba.
+
+**Rendben lévő pontok:**
+- 19 kulcsoldalon, 3 nézetben (mobil, gép, sötét mód) nincs vízszintes görgetés.
+- Billentyűzetes fókusz: a globális `:focus-visible` (`src/app/globals.css:101-105`) a beviteli mezőkön is 2 px-es, jól látható keretet ad. Böngészőben mérve: `outline: solid 2px rgb(31,36,33)`.
+- `prefers-reduced-motion` kezelve (`globals.css:154`).
+- Egységes gomb- és mezőstílusok (`src/components/ornaments.tsx:125-133`).
+
+### 3.4 Magyar nyelvhelyesség és lokalizáció
+
+**🟡 [P2] Dollárár angol formában, eltérő írásmóddal**
+- **Hely:** `src/app/(site)/upaya-tarsasag/page.tsx:53` és `:135`; `src/app/(site)/page.tsx:345-350`
+- **Jelenlegi állapot:** `return "$" + String(n)…` → „$27 /hó”, „$270/év”; a főoldalon „kb. 9 000 Ft-tól /hó” és „(\$27)”. Az `/ut` oldalon ugyanez „havi 27 USD-tól”.
+- **Probléma:** a magyar írásmód szerint a pénznem a szám után áll („27 USD” vagy „27 dollár”). Hol van szóköz a „/hó” előtt, hol nincs, és az oldalak között is eltér a forma.
+- **Javasolt javítás:** `usd = (n) => \`${n.toLocaleString("hu-HU")} USD\``; megjelenítés: „27 USD/hó”, „270 USD/év”; főoldal: „havonta kb. 9 000 Ft-tól”, „(27 USD)”.
+
+**🟡 [P2] „regisztrálni” a „jelentkezni” helyett**
+- **Hely:** `src/app/(site)/nyilt-estek/[id]/registration-form.tsx:70`; `registration-actions.ts:34-35`
+- **Jelenlegi állapot:** „Hány főre szeretnél regisztrálni?”, „Ha 2 főre regisztrálsz…”
+- **Probléma:** az oldal minden más pontján „jelentkezés” szerepel; a „regisztrál” hivatalosabb, és fiók létrehozására utal.
+- **Javasolt javítás:** „Hány főre jelentkezel?”, „Ha 2 főre jelentkezel, kérlek, add meg a kísérőd nevét.”
+
+**🟡 [P2] ISO dátum a jogi oldalakon**
+- **Hely:** `src/app/(site)/aszf/page.tsx:424`, `src/app/(site)/adatkezeles/page.tsx:249`
+- **Jelenlegi állapot:** „Verzió: 2026-12-12 · Hatályos: 2026. december 12.”
+- **Probléma:** ugyanabban a sorban két dátumforma szerepel; a magyar forma: „2026. december 12.”
+- **Javasolt javítás:** „Hatályos: 2026. december 12.” (a verziószám ugyanez a dátum, elhagyható), vagy „Verzió: 2026/12-es”.
+
+**🟡 [P2] Számmal és betűvel írt életkor ugyanazon az oldalon**
+- **Hely:** `src/app/(site)/page.tsx:145` és `:372`
+- **Jelenlegi állapot:** „tizennégy éves korom óta meditálok” (nyitás) és „14 éves korom óta meditálok” (bemutatkozás)
+- **Javasolt javítás:** egységesen „14 éves korom óta” (a bizalmi sorban a szám gyorsabban olvasható).
+
+**Rendben lévő pontok (a 465 oldal szövegén mérve):**
+- 0 gondolatjel, 0 kötőjel gondolatjel helyett.
+- 0 egyenes vagy angol idézőjel a felületen; a magyar „…” mindenhol helyes, a blogcikkben is.
+- 0 angol felületi szöveg (Loading, Submit, Read more stb.).
+- 0 ezres tagolás nélküli forintösszeg; „Ft/fő” egységesen.
+- Tegezés következetesen; magázás csak a jogi „kérjük” formában.
+- Az angol forráscímek (Cochrane, McKeown) szakirodalmi hivatkozások, ezek rendben vannak.
+
+### 3.5 Teljesítmény, akadálymentesség, kódminőség, biztonság
+
+**🔴 [P0] A javítások nincsenek élesítve**
+- **Hely:** működés. Az utolsó élesítés a `d716866` commit; azóta `9423029`, `9045d96`, `3ea078c`, `62096ef`, `6e62bf1` készült.
+- **Probléma:** az éles oldalon az előző két audit hibái és a szakmai lektori audit biztonsági hibái is megvannak. Például a légzésütemező 10 percet enged a 4-7-8 légzésből, és az állapot szerinti ajánló felügyeletet igénylő technikát ajánl.
+- **Javasolt javítás:** egy összevont élesítés Bálint jóváhagyásával (`CLAUDE.md` 7.6).
+
+**🟡 [P2] Két sütimentes látogatottságmérő fut egyszerre**
+- **Hely:** `src/components/analytics.tsx:158-163`
+- **Jelenlegi állapot:** `<SiteTracker />` és `<Script src="https://cloud.umami.is/script.js" … strategy="afterInteractive" />`
+- **Probléma:** a saját mérés (`/admin/statisztika`, 2026. december 11.) lefedi az Umami adatait. Az Umami egy felesleges harmadik féltől származó szkriptet és adattovábbítást jelent.
+- **Javasolt javítás:** ha az Umami-adatot már senki nem nézi, el kell távolítani a szkriptet és a `data-umami-event` attribútumokat, és frissíteni kell az adatkezelési tájékoztatót. Ez Bálint döntése.
+
+**🟡 [P2] A szabad helyek számát elárulja egy hibaüzenet**
+- **Hely:** `src/app/(site)/nyilt-estek/[id]/registration-actions.ts:43`; `supabase/migrations/20261208100000_paid_open_evenings.sql:121`
+- **Jelenlegi állapot:** „Erre az alkalomra már csak egy hely maradt. Ha egyedül jönnél, válaszd az 1 főt.”
+- **Probléma:** a ház szabálya szerint a szabad helyek számát nem írjuk ki, csak a betelt állapotot.
+- **Javasolt javítás:** „Erre az alkalomra két hely már nem foglalható. Ha egyedül jönnél, válaszd az 1 főt.”
+
+**🟡 [P2] Az egészségi hozzájárulás egy jelölőnégyzetben van az adatkezelési tájékoztató elolvasásával**
+- **Hely:** `src/app/(site)/nyilt-estek/[id]/registration-form.tsx:108-118`
+- **Jelenlegi állapot:** „Elolvastam az adatkezelési tájékoztatót, és kifejezetten hozzájárulok, hogy az egészségi állapotomra vonatkozó válaszomat … kezeld.”
+- **Probléma:** a GDPR 9. cikke szerinti kifejezett hozzájárulás akkor a legtisztább, ha külön, önálló nyilatkozat.
+- **Javasolt javítás:** két jelölőnégyzet: „Elolvastam az adatkezelési tájékoztatót.” és „Hozzájárulok, hogy az egészségi állapotomra vonatkozó válaszomat a gyakorlás biztonságos vezetése érdekében kezeld.” (A 3.2-es választógombos változatnál a második csak „Van” esetén kötelező.)
+
+**🟡 [P2] A fejléc logója lustán töltődik, pedig a hajtás felett van**
+- **Hely:** `src/components/site-header.tsx:35-36`
+- **Jelenlegi állapot:** `<Image src="/images/brand/upaya-jel-vilagos.webp" … loading="lazy" sizes="48px" …>`
+- **Javasolt javítás:** a `loading="lazy"` elhagyása (kis kép, mindig látszik); a sötét változat maradhat lusta.
+
+**Rendben lévő pontok:**
+- Az első betöltéskor átvitt JS a legnagyobb oldalon (`/asanak/tervezo`) 137 kB, a közös rész 103 kB.
+- Betűk saját tárhelyről (`@fontsource`), `font-display: swap`.
+- Képek: `next/image`, WebP; a díszítő képek `alt=""`, a tartalmi képek leíró magyar szöveget kapnak (`portrait.tsx:21`, `certificate-gallery.tsx:42`).
+- Biztonsági fejlécek (`next.config.ts:10`): `frame-ancestors 'self'; base-uri 'self'; object-src 'none'`.
+- Minden `dangerouslySetInnerHTML` JSON-LD vagy a téma-indító szkript, `<` escape-eléssel.
+- Nincs `console.log` és nincs beégetett titok; a mérőazonosítók nyilvánosak (`src/lib/analytics-config.ts`).
+- A spamcsapda-mezők helyesen rejtettek (`aria-hidden`, `tabIndex={-1}`, `autoComplete="off"`).
+- Jogi oldalak (ÁSZF, Adatkezelési tájékoztató, Impresszum) és süti-beállítás megvannak.
+- Az axe „color-contrast” találatai a görgetéskor beúszó elemek átmeneti állapotából erednek (`reveal-pending`, átlátszóság közben mérve), ezért nem valódi hibák.
+
+---
+
+## 4. Magyar nyelvészeti táblázat
+
+| Eredeti szöveg | Javított változat | Indoklás | Fájl |
 |---|---|---|---|
-| Technikai és tartalmi SEO | 7 | **8 / 10** | Hibátlan bejárhatóság. Túl hosszú leírások, zárójeles ászanacímek, pontatlan esemény-cím a JSON-LD-ben |
-| Konverzió és szövegírás | 6 | **7 / 10** | Bizalmi sor és cselekvő gombok megvannak. A tréningoldalon gyenge a jelentkezési út |
-| UI / UX | 7,5 | **8 / 10** | Egységes, túlcsúszás nincs. A telefonos kilépési ablak és néhány kis érintési célpont maradt |
-| Magyar nyelvhelyesség | 8 | **8 / 10** | Gondos, tegező. Mértékegység-írás (`Ft / fő`, `USD / hó-tól`), egy anglicizmus, egy nagybetűs köznév |
-| Teljesítmény, akadálymentesség, biztonság | 7 | **8 / 10** | Fejlécek rendben. Hibás `dl`-szerkezet, egy kontraszthiba, nem használt függőségek |
-
-> **Állapot (2026. december 12., javítás után):** mind a 10 hiba javítva a `claude/vibrant-franklin-yxh4jo` ágon (élesben még nincs fent). Újramérés a lefordított oldalon: nincs `<dl>`-hiba, nincs kontraszthiba a pontszámon, a megmaradt kontraszttalálatok a beúszó animáció (`reveal-pending`) mérési melléktermékei. Nyitott adat: az Udgama ECO Központ pontos utcacíme (`src/lib/seo.ts`, `VENUES`), amíg nincs meg, a JSON-LD csak a helyszín nevét és a várost adja meg.
-
----
-
-## 2. A top 10 hiba (prioritás szerint)
-
-| # | Prio | Hiba | Hely | Hatás | Ráfordítás |
-|---|---|---|---|---|---|
-| 1 | 🟠 P1 | A tréningoldalon nincs jól látható jelentkezési gomb, az űrlap az oldal alján van | `elo-esemenyek/trening/[id]/page.tsx:108-111, 244` | Konverzió (fő termék) | kicsi |
-| 2 | 🟠 P1 | Hibás definíciós lista (`<dl>`) a tréningkártyán és a tréningoldalon (axe: *serious*, 9 elem) | `elo-esemenyek/page.tsx:275-312`, `trening/[id]/page.tsx:72-103` | Képernyőolvasó | kicsi |
-| 3 | 🟠 P1 | Az átlagpontszám zöldje kontrasztban elbukik (2,94 : 1, minimum 3 : 1) | `components/testimonials.tsx:10` | Akadálymentesség, bizalmi elem | 1 sor |
-| 4 | 🟠 P1 | 145 ászana-adatlap címében két zárójel egymás után, angol névvel | `asanak/[slug]/page.tsx:33-39` | SEO-kattintás, nyelvhelyesség | kicsi |
-| 5 | 🟠 P1 | Túl hosszú leírás 8 fő oldalon (168–206 karakter), túl hosszú cím az Élő események oldalon (92 karakter) | `mantrak/page.tsx:14`, `elo-esemenyek/page.tsx:35-37` stb. | SEO (levágott találat) | kicsi |
-| 6 | 🟠 P1 | Az esemény JSON-LD-ben az „utcacím” a helyszín neve, és hiányozhat a befejezés időpontja | `lib/seo.ts:112, 117` | SEO (eseménytalálatok, térkép) | kicsi |
-| 7 | 🟡 P2 | Mértékegység-írás: `Ft / fő` (12 helyen), `USD / hó-tól`, `3 470 Ft` | `ut/page.tsx:92, 102, 112`, `aszf/page.tsx:280` stb. | Nyelvhelyesség | kicsi |
-| 8 | 🟡 P2 | Anglicizmus („extra online workshop”) és nagybetűs köznév („Társasági Találkozó”) | `lib/community.ts:87, 100, 142`, `aszf/page.tsx:260`, `lib/intro-letters.ts:551` | Nyelvhelyesség, hangnem | kicsi |
-| 9 | 🟡 P2 | A kilépési felugró ablak telefonon felfelé görgetésre nyílik | `components/exit-intent.tsx:15-16` | UX, idegrendszer-barát elv | kicsi |
-| 10 | 🟡 P2 | Kódhigiénia: 4 nem használt LiveKit-csomag, nem állandó idejű titok-összevetés, 36 px-es bezáró gomb | `package.json:21-27`, `api/cron/*/route.ts`, `site-search.tsx:126` | Karbantartás, biztonság, érintés | kicsi |
-
----
-
-## 3. Részletes találatok
-
-### [🟠 P1] 1. A tréningoldalon nincs jól látható jelentkezési gomb
-- **Hely:** `src/app/(site)/elo-esemenyek/trening/[id]/page.tsx:108-111` (az első képernyő) és `:244-245` (az űrlap)
-- **Jelenlegi állapot:**
-  ```tsx
-  <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-    <a href="#jelentkezes" className={link}>
-      Jelentkezem
-    </a>
-    <a href={`${trainingPath(t.id)}/naptar.ics`} className={link}>
-      <CalendarPlus className="h-4 w-4" aria-hidden /> Naptárba mentem
-    </a>
-    <a href={googleCalendarUrl(cal)} target="_blank" rel="noopener" className={link}>
-      Google Naptár
-    </a>
-  ```
-  Az űrlap (`<div id="jelentkezes">`) a 244. sorban kezdődik, 8 tartalmi szakasz után (`miert`, `mit-kapsz`, `mit-tanulunk`, `elonyok`, `ritmus`, `Tudnivalók`, `jo-tudni`, visszajelzések).
-- **Probléma:**
-  - Ez a legdrágább (21 270 Ft-os) termék saját oldala, és a főoldali „Jelentkezem a tréningre” gomb ide visz.
-  - Az első képernyőn a jelentkezés egy kis, aláhúzott szöveges link. Ugyanúgy néz ki, mint a „Naptárba mentem” és a „Google Naptár”, amelyek ráadásul a jelentkezés előtt állnak. A látogató a naptárba mentést kapja egyenrangú ajánlatként, mielőtt bármit vásárolt volna.
-  - Telefonon az űrlap több képernyőnyi görgetésre van, és közben nincs ismételt felhívás.
-- **Javasolt javítás:**
-  ```tsx
-  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-    <a href="#jelentkezes" className={`${buttonPrimary} w-full min-[440px]:w-auto`} data-umami-event="trening-fent-jelentkezes">
-      Jelentkezem a tréningre · {shortDate(t.starts_at)}
-    </a>
-    <a href={`${trainingPath(t.id)}/naptar.ics`} className={`${link} text-sm`}>…Naptárba mentem</a>
-  </div>
-  ```
-  A „Google Naptár” és a térképlink a visszaigazoló részbe vagy a „Tudnivalók” szakaszba kerülhet. A tartalmi rész közepén, például a „Mit tanulunk” után, legyen egy második gomb ugyanide.
-
-### [🟠 P1] 2. Hibás definíciós lista (`<dl>`) a tréningkártyán és a tréningoldalon
-- **Hely:** `src/app/(site)/elo-esemenyek/page.tsx:275-312`; ugyanez a minta: `src/app/(site)/elo-esemenyek/trening/[id]/page.tsx:72-103`
-- **Jelenlegi állapot:**
-  ```tsx
-  <dl className="space-y-4 …">
-    <div className="flex gap-3">
-      <CalendarDays … aria-hidden />
-      <div>
-        <dt className="sr-only">Időpont</dt>
-        <dd className="font-medium text-forest">{formatEventDate(t.starts_at)}</dd>
-  …
-    {t.id ? (
-      <Link href={trainingPath(t.id)} className={`${buttonPrimary} relative z-10`}>…</Link>
-  ```
-- **Mért eredmény:** axe-core, mindhárom nézetben: `definition-list` (×1, „dl element has direct children that are not allowed: a, div > div”) és `dlitem` (×8, „Description list item does not have a `<dl>` parent element”).
-- **Probléma:** A `<dl>` közvetlen gyermeke csak `dt`, `dd` vagy egyetlen `div` csomagoló lehet. A kétszintű `div > div` és a listában álló gomb miatt a képernyőolvasók nem kapcsolják össze az „Időpont”, „Helyszín” és „Részvételi díj” címkéket az értékükkel (WCAG 1.3.1). Pont a vásárlási döntéshez szükséges adatok vesznek el.
-- **Javasolt javítás:** az ikon a `dt` elé, a `<div>` közvetlenül a `<dl>`-ben, a gomb a `</dl>` után:
-  ```tsx
-  <div>
-    <dl className="space-y-4 …">
-      <div className="flex gap-3">
-        <dt className="flex gap-3">
-          <CalendarDays … aria-hidden /><span className="sr-only">Időpont</span>
-        </dt>
-        <dd>
-          <span className="block font-medium text-forest">{formatEventDate(t.starts_at)}</span>
-          <span className="block text-ink-soft">{TRAINING_SCHEDULE}</span>
-        </dd>
-      </div>
-      …
-    </dl>
-    <Link href={trainingPath(t.id)} className={`${buttonPrimary} relative z-10 mt-4`}>…</Link>
-  </div>
-  ```
-  A tréningoldalon (`trening/[id]/page.tsx:72-103`) ugyanez: a belső `<div>` megszüntetése, `dt` és `dd` közvetlenül a `div.flex`-ben.
-
-### [🟠 P1] 3. Az átlagpontszám zöldje kontrasztban elbukik
-- **Hely:** `src/components/testimonials.tsx:10`
-- **Jelenlegi állapot:**
-  ```tsx
-  <span className="font-serif text-5xl text-[#22a052]">{fmtScore(FEEDBACK_SUMMARY.average)}</span>
-  ```
-- **Mért eredmény:** axe-core `color-contrast` (*serious*) a főoldalon: „insufficient color contrast of 2.94 (foreground color: #22a052, background color: #f2efe8, font size: 36.0pt)”. Nagy betűnél a WCAG 1.4.3 minimuma 3 : 1, a kártyák világos alapján (`#faf9f6`) 3,21 : 1, a sávos háttéren (`#f2efe8`) 2,94 : 1.
-- **Probléma:** Ez a legerősebb bizalmi elem, a valódi átlagpontszám, és most a főoldalon és a tréningoldalon is szerepel. Gyengénlátónak, napfényben telefonról nehezen olvasható.
-- **Javasolt javítás:** a CLAUDE.md szerinti zöld kiemelés megmarad, csak sötétebb árnyalattal:
-  ```tsx
-  <span className="font-serif text-5xl text-[#1a7f41] dark:text-[#4cc77a]">…</span>
-  ```
-  A `#1a7f41` 4,4 : 1 a `#f2efe8`-on és 4,8 : 1 a `#faf9f6`-on. A sötét témához saját, világosabb árnyalat kell; ezt mérés után kell véglegesíteni.
-
-### [🟠 P1] 4. 145 ászana-adatlap címében két zárójel egymás után, angol névvel
-- **Hely:** `src/app/(site)/asanak/[slug]/page.tsx:33-39`
-- **Jelenlegi állapot:**
-  ```ts
-  title: fitTitle([
-    `${a.name} (${a.international.split(" · ")[0]}): anatómia, hatások, ellenjavallatok`,
-    `${a.name} (${a.international.split(" · ")[0]}): anatómia és hatások`,
-  ```
-  Az `a.name` már tartalmaz zárójelet („Hegy (Tádászana)”), ezért a kész cím például: **„Hegy (Tádászana) (Mountain Pose): anatómia és hatások”**. A mérés szerint 145 adatlapon ilyen.
-- **Probléma:**
-  - Nyelvhelyesség: két zárójeles rész egymás után nehezen olvasható. A magyar tipográfia ilyenkor egy zárójelben, vesszővel sorolja fel.
-  - SEO: a találati listában az angol név elveszi a helyet a magyar kulcsszó elől („anatómia, hatások, ellenjavallatok”), így a rövidebb változat jelenik meg.
-  - A `fitTitle` az utolsó jelöltet akkor is visszaadja, ha az hosszabb a korlátnál (`/asanak/ardha-baddha-padma-paschimottanasana`: 76 karakter).
-- **Javasolt javítás:**
-  ```ts
-  const [hu, sanskrit] = [a.name.replace(/\s*\(.*\)$/, ""), a.name.match(/\(([^)]+)\)$/)?.[1]];
-  title: fitTitle([
-    `${hu} (${sanskrit}): anatómia, hatások, ellenjavallatok`,
-    `${hu} (${sanskrit}): anatómia és hatások`,
-    `${hu} (${sanskrit}, ${a.international.split(" · ")[0]})`,
-    `${hu} (${sanskrit})`,
-    hu,
-  ]),
-  ```
-  Az angol név a leírásban és az adatlapon maradhat. A légzéstechnika- és meditációoldalak címeit (`/meditaciok/nadi-shodhana`: 70, `/legzestechnikak/anuloma-pratiloma`: 68 karakter) ugyanígy érdemes 65 karakter alá vinni.
-
-### [🟠 P1] 5. Túl hosszú leírások és egy túl hosszú cím a fő oldalakon
-- **Hely és mért hossz** (karakter):
-
-  | Oldal | Leírás | Fájl |
-  |---|---|---|
-  | `/mantrak` | 206 | `src/app/(site)/mantrak/page.tsx:14-15` |
-  | `/eletmod-terkep` | 193 | `src/app/(site)/eletmod-terkep/page.tsx` |
-  | `/elo-esemenyek` | 188 (cím: **92**) | `src/app/(site)/elo-esemenyek/page.tsx:35-37` |
-  | `/upaya-tarsasag` | 188 | `src/app/(site)/upaya-tarsasag/page.tsx` |
-  | `/rolam` | 187 | `src/app/(site)/rolam/page.tsx:12-13` |
-  | `/ingyenes` | 186 | `src/app/(site)/ingyenes/page.tsx` |
-  | `/asanak/tervezo` | 176 | `src/app/(site)/asanak/tervezo/page.tsx` |
-  | `/asanak/csoportok` | 168 | `src/app/(site)/asanak/csoportok/page.tsx` |
-- **Jelenlegi állapot (példa):**
-  ```ts
-  title: "Élő események Budapesten: Bevezetés a Jelenlétbe tréning és Meditációs Estek · Kardos Bálint",
-  description: "Személyesen, Budapesten: Bevezetés a Jelenlétbe, egynapos tréning a légzés, a figyelem és a testérzékelés alapjairól, és havonta Meditációs Est kis csoportban, előzetes tapasztalat nélkül.",
-  ```
-- **Probléma:** A Google nagyjából 155–160 karakternél vágja a leírást, a címet kb. 60 karakternél (580 px). A levágott részben éppen a döntő információ vész el (Meditációs Est, kis csoport). A `src/app/layout.tsx:15` megjegyzése maga is 155 karaktert ír elő.
-- **Javasolt javítás (példa):**
-  - cím: `Élő tréning és Meditációs Est Budapesten · Kardos Bálint` (57)
-  - leírás: `Egynapos tréning a légzés és a figyelem alapjairól, és havonta Meditációs Est kis csoportban, Budapesten. Előzetes tapasztalat nélkül is.` (139)
-  - A többi leírás 150–155 karakterre rövidítve. Hosszabb távon a `pageMeta` fejlesztői figyelmeztetést adhat 160 karakter fölött.
-
-### [🟠 P1] 6. Pontatlan helyszín és hiányzó befejezési idő az esemény JSON-LD-ben
-- **Hely:** `src/lib/seo.ts:112, 117`
-- **Jelenlegi állapot:**
-  ```ts
-  ...(e.ends_at ? { endDate: e.ends_at } : {}),
-  : { "@type": "Place", name: e.location ?? "Budapest", address: { "@type": "PostalAddress", streetAddress: e.location ?? "", addressLocality: "Budapest", addressCountry: "HU" } },
-  ```
-  A tartalék adatban a helyszín: `location: "Udgama ECO Központ, Budapest"` (`src/lib/trainings.ts:86`), ez kerül az utcacím mezőbe.
-- **Probléma:**
-  - A Google eseménytalálatai (és a térképes megjelenés) valódi utcacímet várnak. A „Udgama ECO Központ, Budapest” nem geokódolható pontosan, és a város kétszer szerepel.
-  - Az `endDate` hiánya figyelmeztetést ad.
-  - A tréning és az est a fő bevételi forrás, ezért a helyi keresésben való megjelenés értékes.
-- **Javasolt javítás:**
-  - Egy `VENUES` állandó (név → irányítószám, utca, házszám), vagy egy `events.address` oszlop.
-  - A JSON-LD-ben `name: "Udgama ECO Központ"`, `streetAddress: "<utca, házszám>"`, `postalCode`.
-  - `endDate` alapértéke: est + 2 óra, tréning + 8 óra.
-  - Az `offers` mezőbe `validFrom` (a meghirdetés napja).
-
-### [🟡 P2] 7. Mértékegységek írása
-- **Hely:** `src/app/(site)/ut/page.tsx:92, 102, 112`, `src/app/(site)/nyilt-estek/[id]/page.tsx:103`, `src/app/(site)/elo-esemenyek/trening/[id]/page.tsx:99`, `src/app/(site)/aszf/page.tsx:280`, `src/app/(site)/upaya-tarsasag/page.tsx:135-138`, `src/app/(site)/page.tsx:346` (összesen 12 „`/ fő`” és több „`/ hó`”)
-- **Jelenlegi állapot:**
-  ```ts
-  facts: [`${formatHuf(OPEN_EVENING_PRICE_HUF)} / fő`, …]
-  facts: [`${fromUsd} USD / hó-tól (kb. ${formatHuf(approxHuf(fromUsd))})`, …]
-  A részvételi díj 2027. januártól egyszeri 3 470 Ft / fő,
-  ```
-- **Probléma:**
-  - AkH. 12 (OH. 288. és 292. pont): egyszerű egységnevek között a perjel két oldalán nincs szóköz („Ft/fő”, „USD/hó”).
-  - A négyjegyű számot nem tagoljuk („3470 Ft”); a `formatHuf` máshol helyesen ezt adja, az ÁSZF-ben kézzel írt alak eltér tőle.
-  - A „hó-tól” ragozott rövidítés szokatlan és nehezen olvasható.
-- **Javasolt javítás:** `` `${formatHuf(…)}/fő` ``; `` `havi ${fromUsd} USD-tól (kb. …)` ``; az ÁSZF-ben `{formatHuf(OPEN_EVENING_PRICE_HUF)}/fő`.
-
-### [🟡 P2] 8. Anglicizmus és nagybetűs köznév
-- **Hely:** `src/lib/community.ts:100`, `src/app/(site)/aszf/page.tsx:260`; `src/lib/community.ts:87, 142`, `src/lib/intro-letters.ts:551`
-- **Jelenlegi állapot:**
-  ```ts
-  "Élő részvétel a havi extra online workshopon",
-  "Havi közös túra Magyarországon, negyedévente személyes Társasági Találkozó",
-  ```
-- **Probléma:** A „workshop” és az „extra” elkerülhető angol szó (CLAUDE.md 7.20: kerülendő a tükörfordítás). A „Társasági Találkozó” köznévi eseménynév, az AkH. 12 szerint kisbetűs, hacsak nem tudatos márkanév.
-- **Javasolt javítás:** „Élő részvétel a havi online műhelyfoglalkozáson”; „negyedévente személyes társasági találkozó”. Ha a Skoolon a „Workshop” a hivatalos neve, a weboldalon akkor is lehet magyarul, mert a tagok a Skoolon úgyis látják az eredetit.
-
-### [🟡 P2] 9. A kilépési felugró ablak telefonon görgetésre nyílik
-- **Hely:** `src/components/exit-intent.tsx:15-16`
-- **Jelenlegi állapot:**
-  ```ts
-  * - telefonon: amikor a látogató lejjebb görgetett, majd gyorsan visszagörget a lap teteje felé
-  ```
-- **Probléma:** Telefonon a gyors visszagörgetés gyakori olvasási mozdulat. Az ablak így olvasás közben bukkanhat fel, ami ütközik a CLAUDE.md 3. pontjának idegrendszer-barát elvével. Minden oldal alján ott van a bevezető feliratkozó blokkja is.
-- **Javasolt javítás:** telefonon kikapcsolni, vagy csak a tartalom 70%-a után, egyszer, nem modális alsó sávként. A hatás az admin Statisztikában mérhető.
-
-### [🟡 P2] 10. Kódhigiénia és apró érintési célpont
-- **Hely és állapot:**
-  - `package.json:21-27`: `@livekit/components-react`, `@livekit/components-styles`, `livekit-client`, `livekit-server-sdk`. A `grep -rln livekit src` eredménye 0 találat, mert a résztvevői felület 2026. december 8-án megszűnt.
-  - `src/app/api/cron/bevezeto/route.ts:16-17`: `req.headers.get("authorization") !== \`Bearer ${secret}\`` (nem állandó idejű összevetés; a másik két cron-végpont ugyanígy).
-  - `src/components/site-search.tsx:126`: `className="inline-flex h-9 w-9 …"` (36 px-es bezáró gomb; az oldal többi ikongombja 44 px).
-- **Probléma:** Felesleges függőségek (frissítési és ellátásilánc-kockázat, hosszabb telepítés); elméleti időzítéses támadási felület; telefonon nehezebben eltalálható gomb.
-- **Javasolt javítás:**
-  - `npm uninstall @livekit/components-react @livekit/components-styles livekit-client livekit-server-sdk`
-  - közös `checkBearer()` segédfüggvény `crypto.timingSafeEqual`-lal
-  - `h-11 w-11` a bezáró gombon.
-
----
-
-## 4. Nyelvi javítások táblázata
-
-| Eredeti | Javított | Indoklás | Fájl |
-|---|---|---|---|
-| Hegy (Tádászana) (Mountain Pose): anatómia és hatások | Hegy (Tádászana): anatómia, hatások, ellenjavallatok | Két egymás utáni zárójel; az angol név a címben fölösleges (145 oldal) | `src/app/(site)/asanak/[slug]/page.tsx:34-35` |
-| 3470 Ft / fő · 21 270 Ft / fő | 3470 Ft/fő · 21 270 Ft/fő | AkH. 12: perjel szóköz nélkül egyszerű egységnevek között | `src/app/(site)/ut/page.tsx:92, 102` és 10 további hely |
-| 27 USD / hó-tól | havi 27 USD-tól | Ragozott rövidítés helyett természetes szerkezet | `src/app/(site)/ut/page.tsx:112` |
-| egyszeri 3 470 Ft / fő | egyszeri 3470 Ft/fő | Négyjegyű szám tagolás nélkül (a `formatHuf` is így írja) | `src/app/(site)/aszf/page.tsx:280` |
-| havi extra online workshopon | havi online műhelyfoglalkozáson | Anglicizmus | `src/lib/community.ts:100`, `src/app/(site)/aszf/page.tsx:260` |
-| személyes Társasági Találkozó | személyes társasági találkozó | Köznévi eseménynév kisbetűvel | `src/lib/community.ts:87, 142`, `src/lib/intro-letters.ts:551` |
-| Élő események Budapesten: Bevezetés a Jelenlétbe tréning és Meditációs Estek · Kardos Bálint | Élő tréning és Meditációs Est Budapesten · Kardos Bálint | 92 karakteres cím; „Bevezetés a Jelenlétbe tréning” birtokos szerkezet nélkül döcögős | `src/app/(site)/elo-esemenyek/page.tsx:35` |
-| … a csoport megtart. | … a csoport is erőt ad. | A tárgy nélküli „megtart” tükörfordításként hat (az 1. körből nyitva maradt) | `src/app/(site)/page.tsx` („Élőben, velem” szakasz) |
-
----
-
-## 5. Rendben talált elemek (mérés alapján)
-
-- **Linkek:** 468 bejárt oldalon nincs törött belső link; az egyetlen 404 a szándékosan kért, nem létező cím, amely a saját 404-es oldalt adja.
-- **Szerkezet:** mind a 19 mért oldalon pontosan egy `h1` és egy `main`; 360 px-en sehol nincs vízszintes túlcsúszás.
-- **Metaadatok:** a sitemap 465 URL-jén nincs ismétlődő cím vagy leírás, és nincs 70 karakternél rövidebb leírás.
-- **Biztonsági fejlécek:** `X-Frame-Options`, `frame-ancestors`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`; az `X-Powered-By` nincs.
-- **Átirányítások:** a régi tréning-, konzultáció- és jelentkezésoldalak 308-cal visznek a helyes címre.
-- **Adatkezelés:** a süti-sáv szövege és az adatkezelési tájékoztató egyezik (Umami süti nélkül; Google Analytics, Clarity és Meta Pixel csak hozzájárulás után, mind felsorolva a 126–127. és a 158–161. sorban).
-- **Mérési megjegyzés:** az axe sok kontraszthibát jelzett a görgetésre beúszó szakaszokon (`reveal-pending`). Ez mérési műtermék: a `src/components/ambient.tsx:47-52` csak JavaScripttel és csak a képernyőn kívüli elemekre teszi fel az átlátszóságot, így szkript nélkül vagy a képernyőn minden látszik. Nem hiba.
-- **JavaScript:** a főoldal kb. 190 KB (gzip), ennek háromnegyede a Next.js és a React kerete; a HTML 22 KB (gzip).
-
-## 6. Korlátok
-
-- A blogcikkek, a Meditációs Est és a tréning oldalai adatbázisból töltenek, ezért ezeket csak kódból vizsgáltam (a helyi gépen nincs adatbázis). A 2. tétel tréningoldali része kódvizsgálaton alapul.
-- Valós Core Web Vitals (LCP, CLS, INP) adatok az admin Statisztika oldalán érhetők el; Lighthouse ebben a körben sem futott.
-- Az admin felület (`src/app/tarsasag`) nem volt a vizsgálat része.
+| $27 /hó | 27 USD/hó | magyarul a pénznem a szám után áll; a „/hó” előtt nincs szóköz | `src/app/(site)/upaya-tarsasag/page.tsx:53, 135` |
+| kb. 9 000 Ft-tól /hó | havonta kb. 9 000 Ft-tól | a „-tól” és a „/hó” egymás után nehézkes | `src/app/(site)/page.tsx:345-346` |
+| A Skool dollárban terhel ($27) | A Skool dollárban terhel (27 USD) | magyar pénznemírás | `src/app/(site)/page.tsx:350` |
+| Hány főre szeretnél regisztrálni? | Hány főre jelentkezel? | egységes szóhasználat, rövidebb | `src/app/(site)/nyilt-estek/[id]/registration-form.tsx:70` |
+| Ha 2 főre regisztrálsz | Ha 2 főre jelentkezel | egységes szóhasználat | `src/app/(site)/nyilt-estek/[id]/registration-actions.ts:35` |
+| Verzió: 2026-12-12 | (elhagyható) / Hatályos: 2026. december 12. | magyar dátumforma | `src/app/(site)/aszf/page.tsx:424`, `adatkezeles/page.tsx:249` |
+| tizennégy éves korom óta (és máshol: 14 éves) | 14 éves korom óta | egységes írásmód egy oldalon belül | `src/app/(site)/page.tsx:145` |
+| ha a nap végén úgy érzed, nem érte meg, szólj nekem a tréning végén | ha úgy érzed, nem érte meg, szólj nekem a tréning végén | felesleges ismétlés | `src/lib/training-path.ts:16` |
+| kérdés nélkül visszautalom | kérdés nélkül visszaadom | a visszatérítés kártyára megy, nem átutalással | `src/lib/training-path.ts:16`, `src/lib/open-evening-booking.ts:144` |
+| Erre az alkalomra már csak egy hely maradt. | Erre az alkalomra két hely már nem foglalható. | a ház szabálya: szabad helyszámot nem írunk ki | `src/app/(site)/nyilt-estek/[id]/registration-actions.ts:43` |
+| Nádí sódhana, szúrja és csandra bhédana alapú meditatív légzésfigyelés | Nádí sódhana alapú meditatív légzésfigyelés | címhossz (70 → 44 karakter) | `src/data/meditations` (adatlap címe) |
