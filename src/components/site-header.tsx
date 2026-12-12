@@ -9,13 +9,13 @@ import { ConsentSettingsButton } from "@/components/analytics";
 import { MobileMenu } from "@/components/mobile-menu";
 import { SiteSearch, SiteSearchRow } from "@/components/site-search";
 
-// A menü (2026. december 10.): az első menüpont a Főoldal (Bálint kérése), a fizetős ajánlat saját menüpontot kapott. Az Élő események a főoldali út sorrendjében az Upāya Társaság előtt áll.
+// A menü (2026. december 10.): az első menüpont a Főoldal (Bálint kérése), a fizetős ajánlat saját menüpontot kapott. Az Élő események a főoldali út sorrendjében az Upāya Társaság előtt áll. 2026. december 12. (Bálint kérése): a fejléc Skool-gombja lekerült, az Upāya Társaság menüpontja „Rendszeres gyakorlás”.
 const nav = [
   { href: "/", label: "Főoldal" },
   { href: "/ingyenes", label: "Alapozó" },
   { href: "/tudastar", label: "Tudástár" },
   { href: "/elo-esemenyek", label: "Élő események" },
-  { href: "/upaya-tarsasag", label: "Upāya Társaság" },
+  { href: "/upaya-tarsasag", label: "Rendszeres gyakorlás" },
   { href: "/rolam", label: "Rólam" },
   { href: "/blog", label: "Blog" },
 ];
@@ -25,7 +25,7 @@ const navLink = "transition-colors duration-300 hover:text-gold-ink";
 export function SiteHeader() {
   return (
     <header className="relative top-0 z-40 border-b border-gold/30 bg-paper/90 backdrop-blur-sm sm:sticky">
-      {/* Telefonon egy sor: név, Skool gomb, témaváltó és hamburgermenü; gépen a menü is a sorban. */}
+      {/* Telefonon egy sor: név, kereső, témaváltó és hamburgermenü; gépen a menü is a sorban. */}
       <div className="site-header-inner mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-5 py-3 min-[380px]:px-6 sm:gap-x-6 sm:py-4">
         {/* Keskeny (320 px-es) kijelzőn kisebb név, hogy a felső sor ne törjön meg. */}
         <Link href="/" className="inline-flex min-h-11 items-center gap-2 font-serif text-base text-forest min-[380px]:gap-2.5 min-[380px]:text-lg">
@@ -35,24 +35,7 @@ export function SiteHeader() {
           <Image src="/images/brand/upaya-jel-sotet.webp" alt="" width={240} height={130} loading="lazy" sizes="48px" className="logo-dark h-6 w-auto" />
           {SITE.name}
         </Link>
-        {/* Az Upāya Társaság menüpontja: a Skool-közösségre visz; amíg nincs link, a kezdőlap tagsági részére. */}
         <div className="flex items-center gap-1.5 sm:gap-2 lg:order-3 lg:gap-3">
-          <a
-            href={COMMUNITY.skoolUrl ?? "/upaya-tarsasag#tagsag"}
-            {...(COMMUNITY.skoolUrl ? { target: "_blank", rel: "noopener" } : {})}
-            aria-label="Az Upāya Társaság közössége a Skoolon"
-            data-umami-event="skool-fejlec"
-            className="rounded-md border border-line bg-white px-3 py-0.5 font-sans text-lg font-extrabold lowercase leading-tight tracking-tight transition-colors duration-300 hover:border-gold"
-          >
-            {/* A Skool színes betűi, ahogy a platform saját logóján. */}
-            <span aria-hidden>
-              <span style={{ color: "#272B8F" }}>s</span>
-              <span style={{ color: "#D44B37" }}>k</span>
-              <span style={{ color: "#E2B05F" }}>o</span>
-              <span style={{ color: "#6BB4EB" }}>o</span>
-              <span style={{ color: "#C85640" }}>l</span>
-            </span>
-          </a>
           {/* Telefonon a témaváltó a hamburgermenüben van, hogy a felső sor ne törjön meg. */}
           <SiteSearch buttonClassName="hidden min-[380px]:inline-flex" />
           <div className="hidden sm:block">
