@@ -13,7 +13,7 @@ import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Az Upāya Társaság: online légzés- és meditációs közösség",
   description:
-    "Ősi légző- és meditációs gyakorlatok az életmódorvoslás szemléletével, online közösségben a Skoolon. Három modul, heti élő közös meditáció, 7 napig ingyen kipróbálható.",
+    "Ősi légző- és meditációs gyakorlatok az életmódorvoslás szemléletével, online közösségben a Skoolon. Három modul, heti élő közös meditáció, havonta vagy évente fizethető tagság.",
   path: "/upaya-tarsasag",
 });
 
@@ -123,10 +123,6 @@ const FAQ = [
     a: `Igen. Mindkét szint havonta és évente is fizethető. Éves előfizetéssel 2 hónap ingyen jár: a Standard évente $270 (kb. ${formatHuf(approxHuf(270))}), a Premium évente $670 (kb. ${formatHuf(approxHuf(670))}). Ajándékba kapsz mellé 4×60 perc egyéni konzultációt, Premiumban közvetlen üzenetváltást is velem.`,
   },
   {
-    q: "Ki lehet próbálni?",
-    a: "Igen, mindkét szint 7 napig díjmentesen kipróbálható. Ha ezalatt lemondod, nem fizetsz semmit.",
-  },
-  {
     q: "Lemondhatom bármikor?",
     a: "Igen, a Skoolon bármikor lemondhatod. A havi tagság a kifizetett hónap végéig, az éves tagság a kifizetett év végéig marad érvényben, utána nem újul meg.",
   },
@@ -168,13 +164,13 @@ export default function UpayaTarsasagPage() {
           ))}
         </ul>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <SkoolCta label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} event="skool-csatlakozas-tarsasag-nyito" />
+          <SkoolCta label="Csatlakozom a Skoolon" note={false} event="skool-csatlakozas-tarsasag-nyito" />
           <a href="#tagsag" className="text-sm text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
             A tagsági szintek és az árak
           </a>
         </div>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
-          A Társaság a Skoolon működik, telefonról és számítógépről is eléred. 7 napig ingyen kipróbálhatod, és bármikor lemondhatod.
+          A Társaság a Skoolon működik, telefonról és számítógépről is eléred, és a tagságot bármikor lemondhatod.
         </p>
       </section>
 
@@ -220,7 +216,7 @@ export default function UpayaTarsasagPage() {
             ))}
           </div>
 
-          <SkoolCta className="mt-10" label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} event="skool-csatlakozas-tarsasag-miert" />
+          <SkoolCta className="mt-10" label="Csatlakozom a Skoolon" note={false} event="skool-csatlakozas-tarsasag-miert" />
           <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
             Ha az első héten úgy érzed, nem neked való, a Skoolon egy kattintással lemondod, és nem fizetsz semmit.
           </p>
@@ -319,8 +315,8 @@ export default function UpayaTarsasagPage() {
                 fullWidth
                 stretched
                 note={false}
-                label="Kipróbálom 7 napig ingyen"
-                ariaLabel={`${m.name} tagság: kipróbálom 7 napig ingyen`}
+                label="Csatlakozom a Skoolon"
+                ariaLabel={`${m.name} tagság: csatlakozom a Skoolon`}
                 event={`skool-csatlakozas-${m.key}`}
               />
             </GildedCard>
@@ -328,7 +324,7 @@ export default function UpayaTarsasagPage() {
         </div>
         <p className="mt-6 max-w-3xl text-sm text-ink-soft">
           A Skoolon dollárban fizetsz; a forintösszeg tájékoztató jellegű, a pontos összeg az árfolyamtól függ. Mindkét szint
-          7 napig díjmentesen kipróbálható, utána havonta vagy évente megújul, és bármikor lemondható.
+          havonta vagy évente megújul, és bármikor lemondható.
         </p>
       </section>
 
@@ -363,7 +359,7 @@ export default function UpayaTarsasagPage() {
           tisztább döntésekben, a jobb alvásban. Ezeken dolgozunk együtt, nap mint nap.
         </p>
         <div className="mt-8 flex justify-center">
-          <SkoolCta label="Kipróbálom a Skool-tagságot 7 napig ingyen" event="skool-csatlakozas-tarsasag-zaro" />
+          <SkoolCta label="Csatlakozom a Skoolon" event="skool-csatlakozas-tarsasag-zaro" />
         </div>
         <p className="mx-auto mt-10 max-w-xl text-sm text-ink-soft">
           Ha előbb személyesen ismerkednél, gyere el egy{" "}

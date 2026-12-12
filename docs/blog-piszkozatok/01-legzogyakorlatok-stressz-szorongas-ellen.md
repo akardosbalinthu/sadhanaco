@@ -170,7 +170,7 @@ A légzőgyakorlat aktívan alakítja a légzés ritmusát. A légzésfigyelő m
 
 Ha szeretnéd lépésről lépésre elkezdeni, iratkozz fel az ingyenes, 14 napos bevezetőre: [A Jelenlét Alapjai](/ingyenes). Két héten át naponta küldök egy rövid levelet egy pár perces feladattal. Mozgás, légzés, meditáció, eszköz és előképzettség nélkül.
 
-Ha utána társaságban folytatnád, az [Upāya Társaság](/upaya-tarsasag) online közösségében 7 napos próbaidővel csatlakozhatsz. Ott a légzés és a meditáció rendszerezett, egymásra épülő szakaszokban folytatódik, hetente élő közös meditációval. Ha Budapesten élsz, személyesen is gyakorolhatunk együtt egy [Meditációs Esten](/nyilt-estek).
+Ha utána társaságban folytatnád, az [Upāya Társaság](/upaya-tarsasag) online közösségében bármikor csatlakozhatsz. Ott a légzés és a meditáció rendszerezett, egymásra épülő szakaszokban folytatódik, hetente élő közös meditációval. Ha Budapesten élsz, személyesen is gyakorolhatunk együtt egy [Meditációs Esten](/nyilt-estek).
 
 A légzéstechnikák teljes gyűjteményét (84 technika) a [Légzéstechnikák Enciklopédiájában](/legzestechnikak) találod. Ha egy technika nevére emlékszel, a fejléc keresője elgépelve, ékezet nélkül is megtalálja. A krónikus stressz hátteréről itt írtam: [Krónikus stressz: tünetek és út vissza a nyugalomhoz](/blog/kronikus-stressz-tunetei).
 

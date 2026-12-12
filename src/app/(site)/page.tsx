@@ -322,10 +322,10 @@ export default async function HomePage() {
               <span className="text-base text-ink-soft">/ hó</span>
             </p>
             <p className="mt-1 text-sm text-ink-soft">
-              Két tagsági szint, mindkettő 7 napig ingyen kipróbálható, és bármikor lemondható. Éves előfizetéssel 2 hónap
+              Két tagsági szint, mindkettő havonta vagy évente fizethető, és bármikor lemondható. Éves előfizetéssel 2 hónap
               ingyen, és ajándékba 4×60 perc egyéni konzultáció. A Skool dollárban terhel (${fromUsd}), a forintösszeg tájékoztató.
             </p>
-            <SkoolCta className="mt-6" fullWidth note={false} label="Kipróbálom 7 napig ingyen" event="skool-csatlakozas-fooldal" />
+            <SkoolCta className="mt-6" fullWidth note={false} label="Csatlakozom a Skoolon" event="skool-csatlakozas-fooldal" />
             <Link href="/upaya-tarsasag" data-umami-event="fooldal-tarsasag-reszletek" className={`${linkArrow} mt-5 text-sm`}>
               Modulok, tagsági szintek, gyakori kérdések <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>

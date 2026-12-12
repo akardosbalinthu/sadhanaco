@@ -145,7 +145,7 @@ A vagus ideg a paraszimpatikus idegrendszer fő idege. Működését legegyszer�
 
 Ha szeretnéd lépésről lépésre, a saját tempódban elkezdeni, iratkozz fel az ingyenes, 14 napos bevezetőre: [A Jelenlét Alapjai](/ingyenes). Két héten át naponta küldök egy rövid levelet egy pár perces feladattal (mozgás, légzés, meditáció), amellyel megtanulod észrevenni a feszültséget a testedben, és visszatalálni a nyugalomhoz.
 
-Ha nem szeretnéd egyedül csinálni, az [Upāya Társaság](/upaya-tarsasag) online közösségében 7 napos próbaidővel csatlakozhatsz. Mindenki helyett helytállsz. Ott valaki rád is figyel.
+Ha nem szeretnéd egyedül csinálni, az [Upāya Társaság](/upaya-tarsasag) online közösségében bármikor csatlakozhatsz. Mindenki helyett helytállsz. Ott valaki rád is figyel.
 
 ---
 

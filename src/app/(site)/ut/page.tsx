@@ -107,7 +107,7 @@ export default async function UtPage() {
       tag: "Online · hétről hétre",
       title: "Az Upāya Társaság",
       text: "Rendszeres gyakorlás közösségben, a Skoolon. Három egymásra épülő modul (Jelenlét, Tudatosság, Szabadság), heti élő közös gyakorlás, havi kérdezz-felelek. Itt épül be a gyakorlás a hétköznapjaidba.",
-      facts: ["7 napig ingyen", `utána ${fromUsd} USD / hó-tól (kb. ${formatHuf(approxHuf(fromUsd))})`, "éves előfizetéssel 2 hónap ingyen", "bármikor lemondható"],
+      facts: [`${fromUsd} USD / hó-tól (kb. ${formatHuf(approxHuf(fromUsd))})`, "éves előfizetéssel 2 hónap ingyen", "bármikor lemondható"],
       href: "/upaya-tarsasag",
       cta: "Megnézem az Upāya Társaságot",
     },
@@ -186,8 +186,7 @@ export default async function UtPage() {
           Évek óta gyakorolsz?
         </h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
-          Akkor kezdheted rögtön a 3. lépéssel. Az Upāya Társaságban a Jelenlét modul azonnal nyitva van, és 7 napig díj nélkül
-          kipróbálhatod.
+          Akkor kezdheted rögtön a 3. lépéssel. Az Upāya Társaságban a Jelenlét modul a csatlakozás napjától nyitva van.
         </p>
         <a
           href={COMMUNITY.skoolUrl ?? "/upaya-tarsasag#tagsag"}
@@ -196,7 +195,7 @@ export default async function UtPage() {
           target="_blank"
           rel="noopener"
         >
-          Kipróbálom 7 napig ingyen <ArrowRight className="h-4 w-4" aria-hidden />
+          Csatlakozom a Skoolon <ArrowRight className="h-4 w-4" aria-hidden />
         </a>
       </section>
 

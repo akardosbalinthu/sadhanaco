@@ -552,9 +552,9 @@ export const INTRO_LETTERS: IntroLetter[] = [
         ],
       },
       {
-        p: `A tagság 7 napig ingyen kipróbálható. Utána havonta ${SKOOL_FROM}. Éves előfizetéssel 2 hónap ingyen jár, és ajándékba 4×60 perc egyéni konzultáció (csatlakozáskor, majd negyedévente).`,
+        p: `A tagság havonta ${SKOOL_FROM}, és bármikor lemondható. Éves előfizetéssel 2 hónap ingyen jár, és ajándékba 4×60 perc egyéni konzultáció (csatlakozáskor, majd negyedévente).`,
       },
-      { button: { label: "Kipróbálom a Skool-tagságot 7 napig ingyen", href: skool, secondary: true } },
+      { button: { label: "Csatlakozom az Upāya Társasághoz", href: skool, secondary: true } },
       {
         p: "Ha bizonytalan vagy, melyik illik hozzád, írd meg válaszlevélben, hol tartasz most, és segítek dönteni. Ha most egyiket sem érzed időszerűnek, az is rendben van: amit ebben a két hétben felépítettél, az így is a tiéd.",
       },
@@ -634,8 +634,8 @@ export function renderIntroLetter(
     },
     {
       title: "Évek óta meditálsz? Itt a következő lépésed.",
-      lead: `Az Upāya Társaságban az Upāya-módszer három moduljával haladsz tovább: a Jelenléttől a Tudatosságon át a teljes Szabadságig, egy közösséggel, amely veled gyakorol. Az első 7 nap ingyenes, utána havonta ${SKOOL_FROM}.`,
-      label: "Kipróbálom 7 napig ingyen",
+      lead: `Az Upāya Társaságban az Upāya-módszer három moduljával haladsz tovább: a Jelenléttől a Tudatosságon át a teljes Szabadságig, egy közösséggel, amely veled gyakorol. A tagság havonta ${SKOOL_FROM}.`,
+      label: "Csatlakozom a Skoolon",
       href: skool,
     },
   ];

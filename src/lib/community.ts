@@ -65,7 +65,7 @@ export function approxHuf(usd: number): number {
 
 /**
  * Tagsági szintek a Skoolon: Standard és Premium (a VIP szint 2026. december 10-én megszűnt). Dollárban.
- * Az éves díj 10 havi díj (2 hónap ingyen, ez az ajándéklista első tétele), mindkét szinten. A 7 napos próbaidő mindkét szintre érvényes.
+ * Az éves díj 10 havi díj (2 hónap ingyen, ez az ajándéklista első tétele), mindkét szinten. Próbaidő nincs (2026. december 12-től, Bálint közlése).
  * A tételek a Skool árazási oldalát követik (2026. december 12., Bálint képernyőképei alapján); az éves fizetéssel
  * járó ajándékokat (`yearlyGifts`) a felület kiemelve mutatja.
  */
@@ -79,7 +79,6 @@ export const MEMBERSHIPS = [
     name: "Standard",
     monthlyUsd: 27,
     yearlyUsd: 270,
-    trial: true,
     items: [
       "A Jelenlét modul (1.) azonnal, a további modulok aktivitással nyílnak meg",
       "Biztonságos lótuszülés mesterkurzus",
@@ -94,7 +93,6 @@ export const MEMBERSHIPS = [
     name: "Premium",
     monthlyUsd: 67,
     yearlyUsd: 670,
-    trial: true,
     items: [
       "Minden, ami a Standard tagságban benne van",
       "Havonta egy konzultációs nap: 25 perces egyéni konzultációra foglalhatsz időpontot",
