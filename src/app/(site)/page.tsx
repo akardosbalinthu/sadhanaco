@@ -322,8 +322,8 @@ export default async function HomePage() {
               <span className="text-base text-ink-soft">/ hó</span>
             </p>
             <p className="mt-1 text-sm text-ink-soft">
-              Két tagsági szint, mindkettő 7 napig ingyen kipróbálható, és bármikor lemondható. A Skool dollárban terhel
-              (${fromUsd}), a forintösszeg tájékoztató.
+              Két tagsági szint, mindkettő 7 napig ingyen kipróbálható, és bármikor lemondható. Éves előfizetéssel 2 hónap
+              ingyen, és ajándékba 4×60 perc egyéni konzultáció. A Skool dollárban terhel (${fromUsd}), a forintösszeg tájékoztató.
             </p>
             <SkoolCta className="mt-6" fullWidth note={false} label="Kipróbálom 7 napig ingyen" event="skool-csatlakozas-fooldal" />
             <Link href="/upaya-tarsasag" data-umami-event="fooldal-tarsasag-reszletek" className={`${linkArrow} mt-5 text-sm`}>

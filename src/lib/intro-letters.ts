@@ -1,5 +1,5 @@
 import "server-only";
-import { COMMUNITY } from "@/lib/community";
+import { approxHuf, COMMUNITY, MEMBERSHIPS } from "@/lib/community";
 import { INTRO } from "@/lib/intro";
 import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
 import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
@@ -27,6 +27,10 @@ type Block =
   | { trainingButton: true };
 
 export type IntroLetter = { subject: string; preview: string; blocks: Block[] };
+
+/** „27 dollártól (kb. 9 000 Ft)”: a legolcsóbb havi tagság, a Skool-árazás szerint (`MEMBERSHIPS`). */
+const SKOOL_FROM_USD = Math.min(...MEMBERSHIPS.map((m) => m.monthlyUsd));
+const SKOOL_FROM = `${SKOOL_FROM_USD} dollártól (kb. ${formatHuf(approxHuf(SKOOL_FROM_USD))})`;
 
 const skool = COMMUNITY.skoolUrl ?? "https://akardosbalint.hu/upaya-tarsasag#tagsag";
 /** Az egynapos élő tréning (Bevezetés a Jelenlétbe) az Élő események oldalon. */
@@ -547,7 +551,9 @@ export const INTRO_LETTERS: IntroLetter[] = [
           "havi közös túra Magyarországon, és negyedévente személyes Társasági Találkozó Budapesten.",
         ],
       },
-      { p: "A tagság 7 napig ingyen kipróbálható." },
+      {
+        p: `A tagság 7 napig ingyen kipróbálható. Utána havonta ${SKOOL_FROM}. Éves előfizetéssel 2 hónap ingyen jár, és ajándékba 4×60 perc egyéni konzultáció (csatlakozáskor, majd negyedévente).`,
+      },
       { button: { label: "Kipróbálom a Skool-tagságot 7 napig ingyen", href: skool, secondary: true } },
       {
         p: "Ha bizonytalan vagy, melyik illik hozzád, írd meg válaszlevélben, hol tartasz most, és segítek dönteni. Ha most egyiket sem érzed időszerűnek, az is rendben van: amit ebben a két hétben felépítettél, az így is a tiéd.",
@@ -628,7 +634,7 @@ export function renderIntroLetter(
     },
     {
       title: "Évek óta meditálsz? Itt a következő lépésed.",
-      lead: "Az Upāya Társaságban az Upāya-módszer három moduljával haladsz tovább: a Jelenléttől a Tudatosságon át a teljes Szabadságig, egy közösséggel, amely veled gyakorol. Az első 7 nap ingyenes.",
+      lead: `Az Upāya Társaságban az Upāya-módszer három moduljával haladsz tovább: a Jelenléttől a Tudatosságon át a teljes Szabadságig, egy közösséggel, amely veled gyakorol. Az első 7 nap ingyenes, utána havonta ${SKOOL_FROM}.`,
       label: "Kipróbálom 7 napig ingyen",
       href: skool,
     },

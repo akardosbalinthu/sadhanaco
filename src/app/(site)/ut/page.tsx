@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { buttonPrimary, buttonSecondary, PageHeader, SectionTitle } from "@/components/ornaments";
-import { COMMUNITY, MEMBERSHIPS } from "@/lib/community";
+import { approxHuf, COMMUNITY, MEMBERSHIPS } from "@/lib/community";
 import { INTRO } from "@/lib/intro";
 import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -107,7 +107,7 @@ export default async function UtPage() {
       tag: "Online · hétről hétre",
       title: "Az Upāya Társaság",
       text: "Rendszeres gyakorlás közösségben, a Skoolon. Három egymásra épülő modul (Jelenlét, Tudatosság, Szabadság), heti élő közös gyakorlás, havi kérdezz-felelek. Itt épül be a gyakorlás a hétköznapjaidba.",
-      facts: ["7 napig ingyen", `utána ${fromUsd} USD / hó-tól`, "bármikor lemondható"],
+      facts: ["7 napig ingyen", `utána ${fromUsd} USD / hó-tól (kb. ${formatHuf(approxHuf(fromUsd))})`, "éves előfizetéssel 2 hónap ingyen", "bármikor lemondható"],
       href: "/upaya-tarsasag",
       cta: "Megnézem az Upāya Társaságot",
     },

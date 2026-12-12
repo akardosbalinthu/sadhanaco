@@ -164,12 +164,12 @@ const sections: LegalSection[] = [
           {MEMBERSHIPS.map((m) => (
             <li key={m.key}>
               {m.name}: havonta {usd(m.monthlyUsd)} (tájékoztatásul kb. {formatHuf(approxHuf(m.monthlyUsd))}), vagy
-              évente {usd(m.yearlyUsd)}.
+              évente {usd(m.yearlyUsd)} (tájékoztatásul kb. {formatHuf(approxHuf(m.yearlyUsd))}).
             </li>
           ))}
         </ul>
         <p>
-          Az éves díj 10 havi díjnak felel meg. Éves fizetés esetén az éves tagság idejére ajándék is jár:
+          Az éves díj 10 havi díjnak felel meg. Éves fizetés esetén az éves tagság idejére az alábbi ajándékok járnak:
         </p>
         <ul>
           {MEMBERSHIPS.map((m) => (

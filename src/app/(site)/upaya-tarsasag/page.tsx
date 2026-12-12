@@ -120,7 +120,7 @@ const FAQ = [
   },
   {
     q: "Van éves tagság?",
-    a: "Igen. Mindkét szint havonta és évente is fizethető. Az éves díj 10 havi díjnak felel meg, vagyis 2 hónapot ajándékba kapsz: a Standard évente $270, a Premium évente $670.",
+    a: `Igen. Mindkét szint havonta és évente is fizethető. Éves előfizetéssel 2 hónap ingyen jár: a Standard évente $270 (kb. ${formatHuf(approxHuf(270))}), a Premium évente $670 (kb. ${formatHuf(approxHuf(670))}). Ajándékba kapsz mellé 4×60 perc egyéni konzultációt, Premiumban közvetlen üzenetváltást is velem.`,
   },
   {
     q: "Ki lehet próbálni?",
@@ -293,7 +293,7 @@ export default function UpayaTarsasagPage() {
                 {usd(m.monthlyUsd)} <span className="text-base text-ink-soft">/ hó</span>
               </p>
               <p className="mt-1 text-sm text-ink-soft">
-                kb. {formatHuf(approxHuf(m.monthlyUsd))} / hó. Évente {usd(m.yearlyUsd)}: 2 hónap ajándék, és az alábbi ajándékok.
+                kb. {formatHuf(approxHuf(m.monthlyUsd))} / hó. Éves előfizetéssel {usd(m.yearlyUsd)} / év (kb. {formatHuf(approxHuf(m.yearlyUsd))}), ajándékokkal.
               </p>
               <ul className="mt-6 flex-1 space-y-2.5">
                 {m.items.map((x) => (
@@ -306,7 +306,7 @@ export default function UpayaTarsasagPage() {
               <div className="mt-6 rounded-lg border border-gold/60 bg-gold-soft/30 p-4">
                 <p className="flex items-center gap-2 text-sm font-medium text-forest">
                   <Gift className="h-4 w-4 text-gold-ink" strokeWidth={1.75} aria-hidden />
-                  Ajándék éves előfizetéshez
+                  Ajándék az éves előfizetéshez
                 </p>
                 <ul className="mt-2 space-y-1.5 text-[15px] text-ink">
                   {m.yearlyGifts.map((g) => (

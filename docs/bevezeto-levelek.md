@@ -451,7 +451,7 @@ A közösségben ezen felül:
 - egészséges recepttár a hétköznapokra,
 - havi közös túra Magyarországon, és negyedévente személyes Társasági Találkozó Budapesten.
 
-A tagság 7 napig ingyen kipróbálható.
+A tagság 7 napig ingyen kipróbálható. Utána havonta 27 dollártól (kb. 9 000 Ft). Éves előfizetéssel 2 hónap ingyen jár, és ajándékba 4×60 perc egyéni konzultáció (csatlakozáskor, majd negyedévente).
 
 [Kipróbálom a Skool-tagságot 7 napig ingyen]
 
