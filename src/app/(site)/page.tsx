@@ -177,7 +177,7 @@ export default async function HomePage() {
           Kezdd itt, díjmentesen
         </h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
-          Otthon, a saját tempódban: kipróbálhatod, milyen hatással van rád néhány perc tudatos légzés.
+          Otthon, a saját tempódban: kipróbálhatod, milyen hatással van rád néhány perc tudatos jelenlét.
         </p>
         <ul className="mt-8 grid gap-5 sm:grid-cols-2">
           {FREE_TOOLS.map((t) => (
