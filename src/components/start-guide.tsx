@@ -7,7 +7,7 @@ import { track } from "@/components/analytics";
 import { INTRO } from "@/lib/intro";
 
 /**
- * „Hol kezdjem?” útválasztó (2026. december 10.): két kérdés, egyetlen ajánlás az ingyenes eszközök és a Tudástár közül.
+ * „Hol kezdjem?” útválasztó (2026. december 10.): két kérdés, egy fő ajánlás, mellette élő alkalmak (tréning, Meditációs Est).
  * Determinisztikus, adat nélkül; csak kezdőknek is biztonságos (alap óvatosságú) adatlapra visz.
  */
 type Need = "megnyugvas" | "alvas" | "mozgas" | "attekintes" | "meditacio" | "kozosseg";
@@ -27,7 +27,13 @@ const TIMES: { id: Time; label: string }[] = [
   { id: "hosszu", label: "Szánnék rá rendszeresen időt" },
 ];
 
-type Pick = { title: string; text: string; href: string; cta: string; also?: { href: string; label: string } };
+type Also = { href: string; label: string };
+type Pick = { title: string; text: string; href: string; cta: string; also: Also[] };
+
+/** A másodlagos ajánlás mindig élő alkalom (2026. december 12., Bálint kérése): tréning, Meditációs Est; a Skool csak harmadik. */
+const TRAINING: Also = { href: "/elo-esemenyek#trening", label: "Személyesen tanulnád meg? Egynapos élő tréning" };
+const EVENING: Also = { href: "/elo-esemenyek#nyilt-estek", label: "Vagy gyere el egy Meditációs Estre" };
+const LIVE = [TRAINING, EVENING];
 
 function recommend(need: Need, time: Time): Pick {
   switch (need) {
@@ -38,14 +44,14 @@ function recommend(need: Need, time: Time): Pick {
             text: "Két belégzés orron át, egy hosszú kilégzés szájon át. Egy-két perc alatt érezhetően oldja a feszültséget; az adatlapon a kutatási hátteret és az ütemezőt is megtalálod.",
             href: "/legzestechnikak/fiziologias-sohaj",
             cta: "Megnézem a technikát",
-            also: { href: "/legzestechnikak/koherens-legzes", label: "Ha több időd van: koherens légzés, 5 perc ütemezővel" },
+            also: LIVE,
           }
         : {
             title: "Koherens légzés ütemezővel",
             text: "Percenként nagyjából hat lassú, egyenletes légzés. A legjobban kutatott nyugtató légzésminták egyike; az adatlapon az ütemező végigvezet rajta 5 vagy 10 percig.",
             href: "/legzestechnikak/koherens-legzes",
             cta: "Elindítom az ütemezőt",
-            also: { href: "/eletmod-terkep", label: "Ha a stressz visszatérő téma: Életmód-térkép, 3 perc" },
+            also: LIVE,
           };
     case "alvas":
       return time === "rovid"
@@ -54,14 +60,14 @@ function recommend(need: Need, time: Time): Pick {
             text: "Ha a kilégzés hosszabb a belégzésnél, a szívverés lassul, és a test a pihenés felé billen. Lefekvés előtt, akár az ágyban is végezheted.",
             href: "/legzestechnikak/megnyujtott-kilegzes",
             cta: "Megnézem a technikát",
-            also: { href: "/meditaciok/joga-nidra", label: "Ha van negyedórád: jóga nidra" },
+            also: LIVE,
           }
         : {
             title: "Esti levezető ászanasorozat",
             text: "Nyolc kérdés után összeállítom a talajon végzett, csendesítő helyzetekből álló esti gyakorlásodat, az alvás céljával előre kitöltve.",
             href: "/asanak/tervezo?cel=5&napszak=2",
             cta: "Összeállítom az esti gyakorlásom",
-            also: { href: "/meditaciok/joga-nidra", label: "Lefekvéshez: jóga nidra" },
+            also: LIVE,
           };
     case "mozgas":
       return {
@@ -69,23 +75,23 @@ function recommend(need: Need, time: Time): Pick {
         text: "Nyolc rövid kérdés a szintedről, az idődről és a célodról, és kapsz egy egyéni ászanasorozatot rajzokkal, kitartási időkkel.",
         href: "/asanak/tervezo",
         cta: "Összeállítom a gyakorlásom",
-        also: { href: "/asanak", label: "Vagy böngészd Az Ászanák Enciklopédiáját" },
+        also: LIVE,
       };
     case "meditacio":
       return time === "hosszu"
         ? {
-            title: `${INTRO.name}: ${INTRO.days} napos ingyenes bevezető`,
-            text: "Két héten át naponta egy rövid levél, egy pár perces feladattal: előbb a test átmozgatása, aztán a légzés, végül a meditáció alapjai.",
-            href: "/ingyenes",
-            cta: "Kérem a bevezetőt",
-            also: { href: "/meditaciok", label: "Vagy nézz körül A Meditációk Enciklopédiájában" },
+            title: "Bevezetés a Jelenlétbe: egynapos élő tréning",
+            text: "Egy teljes napon személyesen, kis csoportban tanulod meg a meditáció és a légzés alapjait, azonnali visszajelzéssel. Nem kell hozzá tapasztalat.",
+            href: "/elo-esemenyek#trening",
+            cta: "Megnézem a tréninget",
+            also: [EVENING, { href: "/ingyenes", label: `Otthon kezdenéd? ${INTRO.days} napos ingyenes bevezető` }],
           }
         : {
             title: "A Meditációk Enciklopédiája",
             text: "A kezdőknek ajánlott technikákkal érdemes indulni: a szűrőben a nehézség szerint is válogathatsz, és minden adatlapon látod, mit mond róla a kutatás.",
             href: "/meditaciok",
             cta: "Megnézem a technikákat",
-            also: { href: "/ingyenes", label: `Ha rendszeresen gyakorolnál: ${INTRO.days} napos ingyenes bevezető` },
+            also: LIVE,
           };
     case "attekintes":
       return {
@@ -93,6 +99,7 @@ function recommend(need: Need, time: Time): Pick {
         text: "Tizennégy kérdés az életmódorvoslás hat pillére mentén, három perc alatt. Rögtön látod, hol állsz, és mivel érdemes kezdened.",
         href: "/eletmod-terkep",
         cta: "Kitöltöm a térképet",
+        also: LIVE,
       };
     case "kozosseg":
       return {
@@ -100,7 +107,10 @@ function recommend(need: Need, time: Time): Pick {
         text: "Havonta egy este kis csoportban, vezetett légzéssel és meditációval. Nem kell hozzá tapasztalat.",
         href: "/elo-esemenyek#nyilt-estek",
         cta: "Megnézem az időpontokat",
-        also: { href: "/upaya-tarsasag", label: "Online, hétről hétre: az Upāya Társaság" },
+        also: [
+          { href: "/elo-esemenyek#trening", label: "Egy teljes nap velem: egynapos élő tréning" },
+          { href: "/upaya-tarsasag", label: "Online, hétről hétre: az Upāya Társaság" },
+        ],
       };
   }
 }
@@ -122,7 +132,7 @@ export function StartGuide({ className = "" }: { className?: string }) {
     <section aria-labelledby="hol-kezdjem" className={`rounded-2xl border border-line bg-paper p-6 sm:p-8 ${className}`}>
       <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Hol kezdjem?</p>
       <h2 id="hol-kezdjem" className="mt-2 font-serif text-2xl leading-snug text-forest sm:text-3xl">
-        Két kérdés, és megmutatom, melyik ingyenes eszközzel érdemes indulnod.
+        Két kérdés, és megmutatom, mivel érdemes indulnod.
       </h2>
 
       <fieldset className="mt-6">
@@ -175,11 +185,11 @@ export function StartGuide({ className = "" }: { className?: string }) {
               >
                 {pick.cta} <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-              {pick.also && (
-                <Link href={pick.also.href} className="text-sm text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
-                  {pick.also.label}
+              {pick.also.map((a) => (
+                <Link key={a.href} href={a.href} className="text-sm text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
+                  {a.label}
                 </Link>
-              )}
+              ))}
             </div>
             <button
               type="button"

@@ -4,6 +4,7 @@ import { buttonPrimary, CompassDivider, GildedCard } from "@/components/ornament
 import { Portrait } from "@/components/portrait";
 import { StartGuide } from "@/components/start-guide";
 import { SkoolCta } from "@/components/skool-cta";
+import { PathCtaView } from "@/components/path-cta";
 import { approxHuf, MEMBERSHIPS } from "@/lib/community";
 import { pageMeta } from "@/lib/seo";
 import { BlogPostCard } from "@/components/blog";
@@ -117,7 +118,7 @@ export default async function HomePage() {
   const fromUsd = Math.min(...MEMBERSHIPS.map((m) => m.monthlyUsd));
   return (
     <main>
-      {/* Nyitás: az ígéret és a két fő irány (ingyenes kezdés, élő tréning) */}
+      {/* Nyitás: az ígéret és az élő alkalmak (tréning, Meditációs Est), harmadikként az Upāya Társaság */}
       <section className="pb-12 pt-6 sm:pt-10">
         <h1 className="max-w-3xl text-balance font-serif text-[2rem] leading-tight text-forest sm:text-5xl">
           Ősi jógikus gyakorlatok modern tudományos alapon.
@@ -125,34 +126,14 @@ export default async function HomePage() {
         <p className="mt-4 max-w-2xl font-serif text-xl leading-snug text-ink sm:text-2xl">
           Azonnal használható légzéstechnikák és meditációs eszközök a túlterhelt hétköznapokra.
         </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <a
-            href="#ingyenes"
-            data-umami-event="fooldal-nyito-ingyenes"
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg min-[440px]:w-auto bg-forest px-5 text-[15px] font-medium text-paper transition-colors duration-300 hover:bg-forest/85"
-          >
-            Ingyenes eszközök
-          </a>
-          <Link
-            href={trainingHref}
-            data-umami-event="fooldal-nyito-trening"
-            className="inline-flex min-h-11 w-full items-center justify-center gap-2 min-[440px]:w-auto rounded-lg border border-gold/70 bg-paper-deep px-5 text-[15px] text-forest transition-colors duration-300 hover:border-gold"
-          >
-            <CalendarDays className="h-4 w-4 text-gold-ink" aria-hidden />
-            {nextTraining ? `Élő tréning, ${shortDate(nextTraining.starts_at)}` : "Élő tréning"}
-          </Link>
-        </div>
-        <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ink-soft">
-          Már gyakorolsz, és kihagynád a bevezetőt?{" "}
-          <Link
-            href="/upaya-tarsasag"
-            data-umami-event="fooldal-nyito-tarsasag"
-            className="text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-300 hover:decoration-gold"
-          >
-            Az Upāya Társaságban
-          </Link>{" "}
-          rögtön hétről hétre haladhatsz tovább.
-        </p>
+        <PathCtaView
+          className="mt-7"
+          event="fooldal-nyito"
+          trainingHref={trainingHref}
+          trainingLabel={nextTraining ? `Élő tréning, ${shortDate(nextTraining.starts_at)}` : "Élő tréning"}
+          eveningHref={nextEvening ? `/nyilt-estek/${nextEvening.id}` : "/elo-esemenyek#nyilt-estek"}
+          eveningLabel={nextEvening ? `Meditációs Est, ${shortDate(nextEvening.starts_at)}` : "Meditációs Est"}
+        />
       </section>
 
       {/* Az út három lépésben: egy javasolt sorrend, hogy ne kelljen mindent egyszerre átlátni */}
