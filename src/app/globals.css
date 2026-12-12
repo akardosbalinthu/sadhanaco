@@ -60,6 +60,13 @@
   color-scheme: light;
 }
 
+/*
+ * A visszajelzések átlagpontszámának zöldje (CLAUDE.md 7.20). Világos alapon sötétebb árnyalat, hogy a nagy szám
+ * kontrasztja a sávos háttéren is legalább 4,4 : 1 legyen (audit, 2026. december 12.); sötét alapon az eredeti zöld (5,3 : 1).
+ */
+.score-green { color: #1a7f41; }
+:root[data-theme="dark"] .score-green { color: #22a052; }
+
 /* Az Upāya-jel két színváltozata a témához igazodva. */
 .logo-dark { display: none; }
 :root[data-theme="dark"] .logo-light { display: none; }

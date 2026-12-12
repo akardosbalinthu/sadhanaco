@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Kardos Bálint jógaoktató · Rólam",
   description:
-    "A gyári műszakoktól a nagykonyhán át Rishikeshig: így lettem jógaoktató (RYT-500) és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant), és így született a módszerem.",
+    "A gyári műszakoktól Rishikeshig: így lettem jógaoktató (RYT-500) és életmódorvoslás-alapú életmód-tanácsadó, és így született a módszerem.",
   path: "/rolam",
   shareTitle: "A nevem Kardos Bálint · Az utam a légzéstől Rishikeshig",
 });

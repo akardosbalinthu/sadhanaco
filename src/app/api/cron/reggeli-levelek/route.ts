@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { bearerToken, matchesCronSecret } from "@/lib/cron-auth";
 import { sendIntroLetters } from "@/lib/intro-send";
 
 export const dynamic = "force-dynamic";
@@ -11,11 +12,9 @@ export const maxDuration = 60;
  * esedékes levelek mennek. Az adatbázis ütemezője hívja (pg_cron + pg_net) a Vaultban tárolt kulccsal; a CRON_SECRET is jó.
  */
 export async function GET(req: NextRequest) {
-  const auth = req.headers.get("authorization") ?? "";
-  const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-  const secret = process.env.CRON_SECRET;
+  const token = bearerToken(req);
   const admin = createAdminClient();
-  let ok = Boolean(token) && Boolean(secret) && token === secret;
+  let ok = matchesCronSecret(token);
   if (!ok && token) {
     const { data } = await admin.rpc("intro_cron_token_ok", { p_token: token });
     ok = data === true;

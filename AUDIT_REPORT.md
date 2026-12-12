@@ -40,6 +40,8 @@ Utána akadálymentességi és SEO-finomhangolás következik:
 | Magyar nyelvhelyesség | 8 | **8 / 10** | Gondos, tegező. Mértékegység-írás (`Ft / fő`, `USD / hó-tól`), egy anglicizmus, egy nagybetűs köznév |
 | Teljesítmény, akadálymentesség, biztonság | 7 | **8 / 10** | Fejlécek rendben. Hibás `dl`-szerkezet, egy kontraszthiba, nem használt függőségek |
 
+> **Állapot (2026. december 12., javítás után):** mind a 10 hiba javítva a `claude/vibrant-franklin-yxh4jo` ágon (élesben még nincs fent). Újramérés a lefordított oldalon: nincs `<dl>`-hiba, nincs kontraszthiba a pontszámon, a megmaradt kontraszttalálatok a beúszó animáció (`reveal-pending`) mérési melléktermékei. Nyitott adat: az Udgama ECO Központ pontos utcacíme (`src/lib/seo.ts`, `VENUES`), amíg nincs meg, a JSON-LD csak a helyszín nevét és a várost adja meg.
+
 ---
 
 ## 2. A top 10 hiba (prioritás szerint)

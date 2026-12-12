@@ -257,7 +257,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           Az élő alkalmak (heti közös meditáció, havi kérdezz-felelek, a {premium.name} tagoknak havi
-          extra workshop) online zajlanak; időpontjukat a szolgáltató a Társaság
+          online műhelyfoglalkozás) online zajlanak; időpontjukat a szolgáltató a Társaság
           naptárában teszi közzé. Az alkalmakról felvétel készülhet, amelyet a közösség tagjai visszanézhetnek. Ha nem szeretnél a
           felvételen szerepelni, kapcsold ki a kamerádat és a mikrofonodat, és kérdéseidet írásban tedd fel. Ha egy
           alkalom elmarad, a szolgáltató új időpontot hirdet, vagy felvételt tesz közzé helyette; az elmaradás miatt díjcsökkentés
@@ -277,7 +277,7 @@ const sections: LegalSection[] = [
     body: (
       <ul id="nyilt-est" className="scroll-mt-24">
         <li>
-          Bárki jelentkezhet, aki magánszemélyként vásárol. A részvételi díj 2027. januártól egyszeri 3 470 Ft / fő,
+          Bárki jelentkezhet, aki magánszemélyként vásárol. A részvételi díj 2027. januártól egyszeri 3470 Ft/fő,
           amelyet a jelentkezéskor bankkártyával kell megfizetni a Stripe fizetési oldalán. A díj szolgáltatási díj, nem
           adomány; a szolgáltató alanyi adómentes (AAM), a díjról számlát állít ki.
         </li>
@@ -305,7 +305,7 @@ const sections: LegalSection[] = [
       <ul id="kepzes" className="scroll-mt-24">
         <li>
           Az egynapos élő tréningekre (az első: Bevezetés a Jelenlétbe) bárki jelentkezhet, aki magánszemélyként vásárol. A
-          részvételi díjat a tréning oldala tünteti fel (a Bevezetés a Jelenlétbe tréningé 21 270 Ft / fő), és a jelentkezéskor
+          részvételi díjat a tréning oldala tünteti fel (a Bevezetés a Jelenlétbe tréningé 21 270 Ft/fő), és a jelentkezéskor
           bankkártyával kell megfizetni a Stripe fizetési oldalán. A díj szolgáltatási díj; a szolgáltató alanyi adómentes
           (AAM), a díjról számlát állít ki.
         </li>

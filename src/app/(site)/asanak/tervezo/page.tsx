@@ -8,7 +8,7 @@ import { Planner } from "./planner";
 export const metadata = pageMeta({
   title: "Ászana-gyakorlástervező: egyéni jógaterv 8 kérdés alapján",
   description:
-    "Nyolc rövid kérdés a szintedről, az idődről, a célodról és arról, mire kell figyelned: ebből készül az egyéni ászanasorozatod, rajzokkal, kitartási időkkel és heti beosztással.",
+    "Nyolc rövid kérdés a szintedről, az idődről és a célodról: ebből készül az egyéni ászanasorozatod, rajzokkal, kitartási időkkel és heti beosztással.",
   path: "/asanak/tervezo",
 });
 

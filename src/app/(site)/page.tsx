@@ -82,7 +82,7 @@ const PATH_STEPS = [
 const SKOOL_POINTS = [
   "Az alapoktól felépített tananyag légzésről és meditációról, három modulban",
   "Heti élő közös meditáció és havi kérdezz-felelek",
-  "Támogató közösség, amely hétről hétre megtart",
+  "Támogató közösség, amely hétről hétre a gyakorlásban tart",
 ];
 
 // A legfrissebb blogbejegyzések miatt időnként újraépül; közzétételkor az admin azonnal frissíti.
@@ -228,7 +228,7 @@ export default async function HomePage() {
             Élőben, velem
           </h2>
           <p className="mt-4 leading-relaxed text-ink-soft sm:text-lg">
-            Amit egy képernyő nem ad meg: látom, hogyan lélegzel, ott helyben segítek, és a csoport megtart. Kis létszámmal,
+            Amit egy képernyő nem ad meg: látom, hogyan lélegzel, ott helyben segítek, és a csoport is erőt ad. Kis létszámmal,
             telefon nélkül, előzetes tapasztalat nélkül is.
           </p>
         </div>
@@ -270,7 +270,7 @@ export default async function HomePage() {
               <div className="flex flex-col gap-3 lg:items-start">
                 <p className="font-serif text-3xl text-ink">
                   {nextTraining.price_external_huf ? formatHuf(nextTraining.price_external_huf) : ""}
-                  <span className="text-base text-ink-soft"> / fő</span>
+                  <span className="text-base text-ink-soft">/fő</span>
                 </p>
                 <Link href={trainingHref} className={`${buttonPrimary} relative z-10`} data-umami-event="fooldal-trening">
                   Részletek és jelentkezés <ArrowRight className="h-4 w-4" aria-hidden />
@@ -343,7 +343,7 @@ export default async function HomePage() {
           <div className="rounded-xl border border-line bg-paper p-6 sm:p-8">
             <p className="font-serif text-3xl text-ink">
               <span className="text-xl text-ink-soft">kb.</span> {formatHuf(approxHuf(fromUsd))}-tól{" "}
-              <span className="text-base text-ink-soft">/ hó</span>
+              <span className="text-base text-ink-soft">/hó</span>
             </p>
             <p className="mt-1 text-sm text-ink-soft">
               Két tagsági szint, mindkettő havonta vagy évente fizethető, és bármikor lemondható. Éves előfizetéssel 2 hónap

@@ -7,7 +7,7 @@ import { CATEGORIES, CAUTION, DIFFICULTY, EVIDENCE, GOALS, LEVELS, TRADITIONS } 
 import type { Meditation } from "@/types/meditation";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
-import { absoluteUrl, fitTitle, jsonLd, pageMeta } from "@/lib/seo";
+import { absoluteUrl, fitTitle, jsonLd, nameParts, pageMeta } from "@/lib/seo";
 import { Crosslinks } from "@/components/crosslinks";
 import { PracticeCta } from "@/components/practice-cta";
 import { FromTheBlog } from "@/components/blog-links";
@@ -25,11 +25,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const m = getMeditation((await params).slug);
   if (!m) return {};
   return pageMeta({
+    // Két zárójel egymás után nem állhat (audit, 2026. december 12.): ha a név már zárójeles, a nemzetközi név kimarad.
     title: fitTitle([
-      `${m.name} (${m.international.split(" · ")[0]}): eredet, módszer, hatások`,
+      nameParts(m.name).paren ? "" : `${m.name} (${m.international.split(" · ")[0]}): eredet, módszer, hatások`,
       `${m.name}: eredet, módszer, hatások`,
-      `${m.name} (${m.international.split(" · ")[0]})`,
+      nameParts(m.name).paren ? "" : `${m.name} (${m.international.split(" · ")[0]})`,
       m.name,
+      nameParts(m.name).base,
     ]),
     description: m.summary.length > 155 ? `${m.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : m.summary,
     path: `/meditaciok/${m.slug}`,

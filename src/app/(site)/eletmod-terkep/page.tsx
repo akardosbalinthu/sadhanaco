@@ -13,7 +13,7 @@ import { Compass } from "./compass";
 export const metadata = pageMeta({
   title: "Életmód-térkép: 3 perces önfelmérés a hat életmód-pillérről",
   description:
-    "Táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok, káros szerek: 14 rövid kérdés, és rögtön látod, hol állsz, mit mond a kutatás, és mivel érdemes kezdened. Ingyenes, regisztráció nélkül.",
+    "Táplálkozás, mozgás, alvás, stressz, kapcsolatok, káros szerek: 14 kérdés, és rögtön látod, hol állsz, és mivel érdemes kezdened. Ingyenes, regisztráció nélkül.",
   path: "/eletmod-terkep",
   shareTitle: "Életmód-térkép: hol állsz a hat életmód-pillér mentén?",
   shareDescription: "14 rövid kérdés, azonnali eredmény pókhálóábrával és pillérenként egy első lépéssel.",

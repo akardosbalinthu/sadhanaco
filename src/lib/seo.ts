@@ -95,27 +95,56 @@ type OpenEvening = {
 };
 
 /**
- * Egy Meditációs Est strukturált adatként (Event), hogy a Google eseménytalálatai között is megjelenhessen.
- * A helyszín szövegként érkezik (például „Udgama ECO Központ, Budapest”), ezért név és cím is ez lesz.
+ * Ismert helyszínek a strukturált adathoz (audit, 2026. december 12.). Az adatbázis a helyszínt szövegként tárolja
+ * („Udgama ECO Központ” vagy „Udgama ECO Központ, Budapest”), ezért a név alapján egészítjük ki.
+ * Az utcacímet (streetAddress, postalCode) csak megerősített adatból szabad kitölteni; amíg nincs meg, kimarad,
+ * mert a helyszín neve az utcacím mezőben félrevezeti a térképes megjelenést.
+ */
+const VENUES: { match: RegExp; name: string; streetAddress?: string; postalCode?: string }[] = [
+  { match: /udgama/i, name: "Udgama ECO Központ" },
+];
+
+function placeLd(location: string | null) {
+  const text = location?.trim() || "Budapest";
+  const venue = VENUES.find((v) => v.match.test(text));
+  const name = venue?.name ?? text.replace(/,\s*Budapest$/i, "");
+  return {
+    "@type": "Place",
+    name,
+    address: {
+      "@type": "PostalAddress",
+      ...(venue?.streetAddress ? { streetAddress: venue.streetAddress } : {}),
+      ...(venue?.postalCode ? { postalCode: venue.postalCode } : {}),
+      addressLocality: "Budapest",
+      addressCountry: "HU",
+    },
+  };
+}
+
+/**
+ * Egy Meditációs Est vagy egynapos tréning strukturált adatként (Event), hogy a Google eseménytalálatai között is megjelenhessen.
+ * Ha nincs megadva befejezés, az est 2, a tréning 8 órás (9:00 és 17:00 között).
  */
 export function openEveningLd(e: OpenEvening, path = `/nyilt-estek/${e.id}`) {
   const url = absoluteUrl(path);
   const free = e.donation_based || e.price_external_huf === 0;
+  const training = path.includes("/trening/");
+  const endDate = e.ends_at ?? new Date(new Date(e.starts_at).getTime() + (training ? 8 : 2) * 3600_000).toISOString();
   return {
     "@context": "https://schema.org",
     "@type": "Event",
     name: e.title,
     description:
       e.description?.slice(0, 500) ||
-      "Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül. Meditáció kezdőknek is.",
+      (training
+        ? "Egynapos élő tréning a légzés és a figyelem alapjairól, kis csoportban, előzetes tapasztalat nélkül."
+        : "Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül. Meditáció kezdőknek is."),
     startDate: e.starts_at,
-    ...(e.ends_at ? { endDate: e.ends_at } : {}),
+    endDate,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: e.is_online ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
-    location: e.is_online
-      ? { "@type": "VirtualLocation", url }
-      : { "@type": "Place", name: e.location ?? "Budapest", address: { "@type": "PostalAddress", streetAddress: e.location ?? "", addressLocality: "Budapest", addressCountry: "HU" } },
-    image: [absoluteUrl("/opengraph-image.png")],
+    location: e.is_online ? { "@type": "VirtualLocation", url } : placeLd(e.location),
+    image: [absoluteUrl(training ? TRAINING_SHARE_IMAGE.url : EVENING_SHARE_IMAGE.url)],
     url,
     inLanguage: "hu-HU",
     isAccessibleForFree: free,
@@ -143,8 +172,18 @@ export function faqLd(items: readonly { q: string; a: string }[]) {
 
 /**
  * Keresőbarát böngészőcím: az első jelölt, amely belefér a keresőtalálatok
- * megjelenítési hosszába (kb. 65 karakter); ha egyik sem fér bele, az utolsó.
+ * megjelenítési hosszába (kb. 65 karakter); ha egyik sem fér bele, a legrövidebb (audit, 2026. december 12.).
  */
 export function fitTitle(candidates: string[], max = 65): string {
-  return candidates.find((c) => c.length <= max) ?? candidates[candidates.length - 1];
+  const list = candidates.filter(Boolean);
+  return list.find((c) => c.length <= max) ?? list.reduce((a, b) => (b.length < a.length ? b : a));
+}
+
+/**
+ * Egy adatlapnév két része: „Hegy (Tádászana)” → { base: "Hegy", paren: "Tádászana" }.
+ * A címekben így nem kerül két zárójel egymás után (audit, 2026. december 12.).
+ */
+export function nameParts(name: string): { base: string; paren: string | null } {
+  const m = name.match(/^(.*?)\s*\(([^()]+)\)$/);
+  return m ? { base: m[1], paren: m[2] } : { base: name, paren: null };
 }

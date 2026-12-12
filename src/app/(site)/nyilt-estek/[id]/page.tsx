@@ -100,7 +100,7 @@ export default async function OpenEveningPage({
               </p>
             )}
             <p className="mb-6 text-sm leading-relaxed text-ink-soft">
-              A részvételi díj <span className="text-forest">{formatHuf(price)} / fő</span>, amelyet a jelentkezéskor
+              A részvételi díj <span className="text-forest">{formatHuf(price)}/fő</span>, amelyet a jelentkezéskor
               bankkártyával fizetsz (Stripe). Egy jelentkezéssel legfeljebb két jegyet vehetsz. Ha mégsem tudsz eljönni,
               a jegyed átadhatod valaki másnak.
             </p>

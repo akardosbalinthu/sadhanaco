@@ -123,7 +123,7 @@ export function SiteSearch({ buttonClassName = "" }: { buttonClassName?: string 
             autoComplete="off"
             className="min-h-14 w-full bg-transparent text-base placeholder:text-ink-soft/70 outline-none focus:outline-none focus-visible:outline-none"
           />
-          <button type="button" onClick={close} aria-label="Bezárás" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-ink-soft hover:text-forest">
+          <button type="button" onClick={close} aria-label="Bezárás" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-soft hover:text-forest">
             <X className="h-4 w-4" aria-hidden />
           </button>
         </form>

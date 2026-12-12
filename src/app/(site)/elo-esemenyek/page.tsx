@@ -24,7 +24,7 @@ const GOOD_TO_KNOW = [
   { Icon: Shirt, title: "Kényelmes ruha", text: "Olyat vegyél fel, amelyben nyugodtan tudsz ülni és szabadon lélegezni." },
   {
     Icon: Ticket,
-    title: `${formatHuf(OPEN_EVENING_PRICE_HUF)} / fő`,
+    title: `${formatHuf(OPEN_EVENING_PRICE_HUF)}/fő`,
     text: "A részvételi díjat a jelentkezéskor bankkártyával fizeted. Egyszerre két jegyet is vehetsz, és ha mégsem tudsz eljönni, a jegyed átadhatod valaki másnak.",
   },
 ];
@@ -32,9 +32,9 @@ const GOOD_TO_KNOW = [
 const BENEFIT_ICONS = [Lightbulb, HeartHandshake, Sunrise, Waves, SproutIcon, Users];
 
 export const metadata = pageMeta({
-  title: "Élő események Budapesten: Bevezetés a Jelenlétbe tréning és Meditációs Estek · Kardos Bálint",
+  title: "Élő tréning és Meditációs Est Budapesten · Kardos Bálint",
   description:
-    "Személyesen, Budapesten: Bevezetés a Jelenlétbe, egynapos tréning a légzés, a figyelem és a testérzékelés alapjairól, és havonta Meditációs Est kis csoportban, előzetes tapasztalat nélkül.",
+    "Egynapos tréning a légzés és a figyelem alapjairól, és havonta Meditációs Est kis csoportban, Budapesten. Előzetes tapasztalat nélkül is.",
   path: "/elo-esemenyek",
   shareTitle: "Élő események Budapesten · Kardos Bálint",
   image: TRAINING_SHARE_IMAGE,
@@ -149,7 +149,7 @@ export default async function LiveEventsPage() {
                       </span>
                     )}
                     <span>
-                      {e.donation_based ? "Adomány alapú" : e.price_external_huf === 0 ? "Díjmentes" : `${formatHuf(e.price_external_huf)} / fő`}
+                      {e.donation_based ? "Adomány alapú" : e.price_external_huf === 0 ? "Díjmentes" : `${formatHuf(e.price_external_huf)}/fő`}
                     </span>
                   </p>
                 </div>
@@ -272,34 +272,41 @@ function TrainingCard({ t }: { t: TrainingItem }) {
             elérni.
           </p>
         </div>
-        <dl className="space-y-4 border-t border-gold/30 pt-6 text-[15px] lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          <div className="flex gap-3">
-            <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
-            <div>
-              <dt className="sr-only">Időpont</dt>
-              <dd className="font-medium text-forest">{formatEventDate(t.starts_at)}</dd>
-              <dd className="text-ink-soft">{TRAINING_SCHEDULE}</dd>
-            </div>
-          </div>
-          <div className="flex gap-3">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
-            <div>
-              <dt className="sr-only">Helyszín</dt>
-              <dd className="text-forest">{t.location ?? "Budapest"}</dd>
-            </div>
-          </div>
-          <div className="flex gap-3">
-            <Ticket className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
-            <div>
-              <dt className="sr-only">Részvételi díj</dt>
-              <dd className="text-forest">{formatHuf(price)} / fő</dd>
-              <dd className="text-ink-soft">
-                {full
-                  ? "Minden hely betelt."
-                  : "Elégedettségi garanciával: ha nem érte meg, visszakapod a díjat."}
+        {/* Definíciós lista: a dl alatt csak egyszintű div, benne dt és dd; a gomb a listán kívül (audit, 2026. december 12.). */}
+        <div className="space-y-4 border-t border-gold/30 pt-6 text-[15px] lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <dl className="space-y-4">
+            <div className="flex gap-3">
+              <dt className="shrink-0">
+                <CalendarDays className="mt-0.5 h-5 w-5 text-gold-ink" strokeWidth={1.25} aria-hidden />
+                <span className="sr-only">Időpont</span>
+              </dt>
+              <dd>
+                <span className="block font-medium text-forest">{formatEventDate(t.starts_at)}</span>
+                <span className="block text-ink-soft">{TRAINING_SCHEDULE}</span>
               </dd>
             </div>
-          </div>
+            <div className="flex gap-3">
+              <dt className="shrink-0">
+                <MapPin className="mt-0.5 h-5 w-5 text-gold-ink" strokeWidth={1.25} aria-hidden />
+                <span className="sr-only">Helyszín</span>
+              </dt>
+              <dd className="text-forest">{t.location ?? "Budapest"}</dd>
+            </div>
+            <div className="flex gap-3">
+              <dt className="shrink-0">
+                <Ticket className="mt-0.5 h-5 w-5 text-gold-ink" strokeWidth={1.25} aria-hidden />
+                <span className="sr-only">Részvételi díj</span>
+              </dt>
+              <dd>
+                <span className="block text-forest">{formatHuf(price)}/fő</span>
+                <span className="block text-ink-soft">
+                  {full
+                    ? "Minden hely betelt."
+                    : "Elégedettségi garanciával: ha nem érte meg, visszakapod a díjat."}
+                </span>
+              </dd>
+            </div>
+          </dl>
           {t.id ? (
             <Link href={trainingPath(t.id)} className={`${buttonPrimary} relative z-10`} data-umami-event="trening-reszletek">
               {full || !t.registration_open ? "Részletek" : "Részletek és jelentkezés"} <ArrowRight className="h-4 w-4" aria-hidden />
@@ -309,7 +316,7 @@ function TrainingCard({ t }: { t: TrainingItem }) {
               <Mail className="h-4 w-4" aria-hidden /> Írok, és jelentkezem
             </a>
           )}
-        </dl>
+        </div>
       </div>
     </GildedCard>
   );

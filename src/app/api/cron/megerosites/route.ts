@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { bearerToken, matchesCronSecret } from "@/lib/cron-auth";
 import { sendIntroConfirmReminders } from "@/lib/intro-confirm-reminders";
 
 export const dynamic = "force-dynamic";
@@ -11,10 +12,8 @@ export const maxDuration = 60;
  * A CRON_SECRET is elfogadott (kézi futtatáshoz).
  */
 export async function GET(req: NextRequest) {
-  const auth = req.headers.get("authorization") ?? "";
-  const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-  const secret = process.env.CRON_SECRET;
-  let ok = Boolean(token) && Boolean(secret) && token === secret;
+  const token = bearerToken(req);
+  let ok = matchesCronSecret(token);
   if (!ok && token) {
     const { data } = await createAdminClient().rpc("intro_cron_token_ok", { p_token: token });
     ok = data === true;

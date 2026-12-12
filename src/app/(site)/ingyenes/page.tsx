@@ -14,7 +14,7 @@ import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Légzés és meditáció kezdőknek: ingyenes 14 napos bevezető",
   description:
-    "Ingyenes, 14 napos e-mailes bevezető a jóga sorrendjében: mozgás, légzés, meditáció, életmódorvoslási háttérrel. Naponta egy rövid levél, egy pár perces feladattal, előképzettség nélkül.",
+    "Ingyenes, 14 napos e-mailes bevezető: mozgás, légzés, meditáció, életmódorvoslási háttérrel. Naponta egy rövid levél és egy pár perces feladat.",
   path: "/ingyenes",
   shareTitle: "A Jelenlét Alapjai: ingyenes, 14 napos e-mailes bevezető",
   shareDescription: "Mozgás, légzés, meditáció: naponta egy rövid levél, egy pár perces feladattal. Előképzettség és eszköz nélkül.",

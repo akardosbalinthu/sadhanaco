@@ -13,7 +13,7 @@ import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Az Upāya Társaság: rendszeres gyakorlás közösségben",
   description:
-    "Online közösség a Skoolon, ahol hétről hétre haladsz a jelenléttől a tudatosságon át a belső szabadságig: légzés és meditáció az életmódorvoslás szemléletével, heti élő közös gyakorlással.",
+    "Online közösség a Skoolon: hétről hétre haladsz a jelenléttől a belső szabadságig, légzéssel és meditációval, heti élő közös meditációval.",
   path: "/upaya-tarsasag",
 });
 
@@ -132,10 +132,10 @@ export default function UpayaTarsasagPage() {
             <GildedCard key={m.key} ornate={i === 1} className="relative flex flex-col p-8 transition-colors duration-500 hover:border-gold/60">
               <h3 className="font-serif text-2xl text-forest">{m.name}</h3>
               <p className="mt-3 font-serif text-3xl text-ink">
-                {usd(m.monthlyUsd)} <span className="text-base text-ink-soft">/ hó</span>
+                {usd(m.monthlyUsd)} <span className="text-base text-ink-soft">/hó</span>
               </p>
               <p className="mt-1 text-sm text-ink-soft">
-                kb. {formatHuf(approxHuf(m.monthlyUsd))} / hó. Éves előfizetéssel {usd(m.yearlyUsd)} / év (kb. {formatHuf(approxHuf(m.yearlyUsd))}), ajándékokkal.
+                kb. {formatHuf(approxHuf(m.monthlyUsd))}/hó. Éves előfizetéssel {usd(m.yearlyUsd)}/év (kb. {formatHuf(approxHuf(m.yearlyUsd))}), ajándékokkal.
               </p>
               <ul className="mt-6 flex-1 space-y-2.5">
                 {m.items.map((x) => (

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { bearerToken, matchesCronSecret } from "@/lib/cron-auth";
 import { sendIntroLetters } from "@/lib/intro-send";
 import { sendCompassReminders } from "@/lib/compass-reminders";
 
@@ -13,8 +14,7 @@ export const maxDuration = 60;
  * Ugyanez a futás küldi ki az Életmód-térkép esedékes négyhetes emlékeztetőit is (így nem kell újabb ütemezett feladat).
  */
 export async function GET(req: NextRequest) {
-  const secret = process.env.CRON_SECRET;
-  if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) {
+  if (!matchesCronSecret(bearerToken(req))) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
   const { data, error } = await createAdminClient().rpc("claim_intro_due", { p_limit: 500, p_horizon: "0 seconds" });

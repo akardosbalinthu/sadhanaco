@@ -47,7 +47,7 @@ export const TRAINING_BENEFITS = [
   },
   {
     title: "Akikkel együtt gyakorolsz",
-    text: "A csoport megtart. A nap végére olyan emberekkel ismerkedsz meg, akik ugyanazt keresik, mint te.",
+    text: "A csoport is erőt ad. A nap végére olyan emberekkel ismerkedsz meg, akik ugyanazt keresik, mint te.",
   },
 ] as const;
 

@@ -13,7 +13,7 @@ import { DifficultyMeter } from "@/components/difficulty-meter";
 import { RhythmBar } from "@/components/breath-rhythm";
 import { BreathPacer } from "@/components/breath-pacer";
 import { linkClass } from "@/components/ornaments";
-import { absoluteUrl, fitTitle, jsonLd, pageMeta } from "@/lib/seo";
+import { absoluteUrl, fitTitle, jsonLd, nameParts, pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 /** Igaz, ha a nemzetközi név már szerepel az eredeti megnevezésben (pl. angol nyelvű technikáknál). */
@@ -35,10 +35,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!b) return {};
   return pageMeta({
     title: fitTitle([
-      ...(sameName(b.name, b.international) ? [] : [`${b.name} (${b.international.split(" · ")[0]}): ritmus, hatások, ellenjavallatok`]),
+      ...(sameName(b.name, b.international) || nameParts(b.name).paren ? [] : [`${b.name} (${b.international.split(" · ")[0]}): ritmus, hatások, ellenjavallatok`]),
       `${b.name}: ritmus, hatások, ellenjavallatok`,
       `${b.name}: ritmus és hatások`,
       b.name,
+      `${nameParts(b.name).base}: ritmus és hatások`,
+      nameParts(b.name).base,
     ]),
     description: b.summary.length > 155 ? `${b.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : b.summary,
     path: `/legzestechnikak/${b.slug}`,

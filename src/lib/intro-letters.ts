@@ -548,7 +548,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
           "biztonságos lótuszülés mesterkurzus, a térd és a csípő védelmével,",
           "ászana-videótár: a saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások,",
           "egészséges recepttár a hétköznapokra,",
-          "havi közös túra Magyarországon, és negyedévente személyes Társasági Találkozó Budapesten.",
+          "havi közös túra Magyarországon, és negyedévente személyes társasági találkozó Budapesten.",
         ],
       },
       {

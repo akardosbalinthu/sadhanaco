@@ -364,7 +364,7 @@ export const PILLARS: PillarText[] = [
     ],
     skool: {
       title: "A közösség",
-      text: "Az Upāya Társaság egy kölcsönösen megtartó közösség: hetente közösen meditálunk, havonta túrázunk, negyedévente személyesen is találkozunk Budapesten, és a tagok a saját tapasztalataikat osztják meg egymással.",
+      text: "Az Upāya Társaság egy egymást támogató közösség: hetente közösen meditálunk, havonta túrázunk, negyedévente személyesen is találkozunk Budapesten, és a tagok a saját tapasztalataikat osztják meg egymással.",
     },
   },
   {

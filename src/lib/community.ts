@@ -84,7 +84,7 @@ export const MEMBERSHIPS = [
       "Biztonságos lótuszülés mesterkurzus",
       "Heti élő közös meditáció, havi kérdezz-felelek, egészséges recepttár",
       "Ászana-videótár: a saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások",
-      "Havi közös túra Magyarországon, negyedévente személyes Társasági Találkozó",
+      "Havi közös túra Magyarországon, negyedévente személyes társasági találkozó",
     ],
     yearlyGifts: ["2 hónap Standard tagság ingyen", CONSULTATION_GIFT],
   },
@@ -97,7 +97,7 @@ export const MEMBERSHIPS = [
       "Minden, ami a Standard tagságban benne van",
       "Havonta egy konzultációs nap: 25 perces egyéni konzultációra foglalhatsz időpontot",
       "Élő részvétel a havi csoportos kérdezz-felelek alkalmon, kérdezési lehetőséggel",
-      "Élő részvétel a havi extra online workshopon",
+      "Élő részvétel a havi online műhelyfoglalkozáson",
     ],
     yearlyGifts: ["2 hónap Premium tagság ingyen", CONSULTATION_GIFT, MESSAGING_GIFT],
   },
@@ -139,7 +139,7 @@ export const LIBRARY = [
     text: "Havonta egyszer személyesen is találkozunk egy túrán Magyarországon. Az úti célt a közösség választja ki.",
   },
   {
-    title: "Társasági Találkozó negyedévente",
+    title: "Társasági találkozó negyedévente",
     text: "Negyedévente egy személyes találkozó Budapesten, ahol a közösség tagjaival együtt gyakorlunk és beszélgetünk.",
   },
 ] as const;

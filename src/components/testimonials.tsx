@@ -7,7 +7,7 @@ export function Testimonials({ eyebrow = "Visszajelzések", title = "Akik már e
     <div>
       <SectionTitle eyebrow={eyebrow} title={title} />
       <p className="mt-6 flex items-baseline gap-2" aria-label={`Átlagpontszám: ${fmtScore(FEEDBACK_SUMMARY.average)} a 10-ből`}>
-        <span className="font-serif text-5xl text-[#22a052]">{fmtScore(FEEDBACK_SUMMARY.average)}</span>
+        <span className="score-green font-serif text-5xl">{fmtScore(FEEDBACK_SUMMARY.average)}</span>
         <span className="font-serif text-2xl text-ink-soft">/ 10</span>
       </p>
       <ul className="mt-8 grid gap-5 md:grid-cols-3">

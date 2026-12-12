@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { CalendarDays, CalendarPlus, Clock, MapPin, ShieldCheck, Ticket } from "lucide-react";
 import { formatEventDate, formatHuf, resolvedSiteUrl } from "@/lib/site";
 import { OpenEveningForm, TrackPaidRegistration } from "../../../nyilt-estek/[id]/registration-form";
-import { CompassDivider, GildedCard } from "@/components/ornaments";
+import { buttonPrimary, CompassDivider, GildedCard } from "@/components/ornaments";
+import { trainingCtaLabel } from "@/components/path-cta";
 import { EventDescription } from "@/components/event-description";
 import { Testimonials } from "@/components/testimonials";
 import { jsonLd, openEveningLd, pageMeta, TRAINING_SHARE_IMAGE } from "@/lib/seo";
@@ -53,6 +54,8 @@ export default async function TrainingPage({
   const t = await load(id);
   if (!t?.id) notFound();
   const price = t.price_external_huf ?? 0;
+  // A jelentkezési űrlap ugyanezzel a feltétellel jelenik meg (lásd lent); a felső és a középső gomb csak ekkor látszik.
+  const canRegister = t.seats_left !== 0 && t.registration_open && price > 0;
   const page = `${resolvedSiteUrl().replace(/\/$/, "")}${trainingPath(t.id)}`;
   const cal = trainingCalendar({ ...t, id: t.id }, page);
 
@@ -69,36 +72,47 @@ export default async function TrainingPage({
         Egy nap, amely után másképp veszed a levegőt. Személyesen, kis csoportban, velem.
       </p>
 
+      {/* Definíciós lista egyszintű div-ekkel (audit, 2026. december 12.): a címke a dd-ben látszik, a dt az ikon és a rejtett címke. */}
       <dl className="mt-8 grid max-w-3xl gap-4 text-[15px] sm:grid-cols-2">
         <div className="flex gap-3">
-          <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
-          <div>
-            <dt className="text-xs uppercase tracking-[0.14em] text-ink-soft">Időpont</dt>
-            <dd className="text-forest">{formatEventDate(t.starts_at)}</dd>
-          </div>
+          <dt className="shrink-0">
+            <CalendarDays className="mt-0.5 h-5 w-5 text-gold-ink" strokeWidth={1.25} aria-hidden />
+            <span className="sr-only">Időpont</span>
+          </dt>
+          <dd>
+            <span aria-hidden className="block text-xs uppercase tracking-[0.14em] text-ink-soft">Időpont</span>
+            <span className="block text-forest">{formatEventDate(t.starts_at)}</span>
+          </dd>
         </div>
         <div className="flex gap-3">
-          <Clock className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
-          <div>
-            <dt className="text-xs uppercase tracking-[0.14em] text-ink-soft">A nap ritmusa</dt>
-            <dd className="text-forest">{TRAINING_SCHEDULE}</dd>
-          </div>
+          <dt className="shrink-0">
+            <Clock className="mt-0.5 h-5 w-5 text-gold-ink" strokeWidth={1.25} aria-hidden />
+            <span className="sr-only">A nap ritmusa</span>
+          </dt>
+          <dd>
+            <span aria-hidden className="block text-xs uppercase tracking-[0.14em] text-ink-soft">A nap ritmusa</span>
+            <span className="block text-forest">{TRAINING_SCHEDULE}</span>
+          </dd>
         </div>
         <div className="flex gap-3">
-          <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
-          <div>
-            <dt className="text-xs uppercase tracking-[0.14em] text-ink-soft">Helyszín</dt>
-            <dd className="text-forest">{t.location ?? "Budapest"}</dd>
-          </div>
+          <dt className="shrink-0">
+            <MapPin className="mt-0.5 h-5 w-5 text-gold-ink" strokeWidth={1.25} aria-hidden />
+            <span className="sr-only">Helyszín</span>
+          </dt>
+          <dd>
+            <span aria-hidden className="block text-xs uppercase tracking-[0.14em] text-ink-soft">Helyszín</span>
+            <span className="block text-forest">{t.location ?? "Budapest"}</span>
+          </dd>
         </div>
         <div className="flex gap-3">
-          <Ticket className="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
-          <div>
-            <dt className="text-xs uppercase tracking-[0.14em] text-ink-soft">Részvételi díj</dt>
-            <dd className="text-forest">
-              {formatHuf(price)} / fő
-            </dd>
-          </div>
+          <dt className="shrink-0">
+            <Ticket className="mt-0.5 h-5 w-5 text-gold-ink" strokeWidth={1.25} aria-hidden />
+            <span className="sr-only">Részvételi díj</span>
+          </dt>
+          <dd>
+            <span aria-hidden className="block text-xs uppercase tracking-[0.14em] text-ink-soft">Részvételi díj</span>
+            <span className="block text-forest">{formatHuf(price)}/fő</span>
+          </dd>
         </div>
       </dl>
 
@@ -107,22 +121,17 @@ export default async function TrainingPage({
         <span>{TRAINING_GUARANTEE}</span>
       </p>
 
-      <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-        <a href="#jelentkezes" className={link}>
-          Jelentkezem
-        </a>
-        <a href={`${trainingPath(t.id)}/naptar.ics`} className={link}>
-          <CalendarPlus className="h-4 w-4" aria-hidden /> Naptárba mentem
-        </a>
-        <a href={googleCalendarUrl(cal)} target="_blank" rel="noopener" className={link}>
-          Google Naptár
-        </a>
-        {!t.is_online && t.location && (
-          <a href={mapsUrl(t.location)} target="_blank" rel="noopener" className={link}>
-            <MapPin className="h-4 w-4" aria-hidden /> Megnyitom a térképen
+      {/* Fő felhívás már az első képernyőn (audit, 2026. december 12.): gomb a jelentkezéshez, a naptár csak csendes link. */}
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        {canRegister && (
+          <a href="#jelentkezes" className={`${buttonPrimary} w-full min-[440px]:w-auto`} data-umami-event="trening-fent-jelentkezes">
+            {trainingCtaLabel(t.starts_at)}
           </a>
         )}
-      </p>
+        <a href={`${trainingPath(t.id)}/naptar.ics`} className={`${link} text-sm`}>
+          <CalendarPlus className="h-4 w-4" aria-hidden /> Naptárba mentem
+        </a>
+      </div>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1.2fr_1fr]">
         <section aria-labelledby="miert" className="space-y-4 leading-relaxed text-ink-soft">
@@ -205,6 +214,14 @@ export default async function TrainingPage({
         </ol>
       </section>
 
+      {canRegister && (
+        <p className="mt-10">
+          <a href="#jelentkezes" className={`${buttonPrimary} w-full min-[440px]:w-auto`} data-umami-event="trening-kozep-jelentkezes">
+            {trainingCtaLabel(t.starts_at)}
+          </a>
+        </p>
+      )}
+
       {t.description && (
         <section aria-label="Tudnivalók" className="mt-16">
           <EventDescription text={t.description} className="max-w-2xl" />
@@ -215,6 +232,21 @@ export default async function TrainingPage({
         <h2 id="jo-tudni" className="font-serif text-3xl text-forest">Jó tudni</h2>
         <ul className="mt-4 max-w-2xl space-y-3 text-[15px] leading-relaxed text-ink-soft">
           <li>Nem kell előzetes tapasztalat, és semmilyen különleges felszerelés.</li>
+          <li>
+            Az időpontot{" "}
+            <a href={googleCalendarUrl(cal)} target="_blank" rel="noopener" className="text-forest underline decoration-gold/50 underline-offset-4">
+              elmentheted a Google Naptárba<span className="sr-only"> (új lapon nyílik)</span>
+            </a>
+            {!t.is_online && t.location && (
+              <>
+                , a helyszínt pedig{" "}
+                <a href={mapsUrl(t.location)} target="_blank" rel="noopener" className="text-forest underline decoration-gold/50 underline-offset-4">
+                  megnézheted a térképen<span className="sr-only"> (új lapon nyílik)</span>
+                </a>
+              </>
+            )}
+            .
+          </li>
           <li>
             A részvételi díjat a jelentkezéskor bankkártyával fizeted (Stripe). Ha mégsem tudsz eljönni, a helyedet átadhatod
             valaki másnak; ha a tréninget én mondom le, a teljes díjat visszakapod.
@@ -262,7 +294,7 @@ export default async function TrainingPage({
                 </p>
               )}
               <p className="mb-6 text-sm leading-relaxed text-ink-soft">
-                A részvételi díj <span className="text-forest">{formatHuf(price)} / fő</span>, amelyet a jelentkezéskor bankkártyával
+                A részvételi díj <span className="text-forest">{formatHuf(price)}/fő</span>, amelyet a jelentkezéskor bankkártyával
                 fizetsz (Stripe). Ha valakivel együtt jönnél, ő is töltse ki az űrlapot. Ha a nap végén úgy érzed, nem érte meg,
                 visszakapod a teljes díjat.
               </p>

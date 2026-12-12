@@ -14,7 +14,7 @@ import { PracticeCta } from "@/components/practice-cta";
 import { FromTheBlog } from "@/components/blog-links";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
-import { absoluteUrl, fitTitle, jsonLd, pageMeta } from "@/lib/seo";
+import { absoluteUrl, fitTitle, jsonLd, nameParts, pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { BREATH_REASON, DRISHTI } from "@/data/asanas/breath-gaze";
 
@@ -30,12 +30,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const a = getAsana((await params).slug);
   if (!a) return {};
   return pageMeta({
+    // A név már tartalmazza a szanszkrit nevet zárójelben; az angol név csak az adatlapon szerepel.
     title: fitTitle([
-      `${a.name} (${a.international.split(" · ")[0]}): anatómia, hatások, ellenjavallatok`,
-      `${a.name} (${a.international.split(" · ")[0]}): anatómia és hatások`,
       `${a.name}: anatómia, hatások, ellenjavallatok`,
-      `${a.name} (${a.international.split(" · ")[0]})`,
+      `${a.name}: anatómia és hatások`,
+      `${nameParts(a.name).base}: anatómia és hatások`,
       a.name,
+      nameParts(a.name).base,
     ]),
     description: a.summary.length > 155 ? `${a.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : a.summary,
     path: `/asanak/${a.slug}`,
