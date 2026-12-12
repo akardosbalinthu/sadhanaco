@@ -66,7 +66,13 @@ export function approxHuf(usd: number): number {
 /**
  * Tagsági szintek a Skoolon: Standard és Premium (a VIP szint 2026. december 10-én megszűnt). Dollárban.
  * Az éves díj 10 havi díj (2 hónap ajándék), mindkét szinten. A 7 napos próbaidő mindkét szintre érvényes.
+ * A tételek a Skool árazási oldalát követik (2026. december 12., Bálint képernyőképei alapján); az éves fizetéssel
+ * járó ajándékokat (`yearlyGifts`) a felület kiemelve mutatja.
  */
+const CONSULTATION_GIFT = "4×60 perc egyéni konzultáció (csatlakozáskor, majd negyedévente)";
+const MESSAGING_GIFT =
+  "Közvetlen üzenetváltás velem (hétköznap 24 órán belüli válasszal, kivéve az előre bejelentett szabadságokat és a munkaszüneti napokat)";
+
 export const MEMBERSHIPS = [
   {
     key: "standard",
@@ -75,13 +81,13 @@ export const MEMBERSHIPS = [
     yearlyUsd: 270,
     trial: true,
     items: [
-      "Az 1. modul (Jelenlét) azonnal, a további modulok aktivitással nyílnak meg",
+      "A Jelenlét modul (1.) azonnal, a további modulok aktivitással nyílnak meg",
       "Biztonságos lótuszülés mesterkurzus",
-      "Heti élő közös meditáció, havi kérdezz-felelek",
-      "Átmozgató ászana-gyakorlatok videótára: a saját rutinom és 10-30 perces gyakorlások",
-      "Egészséges recepttár",
-      "Havi közös túra Magyarországon, negyedévente személyes Társasági Találkozó Budapesten",
+      "Heti élő közös gyakorlások, havi kérdezz-felelek, egészséges recepttár",
+      "Átmozgató ászana-gyakorlatok videótára: a saját rutinom és 10 és 30 perc közötti gyakorlások",
+      "Havi közös túra Magyarországon, negyedévente személyes Társasági Találkozó",
     ],
+    yearlyGifts: [CONSULTATION_GIFT],
   },
   {
     key: "premium",
@@ -93,9 +99,9 @@ export const MEMBERSHIPS = [
       "Minden, ami a Standard tagságban benne van",
       "Havonta egy konzultációs nap: 25 perces egyéni konzultációra foglalhatsz időpontot",
       "Élő részvétel a havi csoportos kérdezz-felelek alkalmon, kérdezési lehetőséggel",
-      "Élő részvétel a havi online workshopon",
-      "A Tudatosság és a Szabadság aktivitástól függetlenül, a saját ritmusodban nyílik meg",
+      "Élő részvétel a havi extra online workshopon",
     ],
+    yearlyGifts: [CONSULTATION_GIFT, MESSAGING_GIFT],
   },
 ] as const;
 

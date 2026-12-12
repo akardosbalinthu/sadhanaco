@@ -169,7 +169,17 @@ const sections: LegalSection[] = [
           ))}
         </ul>
         <p>
-          Az éves díj 10 havi díjnak felel meg. A forintösszegek tájékoztató jellegűek; a terhelt összeg forintban az
+          Az éves díj 10 havi díjnak felel meg. Éves fizetés esetén az éves tagság idejére ajándék is jár:
+        </p>
+        <ul>
+          {MEMBERSHIPS.map((m) => (
+            <li key={`${m.key}-ajandek`}>
+              {m.name}: {m.yearlyGifts.join("; ")}.
+            </li>
+          ))}
+        </ul>
+        <p>
+          A forintösszegek tájékoztató jellegűek; a terhelt összeg forintban az
           aktuális árfolyamtól és a kártyakibocsátó bank feltételeitől függ. A fizetéskor érvényes, dollárban megadott
           ár a Skoolon látható.
         </p>

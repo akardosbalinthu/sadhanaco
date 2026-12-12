@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check, Gift } from "lucide-react";
 import { CompassDivider, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
 import { Testimonials } from "@/components/testimonials";
 import { DawnLandscape, Sprout, WindingPath } from "@/components/illustrations";
@@ -108,7 +108,7 @@ const FAQ = [
   },
   {
     q: "Mi a különbség a két tagsági szint között?",
-    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét modul. A Premium ehhez havi egyéni konzultációt, élő kérdezési lehetőséget, havi workshopot és saját ritmusú haladást ad. A részleteket a tagsági kártyákon látod.",
+    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét modul. A Premium ehhez havi egyéni konzultációt, élő kérdezési lehetőséget, havi workshopot és saját ritmusú haladást ad. Éves fizetésnél mindkét szinthez 4×60 perc egyéni konzultáció jár ajándékba, a Premiumhoz közvetlen üzenetváltás is velem. A részleteket a tagsági kártyákon látod.",
   },
   {
     q: "Hogyan nyílik meg a Tudatosság és a Szabadság?",
@@ -293,7 +293,7 @@ export default function UpayaTarsasagPage() {
                 {usd(m.monthlyUsd)} <span className="text-base text-ink-soft">/ hó</span>
               </p>
               <p className="mt-1 text-sm text-ink-soft">
-                kb. {formatHuf(approxHuf(m.monthlyUsd))} / hó. Évente {usd(m.yearlyUsd)}, 2 hónap ajándék.
+                kb. {formatHuf(approxHuf(m.monthlyUsd))} / hó. Évente {usd(m.yearlyUsd)}: 2 hónap ajándék, és az alábbi ajándékok.
               </p>
               <ul className="mt-6 flex-1 space-y-2.5">
                 {m.items.map((x) => (
@@ -303,6 +303,17 @@ export default function UpayaTarsasagPage() {
                   </li>
                 ))}
               </ul>
+              <div className="mt-6 rounded-lg border border-gold/60 bg-gold-soft/30 p-4">
+                <p className="flex items-center gap-2 text-sm font-medium text-forest">
+                  <Gift className="h-4 w-4 text-gold-ink" strokeWidth={1.75} aria-hidden />
+                  Ajándék éves előfizetéshez
+                </p>
+                <ul className="mt-2 space-y-1.5 text-[15px] text-ink">
+                  {m.yearlyGifts.map((g) => (
+                    <li key={g}>{g}</li>
+                  ))}
+                </ul>
+              </div>
               <SkoolCta
                 className="mt-8"
                 fullWidth
