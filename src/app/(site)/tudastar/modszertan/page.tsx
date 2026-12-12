@@ -158,8 +158,8 @@ export default function MethodologyPage() {
             Ki írja?
           </h2>
           <p className={p}>
-            A nevem Kardos Bálint. Jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó vagyok (LifestylePro
-            Academy). Az adatlapokat én állítom össze és ellenőrzöm; orvos nem vagyok, ezért orvosi kérdésben mindig az orvosod szava
+            A nevem Kardos Bálint. Jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó vagyok (Lifestyle Medicine
+            Consultant, LifestylePro Academy). Az adatlapokat én állítom össze és ellenőrzöm; orvos nem vagyok, ezért orvosi kérdésben mindig az orvosod szava
             a döntő.
           </p>
           <p className="mt-6">

@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Kardos Bálint jógaoktató és életmód-tanácsadó · Rólam",
   description:
-    "A gyári műszakoktól a nagykonyhán át Rishikeshig: így lettem jógaoktató (RYT-500) és életmódorvoslás-alapú életmód-tanácsadó, és így született a módszerem.",
+    "A gyári műszakoktól a nagykonyhán át Rishikeshig: így lettem jógaoktató (RYT-500) és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant), és így született a módszerem.",
   path: "/rolam",
   shareTitle: "A nevem Kardos Bálint · Az utam a légzéstől Rishikeshig",
 });
@@ -133,7 +133,7 @@ const STATIONS: Station[] = [
     title: "Rishikesh: két hónap a forrásnál",
     Art: WindingPath,
     paras: [
-      "Ezért minden racionalitást félretéve, szinte teljes anyagi és lelki csődben úgy döntöttem, hogy két hónapra Indiába utazom, egy 500 órás jógaoktatói képzésre. A jóga elvei közeli rokonai annak, amit addig is naponta gyakoroltam; korábban elvégeztem egy életmódorvoslás-alapú életmód-tanácsadói képzést, és tizenkét éves korom óta meditálok. Minden a helyére került.",
+      "Ezért minden racionalitást félretéve, szinte teljes anyagi és lelki csődben úgy döntöttem, hogy két hónapra Indiába utazom, egy 500 órás jógaoktatói képzésre. A jóga elvei közeli rokonai annak, amit addig is naponta gyakoroltam; korábban elvégeztem egy életmódorvoslás-alapú életmód-tanácsadói képzést, és tizennégy éves korom óta meditálok. Minden a helyére került.",
       "Közvetlenül a forrásnál akartam tanulni, és közben megtalálni, ki is vagyok valójában.",
     ],
     photos: [
@@ -201,7 +201,7 @@ export default function AboutPage() {
       <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <PageHeader eyebrow="Rólam" title="A nevem Kardos Bálint.">
           <p className="font-serif text-xl text-ink">
-            Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
+            Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
             és a modern életmódorvoslás szemléletét ötvözve.
           </p>
           <p>

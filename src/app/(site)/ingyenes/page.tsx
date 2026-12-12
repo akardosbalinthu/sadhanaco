@@ -175,7 +175,7 @@ export default function FreeIntroPage() {
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ki írja a leveleket</p>
           <h2 className="mt-2 text-balance font-serif text-3xl leading-snug text-forest">A nevem Kardos Bálint.</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-            Jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó vagyok. A légzés és a meditáció ősi
+            Jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) vagyok. A légzés és a meditáció ősi
             gyakorlatait az életmódorvoslás szemléletével tanítom: minden gyakorlatnál elmagyarázom, mi történik közben a testedben.
           </p>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">

@@ -345,7 +345,7 @@ export default async function HomePage() {
               A nevem Kardos Bálint.
             </h2>
             <p className="mt-4 max-w-2xl font-serif text-xl leading-relaxed text-ink">
-              Jógaoktató (RYT-500) és életmódorvoslás-alapú életmód-tanácsadó vagyok. 14 éves korom óta meditálok, és megjártam
+              Jógaoktató (RYT-500) és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) vagyok. 14 éves korom óta meditálok, és megjártam
               a kiégést, a pánikbetegséget és a krónikus álmatlanságot is.
             </p>
             <h3 className="mt-8 font-serif text-2xl text-forest">Két irányból vizsgálom ugyanazt</h3>

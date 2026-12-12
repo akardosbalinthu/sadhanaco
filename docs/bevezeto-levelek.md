@@ -10,7 +10,7 @@ Felépítés (2026. december 12., Bálint kérése): üdvözlő levél a megerő
 
 Kedves {név}!
 
-Örülök, hogy itt vagy. A nevem Kardos Bálint. Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok.
+Örülök, hogy itt vagy. A nevem Kardos Bálint. Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) vagyok.
 
 A következő 14 napban minden nap küldök egy rövid levelet, egy pár perces feladattal. Ugyanabban a sorrendben haladunk, ahogy a jóga is felépül: először a tested mozgatásával, utána a légzéssel, végül a figyelemmel, vagyis a meditáció alapjaival.
 
