@@ -151,14 +151,14 @@ export type Database = {
                   ]
                 },"intro_subscribers": {
                   Row: {
-                    "confirm_reminders": number,"last_reminder_at": string | null,"confirm_sent_at": string | null,"confirm_token": string,"confirmed_at": string | null,"created_at": string,"email": string,"first_name": string,"id": string,"last_sent_at": string | null,"next_send_at": string | null,"next_step": number | null,"privacy_consent_at": string,"source": string | null,"time_zone": string | null,"unsubscribe_token": string,"unsubscribed_at": string | null
+                    "confirm_reminders": number,"last_reminder_at": string | null,"confirm_sent_at": string | null,"confirm_token": string,"confirmed_at": string | null,"created_at": string,"email": string,"first_name": string,"id": string,"last_sent_at": string | null,"marketing_consent_at": string | null,"marketing_consent_source": string | null,"next_send_at": string | null,"next_step": number | null,"privacy_consent_at": string,"source": string | null,"time_zone": string | null,"unsubscribe_token": string,"unsubscribed_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"marketing_consent_at"?: string | null,"marketing_consent_source"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
                   }
                   Update: {
-                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"marketing_consent_at"?: string | null,"marketing_consent_source"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
                   }
                   Relationships: [
                     
@@ -2088,7 +2088,7 @@ isOneToOne: false
 { Args: { "p_limit": number }; Returns: { "code": string,"email": string,"first_name": string }[]
                            },
 "subscribe_intro":
-{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_source": string }; Returns: Json
+{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_marketing"?: boolean,"p_source": string }; Returns: Json
                            },
 "confirm_intro":
 { Args: { "p_time_zone"?: string; "p_token": string }; Returns: Json
@@ -2133,7 +2133,7 @@ isOneToOne: false
 { Args: { "p_token": string }; Returns: boolean
                            },
 "subscribe_open_evening_waitlist":
-{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_source": string }; Returns: Json
+{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_marketing"?: boolean,"p_source": string }; Returns: Json
                            },
 "unsubscribe_open_evening_waitlist":
 { Args: { "p_token": string }; Returns: boolean

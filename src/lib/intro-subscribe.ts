@@ -7,12 +7,19 @@ import { resolvedSiteUrl } from "@/lib/site";
 export type IntroRequestResult = { ok: true; already: boolean } | { ok: false; message: string };
 
 /** Feliratkozás a bevezetőre: rögzítés, majd megerősítő levél (double opt-in). A bevezető űrlapja és a gyakorlástervező is ezt használja. */
-export async function requestIntroSubscription(d: { email: string; firstName: string; source: string }): Promise<IntroRequestResult> {
+export async function requestIntroSubscription(d: {
+  email: string;
+  firstName: string;
+  source: string;
+  /** Hozzájárulás a bevezető utáni levelekhez (külön, alapból be nem jelölt jelölőnégyzet). */
+  marketing?: boolean;
+}): Promise<IntroRequestResult> {
   const { data, error } = await createAdminClient().rpc("subscribe_intro", {
     p_email: d.email,
     p_first_name: d.firstName,
     p_source: d.source,
     p_consent: true,
+    p_marketing: d.marketing ?? false,
   });
   if (error || !data) {
     return { ok: false, message: "Most nem sikerült a feliratkozás. Kérlek, próbáld újra pár perc múlva." };

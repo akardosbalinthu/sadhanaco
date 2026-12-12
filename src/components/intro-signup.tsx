@@ -76,6 +76,13 @@ export function IntroSignupForm({ source, onDone }: { source: string; onDone?: (
           , és kérem a bevezető leveleit.
         </span>
       </label>
+      <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
+        <input name="marketing" type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+        <span>
+          A bevezető után is kérek leveleket az új Meditációs Estekről, tréningekről, szakmai cikkekről, egyéb ingyenes
+          anyagokról és az Upāya Társaságról. Nem kötelező, és bármikor leiratkozhatsz.
+        </span>
+      </label>
       {state.status === "error" && (
         <p role="alert" className="text-sm text-alert">
           {state.message}
