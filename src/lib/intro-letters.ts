@@ -534,7 +534,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { trainingButton: true },
       {
-        p: `Ha előbb személyesen megismernél, mielőtt egy egész napot együtt töltünk: gyere el egy Meditációs Estre. Havonta egy este gyakorlunk együtt Budapesten, kis csoportban. A részvétel ${formatHuf(OPEN_EVENING_PRICE_HUF)}.`,
+        p: `Ha előbb személyesen megismernél, mielőtt egy egész napot együtt töltünk: gyere el egy Meditációs Estre. Havonta egy este gyakorlunk együtt Budapesten, kis csoportban, minden alkalommal más témával és más meditációval. A részvétel ${formatHuf(OPEN_EVENING_PRICE_HUF)}.`,
       },
       { button: { label: "Megnézem a Meditációs Esteket", href: eveningsUrl, secondary: true } },
       {
@@ -622,7 +622,7 @@ export function renderIntroLetter(
   const offers = [
     {
       title: "Gyakorolj velem személyesen.",
-      lead: "Havonta egy estére összegyűlünk Budapesten egy kis csoporttal, és együtt meditálunk. Tapasztalat nem kell, bármelyik alkalomhoz csatlakozhatsz, és amit ezekben a levelekben tanulsz, ott élőben, a segítségemmel gyakorolhatod.",
+      lead: "Havonta egy estére összegyűlünk Budapesten egy kis csoporttal, és együtt meditálunk, minden hónapban más témával és más meditációval. Tapasztalat nem kell, bármelyik alkalomhoz csatlakozhatsz, és amit ezekben a levelekben tanulsz, ott élőben, a segítségemmel gyakorolhatod.",
       label: "Megnézem a következő Meditációs Estet",
       href: eveningsUrl,
     },

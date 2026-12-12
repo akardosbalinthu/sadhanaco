@@ -436,7 +436,7 @@ Ha most kezdted a meditációt, és korábban nem gyakoroltál rendszeresen: gye
 
 [Jelentkezem a tréningre]
 
-Ha előbb személyesen megismernél, mielőtt egy egész napot együtt töltünk: gyere el egy Meditációs Estre. Havonta egy este gyakorlunk együtt Budapesten, kis csoportban. A részvétel 3 470 Ft.
+Ha előbb személyesen megismernél, mielőtt egy egész napot együtt töltünk: gyere el egy Meditációs Estre. Havonta egy este gyakorlunk együtt Budapesten, kis csoportban, minden alkalommal más témával és más meditációval. A részvétel 3 470 Ft.
 
 [Megnézem a Meditációs Esteket]
 

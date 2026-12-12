@@ -53,7 +53,7 @@ const FAQ = [
   },
   {
     q: "A Meditációs Estre csak egyszer jöhetek?",
-    a: "Bármikor jöhetsz, akárhányszor. Az estek havonta ismétlődnek, és a többi lépés mellett is bekapcsolódhatsz bármelyik alkalomba.",
+    a: "Bármikor jöhetsz, akárhányszor. Minden hónapban más témával és más meditációval készülök, így minden est új, és a többi lépés mellett is bekapcsolódhatsz bármelyik alkalomba.",
   },
 ];
 
@@ -88,8 +88,8 @@ export default async function UtPage() {
       n: 1,
       tag: "Választható · személyesen",
       title: "Meditációs Est",
-      text: "Egy nyugodt este Budapesten, kis csoportban. Jó első személyes találkozás: megismersz engem és a közös gyakorlást, mielőtt egy teljes napot vagy egy hosszabb programot választanál. Később is bármikor visszajöhetsz.",
-      facts: [`${formatHuf(OPEN_EVENING_PRICE_HUF)} / fő`, "havonta", evening ? `következő: ${shortDate(evening.starts_at)}` : "Budapest"],
+      text: "Egy nyugodt este Budapesten, kis csoportban. Minden hónapban más téma és más meditáció, így minden alkalom új. Jó első személyes találkozás: megismersz engem és a közös gyakorlást. Később is bármikor visszajöhetsz, a többi lépés mellett is.",
+      facts: [`${formatHuf(OPEN_EVENING_PRICE_HUF)} / fő`, "havonta más meditáció", evening ? `következő: ${shortDate(evening.starts_at)}` : "Budapest"],
       href: evening ? `/nyilt-estek/${evening.id}` : "/elo-esemenyek",
       cta: "Megnézem az esteket",
       optional: true,

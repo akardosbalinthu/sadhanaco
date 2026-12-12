@@ -120,7 +120,8 @@ export default async function LiveEventsPage() {
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
           Egy este, amikor nem kell megfelelned semminek. Kis csoportban, telefon nélkül, vezetett légzés- és figyelemgyakorlással.
-          Ha még sosem meditáltál, ez a legjobb kezdőpont.
+          Minden hónapban más témával és más meditációval készülök, így minden est új. Ha még sosem meditáltál, ez a legjobb
+          kezdőpont.
         </p>
         <div className="mt-8 space-y-4">
           {error && <p className="text-ink-soft">Az alkalmak listája most nem érhető el. Kérlek, nézz vissza egy kicsit később.</p>}
