@@ -108,7 +108,7 @@ const FAQ = [
   },
   {
     q: "Mi a különbség a két tagsági szint között?",
-    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét modul. A Premium ehhez havi egyéni konzultációt, élő kérdezési lehetőséget, és havi workshopot ad. Éves fizetésnél mindkét szinthez 4×60 perc egyéni konzultáció jár ajándékba, a Premiumhoz közvetlen üzenetváltás is velem. A részleteket a tagsági kártyákon látod.",
+    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét modul. A Premium ehhez havi egyéni konzultációs lehetőséget, élő kérdezést a kérdezz-felelek alkalmon és havi workshopot ad. Éves fizetésnél mindkét szinthez 4×60 perc egyéni konzultáció jár ajándékba, a Premiumhoz közvetlen üzenetváltás is velem. A részleteket a tagsági kártyákon látod.",
   },
   {
     q: "Hogyan nyílik meg a Tudatosság és a Szabadság?",
