@@ -102,6 +102,7 @@ export const kundalini: Breathwork[] = [
       rate: "3-5 ismétlés, köztük nyugodt légzés",
       pattern: "Mély orrbelégzés, majd erőteljes, hangos „há” kilégzés tágra nyitott szájjal, kinyújtott nyelvvel, felfelé néző tekintettel. 3-5 ismétlés.",
       pacer: true,
+      dose: { unit: "kor", options: [3, 5, 7], default: 3 },
     },
     summary:
       "Mély orrbelégzés után erőteljes, hangos kilégzés tágra nyitott szájjal, a nyelv kinyújtásával, széttárt ujjakkal, felfelé néző szemmel. Játékos, de hatásos módja az arc, az állkapocs, a torok és a rekeszizom feszültségének oldásának.",
@@ -178,6 +179,7 @@ export const kundalini: Breathwork[] = [
       pattern:
         "Egyenlő hosszúságú belégzés, belső tartás és kilégzés. Kezdő szinten 5-5-5 mp (4 légvétel/perc), fokozatosan 10-10-10 és 15-15-15 mp, végül 20-20-20 mp (1 légvétel/perc).",
       pacer: true,
+      dose: { unit: "perc", options: [1, 3], default: 3 },
     },
     summary:
       "Rendkívül lassú légzés egyenlő belégzési, tartási és kilégzési fázissal, amelyek a végső formában egyenként 20 másodpercesek, így percenként egyetlen légvétel történik. Hónapok alatt felépíthető, nagy önuralmat igénylő légzés- és figyelemszabályozó gyakorlat.",

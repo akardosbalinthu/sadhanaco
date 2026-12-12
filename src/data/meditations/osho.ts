@@ -30,7 +30,7 @@ export const osho: Meditation[] = [
     requiresInitiation: false,
     intense: true,
     goals: ["feszultsegoldas", "testtudat"],
-    states: ["befagyott"],
+    states: [],
     summary:
       "Ötfázisú, 60 perces, reggeli aktív meditáció: kaotikus orrlégzés, érzelmi katarzis, „Hú!” kiáltással kísért ugrálás, teljes mozdulatlanság, végül ünneplő tánc. Osho legismertebb módszere, amely a felgyűlt feszültség intenzív levezetése után vezet a csendes megfigyeléshez; fizikailag és pszichésen is erősen megterhelő.",
     history: {
@@ -293,7 +293,7 @@ export const osho: Meditation[] = [
     requiresInitiation: false,
     intense: true,
     goals: ["feszultsegoldas", "testtudat"],
-    states: ["befagyott"],
+    states: [],
     summary:
       "Egyórás aktív meditáció, amelyben a gyakorló mély, gyors, nyitott szájú légzéssel a hét csakrán halad végig a gerinc tövétől a fejtetőig és vissza, csengőhangok jelzésére. Utána 15 perc csendes ülés következik. A gyors szájlégzés hiperventilációt okoz.",
     history: {
@@ -483,7 +483,7 @@ export const osho: Meditation[] = [
     requiresInitiation: false,
     intense: true,
     goals: ["feszultsegoldas", "erzelmi", "onkutatas"],
-    states: ["befagyott", "ragodo"],
+    states: ["ragodo"],
     summary:
       "Háromhetes, intenzív meditációs folyamat, naponta három órával: az első héten nevetés, a második héten sírás, a harmadik héten csendes szemlélődés („A hegyek figyelője”). Az érzelmek mélyrétegű kifejezésére és elengedésére épül; jelentős pszichés terhelés.",
     history: {

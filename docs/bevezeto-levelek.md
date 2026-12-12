@@ -340,9 +340,10 @@ Az Upāya Társaságban a vezetett meditációk 15 és 30 percesek. Ez elsőre s
 
 - Viszketés, zsibbadás: először csak figyeld meg. Ha nem múlik, lassan, tudatosan mozdulj, aztán ülj vissza.
 - Nyugtalanság, unalom: teljesen természetes. Vedd észre, nevezd meg magadban („nyugtalanság”), és maradj.
+- Erős érzelem, félelem, régi emlékek: nyisd ki a szemed, érezd a talpad és az ülésed, nézz körül. Ha nem csillapodik, hagyd abba a mai gyakorlást, és mozogj egy kicsit. Ez nem kudarc, hanem jó önszabályozás.
 - Álmosság: egyenesítsd ki a hátad, nyisd ki kicsit a szemed, és nézz a földre magad elé. Ha rendszeresen elálmosodsz, az arra is jelzés lehet, hogy kevés az alvásod. A felnőtteknek éjszakánként hét és kilenc óra közötti alvás ajánlott.
 
-Egyik sem jelenti azt, hogy rosszul csinálod. Ezek a gyakorlás részei.
+Egyik sem jelenti azt, hogy rosszul csinálod. A testi és a figyelmi jelenségek a gyakorlás részei; az erős érzelemnél pedig a gondoskodás a helyes lépés, nem a kitartás.
 
 **Mai feladat: a teljes sor (kb. 10 perc)**
 
@@ -419,7 +420,7 @@ Különösen neked szól, ha:
 
 Amit hazaviszel:
 
-- Egy biztonságos légzést, amely bárhol és bármikor segít, a stresszes helyzetekben is.
+- Egy biztonságos légzést, amelyet a legtöbb stresszes helyzetben használhatsz.
 - Egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz.
 - A vezetett mély pihenés élményét, amellyel a nap zárul.
 - Érthető képet arról, mi történik a testedben stressz alatt, és hogyan hozod vissza magad nyugalomba.
@@ -446,7 +447,7 @@ A közösségben ezen felül:
 
 - hetente élő közös meditáció, amelyet felvételről is meghallgathatsz,
 - havonta kérdezz-felelek a gyakorlás közben felmerült kérdésekről,
-- biztonságos lótuszülés mesterkurzus, a térd és a csípő védelmével,
+- lótuszülés mesterkurzus, a térd és a csípő védelmével,
 - ászana-videótár: a saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások,
 - egészséges recepttár a hétköznapokra,
 - havi közös túra Magyarországon, és negyedévente személyes Társasági Találkozó Budapesten.

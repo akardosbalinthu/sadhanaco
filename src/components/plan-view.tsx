@@ -3,7 +3,7 @@ import { Lock, TriangleAlert } from "lucide-react";
 import { AsanaFigure } from "@/components/asana-figure";
 import { RISKS } from "@/data/asanas/taxonomy";
 import { DRISHTI } from "@/data/asanas/breath-gaze";
-import { formatHold, type Session } from "@/lib/asana-planner";
+import { EXTRA_FLAG_TEXT, formatHold, type PlannerFlagId, type Session } from "@/lib/asana-planner";
 
 /** Rövid név: a zárójeles szanszkrit név nélkül. */
 export function shortName(name: string): string {
@@ -82,7 +82,7 @@ export function SessionView({ session, locked = false }: { session: Session; loc
 }
 
 /** A megjelölt panaszokhoz tartozó általános tanácsok és a mindenkinek szóló biztonsági keret. */
-export function SafetyBox({ flags }: { flags: (keyof typeof RISKS)[] }) {
+export function SafetyBox({ flags }: { flags: PlannerFlagId[] }) {
   return (
     <aside className="flex gap-3 rounded-lg border border-alert/30 bg-paper-deep/50 p-5 text-sm leading-relaxed text-ink-soft">
       <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-alert" aria-hidden />
@@ -96,11 +96,14 @@ export function SafetyBox({ flags }: { flags: (keyof typeof RISKS)[] }) {
           <>
             <p>A megjelölt panaszaid miatt az erősebben terhelő helyzeteket kihagytam; a megmaradtaknál erre figyelj:</p>
             <ul className="list-disc space-y-1 pl-5">
-              {flags.map((f) => (
-                <li key={f}>
-                  <strong className="font-medium text-ink">{RISKS[f].label}:</strong> {RISKS[f].text}
-                </li>
-              ))}
+              {flags.map((f) => {
+                const t = f === "sziv" || f === "csont" ? EXTRA_FLAG_TEXT[f] : f in RISKS ? RISKS[f as keyof typeof RISKS] : null;
+                return t ? (
+                  <li key={f}>
+                    <strong className="font-medium text-ink">{t.label}:</strong> {t.text}
+                  </li>
+                ) : null;
+              })}
             </ul>
             <p>Sérülés, gerinc- vagy ízületi betegség, magas vérnyomás esetén mielőtt elkezded, egyeztess az orvosoddal.</p>
           </>

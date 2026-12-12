@@ -251,8 +251,8 @@ export const STATES: Record<
   befagyott: {
     label: "Tompa, lefagyott, elfojtott",
     feeling: "Energiahiány, elszakadtság a testtől, „semmit sem érzek”, vagy bent rekedt düh, sírás.",
-    direction: "Mozgás, ritmus, hangadás, fokozatos aktiválás; enyhébb esetben aktív, katarzis-alapú gyakorlatok.",
-    why: "A polivagális modell szerint a dorzális vagális „lefagyásból” a szimpatikus mobilizáción át vezet az út a nyugodt jelenlét felé. A ritmikus mozgás és a hangadás aktivál, majd a csendes szakaszban a rendszer természetesen lecsillapodhat.",
+    direction: "Szelíd mozgás, ritmus, hangadás, nyitott szemmel, a talp és a környezet érzékelésével; apró lépésekben, fokozatos aktiválással.",
+    why: "A polivagális modell (egy népszerű, de élettani részleteiben vitatott klinikai keret) szerint a dorzális vagális „lefagyásból” a szimpatikus mobilizáción át vezet az út a nyugodt jelenlét felé. A ritmikus mozgás és a hangadás aktivál, majd a csendes szakaszban a rendszer természetesen lecsillapodhat.",
     caution: "Ha a lefagyás traumához kötődik, vagy disszociációra hajlamos vagy, ne intenzív katarzissal kezdj: traumainformált szakember segítségével, apró lépésekben (titrálás, ingázás) haladj.",
   },
   ragodo: {

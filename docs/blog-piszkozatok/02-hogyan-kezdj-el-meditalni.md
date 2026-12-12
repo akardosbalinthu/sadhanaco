@@ -91,14 +91,14 @@ A meditáció gyökerei vallási hagyományokban vannak, de a figyelemgyakorlás
 - A figyelem elkalandozása és visszahozása mérhető agyi folyamat: egy [2012-es képalkotó vizsgálat](https://doi.org/10.1016/j.neuroimage.2011.07.008) a meditáció közbeni elkalandozás, észrevétel és visszatérés szakaszait egymástól elkülöníthető agyhálózati mintázatként írta le.
 - A [napi rövid meditáció](https://doi.org/10.1016/j.bbr.2018.08.023) 8 hét után javította a figyelmet és a hangulatot a korábban nem meditáló résztvevőknél.
 
-A meditáció nem csodaszer, és nem helyettesíti a kezelést, ha arra szükség van. Ez egy jól alátámasztott, biztonságos eszköz a figyelem és a stressz kezeléséhez.
+A meditáció nem csodaszer, és nem helyettesíti a kezelést, ha arra szükség van. A legtöbb ember számára jól alátámasztott, biztonságos eszköz a figyelem és a stressz kezeléséhez.
 
 ## Milyen meditációval kezdj?
 
 Kezdőknek három forma a legkönnyebb:
 
 1. **Légzésfigyelő meditáció:** amit fent leírtam. A légzés mindig veled van, ezért ez a legjobb kiindulópont. A legrégebbi leírt formája a buddhista gyökerekkel rendelkező [ánápánaszati](/meditaciok/anapanaszati).
-2. **Testpásztázás:** a figyelmet lassan végigvezeted a testeden, a talpadtól a fejed búbjáig. Jó, ha a gondolataid nagyon pörögnek, mert a testérzetek kapaszkodót adnak. Az adatlap: [testpásztázás](/meditaciok/body-scan).
+2. **Testpásztázás:** a figyelmet lassan végigvezeted a testeden, a talpadtól a fejed búbjáig. Jó, ha a gondolataid nagyon pörögnek, mert a testérzetek kapaszkodót adnak. Ha egészségszorongással vagy feldolgozatlan traumával élsz, a testérzetek figyelése felkavaró lehet: ilyenkor kezdj inkább külső horgonnyal (a hangokkal vagy a talpad érzésével). Az adatlap: [testpásztázás](/meditaciok/body-scan).
 3. **Mantrameditáció:** egy szót vagy rövid hangsort ismételsz magadban. Ha a légzésfigyelés túl finom, a mantra erősebb fókuszt ad. Az adatlap: [dzsapa](/meditaciok/japa).
 
 A világ meditációs hagyományait (118 technikát, 13 hagyományból) a [Meditációk Enciklopédiájában](/meditaciok) találod, a mantrákat (77 nyílt mantrát, szöveggel, kiejtéssel és jelentéssel) a [Mantrák Enciklopédiájában](/mantrak). Mindkettő a [Tudástár](/tudastar) része, ahol egy keresővel a 443 adatlap mindegyikét eléred.
@@ -120,11 +120,15 @@ A legtöbben a második-harmadik héten hagyják abba. Nem azért, mert nem műk
 - **Tedd könnyűvé:** a párna vagy a szék legyen kéznél, az időzítő beállítva.
 - **Gyakorolj másokkal.** A közös gyakorlás az egyik legerősebb motiváció. Ezért tartok Budapesten [Meditációs Esteket](/nyilt-estek), és ezért működik online közösségként az [Upāya Társaság](/upaya-tarsasag), hetente élő közös meditációval.
 
-Az elején nehéz lehet leülni és „semmit sem tenni”, miközben annyi mindenre kellene figyelni. Rendszeresen előfordul, hogy már a meditáció első perceiben jön egy ötlet, ami sürgős, fontos, és azonnal végre kell hajtani. Úgy érzed, muszáj megszakítani a gyakorlást... Ilyenkor az ego első hadurával állsz szemben: a gondolatok és a felismerések urával.
+Az elején nehéz lehet leülni és „semmit sem tenni”, miközben annyi mindenre kellene figyelni. Rendszeresen előfordul, hogy már a meditáció első perceiben jön egy ötlet, ami sürgős, fontos, és azonnal végre kell hajtani. Úgy érzed, muszáj megszakítani a gyakorlást... Ez az első nagy próba: a sürgetőnek tűnő gondolat.
 
 Ez a legnehezebb. Ekkor nem venni túl komolyan a gondolataidat és az érzéseidet, és egyszerűen tovább ülni.
 
 Valahol ez a gyakorlás egyik lényege: nem reagálok azonnal minden ingerre, ami ér. Ha az ötlet tényleg fontos, megvár. 15, 30 vagy 60 perc múlva is ott lesz, és akkor lehet vele foglalkozni, sőt kell is. De ha hagyod, hogy kiugrasszon a gyakorlásból, épp az a jelenlét és tudatosság törik ketté, amit gyakorolni szeretnél.
+
+## Mikor állj meg?
+
+A sürgető ötlet megvárhat, az erős szorongás viszont nem kitartásra való. Ha meditáció közben erős félelem, pánik, régi emlékek vagy a testedtől való elszakadás érzése jön, nyisd ki a szemed, érezd a talpadat a földön, nézz körül, és nevezz meg magadban öt tárgyat. Ha nem múlik, hagyd abba, és sétálj egyet. Ez nem kudarc, hanem jó önszabályozás. Ha rendszeresen előfordul, kérj segítséget szakembertől.
 
 ## Gyakori kérdések
 
@@ -146,7 +150,7 @@ Kezdetben a vezetett meditáció könnyebb, mert valaki végigvisz a folyamaton.
 
 ### Szorongás esetén is meditálhatok?
 
-Sokaknak segít, de van, akinél a befelé figyelés eleinte felerősíti a nyugtalanságot. Ilyenkor rövidebb, nyitott szemű gyakorlás vagy a testpásztázás jobb kezdés. Ha a szorongásod erős vagy tartós, fordulj szakemberhez.
+Sokaknak segít, de van, akinél a befelé figyelés eleinte felerősíti a nyugtalanságot. Ilyenkor rövidebb, nyitott szemű gyakorlás jobb kezdés, külső horgonnyal: figyeld a hangokat vagy a talpad érzését. Ha a szorongásod erős vagy tartós, fordulj szakemberhez.
 
 ## Kezdd el ma
 

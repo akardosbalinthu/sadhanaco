@@ -27,6 +27,7 @@ export const klinikai: Breathwork[] = [
       rate: "kb. 6-7/perc",
       pattern: "Teljes orrbelégzés, rögtön utána egy rövid második szippantás a tüdő teljes feltöltésére, majd lassú, hosszú kilégzés szájon át. Akutan 1-3 sóhaj, gyakorlásként 5 perc.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 3, 5], default: 3 },
     },
     summary:
       "Két egymást követő orrbelégzés (egy mély, majd egy rövid ráhúzás) és egy hosszú, lassú kilégzés szájon át. A szervezet saját, spontán sóhajának tudatos változata: az összeesett léghólyagocskákat újra megnyitja, a hosszú kilégzés pedig gyorsan lassítja a szívet. Egy 2023-as randomizált vizsgálatban a napi 5 perc ciklikus sóhajtás javította a hangulatot és csökkentette a légzésszámot.",
@@ -275,6 +276,7 @@ export const klinikai: Breathwork[] = [
       rate: "kb. 3/perc",
       pattern: "4 számolás belégzés orron, 7 számolás tartás, 8 számolás hallható, „suhogó” kilégzés szájon át. Az arány a lényeg; a számolás tempója egyénileg gyorsítható.",
       pacer: true,
+      dose: { unit: "kor", options: [4, 8], default: 4 },
     },
     summary:
       "4 másodperces orrbelégzés, 7 másodperces tartás és 8 másodperces, hallható szájkilégzés, a nyelv hegye végig a felső fogak mögött. Andrew Weil a jógikus visama vritti (egyenlőtlen arányú légzés) alapján tette ismertté elalvás és szorongás esetére; a hosszú kilégzés erős lassító hatású.",
@@ -513,6 +515,7 @@ export const klinikai: Breathwork[] = [
       rate: "kb. 8-10/perc",
       pattern: "2 másodperc nyugodt orrbelégzés, majd 4 vagy több másodperc lassú, egyenletes kilégzés résnyire zárt ajkakon, mintha egy gyertya lángját hajlítanánk meg kioltás nélkül.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 2], default: 1 },
     },
     summary:
       "Orrbelégzés, majd lassú kilégzés résnyire zárt, csücsörített ajkakon. Az ajkak fékező ellenállása enyhe túlnyomást tart fenn a légutakban, így a beszűkült kis légutak nem esnek össze, a tüdő jobban kiürül. A COPD és a légszomj legfontosabb önsegítő technikája, terhelés közben is.",

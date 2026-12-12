@@ -195,6 +195,7 @@ export const hatha: Breathwork[] = [
       pattern:
         "Az ütemező a kezdő 1:1:2 arányt követi. A klasszikus cél az 1:4:2 (pl. 4 mp be, 16 mp tartás, 8 mp ki), haladó szinten külső tartással (1:4:2:1), hónapok alatt fokozatosan felépítve.",
       pacer: true,
+      dose: { unit: "kor", options: [5, 10], default: 5 },
     },
     summary:
       "A váltott orrlyukas légzés klasszikus formája belső légzésvisszatartással (antar kumbhaka), haladó szinten külső visszatartással is, rögzített arányokban. A hatha-jóga szerint ez készíti fel a csatornákat a többi pránájámára; élettanilag lassú, CO2-toleranciát is építő, erősen figyelemigényes gyakorlat.",
@@ -501,6 +502,7 @@ export const hatha: Breathwork[] = [
       rate: "kb. 4-6/perc",
       pattern: "Nyugodt orrbelégzés, majd hosszú, egyenletes kilégzés zárt szájjal, mély „mmm” zümmögéssel. A kilégzés hossza a hang kitartásától függ, jellemzően a belégzés kétszerese vagy több.",
       pacer: true,
+      dose: { unit: "kor", options: [5, 7], default: 5 },
     },
     summary:
       "Zárt szájjal végzett, hosszú kilégzés, amely alatt a gyakorló mély, egyenletes zümmögő hangot ad, gyakran a fülnyílás finom elzárásával. A rezgés és a megnyújtott kilégzés gyorsan nyugtat; a zümmögés az orrmelléküregek nitrogén-monoxid-kibocsátását is jelentősen megnöveli.",
@@ -577,6 +579,7 @@ export const hatha: Breathwork[] = [
       rate: "kb. 6/perc",
       pattern: "Lassú belégzés a csővé hajlított, kissé kinyújtott nyelven át, majd zárt szájjal lassú kilégzés orron. A klasszikus formában a belégzés után rövid belső tartás következik.",
       pacer: true,
+      dose: { unit: "kor", options: [8, 10], default: 8 },
     },
     summary:
       "A nyelv két szélét felhajlítva csövet formálnak, és ezen keresztül lassan szívják be a levegőt, amely a nedves nyelvfelszínen párolgással lehűl; a kilégzés orron át történik. Hűsítő, nyugtató gyakorlat, amelyet a hagyomány meleg időben és felfokozott állapotban ajánl.",
@@ -652,6 +655,7 @@ export const hatha: Breathwork[] = [
       rate: "kb. 6/perc",
       pattern: "Lassú, sziszegő belégzés az összezárt fogak között, szétnyitott ajkakkal, majd zárt szájjal lassú orrkilégzés.",
       pacer: true,
+      dose: { unit: "kor", options: [8, 10], default: 8 },
     },
     summary:
       "A belégzés az enyhén összezárt fogak résein át, „sz” hangzású sziszegéssel történik, a kilégzés orron át. A szítalíhoz hasonlóan hűsít és nyugtat, de olyanok is végezhetik, akik nem tudják csőbe hajlítani a nyelvüket.",
@@ -726,6 +730,7 @@ export const hatha: Breathwork[] = [
       rate: "kb. 6/perc",
       pattern: "Lassú belégzés a csőrszerűen csücsörített ajkakon át, majd zárt szájjal lassú orrkilégzés; a Bihari iskolában az orrhegy nézésével (nászikágra drsti) együtt.",
       pacer: true,
+      dose: { unit: "kor", options: [8, 10], default: 8 },
     },
     summary:
       "A belégzés a varjú csőréhez hasonlóan csücsörített ajkak kis nyílásán át történik, a kilégzés orron át. Lassító, hűsítő és nyugtató hatású; a hagyományos leírásban a tekintet az orrhegyre irányul.",
@@ -801,6 +806,7 @@ export const hatha: Breathwork[] = [
       rate: "kb. 6/perc",
       pattern: "A kezdő forma tartás nélküli. A klasszikus változatban a belégzést belső tartás követi dzsálandhara és mula bandhával, a tartás fokozatosan nyújtva.",
       pacer: true,
+      dose: { unit: "kor", options: [10], default: 10 },
     },
     summary:
       "Minden belégzés a jobb, minden kilégzés a bal orrlyukon történik. A jógikus elmélet a jobb orrlyukat a melegítő, aktiváló pingala csatornához köti; kis vizsgálatok szerint a jobb orrlyukas légzés enyhén növeli a szimpatikus aktivitást és az anyagcserét.",
@@ -877,6 +883,7 @@ export const hatha: Breathwork[] = [
       rate: "kb. 5-6/perc",
       pattern: "A kezdő forma tartás nélküli, megnyújtott kilégzéssel. Haladó szinten rövid belső tartás egészítheti ki.",
       pacer: true,
+      dose: { unit: "kor", options: [10, 15], default: 10 },
     },
     summary:
       "A szúrja bhédana tükörképe: minden belégzés a bal, minden kilégzés a jobb orrlyukon történik. A jógikus elmélet a bal orrlyukat a hűsítő, nyugtató ida csatornához köti; elalvás előtti, lecsendesítő gyakorlatként tanítják.",
@@ -1324,6 +1331,7 @@ export const hatha: Breathwork[] = [
       pattern:
         "Viloma I: a belégzés 3-5 szakaszban, rövid szünetekkel, a kilégzés folyamatos. Viloma II: a belégzés folyamatos, a kilégzés szakaszos. Viloma III: mindkét fázis szakaszos.",
       pacer: true,
+      dose: { unit: "kor", options: [8, 10], default: 8 },
     },
     summary:
       "A be- vagy a kilégzés több rövid szakaszra bomlik, köztük 2-3 másodperces szünetekkel, így a légzőizmok finom, fokozatos irányítása fejlődik. Iyengar a pránájáma előkészítő gyakorlataként tanítja; a lépcsős belégzés élénkít, a lépcsős kilégzés nyugtat.",
@@ -1546,6 +1554,7 @@ export const hatha: Breathwork[] = [
       rate: "kb. 3-4/perc",
       pattern: "Mély, nyugodt orrbelégzés, majd hosszan kitartott Óm hang: az „ó” rész nyitott szájjal, hosszabban, az „mmm” zárt ajkakkal, rövidebben. A hang után néhány pillanat csend, majd a következő belégzés.",
       pacer: true,
+      dose: { unit: "kor", options: [5, 11], default: 5 },
     },
     summary:
       "Mély belégzés után hosszan, egyenletesen kitartott Óm hang a kilégzés teljes hosszában, majd rövid csend. A megnyújtott, zengő kilégzés nyugtat, és a figyelmet a hangra és a rezgésre irányítja; a modern indiai jógaórák pránájáma-sorainak gyakori záró gyakorlata.",

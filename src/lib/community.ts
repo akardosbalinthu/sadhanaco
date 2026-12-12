@@ -81,7 +81,7 @@ export const MEMBERSHIPS = [
     yearlyUsd: 270,
     items: [
       "A Jelenlét modul (1.) azonnal, a további modulok aktivitással nyílnak meg",
-      "Biztonságos lótuszülés mesterkurzus",
+      "Lótuszülés mesterkurzus, a térd és a csípő védelmével",
       "Heti élő közös meditáció, havi kérdezz-felelek, egészséges recepttár",
       "Ászana-videótár: a saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások",
       "Havi közös túra Magyarországon, negyedévente személyes társasági találkozó",
@@ -115,8 +115,8 @@ export const UNLOCK = {
 /** Folyamatosan elérhető tartalmak a közösségben (a három modul mellett). */
 export const LIBRARY = [
   {
-    title: "Biztonságos lótuszülés mesterkurzus",
-    text: "Lépésről lépésre, a térd és a csípő védelmével haladunk a lótuszülés felé. Közben rövid írásos bejelentkezésekkel követjük egymás haladását a közösségben.",
+    title: "Lótuszülés mesterkurzus",
+    text: "Lépésről lépésre, a térd és a csípő védelmével haladunk a lótuszülés felé. Van, akinek a csípője felépítése nem engedi a teljes lótuszt: neki a fél lótusz vagy a kényelmes ülés a biztonságos végpont, és ez ugyanolyan jó meditációs ülés. Térdfájdalomnál azonnal megállunk. Közben rövid írásos bejelentkezésekkel követjük egymás haladását a közösségben.",
   },
   {
     title: "Heti közös meditáció",

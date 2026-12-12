@@ -82,7 +82,15 @@ export type BreathRhythm = {
   pattern: string;
   /** Kínálunk-e ütemezőt. Magas kockázatú technikánál soha. */
   pacer: boolean;
+  /**
+   * Az ütemező adagolása, ha eltér az alapértelmezettől (1, 3, 5, 10 perc, alapból 3).
+   * „kor”: teljes ciklusok száma (a ciklus a `steps` egy teljes lefutása); „perc”: időtartam.
+   * Az ajánlatok nem léphetik túl az adatlap `practice.beginner` értékét (szakmai lektori audit, 2026. december 12.).
+   */
+  dose?: PacerDose;
 };
+
+export type PacerDose = { unit: "kor" | "perc"; options: number[]; default: number };
 
 export type Breathwork = {
   slug: string;

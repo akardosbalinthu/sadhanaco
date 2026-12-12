@@ -73,6 +73,7 @@ export const MEDITATION_BASICS: Basics = {
       text: [
         "Napi 5-10 perc rendszeres gyakorlás többet ér egy alkalmi hosszú ülésnél. Kényelmes, egyenes testtartás elég hozzá: nem kell lótuszülésben ülni.",
         "A meditáció a legtöbb ember számára biztonságos, de nem mindig könnyű. Feldolgozatlan trauma, súlyos depresszió vagy pszichotikus élmény esetén az intenzív vagy hosszú gyakorlás felerősíthet nehéz élményeket; ilyenkor képzett szakemberrel együtt érdemes kezdeni.",
+        "A gyakorlás akkor jó, ha közben elég nyugodt maradsz ahhoz, hogy figyelni tudj. Ha elsodor a feszültség, vagy épp kiürülsz és elszakadsz a testedtől, válts nyitott szemű, mozgásos vagy külső horgonyú gyakorlásra (hangok, a talp érzése), és ha kell, hagyd abba. Ez nem kudarc, hanem jó önszabályozás.",
       ],
     },
   ],

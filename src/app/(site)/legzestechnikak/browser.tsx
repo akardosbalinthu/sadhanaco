@@ -69,6 +69,8 @@ export function BreathworkBrowser({ cards }: { cards: BreathCard[] }) {
         (!f.szint || c.level === f.szint) &&
         (!f.cel || c.goals.includes(f.cel)) &&
         (!f.allapot || c.states.includes(f.allapot)) &&
+        // Állapot szerinti ajánlásnál a felügyeletet igénylő tételek nem jelennek meg (szakmai lektori audit, 2026. december 12.).
+        (!f.allapot || c.cautionLevel !== "magas") &&
         terms.every((t) => c.search.includes(t)),
     );
     // Állapot szerinti ajánlásnál a kíméletesebb, egyszerűbb technikák kerülnek előre.
@@ -120,6 +122,10 @@ export function BreathworkBrowser({ cards }: { cards: BreathCard[] }) {
                   <span>{state.caution}</span>
                 </p>
               )}
+              <p className="mt-4 text-sm text-ink-soft">
+                Ennél az ajánlónál a felügyeletet igénylő technikák nem jelennek meg. A „Fokozott óvatosság” jelölésűek erősebb
+                hatásúak: csak akkor válaszd őket, ha már jól ismered őket, és most nem vagy túlterhelt állapotban.
+              </p>
             </div>
           </div>
         )}
@@ -247,6 +253,9 @@ export function BreathworkBrowser({ cards }: { cards: BreathCard[] }) {
                       <span className="inline-flex items-center gap-1 rounded-full border border-alert/40 px-2.5 py-1 text-alert">
                         <TriangleAlert className="h-3 w-3" aria-hidden /> Felügyeletet igényel
                       </span>
+                    )}
+                    {c.cautionLevel === "fokozott" && (
+                      <span className="rounded-full border border-alert/30 px-2.5 py-1 text-alert">Fokozott óvatosság</span>
                     )}
                     {c.cautionLevel !== "magas" && c.risks.includes("hiperventillacio") && (
                       <span className="rounded-full border border-alert/30 px-2.5 py-1 text-alert">{RISKS.hiperventillacio.label}</span>

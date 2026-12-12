@@ -290,9 +290,9 @@ export const STATES: Record<BreathStateId, { label: string; feeling: string; dir
   elfojtott: {
     label: "Elfojtott feszültség, bent rekedt érzelmek",
     feeling: "Szorítás a mellkasban, összeszorított állkapocs, bent rekedt düh vagy sírás, „be vagyok zárva”.",
-    direction: "Enyhébb formában hangadás, oroszlánlégzés, mély, vibráló kilégzés; erőteljesebb formában aktív, alkalizáló vagy összekapcsolt légzés, kizárólag biztonságos keretben.",
-    why: "A hangos, aktív kilégzés és a test mozgása levezeti a felgyűlt szimpatikus feszültséget; a hiperventillációs technikák erős testi élménnyel (bizsergés, remegés) és érzelmi felszabadulással járhatnak, ezt a résztvevők gyakran megkönnyebbülésként írják le.",
-    caution: "A hiperventillációs és katarzis-alapú légzés kezeletlen trauma, PTSD, pánikbetegség, epilepszia, szívbetegség, magas vérnyomás, pszichiátriai betegség és várandósság esetén nem ajánlott. Kezdd a szelídebb, hangadásos formákkal, és az intenzív módszereket tapasztalt vezetővel végezd, soha ne víz közelében.",
+    direction: "Hangadás, oroszlánlégzés, mély, vibráló, de nem kapkodó kilégzés, egy kis mozgással: a feszültség kifelé, a kilégzéssel távozhat.",
+    why: "A hangos, aktív kilégzés és a test mozgása levezeti a felgyűlt szimpatikus feszültséget, a hosszabb kilégzés közben pedig a test lassan visszatalál a nyugalomhoz. Ha közben az érzelem túl erősre vált, a lassú, csendes kilégzés és a talp érzése segít visszajönni.",
+    caution: "Az intenzív, hiperventillációs vagy katarzis-alapú légzésmunka (például összekapcsolt légzés) nem önálló, otthoni gyakorlásra való, ezért itt nem ajánlom: kezeletlen trauma, PTSD, pánikbetegség, epilepszia, szívbetegség, magas vérnyomás, pszichiátriai betegség és várandósság esetén kifejezetten nem javasolt, és ha valaki kipróbálná, csak tapasztalt vezetővel, soha ne víz közelében.",
   },
   teljesitmeny: {
     label: "Vizsga, előadás, verseny előtt",

@@ -146,9 +146,10 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
   const next = BREATHWORKS[idx + 1];
   const related = (b.related ?? []).map(getBreathwork).filter((r): r is Breathwork => Boolean(r));
   const url = absoluteUrl(`/legzestechnikak/${b.slug}`);
-  const safetyFirst = b.contraindications.level !== "alap";
   const r = b.rhythm;
   const showPacer = r.pacer && r.steps && b.contraindications.level !== "magas";
+  // Ahol ütemező van, a kontraindikációk mindig előtte állnak: a nyilatkozat ezek elolvasását igazoltatja (lektori audit, 2026. december 12.).
+  const safetyFirst = b.contraindications.level !== "alap" || Boolean(showPacer);
 
   return (
     <main className="py-12 sm:py-16">
@@ -275,7 +276,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
         {safetyFirst && <SafetyBlock b={b} />}
 
         {showPacer && r.steps ? (
-          <BreathPacer steps={r.steps} />
+          <BreathPacer steps={r.steps} dose={r.dose} advanced={b.difficulty >= 4} />
         ) : (
           <p className="rounded-lg border border-line p-4 text-sm leading-relaxed text-ink-soft">
             {b.contraindications.level === "magas"

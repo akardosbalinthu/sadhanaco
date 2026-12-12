@@ -60,18 +60,71 @@ export const PACE_OPTIONS: Option[] = [
 export const FREQ_OPTIONS: Option[] = [{ label: "Hetente 1-2 alkalommal" }, { label: "Hetente 3-4 alkalommal" }, { label: "Szinte minden nap" }];
 
 /** Panaszok, amelyekre figyelni kell (a sorrend a kódban bitként tárolódik; a várandósság külön kezelendő). */
-export const FLAG_OPTIONS: { id: AsanaRiskId; label: string }[] = [
+export const FLAG_OPTIONS: { id: PlannerFlagId; label: string }[] = [
   { id: "terd", label: "Térdpanasz" },
-  { id: "derek", label: "Derékfájás, porckorongsérv" },
+  { id: "derek", label: "Derékfájás" },
   { id: "nyak", label: "Nyakpanasz" },
   { id: "vall", label: "Vállpanasz" },
   { id: "csuklo", label: "Csuklópanasz" },
   { id: "vernyomas", label: "Magas vérnyomás, zöldhályog" },
   { id: "egyensuly", label: "Szédülés, egyensúlyzavar" },
   { id: "varandossag", label: "Várandós vagyok" },
+  // Szakmai lektori audit (2026. december 12.): a régi kódok érvényessége miatt az új tételek a lista végére kerülnek.
+  { id: "serv", label: "Friss vagy kisugárzó fájdalmú porckorongsérv" },
+  { id: "sziv", label: "Szív- és érrendszeri betegség" },
+  { id: "csont", label: "Csontritkulás" },
+  { id: "mutet", label: "6 hónapon belüli műtét" },
 ];
 
-export type Answers = { level: number; time: number; goal: number; area: number; moment: number; pace: number; freq: number; flags: AsanaRiskId[] };
+/** A tervező panaszai: az ászanák kockázati jelölői és néhány egészségi állapot, amelyet a jelölők nem fednek le. */
+export type PlannerFlagId = AsanaRiskId | "serv" | "sziv" | "csont" | "mutet";
+
+/** Ezeknél nem készül automatikus terv, mert a biztonságos gyakorlás egyéni (orvosi, oktatói) döntést kíván. */
+export const BLOCKING_FLAGS = ["varandossag", "serv", "mutet"] as const;
+export type BlockingFlag = (typeof BLOCKING_FLAGS)[number];
+
+/** Mit írunk ki, ha nem készül terv. */
+export const BLOCK_TEXT: Record<BlockingFlag, { title: string; paragraphs: string[] }> = {
+  varandossag: {
+    title: "Várandósság alatt egyéni figyelem kell",
+    paragraphs: [
+      "A várandósság hétről hétre változtatja, mi biztonságos: a hason fekvő, a mély csavaró, az erős hasizom-munkát kívánó és a fordított helyzetek egy része kerülendő, és sok minden a terhesség szakaszán múlik. Ezt egy automatikus terv nem tudja felelősen követni, ezért itt nem készítek tervet.",
+      "Keress várandós jógában képzett oktatót, és a kezdés előtt beszéld meg az orvosoddal vagy a szülésznőddel. Az enciklopédia adatlapjain minden helyzetnél külön jelzem, ha várandósság alatt módosítani kell.",
+    ],
+  },
+  serv: {
+    title: "Porckorongsérvnél előbb orvosi kivizsgálás kell",
+    paragraphs: [
+      "Ha a derékfájás a lábba sugárzik, vagy zsibbadással, izomgyengeséggel jár, az idegre nehezedő nyomás jele lehet. Ilyenkor már egy egyszerű előrehajlás is ronthat a helyzeten, ezért automatikus tervet nem készítek.",
+      "Kérd orvos vagy gyógytornász véleményét, és vele egyeztetve kezdj gyakorolni. Ha a vizelet- vagy székletürítés megváltozik, vagy a gáttájék elzsibbad, azonnal fordulj orvoshoz.",
+    ],
+  },
+  mutet: {
+    title: "Friss műtét után előbb az orvosod szava számít",
+    paragraphs: [
+      "A műtét utáni hónapokban a gyógyuló szövetek terhelhetősége egyéni: a műtét helyétől, típusától és a gyógyulás menetétől függ. Ezt egy automatikus terv nem tudja felelősen követni, ezért itt nem készítek tervet.",
+      "Kérdezd meg az orvosodat, mikor és milyen mozgást kezdhetsz, és ha lehet, gyógytornásszal indulj. Az enciklopédia adatlapjain minden helyzetnél megtalálod, mire kell figyelni.",
+    ],
+  },
+};
+
+/** A kiegészítő állapotok tanácsa a terv biztonsági keretében. */
+export const EXTRA_FLAG_TEXT: Record<"sziv" | "csont", { label: string; text: string }> = {
+  sziv: {
+    label: "Szív- és érrendszer",
+    text: "A fordított helyzeteket és a fej szív alá kerülését kihagytam. Ne tartsd vissza a levegőt, ne préselj, és az erőkifejtésnél is lélegezz folyamatosan. A kezdés előtt beszéld meg az orvosoddal.",
+  },
+  csont: {
+    label: "Csontritkulás",
+    text: "A terhelt gerinchajlítást, a mély csavarást és a fordított helyzeteket kihagytam. Előrehajlásnál a csípőből hajolj, egyenes háttal, és kerüld a hirtelen mozdulatokat. A kezdés előtt beszéld meg az orvosoddal.",
+  },
+};
+
+/** A kiegészítő állapotok mely kockázati jelölőket kapcsolják be. */
+const FLAG_RISKS: Partial<Record<PlannerFlagId, AsanaRiskId[]>> = { sziv: ["vernyomas"], csont: ["nyak", "derek"] };
+const RISK_IDS: Record<AsanaRiskId, true> = { terd: true, derek: true, nyak: true, vall: true, csuklo: true, vernyomas: true, varandossag: true, egyensuly: true };
+
+export type Answers = { level: number; time: number; goal: number; area: number; moment: number; pace: number; freq: number; flags: PlannerFlagId[] };
 
 /* ---------------------------------------------------------------- kód */
 
@@ -85,7 +138,7 @@ export function encodeAnswers(a: Answers): string {
 }
 
 export function decodeAnswers(code: string): Answers | null {
-  const m = /^(\d{7})-([0-9a-z]{1,2})$/.exec(code);
+  const m = /^(\d{7})-([0-9a-z]{1,3})$/.exec(code);
   if (!m) return null;
   const d = m[1].split("").map(Number);
   if (d.some((v, i) => v >= LIMITS[i])) return null;
@@ -115,6 +168,8 @@ export type Session = { id: "A" | "B" | "C"; title: string; minutes: number; pha
 export type Plan = {
   answers: Answers;
   blocked: boolean;
+  /** Melyik állapot miatt nem készült terv. */
+  blockedBy?: BlockingFlag;
   sessions: Session[];
   /** Heti beosztás, a hét napjaira (null: pihenőnap). */
   week: ("A" | "B" | "C" | null)[];
@@ -197,7 +252,12 @@ function savasanaSeconds(min: number): number {
 /** A testhelyzet használható-e, és ha igen, milyen módosítási tanáccsal. */
 function screen(a: PlanAsana, ans: Answers, maxDiff: number): { ok: boolean; notes: AsanaRiskId[] } {
   if (a.caution === "magas" || a.difficulty > maxDiff) return { ok: false, notes: [] };
-  const hit = a.risks.filter((r) => ans.flags.includes(r));
+  const active = new Set<AsanaRiskId>(ans.flags.flatMap((f) => [...(FLAG_RISKS[f] ?? []), ...(f in RISK_IDS ? [f as AsanaRiskId] : [])]));
+  // Szív- és érrendszeri betegségnél és csontritkulásnál a fordított helyzetek kimaradnak;
+  // csontritkulásnál a mélyebb csavarás és előrehajlás is.
+  if ((ans.flags.includes("sziv") || ans.flags.includes("csont")) && a.category === "forditott") return { ok: false, notes: [] };
+  if (ans.flags.includes("csont") && (a.category === "csavaras" || a.category === "eloredoles") && a.difficulty >= 2) return { ok: false, notes: [] };
+  const hit = a.risks.filter((r) => active.has(r));
   if (hit.length === 0) return { ok: true, notes: [] };
   // Vérnyomásnál a fej szív alá kerülését teljesen kerüljük; máshol a fokozott és a haladó helyzet marad ki.
   if (hit.includes("vernyomas") || a.caution === "fokozott" || a.difficulty >= 3) return { ok: false, notes: [] };
@@ -394,8 +454,9 @@ function buildRecovery(ctx: Ctx): Session {
 
 export function buildPlan(all: PlanAsana[], ans: Answers): Plan {
   const minutes = TIME_OPTIONS[ans.time];
-  if (ans.flags.includes("varandossag")) {
-    return { answers: ans, blocked: true, sessions: [], week: [], summary: [] };
+  const blockedBy = BLOCKING_FLAGS.find((f) => ans.flags.includes(f));
+  if (blockedBy) {
+    return { answers: ans, blocked: true, blockedBy, sessions: [], week: [], summary: [] };
   }
   const maxDiff = MAX_DIFFICULTY[ans.level];
   const pool = new Map<string, { a: PlanAsana; notes: AsanaRiskId[] }>();

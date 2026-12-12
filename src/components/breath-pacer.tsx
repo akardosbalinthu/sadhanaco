@@ -2,29 +2,34 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Moon, Pause, Play, Square } from "lucide-react";
-import type { RhythmStep } from "@/types/breathwork";
+import type { PacerDose, RhythmStep } from "@/types/breathwork";
 
 const PHASE_LABEL = { be: "Belégzés", bent: "Tartás", ki: "Kilégzés", kint: "Tartás" } as const;
 /** A kör mérete fázisonként: belégzésre kitágul, kilégzésre összehúzódik, tartásnál marad. */
 const SCALE = { be: 1, bent: 1, ki: 0.42, kint: 0.42 } as const;
-const MINUTES = [1, 3, 5, 10] as const;
+/** Alapértelmezett adagolás, ha az adatlap nem ad meg sajátot. */
+const DEFAULT_DOSE: PacerDose = { unit: "perc", options: [1, 3, 5, 10], default: 3 };
 /** Hangjelzés fázisonként: belégzésnél magasabb, kilégzésnél mélyebb, tartásnál halk, rövid hang. */
 const TONE = { be: { f: 432, d: 0.9 }, ki: { f: 324, d: 0.9 }, bent: { f: 384, d: 0.35 }, kint: { f: 384, d: 0.35 } } as const;
 const VIBRATE = { be: [60], ki: [30, 80, 30], bent: [15], kint: [15] } as const;
 
 type WakeLock = { release: () => Promise<void> };
 
-type Run = { index: number; stepEnd: number; sessionEnd: number };
+type Run = { index: number; stepEnd: number; sessionEnd: number; cycle: number };
 
 /**
- * Animált légzésütemező. Csak a biztonsági nyilatkozat elfogadása után indítható, a választott idő leteltével magától leáll.
+ * Animált légzésütemező. Csak a biztonsági nyilatkozat elfogadása után indítható, a választott idő vagy körszám végén magától leáll.
+ * Az adagolás technikánként jön az adatlapról (`rhythm.dose`), hogy az ütemező ne lépje túl a kezdő ajánlást
+ * (szakmai lektori audit, 2026. december 12.).
  * Csökkentett mozgás beállításnál a kör nem mozog, csak a felirat és a visszaszámlálás vált.
  * Nem kötelező kiegészítők (alapból kikapcsolva): halk hangjelzés és rezgés fázisváltáskor (csukott szemmel is követhető),
  * esti mód (sötét, teljes képernyős nézet). Futás közben a képernyő nem alszik el, ha a böngésző támogatja.
  */
-export function BreathPacer({ steps }: { steps: RhythmStep[] }) {
+export function BreathPacer({ steps, dose = DEFAULT_DOSE, advanced = false }: { steps: RhythmStep[]; dose?: PacerDose; advanced?: boolean }) {
   const [accepted, setAccepted] = useState(false);
-  const [minutes, setMinutes] = useState<(typeof MINUTES)[number]>(3);
+  const [amount, setAmount] = useState<number>(dose.default);
+  const cycleSeconds = steps.reduce((sum, s) => sum + s.seconds, 0);
+  const byCycles = dose.unit === "kor";
   const [run, setRun] = useState<Run | null>(null);
   const [paused, setPaused] = useState(false);
   const [now, setNow] = useState(0);
@@ -80,7 +85,9 @@ export function BreathPacer({ steps }: { steps: RhythmStep[] }) {
     setDone(false);
     setPaused(false);
     setNow(t);
-    setRun({ index: 0, stepEnd: t + steps[0].seconds * 1000, sessionEnd: t + minutes * 60_000 });
+    // Körszámnál a munkamenet pontosan a megadott számú teljes ciklus (a kerekítés miatt egy hajszállal rövidebb).
+    const sessionMs = byCycles ? (amount * cycleSeconds - 0.05) * 1000 : amount * 60_000;
+    setRun({ index: 0, stepEnd: t + steps[0].seconds * 1000, sessionEnd: t + sessionMs, cycle: 1 });
   };
 
   const stop = useCallback((finished: boolean) => {
@@ -159,7 +166,7 @@ export function BreathPacer({ steps }: { steps: RhythmStep[] }) {
         stop(true);
         return;
       }
-      setRun({ ...run, index: nextIndex, stepEnd: run.stepEnd + steps[nextIndex].seconds * 1000 });
+      setRun({ ...run, index: nextIndex, stepEnd: run.stepEnd + steps[nextIndex].seconds * 1000, cycle: nextIndex === 0 ? run.cycle + 1 : run.cycle });
     }, 100);
     return () => window.clearInterval(id);
   }, [run, paused, steps, stop]);
@@ -177,7 +184,8 @@ export function BreathPacer({ steps }: { steps: RhythmStep[] }) {
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
         A kör ennek a technikának a kezdő szintű ritmusát követi: belégzésre kitágul, kilégzésre összehúzódik, tartásnál megáll.
-        A választott idő végén magától leáll. Ha csukott szemmel gyakorolnál, kérhetsz halk hangjelzést vagy rezgést a fázisok
+        {byCycles ? " A választott számú kör után" : " A választott idő végén"} magától leáll; hosszabbra nem állítható, mint az
+        adatlap kezdő ajánlása. Ha csukott szemmel gyakorolnál, kérhetsz halk hangjelzést vagy rezgést a fázisok
         váltásakor.
       </p>
 
@@ -206,6 +214,7 @@ export function BreathPacer({ steps }: { steps: RhythmStep[] }) {
           {step && (
             <p className="text-sm text-ink-soft">
               {step.label ? <span className="text-forest">{step.label} · </span> : null}
+              {byCycles ? `Kör: ${run?.cycle ?? 1}/${amount} · ` : ""}
               Hátralévő idő: {Math.floor(sessionLeft / 60)}:{String(Math.floor(sessionLeft % 60)).padStart(2, "0")}
               {paused ? " · szünetel" : ""}
             </p>
@@ -217,17 +226,17 @@ export function BreathPacer({ steps }: { steps: RhythmStep[] }) {
           {!run && (
             <>
               <fieldset className="text-sm text-ink-soft">
-                <legend className="mb-1.5">Időtartam</legend>
+                <legend className="mb-1.5">{byCycles ? "Körök száma" : "Időtartam"}</legend>
                 <div className="flex flex-wrap gap-2">
-                  {MINUTES.map((m) => (
+                  {dose.options.map((m) => (
                     <label
                       key={m}
                       className={`inline-flex min-h-10 cursor-pointer items-center rounded-full border px-3.5 transition-colors duration-300 ${
-                        minutes === m ? "border-forest bg-forest text-paper" : "border-line hover:border-gold"
+                        amount === m ? "border-forest bg-forest text-paper" : "border-line hover:border-gold"
                       }`}
                     >
-                      <input type="radio" name="perc" value={m} checked={minutes === m} onChange={() => setMinutes(m)} className="sr-only" />
-                      {m} perc
+                      <input type="radio" name="adag" value={m} checked={amount === m} onChange={() => setAmount(m)} className="sr-only" />
+                      {m} {byCycles ? "kör" : "perc"}
                     </label>
                   ))}
                 </div>
@@ -255,8 +264,11 @@ export function BreathPacer({ steps }: { steps: RhythmStep[] }) {
                 <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-forest" />
                 <span>
                   Elolvastam az adatlap kontraindikációit, egyik kizáró ok sem vonatkozik rám, és nem vízben, nem járművezetés
-                  közben gyakorlok. Ha szédülést, zsibbadást, légszomjat, mellkasi panaszt vagy rossz közérzetet érzek,
-                  azonnal abbahagyom, és visszatérek a természetes légzéshez.
+                  közben, hanem ülve vagy fekve gyakorlok. Ha szédülést, zsibbadást, légszomjat, mellkasi panaszt vagy rossz
+                  közérzetet érzek, azonnal abbahagyom, és visszatérek a természetes légzéshez.
+                  {advanced
+                    ? " Tudom, hogy ez haladó technika: csak akkor gyakorlom egyedül, ha az alaplégzések már biztosan mennek, és a tartás közben sem kapkodok levegő után."
+                    : ""}
                 </span>
               </label>
             </>

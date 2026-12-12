@@ -26,7 +26,10 @@ MEDITATIONS.forEach((m, i) => {
   if (m.indications.length < 3) errors.push(`${m.slug}: kevés javallat`);
   if (m.contraindications.items.length < 3) errors.push(`${m.slug}: kevés kontraindikáció`);
   if (m.science.mechanisms.length < 2) errors.push(`${m.slug}: kevés mechanizmus`);
-  if (m.states.length === 0 || m.goals.length === 0) errors.push(`${m.slug}: hiányzó cél vagy állapot`);
+  // Felügyeletet igénylő technikánál az állapotlista szándékosan üres lehet:
+  // az állapot szerinti ajánló ezeket nem kínálja fel (szakmai lektori audit, 2026. december 12.).
+  if (m.goals.length === 0) errors.push(`${m.slug}: hiányzó cél`);
+  if (m.states.length === 0 && m.contraindications.level !== "magas") errors.push(`${m.slug}: hiányzó állapot`);
   walk(m, "", m.slug);
 });
 for (const m of MEDITATIONS) for (const r of m.related ?? []) if (!slugs.has(r)) errors.push(`${m.slug}: ismeretlen rokon slug: ${r}`);

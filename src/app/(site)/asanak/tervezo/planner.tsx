@@ -11,10 +11,9 @@ import { keepFields } from "@/lib/keep-fields";
 import { INTRO } from "@/lib/intro";
 import { INTRO_SUBSCRIBED_KEY } from "@/components/intro-signup";
 import {
-  AREA_OPTIONS, FLAG_OPTIONS, FREQ_OPTIONS, GOAL_OPTIONS, LEVEL_OPTIONS, MOMENT_OPTIONS, PACE_OPTIONS, TIME_OPTIONS,
+  AREA_OPTIONS, BLOCK_TEXT, FLAG_OPTIONS, FREQ_OPTIONS, GOAL_OPTIONS, LEVEL_OPTIONS, MOMENT_OPTIONS, PACE_OPTIONS, TIME_OPTIONS, type PlannerFlagId,
   buildPlan, encodeAnswers, type Answers, type PlanAsana,
 } from "@/lib/asana-planner";
-import type { AsanaRiskId } from "@/types/asana";
 import { sendPlan, type PlanSendState } from "./actions";
 
 type SingleKey = Exclude<keyof Answers, "flags">;
@@ -37,7 +36,7 @@ const optionClass =
 export function Planner({ asanas, initial = {} }: { asanas: PlanAsana[]; initial?: Partial<Pick<Answers, SingleKey>> }) {
   const [step, setStep] = useState(0);
   const [partial, setPartial] = useState<Partial<Answers>>(initial);
-  const [flags, setFlags] = useState<AsanaRiskId[]>([]);
+  const [flags, setFlags] = useState<PlannerFlagId[]>([]);
   const [done, setDone] = useState(false);
 
   const answers = useMemo(() => (done ? ({ ...(partial as Omit<Answers, "flags">), flags } as Answers) : null), [done, partial, flags]);
@@ -54,7 +53,7 @@ export function Planner({ asanas, initial = {} }: { asanas: PlanAsana[]; initial
     setPartial((p) => ({ ...p, [key]: v }));
     setStep((s) => s + 1);
   };
-  const toggleFlag = (id: AsanaRiskId) => setFlags((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
+  const toggleFlag = (id: PlannerFlagId) => setFlags((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
   const restart = () => {
     setDone(false);
     setStep(0);
@@ -66,16 +65,12 @@ export function Planner({ asanas, initial = {} }: { asanas: PlanAsana[]; initial
     if (plan.blocked) {
       return (
         <section id="tervezo" className="mx-auto max-w-3xl scroll-mt-28 space-y-5 rounded-lg border border-line bg-paper p-6 sm:p-8">
-          <h2 className="font-serif text-2xl text-forest">Várandósság alatt egyéni figyelem kell</h2>
-          <p className="leading-relaxed text-ink-soft">
-            A várandósság hetről hétre változtatja, mi biztonságos: a hason fekvő, a mély csavaró, az erős hasizom-munkát
-            kívánó és a fordított helyzetek egy része kerülendő, és sok minden a terhesség szakaszán múlik. Ezt egy automatikus
-            terv nem tudja felelősen követni, ezért itt nem készítek tervet.
-          </p>
-          <p className="leading-relaxed text-ink-soft">
-            Keress várandós jógában képzett oktatót, és a kezdés előtt beszéld meg az orvosoddal vagy a szülésznőddel. Az
-            enciklopédia adatlapjain minden helyzetnél külön jelzem, ha várandósság alatt módosítani kell.
-          </p>
+          <h2 className="font-serif text-2xl text-forest">{BLOCK_TEXT[plan.blockedBy ?? "varandossag"].title}</h2>
+          {BLOCK_TEXT[plan.blockedBy ?? "varandossag"].paragraphs.map((t) => (
+            <p key={t} className="leading-relaxed text-ink-soft">
+              {t}
+            </p>
+          ))}
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={restart} className={buttonSecondary}>
               Újrakezdem

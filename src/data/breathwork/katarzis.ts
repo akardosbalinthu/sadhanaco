@@ -14,7 +14,7 @@ export const katarzis: Breathwork[] = [
     effects: ["hiperventillacios", "szimpatikus"],
     difficulty: 4,
     goals: ["energia", "feszultseg"],
-    states: ["elfojtott"],
+    states: [],
     rhythm: {
       ratio: "változó",
       route: "orr-szaj",
@@ -94,7 +94,7 @@ export const katarzis: Breathwork[] = [
     effects: ["hiperventillacios", "szimpatikus"],
     difficulty: 4,
     goals: ["energia", "feszultseg", "stressz"],
-    states: ["elfojtott"],
+    states: [],
     rhythm: {
       ratio: "változó",
       route: "orr-szaj",

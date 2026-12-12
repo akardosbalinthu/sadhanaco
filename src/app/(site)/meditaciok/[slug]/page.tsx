@@ -50,9 +50,15 @@ function Paragraphs({ text }: { text: string }) {
   );
 }
 
+/** Intenzív vagy magas kockázatú technikánál a trauma-figyelmeztetés akkor is megjelenik, ha az adatlap tételei nem említik. */
+const TRAUMA_ITEM =
+  "Feldolgozatlan trauma, poszttraumás stressz zavar (PTSD) vagy disszociációra való hajlam esetén az intenzív gyakorlás nehéz élményeket hozhat felszínre: csak traumatudatos szakemberrel egyeztetve, képzett vezetővel kezdj bele.";
+
 function SafetyBlock({ m }: { m: Meditation }) {
   const c = m.contraindications;
   const strong = c.level !== "alap";
+  const needsTrauma = (m.intense || c.level === "magas") && !c.items.some((i) => /trauma|PTSD/i.test(i));
+  const items = needsTrauma ? [...c.items, TRAUMA_ITEM] : c.items;
   return (
     <section
       aria-labelledby="biztonsag"
@@ -75,7 +81,7 @@ function SafetyBlock({ m }: { m: Meditation }) {
         </div>
       </div>
       <ul className="mt-5 space-y-2.5 pl-1 leading-relaxed text-ink">
-        {c.items.map((item) => (
+        {items.map((item) => (
           <li key={item} className="flex gap-3">
             <span className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${strong ? "bg-alert" : "bg-gold"}`} aria-hidden />
             <span>{item}</span>
@@ -85,6 +91,16 @@ function SafetyBlock({ m }: { m: Meditation }) {
       <div className="mt-5 border-t border-line pt-4 leading-relaxed text-ink-soft">
         <p className="text-sm font-medium text-forest">A biztonságos gyakorlás feltételei</p>
         <p className="mt-1">{c.safety}</p>
+      </div>
+      {/* Tolerancia-ablak: minden meditációs adatlapon (szakmai lektori audit, 2026. december 12.). */}
+      <div className="mt-4 border-t border-line pt-4 leading-relaxed text-ink-soft">
+        <p className="text-sm font-medium text-forest">Ha túl sok lesz</p>
+        <p className="mt-1">
+          A gyakorlás akkor jó, ha közben elég nyugodt maradsz ahhoz, hogy figyelni tudj. Ha erős félelem, pánik, régi
+          emlékek vagy a testedtől való elszakadás érzése jön, nyisd ki a szemed, érezd a talpadat és az ülésedet, nézz körül,
+          és nevezz meg magadban néhány tárgyat. Ha nem csillapodik, hagyd abba a mai gyakorlást, és mozogj egy kicsit. Ha ez
+          rendszeresen előfordul, kérj segítséget szakembertől.
+        </p>
       </div>
     </section>
   );

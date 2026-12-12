@@ -61,15 +61,19 @@ export function EncyclopediaBrowser({ cards }: { cards: MeditationCard[] }) {
 
   const results = useMemo(() => {
     const terms = normalize(f.q).split(" ").filter(Boolean);
-    return cards.filter(
+    const list = cards.filter(
       (c) =>
         (!f.hagyomany || c.tradition === f.hagyomany) &&
         (!f.kategoria || c.categories.includes(f.kategoria)) &&
         (!f.szint || c.level === f.szint) &&
         (!f.cel || c.goals.includes(f.cel)) &&
         (!f.allapot || c.states.includes(f.allapot)) &&
+        // Állapot szerinti ajánlásnál a felügyeletet igénylő tételek nem jelennek meg (szakmai lektori audit, 2026. december 12.).
+        (!f.allapot || c.cautionLevel !== "magas") &&
         terms.every((t) => c.search.includes(t)),
     );
+    // Állapot szerinti ajánlásnál a kíméletesebb, egyszerűbb technikák kerülnek előre.
+    return f.allapot ? [...list].sort((a, b) => a.difficulty - b.difficulty || a.number - b.number) : list;
   }, [cards, f]);
 
   const active = KEYS.some((k) => f[k]);
@@ -116,6 +120,10 @@ export function EncyclopediaBrowser({ cards }: { cards: MeditationCard[] }) {
                   <span>{state.caution}</span>
                 </p>
               )}
+              <p className="mt-4 text-sm text-ink-soft">
+                Ennél az ajánlónál a felügyeletet igénylő technikák nem jelennek meg. A „Fokozott óvatosság” jelölésűek erősebb
+                hatásúak: csak akkor válaszd őket, ha már jól ismered őket, és most nem vagy túlterhelt állapotban.
+              </p>
             </div>
           </div>
         )}
@@ -241,6 +249,9 @@ export function EncyclopediaBrowser({ cards }: { cards: MeditationCard[] }) {
                       <span className="inline-flex items-center gap-1 rounded-full border border-alert/40 px-2.5 py-1 text-alert">
                         <TriangleAlert className="h-3 w-3" aria-hidden /> Felügyeletet igényel
                       </span>
+                    )}
+                    {c.cautionLevel === "fokozott" && (
+                      <span className="rounded-full border border-alert/30 px-2.5 py-1 text-alert">Fokozott óvatosság</span>
                     )}
                   </div>
                 </article>

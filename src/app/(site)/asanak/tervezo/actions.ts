@@ -15,7 +15,7 @@ export type PlanSendState =
   | { status: "done"; email: string; intro: "none" | "pending" | "already" | "failed" };
 
 const schema = z.object({
-  code: z.string().regex(/^\d{7}-[0-9a-z]{1,2}$/),
+  code: z.string().regex(/^\d{7}-[0-9a-z]{1,3}$/),
   firstName: z.string().trim().min(1).max(60),
   email: z.string().trim().toLowerCase().email().max(200),
   privacy: z.literal("on"),

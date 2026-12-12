@@ -3,6 +3,8 @@
 Készült: 2026. december 12. · Vizsgált állapot: `claude/vibrant-franklin-yxh4jo` ág, `3ea078c` commit, valamint az éles adatbázis `blog_posts` táblája (csak olvasó lekérdezéssel)
 Módszer: csak olvasás. Forrásfájl nem változott, ez a riport az egyetlen új fájl.
 
+> **Állapot (2026. december 12., javítás után):** a 🔴 és 🟠 tételek javítva: 3.1 (adagolt ütemező, `dose`), 3.2 (az állapot szerinti ajánló nem ajánl felügyeletet igénylő technikát), 3.3 (biztonsági blokk az ütemező előtt), 3.4 (haladó nyilatkozat a 4–5. nehézségnél), 3.5 (blogcikk, élesen alkalmazott migráció), 3.6 (tréningszöveg), 3.7 (lótuszülés mesterkurzus), 3.8 (tervező: sérv, szívbetegség, csontritkulás, friss műtét), 3.9 (tolerancia-ablak), valamint a mátrix narancs tételei (oroszlánlégzés és IMT körszám, egyperces légzés nyilatkozata, trauma-tétel az intenzív meditációknál). A 🟡 tételek (3.10–3.17) nyitottak. Az alábbi szöveg a javítás előtti állapotot írja le.
+
 **A lektori bizottság nézőpontjai:** E-RYT 500 jógamester, funkcionális jógaanatómus, légzés- és meditációs mester, életmódorvos, idegtudós.
 
 **Vezérelv:** egy kezdő, egyedül, otthon, oktató nélkül biztonságosan gyakorolhasson-e abból, amit az oldalon olvas és használ?
