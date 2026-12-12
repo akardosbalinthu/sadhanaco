@@ -22,6 +22,7 @@ import {
   TRAINING_SCHEDULE,
   trainingPath,
 } from "@/lib/trainings";
+import { venueAddress, venueOf } from "@/lib/venues";
 
 export const dynamic = "force-dynamic"; // a betelt állapot mindig friss legyen
 
@@ -101,7 +102,8 @@ export default async function TrainingPage({
           </dt>
           <dd>
             <span aria-hidden className="block text-xs uppercase tracking-[0.14em] text-ink-soft">Helyszín</span>
-            <span className="block text-forest">{t.location ?? "Budapest"}</span>
+            <span className="block text-forest">{t.is_online ? "Online" : (venueOf(t.location)?.name ?? t.location ?? "Budapest")}</span>
+            {!t.is_online && venueAddress(t.location) && <span className="block text-sm text-ink-soft">{venueAddress(t.location)}</span>}
           </dd>
         </div>
         <div className="flex gap-3">
@@ -124,7 +126,7 @@ export default async function TrainingPage({
       {/* Fő felhívás már az első képernyőn (audit, 2026. december 12.): gomb a jelentkezéshez, a naptár csak csendes link. */}
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
         {canRegister && (
-          <a href="#jelentkezes" className={`${buttonPrimary} w-full min-[440px]:w-auto`} data-umami-event="trening-fent-jelentkezes">
+          <a href="#jelentkezes" className={`${buttonPrimary} w-full min-[440px]:w-auto`} data-track="trening-fent-jelentkezes">
             {trainingCtaLabel(t.starts_at)}
           </a>
         )}
@@ -216,7 +218,7 @@ export default async function TrainingPage({
 
       {canRegister && (
         <p className="mt-10">
-          <a href="#jelentkezes" className={`${buttonPrimary} w-full min-[440px]:w-auto`} data-umami-event="trening-kozep-jelentkezes">
+          <a href="#jelentkezes" className={`${buttonPrimary} w-full min-[440px]:w-auto`} data-track="trening-kozep-jelentkezes">
             {trainingCtaLabel(t.starts_at)}
           </a>
         </p>
@@ -252,8 +254,8 @@ export default async function TrainingPage({
             valaki másnak; ha a tréninget én mondom le, a teljes díjat visszakapod.
           </li>
           <li>
-            Ha a nap végén úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül
-            visszautalom a teljes részvételi díjat.
+            Ha úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszaadom a teljes
+            részvételi díjat.
           </li>
           <li>
             A tréning gyorsan ad eszközöket, amelyekkel megalapozod a későbbi gyakorlásodat. Ha tovább mennél, az{" "}
@@ -295,8 +297,8 @@ export default async function TrainingPage({
               )}
               <p className="mb-6 text-sm leading-relaxed text-ink-soft">
                 A részvételi díj <span className="text-forest">{formatHuf(price)}/fő</span>, amelyet a jelentkezéskor bankkártyával
-                fizetsz (Stripe). Ha valakivel együtt jönnél, ő is töltse ki az űrlapot. Ha a nap végén úgy érzed, nem érte meg,
-                visszakapod a teljes díjat.
+                fizetsz (Stripe). Ha valakivel együtt jönnél, ő is töltse ki az űrlapot. Ha úgy érzed, nem érte meg, szólj a tréning végén,
+                és visszakapod a teljes díjat.
               </p>
               <OpenEveningForm eventId={t.id} price={price} training />
             </>

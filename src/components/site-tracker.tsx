@@ -24,7 +24,7 @@ function reportVital(m: { id: string; name: string; value: number; rating?: stri
 
 /**
  * Sütimentes oldalmérés (2026. december 11.): oldalmegtekintés, az oldalon látható állapotban töltött idő,
- * a görgetés mélysége, kimenő linkek, letöltések, a megjelölt gombok (data-umami-event), az oldalbetöltés
+ * a görgetés mélysége, kimenő linkek, letöltések, a megjelölt gombok (data-track), az oldalbetöltés
  * mutatói (Core Web Vitals). Az admin felületen nem fut.
  */
 export function SiteTracker() {
@@ -109,9 +109,9 @@ export function SiteTracker() {
   useEffect(() => {
     if (measuringDisabled()) return;
     const onClick = (e: MouseEvent) => {
-      const el = (e.target as HTMLElement | null)?.closest?.("a, button, [data-umami-event]") as HTMLElement | null;
+      const el = (e.target as HTMLElement | null)?.closest?.("a, button, [data-track]") as HTMLElement | null;
       if (!el) return;
-      const named = el.getAttribute("data-umami-event");
+      const named = el.getAttribute("data-track");
       if (named) sendEvent(named.toLowerCase().replace(/[^a-z0-9:_-]+/g, "-").slice(0, 60));
       if (el.tagName !== "A") return;
       const href = (el as HTMLAnchorElement).href;

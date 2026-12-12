@@ -112,7 +112,7 @@ export default function RootLayout({
         {children}
         {/* Süti nélküli, összesített látogatottságmérés (Vercel Web Analytics). */}
         <Analytics />
-        {/* Umami (sütimentes) + hozzájárulás után GTM és Clarity. */}
+        {/* Saját, sütimentes mérés + hozzájárulás után GTM, Clarity és Meta Pixel. */}
         <SiteAnalytics />
       </body>
     </html>

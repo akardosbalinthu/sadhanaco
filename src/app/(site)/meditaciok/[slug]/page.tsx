@@ -32,6 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       nameParts(m.name).paren ? "" : `${m.name} (${m.international.split(" · ")[0]})`,
       m.name,
       nameParts(m.name).base,
+      // Hosszú, felsoroló név rövidítése a keresőtalálathoz: „X, Y és Z alapú …” → „X alapú …” (audit, 3. kör).
+      m.name.replace(/,\s[^,]*?\s(?=alapú\s)/, " "),
     ]),
     description: m.summary.length > 155 ? `${m.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : m.summary,
     path: `/meditaciok/${m.slug}`,

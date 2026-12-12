@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 /**
  * Biztonsági fejlécek minden válaszra (2026. december 12., audit). A keretezés csak saját oldalon belül engedett
  * (az admin levélelőnézete srcdoc-os iframe), így más oldal nem ágyazhatja be a jelentkezési és a fizetési felületet.
- * A HSTS-t a Vercel adja. Teljes script-CSP a mérőkódok (Umami, GTM, Clarity) miatt külön lépésben jöhet.
+ * A HSTS-t a Vercel adja. Teljes script-CSP a mérőkódok (GTM, Clarity, Meta Pixel) miatt külön lépésben jöhet.
  */
 const SECURITY_HEADERS = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },

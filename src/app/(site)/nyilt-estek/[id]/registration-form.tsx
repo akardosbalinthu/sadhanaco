@@ -69,7 +69,7 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
 
       {!training && (
       <fieldset>
-        <legend className={label}>Hány főre szeretnél regisztrálni?</legend>
+        <legend className={label}>Hány főre jelentkezel?</legend>
         <div className="flex gap-6">
           {OPEN_EVENING_HEADCOUNTS.map((o) => (
             <label key={o} className="flex items-center gap-2 text-ink-soft">
@@ -133,6 +133,17 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
         </label>
       )}
 
+      {/* Az egészségi adat kezeléséhez külön, kifejezett hozzájárulás kell (GDPR 9. cikk (2) a)); csak akkor, ha leírja (audit, 3. kör). */}
+      {healthStatus === "van" && (
+        <label className="flex items-start gap-3 text-sm text-ink-soft">
+          <input type="checkbox" name="healthConsent" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+          <span>
+            Kifejezetten hozzájárulok, hogy az egészségi állapotomra vonatkozó válaszomat a gyakorlás biztonságos vezetése
+            érdekében kezeld.
+          </span>
+        </label>
+      )}
+
       <label className="flex items-start gap-3 text-sm text-ink-soft">
         <input type="checkbox" name="privacy" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
         <span>
@@ -140,8 +151,7 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
           <a href={training ? "/adatkezeles#kepzes" : "/adatkezeles#nyilt-est"} target="_blank" className="text-forest underline decoration-gold/60 underline-offset-4">
             adatkezelési tájékoztatót<span className="sr-only"> (új lapon nyílik)</span>
           </a>
-          , és kifejezetten hozzájárulok, hogy az egészségi állapotomra vonatkozó válaszomat a gyakorlás biztonságos
-          vezetése érdekében kezeld.
+          .
         </span>
       </label>
 

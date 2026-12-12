@@ -34,7 +34,7 @@ const PAGES: {
   { path: "/mantrak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/mantrak/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/aszf", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-12" },
-  { path: "/adatkezeles", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-07" },
+  { path: "/adatkezeles", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-12" },
   { path: "/impresszum", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-11-25" },
 ];
 
@@ -66,6 +66,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const { data } = await createPublicClient().from("blog_posts").select("slug, updated_at").order("published_at", { ascending: false });
     posts = (data ?? []).map((p) => ({ url: `${base}/blog/${p.slug}`, lastModified: p.updated_at, changeFrequency: "monthly" as const, priority: 0.6 }));
+    // A bloglista dátuma a legutóbb módosított bejegyzésé (audit, 3. kör), ha az későbbi a rögzítettnél.
+    const latest = (data ?? []).map((p) => p.updated_at).sort().at(-1);
+    const blogRow = pages.find((r) => r.url === `${base}/blog`);
+    if (blogRow && latest && new Date(latest) > new Date(blogRow.lastModified as string)) blogRow.lastModified = latest;
   } catch {
     posts = [];
   }

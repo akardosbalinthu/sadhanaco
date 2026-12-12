@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Gift } from "lucide-react";
 import { CompassDivider, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
 import { DawnLandscape, Sprout, WindingPath } from "@/components/illustrations";
-import { approxHuf, COMMUNITY, LIBRARY, MEMBERSHIPS, STAGES } from "@/lib/community";
+import { approxHuf, COMMUNITY, formatUsd, LIBRARY, MEMBERSHIPS, STAGES } from "@/lib/community";
 import { SkoolCta } from "@/components/skool-cta";
 import { formatHuf } from "@/lib/site";
 import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
@@ -48,10 +48,7 @@ const FAQ = [
   },
 ];
 
-/** Dolláros ár ezres tagolással: $27, $2 970. */
-function usd(n: number): string {
-  return "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-}
+const usd = formatUsd;
 
 
 export default function UpayaTarsasagPage() {
@@ -68,7 +65,7 @@ export default function UpayaTarsasagPage() {
 
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
         <SkoolCta label="Csatlakozom a Skoolon" note={false} event="skool-csatlakozas-tarsasag-nyito" />
-        <a href="#tagsag" className="text-sm text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
+        <a href="#tagsag" className="inline-flex min-h-11 items-center text-sm text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
           Tagsági szintek és árak
         </a>
       </div>
@@ -132,7 +129,7 @@ export default function UpayaTarsasagPage() {
             <GildedCard key={m.key} ornate={i === 1} className="relative flex flex-col p-8 transition-colors duration-500 hover:border-gold/60">
               <h3 className="font-serif text-2xl text-forest">{m.name}</h3>
               <p className="mt-3 font-serif text-3xl text-ink">
-                {usd(m.monthlyUsd)} <span className="text-base text-ink-soft">/hó</span>
+                {usd(m.monthlyUsd)}<span className="text-base text-ink-soft">/hó</span>
               </p>
               <p className="mt-1 text-sm text-ink-soft">
                 kb. {formatHuf(approxHuf(m.monthlyUsd))}/hó. Éves előfizetéssel {usd(m.yearlyUsd)}/év (kb. {formatHuf(approxHuf(m.yearlyUsd))}), ajándékokkal.
@@ -198,7 +195,7 @@ export default function UpayaTarsasagPage() {
         <div className="mt-8 flex justify-center">
           <SkoolCta label="Csatlakozom a Skoolon" note={false} event="skool-csatlakozas-tarsasag-zaro" />
         </div>
-        <Link href="/ut" className="mt-6 inline-flex items-center gap-1.5 text-sm text-forest underline decoration-gold/50 underline-offset-4">
+        <Link href="/ut" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm text-forest underline decoration-gold/50 underline-offset-4">
           Vissza az úthoz <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </section>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { buttonPrimary, buttonSecondary, PageHeader, SectionTitle } from "@/components/ornaments";
-import { approxHuf, COMMUNITY, MEMBERSHIPS } from "@/lib/community";
+import { approxHuf, COMMUNITY, formatUsd, MEMBERSHIPS } from "@/lib/community";
 import { INTRO } from "@/lib/intro";
 import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -109,7 +109,7 @@ export default async function UtPage() {
       tag: "Online · hétről hétre",
       title: "Az Upāya Társaság",
       text: "Rendszeres gyakorlás közösségben, a Skoolon. Három egymásra épülő modul (Jelenlét, Tudatosság, Szabadság), heti élő közös meditáció, havi kérdezz-felelek. Itt épül be a gyakorlás a hétköznapjaidba.",
-      facts: [`havi ${fromUsd} USD-tól (kb. ${formatHuf(approxHuf(fromUsd))})`, "éves előfizetéssel 2 hónap ingyen", "bármikor lemondható"],
+      facts: [`havi ${formatUsd(fromUsd)}-tól (kb. ${formatHuf(approxHuf(fromUsd))})`, "éves előfizetéssel 2 hónap ingyen", "bármikor lemondható"],
       href: "/upaya-tarsasag",
       cta: "Megnézem az Upāya Társaságot",
     },
@@ -158,14 +158,14 @@ export default async function UtPage() {
                   ))}
                 </ul>
                 <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <Link href={s.href} className={s.n === 3 ? buttonPrimary : buttonSecondary} data-umami-event={`ut-${s.n}`}>
+                  <Link href={s.href} className={s.n === 3 ? buttonPrimary : buttonSecondary} data-track={`ut-${s.n}`}>
                     {s.cta} <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                   {s.n < 3 && (
                     <Link
                       href="/upaya-tarsasag"
-                      className="text-sm text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-300 hover:decoration-forest"
-                      data-umami-event={`ut-${s.n}-tarsasag`}
+                      className="inline-flex min-h-11 items-center text-sm text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-300 hover:decoration-forest"
+                      data-track={`ut-${s.n}-tarsasag`}
                     >
                       Innen is átléphetsz az Upāya Társaságba
                     </Link>
@@ -193,7 +193,7 @@ export default async function UtPage() {
         <a
           href={COMMUNITY.skoolUrl ?? "/upaya-tarsasag#tagsag"}
           className={`${buttonPrimary} mt-6`}
-          data-umami-event="ut-gyakorlott-skool"
+          data-track="ut-gyakorlott-skool"
           target="_blank"
           rel="noopener"
         >

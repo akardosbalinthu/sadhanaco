@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LEGAL, SITE, formatHuf } from "@/lib/site";
-import { approxHuf, COMMUNITY, MEMBERSHIPS, UNLOCK } from "@/lib/community";
+import { approxHuf, COMMUNITY, formatUsd, MEMBERSHIPS, UNLOCK } from "@/lib/community";
 import { LegalDoc, type LegalSection } from "@/components/legal-doc";
 import { pageMeta } from "@/lib/seo";
 
@@ -20,8 +20,7 @@ export const metadata = pageMeta({
  */
 const [standard, premium] = MEMBERSHIPS;
 
-/** Dolláros díj ezres tagolással: 27 USD, 2 970 USD. */
-const usd = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")} USD`;
+const usd = formatUsd;
 
 const sections: LegalSection[] = [
   {
@@ -421,7 +420,7 @@ export default function TermsPage() {
           modul mindkét szinten közösségi aktivitással nyílik meg, külön díj nélkül; a gyakorlás nem helyettesíti az orvosi kezelést.
         </p>
       }
-      meta={`Verzió: 2026-12-12 · Hatályos: 2026. december 12.`}
+      meta="Hatályos: 2026. december 12."
       sections={sections}
     />
   );

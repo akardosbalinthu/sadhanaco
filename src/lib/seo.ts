@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { resolvedSiteUrl } from "@/lib/site";
+import { venueOf } from "@/lib/venues";
 
 /**
  * Oldalankénti keresőoptimalizálási adatok (2026. december 7.): cím, leírás, canonical és megosztási adatok.
@@ -94,19 +95,10 @@ type OpenEvening = {
   seats_left: number | null;
 };
 
-/**
- * Ismert helyszínek a strukturált adathoz (audit, 2026. december 12.). Az adatbázis a helyszínt szövegként tárolja
- * („Udgama ECO Központ” vagy „Udgama ECO Központ, Budapest”), ezért a név alapján egészítjük ki.
- * Az utcacímet (streetAddress, postalCode) csak megerősített adatból szabad kitölteni; amíg nincs meg, kimarad,
- * mert a helyszín neve az utcacím mezőben félrevezeti a térképes megjelenést.
- */
-const VENUES: { match: RegExp; name: string; streetAddress?: string; postalCode?: string }[] = [
-  { match: /udgama/i, name: "Udgama ECO Központ" },
-];
-
+/** A helyszín strukturált adatként; ismert helyszínnél a megerősített utcacímmel (`src/lib/venues.ts`). */
 function placeLd(location: string | null) {
   const text = location?.trim() || "Budapest";
-  const venue = VENUES.find((v) => v.match.test(text));
+  const venue = venueOf(text);
   const name = venue?.name ?? text.replace(/,\s*Budapest$/i, "");
   return {
     "@type": "Place",
@@ -115,7 +107,7 @@ function placeLd(location: string | null) {
       "@type": "PostalAddress",
       ...(venue?.streetAddress ? { streetAddress: venue.streetAddress } : {}),
       ...(venue?.postalCode ? { postalCode: venue.postalCode } : {}),
-      addressLocality: "Budapest",
+      addressLocality: venue?.locality ?? "Budapest",
       addressCountry: "HU",
     },
   };

@@ -13,7 +13,7 @@ export const TRAINING_PRICE_HUF = 21270;
  * csak az ÁSZF-ben szerepel.
  */
 export const TRAINING_GUARANTEE =
-  "Elégedettségi garancia: ha a nap végén úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszautalom a teljes részvételi díjat.";
+  "Elégedettségi garancia: ha úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszaadom a teljes részvételi díjat.";
 
 /**
  * Mit tanulunk a tréningen (Bálint megadása, 2026. december 12.): egy biztonságos, mindig használható légzés, egy

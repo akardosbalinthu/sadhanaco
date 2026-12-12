@@ -1,4 +1,5 @@
 import "server-only";
+import { venueAddress, venueOf } from "@/lib/venues";
 import { buildIcs, googleCalendarUrl, openEveningCalendar, trainingCalendar } from "@/lib/calendar";
 import { TRAINING_SCHEDULE, trainingPath } from "@/lib/training-path";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -85,6 +86,14 @@ async function notifyAdmin(
   if (!res.ok) throw new Error(String(res.error));
 }
 
+/** A levél helyszínsora: ismert helyszínnél a cím is, például „Udgama ECO Központ (1094 Budapest, Bokréta utca 32-36.)”. */
+function placeLine(place: string): string {
+  if (!place) return "Budapest";
+  const v = venueOf(place);
+  const address = venueAddress(place);
+  return v && address ? `${v.name} (${address})` : place;
+}
+
 type ConfirmEvent = { title: string; description: string | null; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean };
 type ConfirmReg = { guest_name: string; guest_first_name?: string | null; seats: number; companion_name: string | null; price_huf: number };
 
@@ -110,7 +119,7 @@ export function confirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent): strin
       : `Köszönöm a jelentkezésed, megkaptam a fizetést (${formatHuf(reg.price_huf)}). A helyedet lefoglaltam.`,
     `Az est: ${ev.title}`,
     `Időpont: ${time}`,
-    `Helyszín: ${place || "Budapest"}${pending ? ". A pontos helyszínt e-mailben megírom, amint véglegessé válik." : ""}`,
+    `Helyszín: ${placeLine(place)}${pending ? ". A pontos helyszínt e-mailben megírom, amint véglegessé válik." : ""}`,
     ...(bring ? [`Mit hozz magaddal? ${bring}`] : []),
     "Óvintézkedések:",
     ...(notFor ? [`${notFor} Ha ezek közül bármelyik érint, kérlek, az est előtt válaszolj erre a levélre, és átbeszéljük, hogyan vehetsz részt biztonságosan.`] : []),
@@ -136,12 +145,12 @@ export function trainingConfirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent
     `Köszönöm a jelentkezésed, megkaptam a fizetést (${formatHuf(reg.price_huf)}). A helyedet lefoglaltam, nagyon örülök, hogy jössz.`,
     `A tréning: ${ev.title}`,
     `Időpont: ${formatEventDate(ev.starts_at)}, ${TRAINING_SCHEDULE}.`,
-    `Helyszín: ${place || "Budapest"}${pending ? ". A pontos helyszínt e-mailben megírom, amint véglegessé válik." : ""}`,
+    `Helyszín: ${placeLine(place)}${pending ? ". A pontos helyszínt e-mailben megírom, amint véglegessé válik." : ""}`,
     ...(bring ? [`Mit hozz magaddal? ${bring}`] : []),
     "Egész nap a saját tempódban és a saját határaidon belül gyakorolsz: bármikor lassíthatsz, megállhatsz, vagy átválthatsz nyugodt légzésre. Ha szédülsz, zsibbadást vagy rosszullétet érzel, állj meg, ülj le, és szólj nekem.",
     "Ha van olyan egészségi állapotod, amelyről a jelentkezéskor nem írtál, de fontos lehet, kérlek, a tréning előtt válaszolj erre a levélre, és átbeszéljük.",
     "Ha mégsem tudsz eljönni, a helyedet átadhatod valaki másnak: elég, ha válaszolsz erre a levélre, és megírod az új résztvevő nevét és e-mail-címét.",
-    "Elégedettségi garancia: ha a nap végén úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszautalom a teljes részvételi díjat.",
+    "Elégedettségi garancia: ha úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszaadom a teljes részvételi díjat.",
     "Szeretettel várlak!",
   ];
 }

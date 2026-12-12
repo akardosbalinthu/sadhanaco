@@ -46,7 +46,7 @@ export function PathCtaView({
       <div className={`flex flex-wrap gap-3 ${center ? "justify-center" : ""}`}>
         <Link
           href={trainingHref}
-          data-umami-event={`${event}-trening`}
+          data-track={`${event}-trening`}
           className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-forest px-5 min-[440px]:w-auto text-[15px] font-medium text-paper transition-colors duration-300 hover:bg-forest/85"
         >
           <CalendarDays className="h-4 w-4" aria-hidden />
@@ -54,7 +54,7 @@ export function PathCtaView({
         </Link>
         <Link
           href={eveningHref}
-          data-umami-event={`${event}-est`}
+          data-track={`${event}-est`}
           className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-gold/70 min-[440px]:w-auto bg-paper-deep px-5 text-[15px] text-forest transition-colors duration-300 hover:border-gold"
         >
           <CalendarDays className="h-4 w-4 text-gold-ink" aria-hidden />
@@ -78,7 +78,7 @@ export function SkoolLink({ event, children }: { event: string; children: ReactN
   return (
     <Link
       href="/upaya-tarsasag"
-      data-umami-event={`${event}-tarsasag`}
+      data-track={`${event}-tarsasag`}
       className="text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-300 hover:decoration-gold"
     >
       {children}

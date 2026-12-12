@@ -6,7 +6,7 @@ import { absoluteUrl, pageMeta } from "@/lib/seo";
 
 export const metadata = {
   ...pageMeta({
-    title: "Blog: légzés, meditáció, nyugalom a hétköznapokban · Kardos Bálint",
+    title: "Blog: légzés, meditáció, nyugalom · Kardos Bálint",
     description: "Írások a légzőgyakorlatokról, a meditációról és a stresszről, az életmódorvoslás szemével. Hogyan tarthatod meg a nyugalmad a hétköznapokban.",
     path: "/blog",
   }),

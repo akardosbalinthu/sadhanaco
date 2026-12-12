@@ -180,7 +180,7 @@ export function StartGuide({ className = "" }: { className?: string }) {
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 href={pick.href}
-                data-umami-event="hol-kezdjem-ajanlas"
+                data-track="hol-kezdjem-ajanlas"
                 className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-forest px-5 text-sm font-medium text-paper transition-colors duration-300 hover:bg-forest/85"
               >
                 {pick.cta} <ArrowRight className="h-4 w-4" aria-hidden />

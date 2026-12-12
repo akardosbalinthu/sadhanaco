@@ -18,14 +18,14 @@ export function PracticeCta({ source }: { source: "aszana" | "legzes" | "meditac
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Link
           href="/elo-esemenyek#trening"
-          data-umami-event={`adatlap-trening-${source}`}
+          data-track={`adatlap-trening-${source}`}
           className="inline-flex min-h-11 items-center rounded-lg bg-forest px-5 text-sm font-medium text-paper transition-colors duration-300 hover:bg-forest/85"
         >
           Megnézem az élő tréninget
         </Link>
         <Link
           href="/elo-esemenyek#nyilt-estek"
-          data-umami-event={`adatlap-est-${source}`}
+          data-track={`adatlap-est-${source}`}
           className="inline-flex min-h-11 items-center rounded-lg border border-gold/70 bg-paper px-5 text-sm text-forest transition-colors duration-300 hover:border-gold"
         >
           Meditációs Estek
@@ -35,7 +35,7 @@ export function PracticeCta({ source }: { source: "aszana" | "legzes" | "meditac
         Otthon kezdenéd?{" "}
         <a
           href={`#${INTRO.anchor}`}
-          data-umami-event={`adatlap-bevezeto-${source}`}
+          data-track={`adatlap-bevezeto-${source}`}
           className="text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink"
         >
           {INTRO.days} napos ingyenes bevezető

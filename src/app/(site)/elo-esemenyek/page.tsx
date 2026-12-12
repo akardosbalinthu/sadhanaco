@@ -10,6 +10,7 @@ import { OpenEveningWaitlistForm } from "../nyilt-estek/waitlist-form";
 import { jsonLd, openEveningLd, pageMeta, TRAINING_SHARE_IMAGE } from "@/lib/seo";
 import { loadTrainings, TRAINING_BENEFITS, TRAINING_SCHEDULE, trainingPath, type TrainingItem } from "@/lib/trainings";
 import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
+import { venueAddress, venueOf } from "@/lib/venues";
 
 const FLOW = [
   { title: "Megérkezel", text: "Leülsz, és leteszed a napot. Nem kell bemutatkoznod, és semmit nem kell tudnod előre." },
@@ -290,7 +291,10 @@ function TrainingCard({ t }: { t: TrainingItem }) {
                 <MapPin className="mt-0.5 h-5 w-5 text-gold-ink" strokeWidth={1.25} aria-hidden />
                 <span className="sr-only">Helyszín</span>
               </dt>
-              <dd className="text-forest">{t.location ?? "Budapest"}</dd>
+              <dd className="text-forest">
+                {venueOf(t.location)?.name ?? t.location ?? "Budapest"}
+                {venueAddress(t.location) && <span className="block text-sm text-ink-soft">{venueAddress(t.location)}</span>}
+              </dd>
             </div>
             <div className="flex gap-3">
               <dt className="shrink-0">
@@ -308,7 +312,7 @@ function TrainingCard({ t }: { t: TrainingItem }) {
             </div>
           </dl>
           {t.id ? (
-            <Link href={trainingPath(t.id)} className={`${buttonPrimary} relative z-10`} data-umami-event="trening-reszletek">
+            <Link href={trainingPath(t.id)} className={`${buttonPrimary} relative z-10`} data-track="trening-reszletek">
               {full || !t.registration_open ? "Részletek" : "Részletek és jelentkezés"} <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           ) : (

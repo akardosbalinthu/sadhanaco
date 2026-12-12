@@ -429,7 +429,7 @@ Amit hazaviszel:
 
 *(A legközelebbi tréning adatai az adatbázisból: időpont, helyszín, díj és a jelentkezés gombja; a szabad helyek számát nem írjuk ki. Ha nincs meghirdetett időpont: „A következő időpontot hamarosan meghirdetem.” és link az Élő események oldalra.)*
 
-Elégedettségi garancia: ha a nap végén úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszautalom a teljes részvételi díjat.
+Elégedettségi garancia: ha úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszaadom a teljes részvételi díjat.
 
 **Melyik a te következő lépésed?**
 

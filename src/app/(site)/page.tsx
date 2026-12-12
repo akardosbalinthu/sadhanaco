@@ -7,7 +7,7 @@ import { StartGuide } from "@/components/start-guide";
 import { SkoolCta } from "@/components/skool-cta";
 import { eveningCtaLabel, PathCtaView, trainingCtaLabel } from "@/components/path-cta";
 import { Testimonials } from "@/components/testimonials";
-import { approxHuf, MEMBERSHIPS } from "@/lib/community";
+import { approxHuf, formatUsd, MEMBERSHIPS } from "@/lib/community";
 import { pageMeta } from "@/lib/seo";
 import { BlogPostCard } from "@/components/blog";
 import { BLOG_LIST_COLUMNS } from "@/lib/blog";
@@ -25,7 +25,7 @@ const ENTRY_COUNT = ASANAS.length + BREATHWORKS.length + MEDITATIONS.length + MA
 // A cím kulcsszóval indul (a márkanévre még nincs keresés), a leírás legfeljebb kb. 155 karakter.
 export const metadata = pageMeta({
   // Az ajánlási sorrend szerint az élő alkalmak (Budapest) állnak elöl (2026. december 12., audit).
-  title: "Meditáció és légzőgyakorlatok Budapesten és online · Kardos Bálint",
+  title: "Meditáció és légzőgyakorlatok Budapesten · Kardos Bálint",
   description:
     "Egynapos élő tréning és havi Meditációs Est Budapesten, ingyenes bevezető és tudástár. Ősi jógikus gyakorlatok modern tudományos alapon.",
   path: "/",
@@ -127,7 +127,7 @@ export default async function HomePage() {
           Azonnal használható légzéstechnikák és meditációs eszközök a túlterhelt hétköznapokra.
         </p>
         {/* Bizalmi sor (2026. december 12., audit): már az első képernyőn látszik, ki tanít, milyen végzettséggel, hol. */}
-        <Link href="/rolam" className="group mt-6 flex max-w-2xl items-center gap-4" data-umami-event="fooldal-nyito-rolam">
+        <Link href="/rolam" className="group mt-6 flex max-w-2xl items-center gap-4" data-track="fooldal-nyito-rolam">
           <Image
             src="/images/rolam/portre-feher-ing.webp"
             alt=""
@@ -142,7 +142,7 @@ export default async function HomePage() {
             <span className="font-medium text-forest underline decoration-gold/40 underline-offset-4 transition-colors duration-300 group-hover:decoration-gold">
               Kardos Bálint
             </span>
-            . RYT-500 jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok, tizennégy éves korom óta meditálok, és
+            . RYT-500 jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok, 14 éves korom óta meditálok, és
             Budapesten tanítok.
           </span>
         </Link>
@@ -183,7 +183,7 @@ export default async function HomePage() {
         </ol>
         <p className="mt-5 text-sm text-ink-soft">
           Mindegyik lépés választható, és az Upāya Társaságba bármikor átléphetsz.{" "}
-          <Link href="/ut" className="text-forest underline decoration-gold/50 underline-offset-4 hover:decoration-forest" data-umami-event="fooldal-ut">
+          <Link href="/ut" className="text-forest underline decoration-gold/50 underline-offset-4 hover:decoration-forest" data-track="fooldal-ut">
             Részletesen: Az út
           </Link>
         </p>
@@ -203,7 +203,7 @@ export default async function HomePage() {
             <li key={t.href}>
               <Link
                 href={t.href}
-                data-umami-event={t.event}
+                data-track={t.event}
                 className="flex h-full flex-col rounded-xl border border-line bg-paper p-6 transition-colors duration-300 hover:border-gold"
               >
                 <span className="text-xs uppercase tracking-[0.16em] text-gold-ink">{t.tag}</span>
@@ -272,7 +272,7 @@ export default async function HomePage() {
                   {nextTraining.price_external_huf ? formatHuf(nextTraining.price_external_huf) : ""}
                   <span className="text-base text-ink-soft">/fő</span>
                 </p>
-                <Link href={trainingHref} className={`${buttonPrimary} relative z-10`} data-umami-event="fooldal-trening">
+                <Link href={trainingHref} className={`${buttonPrimary} relative z-10`} data-track="fooldal-trening">
                   Részletek és jelentkezés <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
               </div>
@@ -286,7 +286,7 @@ export default async function HomePage() {
             <p className="font-serif text-xl text-forest">
               <Link
                 href={nextEvening ? `/nyilt-estek/${nextEvening.id}` : "/elo-esemenyek#nyilt-estek"}
-                data-umami-event="fooldal-nyilt-est"
+                data-track="fooldal-nyilt-est"
                 className="after:absolute after:inset-0 after:rounded-xl"
               >
                 Előbb csak egy estére jönnél? Meditációs Est
@@ -342,15 +342,14 @@ export default async function HomePage() {
           </div>
           <div className="rounded-xl border border-line bg-paper p-6 sm:p-8">
             <p className="font-serif text-3xl text-ink">
-              <span className="text-xl text-ink-soft">kb.</span> {formatHuf(approxHuf(fromUsd))}-tól{" "}
-              <span className="text-base text-ink-soft">/hó</span>
+              <span className="text-xl text-ink-soft">havonta kb.</span> {formatHuf(approxHuf(fromUsd))}-tól
             </p>
             <p className="mt-1 text-sm text-ink-soft">
               Két tagsági szint, mindkettő havonta vagy évente fizethető, és bármikor lemondható. Éves előfizetéssel 2 hónap
-              ingyen, és ajándékba 4×60 perc egyéni konzultáció. A Skool dollárban terhel (${fromUsd}), a forintösszeg tájékoztató.
+              ingyen, és ajándékba 4×60 perc egyéni konzultáció. A Skool dollárban terhel (havonta {formatUsd(fromUsd)}-tól), a forintösszeg tájékoztató.
             </p>
             <SkoolCta className="mt-6" fullWidth note={false} label="Csatlakozom a Skoolon" event="skool-csatlakozas-fooldal" />
-            <Link href="/upaya-tarsasag" data-umami-event="fooldal-tarsasag-reszletek" className={`${linkArrow} mt-5 text-sm`}>
+            <Link href="/upaya-tarsasag" data-track="fooldal-tarsasag-reszletek" className={`${linkArrow} mt-5 min-h-11 text-sm`}>
               Modulok, tagsági szintek, gyakori kérdések <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>

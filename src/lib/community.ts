@@ -58,6 +58,11 @@ export const STAGES = [
  */
 export const HUF_PER_USD = 332;
 
+/** Dolláros ár a magyar írásmód szerint, ezres tagolással: „27 USD”, „2 970 USD” (audit, 3. kör). */
+export function formatUsd(n: number): string {
+  return `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")}\u00a0USD`;
+}
+
 /** Tájékoztató forintösszeg egy dolláros árhoz, százasra kerekítve. */
 export function approxHuf(usd: number): number {
   return Math.round((usd * HUF_PER_USD) / 100) * 100;

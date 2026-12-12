@@ -22,12 +22,15 @@ const schema = z
     companion: z.string().trim().max(120).optional(),
     healthStatus: z.enum(["nincs", "van"]),
     health: z.string().trim().max(1000).optional(),
+    healthConsent: z.literal("on").optional(),
     privacy: z.literal("on"),
     terms: z.literal("on"),
   })
   .refine((d) => d.headcount === "1 fő" || (d.companion ?? "").length >= 2, { path: ["companion"] })
   // „Nincs ilyen” választásnál a rögzített válasz „Nincs” (az admin felület és a levelek így változatlanok).
   .refine((d) => d.healthStatus === "nincs" || (d.health ?? "").length >= 2, { path: ["health"] })
+  // A leírt egészségi állapot kezeléséhez külön, kifejezett hozzájárulás kell (GDPR 9. cikk (2) a)).
+  .refine((d) => d.healthStatus === "nincs" || d.healthConsent === "on", { path: ["healthConsent"] })
   .transform((d) => ({ ...d, health: d.healthStatus === "nincs" ? "Nincs" : (d.health as string) }));
 
 const MESSAGES: Record<string, string> = {
@@ -35,17 +38,18 @@ const MESSAGES: Record<string, string> = {
   firstName: "Kérlek, add meg a keresztneved.",
   email: "Kérlek, adj meg egy érvényes e-mail-címet.",
   phone: "Kérlek, adj meg egy érvényes telefonszámot, vagy hagyd üresen a mezőt.",
-  headcount: "Kérlek, válaszd ki, hány főre regisztrálsz.",
-  companion: "Ha 2 főre regisztrálsz, kérlek, add meg a kísérőd nevét.",
+  headcount: "Kérlek, válaszd ki, hány főre jelentkezel.",
+  companion: "Ha 2 főre jelentkezel, kérlek, add meg a kísérőd nevét.",
   healthStatus: "Kérlek, válaszolj az egészségi állapotra vonatkozó kérdésre.",
   health: "Kérlek, írd le röviden, mit fontos tudnom az egészségi állapotodról.",
-  privacy: "Kérlek, fogadd el az adatkezelési tájékoztatót, és járulj hozzá az egészségi adatod kezeléséhez.",
+  healthConsent: "Kérlek, járulj hozzá, hogy az egészségi állapotodra vonatkozó válaszodat kezeljem, különben nem tudom biztonságosan vezetni a gyakorlást.",
+  privacy: "Kérlek, jelöld be, hogy elolvastad az adatkezelési tájékoztatót.",
   terms: "Kérlek, fogadd el az ÁSZF-et és a részvételi feltételeket.",
 };
 
 const HINTS: Record<string, string> = {
   EVENT_FULL: "Erre az alkalomra minden hely betelt.",
-  ONE_SEAT_LEFT: "Erre az alkalomra már csak egy hely maradt. Ha egyedül jönnél, válaszd az 1 főt.",
+  ONE_SEAT_LEFT: "Erre az alkalomra két hely már nem foglalható. Ha egyedül jönnél, válaszd az 1 főt.",
   ALREADY_REGISTERED: "Ezzel az e-mail-címmel már van fizetett jelentkezés erre az alkalomra.",
   REGISTRATION_NOT_OPEN: "A jelentkezés még nem nyílt meg.",
   REGISTRATION_CLOSED: "A jelentkezés erre az alkalomra lezárult.",
@@ -56,7 +60,7 @@ const HINTS: Record<string, string> = {
   COMPANION_REQUIRED: MESSAGES.companion,
   NOTE_REQUIRED: MESSAGES.health,
   INVALID_SEATS: "A tréningre jelentkezésenként egy helyet foglalhatsz. Ha valakivel együtt jönnél, ő is töltse ki az űrlapot.",
-  CONSENT_REQUIRED: MESSAGES.privacy,
+  CONSENT_REQUIRED: MESSAGES.healthConsent,
 };
 
 /**
@@ -82,6 +86,7 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
     companion: str("companion"),
     healthStatus: str("healthStatus"),
     health: str("health"),
+    healthConsent: str("healthConsent"),
     privacy: str("privacy"),
     terms: str("terms"),
   });

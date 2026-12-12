@@ -1,5 +1,7 @@
 /** Naptár-segédek: Google Naptár-link és .ics fájl egy eseményhez. */
 
+import { venueAddress, venueFullText } from "@/lib/venues";
+
 export type CalendarEvent = {
   uid: string;
   title: string;
@@ -53,9 +55,10 @@ export function buildIcs(e: CalendarEvent): string {
   ].join("\r\n");
 }
 
-/** Útvonaltervezés a helyszín nevére (a pontos címet a térkép keresője adja; mi címet nem állítunk). */
+/** Útvonaltervezés: ismert helyszínnél a megerősített címre, egyébként a helyszín nevére (Budapesten). */
 export function mapsUrl(location: string): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${location}, Budapest`)}`;
+  const query = venueAddress(location) ? venueFullText(location) : /budapest/i.test(location) ? location : `${location}, Budapest`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
 /** Meditációs Est naptáreseménye (2026. december 10.); ha nincs megadva vége, 90 perccel számol. */
@@ -67,7 +70,7 @@ export function openEveningCalendar(ev: { id: string; title: string; starts_at: 
     start,
     end: ev.ends_at ? new Date(ev.ends_at) : new Date(start.getTime() + 90 * 60_000),
     description: "Meditációs Est Kardos Bálinttal.",
-    location: ev.is_online ? "Online" : (ev.location ?? undefined),
+    location: ev.is_online ? "Online" : ev.location ? venueFullText(ev.location) : undefined,
     url,
   };
 }
@@ -81,7 +84,7 @@ export function trainingCalendar(ev: { id: string; title: string; starts_at: str
     start,
     end: ev.ends_at ? new Date(ev.ends_at) : new Date(start.getTime() + 8 * 3_600_000),
     description: "Egynapos élő tréning Kardos Bálinttal.",
-    location: ev.is_online ? "Online" : (ev.location ?? undefined),
+    location: ev.is_online ? "Online" : ev.location ? venueFullText(ev.location) : undefined,
     url,
   };
 }

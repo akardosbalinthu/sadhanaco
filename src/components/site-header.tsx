@@ -31,8 +31,8 @@ export function SiteHeader() {
         {/* Keskeny (320 px-es) kijelzőn kisebb név, hogy a felső sor ne törjön meg. */}
         <Link href="/" className="inline-flex min-h-11 items-center gap-2 font-serif text-base text-forest min-[380px]:gap-2.5 min-[380px]:text-lg">
           {/* Az Upāya Társaság jele, a témához igazodva: világos módban zöld, sötétben krémszínű hullámokkal. */}
-          {/* Csak a látható változat töltődik le: a rejtett (display: none) lusta betöltésű kép nem kerül letöltésre. */}
-          <Image src="/images/brand/upaya-jel-vilagos.webp" alt="" width={240} height={130} loading="lazy" sizes="48px" className="logo-light h-6 w-auto" />
+          {/* A világos (alapértelmezett) jel azonnal töltődik, mert a hajtás felett van; a sötét változat lusta, így világos módban le sem töltődik. */}
+          <Image src="/images/brand/upaya-jel-vilagos.webp" alt="" width={240} height={130} loading="eager" sizes="48px" className="logo-light h-6 w-auto" />
           <Image src="/images/brand/upaya-jel-sotet.webp" alt="" width={240} height={130} loading="lazy" sizes="48px" className="logo-dark h-6 w-auto" />
           {SITE.name}
         </Link>
@@ -92,7 +92,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-0">
-          <a href={COMMUNITY.skoolUrl ?? "/upaya-tarsasag#tagsag"} className={navLink} data-umami-event="skool-lablec">
+          <a href={COMMUNITY.skoolUrl ?? "/upaya-tarsasag#tagsag"} className={navLink} data-track="skool-lablec">
             Upāya Társaság a Skoolon
           </a>
           <a href={`mailto:${SITE.email}`} className={navLink}>
@@ -123,13 +123,13 @@ export function SiteFooter() {
         </div>
         <div className="flex w-full flex-wrap items-center gap-x-5 gap-y-0">
           <span className="text-xs uppercase tracking-[0.16em] text-gold-ink">Kövess</span>
-          <a href={SITE.social.facebook} target="_blank" rel="noopener" className={`${navLink} inline-flex items-center gap-1.5`} data-umami-event="facebook">
+          <a href={SITE.social.facebook} target="_blank" rel="noopener" className={`${navLink} inline-flex items-center gap-1.5`} data-track="facebook">
             <FacebookIcon /> Upāya Társaság
           </a>
-          <a href={SITE.social.instagram} target="_blank" rel="noopener" className={`${navLink} inline-flex items-center gap-1.5`} data-umami-event="instagram-upaya">
+          <a href={SITE.social.instagram} target="_blank" rel="noopener" className={`${navLink} inline-flex items-center gap-1.5`} data-track="instagram-upaya">
             <InstagramIcon /> @upayatarsasag
           </a>
-          <a href={SITE.social.instagramBalint} target="_blank" rel="noopener" className={`${navLink} inline-flex items-center gap-1.5`} data-umami-event="instagram-balint">
+          <a href={SITE.social.instagramBalint} target="_blank" rel="noopener" className={`${navLink} inline-flex items-center gap-1.5`} data-track="instagram-balint">
             <InstagramIcon /> @akardosbalint
           </a>
         </div>
