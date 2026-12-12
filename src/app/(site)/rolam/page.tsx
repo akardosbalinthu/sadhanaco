@@ -8,7 +8,7 @@ import { Portrait } from "@/components/portrait";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Kardos Bálint jógaoktató és életmód-tanácsadó · Rólam",
+  title: "Kardos Bálint jógaoktató · Rólam",
   description:
     "A gyári műszakoktól a nagykonyhán át Rishikeshig: így lettem jógaoktató (RYT-500) és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant), és így született a módszerem.",
   path: "/rolam",

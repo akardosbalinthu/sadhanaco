@@ -10,7 +10,20 @@ const SHARE_IMAGE = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "Ősi jógikus gyakorlatok modern tudományos alapon. Az Upāya Társaság havidíjas online közösség Kardos Bálinttal.",
+  alt: "Ősi jógikus gyakorlatok modern tudományos alapon. Légzés és meditáció a túlterhelt hétköznapokra: élő tréning és Meditációs Est Budapesten, online közösség.",
+};
+
+/**
+ * Az élő alkalmak saját megosztási képe (2026. december 12., audit), hogy a tréning és az est linkje ne a közösséget hirdesse.
+ * A képeket a scripts/og-images.mjs állítja elő.
+ */
+export const TRAINING_SHARE_IMAGE = {
+  url: "/og/trening.png",
+  alt: "Egynapos élő tréning Budapesten: egy nap a légzéssel és a meditációval, kis csoportban, előzetes tapasztalat nélkül is.",
+};
+export const EVENING_SHARE_IMAGE = {
+  url: "/og/meditacios-est.png",
+  alt: "Meditációs Est Budapesten: egy nyugodt este közös meditációval, minden hónapban más témával.",
 };
 
 export function pageMeta({
@@ -37,7 +50,7 @@ export function pageMeta({
   article?: { publishedTime: string; modifiedTime?: string };
 }): Metadata {
   const url = absoluteUrl(path);
-  const shareImage = image ? { url: image.url, alt: image.alt } : SHARE_IMAGE;
+  const shareImage = image ? { url: image.url, width: 1200, height: 630, alt: image.alt } : SHARE_IMAGE;
   return {
     title,
     description,

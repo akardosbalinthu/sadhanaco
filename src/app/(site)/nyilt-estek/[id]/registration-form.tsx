@@ -110,7 +110,7 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
         <span>
           Elolvastam az{" "}
           <a href={training ? "/adatkezeles#kepzes" : "/adatkezeles#nyilt-est"} target="_blank" className="text-forest underline decoration-gold/60 underline-offset-4">
-            adatkezelési tájékoztatót
+            adatkezelési tájékoztatót<span className="sr-only"> (új lapon nyílik)</span>
           </a>
           , és kifejezetten hozzájárulok, hogy az egészségi állapotomra vonatkozó válaszomat a gyakorlás biztonságos
           vezetése érdekében kezeld.
@@ -122,12 +122,15 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
         <span>
           Elfogadom az{" "}
           <a href={training ? "/aszf#kepzes" : "/aszf#nyilt-est"} target="_blank" className="text-forest underline decoration-gold/60 underline-offset-4">
-            ÁSZF-et
+            ÁSZF-et<span className="sr-only"> (új lapon nyílik)</span>
           </a>
           , és tudomásul veszem, hogy a jegy meghatározott időpontra szóló {training ? "" : "szabadidős "}szolgáltatás, ezért elállási jog nem
-          illet meg, és a részvételi díjat nem lehet visszakérni. A jegyem átadhatom valaki másnak. Ha {training ? "a tréninget" : "az estet"}{" "}
-          a szervező mondja le, a teljes díjat visszakapom.
-          {training && " Ha a tréninggel nem vagyok elégedett, a tréning végén jelezve visszakérhetem a teljes díjat."}
+          illet meg.{" "}
+          {/* Tréningnél elégedettségi garancia van (CLAUDE.md, 2026. december 10.), ezért ott a „nem kérhető vissza” mondat nem állhat (audit, 2026. december 12.). */}
+          {training
+            ? "Ha a tréninggel nem vagyok elégedett, a tréning végén jelezve visszakérhetem a teljes díjat. Ezen kívül a díj nem jár vissza, de a jegyem átadhatom valaki másnak."
+            : "A részvételi díjat nem lehet visszakérni, de a jegyem átadhatom valaki másnak."}{" "}
+          Ha {training ? "a tréninget" : "az estet"} a szervező mondja le, a teljes díjat visszakapom.
         </span>
       </label>
 

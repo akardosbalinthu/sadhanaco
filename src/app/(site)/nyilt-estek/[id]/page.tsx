@@ -7,7 +7,7 @@ import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
 import { OpenEveningForm, TrackPaidRegistration } from "./registration-form";
 import { CompassDivider, GildedCard } from "@/components/ornaments";
 import { EventDescription } from "@/components/event-description";
-import { jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
+import { EVENING_SHARE_IMAGE, jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
 import { googleCalendarUrl, mapsUrl, openEveningCalendar } from "@/lib/calendar";
 import { CalendarPlus, MapPin } from "lucide-react";
 import { resolvedSiteUrl } from "@/lib/site";
@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     title: `${event.title} · ${when} · Meditációs Est`,
     description: `Meditációs Est ${when}, helyszín: ${where}. Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül.`,
     path: `/nyilt-estek/${event.id}`,
+    image: EVENING_SHARE_IMAGE,
   });
 }
 

@@ -108,7 +108,7 @@ export default async function UtPage() {
       n: 3,
       tag: "Online · hétről hétre",
       title: "Az Upāya Társaság",
-      text: "Rendszeres gyakorlás közösségben, a Skoolon. Három egymásra épülő modul (Jelenlét, Tudatosság, Szabadság), heti élő közös gyakorlás, havi kérdezz-felelek. Itt épül be a gyakorlás a hétköznapjaidba.",
+      text: "Rendszeres gyakorlás közösségben, a Skoolon. Három egymásra épülő modul (Jelenlét, Tudatosság, Szabadság), heti élő közös meditáció, havi kérdezz-felelek. Itt épül be a gyakorlás a hétköznapjaidba.",
       facts: [`${fromUsd} USD / hó-tól (kb. ${formatHuf(approxHuf(fromUsd))})`, "éves előfizetéssel 2 hónap ingyen", "bármikor lemondható"],
       href: "/upaya-tarsasag",
       cta: "Megnézem az Upāya Társaságot",
@@ -116,7 +116,7 @@ export default async function UtPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
+    <main className="py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
       <PageHeader eyebrow="Áttekintés" title="Az út">
         <p>
@@ -212,6 +212,6 @@ export default async function UtPage() {
           ))}
         </dl>
       </section>
-    </div>
+    </main>
   );
 }

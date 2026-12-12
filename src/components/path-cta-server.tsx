@@ -1,11 +1,7 @@
 import type { ComponentProps } from "react";
 import { createPublicClient } from "@/lib/supabase/public";
 import { loadTrainings, trainingPath } from "@/lib/trainings";
-import { PathCtaView } from "./path-cta";
-
-/** „január 30.” Budapest-idő szerint. */
-const shortDate = (iso: string) =>
-  new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", month: "long", day: "numeric" }).format(new Date(iso));
+import { eveningCtaLabel, PathCtaView, trainingCtaLabel } from "./path-cta";
 
 async function nextEvening() {
   try {
@@ -26,9 +22,9 @@ export async function PathCta(
     <PathCtaView
       {...props}
       trainingHref={next?.id ? trainingPath(next.id) : undefined}
-      trainingLabel={next ? `Élő tréning, ${shortDate(next.starts_at)}` : undefined}
+      trainingLabel={trainingCtaLabel(next?.starts_at)}
       eveningHref={evening ? `/nyilt-estek/${evening.id}` : undefined}
-      eveningLabel={evening ? `Meditációs Est, ${shortDate(evening.starts_at)}` : undefined}
+      eveningLabel={eveningCtaLabel(evening?.starts_at)}
     />
   );
 }

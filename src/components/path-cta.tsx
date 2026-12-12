@@ -2,6 +2,19 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { CalendarDays } from "lucide-react";
 
+/** „január 30.” Budapest-idő szerint. */
+export const shortDate = (iso: string) =>
+  new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", month: "long", day: "numeric" }).format(new Date(iso));
+
+/**
+ * Cselekvő gombfeliratok (2026. december 12., audit): mit tesz a látogató, és mikor. Dátum nélkül a gomb az
+ * Élő események oldalra visz, ezért ott „Megnézem”.
+ */
+export const trainingCtaLabel = (startsAt?: string | null) =>
+  startsAt ? `Jelentkezem a tréningre · ${shortDate(startsAt)}` : "Megnézem az élő tréninget";
+export const eveningCtaLabel = (startsAt?: string | null) =>
+  startsAt ? `Jelentkezem a Meditációs Estre · ${shortDate(startsAt)}` : "Megnézem a Meditációs Esteket";
+
 /**
  * Egységes felhívás minden oldalon (2026. december 12., Bálint kérése): elsősorban az élő tréning (kitöltött gomb) és a
  * Meditációs Est (aranykeretes), harmadikként szövegesen az Upāya Társaság (Skool). Ugyanaz a sorrend, mint a főoldal nyitásában.
@@ -9,9 +22,9 @@ import { CalendarDays } from "lucide-react";
  */
 export function PathCtaView({
   trainingHref = "/elo-esemenyek#trening",
-  trainingLabel = "Élő tréning",
+  trainingLabel = trainingCtaLabel(),
   eveningHref = "/elo-esemenyek#nyilt-estek",
-  eveningLabel = "Meditációs Est",
+  eveningLabel = eveningCtaLabel(),
   event,
   center = false,
   className = "",

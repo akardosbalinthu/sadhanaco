@@ -14,7 +14,7 @@ import { jsonLd } from "@/lib/seo";
 const TITLE = "Kardos Bálint · Upāya Társaság";
 // Legfeljebb kb. 155 karakter, hogy a találati listában ne vágja le a kereső.
 const DESCRIPTION =
-  "Légzőgyakorlatok és meditáció az életmódorvoslás szemléletével, online közösségben. Kardos Bálint jógaoktató (RYT-500) és életmód-tanácsadó.";
+  "Élő tréning és Meditációs Est Budapesten, online gyakorlóközösség. Kardos Bálint jógaoktató (RYT-500) és életmódorvoslás-alapú életmód-tanácsadó.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(resolvedSiteUrl()),

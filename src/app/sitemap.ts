@@ -5,6 +5,7 @@ import { MEDITATIONS } from "@/data/meditations";
 import { BREATHWORKS } from "@/data/breathwork";
 import { ASANAS } from "@/data/asanas";
 import { MANTRAS } from "@/data/mantras";
+import { trainingPath } from "@/lib/training-path";
 
 /** A nyilvános, keresőben megjelenő oldalak. A lastModified az oldal utolsó lényeges tartalmi változása. */
 const PAGES: {
@@ -13,12 +14,12 @@ const PAGES: {
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   lastModified: string;
 }[] = [
-  { path: "/", priority: 1, changeFrequency: "weekly", lastModified: "2026-12-07" },
-  { path: "/ingyenes", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-07" },
-  { path: "/elo-esemenyek", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-12-10" },
-  { path: "/upaya-tarsasag", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-10" },
+  { path: "/", priority: 1, changeFrequency: "weekly", lastModified: "2026-12-12" },
+  { path: "/ingyenes", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-12" },
+  { path: "/elo-esemenyek", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-12-12" },
+  { path: "/upaya-tarsasag", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-12" },
   { path: "/ut", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-12" },
-  { path: "/rolam", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
+  { path: "/rolam", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-12" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly", lastModified: "2026-12-08" },
   { path: "/tudastar", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/tudastar/modszertan", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-10" },
@@ -32,7 +33,7 @@ const PAGES: {
   { path: "/meditaciok/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/mantrak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/mantrak/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
-  { path: "/aszf", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-04" },
+  { path: "/aszf", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-12" },
   { path: "/adatkezeles", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-07" },
   { path: "/impresszum", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-11-25" },
 ];
@@ -56,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     events = (data ?? []).map((e) => ({ url: `${base}/nyilt-estek/${e.id}`, changeFrequency: "weekly" as const, priority: 0.6 }));
     // Az egynapos tréningek saját oldalai.
     const { data: trainings } = await createPublicClient().rpc("public_trainings");
-    events.push(...(trainings ?? []).map((t) => ({ url: `${base}/elo-esemenyek/kepzes/${t.id}`, changeFrequency: "weekly" as const, priority: 0.7 })));
+    events.push(...(trainings ?? []).map((t) => ({ url: `${base}${trainingPath(t.id)}`, changeFrequency: "weekly" as const, priority: 0.8 })));
   } catch {
     events = [];
   }

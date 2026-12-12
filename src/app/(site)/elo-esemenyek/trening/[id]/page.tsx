@@ -7,7 +7,8 @@ import { formatEventDate, formatHuf, resolvedSiteUrl } from "@/lib/site";
 import { OpenEveningForm, TrackPaidRegistration } from "../../../nyilt-estek/[id]/registration-form";
 import { CompassDivider, GildedCard } from "@/components/ornaments";
 import { EventDescription } from "@/components/event-description";
-import { jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
+import { Testimonials } from "@/components/testimonials";
+import { jsonLd, openEveningLd, pageMeta, TRAINING_SHARE_IMAGE } from "@/lib/seo";
 import { googleCalendarUrl, mapsUrl, trainingCalendar } from "@/lib/calendar";
 import {
   loadTraining,
@@ -34,6 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     title: `${t.title}: egynapos tréning Budapesten, ${formatEventDate(t.starts_at)} · Kardos Bálint`,
     description: `Egynapos élő tréning (${t.location ?? "Budapest"}, ${formatEventDate(t.starts_at)}): egy biztonságos légzés, egy kezdőbarát meditáció és egy vezetett mély pihenés, kis csoportban, előzetes tapasztalat nélkül.`,
     path: trainingPath(id),
+    image: TRAINING_SHARE_IMAGE,
   });
 }
 
@@ -230,6 +232,11 @@ export default async function TrainingPage({
             és a tréningre épül, de a tréning nélkül is elkezdheted.
           </li>
         </ul>
+      </section>
+
+      {/* Valódi visszajelzések a döntés előtt (2026. december 12., audit). A tréning új, ezért a Meditációs Estek idézetei szerepelnek, így jelölve. */}
+      <section className="mt-16">
+        <Testimonials eyebrow="Visszajelzések a Meditációs Estekről" title="Akik már gyakoroltak velem" />
       </section>
 
       <CompassDivider className="my-14" />

@@ -7,7 +7,7 @@ import { buttonPrimary, CompassDivider, GildedCard, PageHeader, SectionTitle } f
 import { EveningLamp } from "@/components/illustrations";
 import { Testimonials } from "@/components/testimonials";
 import { OpenEveningWaitlistForm } from "../nyilt-estek/waitlist-form";
-import { jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
+import { jsonLd, openEveningLd, pageMeta, TRAINING_SHARE_IMAGE } from "@/lib/seo";
 import { loadTrainings, TRAINING_BENEFITS, TRAINING_SCHEDULE, trainingPath, type TrainingItem } from "@/lib/trainings";
 import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
 
@@ -37,6 +37,7 @@ export const metadata = pageMeta({
     "Személyesen, Budapesten: Bevezetés a Jelenlétbe, egynapos tréning a légzés, a figyelem és a testérzékelés alapjairól, és havonta Meditációs Est kis csoportban, előzetes tapasztalat nélkül.",
   path: "/elo-esemenyek",
   shareTitle: "Élő események Budapesten · Kardos Bálint",
+  image: TRAINING_SHARE_IMAGE,
 });
 
 export const dynamic = "force-dynamic"; // a betelt állapot mindig friss legyen

@@ -1,10 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, Clock, MapPin, ShieldCheck, Star } from "lucide-react";
 import { buttonPrimary, CompassDivider, GildedCard } from "@/components/ornaments";
 import { Portrait } from "@/components/portrait";
 import { StartGuide } from "@/components/start-guide";
 import { SkoolCta } from "@/components/skool-cta";
-import { PathCtaView } from "@/components/path-cta";
+import { eveningCtaLabel, PathCtaView, trainingCtaLabel } from "@/components/path-cta";
+import { Testimonials } from "@/components/testimonials";
 import { approxHuf, MEMBERSHIPS } from "@/lib/community";
 import { pageMeta } from "@/lib/seo";
 import { BlogPostCard } from "@/components/blog";
@@ -22,9 +24,10 @@ const ENTRY_COUNT = ASANAS.length + BREATHWORKS.length + MEDITATIONS.length + MA
 
 // A cím kulcsszóval indul (a márkanévre még nincs keresés), a leírás legfeljebb kb. 155 karakter.
 export const metadata = pageMeta({
-  title: "Légzőgyakorlatok és meditáció online közösségben · Upāya Társaság",
+  // Az ajánlási sorrend szerint az élő alkalmak (Budapest) állnak elöl (2026. december 12., audit).
+  title: "Meditáció és légzőgyakorlatok Budapesten és online · Kardos Bálint",
   description:
-    "Ősi légző- és meditációs gyakorlatok modern tudományos alapon, a túlterhelt hétköznapokra. Ingyenes bevezető, önfelmérés, tudástár és online közösség.",
+    "Egynapos élő tréning és havi Meditációs Est Budapesten, ingyenes bevezető és tudástár. Ősi jógikus gyakorlatok modern tudományos alapon.",
   path: "/",
   shareTitle: "Ősi jógikus gyakorlatok modern tudományos alapon · Upāya Társaság",
 });
@@ -108,10 +111,6 @@ async function nextOpenEvening() {
   }
 }
 
-/** „január 30.” Budapest-idő szerint. */
-const shortDate = (iso: string) =>
-  new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", month: "long", day: "numeric" }).format(new Date(iso));
-
 export default async function HomePage() {
   const [trainings, posts, nextEvening] = await Promise.all([loadTrainings(), latestPosts(), nextOpenEvening()]);
   const nextTraining = trainings[0];
@@ -127,13 +126,33 @@ export default async function HomePage() {
         <p className="mt-4 max-w-2xl font-serif text-xl leading-snug text-ink sm:text-2xl">
           Azonnal használható légzéstechnikák és meditációs eszközök a túlterhelt hétköznapokra.
         </p>
+        {/* Bizalmi sor (2026. december 12., audit): már az első képernyőn látszik, ki tanít, milyen végzettséggel, hol. */}
+        <Link href="/rolam" className="group mt-6 flex max-w-2xl items-center gap-4" data-umami-event="fooldal-nyito-rolam">
+          <Image
+            src="/images/rolam/portre-feher-ing.webp"
+            alt=""
+            width={112}
+            height={112}
+            sizes="56px"
+            priority
+            className="h-14 w-14 shrink-0 rounded-full border border-gold/50 object-cover object-[50%_18%]"
+          />
+          <span className="text-[15px] leading-snug text-ink-soft">
+            A nevem{" "}
+            <span className="font-medium text-forest underline decoration-gold/40 underline-offset-4 transition-colors duration-300 group-hover:decoration-gold">
+              Kardos Bálint
+            </span>
+            . RYT-500 jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok, tizennégy éves korom óta meditálok, és
+            Budapesten tanítok.
+          </span>
+        </Link>
         <PathCtaView
           className="mt-7"
           event="fooldal-nyito"
           trainingHref={trainingHref}
-          trainingLabel={nextTraining ? `Élő tréning, ${shortDate(nextTraining.starts_at)}` : "Élő tréning"}
+          trainingLabel={trainingCtaLabel(nextTraining?.starts_at)}
           eveningHref={nextEvening ? `/nyilt-estek/${nextEvening.id}` : "/elo-esemenyek#nyilt-estek"}
-          eveningLabel={nextEvening ? `Meditációs Est, ${shortDate(nextEvening.starts_at)}` : "Meditációs Est"}
+          eveningLabel={eveningCtaLabel(nextEvening?.starts_at)}
         />
       </section>
 
@@ -293,6 +312,11 @@ export default async function HomePage() {
             Minden élő esemény <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </p>
+
+        {/* Valódi, névtelen visszajelzések a Meditációs Estről (2026. december 12., audit: a főoldalról hiányzott a társadalmi bizonyíték). */}
+        <div className="mt-14">
+          <Testimonials eyebrow="Visszajelzések" title="Így élték meg a résztvevők" />
+        </div>
       </section>
 
       {/* 3. lépés: az egyetlen havidíjas ajánlat, az Upāya Társaság */}

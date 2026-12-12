@@ -82,8 +82,8 @@ export const MEMBERSHIPS = [
     items: [
       "A Jelenlét modul (1.) azonnal, a további modulok aktivitással nyílnak meg",
       "Biztonságos lótuszülés mesterkurzus",
-      "Heti élő közös gyakorlások, havi kérdezz-felelek, egészséges recepttár",
-      "Átmozgató ászana-gyakorlatok videótára: a saját rutinom és 10 és 30 perc közötti gyakorlások",
+      "Heti élő közös meditáció, havi kérdezz-felelek, egészséges recepttár",
+      "Ászana-videótár: a saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások",
       "Havi közös túra Magyarországon, negyedévente személyes Társasági Találkozó",
     ],
     yearlyGifts: ["2 hónap Standard tagság ingyen", CONSULTATION_GIFT],

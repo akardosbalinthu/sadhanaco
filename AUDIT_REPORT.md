@@ -3,6 +3,8 @@
 Készült: 2026. december 12. · Vizsgált állapot: `claude/vibrant-franklin-yxh4jo` ág, `d716866` commit (ez fut élesben is)
 Módszer: csak olvasás. A forrásfájlok közül egy sem változott, csak ez a riport készült. Minden megállapításnál ott a fájl, a sor és a vonatkozó részlet.
 
+> **Állapot (2026. december 12., második kör):** minden 🔴 P0 és 🟠 P1 tétel javítva (Bálint kérésére). A részleteket a CLAUDE.md „Audit és javítások” pontja sorolja fel. A 🟡 P2 tételek és a nyelvi táblázat P1-en kívüli sorai még nyitottak. Pontosítás a 7. tételhez: a főoldalon a Meditációs Est-sávban az átlagpontszám már korábban is látszott, az idézetek hiányoztak.
+
 > **Megjegyzés a gondolatjelről.** Az audit-utasítás a nagykötőjel (–) használatát kéri. A projekt saját szabálya (CLAUDE.md 7. pont, `docs/hangnem.md`) viszont a felhasználónak látható szövegben tiltja a gondolatjelet. A projekt szabályát tekintettem irányadónak. A nyilvános szövegben egyetlen gondolatjelet sem találtam (`grep " [–—] "` a `src/app/(site)`, `src/components` és a levélsablonok alatt: 0 találat). Tartományjelként (`9:00–17:00`) a nagykötőjel helyes; a tiltás csak a gondolatjelre vonatkozik.
 
 ---
