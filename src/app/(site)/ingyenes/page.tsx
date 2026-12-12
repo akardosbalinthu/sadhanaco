@@ -21,7 +21,7 @@ export const metadata = pageMeta({
 });
 
 const FOR_YOU = [
-  "Sokan számítanak rád, és közben egyre ritkábban jut időd arra, hogy megnyugodj.",
+  "Sokan számítanak rád, és közben egyre ritkábban jut időd magadra.",
   "Kipróbáltál már meditációs alkalmazást vagy videót, de pár nap után abbahagytad.",
   "Érdekel a légzés és a meditáció, csak nem tudod, hol kezdd.",
   "Érteni szeretnéd, mi történik a testedben gyakorlás közben.",
