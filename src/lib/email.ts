@@ -16,7 +16,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 export function renderEmail(paragraphs: string[], link?: Link | Link[], footer?: { text: string; href: string; label: string }) {
   const links = link ? (Array.isArray(link) ? link : [link]) : [];
   const html = `<div style="font-family:Georgia,serif;background:#faf9f6;color:#1f2421;padding:32px;line-height:1.6">
-${paragraphs.map((p) => `<p style="margin:0 0 16px">${esc(p)}</p>`).join("\n")}
+${paragraphs.map((p) => `<p style="margin:0 0 16px;white-space:pre-line">${esc(p)}</p>`).join("\n")}
 ${links
   .map((l, i) =>
     i === 0

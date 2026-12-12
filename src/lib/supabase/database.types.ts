@@ -151,14 +151,42 @@ export type Database = {
                   ]
                 },"intro_subscribers": {
                   Row: {
-                    "confirm_reminders": number,"last_reminder_at": string | null,"confirm_sent_at": string | null,"confirm_token": string,"confirmed_at": string | null,"created_at": string,"email": string,"first_name": string,"id": string,"last_sent_at": string | null,"marketing_consent_at": string | null,"marketing_consent_source": string | null,"next_send_at": string | null,"next_step": number | null,"privacy_consent_at": string,"source": string | null,"time_zone": string | null,"unsubscribe_token": string,"unsubscribed_at": string | null
+                    "confirm_reminders": number,"last_reminder_at": string | null,"confirm_sent_at": string | null,"confirm_token": string,"confirmed_at": string | null,"created_at": string,"email": string,"first_name": string,"id": string,"last_sent_at": string | null,"marketing_consent_at": string | null,"marketing_consent_source": string | null,"legacy_followup_at": string | null,"next_send_at": string | null,"next_step": number | null,"privacy_consent_at": string,"source": string | null,"time_zone": string | null,"unsubscribe_token": string,"unsubscribed_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"marketing_consent_at"?: string | null,"marketing_consent_source"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"marketing_consent_at"?: string | null,"marketing_consent_source"?: string | null,"legacy_followup_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
                   }
                   Update: {
-                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"marketing_consent_at"?: string | null,"marketing_consent_source"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"marketing_consent_at"?: string | null,"marketing_consent_source"?: string | null,"legacy_followup_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"followup_letters": {
+                  Row: {
+                    "id": string,"subject": string,"body": string,"button_label": string | null,"button_href": string | null,"only_finished": boolean,"created_by": string | null,"created_at": string,"updated_at": string,"sending_at": string | null,"sent_at": string | null,"recipients": number,"sent_count": number,"failed_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"subject": string,"body": string,"button_label"?: string | null,"button_href"?: string | null,"only_finished"?: boolean,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string,"sending_at"?: string | null,"sent_at"?: string | null,"recipients"?: number,"sent_count"?: number,"failed_count"?: number
+                  }
+                  Update: {
+                    "id"?: string,"subject"?: string,"body"?: string,"button_label"?: string | null,"button_href"?: string | null,"only_finished"?: boolean,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string,"sending_at"?: string | null,"sent_at"?: string | null,"recipients"?: number,"sent_count"?: number,"failed_count"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"followup_sends": {
+                  Row: {
+                    "letter_id": string,"subscriber_id": string,"claimed_at": string,"sent_at": string | null,"resend_id": string | null,"failed": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "letter_id": string,"subscriber_id": string,"claimed_at"?: string,"sent_at"?: string | null,"resend_id"?: string | null,"failed"?: boolean
+                  }
+                  Update: {
+                    "letter_id"?: string,"subscriber_id"?: string,"claimed_at"?: string,"sent_at"?: string | null,"resend_id"?: string | null,"failed"?: boolean
                   }
                   Relationships: [
                     
@@ -2074,6 +2102,12 @@ isOneToOne: false
                            },
 "record_compass_request":
 { Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_intro": boolean,"p_remind_code"?: string | null }; Returns: undefined
+                           },
+"followup_recipient_count":
+{ Args: { "p_only_finished": boolean }; Returns: number
+                           },
+"claim_followup_recipients":
+{ Args: { "p_letter": string,"p_limit": number }; Returns: { "subscriber_id": string,"email": string,"first_name": string,"unsubscribe_token": string }[]
                            },
 "claim_intro_confirm_reminders":
 { Args: { "p_limit": number }; Returns: { "id": string,"email": string,"first_name": string,"confirm_token": string,"unsubscribe_token": string,"reminder": number }[]

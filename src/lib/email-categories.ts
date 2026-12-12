@@ -5,6 +5,7 @@
 export const EMAIL_CATEGORIES = {
   bevezeto: "A Jelenlét Alapjai (bevezető levelek)",
   bevezeto_megerosites: "Feliratkozás megerősítése és emlékeztetők",
+  utanlevel: "Levelek a bevezető után",
   tervezo: "Ászana-gyakorlásterv",
   terkep: "Életmód-térkép",
   nyilt_est: "Meditációs Est és tréning: visszaigazolás",

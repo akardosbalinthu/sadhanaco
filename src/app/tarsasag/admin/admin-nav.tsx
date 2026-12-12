@@ -9,6 +9,7 @@ const ITEMS = [
   { href: "/esemenyek", label: "Élő események" },
   { href: "/blog", label: "Blog" },
   { href: "/bevezeto", label: "Bevezető" },
+  { href: "/levelek", label: "Levelek" },
   { href: "/tervezo", label: "Tervkérők" },
   { href: "/terkep", label: "Életmód-térkép" },
   { href: "/fiokok", label: "Fiókok" },
