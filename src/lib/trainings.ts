@@ -3,7 +3,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 
 /**
  * Egynapos élő tréning (2026. december 10., Bálint döntése): „Bevezetés a Jelenlétbe”, 9:00 és 17:00 között,
- * 29 960 Ft / fő, jelentkezés a weboldalon, bankkártyás fizetéssel. Bevezető nap, amelynek anyaga nem ütközik
+ * 21 270 Ft / fő (2026. december 12-től; korábban 29 960 Ft), jelentkezés a weboldalon, bankkártyás fizetéssel. Bevezető nap, amelynek anyaga nem ütközik
  * az Upāya Társaság (Skool) tananyagával: a Társaság moduljai erre építenek, de a tréning önmagában is kerek.
  * A céges szakasz 2026. december 10-én lekerült (a korábbi ajánlatkérések az adminban maradnak).
  *
@@ -87,7 +87,7 @@ const FALLBACK: TrainingItem[] = [
     is_online: false,
     starts_at: "2027-01-30T09:00:00+01:00",
     ends_at: "2027-01-30T17:00:00+01:00",
-    price_external_huf: 29960,
+    price_external_huf: 21270,
     registration_open: false,
     seats_left: null,
     donation_based: false,

@@ -5,7 +5,7 @@ export const trainingPath = (id: string) => `/elo-esemenyek/trening/${id}`;
 export const TRAINING_SCHEDULE = "9:00 és 17:00 között, ebédszünettel és rövid szünetekkel";
 
 /** Az egynapos tréning alapértelmezett részvételi díja (Ft / fő). */
-export const TRAINING_PRICE_HUF = 29960;
+export const TRAINING_PRICE_HUF = 21270;
 
 /**
  * Elégedettségi garancia (Bálint döntése, 2026. december 10.): a tréning végén kell jelezni, először szóban,

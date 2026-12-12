@@ -309,7 +309,7 @@ const sections: LegalSection[] = [
       <ul id="kepzes" className="scroll-mt-24">
         <li>
           Az egynapos élő tréningekre (az első: Bevezetés a Jelenlétbe) bárki jelentkezhet, aki magánszemélyként vásárol. A
-          részvételi díjat a tréning oldala tünteti fel (a Bevezetés a Jelenlétbe tréningé 29 960 Ft / fő), és a jelentkezéskor
+          részvételi díjat a tréning oldala tünteti fel (a Bevezetés a Jelenlétbe tréningé 21 270 Ft / fő), és a jelentkezéskor
           bankkártyával kell megfizetni a Stripe fizetési oldalán. A díj szolgáltatási díj; a szolgáltató alanyi adómentes
           (AAM), a díjról számlát állít ki.
         </li>
@@ -426,7 +426,7 @@ export default function TermsPage() {
           ritmusodban nyílik meg, külön díj nélkül; a gyakorlás nem helyettesíti az orvosi kezelést.
         </p>
       }
-      meta={`Verzió: 2026-12-10 · Hatályos: 2026. december 10.`}
+      meta={`Verzió: 2026-12-12 · Hatályos: 2026. december 12.`}
       sections={sections}
     />
   );
