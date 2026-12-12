@@ -55,7 +55,6 @@ function trainingLines(t: TrainingItem | null | undefined) {
     `Időpont: ${formatEventDate(t.starts_at)}, ${hm(t.starts_at)}${t.ends_at ? ` és ${hm(t.ends_at)} között` : ""}, ebédszünettel`,
     ...(t.location ? [`Helyszín: ${t.location}`] : []),
     `Részvételi díj: ${formatHuf(t.price_external_huf ?? TRAINING_PRICE_HUF)}`,
-    ...(t.seats_left != null && t.seats_left <= 5 && t.seats_left > 0 ? [`Szabad helyek: ${t.seats_left}`] : []),
   ];
   const href = t.id ? `${SITE_BASE}${trainingPath(t.id)}` : training;
   return { lines, button: { label: t.id && t.registration_open ? "Jelentkezem a tréningre" : "Megnézem a tréninget", href } };
@@ -525,8 +524,20 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { button: { label: "Megnézem a Meditációs Esteket", href: eveningsUrl, secondary: true } },
       {
-        p: "Ha évek óta meditálsz, és csak kíváncsi voltál a bevezetőre, vagy fel akartad frissíteni az alapokat: az Upāya Társaság online közösségében folytathatod. A Skoolon heti élő közös meditáció, vezetett gyakorlások és egy gyakorló közösség vár, a tagság 7 napig ingyen kipróbálható.",
+        p: "Ha évek óta meditálsz, és csak kíváncsi voltál a bevezetőre, vagy fel akartad frissíteni az alapokat: gyere az Upāya Társaságba, az online közösségembe a Skoolon. Itt végigjárhatod az Út a Belső Szabadsághoz programot, az Upāya-módszer három szakaszát: Jelenlét, Tudatosság, Szabadság. Mindegyik szakaszban egy tréning és egy 8+1 hetes integrációs program vár, hogy amit megértettél, a hétköznapjaidban is működjön.",
       },
+      { p: "A közösségben ezen felül:" },
+      {
+        ul: [
+          "hetente élő közös meditáció, amelyet felvételről is meghallgathatsz,",
+          "havonta kérdezz-felelek a gyakorlás közben felmerült kérdésekről,",
+          "biztonságos lótuszülés mesterkurzus, a térd és a csípő védelmével,",
+          "ászana-videótár: a saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások,",
+          "egészséges recepttár a hétköznapokra,",
+          "havi közös túra Magyarországon, és negyedévente személyes Társasági Találkozó Budapesten.",
+        ],
+      },
+      { p: "A tagság 7 napig ingyen kipróbálható." },
       { button: { label: "Kipróbálom a Skool-tagságot 7 napig ingyen", href: skool, secondary: true } },
       {
         p: "Ha bizonytalan vagy, melyik illik hozzád, írd meg válaszlevélben, hol tartasz most, és segítek dönteni. Ha most egyiket sem érzed időszerűnek, az is rendben van: amit ebben a két hétben felépítettél, az így is a tiéd.",
