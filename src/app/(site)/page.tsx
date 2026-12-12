@@ -126,7 +126,8 @@ export default async function HomePage() {
         <p className="mt-4 max-w-2xl font-serif text-xl leading-snug text-ink sm:text-2xl">
           Azonnal használható légzéstechnikák és meditációs eszközök a túlterhelt hétköznapokra.
         </p>
-        {/* Bizalmi sor (2026. december 12., audit): már az első képernyőn látszik, ki tanít, milyen végzettséggel, hol. */}
+        {/* Bizalmi sor (2026. december 12., audit): már az első képernyőn látszik, ki vezeti az alkalmakat, milyen végzettséggel, hol.
+            Gyűjtőnév a tréningre, a Meditációs Estre és a többi személyes alkalomra: „élő alkalmak” (Bálint kérése, 2026. december 12.). */}
         <Link href="/rolam" className="group mt-6 flex max-w-2xl items-center gap-4" data-track="fooldal-nyito-rolam">
           <Image
             src="/images/rolam/portre-feher-ing.webp"
@@ -143,7 +144,7 @@ export default async function HomePage() {
               Kardos Bálint
             </span>
             . RYT-500 jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok, 14 éves korom óta meditálok, és
-            Budapesten tanítok.
+            élő alkalmakat tartok Budapesten.
           </span>
         </Link>
         <PathCtaView
