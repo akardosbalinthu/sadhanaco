@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Adatkezelési tájékoztató · Kardos Bálint",
-  description: "Milyen személyes adatokat kezelünk az Upāya Társaság és a Nyílt Estek kapcsán, miért, mennyi ideig, és milyen jogaid vannak.",
+  description: "Milyen személyes adatokat kezelünk az Upāya Társaság és a Meditációs Estek kapcsán, miért, mennyi ideig, és milyen jogaid vannak.",
   path: "/adatkezeles",
 });
 
@@ -77,17 +77,17 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <Row what="Az Upāya Társaság díjfizetése és számlázása" why="a díjak beszedése és a bizonylatok kiállítása" basis="ezt a Skool végzi, a saját adatvédelmi tájékoztatója szerint" until="a Skool szabályai szerint" />
-        <Row what="A Nyílt Estek és az egynapos tréningek részvételi díjainak és a korábbi szolgáltatásoknak (egyéni program) a számlázási adatai: név, cím, e-mail-cím, összeg, a tétel megnevezése" why="a kiállított számlák megőrzése" basis="jogi kötelezettség (a számvitelről szóló 2000. évi C. törvény 169. §)" until="8 év" />
+        <Row what="A Meditációs Estek és az egynapos tréningek részvételi díjainak és a korábbi szolgáltatásoknak (egyéni program) a számlázási adatai: név, cím, e-mail-cím, összeg, a tétel megnevezése" why="a kiállított számlák megőrzése" basis="jogi kötelezettség (a számvitelről szóló 2000. évi C. törvény 169. §)" until="8 év" />
       </ul>
     ),
   },
   {
-    title: "Nyílt Meditációs Estek és egynapos tréningek",
+    title: "Meditációs Estek és egynapos tréningek",
     body: (
       <>
         <p id="nyilt-est" className="scroll-mt-24">
           <span id="kepzes" className="scroll-mt-24" />
-          A Nyílt Estekre és az egynapos tréningekre a weboldal űrlapján lehet jelentkezni (az alábbiak mindkettőre
+          A Meditációs Estekre és az egynapos tréningekre a weboldal űrlapján lehet jelentkezni (az alábbiak mindkettőre
           vonatkoznak; a tréningre egy jelentkezéssel egy hely foglalható), a részvételi díjat a Stripe fizetési oldalán fizeted meg.
           A jelentkezésed adatait a weboldal saját adatbázisa tárolja (a fizetésig így tudjuk megtartani a helyedet), és
           csak a szervező látja őket a weboldal védett admin felületén; külső űrlapba vagy táblázatba nem kerülnek. A
@@ -98,7 +98,7 @@ const sections: LegalSection[] = [
           <Row what="Fizetés: név, e-mail-cím, számlázási cím, a fizetett összeg és a fizetés azonosítója (a kártyaadatokat csak a Stripe látja), valamint az ÁSZF elfogadásának időpontja, IP-címed és böngésződ" why="a részvételi díj beszedése, a számla kiállítása és a feltételek elfogadásának igazolása" basis="szerződés teljesítése és jogi kötelezettség (számviteli törvény); a számlázási adatokat a Számlázás pont szerint őrizzük" until="a számlázási adatok 8 évig, a többi az esemény után legfeljebb 1 évig" />
           <Row what="Telefonszám (nem kötelező)" why="gyors kapcsolatfelvétel, ha az utolsó pillanatban változás történik" basis="szerződés teljesítése" until="az esemény után 30 napon belül töröljük" />
           <Row what="Az egészségi állapotodra vonatkozó válaszod (meglévő egészségügyi állapot, krónikus betegség, friss sérülés)" why="hogy a gyakorlást biztonságosan, rád figyelve vezethessük" basis="kifejezett hozzájárulásod (GDPR 9. cikk (2) a)), amelyet a jelentkezéskor adsz meg, és bármikor visszavonhatsz egy e-maillel" until="az esemény után 30 napon belül töröljük; csak a szervező látja" />
-          <Row what="Értesítéskérés az új Nyílt Estekről: keresztnév, e-mail-cím, a feliratkozás időpontja, és hogy mikor küldtünk értesítést" why="értesítő levél küldése, amikor új Nyílt Estet hirdetek meg" basis="hozzájárulásod (GDPR 6. cikk (1) a)), amelyet bármikor visszavonhatsz a levelekben lévő leiratkozó linkkel" until="leiratkozásig (az adat ezután 30 napon belül törlődik), legfeljebb a feliratkozástól számított 2 évig" />
+          <Row what="Értesítéskérés az új Meditációs Estekről: keresztnév, e-mail-cím, a feliratkozás időpontja, és hogy mikor küldtünk értesítést" why="értesítő levél küldése, amikor új Meditációs Estet hirdetek meg" basis="hozzájárulásod (GDPR 6. cikk (1) a)), amelyet bármikor visszavonhatsz a levelekben lévő leiratkozó linkkel" until="leiratkozásig (az adat ezután 30 napon belül törlődik), legfeljebb a feliratkozástól számított 2 évig" />
         </ul>
         <p id="ceges-ajanlat" className="scroll-mt-24">
           Céges ajánlatkérés a tréningre: ha a tréning oldalán ajánlatot kérsz a cégednek, az alábbi adatokat a weboldal saját
@@ -123,7 +123,7 @@ const sections: LegalSection[] = [
         <Row what="Saját, süti nélküli látogatottságmérés: a megtekintett oldal és címe, honnan érkeztél (a hivatkozó oldal címe, kampányjelölés), az ország (az IP-cím alapján becsülve), az eszköz típusa, a böngésző és az operációs rendszer neve, az oldalon töltött idő, a görgetés mélysége, a kattintások (például letöltés, külső link, gomb), a weboldalon belüli keresések szövege, az oldal betöltési sebessége és egy naponta változó, visszafejthetetlen látogatói azonosító, amelyet az IP-címedből és a böngésződ adataiból számolunk, de magát az IP-címet és a böngésző teljes azonosítóját nem tároljuk; az eszközödön semmit nem tárolunk, így napokon át és más oldalakon nem követünk" why="annak megértése, mely oldalak és cikkek hasznosak, honnan érkeznek a látogatók, és hol kell javítani a weboldalt" basis="jogos érdek (6. cikk (1) f)); tiltakozhatsz ellene egy e-maillel" until="25 hónap, utána automatikusan töröljük" />
         <Row what="A weboldalról küldött levelek naplója: a címzett e-mail-címe, a levél tárgya és típusa, a küldés ideje, és a levélküldő (Resend) jelzése alapján, hogy a levél kézbesült-e, visszapattant-e, megnyitottad-e, és melyik linkjére kattintottál" why="a levelek kézbesítésének ellenőrzése, a hibák felderítése, és annak megértése, mely levelek hasznosak" basis="jogos érdek (6. cikk (1) f)); tiltakozhatsz ellene egy e-maillel" until="13 hónap, utána automatikusan töröljük" />
         <Row what="Csak ha a sütisávban hozzájárulsz: sütiazonosítók, az eszközöd és a böngésződ adatai, a megtekintett oldalak, a kattintások és a görgetés, valamint a látogatásod képernyőfelvétele (a beírt adatok nélkül)" why="a weboldal használatának részletes elemzése és fejlesztése (Google Analytics a Google Tag Manageren keresztül, Microsoft Clarity)" basis="hozzájárulásod (6. cikk (1) a)), amelyet a lábléc „Süti-beállítások” gombjával bármikor visszavonhatsz" until="Google Analytics: a beállítás szerint legfeljebb 14 hónap; Microsoft Clarity: legfeljebb 13 hónap, a felvételek 30 nap" />
-        <Row what="Csak ha a sütisávban hozzájárulsz: a Meta Pixel sütiazonosítói, a megtekintett oldalak és a weboldalon végzett műveletek (például kattintás a csatlakozás gombra, Nyílt Est jelentkezés), az eszközöd és a böngésződ adatai, az IP-címed" why="a Facebookon és az Instagramon megjelenő hirdetéseim mérése, és annak lehetővé tétele, hogy a hirdetések azoknak jelenjenek meg, akiket érdekelhetnek" basis="hozzájárulásod (6. cikk (1) a)), amelyet a lábléc „Süti-beállítások” gombjával bármikor visszavonhatsz" until="a Meta Pixel sütije 90 napig; a Meta által kapott adatokra a Meta adatkezelési szabályai vonatkoznak" />
+        <Row what="Csak ha a sütisávban hozzájárulsz: a Meta Pixel sütiazonosítói, a megtekintett oldalak és a weboldalon végzett műveletek (például kattintás a csatlakozás gombra, Meditációs Est jelentkezés), az eszközöd és a böngésződ adatai, az IP-címed" why="a Facebookon és az Instagramon megjelenő hirdetéseim mérése, és annak lehetővé tétele, hogy a hirdetések azoknak jelenjenek meg, akiket érdekelhetnek" basis="hozzájárulásod (6. cikk (1) a)), amelyet a lábléc „Süti-beállítások” gombjával bármikor visszavonhatsz" until="a Meta Pixel sütije 90 napig; a Meta által kapott adatokra a Meta adatkezelési szabályai vonatkoznak" />
       </ul>
     ),
   },
@@ -158,7 +158,7 @@ const sections: LegalSection[] = [
           <li><strong>Google Ireland Ltd.</strong> (Google Tag Manager és Google Analytics, csak a hozzájárulásod után; Írország, az adatok az USA-ba is kerülhetnek)</li>
           <li><strong>Microsoft Ireland Operations Ltd.</strong> (Microsoft Clarity, csak a hozzájárulásod után; Írország, az adatok az USA-ba is kerülhetnek)</li>
           <li><strong>Meta Platforms Ireland Ltd.</strong> (Meta Pixel, csak a hozzájárulásod után; az adatok gyűjtésében és továbbításában a Metával közös adatkezelők vagyunk; Írország, az adatok az USA-ba is kerülhetnek)</li>
-          <li><strong>Stripe Payments Europe Ltd.</strong> (a Nyílt Estek és a korábbi szolgáltatások bankkártyás fizetése, Írország)</li>
+          <li><strong>Stripe Payments Europe Ltd.</strong> (a Meditációs Estek és a korábbi szolgáltatások bankkártyás fizetése, Írország)</li>
           <li><strong>Resend</strong> (tranzakciós e-mailek, USA; az EU és az USA közötti adatvédelmi keretrendszer alapján)</li>
           <li><strong>BunnyWay d.o.o. (bunny.net)</strong> (hang- és videóanyagok, Szlovénia)</li>
           <li><strong>Google Ireland Ltd.</strong> (Google Meet: élő online alkalmak; Írország)</li>

@@ -118,7 +118,7 @@ A legtöbben a második-harmadik héten hagyják abba. Nem azért, mert nem műk
 - **Ugyanabban az időben, ugyanott.** A test és az elme gyorsan megtanulja a mintát.
 - **Kösd egy meglévő szokáshoz:** reggeli kávé vagy tea után, fogmosás után.
 - **Tedd könnyűvé:** a párna vagy a szék legyen kéznél, az időzítő beállítva.
-- **Gyakorolj másokkal.** A közös gyakorlás az egyik legerősebb motiváció. Ezért tartok Budapesten [Nyílt Meditációs Esteket](/nyilt-estek), és ezért működik online közösségként az [Upāya Társaság](/upaya-tarsasag), hetente élő közös meditációval.
+- **Gyakorolj másokkal.** A közös gyakorlás az egyik legerősebb motiváció. Ezért tartok Budapesten [Meditációs Esteket](/nyilt-estek), és ezért működik online közösségként az [Upāya Társaság](/upaya-tarsasag), hetente élő közös meditációval.
 
 Az elején nehéz lehet leülni és „semmit sem tenni”, miközben annyi mindenre kellene figyelni. Rendszeresen előfordul, hogy már a meditáció első perceiben jön egy ötlet, ami sürgős, fontos, és azonnal végre kell hajtani. Úgy érzed, muszáj megszakítani a gyakorlást... Ilyenkor az ego első hadurával állsz szemben: a gondolatok és a felismerések urával.
 

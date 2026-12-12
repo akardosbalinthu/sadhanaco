@@ -43,12 +43,12 @@ export default async function BookingPage({ searchParams }: { searchParams: SP }
       <main className="py-16">
         <PageHeader eyebrow="Időpontfoglalás" title={`Üdvözöllek, ${first}!`}>
           <p>
-            Konzultációs időpontot ezen a linken nem lehet foglalni. Szeretettel várlak egy Nyílt Meditációs Esten, vagy
+            Konzultációs időpontot ezen a linken nem lehet foglalni. Szeretettel várlak egy Meditációs Esten, vagy
             nézd meg az Upāya Társaságot, ahol hétről hétre együtt gyakorlunk.
           </p>
         </PageHeader>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/elo-esemenyek#nyilt-estek" className={buttonPrimary}>Közelgő Nyílt Estek</Link>
+          <Link href="/elo-esemenyek#nyilt-estek" className={buttonPrimary}>Közelgő Meditációs Estek</Link>
           <a href={skoolHref()} className={buttonSecondary}>Az Upāya Társaság a Skoolon</a>
         </div>
       </main>

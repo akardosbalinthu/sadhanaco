@@ -32,9 +32,9 @@ const GOOD_TO_KNOW = [
 const BENEFIT_ICONS = [Lightbulb, HeartHandshake, Sunrise, Waves, SproutIcon, Users];
 
 export const metadata = pageMeta({
-  title: "Élő események Budapesten: Bevezetés a Jelenlétbe tréning és Nyílt Meditációs Estek · Kardos Bálint",
+  title: "Élő események Budapesten: Bevezetés a Jelenlétbe tréning és Meditációs Estek · Kardos Bálint",
   description:
-    "Személyesen, Budapesten: Bevezetés a Jelenlétbe, egynapos tréning a légzés, a figyelem és a testérzékelés alapjairól, és havonta Nyílt Meditációs Est kis csoportban, előzetes tapasztalat nélkül.",
+    "Személyesen, Budapesten: Bevezetés a Jelenlétbe, egynapos tréning a légzés, a figyelem és a testérzékelés alapjairól, és havonta Meditációs Est kis csoportban, előzetes tapasztalat nélkül.",
   path: "/elo-esemenyek",
   shareTitle: "Élő események Budapesten · Kardos Bálint",
 });
@@ -63,7 +63,7 @@ export default async function LiveEventsPage() {
           <p>
             Kétféle alkalmat tartok. Az <a href="#trening" className="text-forest underline decoration-gold/50 underline-offset-4">egynapos tréningen</a> egy
             teljes napon át, kis csoportban ismered meg a légzés, a figyelem és a testérzékelés alapjait. A{" "}
-            <a href="#nyilt-estek" className="text-forest underline decoration-gold/50 underline-offset-4">Nyílt Meditációs Esten</a> egy estére
+            <a href="#nyilt-estek" className="text-forest underline decoration-gold/50 underline-offset-4">Meditációs Esten</a> egy estére
             leteszed a hetet, és megtapasztalod, milyen, amikor a tested a készenlétből visszavált nyugalomba.
           </p>
           <p>Egyikhez sem kell előzetes tapasztalat.</p>
@@ -116,7 +116,7 @@ export default async function LiveEventsPage() {
       <section id="nyilt-estek" data-reveal className={`${trainings.length > 0 ? "" : "mt-14 "}scroll-mt-24`} aria-labelledby="alkalmak">
         <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Havonta egyszer</p>
         <h2 id="alkalmak" className="mt-3 text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">
-          Nyílt Meditációs Estek
+          Meditációs Estek
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">
           Egy este, amikor nem kell megfelelned semminek. Kis csoportban, telefon nélkül, vezetett légzés- és figyelemgyakorlással.

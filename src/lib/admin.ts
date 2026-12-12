@@ -96,7 +96,7 @@ export const STATUS_LABEL: Record<string, string> = {
   paused: "szüneteltetve",
 };
 export const EVENT_KIND_LABEL = {
-  nyilt_est: "Nyílt Meditációs Est",
+  nyilt_est: "Meditációs Est",
   gyakorlonap: "Élő Gyakorlónap",
   elvonulas: "Szabadság Elvonulás",
   online_meditacio: "Online közös meditáció",

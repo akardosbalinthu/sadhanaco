@@ -12,7 +12,7 @@ export const metadata = {
 
 const navLink = "transition-colors duration-300 hover:text-gold-ink";
 
-/** A tarsasag aldomain csak az admin felületet szolgálja ki (Nyílt Estek, blog, számlák). */
+/** A tarsasag aldomain csak az admin felületet szolgálja ki (Meditációs Estek, blog, számlák). */
 export default async function AdminShell({ children }: { children: React.ReactNode }) {
   let loggedIn = false;
   try {

@@ -3,7 +3,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { buildIcs, openEveningCalendar } from "@/lib/calendar";
 import { resolvedSiteUrl } from "@/lib/site";
 
-/** Egy Nyílt Est naptárfájlja (.ics) a nyilvános adatokból. */
+/** Egy Meditációs Est naptárfájlja (.ics) a nyilvános adatokból. */
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { data } = await createPublicClient().rpc("public_open_evenings");

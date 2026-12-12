@@ -8,7 +8,7 @@ import { createPublicClient } from "@/lib/supabase/public";
  * A céges szakasz 2026. december 10-én lekerült (a korábbi ajánlatkérések az adminban maradnak).
  *
  * Az időpont, a helyszín, a díj és a létszám az adatbázisban van (events, kind = 'kepzes'; admin: Élő események),
- * a jelentkezés és a fizetés ugyanúgy működik, mint a Nyílt Esteknél. Ez a fájl a szöveges tartalmat adja,
+ * a jelentkezés és a fizetés ugyanúgy működik, mint a Meditációs Esteknél. Ez a fájl a szöveges tartalmat adja,
  * és tartalékként a meghirdetett tréninget arra az esetre, ha az adatbázis éppen nem érhető el.
  * A gyakorlatok nevét a nyilvános felületen nem soroljuk fel.
  */

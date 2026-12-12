@@ -88,7 +88,7 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
           )}
         </GildedCard>
         <GildedCard>
-          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Következő Nyílt Est</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Következő Meditációs Est</p>
           {next ? (
             <>
               <p className="mt-3 font-serif text-2xl text-forest">{fmtDateTime(next.starts_at)}</p>
@@ -103,7 +103,7 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
             <>
               <p className="mt-3 text-sm text-ink-soft">Nincs kiírt est.</p>
               <Link href={tp("/admin/esemenyek")} className={cardLink}>
-                Új Nyílt Est
+                Új Meditációs Est
               </Link>
             </>
           )}

@@ -2,6 +2,7 @@ import "server-only";
 import { COMMUNITY } from "@/lib/community";
 import { INTRO } from "@/lib/intro";
 import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
+import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
 import { TRAINING_GUARANTEE, TRAINING_INCLUDES, TRAINING_PRICE_HUF, trainingPath } from "@/lib/training-path";
 import type { TrainingItem } from "@/lib/trainings";
 
@@ -30,6 +31,7 @@ export type IntroLetter = { subject: string; preview: string; blocks: Block[] };
 const skool = COMMUNITY.skoolUrl ?? "https://akardosbalint.hu/upaya-tarsasag#tagsag";
 /** Az egynapos élő tréning (Bevezetés a Jelenlétbe) az Élő események oldalon. */
 const training = "https://akardosbalint.hu/elo-esemenyek";
+const eveningsUrl = "https://akardosbalint.hu/elo-esemenyek#nyilt-estek";
 
 /**
  * A tárgysor vége (2026. december 12., Bálint kérése): „(Jelenlét Alapozó 14/X. nap)”. Az 1. levél a megerősítéskor megy,
@@ -492,7 +494,8 @@ export const INTRO_LETTERS: IntroLetter[] = [
       { p: "Holnap még egyszer írok: arról, hogyan léphetsz tovább innen.\nBálint" },
     ],
   },
-  // 16. Továbblépés (a 14 nap után, a leckék közé nem számít): elsősorban az egynapos tréning, másodsorban a Skool
+  // 16. Továbblépés (a 14 nap után, a leckék közé nem számít): kezdőknek az egynapos tréning, aki előbb személyesen
+  // megismerne, annak a Meditációs Est, a régóta gyakorlóknak a Skool
   {
     subject: "Hogyan tovább? Gyakoroljunk együtt egy teljes napot",
     preview: "A két hét után a természetes következő lépés: egy nap személyesen, kis csoportban.",
@@ -514,12 +517,16 @@ export const INTRO_LETTERS: IntroLetter[] = [
       { p: TRAINING_GUARANTEE },
       { h: "Melyik a te következő lépésed?" },
       {
-        ul: [
-          "Ha most kezdted a meditációt, vagy a napi 10 perc még kihívás: gyere el a tréningre. Egy nap alatt személyes visszajelzést kapsz mindarra, amit egyedül nehéz észrevenni, és biztos alapokkal folytathatod otthon.",
-          "Ha korábban is meditáltál már, és a napi 15-30 perc gyakorlás nem okoz gondot: az Upāya Társaság online közösségében folytathatod. A Skoolon heti élő közös meditáció, vezetett gyakorlások és egy gyakorló közösség vár, a tagság 7 napig ingyen kipróbálható.",
-        ],
+        p: "Ha most kezdted a meditációt, és korábban nem gyakoroltál rendszeresen: gyere el a tréningre. Egy nap alatt személyes visszajelzést kapsz mindarra, amit egyedül nehéz észrevenni, és biztos alapokkal folytathatod otthon.",
       },
       { trainingButton: true },
+      {
+        p: `Ha előbb személyesen megismernél, mielőtt egy egész napot együtt töltünk: gyere el egy Meditációs Estre. Havonta egy este gyakorlunk együtt Budapesten, kis csoportban. A részvétel ${formatHuf(OPEN_EVENING_PRICE_HUF)}.`,
+      },
+      { button: { label: "Megnézem a Meditációs Esteket", href: eveningsUrl, secondary: true } },
+      {
+        p: "Ha évek óta meditálsz, és csak kíváncsi voltál a bevezetőre, vagy fel akartad frissíteni az alapokat: az Upāya Társaság online közösségében folytathatod. A Skoolon heti élő közös meditáció, vezetett gyakorlások és egy gyakorló közösség vár, a tagság 7 napig ingyen kipróbálható.",
+      },
       { button: { label: "Kipróbálom a Skool-tagságot 7 napig ingyen", href: skool, secondary: true } },
       {
         p: "Ha bizonytalan vagy, melyik illik hozzád, írd meg válaszlevélben, hol tartasz most, és segítek dönteni. Ha most egyiket sem érzed időszerűnek, az is rendben van: amit ebben a két hétben felépítettél, az így is a tiéd.",
@@ -587,7 +594,7 @@ export function renderIntroLetter(
   // maga a továbblépésről szól, ott ez nem kell.
   const liveLead = "Ha személyesen gyakorolnál velem, gyere el a Bevezetés a Jelenlétbe egynapos tréningre Budapesten.";
   const liveLabel = "Megnézem a tréninget";
-  const joinLead = "Ha már rendszeresen meditálsz, az Upāya Társaság online közösségében is folytathatod: a Skool-tagság 7 napig ingyenesen kipróbálható.";
+  const joinLead = "Ha már évek óta meditálsz, az Upāya Társaság online közösségében is folytathatod: a Skool-tagság 7 napig ingyenesen kipróbálható.";
   const joinLabel = "Kipróbálom a Skool-tagságot";
   if (step < INTRO_LETTERS.length) {
     html.push(

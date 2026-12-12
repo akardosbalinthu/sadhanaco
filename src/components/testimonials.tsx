@@ -1,8 +1,8 @@
 import { SectionTitle } from "@/components/ornaments";
 import { FEEDBACK, FEEDBACK_SUMMARY, fmtScore } from "@/lib/testimonials";
 
-/** A Nyílt Est résztvevőinek valódi visszajelzései: rövid blokk az összesített átlagpontszámmal és az idézetekkel. */
-export function Testimonials({ eyebrow = "Visszajelzések", title = "Akik már eljöttek egy Nyílt Estre" }: { eyebrow?: string; title?: string }) {
+/** A Meditációs Est résztvevőinek valódi visszajelzései: rövid blokk az összesített átlagpontszámmal és az idézetekkel. */
+export function Testimonials({ eyebrow = "Visszajelzések", title = "Akik már eljöttek egy Meditációs Estre" }: { eyebrow?: string; title?: string }) {
   return (
     <div>
       <SectionTitle eyebrow={eyebrow} title={title} />
@@ -15,7 +15,7 @@ export function Testimonials({ eyebrow = "Visszajelzések", title = "Akik már e
           <li key={i}>
             <figure className="flex h-full flex-col rounded-lg border border-line bg-paper px-5 py-5">
               <blockquote className="flex-1 font-serif text-lg leading-relaxed text-forest">„{f.quote}”</blockquote>
-              <figcaption className="mt-4 text-sm text-ink-soft">Nyílt Est-résztvevő</figcaption>
+              <figcaption className="mt-4 text-sm text-ink-soft">Meditációs Est-résztvevő</figcaption>
             </figure>
           </li>
         ))}

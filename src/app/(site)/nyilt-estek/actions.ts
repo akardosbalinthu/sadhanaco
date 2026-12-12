@@ -23,7 +23,7 @@ const MESSAGES: Record<string, string> = {
   privacy: "Kérlek, fogadd el az adatkezelési tájékoztatót.",
 };
 
-/** Feliratkozás a Nyílt Est értesítési listára: rögzítés, majd egy rövid visszaigazoló levél leiratkozó linkkel. */
+/** Feliratkozás a Meditációs Est értesítési listára: rögzítés, majd egy rövid visszaigazoló levél leiratkozó linkkel. */
 export async function joinOpenEveningWaitlist(_prev: WaitlistState, fd: FormData): Promise<WaitlistState> {
   // Robotcsapda: ember nem tölti ki ezt a rejtett mezőt.
   const trap = fd.get("website");
@@ -54,9 +54,9 @@ export async function joinOpenEveningWaitlist(_prev: WaitlistState, fd: FormData
 
   const site = resolvedSiteUrl().replace(/\/$/, "");
   // A visszaigazoló levél hibája nem akasztja meg a feliratkozást: a cím már a listán van.
-  await sendEmail(d.email, "Szólok, amikor lesz új Nyílt Est", [
+  await sendEmail(d.email, "Szólok, amikor lesz új Meditációs Est", [
     `Kedves ${r.first_name ?? d.firstName}!`,
-    "Köszönöm, hogy feliratkoztál. Amikor kiírok egy új Nyílt Meditációs Estet, küldök róla egy rövid levelet, hogy időben lefoglalhasd a helyed.",
+    "Köszönöm, hogy feliratkoztál. Amikor kiírok egy új Meditációs Estet, küldök róla egy rövid levelet, hogy időben lefoglalhasd a helyed.",
     "Más levelet erre a címre nem küldök.",
     `Ha mégsem szeretnél értesítést kapni, itt leiratkozhatsz: ${site}/nyilt-estek/leiratkozas?t=${r.unsubscribe_token}`,
     "Bálint",
@@ -66,7 +66,7 @@ export async function joinOpenEveningWaitlist(_prev: WaitlistState, fd: FormData
 
 export type WaitlistUnsubState = { status: "idle" | "ok" | "error" };
 
-/** Leiratkozás a Nyílt Est értesítőkről (a levelekben lévő linkről). */
+/** Leiratkozás a Meditációs Est értesítőkről (a levelekben lévő linkről). */
 export async function leaveOpenEveningWaitlist(_prev: WaitlistUnsubState, fd: FormData): Promise<WaitlistUnsubState> {
   const token = z.string().uuid().safeParse(fd.get("t"));
   if (!token.success) return { status: "error" };

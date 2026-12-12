@@ -13,7 +13,7 @@ const label = "mb-1.5 block text-sm text-ink";
 const hint = "mt-1 block text-xs text-ink-soft";
 
 /**
- * A Nyílt Est és az egynapos tréning jelentkezési űrlapja; a jelentkezés az adatbázisba kerül, és az admin felületen látszik.
+ * A Meditációs Est és az egynapos tréning jelentkezési űrlapja; a jelentkezés az adatbázisba kerül, és az admin felületen látszik.
  * Elküldés után a Stripe fizetési oldalára visz. A tréningre jelentkezésenként egy hely foglalható (`training`).
  */
 export function OpenEveningForm({ eventId, price, training = false }: { eventId: string; price: number; training?: boolean }) {

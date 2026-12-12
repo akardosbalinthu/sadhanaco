@@ -26,7 +26,7 @@ export interface WebhookDeps {
   sendProgramWelcome: (email: string, name: string, startsOn: string, created: boolean) => Promise<void>;
   /** Egyéni program: sikertelen részlet — levél az ügyfélnek és Bálintnak. */
   sendProgramPaymentFailed: (email: string, name: string) => Promise<void>;
-  /** Nyílt Est: a fizetett jelentkezés visszaigazoló levele (egyszer). */
+  /** Meditációs Est: a fizetett jelentkezés visszaigazoló levele (egyszer). */
   finalizeOpenEvening: (registrationId: string) => Promise<void>;
 }
 
@@ -209,7 +209,7 @@ async function onCheckoutCompleted(s: Stripe.Checkout.Session, d: WebhookDeps) {
     return;
   }
 
-  // Nyílt Est és egynapos tréning (2026. december 10.): ugyanaz a foglalás, külön számlatétel-kód.
+  // Meditációs Est és egynapos tréning (2026. december 10.): ugyanaz a foglalás, külön számlatétel-kód.
   if (kind === "open_evening_guest" || kind === "training_guest") {
     if (s.payment_status !== "paid" || !s.metadata?.registration_id) return;
     const regId = s.metadata.registration_id;

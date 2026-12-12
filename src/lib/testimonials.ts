@@ -1,5 +1,5 @@
 /**
- * Valódi résztvevői visszajelzések (2026. december 9., Bálint átadta): a Nyílt Meditációs Est névtelen,
+ * Valódi résztvevői visszajelzések (2026. december 9., Bálint átadta): a Meditációs Est névtelen,
  * „Villám-visszajelzés” űrlapjának kitöltései. A pontszámok és az idézetek szó szerint az űrlapból valók;
  * kitalált vagy szerkesztett vélemény nem kerülhet ide (ARCULAT.md, hangnem.md).
  */
@@ -26,7 +26,7 @@ export const FEEDBACK_QUESTIONS = [
   {
     key: "recommend",
     label: "Ajánlás",
-    question: "Mennyire ajánlanád a következő Nyílt Estünket egy barátodnak vagy kollégádnak?",
+    question: "Mennyire ajánlanád a következő Meditációs Estünket egy barátodnak vagy kollégádnak?",
     top: "Mindenképp elhívnám magammal legközelebb",
     meaning: "ajánlaná másnak, és legközelebb mindenképp elhívna magával valakit",
   },

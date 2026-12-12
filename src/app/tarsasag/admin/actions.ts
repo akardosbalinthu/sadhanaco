@@ -28,7 +28,7 @@ function done(path: string, error: { message: string } | null, ok: string): neve
   back(path, error ? { hiba: error.message } : { ok });
 }
 
-/** A nyilvános oldalak (Élő események, Nyílt Est és tréning oldalai, főoldal) frissítése esemény-módosítás után. */
+/** A nyilvános oldalak (Élő események, Meditációs Est és tréning oldalai, főoldal) frissítése esemény-módosítás után. */
 function refreshPublic() {
   revalidatePath("/elo-esemenyek", "layout");
   revalidatePath("/nyilt-estek", "layout");
@@ -36,7 +36,7 @@ function refreshPublic() {
 }
 
 const eventKind = z.enum(["nyilt_est", "kepzes"]);
-const kindName = (k: string) => (k === "kepzes" ? "A tréning" : "A Nyílt Est");
+const kindName = (k: string) => (k === "kepzes" ? "A tréning" : "A Meditációs Est");
 
 // ---------------------------------------------------------------------------
 // Áttekintés
@@ -64,7 +64,7 @@ export async function setRole(formData: FormData) {
 }
 
 // ---------------------------------------------------------------------------
-// Élő események: Nyílt Estek és egynapos tréningek (2026. december 10.)
+// Élő események: Meditációs Estek és egynapos tréningek (2026. december 10.)
 // ---------------------------------------------------------------------------
 
 export async function createEvent(formData: FormData) {
@@ -113,8 +113,8 @@ export async function createEvent(formData: FormData) {
           ? "A tréning létrejött, és kikerült az Élő események oldalra."
           : "A tréning létrejött piszkozatként."
         : row.is_published
-          ? "A Nyílt Est létrejött és kikerült az oldalra; az értesítési listán szereplők levelet kapnak."
-          : "A Nyílt Est létrejött piszkozatként.",
+          ? "A Meditációs Est létrejött és kikerült az oldalra; az értesítési listán szereplők levelet kapnak."
+          : "A Meditációs Est létrejött piszkozatként.",
   });
 }
 
@@ -148,15 +148,15 @@ async function setEventState(formData: FormData, op: "publish" | "unpublish" | "
   );
 }
 
-/** Közzétett Nyílt Est → levél az értesítési listára (eseményenként egyszer). */
+/** Közzétett Meditációs Est → levél az értesítési listára (eseményenként egyszer). */
 async function announceEvent(supabase: Admin, id: string) {
   const { data: e } = await supabase.from("events").select("kind, starts_at, is_online, location, price_external_huf, donation_based").eq("id", id).single();
   if (!e || e.kind !== "nyilt_est") return;
   const where = e.is_online ? "online, élőben" : e.location ?? "a helyszínt hamarosan megírom";
   announceOpenEveningToWaitlist(id, {
-    subject: `Új Nyílt Meditációs Est: ${whenFmt.format(new Date(e.starts_at))}`,
+    subject: `Új Meditációs Est: ${whenFmt.format(new Date(e.starts_at))}`,
     paragraphs: [
-      "Kiírtam a következő Nyílt Meditációs Estet, és ahogy kérted, szólok.",
+      "Kiírtam a következő Meditációs Estet, és ahogy kérted, szólok.",
       `Időpont: ${whenFmt.format(new Date(e.starts_at))}. Helyszín: ${where}.`,
       ...(e.price_external_huf && !e.donation_based
         ? [`Részvételi díj: ${formatHuf(e.price_external_huf)} / fő, a jelentkezéskor bankkártyával fizetve.`]
@@ -167,7 +167,7 @@ async function announceEvent(supabase: Admin, id: string) {
   });
 }
 
-/** Meglévő Nyílt Est adomány alapúvá tétele (az árak 0-ra állnak) vagy visszaállítása. */
+/** Meglévő Meditációs Est adomány alapúvá tétele (az árak 0-ra állnak) vagy visszaállítása. */
 export async function setDonationBased(formData: FormData) {
   const { supabase } = await requireAdmin();
   const id = uuid.parse(formData.get("id"));

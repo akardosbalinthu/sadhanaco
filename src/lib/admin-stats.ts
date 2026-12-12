@@ -132,7 +132,7 @@ export const EVENT_LABEL: Record<string, string> = {
   letoltes: "Letöltés",
   kapcsolat: "E-mail vagy telefon link",
   "bevezeto-feliratkozas": "Feliratkozás a bevezetőre",
-  "nyilt-est-ertesites": "Nyílt Est értesítés kérése",
+  "nyilt-est-ertesites": "Meditációs Est értesítés kérése",
   "tervezo-kitoltes": "Ászanatervező kitöltése",
   "exit-popup-megjelenes": "Kilépési ablak megjelent",
   "exit-popup-bezaras": "Kilépési ablak bezárva",

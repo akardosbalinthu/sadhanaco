@@ -55,8 +55,8 @@ const HINTS: Record<string, string> = {
 };
 
 /**
- * Nyílt Est és egynapos tréning jelentkezése (fizetős): hely tartása az adatbázisban
- * (reserve_open_evening; Nyílt Estre 1 vagy 2 hely, tréningre 1) → a feltételek elfogadásának rögzítése → Stripe Checkout.
+ * Meditációs Est és egynapos tréning jelentkezése (fizetős): hely tartása az adatbázisban
+ * (reserve_open_evening; Meditációs Estre 1 vagy 2 hely, tréningre 1) → a feltételek elfogadásának rögzítése → Stripe Checkout.
  * A sikeres fizetést a Stripe webhook véglegesíti (visszaigazoló levél); a jelentkezők az admin felületen látszanak.
  */
 export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): Promise<OpenEveningState> {
@@ -145,7 +145,7 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
             unit_amount: unit * 100,
             ...(product?.stripe_product_id
               ? { product: product.stripe_product_id }
-              : { product_data: { name: training ? `${ev?.title ?? "Egynapos tréning"} (egynapos tréning)` : `Nyílt Meditációs Est: ${ev?.title ?? ""}` } }),
+              : { product_data: { name: training ? `${ev?.title ?? "Egynapos tréning"} (egynapos tréning)` : `Meditációs Est: ${ev?.title ?? ""}` } }),
           },
         },
       ],

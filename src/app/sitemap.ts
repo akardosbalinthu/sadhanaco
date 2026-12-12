@@ -36,7 +36,7 @@ const PAGES: {
   { path: "/impresszum", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-11-25" },
 ];
 
-// Óránként frissül, hogy az új Nyílt Estek is bekerüljenek.
+// Óránként frissül, hogy az új Meditációs Estek is bekerüljenek.
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -48,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: p.priority,
   }));
 
-  // A meghirdetett Nyílt Estek saját oldalai (Event strukturált adattal). Hiba esetén a lista nélkül is működik.
+  // A meghirdetett Meditációs Estek saját oldalai (Event strukturált adattal). Hiba esetén a lista nélkül is működik.
   let events: MetadataRoute.Sitemap = [];
   try {
     const { data } = await createPublicClient().rpc("public_open_evenings");

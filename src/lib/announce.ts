@@ -25,7 +25,7 @@ export function announceToMembers(
     if (!recipients?.length) return;
 
     const site = resolvedSiteUrl().replace(/\/$/, "");
-    // A linkPath a résztvevői felületen belüli útvonal, vagy teljes cím (például a fő oldal Nyílt Estek oldala).
+    // A linkPath a résztvevői felületen belüli útvonal, vagy teljes cím (például a fő oldal Meditációs Estek oldala).
     const href = /^https?:\/\//.test(content.linkPath) ? content.linkPath : `${resolvedTarsasagUrl().replace(/\/$/, "")}${content.linkPath}`;
     const link = { href, label: content.linkLabel };
     const messages: BulkMessage[] = recipients.map((r) => {
@@ -53,7 +53,7 @@ export function announceToMembers(
 }
 
 /**
- * Új Nyílt Est közzététele → értesítő levél a Nyílt Est értesítési listára (2026. december 7.).
+ * Új Meditációs Est közzététele → értesítő levél a Meditációs Est értesítési listára (2026. december 7.).
  * Eseményenként egyszer (claim_open_evening_waitlist); a háttérben fut, minden levélben leiratkozó linkkel.
  */
 export function announceOpenEveningToWaitlist(id: string, content: { subject: string; paragraphs: string[] }) {
@@ -67,7 +67,7 @@ export function announceOpenEveningToWaitlist(id: string, content: { subject: st
     const messages: BulkMessage[] = recipients.map((r) => {
       const unsubPage = `${site}/nyilt-estek/leiratkozas?t=${r.unsubscribe_token}`;
       const { html, text } = renderEmail([`Kedves ${r.first_name}!`, ...content.paragraphs], link, {
-        text: "Azért kapod ezt a levelet, mert értesítést kértél az új Nyílt Meditációs Estekről.",
+        text: "Azért kapod ezt a levelet, mert értesítést kértél az új Meditációs Estekről.",
         href: unsubPage,
         label: "Leiratkozom ezekről a levelekről",
       });
@@ -81,6 +81,6 @@ export function announceOpenEveningToWaitlist(id: string, content: { subject: st
       };
     });
     const res = await sendBulk(messages);
-    if (res.failed > 0) console.error(`Nyílt Est értesítő (${id}): ${res.failed} levél nem ment ki, ${res.sent} kiment.`);
+    if (res.failed > 0) console.error(`Meditációs Est értesítő (${id}): ${res.failed} levél nem ment ki, ${res.sent} kiment.`);
   });
 }

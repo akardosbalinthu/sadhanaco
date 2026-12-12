@@ -81,8 +81,8 @@ export const RESULT_TEXT = {
   longTerm: "Ez az első lépés, és már ma megteheted. A programban hétről hétre erre építünk.",
   qualified: "A válaszaid alapján most jó időben vagy. Beszéljünk egy ismerkedő konzultáción.",
   qualifiedCta: "Időpontot választok",
-  later: "Úgy tűnik, most még nem sürget a kezdés, és ez rendben van. Addig gyere el egy Nyílt Estre, és nézd meg, hogyan dolgozom.",
-  laterCta: "Közelgő Nyílt Estek",
+  later: "Úgy tűnik, most még nem sürget a kezdés, és ez rendben van. Addig gyere el egy Meditációs Estre, és nézd meg, hogyan dolgozom.",
+  laterCta: "Közelgő Meditációs Estek",
 };
 
 export type Answers = Record<QuestionKey, number>;
@@ -158,8 +158,8 @@ export const RESULT_TEXT_V4 = {
   longTerm: "Ez egy kis lépés, és már ma megteheted. A mentorálás során erre építünk, a te helyzeteidre szabva.",
   qualified: "A válaszaid alapján most jó időben vagy. Válassz időpontot az ingyenes, 55 perces online konzultációhoz.",
   qualifiedCta: "Időpontot választok",
-  later: "Úgy tűnik, most még nem sürget a kezdés, és ez rendben van. Addig gyere el egy Nyílt Meditációs Estre, és nézd meg, hogyan dolgozom.",
-  laterCta: "Közelgő Nyílt Estek",
+  later: "Úgy tűnik, most még nem sürget a kezdés, és ez rendben van. Addig gyere el egy Meditációs Estre, és nézd meg, hogyan dolgozom.",
+  laterCta: "Közelgő Meditációs Estek",
 };
 
 /** „Honnan hallottál rólam?” – nem kötelező válaszlehetőségek. */
@@ -169,7 +169,7 @@ export const HEARD_FROM = {
   facebook: "Facebook",
   tiktok: "TikTok",
   ismeros: "Egy ismerősöm ajánlotta",
-  nyilt_est: "Nyílt Meditációs Esten voltam",
+  nyilt_est: "Meditációs Esten voltam",
   kereses: "Google-keresés",
   egyeb: "Máshonnan",
 } as const;

@@ -96,7 +96,7 @@ async function latestPosts() {
 const eyebrow = "text-xs uppercase tracking-[0.18em] text-gold-ink";
 const linkArrow = "inline-flex items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-300 hover:decoration-gold";
 
-/** A következő meghirdetett Nyílt Est (hiba esetén nincs). */
+/** A következő meghirdetett Meditációs Est (hiba esetén nincs). */
 async function nextOpenEvening() {
   try {
     const { data } = await createPublicClient().rpc("public_open_evenings");
@@ -218,7 +218,7 @@ export default async function HomePage() {
         <StartGuide className="mt-8" />
       </section>
 
-      {/* 2. lépés: élő tréning (és mellette, csendesebben, a Nyílt Est) */}
+      {/* 2. lépés: élő tréning (és mellette, csendesebben, a Meditációs Est) */}
       <section id="elo" aria-labelledby="elo-cim" className="band mt-20 scroll-mt-24 py-16">
         <div className="max-w-3xl">
           <p className={eyebrow}>2. lépés · Személyesen, Budapesten</p>
@@ -281,7 +281,7 @@ export default async function HomePage() {
           </GildedCard>
         )}
 
-        {/* A Nyílt Est csendesebb, egysoros ajánló: egy estére is el lehet jönni */}
+        {/* A Meditációs Est csendesebb, egysoros ajánló: egy estére is el lehet jönni */}
         <div className="relative mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-xl border border-line bg-paper px-6 py-5 transition-colors duration-500 hover:border-gold/60">
           <div>
             <p className="font-serif text-xl text-forest">
@@ -290,7 +290,7 @@ export default async function HomePage() {
                 data-umami-event="fooldal-nyilt-est"
                 className="after:absolute after:inset-0 after:rounded-xl"
               >
-                Előbb csak egy estére jönnél? Nyílt Meditációs Est
+                Előbb csak egy estére jönnél? Meditációs Est
               </Link>
             </p>
             <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-ink-soft">

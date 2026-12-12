@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const when = `${formatEventDate(event.starts_at)}, ${formatTime(event.starts_at)}`;
   const where = event.is_online ? "online" : (event.location ?? "Budapest");
   return pageMeta({
-    title: `${event.title} · ${when} · Nyílt Meditációs Est`,
-    description: `Nyílt Meditációs Est ${when}, helyszín: ${where}. Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül.`,
+    title: `${event.title} · ${when} · Meditációs Est`,
+    description: `Meditációs Est ${when}, helyszín: ${where}. Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül.`,
     path: `/nyilt-estek/${event.id}`,
   });
 }
@@ -89,7 +89,7 @@ export default async function OpenEveningPage({
             </p>
           </div>
         ) : event.seats_left === 0 ? (
-          <p className="text-ink-soft">Erre az alkalomra minden hely betelt. A következő estekről a Nyílt Estek oldalán kérhetsz értesítést.</p>
+          <p className="text-ink-soft">Erre az alkalomra minden hely betelt. A következő estekről a Meditációs Estek oldalán kérhetsz értesítést.</p>
         ) : event.registration_open && paid ? (
           <>
             <h2 className="mb-5 text-center font-serif text-3xl text-forest">Foglald le a helyed</h2>

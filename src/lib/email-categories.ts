@@ -7,8 +7,8 @@ export const EMAIL_CATEGORIES = {
   bevezeto_megerosites: "Feliratkozás megerősítése és emlékeztetők",
   tervezo: "Ászana-gyakorlásterv",
   terkep: "Életmód-térkép",
-  nyilt_est: "Nyílt Est és tréning: visszaigazolás",
-  nyilt_est_ertesito: "Nyílt Est értesítési lista",
+  nyilt_est: "Meditációs Est és tréning: visszaigazolás",
+  nyilt_est_ertesito: "Meditációs Est értesítési lista",
   tag_ertesito: "Értesítő a résztvevőknek",
   fizetes: "Fizetés és tagság",
   konzultacio: "Konzultáció",
@@ -32,7 +32,7 @@ export function categoryFromSubject(subject: string, toAdmin = false): EmailCate
   if (s.includes("életmód-térkép") || s.includes("négy hét telt el")) return "terkep";
   if (s.startsWith("visszaigazolás: ismerkedő") || s.includes("konzultáció")) return "konzultacio";
   if (s.startsWith("visszaigazolás")) return "nyilt_est";
-  if (s.includes("nyílt est")) return "nyilt_est_ertesito";
+  if (s.includes("meditációs est")) return "nyilt_est_ertesito";
   if (s.includes("belépő link")) return "belepes";
   if (s.includes("fizetés") || s.includes("terhelése") || s.includes("társaságban")) return "fizetes";
   return "egyeb";

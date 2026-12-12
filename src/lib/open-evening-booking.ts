@@ -11,7 +11,7 @@ type Admin = SupabaseClient<Database>;
 
 /**
  * Sikeres fizetés után (Stripe webhook): a visszaigazoló levél, legfeljebb egyszer (confirmation_sent_at).
- * A jelentkezés az adatbázisban van, az admin felület Nyílt Estek oldalán látszik; külső rendszerbe nem megy.
+ * A jelentkezés az adatbázisban van, az admin felület Meditációs Estek oldalán látszik; külső rendszerbe nem megy.
  */
 export async function finalizeOpenEveningBooking(admin: Admin, registrationId: string): Promise<void> {
   const { data: reg, error } = await admin
@@ -67,7 +67,7 @@ async function notifyAdmin(
   const training = ev.kind === "kepzes";
   const res = await sendEmail(
     SITE.adminEmail,
-    training ? `Új jelentkezés a tréningre: ${reg.guest_name} (${ev.title})` : `Új Nyílt Est jelentkezés: ${reg.guest_name} (${reg.seats} jegy)`,
+    training ? `Új jelentkezés a tréningre: ${reg.guest_name} (${ev.title})` : `Új Meditációs Est jelentkezés: ${reg.guest_name} (${reg.seats} jegy)`,
     [
       `Új jelentkezés érkezett, a fizetés sikeres volt.`,
       `${training ? "A tréning" : "Az est"}: ${ev.title}, ${formatEventDate(ev.starts_at)}, ${formatTime(ev.starts_at)}`,

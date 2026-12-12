@@ -227,7 +227,7 @@ export default function UpayaTarsasagPage() {
         </div>
       </section>
 
-      {/* Társadalmi bizonyíték: a Nyílt Est résztvevőinek valódi visszajelzései (2026. december 9.) */}
+      {/* Társadalmi bizonyíték: a Meditációs Est résztvevőinek valódi visszajelzései (2026. december 9.) */}
       <section data-reveal className="pb-20">
         <Testimonials />
       </section>
@@ -357,7 +357,7 @@ export default function UpayaTarsasagPage() {
         <p className="mx-auto mt-10 max-w-xl text-sm text-ink-soft">
           Ha előbb személyesen ismerkednél, gyere el egy{" "}
           <Link href="/elo-esemenyek" className="text-forest underline decoration-gold/50 underline-offset-4">
-            egynapos élő tréningre vagy egy Nyílt Meditációs Estre
+            egynapos élő tréningre vagy egy Meditációs Estre
           </Link>{" "}
           Budapesten.
         </p>

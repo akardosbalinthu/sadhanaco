@@ -127,7 +127,7 @@ export default async function StatsOverview({ searchParams }: { searchParams: SP
           <StatTile label="Bevezető: új feliratkozás" value={fmtNum(c.introNew)} now={c.introNew} prev={cp.introNew} hint={t.visitors ? `${((c.introNew / t.visitors) * 100).toFixed(1)}% a látogatókból` : undefined} />
           <StatTile label="Ászanaterv-kérés" value={fmtNum(c.plans)} now={c.plans} prev={cp.plans} />
           <StatTile label="Életmód-térkép eredmény" value={fmtNum(c.compass)} now={c.compass} prev={cp.compass} />
-          <StatTile label="Eladott jegy (Nyílt Est, tréning)" value={fmtNum(c.seats)} now={c.seats} prev={cp.seats} />
+          <StatTile label="Eladott jegy (Meditációs Est, tréning)" value={fmtNum(c.seats)} now={c.seats} prev={cp.seats} />
           <StatTile label="Jegybevétel" value={huf(c.revenue)} now={c.revenue} prev={cp.revenue} />
           <StatTile label="Kattintás a Skoolra" value={fmtNum(skool)} now={skool} prev={skoolPrev} />
           <StatTile label="Kiküldött levél" value={fmtNum(c.mails)} now={c.mails} prev={cp.mails} />

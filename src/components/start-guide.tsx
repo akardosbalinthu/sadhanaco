@@ -96,7 +96,7 @@ function recommend(need: Need, time: Time): Pick {
       };
     case "kozosseg":
       return {
-        title: "Nyílt Meditációs Est Budapesten",
+        title: "Meditációs Est Budapesten",
         text: "Havonta egy este kis csoportban, vezetett légzéssel és meditációval. Nem kell hozzá tapasztalat.",
         href: "/elo-esemenyek#nyilt-estek",
         cta: "Megnézem az időpontokat",

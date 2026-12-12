@@ -82,7 +82,7 @@ type OpenEvening = {
 };
 
 /**
- * Egy Nyílt Est strukturált adatként (Event), hogy a Google eseménytalálatai között is megjelenhessen.
+ * Egy Meditációs Est strukturált adatként (Event), hogy a Google eseménytalálatai között is megjelenhessen.
  * A helyszín szövegként érkezik (például „Udgama ECO Központ, Budapest”), ezért név és cím is ez lesz.
  */
 export function openEveningLd(e: OpenEvening, path = `/nyilt-estek/${e.id}`) {

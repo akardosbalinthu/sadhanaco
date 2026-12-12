@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Általános Szerződési Feltételek · Kardos Bálint",
-  description: "Az Upāya Társaság (havi vagy éves díjas online közösség) és a Nyílt Meditációs Estek szerződési feltételei.",
+  description: "Az Upāya Társaság (havi vagy éves díjas online közösség) és a Meditációs Estek szerződési feltételei.",
   path: "/aszf",
 });
 
@@ -34,7 +34,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           A jelen Általános Szerződési Feltételek (ÁSZF) a következő szolgáltatásokra vonatkoznak: a{" "}
-          <strong>{COMMUNITY.name}</strong> nevű, havi vagy éves díjas online közösség (a továbbiakban: Társaság) és a Nyílt
+          <strong>{COMMUNITY.name}</strong> nevű, havi vagy éves díjas online közösség (a továbbiakban: Társaság) és a
           Meditációs Estek. A Társaság a Skool, Inc. által üzemeltetett skool.com közösségi platformon működik.
         </p>
       </>
@@ -229,9 +229,9 @@ const sections: LegalSection[] = [
           elállás közlésétől számított 14 napon belül, az eredeti fizetési móddal történik.
         </p>
         <p>
-          <strong>Nyílt Meditációs Est:</strong> a jegy meghatározott időpontra szóló szabadidős szolgáltatás, ezért
-          elállási jog nem illeti meg a vásárlót (a rendelet 29. § (1) l) pontja). A részletes feltételeket a „Nyílt
-          Meditációs Estek” pont tartalmazza.
+          <strong>Meditációs Est:</strong> a jegy meghatározott időpontra szóló szabadidős szolgáltatás, ezért
+          elállási jog nem illeti meg a vásárlót (a rendelet 29. § (1) l) pontja). A részletes feltételeket a
+          „Meditációs Estek” pont tartalmazza.
         </p>
       </>
     ),
@@ -277,7 +277,7 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    title: "Nyílt Meditációs Estek",
+    title: "Meditációs Estek",
     body: (
       <ul id="nyilt-est" className="scroll-mt-24">
         <li>

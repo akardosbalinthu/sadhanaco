@@ -18,7 +18,7 @@ const TIMING_LABEL: Record<string, string> = {
   kesobb: "később",
   nem_tudom: "még nem tudja",
 };
-const KIND_LABEL: Record<string, string> = { nyilt_est: "Nyílt Meditációs Est", kepzes: "Egynapos tréning" };
+const KIND_LABEL: Record<string, string> = { nyilt_est: "Meditációs Est", kepzes: "Egynapos tréning" };
 
 export default async function AdminEvents({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
@@ -214,7 +214,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
 
       <section>
         <H2>Élő események</H2>
-        <p className="mt-2 text-sm text-ink-soft">A közelgő és az elmúlt 45 nap Nyílt Estjei és egynapos tréningjei.</p>
+        <p className="mt-2 text-sm text-ink-soft">A közelgő és az elmúlt 45 nap Meditációs Estjei és egynapos tréningjei.</p>
         {(events ?? []).length === 0 ? (
           <Empty>Nincs kiírt esemény.</Empty>
         ) : (
@@ -222,7 +222,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
             {events!.map((ev) => (
               <li key={ev.id} className="flex flex-wrap gap-x-3 border-b border-line/60 pb-2">
                 <span className="w-44 text-ink-soft">{fmtDateTime(ev.starts_at)}</span>
-                <span className="w-32 text-xs uppercase tracking-[0.12em] text-gold-ink">{ev.kind === "kepzes" ? "tréning" : "Nyílt Est"}</span>
+                <span className="w-32 text-xs uppercase tracking-[0.12em] text-gold-ink">{ev.kind === "kepzes" ? "tréning" : "Meditációs Est"}</span>
                 <Link href={tp(`/admin/esemenyek?esemeny=${ev.id}`)} className="text-forest hover:text-gold-ink">
                   {ev.title}
                 </Link>
@@ -295,7 +295,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
       </section>
 
       <section>
-        <H2>Új Nyílt Est</H2>
+        <H2>Új Meditációs Est</H2>
         <p className="mt-2 max-w-2xl text-sm text-ink-soft">
           Az üresen hagyott díj {huf(OPEN_EVENING_PRICE_HUF)} / fő, a jelentkezéskor Stripe-on fizetve. Az időpontok Budapest-idő szerint
           értendők. Közzétételkor az értesítési listán szereplők levelet kapnak.
@@ -306,7 +306,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
   );
 }
 
-/** Új esemény űrlapja; a két típus csak az alapértékekben és a Nyílt Est saját beállításaiban (online, adomány) tér el. */
+/** Új esemény űrlapja; a két típus csak az alapértékekben és a Meditációs Est saját beállításaiban (online, adomány) tér el. */
 function NewEventForm({ kind }: { kind: "nyilt_est" | "kepzes" }) {
   const training = kind === "kepzes";
   return (
@@ -315,7 +315,7 @@ function NewEventForm({ kind }: { kind: "nyilt_est" | "kepzes" }) {
         <input type="hidden" name="kind" value={kind} />
         <label className="sm:col-span-6">
           <span className={label}>Cím</span>
-          <input name="title" required maxLength={200} defaultValue={training ? "Bevezetés a Jelenlétbe" : "Nyílt Meditációs Est"} className={`${smallInput} mt-1 w-full`} />
+          <input name="title" required maxLength={200} defaultValue={training ? "Bevezetés a Jelenlétbe" : "Meditációs Est"} className={`${smallInput} mt-1 w-full`} />
         </label>
         <label className="sm:col-span-6">
           <span className={label}>Leírás</span>
@@ -369,7 +369,7 @@ function NewEventForm({ kind }: { kind: "nyilt_est" | "kepzes" }) {
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="is_published" className="accent-[var(--color-gold)]" /> Azonnal közzéteszem
           </label>
-          <SubmitButton className={smallPrimary}>{training ? "Tréning létrehozása" : "Nyílt Est létrehozása"}</SubmitButton>
+          <SubmitButton className={smallPrimary}>{training ? "Tréning létrehozása" : "Meditációs Est létrehozása"}</SubmitButton>
         </div>
       </form>
     </GildedCard>

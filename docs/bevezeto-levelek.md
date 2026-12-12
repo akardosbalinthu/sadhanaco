@@ -1,6 +1,6 @@
 # A Jelenlét Alapjai: az ingyenes bevezető 16 levele (14 nap, 14 lecke)
 
-Felépítés (2026. december 12., Bálint kérése): üdvözlő levél a megerősítéskor (0. nap, nem lecke), 14 napig naponta egy lecke, a 15. napon a továbblépő, értékesítő levél (elsősorban az egynapos tréning, Bevezetés a Jelenlétbe; másodsorban a Skool azoknak, akik már rendszeresen meditálnak). A leckék tárgysorának végén: „(Jelenlét Alapozó 14/X. nap)”; az üdvözlő és a továbblépő levélben nincs jelölés. A leckék alján rövid ajánló: először a tréning, utána a Skool.
+Felépítés (2026. december 12., Bálint kérése): üdvözlő levél a megerősítéskor (0. nap, nem lecke), 14 napig naponta egy lecke, a 15. napon a továbblépő, értékesítő levél (három út: aki most kezdte, annak az egynapos tréning, Bevezetés a Jelenlétbe; aki előbb személyesen megismerne, annak a Meditációs Est; aki évek óta meditál, annak a Skool). A leckék tárgysorának végén: „(Jelenlét Alapozó 14/X. nap)”; az üdvözlő és a továbblépő levélben nincs jelölés. A leckék alján rövid ajánló: először a tréning, utána a Skool.
 
 Ütemezés: 1. levél a megerősítéskor, utána minden reggel 4:30-kor (1–15. nap). Forrás: `src/lib/intro-letters.ts`. Minden levél alján a leiratkozó link.
 
@@ -424,10 +424,15 @@ Elégedettségi garancia: ha a nap végén úgy érzed, nem érte meg, szólj ne
 
 **Melyik a te következő lépésed?**
 
-- Ha most kezdted a meditációt, vagy a napi 10 perc még kihívás: gyere el a tréningre. Egy nap alatt személyes visszajelzést kapsz mindarra, amit egyedül nehéz észrevenni, és biztos alapokkal folytathatod otthon.
-- Ha korábban is meditáltál már, és a napi 15-30 perc gyakorlás nem okoz gondot: az Upāya Társaság online közösségében folytathatod. A Skoolon heti élő közös meditáció, vezetett gyakorlások és egy gyakorló közösség vár, a tagság 7 napig ingyen kipróbálható.
+Ha most kezdted a meditációt, és korábban nem gyakoroltál rendszeresen: gyere el a tréningre. Egy nap alatt személyes visszajelzést kapsz mindarra, amit egyedül nehéz észrevenni, és biztos alapokkal folytathatod otthon.
 
 [Jelentkezem a tréningre]
+
+Ha előbb személyesen megismernél, mielőtt egy egész napot együtt töltünk: gyere el egy Meditációs Estre. Havonta egy este gyakorlunk együtt Budapesten, kis csoportban. A részvétel 3 470 Ft.
+
+[Megnézem a Meditációs Esteket]
+
+Ha évek óta meditálsz, és csak kíváncsi voltál a bevezetőre, vagy fel akartad frissíteni az alapokat: az Upāya Társaság online közösségében folytathatod. A Skoolon heti élő közös meditáció, vezetett gyakorlások és egy gyakorló közösség vár, a tagság 7 napig ingyen kipróbálható.
 
 [Kipróbálom a Skool-tagságot 7 napig ingyen]
 
