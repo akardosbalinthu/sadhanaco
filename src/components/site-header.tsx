@@ -99,6 +99,7 @@ export function SiteFooter() {
           </a>
           {/* Abszolút címek: a tarsasag. aldomainről is a fő oldalra vigyenek. A tartalmi oldalak a belső linkelést is erősítik. */}
           {[
+            ["/ut", "Az út"],
             ["/upaya-tarsasag", "Az Upāya Társaság"],
             ["/rolam", "Rólam"],
             ["/elo-esemenyek", "Élő események"],

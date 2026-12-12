@@ -1,0 +1,216 @@
+import Link from "next/link";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import { buttonPrimary, buttonSecondary, PageHeader, SectionTitle } from "@/components/ornaments";
+import { COMMUNITY, MEMBERSHIPS } from "@/lib/community";
+import { INTRO } from "@/lib/intro";
+import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
+import { createPublicClient } from "@/lib/supabase/public";
+import { TRAINING_PRICE_HUF, trainingPath } from "@/lib/training-path";
+import { loadTrainings } from "@/lib/trainings";
+import { formatHuf } from "@/lib/site";
+import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
+
+/**
+ * „Az út” (2026. december 12., Bálint kérése): tisztázó oldal arról, hogyan illenek egymáshoz a szolgáltatások.
+ * 0. ingyenes alapok (A Jelenlét Alapjai) → 1. Meditációs Est (nem kötelező) → 2. egynapos tréning (nem kötelező)
+ * → 3. Upāya Társaság (Skool), ahová bármelyik lépésből, vagy rögtön is lehet lépni.
+ */
+export const metadata = pageMeta({
+  title: "Az út: hogyan kapcsolódnak egymáshoz a lehetőségek",
+  description:
+    "Ingyenes bevezető, Meditációs Est, egynapos élő tréning és az Upāya Társaság: egy áttekintés arról, melyik mire való, és honnan hová léphetsz tovább.",
+  path: "/ut",
+});
+
+export const revalidate = 300;
+
+/** „január 30.” Budapest-idő szerint. */
+const shortDate = (iso: string) =>
+  new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", month: "long", day: "numeric" }).format(new Date(iso));
+
+async function nextEvening() {
+  try {
+    const { data } = await createPublicClient().rpc("public_open_evenings");
+    return data?.[0] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+const FAQ = [
+  {
+    q: "Végig kell mennem minden lépésen?",
+    a: "Nem. Az ingyenes alapok után minden lépés választható. A Meditációs Est és az egynapos tréning kihagyható, és az Upāya Társaságba bármikor beléphetsz, akár rögtön az elején is.",
+  },
+  {
+    q: "Ismétli egymást az egynapos tréning és az Upāya Társaság?",
+    a: "Nem. A tréning egy önálló bevezető nap, saját tananyaggal. Az Upāya Társaság hétről hétre épülő online program, három modullal. Ha mindkettőben részt veszel, mindkettőből újat kapsz.",
+  },
+  {
+    q: "Melyik lépéssel kezdjek, ha évek óta meditálok?",
+    a: "Kezdheted rögtön az Upāya Társasággal. Az ingyenes bevezető akkor is hasznos, ha az alapokat szeretnéd felfrissíteni, de nem feltétel.",
+  },
+  {
+    q: "A Meditációs Estre csak egyszer jöhetek?",
+    a: "Bármikor jöhetsz, akárhányszor. Az estek havonta ismétlődnek, és a többi lépés mellett is bekapcsolódhatsz bármelyik alkalomba.",
+  },
+];
+
+type Station = {
+  n: number;
+  tag: string;
+  title: string;
+  text: string;
+  facts: string[];
+  href: string;
+  cta: string;
+  optional?: boolean;
+};
+
+export default async function UtPage() {
+  const [trainings, evening] = await Promise.all([loadTrainings(), nextEvening()]);
+  const training = trainings[0];
+  const fromUsd = Math.min(...MEMBERSHIPS.map((m) => m.monthlyUsd));
+
+  const stations: Station[] = [
+    {
+      n: 0,
+      tag: "Ingyenes · otthon",
+      title: "Az alapok",
+      text: `${INTRO.name}: ${INTRO.days} napos e-mailes bevezető, naponta egy rövid levéllel és egy pár perces feladattal. Mellette az Életmód-térkép, a Tudástár és az ászanatervező, a saját tempódban.`,
+      facts: ["0 Ft", "előképzettség nélkül", "bármikor leiratkozhatsz"],
+      href: "/ingyenes",
+      cta: "Kérem az ingyenes bevezetőt",
+    },
+    {
+      n: 1,
+      tag: "Nem kötelező · személyesen",
+      title: "Meditációs Est",
+      text: "Egy nyugodt este Budapesten, kis csoportban. Jó első személyes találkozás: megismersz engem és a közös gyakorlást, mielőtt egy teljes napot vagy egy hosszabb programot választanál. Később is bármikor visszajöhetsz.",
+      facts: [`${formatHuf(OPEN_EVENING_PRICE_HUF)} / fő`, "havonta", evening ? `következő: ${shortDate(evening.starts_at)}` : "Budapest"],
+      href: evening ? `/nyilt-estek/${evening.id}` : "/elo-esemenyek",
+      cta: "Megnézem az esteket",
+      optional: true,
+    },
+    {
+      n: 2,
+      tag: "Nem kötelező · egy teljes nap",
+      title: "Bevezetés a Jelenlétbe",
+      text: "Egynapos élő tréning, ahol személyesen, a saját tempódban sajátítod el az alapokat: egy stresszes helyzetekben is használható légzést, egy kezdőbarát meditációt, és a nap végén mélyrelaxációt. Hazaviszed, és másnap reggel már önállóan gyakorolhatsz.",
+      facts: [`${formatHuf(TRAINING_PRICE_HUF)} / fő`, "9:00 és 17:00 között", training ? `következő: ${shortDate(training.starts_at)}` : "Budapest"],
+      href: training?.id ? trainingPath(training.id) : "/elo-esemenyek",
+      cta: "Megnézem a tréninget",
+      optional: true,
+    },
+    {
+      n: 3,
+      tag: "Online · hétről hétre",
+      title: "Az Upāya Társaság",
+      text: "Rendszeres gyakorlás közösségben, a Skoolon. Három egymásra épülő modul (Jelenlét, Tudatosság, Szabadság), heti élő közös gyakorlás, havi kérdezz-felelek. Itt épül be a gyakorlás a hétköznapjaidba.",
+      facts: ["7 napig ingyen", `utána ${fromUsd} USD / hó-tól`, "bármikor lemondható"],
+      href: "/upaya-tarsasag",
+      cta: "Megnézem az Upāya Társaságot",
+    },
+  ];
+
+  return (
+    <div className="mx-auto max-w-5xl px-6 py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
+      <PageHeader eyebrow="Áttekintés" title="Az út">
+        <p>
+          Négy lehetőség, egy irány: hogy a légzés és a meditáció a hétköznapjaid része legyen. Az ingyenes alapokkal indulsz, a
+          két személyes alkalom választható, és az Upāya Társaságba bármelyik lépésből átléphetsz.
+        </p>
+      </PageHeader>
+
+      <ol className="mt-14 space-y-4">
+        {stations.map((s, i) => (
+          <li key={s.n}>
+            <section
+              aria-labelledby={`allomas-${s.n}`}
+              className={`grid gap-6 rounded-2xl border p-6 sm:grid-cols-[auto_1fr] sm:p-8 ${
+                s.n === 3 ? "border-gold/60 bg-gold-soft/20" : "border-line bg-paper"
+              }`}
+            >
+              <span
+                aria-hidden
+                className={`flex h-12 w-12 items-center justify-center rounded-full font-serif text-2xl ${
+                  s.optional ? "border border-dashed border-gold/70 text-gold-ink" : "border border-gold/70 text-gold-ink"
+                }`}
+              >
+                {s.n}
+              </span>
+              <div>
+                <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">
+                  {s.n}. lépés · {s.tag}
+                </p>
+                <h2 id={`allomas-${s.n}`} className="mt-2 font-serif text-2xl text-forest sm:text-3xl">
+                  {s.title}
+                </h2>
+                <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">{s.text}</p>
+                <ul className="mt-4 flex flex-wrap gap-2 text-sm">
+                  {s.facts.map((f) => (
+                    <li key={f} className="rounded-full border border-line bg-paper px-3 py-1 text-ink-soft">
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <Link href={s.href} className={s.n === 3 ? buttonPrimary : buttonSecondary} data-umami-event={`ut-${s.n}`}>
+                    {s.cta} <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                  {s.n < 3 && (
+                    <Link
+                      href="/upaya-tarsasag"
+                      className="text-sm text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-300 hover:decoration-forest"
+                      data-umami-event={`ut-${s.n}-tarsasag`}
+                    >
+                      Innen is átléphetsz az Upāya Társaságba
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </section>
+            {i < stations.length - 1 && (
+              <p className="flex items-center gap-2 py-2 pl-9 text-sm text-ink-soft sm:pl-11">
+                <ArrowDown className="h-4 w-4 text-gold-ink" aria-hidden />
+                {stations[i + 1].optional ? "ha szeretnéd" : "amikor készen állsz"}
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <section aria-labelledby="gyakorlott-cim" className="mt-16 rounded-2xl border border-line bg-paper-deep/50 p-6 sm:p-8">
+        <h2 id="gyakorlott-cim" className="font-serif text-2xl text-forest">
+          Évek óta gyakorolsz?
+        </h2>
+        <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
+          Akkor kezdheted rögtön a 3. lépéssel. Az Upāya Társaságban a Jelenlét modul azonnal nyitva van, és 7 napig díj nélkül
+          kipróbálhatod.
+        </p>
+        <a
+          href={COMMUNITY.skoolUrl ?? "/upaya-tarsasag#tagsag"}
+          className={`${buttonPrimary} mt-6`}
+          data-umami-event="ut-gyakorlott-skool"
+          target="_blank"
+          rel="noopener"
+        >
+          Kipróbálom 7 napig ingyen <ArrowRight className="h-4 w-4" aria-hidden />
+        </a>
+      </section>
+
+      <section aria-labelledby="kerdesek-cim" className="mt-16">
+        <SectionTitle eyebrow="Gyakori kérdések" title="Ami gyakran felmerül" />
+        <dl className="mt-8 max-w-3xl space-y-6">
+          {FAQ.map((f) => (
+            <div key={f.q}>
+              <dt className="font-serif text-xl text-forest">{f.q}</dt>
+              <dd className="mt-2 leading-relaxed text-ink-soft">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+  );
+}

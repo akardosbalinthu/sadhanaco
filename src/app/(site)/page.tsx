@@ -71,8 +71,9 @@ const FREE_TOOLS = [
 /** A javasolt út: ingyen kezdeni, egy nap élőben, utána hétről hétre. */
 const PATH_STEPS = [
   { href: "#ingyenes", title: "Kezdd ingyen", text: "Bevezető, Életmód-térkép, Tudástár és ászanatervező, otthon, a saját tempódban." },
-  { href: "#elo", title: "Egy nap élőben", text: "Bevezetés a Jelenlétbe: egy teljes nap személyesen, kis csoportban, velem." },
-  { href: "#tarsasag", title: "Gyakorolj tovább", text: "Az Upāya Társaságban hétről hétre, közösségben építed be a gyakorlást." },
+  { href: "/elo-esemenyek", title: "Meditációs Est", text: "Ha szeretnéd: egy este személyesen, hogy megismerj engem és a közös gyakorlást." },
+  { href: "#elo", title: "Egy nap élőben", text: "Ha szeretnéd: Bevezetés a Jelenlétbe, egy teljes nap személyesen, kis csoportban." },
+  { href: "#tarsasag", title: "Gyakorolj tovább", text: "Az Upāya Társaságban hétről hétre építed be a gyakorlást. Bármelyik lépésből ide léphetsz." },
 ];
 
 const SKOOL_POINTS = [
@@ -136,12 +137,12 @@ export default async function HomePage() {
         />
       </section>
 
-      {/* Az út három lépésben: egy javasolt sorrend, hogy ne kelljen mindent egyszerre átlátni */}
+      {/* Az út négy lépésben (0–3, 2026. december 12.): részletesen az /ut oldalon */}
       <nav aria-labelledby="ut-cim" className="border-y border-line py-8">
         <h2 id="ut-cim" className={`${eyebrow} font-sans`}>
-          Az út három lépésben
+          Az út négy lépésben
         </h2>
-        <ol className="mt-5 grid gap-6 sm:grid-cols-3">
+        <ol className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PATH_STEPS.map((s, i) => (
             <li key={s.href}>
               <a href={s.href} className="group flex gap-4">
@@ -149,7 +150,7 @@ export default async function HomePage() {
                   aria-hidden
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/60 font-serif text-lg text-gold-ink"
                 >
-                  {i + 1}
+                  {i}
                 </span>
                 <span>
                   <span className="block font-serif text-xl text-forest underline decoration-transparent underline-offset-4 transition-colors duration-300 group-hover:decoration-gold">
@@ -161,12 +162,17 @@ export default async function HomePage() {
             </li>
           ))}
         </ol>
-        <p className="mt-5 text-sm text-ink-soft">Ez a javasolt sorrend, de bármelyik lépéssel kezdhetsz.</p>
+        <p className="mt-5 text-sm text-ink-soft">
+          Az 1. és a 2. lépés választható, és az Upāya Társaságba bármikor átléphetsz.{" "}
+          <Link href="/ut" className="text-forest underline decoration-gold/50 underline-offset-4 hover:decoration-forest" data-umami-event="fooldal-ut">
+            Részletesen: Az út
+          </Link>
+        </p>
       </nav>
 
-      {/* 1. lépés: ingyenes eszközök */}
+      {/* 0. lépés: ingyenes eszközök */}
       <section id="ingyenes" aria-labelledby="ingyenes-cim" className="mt-16 scroll-mt-24">
-        <p className={eyebrow}>1. lépés · Ingyenes</p>
+        <p className={eyebrow}>0. lépés · Ingyenes</p>
         <h2 id="ingyenes-cim" className="mt-2 text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">
           Kezdd itt, díjmentesen
         </h2>
@@ -195,10 +201,10 @@ export default async function HomePage() {
         <StartGuide className="mt-8" />
       </section>
 
-      {/* 2. lépés: élő tréning (és mellette, csendesebben, a Meditációs Est) */}
+      {/* 1–2. lépés: élő tréning (és mellette, csendesebben, a Meditációs Est) */}
       <section id="elo" aria-labelledby="elo-cim" className="band mt-20 scroll-mt-24 py-16">
         <div className="max-w-3xl">
-          <p className={eyebrow}>2. lépés · Személyesen, Budapesten</p>
+          <p className={eyebrow}>1. és 2. lépés · Személyesen, Budapesten</p>
           <h2 id="elo-cim" className="mt-2 text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">
             Egy nap élőben, velem
           </h2>
