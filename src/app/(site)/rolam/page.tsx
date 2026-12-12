@@ -394,7 +394,7 @@ export default function AboutPage() {
           <ul className="mt-3 space-y-1.5 text-[15px] text-ink-soft">
             <li>Életmódorvoslás-alapú életmód-tanácsadó (LifestylePro Academy, Lifestyle Medicine Consultant)</li>
             <li>Jógaoktató (RYT-500, Rudra YogPeeth Yoga Ashram, Rishikesh)</li>
-            <li>12 éves korom óta meditálok, és 3,5 éve minden nap gyakorlom az ECO önismereti technikát</li>
+            <li>14 éves korom óta meditálok, és 3,5 éve minden nap gyakorlom az ECO önismereti technikát</li>
           </ul>
           <CertificateGallery items={CERTIFICATES} />
         </GildedCard>
