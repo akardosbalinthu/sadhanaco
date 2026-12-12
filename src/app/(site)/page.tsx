@@ -351,7 +351,7 @@ export default async function HomePage() {
             <h3 className="mt-8 font-serif text-2xl text-forest">Két irányból vizsgálom ugyanazt</h3>
             <div className="mt-3 grid gap-4 sm:grid-cols-2">
               <p className="leading-relaxed text-ink-soft">
-                <span className="text-ink">A jóga felől:</span> a légzés és a meditáció több ezer éves gyakorlatait Indiában
+                <span className="text-ink">A jóga felől:</span> a mozgás, a légzés és a meditáció több ezer éves gyakorlatait Indiában
                 tanultam, 500 órás jógaoktató-képzésen, Rishikeshben.
               </p>
               <p className="leading-relaxed text-ink-soft">
