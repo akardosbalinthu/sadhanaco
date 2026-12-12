@@ -7,8 +7,6 @@ Ha feszült vagy, a légzésed az egyetlen dolog, amit a stresszválaszodból az
 
 Ebben az írásban végigmegyek azon, mi történik ilyenkor a testedben, melyik légzőgyakorlat mire való, mit mond róluk a kutatás, és mire figyelj, hogy biztonságosan gyakorolj.
 
-[SAJÁT TAPASZTALAT: egy konkrét helyzet, amikor a légzés segített neked egy feszült pillanatban. Például egy nehéz beszélgetés, egy előadás előtti perc vagy egy éjszakai felébredés. 3-5 mondat, konkrét részletekkel.]
-
 ## Miért hat a légzés a stresszre?
 
 A légzés különleges helyzetben van. Magától is működik, akkor is, ha alszol, de bármikor át tudod venni felette az irányítást. Ezért híd a tudatos és az automatikus működés között.
@@ -48,9 +46,9 @@ Részletesebben: [rekeszlégzés a Légzéstechnikák Enciklopédiájában](/leg
 
 ## A legfontosabb légzőgyakorlatok stressz és szorongás ellen
 
-Az alábbi technikák egészséges felnőtteknek biztonságosak, és a legjobban kutatottak közé tartoznak. Mindegyik adatlapját megtalálod a [Légzéstechnikák Enciklopédiájában](/legzestechnikak), részletes ritmussal, élettani magyarázattal és ellenjavallatokkal.
+Az alábbi technikák a legtöbb egészséges felnőtt számára biztonságosak, és a legjobban kutatottak közé tartoznak. Mindegyik adatlapját megtalálod a [Légzéstechnikák Enciklopédiájában](/legzestechnikak), részletes ritmussal, élettani magyarázattal és ellenjavallatokkal.
 
-Az öt technika adatlapján légzésütemező is van, hogy ne a számolásra kelljen figyelned. Elfogadod a rövid biztonsági tudnivalót, kiválasztod az időt (1, 3, 5 vagy 10 perc), és egy kör vezet: belégzésre kitágul, kilégzésre összehúzódik, tartásnál megáll. Kérhetsz halk hangjelzést vagy rezgést a fázisváltásnál, így csukott szemmel is követheted. Este sötét, teljes képernyős módban fut, és amíg gyakorolsz, a kijelző nem alszik el.
+Az öt technika adatlapján légzésütemező is van, hogy ne a számolásra kelljen figyelned. Elfogadod a rövid biztonsági tudnivalót, kiválasztod, hány percig vagy hány körön át gyakorolsz (az ütemező csak a kezdőknek ajánlott mennyiséget kínálja fel), és egy kör vezet: belégzésre kitágul, kilégzésre összehúzódik, tartásnál megáll. Kérhetsz halk hangjelzést vagy rezgést a fázisváltásnál, így csukott szemmel is követheted. Este sötét, teljes képernyős módban fut, és amíg gyakorolsz, a kijelző nem alszik el.
 
 ### Megnyújtott kilégzés: a leggyorsabb fék
 
@@ -61,14 +59,14 @@ A kilégzés kb. kétszer olyan hosszú, mint a belégzés, például 4 másodpe
 
 [Az adatlap: 2:1 megnyújtott kilégzéses légzés](/legzestechnikak/megnyujtott-kilegzes)
 
-### A fiziológiai sóhaj: amikor azonnal kell
+### A fiziológiás sóhaj: amikor azonnal kell
 
 Két belégzés egymás után orron át (egy mélyebb, majd egy rövid ráhúzás), utána hosszú, lassú kilégzés szájon át. Ezt a mintát a test magától is használja: alvás közben és sírás után spontán így sóhajtunk.
 
 **Mire jó:** hirtelen feszültség, felgyorsult szívverés, amikor nincs idő hosszabb gyakorlásra.
 **Mennyi ideig:** 1-3 sóhaj már sokat számít; a fent említett stanfordi vizsgálatban napi 5 perc.
 
-[Az adatlap: fiziológiai sóhaj](/legzestechnikak/fiziologias-sohaj)
+[Az adatlap: fiziológiás sóhaj](/legzestechnikak/fiziologias-sohaj)
 
 ### Koherens légzés: a napi alapgyakorlat
 
@@ -100,7 +98,7 @@ Belégzés 4, tartás 7, kilégzés 8 ütemre. A hosszú kilégzés és a tartá
 
 | Helyzet | Javasolt légzés |
 |---|---|
-| Azonnal le kell nyugodnom | fiziológiai sóhaj, 1-3-szor |
+| Azonnal le kell nyugodnom | fiziológiás sóhaj, 1-3-szor |
 | Fontos beszélgetés vagy előadás előtt vagyok | megnyújtott kilégzés, 2 perc |
 | Pörögnek a gondolataim | dobozlégzés vagy számolt légzés |
 | Nem tudok elaludni | megnyújtott kilégzés vagy 4-7-8, fekve |
@@ -120,8 +118,6 @@ Három dolog, ami a tapasztalatom szerint a legtöbbet számít:
 2. **Kezdd kicsiben.** Napi 3 perc, amit tényleg megcsinálsz, többet ér, mint a 20 perc, amit a harmadik napon abbahagysz.
 3. **Gyakorold nyugodt állapotban is.** Ha csak vészhelyzetben próbálod, nehezebb. Ha naponta gyakorolsz, a nehéz pillanatban már ismerős lesz.
 
-[SAJÁT TAPASZTALAT: hogyan építetted be te a napi gyakorlást? Mikor gyakorolsz, mennyit, és mi segített kitartani?]
-
 ## Légzés és mozgás együtt
 
 A légzőgyakorlat ülve vagy fekve a legegyszerűbb. Sokaknak viszont, főleg egy feszült nap végén, könnyebb először mozogni. Ha a test tele van feszültséggel, a nyugodt ülés eleinte inkább küzdelem. Néhány perc lassú, légzéshez kötött mozgás után a hosszú kilégzés sokkal magától értetődőbb.
@@ -134,7 +130,7 @@ Ha pedig arra vagy kíváncsi, a stresszkezelés hol áll a többi életmódter�
 
 ## Biztonság: mire figyelj?
 
-A lassú, nyugodt légzőgyakorlatok egészséges felnőtteknek biztonságosak. Néhány szabály mégis fontos:
+A lassú, nyugodt légzőgyakorlatok a legtöbb egészséges felnőtt számára biztonságosak. Néhány szabály mégis fontos:
 
 - **Ne erőltesd.** Ha légszomjad lesz, rövidítsd az ütemeket. A légzés legyen kényelmes és lágy. A tempó fontosabb, mint a mélység.
 - **Szédülés esetén állj meg.** A túl mély légzés hiperventillációhoz vezethet. Térj vissza a természetes légzéshez.
@@ -152,7 +148,7 @@ Az akut hatás 1-2 percen belül érezhető: lassul a szívverés, enyhül a fes
 
 ### Orron vagy szájon át lélegezzek?
 
-A nyugtató légzőgyakorlatoknál általában orron át, mert az orr lassítja és szűri a levegőt. Kivétel, ahol a technika kifejezetten szájon át kéri a kilégzést, például a fiziológiai sóhajnál.
+A nyugtató légzőgyakorlatoknál általában orron át, mert az orr lassítja és szűri a levegőt. Kivétel, ahol a technika kifejezetten szájon át kéri a kilégzést, például a fiziológiás sóhajnál.
 
 ### Ülve vagy fekve gyakoroljak?
 
@@ -168,9 +164,11 @@ A légzőgyakorlat aktívan alakítja a légzés ritmusát. A légzésfigyelő m
 
 ## Kezdd el ma
 
-Ha szeretnéd lépésről lépésre elkezdeni, iratkozz fel az ingyenes, 14 napos bevezetőre: [A Jelenlét Alapjai](/ingyenes). Két héten át naponta küldök egy rövid levelet egy pár perces feladattal. Mozgás, légzés, meditáció, eszköz és előképzettség nélkül.
+Ha személyesen tanulnád meg az alapokat, gyere el az egynapos élő tréningre: [Bevezetés a Jelenlétbe](/elo-esemenyek). Egy nap alatt megtanulsz egy biztonságos, stresszes helyzetekben is jól használható légzést és egy kezdőbarát meditációt, személyes visszajelzéssel.
 
-Ha utána társaságban folytatnád, az [Upāya Társaság](/upaya-tarsasag) online közösségében bármikor csatlakozhatsz. Ott a légzés és a meditáció rendszerezett, egymásra épülő szakaszokban folytatódik, hetente élő közös meditációval. Ha Budapesten élsz, személyesen is gyakorolhatunk együtt egy [Meditációs Esten](/nyilt-estek).
+Ha előbb csak egy estére jönnél, egy [Meditációs Esten](/elo-esemenyek#nyilt-estek) kis csoportban gyakorolhatunk együtt Budapesten. Ha pedig rendszeresen folytatnád, az [Upāya Társaságban](/upaya-tarsasag) hétről hétre, három egymásra épülő modulban haladhatsz, heti élő közös meditációval.
+
+Otthon, a saját tempódban is elkezdheted: az ingyenes, 14 napos bevezetőben ([A Jelenlét Alapjai](/ingyenes)) naponta küldök egy rövid levelet egy pár perces feladattal, eszköz és előképzettség nélkül.
 
 A légzéstechnikák teljes gyűjteményét (84 technika) a [Légzéstechnikák Enciklopédiájában](/legzestechnikak) találod. Ha egy technika nevére emlékszel, a fejléc keresője elgépelve, ékezet nélkül is megtalálja. A krónikus stressz hátteréről itt írtam: [Krónikus stressz: tünetek és út vissza a nyugalomhoz](/blog/kronikus-stressz-tunetei).
 

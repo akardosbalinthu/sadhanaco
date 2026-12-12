@@ -118,7 +118,7 @@ A legtöbben a második-harmadik héten hagyják abba. Nem azért, mert nem műk
 - **Ugyanabban az időben, ugyanott.** A test és az elme gyorsan megtanulja a mintát.
 - **Kösd egy meglévő szokáshoz:** reggeli kávé vagy tea után, fogmosás után.
 - **Tedd könnyűvé:** a párna vagy a szék legyen kéznél, az időzítő beállítva.
-- **Gyakorolj másokkal.** A közös gyakorlás az egyik legerősebb motiváció. Ezért tartok Budapesten [Meditációs Esteket](/nyilt-estek), és ezért működik online közösségként az [Upāya Társaság](/upaya-tarsasag), hetente élő közös meditációval.
+- **Gyakorolj másokkal.** A közös gyakorlás az egyik legerősebb motiváció. Ezért tartok Budapesten [Meditációs Esteket](/elo-esemenyek#nyilt-estek), és ezért működik online közösségként az [Upāya Társaság](/upaya-tarsasag), hetente élő közös meditációval.
 
 Az elején nehéz lehet leülni és „semmit sem tenni”, miközben annyi mindenre kellene figyelni. Rendszeresen előfordul, hogy már a meditáció első perceiben jön egy ötlet, ami sürgős, fontos, és azonnal végre kell hajtani. Úgy érzed, muszáj megszakítani a gyakorlást... Ez az első nagy próba: a sürgetőnek tűnő gondolat.
 
@@ -154,9 +154,11 @@ Sokaknak segít, de van, akinél a befelé figyelés eleinte felerősíti a nyug
 
 ## Kezdd el ma
 
-Ha lépésről lépésre szeretnéd elkezdeni, iratkozz fel az ingyenes, 14 napos bevezetőre: [A Jelenlét Alapjai](/ingyenes). Két héten át naponta küldök egy rövid levelet egy pár perces feladattal: mozgás, légzés, meditáció. Megtanulod észrevenni a feszültséget a testedben, megtalálod, hol és hogyan ülj, és gyakorlod, hogyan tartsd a figyelmed egy dolgon.
+Ha személyesen tanulnád meg az alapokat, gyere el az egynapos élő tréningre: [Bevezetés a Jelenlétbe](/elo-esemenyek). Egy nap alatt megtanulsz egy kezdőbarát meditációt és egy stresszes helyzetekben is jól használható légzést, személyes visszajelzéssel arról, hogyan ülsz és hogyan lélegzel.
 
-Ha a két hét után is folytatnád, az [Upāya Társaságban](/upaya-tarsasag) bármikor csatlakozhatsz, és együtt gyakorolhatunk tovább.
+Ha előbb csak egy estére jönnél, egy [Meditációs Esten](/elo-esemenyek#nyilt-estek) kis csoportban meditálhatunk együtt Budapesten. Ha rendszeresen folytatnád, az [Upāya Társaságban](/upaya-tarsasag) bármikor csatlakozhatsz, és együtt gyakorolhatunk tovább.
+
+Otthon is elkezdheted: az ingyenes, 14 napos bevezetőben ([A Jelenlét Alapjai](/ingyenes)) naponta küldök egy rövid levelet egy pár perces feladattal: mozgás, légzés, meditáció.
 
 ---
 

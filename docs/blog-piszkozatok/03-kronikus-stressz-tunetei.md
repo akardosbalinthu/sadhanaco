@@ -7,8 +7,6 @@ Mindenki helyett helytállsz. A munkában, otthon, a családban. Megoldod, amit 
 
 Ez a krónikus stressz. Nem egyetlen nagy esemény, hanem sok kicsi, amely nem enged pihenni. A jó hír: a test ugyanazokon az útvonalakon tud visszatalálni a nyugalomba, amelyeken a stressz kibillentette. Ebben az írásban azt mutatom meg, mi történik ilyenkor a testedben, milyen jelekre figyelj, és mit tehetsz a hétköznapokban.
 
-[SAJÁT TAPASZTALAT: egy időszak a saját életedből, amikor a stressz tartóssá vált. Miből vetted észre, és mi volt az első lépés kifelé? 3-5 mondat.]
-
 ## Mi a különbség a stressz és a krónikus stressz között?
 
 A stressz önmagában nem rossz. Egy fontos előadás előtt felgyorsul a szívverésed, élesebb lesz a figyelmed, több energiád lesz. Ez a test ősi, hasznos reakciója: felkészít a kihívásra. Ha a helyzet elmúlik, a test visszaáll nyugalomba.
@@ -49,8 +47,6 @@ A krónikus stressz alattomos, mert fokozatosan alakul ki, és könnyen normáli
 - örömtelen tevékenységek: ami korábban feltöltött, most csak teher
 
 **Fontos:** ezek a tünetek más okból is jelentkezhetnek, például pajzsmirigy-problémák, vérszegénység vagy depresszió miatt. Ha tartósak, menj el orvoshoz, és zárd ki a testi okokat.
-
-[SAJÁT TAPASZTALAT: melyik jelet látod a leggyakrabban azoknál, akik hozzád fordulnak, vagy melyiket ismerted fel magadon?]
 
 ## Krónikus stressz vagy kiégés?
 
@@ -143,9 +139,11 @@ A vagus ideg a paraszimpatikus idegrendszer fő idege. Működését legegyszer�
 
 ## A következő lépés
 
-Ha szeretnéd lépésről lépésre, a saját tempódban elkezdeni, iratkozz fel az ingyenes, 14 napos bevezetőre: [A Jelenlét Alapjai](/ingyenes). Két héten át naponta küldök egy rövid levelet egy pár perces feladattal (mozgás, légzés, meditáció), amellyel megtanulod észrevenni a feszültséget a testedben, és visszatalálni a nyugalomhoz.
+Ha személyesen tanulnád meg, hogyan hozd vissza magad nyugalomba, gyere el az egynapos élő tréningre: [Bevezetés a Jelenlétbe](/elo-esemenyek). Egy nap alatt kapsz egy stresszes helyzetekben is jól használható légzést és egy kezdőbarát meditációt, személyes visszajelzéssel.
 
-Ha nem szeretnéd egyedül csinálni, az [Upāya Társaság](/upaya-tarsasag) online közösségében bármikor csatlakozhatsz. Mindenki helyett helytállsz. Ott valaki rád is figyel.
+Ha előbb csak egy estére jönnél, egy [Meditációs Esten](/elo-esemenyek#nyilt-estek) kis csoportban gyakorolhatunk együtt Budapesten. Ha nem szeretnéd egyedül csinálni, az [Upāya Társaságban](/upaya-tarsasag) hétről hétre, közösségben folytathatod. Mindenki helyett helytállsz. Ott valaki rád is figyel.
+
+Otthon, a saját tempódban is elkezdheted: az ingyenes, 14 napos bevezetőben ([A Jelenlét Alapjai](/ingyenes)) naponta küldök egy rövid levelet egy pár perces feladattal, amellyel megtanulod észrevenni a feszültséget a testedben.
 
 ---
 
