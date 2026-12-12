@@ -127,7 +127,7 @@ export default async function HomePage() {
           Azonnal használható légzéstechnikák és meditációs eszközök a túlterhelt hétköznapokra.
         </p>
         {/* Bizalmi sor (2026. december 12., audit): már az első képernyőn látszik, ki vezeti az alkalmakat, milyen végzettséggel, hol.
-            Gyűjtőnév a tréningre, a Meditációs Estre és a többi személyes alkalomra: „programok” (Bálint döntése, 2026. december 12.). */}
+            A tréning, a Meditációs Est és a többi személyes alkalom gyűjtőneve: „élő események” (Bálint döntése, 2026. december 12.). */}
         <Link href="/rolam" className="group mt-6 flex max-w-2xl items-center gap-4" data-track="fooldal-nyito-rolam">
           <Image
             src="/images/rolam/portre-feher-ing.webp"
@@ -143,8 +143,8 @@ export default async function HomePage() {
             <span className="font-medium text-forest underline decoration-gold/40 underline-offset-4 transition-colors duration-300 group-hover:decoration-gold">
               Kardos Bálint
             </span>
-            . RYT-500 jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok, 14 éves korom óta meditálok, és
-            programokat tartok Budapesten.
+            . RYT-500 jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok, és 14 éves korom óta meditálok.
+            Találkozhatunk személyesen a budapesti élő eseményeimen vagy az online közösségemben.
           </span>
         </Link>
         <PathCtaView
