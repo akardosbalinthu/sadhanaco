@@ -270,9 +270,6 @@ export default async function HomePage() {
                   {nextTraining.price_external_huf ? formatHuf(nextTraining.price_external_huf) : ""}
                   <span className="text-base text-ink-soft"> / fő</span>
                 </p>
-                {nextTraining.seats_left !== null && nextTraining.seats_left > 0 && nextTraining.seats_left <= 5 && (
-                  <p className="text-sm text-ink-soft">Már csak {nextTraining.seats_left} hely</p>
-                )}
                 <Link href={trainingHref} className={`${buttonPrimary} relative z-10`} data-umami-event="fooldal-trening">
                   Részletek és jelentkezés <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>

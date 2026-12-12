@@ -39,7 +39,7 @@ export const metadata = pageMeta({
   shareTitle: "Élő események Budapesten · Kardos Bálint",
 });
 
-export const dynamic = "force-dynamic"; // a szabad helyek mindig frissek legyenek
+export const dynamic = "force-dynamic"; // a betelt állapot mindig friss legyen
 
 export default async function LiveEventsPage() {
   const supabase = createPublicClient();
@@ -294,9 +294,7 @@ function TrainingCard({ t }: { t: TrainingItem }) {
               <dd className="text-ink-soft">
                 {full
                   ? "Minden hely betelt."
-                  : t.seats_left !== null && t.seats_left <= 5
-                    ? `Már csak ${t.seats_left} szabad hely.`
-                    : "Elégedettségi garanciával: ha nem érte meg, visszakapod a díjat."}
+                  : "Elégedettségi garanciával: ha nem érte meg, visszakapod a díjat."}
               </dd>
             </div>
           </div>

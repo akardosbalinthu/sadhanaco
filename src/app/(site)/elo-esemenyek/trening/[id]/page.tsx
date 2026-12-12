@@ -21,7 +21,7 @@ import {
   trainingPath,
 } from "@/lib/trainings";
 
-export const dynamic = "force-dynamic"; // a szabad helyek mindig frissek legyenek
+export const dynamic = "force-dynamic"; // a betelt állapot mindig friss legyen
 
 /** A tréning adatai; a cache miatt a metaadat és az oldal egyetlen lekérdezésen osztozik. */
 const load = cache(loadTraining);
@@ -95,9 +95,6 @@ export default async function TrainingPage({
             <dt className="text-xs uppercase tracking-[0.14em] text-ink-soft">Részvételi díj</dt>
             <dd className="text-forest">
               {formatHuf(price)} / fő
-              {t.seats_left !== null && t.seats_left > 0 && t.seats_left <= 5 && (
-                <span className="text-ink-soft"> · már csak {t.seats_left} szabad hely</span>
-              )}
             </dd>
           </div>
         </div>
