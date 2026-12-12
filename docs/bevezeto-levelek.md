@@ -1,6 +1,6 @@
 # A Jelenlét Alapjai: az ingyenes bevezető 16 levele (14 nap, 14 lecke)
 
-Felépítés (2026. december 12., Bálint kérése): üdvözlő levél a megerősítéskor (0. nap, nem lecke), 14 napig naponta egy lecke, a 15. napon a továbblépő, értékesítő levél (három út: aki most kezdte, annak az egynapos tréning, Bevezetés a Jelenlétbe; aki előbb személyesen megismerne, annak a Meditációs Est; aki évek óta meditál, annak a Skool). A leckék tárgysorának végén: „(Jelenlét Alapozó 14/X. nap)”; az üdvözlő és a továbblépő levélben nincs jelölés. A leckék alján rövid ajánló: először a tréning, utána a Skool.
+Felépítés (2026. december 12., Bálint kérése): üdvözlő levél a megerősítéskor (0. nap, nem lecke), 14 napig naponta egy lecke, a 15. napon a továbblépő, értékesítő levél (három út: aki most kezdte, annak az egynapos tréning, Bevezetés a Jelenlétbe; aki előbb személyesen megismerne, annak a Meditációs Est; aki évek óta meditál, annak a Skool). A leckék tárgysorának végén: „(Jelenlét Alapozó 14/X. nap)”; az üdvözlő és a továbblépő levélben nincs jelölés. A levelek alján (a záró levél kivételével) a három lehetőség: elsősorban a Meditációs Est (bármelyik alkalomra be lehet kapcsolódni), utána az egynapos tréning, végül a Skool.
 
 Ütemezés: 1. levél a megerősítéskor, utána minden reggel 4:30-kor (1–15. nap). Forrás: `src/lib/intro-letters.ts`. Minden levél alján a leiratkozó link.
 

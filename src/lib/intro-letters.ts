@@ -601,18 +601,33 @@ export function renderIntroLetter(
       text.push(`${b.button.label}: ${b.button.href}`);
     }
   }
-  // Minden lecke alján: elsősorban az egynapos tréning, másodsorban a Skool (a 7 napos próbaidővel). Az utolsó levél
-  // maga a továbblépésről szól, ott ez nem kell.
-  const liveLead = "Ha személyesen gyakorolnál velem, gyere el a Bevezetés a Jelenlétbe egynapos tréningre Budapesten.";
-  const liveLabel = "Megnézem a tréninget";
-  const joinLead = "Ha már évek óta meditálsz, az Upāya Társaság online közösségében is folytathatod: a Skool-tagság 7 napig ingyenesen kipróbálható.";
-  const joinLabel = "Kipróbálom a Skool-tagságot";
+  // Minden levél alján (az utolsó kivételével, mert az maga a továbblépésről szól) a három lehetőség, ebben a
+  // sorrendben: elsősorban a Meditációs Est (bármikor be lehet kapcsolódni), utána az egynapos tréning, végül a Skool.
+  const offers = [
+    {
+      lead: "Ha személyesen is gyakorolnál velem, gyere el egy Meditációs Estre Budapesten. Havonta egy este gyakorlunk együtt, kis csoportban, és bármelyik alkalomra bekapcsolódhatsz, előzetes tapasztalat nélkül is.",
+      label: "Megnézem a Meditációs Esteket",
+      href: eveningsUrl,
+    },
+    {
+      lead: "Ha egy teljes napot szánnál az alapokra, a Bevezetés a Jelenlétbe egynapos tréningen személyes visszajelzést kapsz a légzésedre és az ülésedre.",
+      label: "Megnézem a tréninget",
+      href: training,
+    },
+    {
+      lead: "Ha már évek óta meditálsz, az Upāya Társaság online közösségében az Upāya-módszer három szakaszán haladhatsz tovább. A Skool-tagság 7 napig ingyen kipróbálható.",
+      label: "Kipróbálom a Skool-tagságot",
+      href: skool,
+    },
+  ];
   if (step < INTRO_LETTERS.length) {
-    html.push(
-      `<p style="margin:28px 0 0;padding-top:16px;border-top:1px solid #e4e0d6;font-size:15px">${esc(liveLead)} <a href="${esc(training)}" style="color:#1c2520;font-weight:bold">${esc(liveLabel)}</a></p>`,
-      `<p style="margin:12px 0 0;font-size:15px">${esc(joinLead)} <a href="${esc(skool)}" style="color:#1c2520;font-weight:bold">${esc(joinLabel)}</a></p>`,
-    );
-    text.push(`${liveLead}\n${liveLabel}: ${training}`, `${joinLead}\n${joinLabel}: ${skool}`);
+    offers.forEach((o, i) => {
+      const box = i === 0 ? "margin:28px 0 0;padding-top:16px;border-top:1px solid #e4e0d6" : "margin:12px 0 0";
+      html.push(
+        `<p style="${box};font-size:15px">${esc(o.lead)} <a href="${esc(o.href)}" style="color:#1c2520;font-weight:bold">${esc(o.label)}</a></p>`,
+      );
+      text.push(`${o.lead}\n${o.label}: ${o.href}`);
+    });
   }
   const day = introDayLabel(step);
   const footerText = `Ezt a levelet azért kapod, mert feliratkoztál az ingyenes, ${INTRO.days} napos bevezetőre${day ? ` (${day})` : ""}.`;
