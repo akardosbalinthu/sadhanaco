@@ -1,5 +1,7 @@
 # A Jelenlét Alapjai: az ingyenes bevezető 15 levele
 
+A kiküldött tárgysor végén a nap jelölése áll: „(Jelenlét Alapozó 14/X. nap)”, ahol X a lenti nap; az 1. levél (azonnal, a 0. nap) tárgyában nincs jelölés (2026. december 12., Bálint kérése). Minden levél alján a Skool-ajánló mellett az egynapos tréning (Bevezetés a Jelenlétbe) ajánlója is ott van, a 15. levélben külön szakaszban.
+
 Ütemezés: 1. levél a megerősítéskor, utána naponta (1–14. nap). Forrás: `src/lib/intro-letters.ts`. Minden levél alján a Skool-meghívó és a leiratkozó link.
 
 ## 1. levél (azonnal): Kezdjük egy perccel
@@ -33,7 +35,7 @@ Bálint
 
 <small>Ha bármelyik feladat közben fájdalmat érzel, szédülsz vagy kellemetlenül érzed magad, hagyd abba, és lélegezz természetesen. Ha mozgásszervi, szív- vagy légzőszervi betegséged van, vagy várandós vagy, a mozgásos feladatok előtt kérdezd meg az orvosodat. A levelek nem helyettesítik az orvosi vizsgálatot és kezelést.</small>
 
-## 2. levél (1. nap): Hol érzed a feszültséget?
+## 2. levél (1. nap): Hol érzed a feszültséget a testedben?
 
 *Előnézet: A tested hamarabb jelez, mint ahogy észreveszed.*
 
@@ -58,7 +60,7 @@ Ne javíts ki semmit, csak vedd észre. Ha valahol feszültséget találsz, az n
 
 Bálint
 
-## 3. levél (2. nap): Egy hely és egy időpont
+## 3. levél (2. nap): Válassz helyet és időpontot a gyakorláshoz
 
 *Előnézet: A rendszeresség előbb jön, mint a gyakorlat.*
 
@@ -111,7 +113,7 @@ Ha egész nap ülsz, a nap folyamán még egyszer-kétszer ismételd meg. Írd m
 
 Bálint
 
-## 5. levél (4. nap): A gerinced hat iránya
+## 5. levél (4. nap): A gerinced hat mozgásiránya
 
 *Előnézet: Előre, hátra, oldalra, csavarva: 5 perc a gerincedért.*
 
@@ -136,7 +138,7 @@ Ha a földön kényelmesebb, négykézláb is végezheted ugyanezeket a mozdulat
 
 Bálint
 
-## 6. levél (5. nap): Erő és egyensúly
+## 6. levél (5. nap): Erő és egyensúly két egyszerű gyakorlattal
 
 *Előnézet: Két egyszerű gyakorlat, amely évtizedekre szól.*
 
@@ -158,7 +160,7 @@ Az egy lábon állás közben gyorsan kiderül, hová kalandozik a figyelmed: ha
 
 Bálint
 
-## 7. levél (6. nap): Hogyan ülj, hogy ne a hátadra figyelj?
+## 7. levél (6. nap): Hogyan ülj kényelmesen gyakorlás közben?
 
 *Előnézet: Egy kényelmes ülés fél siker.*
 
@@ -184,7 +186,7 @@ Melyik ülés lett a tiéd? Írd meg válaszlevélben. Holnaptól ebben az ülé
 
 Bálint
 
-## 8. levél (7. nap): Hogyan mozdul a tested, amikor lélegzel?
+## 8. levél (7. nap): Hogyan mozdul a tested légzés közben?
 
 *Előnézet: Tedd a kezed a hasadra, és csak figyelj.*
 
@@ -210,7 +212,7 @@ Ha van kedved, a végén maradj még egy percig, a kezed nélkül, és figyeld a
 
 Bálint
 
-## 9. levél (8. nap): Orron át
+## 9. levél (8. nap): Miért érdemes orron át lélegezni?
 
 *Előnézet: Az orrod többet tesz a levegővel, mint gondolnád.*
 
@@ -231,7 +233,7 @@ Ha az orrod eldugult, vagy nehezen kapsz levegőt, ne erőltesd. Ilyenkor léleg
 
 Bálint
 
-## 10. levél (9. nap): A hosszabb kilégzés
+## 10. levél (9. nap): A hosszabb kilégzés megnyugtat
 
 *Előnézet: A kilégzés a tested saját fékje.*
 
@@ -255,7 +257,7 @@ Ezt bármikor használhatod a hétköznapokban is: egy nehéz beszélgetés elő
 
 Bálint
 
-## 11. levél (10. nap): Lassabban, percenként hatszor
+## 11. levél (10. nap): Lassú légzés: percenként hat légvétel
 
 *Előnézet: Egy lassú ritmus, amelyet sok vizsgálat mért.*
 
@@ -279,7 +281,7 @@ Ez a ritmus este, lefekvés előtt is jól működik. Írd meg válaszlevélben,
 
 Bálint
 
-## 12. levél (11. nap): Egyszerre egy dolog
+## 12. levél (11. nap): Figyelj egyszerre egyetlen dologra
 
 *Előnézet: Egy pohár víz, ami többet tanít, mint gondolnád.*
 
@@ -303,7 +305,7 @@ A figyelmed el fog kalandozni, mindenkié elkalandozik. Nem az a cél, hogy ez n
 
 Bálint
 
-## 13. levél (12. nap): Hová kalandozik a figyelmed?
+## 13. levél (12. nap): Hová kalandozik el a figyelmed?
 
 *Előnézet: Az elme magától vándorol. A visszatérés tanulható.*
 
@@ -326,7 +328,7 @@ Lehet, hogy ötször, lehet, hogy ötvenszer kalandozol el. Mindegyik visszatér
 
 Bálint
 
-## 14. levél (13. nap): Ülj egy kicsit tovább
+## 14. levél (13. nap): Maradj ülve egy kicsit tovább
 
 *Előnézet: Mit kezdj a viszketéssel, a nyugtalansággal és az álmossággal?*
 
@@ -354,7 +356,7 @@ Ez a sorrend a jóga felépítése kicsiben: előbb a test, aztán a légzés, v
 
 Bálint
 
-## 15. levél (14. nap): Felkészültél. Hogyan tovább?
+## 15. levél (14. nap): Két hét után: hogyan tovább?
 
 *Előnézet: Két hét után arról, mire építhetsz most.*
 

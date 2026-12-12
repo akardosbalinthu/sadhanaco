@@ -20,6 +20,14 @@ type Block =
 export type IntroLetter = { subject: string; preview: string; blocks: Block[] };
 
 const skool = COMMUNITY.skoolUrl ?? "https://akardosbalint.hu/upaya-tarsasag#tagsag";
+/** Az egynapos élő tréning (Bevezetés a Jelenlétbe) az Élő események oldalon. */
+const training = "https://akardosbalint.hu/elo-esemenyek";
+
+/**
+ * A tárgysor vége (2026. december 12., Bálint kérése): „(Jelenlét Alapozó 14/X. nap)”. Az 1. levél a megerősítéskor megy,
+ * ez a 0. nap, ezért annak a tárgyában nincs jelölés; a 2–15. levél az 1–14. nap.
+ */
+export const introDayLabel = (step: number) => (step > 1 ? `Jelenlét Alapozó 14/${step - 1}. nap` : null);
 
 export const INTRO_LETTERS: IntroLetter[] = [
   // 1. Indulás (azonnal, a megerősítéskor)
@@ -58,7 +66,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 2.
   {
-    subject: "Hol érzed a feszültséget?",
+    subject: "Hol érzed a feszültséget a testedben?",
     preview: "A tested hamarabb jelez, mint ahogy észreveszed.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -85,7 +93,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 3.
   {
-    subject: "Egy hely és egy időpont",
+    subject: "Válassz helyet és időpontot a gyakorláshoz",
     preview: "A rendszeresség előbb jön, mint a gyakorlat.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -142,7 +150,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 5. Mozgás 2
   {
-    subject: "A gerinced hat iránya",
+    subject: "A gerinced hat mozgásiránya",
     preview: "Előre, hátra, oldalra, csavarva: 5 perc a gerincedért.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -169,7 +177,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 6. Mozgás 3
   {
-    subject: "Erő és egyensúly",
+    subject: "Erő és egyensúly két egyszerű gyakorlattal",
     preview: "Két egyszerű gyakorlat, amely évtizedekre szól.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -194,7 +202,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 7. Átmenet: az ülés
   {
-    subject: "Hogyan ülj, hogy ne a hátadra figyelj?",
+    subject: "Hogyan ülj kényelmesen gyakorlás közben?",
     preview: "Egy kényelmes ülés fél siker.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -222,7 +230,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 8. Légzés 1
   {
-    subject: "Hogyan mozdul a tested, amikor lélegzel?",
+    subject: "Hogyan mozdul a tested légzés közben?",
     preview: "Tedd a kezed a hasadra, és csak figyelj.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -251,7 +259,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 9. Légzés 2
   {
-    subject: "Orron át",
+    subject: "Miért érdemes orron át lélegezni?",
     preview: "Az orrod többet tesz a levegővel, mint gondolnád.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -275,7 +283,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 10. Légzés 3
   {
-    subject: "A hosszabb kilégzés",
+    subject: "A hosszabb kilégzés megnyugtat",
     preview: "A kilégzés a tested saját fékje.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -302,7 +310,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 11. Légzés 4
   {
-    subject: "Lassabban, percenként hatszor",
+    subject: "Lassú légzés: percenként hat légvétel",
     preview: "Egy lassú ritmus, amelyet sok vizsgálat mért.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -329,7 +337,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 12. Meditáció 1
   {
-    subject: "Egyszerre egy dolog",
+    subject: "Figyelj egyszerre egyetlen dologra",
     preview: "Egy pohár víz, amelyből sokat tanulhatsz.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -357,7 +365,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 13. Meditáció 2
   {
-    subject: "Hová kalandozik a figyelmed?",
+    subject: "Hová kalandozik el a figyelmed?",
     preview: "Az elme magától vándorol. A visszatérés tanulható.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -383,7 +391,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 14. Meditáció 3
   {
-    subject: "Ülj egy kicsit tovább",
+    subject: "Maradj ülve egy kicsit tovább",
     preview: "Mit kezdj a viszketéssel, a nyugtalansággal és az álmossággal?",
     blocks: [
       { p: "Kedves {név}!" },
@@ -414,7 +422,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 15. Lezárás (14. nap)
   {
-    subject: "Felkészültél. Hogyan tovább?",
+    subject: "Két hét után: hogyan tovább?",
     preview: "Két hét után arról, mire építhetsz most.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -444,6 +452,11 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { p: "A Skool-tagság 7 napig díjmentesen kipróbálható, és bármikor lemondható." },
       { button: { label: "Kipróbálom a Skool-tagságot 7 napig ingyen", href: skool } },
+      { h: "Személyesen is gyakorolhatunk" },
+      {
+        p: "Ha szívesen gyakorolnál velem személyesen is, gyere el a Bevezetés a Jelenlétbe egynapos tréningre Budapesten. Kis csoportban, reggel 9-től délután 5-ig dolgozunk együtt, ebédszünettel. Látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz. Egy teljes nap elmélyülés, telefon és teendők nélkül.",
+      },
+      { button: { label: "Megnézem az egynapos tréninget", href: training } },
       {
         p: "Ha most még nem érzed időszerűnek, az is rendben van. Amit ebben a két hétben felépítettél, az így is a tiéd. Írd meg válaszlevélben, hogyan telt ez a két hét, és ha kérdésed van, azt is. Minden levelet elolvasok.",
       },
@@ -487,11 +500,19 @@ export function renderIntroLetter(step: number, firstName: string, unsubscribeUr
   // Minden levél utolsó sora: meghívás az Upāya Társaságba, a 7 napos próbaidővel.
   const joinLead = "Ha szeretnél továbblépni, csatlakozz az Upāya Társasághoz: a Skool-tagság 7 napig ingyenesen kipróbálható.";
   const joinLabel = "Kipróbálom a Skool-tagságot 7 napig ingyen";
+  const liveLead = "Ha személyesen gyakorolnál velem, gyere el a Bevezetés a Jelenlétbe egynapos tréningre Budapesten.";
+  const liveLabel = "Megnézem a tréninget";
   html.push(
     `<p style="margin:28px 0 0;padding-top:16px;border-top:1px solid #e4e0d6;font-size:15px">${esc(joinLead)} <a href="${esc(skool)}" style="color:#1c2520;font-weight:bold">${esc(joinLabel)}</a></p>`,
   );
   text.push(`${joinLead}\n${joinLabel}: ${skool}`);
-  const footerText = `Ezt a levelet azért kapod, mert feliratkoztál az ingyenes, ${INTRO.days} napos bevezetőre (${step}/${INTRO_LETTERS.length}. levél).`;
+  // A tréning ajánlója minden levél alján, kivéve az utolsót, ahol külön szakaszban szerepel.
+  if (step < INTRO_LETTERS.length) {
+    html.push(`<p style="margin:12px 0 0;font-size:15px">${esc(liveLead)} <a href="${esc(training)}" style="color:#1c2520;font-weight:bold">${esc(liveLabel)}</a></p>`);
+    text.push(`${liveLead}\n${liveLabel}: ${training}`);
+  }
+  const day = introDayLabel(step);
+  const footerText = `Ezt a levelet azért kapod, mert feliratkoztál az ingyenes, ${INTRO.days} napos bevezetőre${day ? ` (${day})` : ""}.`;
   const body = `<div style="display:none;max-height:0;overflow:hidden">${esc(letter.preview)}</div>
 <div style="background:#faf9f6;padding:32px 20px"><div style="max-width:600px;margin:0 auto;${font}">
 ${html.join("\n")}
@@ -499,5 +520,5 @@ ${html.join("\n")}
 <p style="margin:12px 0 0;color:#4d544f;font-size:12px">${esc(footerText)} <a href="${esc(unsubscribeUrl)}" style="color:#4d544f">Leiratkozás</a></p>
 </div></div>`;
   const plain = [...text, "", "Kardos Bálint · akardosbalint.hu", `${footerText} Leiratkozás: ${unsubscribeUrl}`].join("\n\n");
-  return { subject: letter.subject, html: body, text: plain };
+  return { subject: day ? `${letter.subject} (${day})` : letter.subject, html: body, text: plain };
 }

@@ -36,7 +36,7 @@ const HOW = [
 const FAQ = [
   {
     q: "Tényleg ingyenes?",
-    a: "Igen, teljesen díjmentes, és nem kérek hozzá bankkártyát. Az utolsó levélben elmondom, hogyan lehet továbblépni az Upāya Társaságba, de ez csak egy lehetőség, semmire nem kötelez.",
+    a: "Igen, teljesen díjmentes, és nem kérek hozzá bankkártyát. Az utolsó levélben elmondom, hogyan léphetsz tovább: online az Upāya Társaságban, vagy személyesen a Bevezetés a Jelenlétbe egynapos tréningen. Ezek csak lehetőségek, semmire nem köteleznek.",
   },
   {
     q: "Mikor érkeznek a levelek?",
