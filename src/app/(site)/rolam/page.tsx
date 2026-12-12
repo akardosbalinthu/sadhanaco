@@ -45,10 +45,10 @@ const STATIONS: Station[] = [
     ],
   },
   {
-    when: "2007 · 12 évesen",
+    when: "2009 · 14 évesen",
     title: "Százig számolni, a légzésre figyelve",
     paras: [
-      "Két kisebbik testvérem tíz és tizenegy évvel fiatalabb nálam, és a korkülönbség miatt sokszor az őrületbe kergettek. Tizenkét évesen rájöttem valamire: ha ilyenkor bemegyek a szobámba, leülök az ágyra, becsukom a szemem, és csak a légzésemre figyelve elszámolok százig, utána megnyugszom, és sokkal kedvesebb tudok lenni velük.",
+      "Két kisebbik testvérem tíz és tizenegy évvel fiatalabb nálam, és a korkülönbség miatt sokszor az őrületbe kergettek. Tizennégy évesen rájöttem valamire: ha ilyenkor bemegyek a szobámba, leülök az ágyra, becsukom a szemem, és csak a légzésemre figyelve elszámolok százig, utána megnyugszom, és sokkal kedvesebb tudok lenni velük.",
       "Néhány évvel később kaptam a születésnapomra egy könyvet a buddhizmusról, és meglepve olvastam, hogy amit évek óta csinálok, annak neve van: meditáció. Legalábbis a legegyszerűbb, kezdő változata.",
     ],
   },
@@ -145,7 +145,7 @@ const STATIONS: Station[] = [
 ];
 
 const CONVERGE = [
-  { from: "A százig számolás tizenkét évesen", to: "a meditáció, amely a Társaság gerince" },
+  { from: "A százig számolás tizennégy évesen", to: "a meditáció, amely a Társaság gerince" },
   { from: "A rishikeshi jógaoktató-képzés", to: "a módszer belső oldala: a jóga nyolc ága, az értékektől a meditációig" },
   { from: "Az életmódorvoslás és az idegtudomány", to: "a módszer külső oldala: az életmódorvoslás hat pillére (táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok és a káros szerek kerülése), mindig a magyarázattal, hogy tudd, mit miért csinálsz" },
   { from: "A közösségszervezés", to: "a Meditációs Estek, ahol személyesen is találkozunk" },
