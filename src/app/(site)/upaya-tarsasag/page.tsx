@@ -1,142 +1,50 @@
 import Link from "next/link";
-import { Check, Gift } from "lucide-react";
+import { ArrowRight, Check, Gift } from "lucide-react";
 import { CompassDivider, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
-import { Testimonials } from "@/components/testimonials";
 import { DawnLandscape, Sprout, WindingPath } from "@/components/illustrations";
-import { approxHuf, COMMUNITY, MEMBERSHIPS, STAGES } from "@/lib/community";
+import { approxHuf, COMMUNITY, LIBRARY, MEMBERSHIPS, STAGES } from "@/lib/community";
 import { SkoolCta } from "@/components/skool-cta";
 import { formatHuf } from "@/lib/site";
 import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 
-// Az Upāya Társaság részletes bemutatása (2026. december 10.): a főoldal elosztóoldal lett, a fizetős ajánlat
-// minden részlete (miért működik, kutatások, modulok, tagsági szintek, gyakori kérdések) itt van.
+// Az Upāya Társaság oldala (2026. december 12-én átdolgozva, Bálint kérése): rövid bemutatás az „Az út” narratívájában.
+// Az út 3. lépése, a rendszeres gyakorlás helye; ide bármelyik lépésből, vagy rögtön is be lehet lépni.
+// A hosszú értékesítő részek (ígéretek, pillérek, kutatások, vélemények) lekerültek.
 export const metadata = pageMeta({
-  title: "Az Upāya Társaság: online légzés- és meditációs közösség",
+  title: "Az Upāya Társaság: rendszeres gyakorlás közösségben",
   description:
-    "Ősi légző- és meditációs gyakorlatok az életmódorvoslás szemléletével, online közösségben a Skoolon. Három modul, heti élő közös meditáció, havonta vagy évente fizethető tagság.",
+    "Online közösség a Skoolon, ahol hétről hétre haladsz a jelenléttől a tudatosságon át a belső szabadságig: légzés és meditáció az életmódorvoslás szemléletével, heti élő közös gyakorlással.",
   path: "/upaya-tarsasag",
 });
-
-// A fő ígéret (2026. november 28-án jóváhagyott szöveg).
-// Előny + az előny előnye: mit kapsz, és mit jelent ez az életedben.
-const PROMISES = [
-  {
-    benefit: "bármilyen helyzetben néhány perc alatt megnyugtasd magad",
-    deeper: "így a fontos pillanatokban is önmagad vagy, és nem a feszültség beszél helyetted.",
-  },
-  {
-    benefit: "kipihentebben ébredj",
-    deeper: "így frissen indul a napod, nem kimerülten.",
-  },
-  {
-    benefit: "este valóban ki tudj kapcsolni",
-    deeper: "így a szeretteiddel tényleg együtt vagy, fejben is.",
-  },
-  {
-    benefit: "ritkábban reagálj túl",
-    deeper: "így a stressz nem terheli meg a kapcsolataidat.",
-  },
-  {
-    benefit: "nyugodt fejjel dönts akkor is, amikor nagy a nyomás",
-    deeper: "így olyan döntéseket hozol, amelyeket később sem bánsz meg.",
-  },
-  {
-    benefit: "napközben is összeszedett maradj",
-    deeper: "így a figyelmed ott van, ahol éppen vagy, és estére is marad erőd arra, ami igazán fontos.",
-  },
-];
-
-// A nyitó rész három pontja: mit kapsz, amikor csatlakozol.
-const HERO_POINTS = [
-  "Az alapoktól felépített tananyag légzésről és meditációról",
-  "Élő online közös meditáció hetente",
-  "Támogató közösség, amely hétről hétre megtart",
-];
-
-// A tartós változás három alapja (a „Hogyan lesz ebből tartós változás?” rész).
-const PILLARS = [
-  {
-    title: "Rendszer",
-    text: "Lépésről lépésre felépített tananyag az alapoktól. Mindig tudod, mit gyakorolj, és miért éppen azt.",
-  },
-  {
-    title: "Megértés",
-    text: "Minden gyakorlatnál elmagyarázom, mi történik közben a testedben. Amit értesz, azt könnyebb folytatni.",
-  },
-  {
-    title: "Közösség",
-    text: "Heti élő közös meditáció és emberek, akik ugyanezen az úton járnak. Így akkor is folytatod, amikor nehezebb.",
-  },
-];
-
-// Tudományos háttér (2026. december 7.): a résztvevői visszajelzések mellett publikált kutatások is erősítik a bizalmat. Csak óvatos, a forrással egyező állítás; gyakorlatnév nem szerepelhet.
-const RESEARCH = [
-  {
-    stat: "Napi 5 perc",
-    title: "Légzőgyakorlat egy hónapon át",
-    text: "A Stanford Egyetem vizsgálatában a résztvevők egy hónapon át napi 5 percig végeztek strukturált légzőgyakorlatot. A hangulatuk mérhetően javult, a nyugalmi légzésszámuk csökkent.",
-    source: "Balban és mtsai., 2023, Cell Reports Medicine",
-  },
-  {
-    stat: "15 tanulmány",
-    title: "A lassú légzés hatása",
-    text: "Egy szisztematikus áttekintés szerint a lassú, tudatos légzés a szívritmus-variabilitás növekedésével, nagyobb ellazultsággal és kevesebb szorongással jár együtt.",
-    source: "Zaccaro és mtsai., 2018, Frontiers in Human Neuroscience",
-  },
-  {
-    stat: "47 vizsgálat",
-    title: "Meditáció és stressz",
-    text: "Egy több mint 3 500 résztvevőt összesítő elemzés szerint a meditációs programok mérsékelten, de kimutathatóan csökkentették a szorongást és a lehangoltságot.",
-    source: "Goyal és mtsai., 2014, JAMA Internal Medicine",
-  },
-  {
-    stat: "18 vizsgálat",
-    title: "Meditáció és alvás",
-    text: "Randomizált vizsgálatok összesítése alapján a rendszeres meditáció javította az alvás minőségét.",
-    source: "Rusch és mtsai., 2019, Annals of the New York Academy of Sciences",
-  },
-];
 
 const FAQ = [
   {
     q: "Mennyi időt igényel?",
-    a: "Napi rövid gyakorlással indulsz, reggel és este néhány perccel, és a hét néhány napján egy hosszabb üléssel. Úgy építettem fel, hogy egy zsúfolt hétbe is beleférjen.",
+    a: "Reggel és este néhány perc gyakorlással indulsz, a hét néhány napján egy hosszabb üléssel. Úgy építettem fel, hogy egy zsúfolt hétbe is beleférjen.",
   },
   {
     q: "Kell hozzá előzetes tapasztalat?",
-    a: "Nem szükséges. A Jelenlét az alapoktól indul. Ha már gyakorolsz, arra is tudsz építeni.",
+    a: "Nem. A Jelenlét az alapoktól indul. Ha már évek óta gyakorolsz, arra is tudsz építeni, és rögtön itt is kezdhetsz.",
   },
   {
-    q: "Mi a különbség a két tagsági szint között?",
-    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét modul. A Premium ehhez havi egyéni konzultációs lehetőséget, élő kérdezést a kérdezz-felelek alkalmon és havi workshopot ad. Éves fizetésnél mindkét szinthez 4×60 perc egyéni konzultáció jár ajándékba, a Premiumhoz közvetlen üzenetváltás is velem. A részleteket a tagsági kártyákon látod.",
-  },
-  {
-    q: "Hogyan nyílik meg a Tudatosság és a Szabadság?",
-    a: "Belépéskor a Jelenlét (a tréning és az integrációs program) azonnal elérhető. Mindkét tagsági szinten a Tudatosság és a Szabadság díj nélkül, a közösségi aktivitásod alapján, automatikusan nyílik meg. Külön teendőd nincs vele: ha végigcsinálod az integrációs programot, és hetente megírod a beszámolódat, mire a tananyagban odaérsz, a következő modul magától megnyílik.",
+    q: "Érdemes előtte elvégezni az egynapos tréninget?",
+    a: "Nem kötelező. A tréning más tananyag: egyetlen nap alatt ad eszközöket, amelyekkel megalapozod a későbbi gyakorlásodat. A Társaságot nélküle is elkezdheted.",
   },
   {
     q: "Mit jelent a közösségi aktivitás?",
-    a: "Azt, hogy részt veszel a közösség életében: megírod a heti beszámolódat, megosztod, mi működött és min akadtál el, hozzászólsz mások bejegyzéseihez. Ha ez hasznos a többieknek, visszajelzést kapsz rá. Nem verseny: a részvétel számít.",
-  },
-  {
-    q: "Van éves tagság?",
-    a: `Igen. Mindkét szint havonta és évente is fizethető. Éves előfizetéssel 2 hónap ingyen jár: a Standard évente $270 (kb. ${formatHuf(approxHuf(270))}), a Premium évente $670 (kb. ${formatHuf(approxHuf(670))}). Ajándékba kapsz mellé 4×60 perc egyéni konzultációt, Premiumban közvetlen üzenetváltást is velem.`,
+    a: "Azt, hogy részt veszel a közösség életében: megírod a heti beszámolódat, megosztod, mi működött és min akadtál el, hozzászólsz mások bejegyzéseihez. Nem verseny: a részvétel számít.",
   },
   {
     q: "Lemondhatom bármikor?",
-    a: "Igen, a Skoolon bármikor lemondhatod. A havi tagság a kifizetett hónap végéig, az éves tagság a kifizetett év végéig marad érvényben, utána nem újul meg.",
-  },
-  {
-    q: "Válthatok tagsági szintet?",
-    a: "Igen, a tagsági szintedet a Skoolon bármikor módosíthatod.",
+    a: "Igen, a Skoolon bármikor lemondhatod. A havi tagság a kifizetett hónap végéig, az éves a kifizetett év végéig marad érvényben, utána nem újul meg. A tagsági szintet is bármikor módosíthatod.",
   },
   {
     q: "Miért dollárban fizetek?",
-    a: "A közösség a Skoolon működik, amely dollárban számláz. A forintos összeg tájékoztató jellegű, a pontos díj az aktuális árfolyamtól függ.",
+    a: "A közösség a Skoolon működik, amely dollárban számláz. A forintos összeg tájékoztató jellegű, a pontos díj az árfolyamtól függ.",
   },
   {
     q: "Ez terápia?",
-    a: "Nem. A Társaság életmód- és stresszkezelési közösség, nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt. Ez a Premium egyéni konzultációira is vonatkozik. Ha kezelés alatt állsz, a gyakorlást azzal együtt, kiegészítésként érdemes végezni.",
+    a: "Nem. A Társaság életmód- és stresszkezelési közösség, nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt. Ha kezelés alatt állsz, a gyakorlást azzal együtt, kiegészítésként érdemes végezni.",
   },
 ];
 
@@ -150,130 +58,68 @@ export default function UpayaTarsasagPage() {
   return (
     <main className="py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
-      <PageHeader eyebrow="Online közösség a Skoolon" title="Az Upāya Társaság">
-        <p>Online közösség, ahol lépésről lépésre megtanulsz nyugodt maradni a hétköznapokban: az ősi jógikus légző- és meditációs gyakorlatokat az életmódorvoslás szemléletével tanítom.</p>
+      <PageHeader eyebrow="Az út 3. lépése · Rendszeres gyakorlás" eyebrowHref="/ut" title="Az Upāya Társaság">
+        <p>
+          Itt lesz a gyakorlás a hétköznapjaid része. Online közösség a Skoolon, ahol hétről hétre haladsz a jelenléttől a
+          tudatosságon át a belső szabadságig. Az ősi jógikus légző- és meditációs gyakorlatokat az életmódorvoslás
+          szemléletével tanítom.
+        </p>
       </PageHeader>
 
-      <section className="pb-20">
-        <ul className="mt-8 max-w-2xl space-y-2.5">
-          {HERO_POINTS.map((point) => (
-            <li key={point} className="flex items-start gap-3 text-lg text-ink">
-              <Check className="mt-1.5 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden />
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <SkoolCta label="Csatlakozom a Skoolon" note={false} event="skool-csatlakozas-tarsasag-nyito" />
-          <a href="#tagsag" className="text-sm text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
-            A tagsági szintek és az árak
-          </a>
-        </div>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
-          A Társaság a Skoolon működik, telefonról és számítógépről is eléred, és a tagságot bármikor lemondhatod.
-        </p>
-      </section>
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <SkoolCta label="Csatlakozom a Skoolon" note={false} event="skool-csatlakozas-tarsasag-nyito" />
+        <a href="#tagsag" className="text-sm text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
+          Tagsági szintek és árak
+        </a>
+      </div>
+      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
+        Bármelyik lépésből ide léphetsz, akár rögtön is. Ha előbb személyesen ismerkednél, gyere el egy{" "}
+        <Link href="/elo-esemenyek" className="text-forest underline decoration-gold/50 underline-offset-4">
+          egynapos tréningre vagy egy Meditációs Estre
+        </Link>
+        .{" "}
+        <Link href="/ut" className="text-forest underline decoration-gold/50 underline-offset-4">
+          Hogyan kapcsolódnak egymáshoz?
+        </Link>
+      </p>
 
-      {/* Miért működik, mit változtat meg, hogyan lesz tartós: bizalomépítés a csatlakozás előtt */}
-      <section data-reveal className="pb-20">
-        <div className="max-w-3xl">
-          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Miért működik</p>
-          <h2 className="mt-3 text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">
-            A légzés a legrövidebb út a nyugalomhoz.
-          </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
-            A légzés az egyetlen olyan folyamat a testedben, amely magától működik, mégis tudatosan irányíthatod. Ezért rajta
-            keresztül közvetlenül hatni tudsz az idegrendszeredre. Ha például a kilégzésed hosszabb, mint a belégzésed, a
-            szívverésed lassul, és a tested a megnyugvás felé billen.
-          </p>
-
-          <p className="mt-10 font-serif text-xl text-ink">
-            Napi rövid légzőgyakorlással és meditációval lépésről lépésre eléred, hogy:
-          </p>
-          <ul className="mt-4 space-y-3">
-            {PROMISES.map((p) => (
-              <li key={p.benefit} className="flex items-start gap-3 text-lg">
-                <Check className="mt-1.5 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden />
-                <span>
-                  <span className="text-ink">{p.benefit}</span>
-                  <span className="text-ink-soft">, {p.deeper}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <h3 className="mt-14 font-serif text-2xl leading-snug text-forest">Hogyan lesz ebből tartós változás?</h3>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
-            Sokan kipróbálták már a meditációt egy alkalmazással vagy egy videóval, aztán két hét után abbahagyták. Egyedül
-            nehéz rendszeresen gyakorolni. Ezért az Upāya Társaságot három dologra építettem:
-          </p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            {PILLARS.map((pillar) => (
-              <div key={pillar.title} className="rounded-xl bg-paper-deep/70 p-6">
-                <p className="font-serif text-lg text-forest">{pillar.title}</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{pillar.text}</p>
-              </div>
-            ))}
-          </div>
-
-          <SkoolCta className="mt-10" label="Csatlakozom a Skoolon" note={false} event="skool-csatlakozas-tarsasag-miert" />
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
-            Ha az első héten úgy érzed, nem neked való, a Skoolon egy kattintással lemondod, és nem fizetsz semmit.
-          </p>
-        </div>
-      </section>
-
-      {/* Társadalmi bizonyíték: a Meditációs Est résztvevőinek valódi visszajelzései (2026. december 9.) */}
-      <section data-reveal className="pb-20">
-        <Testimonials />
-      </section>
-
-      {/* Tudományos háttér: publikált kutatások */}
-      <section data-reveal className="band py-14">
-        <SectionTitle eyebrow="Tudományos háttér" title="Amit a kutatások mutatnak" />
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
-          A légzés és a meditáció hatását egyre több vizsgálat méri. Egyik sem csodaszer, de az irány egyértelmű: néhány
-          perc rendszeres gyakorlás is számít.
-        </p>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2">
-          {RESEARCH.map((r) => (
-            <li key={r.title} className="flex flex-col rounded-xl bg-paper p-6 sm:p-8">
-              <p className="font-serif text-3xl text-gold-ink">{r.stat}</p>
-              <p className="mt-1 font-serif text-lg text-forest">{r.title}</p>
-              <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-soft">{r.text}</p>
-              <p className="mt-3 text-xs text-ink-soft">{r.source}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* A három modul */}
+      {/* Az út a szabadságig: a három modul */}
       <section data-reveal id="modulok" className="mt-20 scroll-mt-24">
-        <SectionTitle eyebrow="Mi van benne" title="Három modul: jelenlét, tudatosság, szabadság." />
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">
-          Mindegyik modulnak két része van. A <strong className="font-normal text-forest">tréning</strong> adja a
-          tudást: rövid videók arról, mi zajlik benned, és mit tudsz tenni érte. Az{" "}
-          <strong className="font-normal text-forest">integrációs program</strong> pedig segít mindezt beépíteni a
-          hétköznapjaidba: 8 hét napi gyakorlással és heti beszámolóval. A 9. hét a lezárás.
+        <SectionTitle eyebrow="Út a Belső Szabadsághoz" title="Három modul, egymásra épülve" />
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft">
+          Mindegyik modulban egy rövid videós tréning adja a megértést, utána egy 8+1 hetes integrációs program segít
+          beépíteni a hétköznapjaidba, napi gyakorlással és heti beszámolóval. Belépéskor a Jelenlét nyitott, a következő
+          modul a közösségi aktivitásoddal, díj nélkül nyílik meg.
         </p>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {STAGES.map((s, i) => (
-            <GildedCard key={s.key} ornate={i === 0} className="p-7">
-              {i === 0 ? <Sprout className="h-10 w-10" /> : i === 1 ? <WindingPath className="h-10 w-10" /> : <DawnLandscape className="h-10 w-16" />}
-              <p className="mt-5 text-xs uppercase tracking-[0.16em] text-gold-ink">{s.n}. modul</p>
-              <h3 className="mt-2 font-serif text-2xl text-forest">{s.title}</h3>
-              <p className="mt-2 text-sm text-forest">{s.access}</p>
-              <p className="mt-4 text-sm uppercase tracking-[0.12em] text-ink-soft">Tréning</p>
-              <p className="mt-1 text-[15px] text-ink-soft">{s.training}</p>
-              <p className="mt-4 text-sm uppercase tracking-[0.12em] text-ink-soft">Integrációs program</p>
-              <p className="mt-1 text-[15px] text-ink-soft">{s.integration}</p>
-            </GildedCard>
+            <li key={s.key}>
+              <GildedCard ornate={i === 0} className="h-full p-7">
+                {i === 0 ? <Sprout className="h-10 w-10" /> : i === 1 ? <WindingPath className="h-10 w-10" /> : <DawnLandscape className="h-10 w-16" />}
+                <p className="mt-5 text-xs uppercase tracking-[0.16em] text-gold-ink">{s.n}. modul</p>
+                <h3 className="mt-2 font-serif text-2xl text-forest">{s.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{s.training}</p>
+                <p className="mt-4 text-sm text-forest">{s.access}</p>
+              </GildedCard>
+            </li>
           ))}
-        </div>
-        <p className="mt-8 max-w-3xl text-ink-soft">
-          A következő modul magától jön: ahogy gyakorolsz és megírod a heti beszámolódat, a Tudatosság, majd a Szabadság
-          díj nélkül megnyílik, mindkét tagsági szinten.
-        </p>
+        </ol>
+      </section>
+
+      {/* Ami a modulok mellett vár */}
+      <section data-reveal className="mt-20">
+        <SectionTitle eyebrow="A közösségben" title="Ami a modulok mellett vár" />
+        <ul className="mt-8 grid max-w-4xl gap-x-10 gap-y-5 sm:grid-cols-2">
+          {LIBRARY.map((x) => (
+            <li key={x.title} className="flex items-start gap-3">
+              <Check className="mt-1.5 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden />
+              <span>
+                <span className="block text-ink">{x.title}</span>
+                <span className="mt-0.5 block text-[15px] leading-relaxed text-ink-soft">{x.text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <CompassDivider className="my-20" />
@@ -332,7 +178,7 @@ export default function UpayaTarsasagPage() {
 
       {/* Gyakori kérdések */}
       <section data-reveal>
-        <SectionTitle eyebrow="Gyakori kérdések" title="Amit érdemes tudni, mielőtt csatlakozol" />
+        <SectionTitle eyebrow="Gyakori kérdések" title="Amit érdemes tudni" />
         <div className="mt-8 max-w-3xl divide-y divide-line border-y border-line">
           {FAQ.map(({ q, a }) => (
             <details key={q} className="group py-4">
@@ -346,51 +192,16 @@ export default function UpayaTarsasagPage() {
         </div>
       </section>
 
-      <CompassDivider className="my-20" />
-
-      {/* Záró felhívás */}
-      <section data-reveal className="pb-8 text-center">
+      <section data-reveal className="mt-20 text-center">
         <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">{COMMUNITY.motto}</p>
-        <h2 className="mx-auto mt-4 max-w-2xl text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">
-          Gyakoroljunk együtt.
-        </h2>
-        <p className="mx-auto mt-5 max-w-xl text-ink-soft">
-          A változás nem a nagy áttörésekben dől el, hanem az apró, napi lépésekben: a nyugodtabb reggelekben, a
-          tisztább döntésekben, a jobb alvásban. Ezeken dolgozunk együtt, nap mint nap.
-        </p>
+        <h2 className="mx-auto mt-4 max-w-2xl text-balance font-serif text-3xl leading-snug text-forest">Gyakoroljunk együtt.</h2>
         <div className="mt-8 flex justify-center">
-          <SkoolCta label="Csatlakozom a Skoolon" event="skool-csatlakozas-tarsasag-zaro" />
+          <SkoolCta label="Csatlakozom a Skoolon" note={false} event="skool-csatlakozas-tarsasag-zaro" />
         </div>
-        <p className="mx-auto mt-10 max-w-xl text-sm text-ink-soft">
-          Ha előbb személyesen ismerkednél, gyere el egy{" "}
-          <Link href="/elo-esemenyek" className="text-forest underline decoration-gold/50 underline-offset-4">
-            egynapos élő tréningre vagy egy Meditációs Estre
-          </Link>{" "}
-          Budapesten.
-        </p>
+        <Link href="/ut" className="mt-6 inline-flex items-center gap-1.5 text-sm text-forest underline decoration-gold/50 underline-offset-4">
+          Vissza az úthoz <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
       </section>
-
-      <footer className="mt-16 border-t border-line pt-6 text-xs text-ink-soft">
-        <p className="uppercase tracking-[0.16em] text-gold-ink">Források</p>
-        <ul className="mt-2 space-y-1">
-          <li>
-            Balban, M. Y. és mtsai. (2023): Brief structured respiration practices enhance mood and reduce physiological arousal.
-            Cell Reports Medicine, 4(1)
-          </li>
-          <li>
-            Zaccaro, A. és mtsai. (2018): How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological
-            Correlates of Slow Breathing. Frontiers in Human Neuroscience, 12, 353
-          </li>
-          <li>
-            Goyal, M. és mtsai. (2014): Meditation Programs for Psychological Stress and Well-being: A Systematic Review and
-            Meta-analysis. JAMA Internal Medicine, 174(3), 357-368
-          </li>
-          <li>
-            Rusch, H. L. és mtsai. (2019): The effect of mindfulness meditation on sleep quality: a systematic review and
-            meta-analysis of randomized controlled trials. Annals of the New York Academy of Sciences, 1445(1), 5-16
-          </li>
-        </ul>
-      </footer>
     </main>
   );
 }
