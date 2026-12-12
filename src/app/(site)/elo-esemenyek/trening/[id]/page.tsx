@@ -222,11 +222,12 @@ export default async function TrainingPage({
             visszautalom a teljes részvételi díjat.
           </li>
           <li>
-            Ha a nap után tovább mennél, az{" "}
+            A tréning gyorsan ad eszközöket, amelyekkel megalapozod a későbbi gyakorlásodat. Ha tovább mennél, az{" "}
             <Link href="/upaya-tarsasag" className="text-forest underline decoration-gold/50 underline-offset-4">
               Upāya Társaságban
             </Link>{" "}
-            hétről hétre, felépített programban és heti élő közös meditációval folytathatod.
+            hétről hétre, felépített programban és heti élő közös meditációval folytathatod. A Társaság tananyaga más,
+            és a tréningre épül, de a tréning nélkül is elkezdheted.
           </li>
         </ul>
       </section>

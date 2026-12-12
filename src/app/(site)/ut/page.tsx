@@ -12,7 +12,8 @@ import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 
 /**
  * „Az út” (2026. december 12., Bálint kérése): tisztázó oldal arról, hogyan illenek egymáshoz a szolgáltatások.
- * 0. ingyenes alapok (A Jelenlét Alapjai) → 1. Meditációs Est (nem kötelező) → 2. egynapos tréning (nem kötelező)
+ * Minden lépés választható (az ingyenes alapok is). 0. ingyenes alapok (A Jelenlét Alapjai) → 1. Meditációs Est → 2. egynapos tréning
+ * (gyorsan ad eszközöket, amelyekre a későbbi gyakorlás épül; más tananyag, mint a Társaságé, kihagyható)
  * → 3. Upāya Társaság (Skool), ahová bármelyik lépésből, vagy rögtön is lehet lépni.
  */
 export const metadata = pageMeta({
@@ -40,11 +41,11 @@ async function nextEvening() {
 const FAQ = [
   {
     q: "Végig kell mennem minden lépésen?",
-    a: "Nem. Az ingyenes alapok után minden lépés választható. A Meditációs Est és az egynapos tréning kihagyható, és az Upāya Társaságba bármikor beléphetsz, akár rögtön az elején is.",
+    a: "Nem. Minden lépés választható, az ingyenes alapok is. Bármelyiket kihagyhatod, és az Upāya Társaságba bármikor beléphetsz, akár rögtön az elején is.",
   },
   {
     q: "Ismétli egymást az egynapos tréning és az Upāya Társaság?",
-    a: "Nem. A tréning egy önálló bevezető nap, saját tananyaggal. Az Upāya Társaság hétről hétre épülő online program, három modullal. Ha mindkettőben részt veszel, mindkettőből újat kapsz.",
+    a: "Nem. A kettő más tananyag, és egymásra épül: a tréning egyetlen nap alatt ad olyan eszközöket, amelyekkel megalapozod a későbbi gyakorlásodat, például az Upāya Társaságban. A tréning ugyanakkor kihagyható, a Társaságot nélküle is elkezdheted.",
   },
   {
     q: "Melyik lépéssel kezdjek, ha évek óta meditálok?",
@@ -75,16 +76,17 @@ export default async function UtPage() {
   const stations: Station[] = [
     {
       n: 0,
-      tag: "Ingyenes · otthon",
+      tag: "Választható · ingyenes · otthon",
       title: "Az alapok",
       text: `${INTRO.name}: ${INTRO.days} napos e-mailes bevezető, naponta egy rövid levéllel és egy pár perces feladattal. Mellette az Életmód-térkép, a Tudástár és az ászanatervező, a saját tempódban.`,
       facts: ["0 Ft", "előképzettség nélkül", "bármikor leiratkozhatsz"],
       href: "/ingyenes",
       cta: "Kérem az ingyenes bevezetőt",
+      optional: true,
     },
     {
       n: 1,
-      tag: "Nem kötelező · személyesen",
+      tag: "Választható · személyesen",
       title: "Meditációs Est",
       text: "Egy nyugodt este Budapesten, kis csoportban. Jó első személyes találkozás: megismersz engem és a közös gyakorlást, mielőtt egy teljes napot vagy egy hosszabb programot választanál. Később is bármikor visszajöhetsz.",
       facts: [`${formatHuf(OPEN_EVENING_PRICE_HUF)} / fő`, "havonta", evening ? `következő: ${shortDate(evening.starts_at)}` : "Budapest"],
@@ -94,9 +96,9 @@ export default async function UtPage() {
     },
     {
       n: 2,
-      tag: "Nem kötelező · egy teljes nap",
+      tag: "Választható · egy teljes nap",
       title: "Bevezetés a Jelenlétbe",
-      text: "Egynapos élő tréning, ahol személyesen, a saját tempódban sajátítod el az alapokat: egy stresszes helyzetekben is használható légzést, egy kezdőbarát meditációt, és a nap végén mélyrelaxációt. Hazaviszed, és másnap reggel már önállóan gyakorolhatsz.",
+      text: "Egyetlen nap alatt gyorsan kapsz eszközöket, amelyekkel megalapozhatod a későbbi gyakorlásodat, például az Upāya Társaságban: egy stresszes helyzetekben is használható légzést, egy kezdőbarát meditációt, és a nap végén mélyrelaxációt. Hazaviszed, és másnap reggel már önállóan gyakorolhatsz.",
       facts: [`${formatHuf(TRAINING_PRICE_HUF)} / fő`, "9:00 és 17:00 között", training ? `következő: ${shortDate(training.starts_at)}` : "Budapest"],
       href: training?.id ? trainingPath(training.id) : "/elo-esemenyek",
       cta: "Megnézem a tréninget",
@@ -118,8 +120,8 @@ export default async function UtPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
       <PageHeader eyebrow="Áttekintés" title="Az út">
         <p>
-          Négy lehetőség, egy irány: hogy a légzés és a meditáció a hétköznapjaid része legyen. Az ingyenes alapokkal indulsz, a
-          két személyes alkalom választható, és az Upāya Társaságba bármelyik lépésből átléphetsz.
+          Négy lehetőség, egy irány: hogy a légzés és a meditáció a hétköznapjaid része legyen. A lépések egymásra épülnek, de
+          mindegyik választható: bármelyiket kihagyhatod, és az Upāya Társaságba bármelyik lépésből, akár rögtön is átléphetsz.
         </p>
       </PageHeader>
 

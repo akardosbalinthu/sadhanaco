@@ -72,7 +72,7 @@ const FREE_TOOLS = [
 const PATH_STEPS = [
   { href: "#ingyenes", title: "Kezdd ingyen", text: "Bevezető, Életmód-térkép, Tudástár és ászanatervező, otthon, a saját tempódban." },
   { href: "/elo-esemenyek", title: "Meditációs Est", text: "Ha szeretnéd: egy este személyesen, hogy megismerj engem és a közös gyakorlást." },
-  { href: "#elo", title: "Egy nap élőben", text: "Ha szeretnéd: Bevezetés a Jelenlétbe, egy teljes nap személyesen, kis csoportban." },
+  { href: "#elo", title: "Egy nap élőben", text: "Ha szeretnéd: Bevezetés a Jelenlétbe, egy nap alatt eszközöket kapsz, amelyekre a későbbi gyakorlásod épülhet." },
   { href: "#tarsasag", title: "Gyakorolj tovább", text: "Az Upāya Társaságban hétről hétre építed be a gyakorlást. Bármelyik lépésből ide léphetsz." },
 ];
 
@@ -163,7 +163,7 @@ export default async function HomePage() {
           ))}
         </ol>
         <p className="mt-5 text-sm text-ink-soft">
-          Az 1. és a 2. lépés választható, és az Upāya Társaságba bármikor átléphetsz.{" "}
+          Mindegyik lépés választható, és az Upāya Társaságba bármikor átléphetsz.{" "}
           <Link href="/ut" className="text-forest underline decoration-gold/50 underline-offset-4 hover:decoration-forest" data-umami-event="fooldal-ut">
             Részletesen: Az út
           </Link>
