@@ -206,7 +206,7 @@ export default async function HomePage() {
         <div className="max-w-3xl">
           <p className={eyebrow}>1. és 2. lépés · Személyesen, Budapesten</p>
           <h2 id="elo-cim" className="mt-2 text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">
-            Egy nap élőben, velem
+            Élőben, velem
           </h2>
           <p className="mt-4 leading-relaxed text-ink-soft sm:text-lg">
             Amit egy képernyő nem ad meg: látom, hogyan lélegzel, ott helyben segítek, és a csoport megtart. Kis létszámmal,
