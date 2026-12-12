@@ -37,7 +37,7 @@ export const STAGES = [
   {
     key: "tudatossag",
     n: 2,
-    access: "Aktivitással nyílik, Premiumban a saját ritmusodban",
+    access: "Közösségi aktivitással nyílik, díj nélkül",
     title: "Tudatosság",
     training: "A reakcióid, a figyelmed, a döntéseid. Hogyan maradsz tiszta fejjel akkor is, amikor nagy a nyomás.",
     integration: "8 hét hosszabb gyakorlással és valódi helyzetekkel, a tárgyalóasztaltól az esti hazaérkezésig.",
@@ -45,7 +45,7 @@ export const STAGES = [
   {
     key: "szabadsag",
     n: 3,
-    access: "Aktivitással nyílik, Premiumban a saját ritmusodban",
+    access: "Közösségi aktivitással nyílik, díj nélkül",
     title: "Szabadság",
     training: "A figyelem legfinomabb rétegei. Megtanulod úgy megfigyelni a gondolataidat és az állapotaidat, hogy ne sodorjanak el, és meglátod, mi áll a tiszta jelenlét útjában.",
     integration: "8 hét, amely alatt a tréningen tanultakat gyakorlod, hogy a belső szabadság a hétköznapjaid része legyen.",
@@ -104,8 +104,8 @@ export const MEMBERSHIPS = [
 ] as const;
 
 /**
- * A 2. és a 3. modul feloldása Standard tagságban: automatikusan, a megadott Skool-szint elérésével, díj nélkül.
- * Premium tagságban a modulok az aktivitástól függetlenül nyílnak meg. A fizetős gyorsítás 2026. december 4-én megszűnt.
+ * A 2. és a 3. modul feloldása mindkét tagsági szinten: automatikusan, a megadott Skool-szint elérésével, díj nélkül.
+ * A Premium saját ritmusú modulnyitása 2026. december 12-én megszűnt (Bálint döntése). A fizetős gyorsítás 2026. december 4-én megszűnt.
  */
 export const UNLOCK = {
   /** Javasolt szintküszöbök (a Skool alapbeállítása szerint a 4. szint 65, az 5. szint 155 pontnál van). */

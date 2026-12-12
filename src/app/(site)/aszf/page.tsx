@@ -16,7 +16,7 @@ export const metadata = pageMeta({
  * 2026-12-04: Standard / Premium / VIP szintek, éves díj, a fizetős szakaszfeloldás megszűnése.
  * 2026-12-10: a VIP szint megszűnt (Standard és Premium marad).
  * 2026-12-10: egynapos tréningek (Bevezetés a Jelenlétbe), online jelentkezés és fizetés.
- * 2026-12-12: a Skoolon megszűnt a 7 napos próbaidő; éves ajándékok.
+ * 2026-12-12: a Skoolon megszűnt a 7 napos próbaidő és a Premium saját ritmusú modulnyitása; éves ajándékok.
  */
 const [standard, premium] = MEMBERSHIPS;
 
@@ -110,20 +110,12 @@ const sections: LegalSection[] = [
       <>
         <p>
           Csatlakozáskor mindkét tagsági szinten az <strong>1. modul (Jelenlét)</strong> érhető el. A{" "}
-          <strong>2. (Tudatosság)</strong> és a <strong>3. (Szabadság)</strong> modul így nyílik meg:
+          <strong>2. (Tudatosság)</strong> és a <strong>3. (Szabadság)</strong> modul mindkét tagsági szinten{" "}
+          <strong>díj nélkül, automatikusan, közösségi aktivitással</strong> nyílik meg, a 4. pontban írt sorrendben: ha
+          a tag eléri a közösségben a meghatározott szintet (a Tudatosságnál a {UNLOCK.levels.tudatossag}., a
+          Szabadságnál az {UNLOCK.levels.szabadsag}. szintet). A szinteket a Skool a közösségi aktivitás alapján
+          számolja; a szintküszöböket a szolgáltató módosíthatja, a már megnyílt modulokat ez nem érinti.
         </p>
-        <ul>
-          <li>
-            <strong>{standard.name} tagságban díj nélkül, automatikusan, közösségi aktivitással</strong>: ha a tag eléri a
-            közösségben a meghatározott szintet (a Tudatosságnál a {UNLOCK.levels.tudatossag}., a Szabadságnál az{" "}
-            {UNLOCK.levels.szabadsag}. szintet). A szinteket a Skool a közösségi aktivitás alapján számolja; a
-            szintküszöböket a szolgáltató módosíthatja, a már megnyílt modulokat ez nem érinti;
-          </li>
-          <li>
-            <strong>{premium.name} tagságban a közösségi aktivitástól függetlenül</strong>
-            , a tag saját ritmusában, a 4. pontban írt sorrendben.
-          </li>
-        </ul>
         <p>
           A modulok feloldásáért külön díjat nem kell fizetni. A megnyílt modul az aktív tagság ideje alatt érhető
           el. Szintváltás esetén a modulok elérhetősége az új tagsági szint szabályai szerint alakul.
@@ -426,8 +418,7 @@ export default function TermsPage() {
         <p>
           Igyekeztem érthetően fogalmazni. A legfontosabbak röviden: csak magánszemélyek csatlakozhatnak; a tagság
           mindkét szinten havonta vagy évente megújul és bármikor lemondható; a 2. és a 3.
-          modul {standard.name} tagságban közösségi aktivitással, {premium.name} tagságban a saját
-          ritmusodban nyílik meg, külön díj nélkül; a gyakorlás nem helyettesíti az orvosi kezelést.
+          modul mindkét szinten közösségi aktivitással nyílik meg, külön díj nélkül; a gyakorlás nem helyettesíti az orvosi kezelést.
         </p>
       }
       meta={`Verzió: 2026-12-12 · Hatályos: 2026. december 12.`}

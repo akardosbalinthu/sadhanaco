@@ -9,9 +9,10 @@ import { ConsentSettingsButton } from "@/components/analytics";
 import { MobileMenu } from "@/components/mobile-menu";
 import { SiteSearch, SiteSearchRow } from "@/components/site-search";
 
-// A menü (2026. december 10.): az első menüpont a Főoldal (Bálint kérése), a fizetős ajánlat saját menüpontot kapott. Az Élő események a főoldali út sorrendjében az Upāya Társaság előtt áll. 2026. december 12. (Bálint kérése): a fejléc Skool-gombja lekerült, az Upāya Társaság menüpontja „Rendszeres gyakorlás”.
+// A menü (2026. december 10.): az első menüpont a Főoldal (Bálint kérése), a fizetős ajánlat saját menüpontot kapott. Az Élő események a főoldali út sorrendjében az Upāya Társaság előtt áll. 2026. december 12. (Bálint kérése): a fejléc Skool-gombja lekerült, az Upāya Társaság menüpontja „Rendszeres gyakorlás”. Ugyanaznap: „Az út” a Főoldal után.
 const nav = [
   { href: "/", label: "Főoldal" },
+  { href: "/ut", label: "Az út" },
   { href: "/ingyenes", label: "Alapozó" },
   { href: "/tudastar", label: "Tudástár" },
   { href: "/elo-esemenyek", label: "Élő események" },

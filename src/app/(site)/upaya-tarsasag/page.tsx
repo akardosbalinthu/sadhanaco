@@ -108,11 +108,11 @@ const FAQ = [
   },
   {
     q: "Mi a különbség a két tagsági szint között?",
-    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét modul. A Premium ehhez havi egyéni konzultációt, élő kérdezési lehetőséget, havi workshopot és saját ritmusú haladást ad. Éves fizetésnél mindkét szinthez 4×60 perc egyéni konzultáció jár ajándékba, a Premiumhoz közvetlen üzenetváltás is velem. A részleteket a tagsági kártyákon látod.",
+    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét modul. A Premium ehhez havi egyéni konzultációt, élő kérdezési lehetőséget, és havi workshopot ad. Éves fizetésnél mindkét szinthez 4×60 perc egyéni konzultáció jár ajándékba, a Premiumhoz közvetlen üzenetváltás is velem. A részleteket a tagsági kártyákon látod.",
   },
   {
     q: "Hogyan nyílik meg a Tudatosság és a Szabadság?",
-    a: "Belépéskor a Jelenlét (a tréning és az integrációs program) azonnal elérhető. Standard tagságban a Tudatosság és a Szabadság díj nélkül, a közösségi aktivitásod alapján, automatikusan nyílik meg. Külön teendőd nincs vele: ha végigcsinálod az integrációs programot, és hetente megírod a beszámolódat, mire a tananyagban odaérsz, a következő modul magától megnyílik. Premium tagságban a modulok az aktivitástól függetlenül, a saját ritmusodban nyílnak meg.",
+    a: "Belépéskor a Jelenlét (a tréning és az integrációs program) azonnal elérhető. Mindkét tagsági szinten a Tudatosság és a Szabadság díj nélkül, a közösségi aktivitásod alapján, automatikusan nyílik meg. Külön teendőd nincs vele: ha végigcsinálod az integrációs programot, és hetente megírod a beszámolódat, mire a tananyagban odaérsz, a következő modul magától megnyílik.",
   },
   {
     q: "Mit jelent a közösségi aktivitás?",
@@ -272,7 +272,7 @@ export default function UpayaTarsasagPage() {
         </div>
         <p className="mt-8 max-w-3xl text-ink-soft">
           A következő modul magától jön: ahogy gyakorolsz és megírod a heti beszámolódat, a Tudatosság, majd a Szabadság
-          díj nélkül megnyílik. Premium tagként a saját ritmusodban haladsz.
+          díj nélkül megnyílik, mindkét tagsági szinten.
         </p>
       </section>
 
