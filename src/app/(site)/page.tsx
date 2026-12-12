@@ -144,7 +144,7 @@ export default async function HomePage() {
               Kardos Bálint
             </span>
             . RYT-500 jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok, és 14 éves korom óta meditálok.
-            Találkozhatunk személyesen a budapesti élő eseményeimen vagy az online közösségemben.
+            Személyesen a budapesti élő eseményeimen vagy az online közösségemben találkozhatunk.
           </span>
         </Link>
         <PathCtaView
