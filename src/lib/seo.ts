@@ -134,11 +134,11 @@ export function openEveningLd(e: OpenEvening, path = `/nyilt-estek/${e.id}`) {
     "@context": "https://schema.org",
     "@type": "Event",
     name: e.title,
-    description:
-      e.description?.slice(0, 500) ||
-      (training
-        ? "Egynapos élő tréning a légzés és a figyelem alapjairól, kis csoportban, előzetes tapasztalat nélkül."
-        : "Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül. Meditáció kezdőknek is."),
+    // Tréningnél mindig a gondozott leírás áll: az adatbázis leírása ott gyakorlati tudnivaló („Mit hozz magaddal?”), nem bemutatás (audit, 3. kör).
+    description: training
+      ? "Egynapos élő tréning Budapesten: egy biztonságos légzés, egy kezdőbarát meditáció és egy vezetett mély pihenés, kis csoportban, előzetes tapasztalat nélkül."
+      : e.description?.slice(0, 500) ||
+        "Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül. Meditáció kezdőknek is.",
     startDate: e.starts_at,
     endDate,
     eventStatus: "https://schema.org/EventScheduled",

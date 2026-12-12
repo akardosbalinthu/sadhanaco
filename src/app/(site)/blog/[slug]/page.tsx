@@ -81,7 +81,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         inLanguage: "hu-HU",
         mainEntityOfPage: url,
         wordCount: post.body.split(/\s+/).filter(Boolean).length,
-        ...(post.cover_image_url ? { image: [post.cover_image_url] } : {}),
+        // Borítókép nélkül az általános megosztókép áll, hogy a cikk képes találatot is kaphasson (audit, 3. kör).
+        image: [post.cover_image_url ?? absoluteUrl("/opengraph-image.png")],
         author: { "@type": "Person", "@id": `${site}/#balint`, name: "Kardos Bálint", url: absoluteUrl("/rolam") },
         publisher: { "@id": `${site}/#organization` },
         isPartOf: { "@type": "Blog", "@id": `${absoluteUrl("/blog")}#blog`, name: "Kardos Bálint blogja", url: absoluteUrl("/blog") },

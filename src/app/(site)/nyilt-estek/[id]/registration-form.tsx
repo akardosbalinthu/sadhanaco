@@ -19,6 +19,8 @@ const hint = "mt-1 block text-xs text-ink-soft";
 export function OpenEveningForm({ eventId, price, training = false }: { eventId: string; price: number; training?: boolean }) {
   const [state, action, pending] = useActionState(submitOpenEvening, { status: "idle" } as OpenEveningState);
   const [headcount, setHeadcount] = useState<string>("1 fő");
+  // Egészségi kérdés: a többség válasza „nincs”, ezért egy kattintással megválaszolható; szöveg csak „van” esetén kell (audit, 3. kör).
+  const [healthStatus, setHealthStatus] = useState<"" | "nincs" | "van">("");
 
 
   if (state.status === "done") {
@@ -95,15 +97,41 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
         </label>
       )}
 
-      <label className="block">
-        <span className={label}>
-          A fizikai, mentális és érzelmi biztonságod a legfontosabb számomra. Van olyan meglévő egészségügyi állapotod,
-          krónikus betegséged vagy friss sérülésed, amelyről fontos tudnom a gyakorlatok megkezdése előtt? (Ha nincs,
-          kérlek, írd be: Nincs.)
-        </span>
-        <textarea name="health" required minLength={2} maxLength={1000} rows={3} className={inputClass} />
-        <span className={hint}>Például asztma, szívpanaszok, pánikbetegség, friss műtét.</span>
-      </label>
+      <fieldset>
+        <legend className={label}>
+          Van olyan egészségi állapotod, krónikus betegséged vagy friss sérülésed, amelyről tudnom kell a gyakorlás előtt?
+        </legend>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          {(
+            [
+              ["nincs", "Nincs ilyen"],
+              ["van", "Van, leírom"],
+            ] as const
+          ).map(([v, text]) => (
+            <label key={v} className="flex min-h-11 items-center gap-2 text-ink-soft">
+              <input
+                type="radio"
+                name="healthStatus"
+                value={v}
+                required
+                checked={healthStatus === v}
+                onChange={() => setHealthStatus(v)}
+                className="h-4 w-4 accent-forest"
+              />
+              {text}
+            </label>
+          ))}
+        </div>
+        <span className={hint}>A fizikai, mentális és érzelmi biztonságod a legfontosabb számomra.</span>
+      </fieldset>
+
+      {healthStatus === "van" && (
+        <label className="block">
+          <span className={label}>Mit fontos tudnom?</span>
+          <textarea name="health" required minLength={2} maxLength={1000} rows={3} className={inputClass} />
+          <span className={hint}>Például asztma, szívpanaszok, pánikbetegség, friss műtét.</span>
+        </label>
+      )}
 
       <label className="flex items-start gap-3 text-sm text-ink-soft">
         <input type="checkbox" name="privacy" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />

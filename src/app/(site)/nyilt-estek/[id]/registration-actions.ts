@@ -20,11 +20,15 @@ const schema = z
     phone: z.string().trim().max(30).regex(/^\+?[0-9 ()/-]{6,30}$/).optional(),
     headcount: z.enum(OPEN_EVENING_HEADCOUNTS).default("1 fő"),
     companion: z.string().trim().max(120).optional(),
-    health: z.string().trim().min(2).max(1000),
+    healthStatus: z.enum(["nincs", "van"]),
+    health: z.string().trim().max(1000).optional(),
     privacy: z.literal("on"),
     terms: z.literal("on"),
   })
-  .refine((d) => d.headcount === "1 fő" || (d.companion ?? "").length >= 2, { path: ["companion"] });
+  .refine((d) => d.headcount === "1 fő" || (d.companion ?? "").length >= 2, { path: ["companion"] })
+  // „Nincs ilyen” választásnál a rögzített válasz „Nincs” (az admin felület és a levelek így változatlanok).
+  .refine((d) => d.healthStatus === "nincs" || (d.health ?? "").length >= 2, { path: ["health"] })
+  .transform((d) => ({ ...d, health: d.healthStatus === "nincs" ? "Nincs" : (d.health as string) }));
 
 const MESSAGES: Record<string, string> = {
   lastName: "Kérlek, add meg a vezetékneved.",
@@ -33,7 +37,8 @@ const MESSAGES: Record<string, string> = {
   phone: "Kérlek, adj meg egy érvényes telefonszámot, vagy hagyd üresen a mezőt.",
   headcount: "Kérlek, válaszd ki, hány főre regisztrálsz.",
   companion: "Ha 2 főre regisztrálsz, kérlek, add meg a kísérőd nevét.",
-  health: "Kérlek, válaszolj az egészségi állapotra vonatkozó kérdésre (ha nincs mit jelezned, írd be: Nincs).",
+  healthStatus: "Kérlek, válaszolj az egészségi állapotra vonatkozó kérdésre.",
+  health: "Kérlek, írd le röviden, mit fontos tudnom az egészségi állapotodról.",
   privacy: "Kérlek, fogadd el az adatkezelési tájékoztatót, és járulj hozzá az egészségi adatod kezeléséhez.",
   terms: "Kérlek, fogadd el az ÁSZF-et és a részvételi feltételeket.",
 };
@@ -75,6 +80,7 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
     phone: str("phone"),
     headcount: str("headcount"),
     companion: str("companion"),
+    healthStatus: str("healthStatus"),
     health: str("health"),
     privacy: str("privacy"),
     terms: str("terms"),

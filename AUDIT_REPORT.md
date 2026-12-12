@@ -3,6 +3,8 @@
 Készült: 2026. december 12. · Vizsgált állapot: `claude/vibrant-franklin-yxh4jo` ág, `6e62bf1` commit (a szakmai lektori audit javításai után)
 Módszer: csak olvasás. Forrásfájl nem változott, egyedül ez a riport készült el; az előző két kör riportja a git-történetben van meg (`6e656b5`, `9045d96`).
 
+> **Állapot (2026. december 12., javítás után):** javítva: 🟠 a tréning Event JSON-LD leírása (`src/lib/seo.ts`, tréningnél mindig a gondozott leírás); 🟠 a blogcikkek Article JSON-LD-je borítókép nélkül az általános megosztóképet kapja; 🟠 az egészségi kérdés választógombbal („Nincs ilyen” / „Van, leírom”), szövegmező csak „Van” esetén, a „Nincs ilyen” válasz „Nincs”-ként rögzül. Nyitott: 🔴 élesítés (Bálint jóváhagyására vár); 🟠 az Udgama ECO Központ utcacíme (megerősített adat kell); 🟠 a két blogpiszkozat közzététele (Bálint döntése). A 🟡 tételek nyitottak.
+
 **Hogyan mértem**
 
 - Helyi production build (`next build`, 501 oldal), `next start`. Az adatbázisból jövő eseményekhez helyi mock szervert használtam, az éles adatbázist csak olvasó lekérdezésekkel néztem meg (`events`, `blog_posts`).
