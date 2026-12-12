@@ -19,9 +19,9 @@ export function joinHref(): { href: string; open: boolean } {
 }
 
 /**
- * A három szakasz (a törzsanyag: docs/tananyag.md): mindegyikhez egy tréning és egy 8+1 hetes integrációs program,
+ * A három modul (a törzsanyag: docs/tananyag.md): mindegyikhez egy tréning és egy 8+1 hetes integrációs program,
  * ebben a sorrendben: Tréning 1 → IP 1 → Tréning 2 → IP 2 → Tréning 3 → IP 3.
- * Belépéskor csak az 1. szakasz nyitott; a 2. és a 3. kizárólag a közösségben elért szinttel, díj nélkül nyílik meg
+ * Belépéskor csak az 1. modul nyitott; a 2. és a 3. kizárólag a közösségben elért szinttel, díj nélkül nyílik meg
  * (2026. december 4.: a fizetős gyorsítás megszűnt).
  * A nyilvános szövegben gyakorlatnév nem szerepelhet.
  */
@@ -75,7 +75,7 @@ export const MEMBERSHIPS = [
     yearlyUsd: 270,
     trial: true,
     items: [
-      "Az 1. szakasz (Jelenlét) azonnal, a további szakaszok aktivitással nyílnak meg",
+      "Az 1. modul (Jelenlét) azonnal, a további modulok aktivitással nyílnak meg",
       "Biztonságos lótuszülés mesterkurzus",
       "Heti élő közös meditáció, havi kérdezz-felelek",
       "Átmozgató ászana-gyakorlatok videótára: a saját rutinom és 10-30 perces gyakorlások",
@@ -100,15 +100,15 @@ export const MEMBERSHIPS = [
 ] as const;
 
 /**
- * A 2. és a 3. szakasz feloldása Standard tagságban: automatikusan, a megadott Skool-szint elérésével, díj nélkül.
- * Premium tagságban a szakaszok az aktivitástól függetlenül nyílnak meg. A fizetős gyorsítás 2026. december 4-én megszűnt.
+ * A 2. és a 3. modul feloldása Standard tagságban: automatikusan, a megadott Skool-szint elérésével, díj nélkül.
+ * Premium tagságban a modulok az aktivitástól függetlenül nyílnak meg. A fizetős gyorsítás 2026. december 4-én megszűnt.
  */
 export const UNLOCK = {
   /** Javasolt szintküszöbök (a Skool alapbeállítása szerint a 4. szint 65, az 5. szint 155 pontnál van). */
   levels: { tudatossag: 4, szabadsag: 5 },
 } as const;
 
-/** Folyamatosan elérhető tartalmak a közösségben (a három szakasz mellett). */
+/** Folyamatosan elérhető tartalmak a közösségben (a három modul mellett). */
 export const LIBRARY = [
   {
     title: "Biztonságos lótuszülés mesterkurzus",

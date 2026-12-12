@@ -4,7 +4,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 /**
  * Egynapos élő tréning (2026. december 10., Bálint döntése): „Bevezetés a Jelenlétbe”, 9:00 és 17:00 között,
  * 29 960 Ft / fő, jelentkezés a weboldalon, bankkártyás fizetéssel. Bevezető nap, amelynek anyaga nem ütközik
- * az Upāya Társaság (Skool) tananyagával: a Társaság szakaszai erre építenek, de a tréning önmagában is kerek.
+ * az Upāya Társaság (Skool) tananyagával: a Társaság moduljai erre építenek, de a tréning önmagában is kerek.
  * A céges szakasz 2026. december 10-én lekerült (a korábbi ajánlatkérések az adminban maradnak).
  *
  * Az időpont, a helyszín, a díj és a létszám az adatbázisban van (events, kind = 'kepzes'; admin: Élő események),
@@ -13,7 +13,15 @@ import { createPublicClient } from "@/lib/supabase/public";
  * A gyakorlatok nevét a nyilvános felületen nem soroljuk fel.
  */
 
-export { TRAINING_GUARANTEE, TRAINING_INCLUDES, TRAINING_PRICE_HUF, TRAINING_SCHEDULE, trainingPath } from "@/lib/training-path";
+export {
+  TRAINING_GUARANTEE,
+  TRAINING_INCLUDES,
+  TRAINING_PRACTICES,
+  TRAINING_PRACTICES_NOTE,
+  TRAINING_PRICE_HUF,
+  TRAINING_SCHEDULE,
+  trainingPath,
+} from "@/lib/training-path";
 
 /** Miért érdemes eljönni (a tréning oldalán és az Élő események oldalon). */
 export const TRAINING_BENEFITS = [
@@ -27,7 +35,7 @@ export const TRAINING_BENEFITS = [
   },
   {
     title: "Azonnal használható eszközök",
-    text: "Rövid, néhány perces gyakorlásokat viszel haza, amelyeket másnap reggeltől használhatsz: munka közben, egy nehéz beszélgetés előtt, elalvás előtt.",
+    text: "Egy légzést és egy meditációt viszel haza, amelyeket másnap reggeltől használhatsz: ébredés után, lefekvés előtt, vagy egy nehéz helyzet közepén.",
   },
   {
     title: "Egy teljes nap elmélyülés",
@@ -47,10 +55,11 @@ export const TRAINING_BENEFITS = [
 /** A nap felépítése, nagy vonalakban. */
 export const TRAINING_FLOW = [
   { title: "Megérkezés", text: "Ráhangolódunk, és megnézzük, honnan indulsz: hogyan lélegzel, hová megy a figyelmed, hol tartod a feszültséget." },
-  { title: "Az alapok", text: "Mi zajlik a testedben stressz alatt, és hogyan vált vissza nyugalomba. Rövid magyarázatok, sok közös gyakorlás." },
+  { title: "A légzés", text: "Mi zajlik a testedben stressz alatt, és hogyan segít a légzés visszatalálni a nyugalomba. Sok közös gyakorlás, személyes visszajelzéssel." },
   { title: "Ebédszünet", text: "Egy hosszabb szünet, amikor kimozdulhatsz, ehetsz, és hagyhatod leülepedni a délelőttöt." },
-  { title: "Elmélyülés", text: "Hosszabb vezetett gyakorlások, a testérzékelés finomítása, és sok idő a kérdésekre." },
+  { title: "A meditáció", text: "Egy könnyű, kezdőbarát meditáció, amelyet reggel, este és a nehéz pillanatokban is használhatsz, és sok idő a kérdésekre." },
   { title: "Hazavihető gyakorlás", text: "Összerakjuk a saját rövid napi gyakorlásodat, hogy holnap reggel már tudd, hogyan kezdj hozzá." },
+  { title: "Zárás: mély pihenés", text: "A napot egy vezetett, fekve végzett gyakorlással zárjuk, amelyben a tested mélyen ellazul." },
 ] as const;
 
 export type TrainingItem = {

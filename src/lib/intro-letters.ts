@@ -508,7 +508,17 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { h: "A következő lépés: Bevezetés a Jelenlétbe" },
       {
-        p: "Ez egy egynapos élő tréning Budapesten, kis csoportban. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz. Egy teljes nap telefon és teendők nélkül: a figyelmed eljut olyan mélységig, amit otthon, rövid alkalmakkal nehéz elérni.",
+        p: "Ez egy egynapos élő tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy biztonságos légzést, amely bármikor kéznél van, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után, lefekvés előtt és stresszes helyzetekben is használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.",
+      },
+      { p: "Különösen neked szól, ha:" },
+      {
+        ul: [
+          "gyakran feszült vagy szorongó vagy, és a légzésed felületes, a mellkasodba szorul,",
+          "nehezen alszol el, vagy reggel sem érzed kipihentnek magad,",
+          "a nyakad és a vállad állandóan feszes,",
+          "kimerültnek érzed magad, vagy közel vagy a kiégéshez,",
+          "most kezdenél bele a meditációba, és biztos alapokat szeretnél.",
+        ],
       },
       { p: "Amit hazaviszel:" },
       { ul: [...TRAINING_INCLUDES] },
@@ -524,7 +534,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { button: { label: "Megnézem a Meditációs Esteket", href: eveningsUrl, secondary: true } },
       {
-        p: "Ha évek óta meditálsz, és csak kíváncsi voltál a bevezetőre, vagy fel akartad frissíteni az alapokat: gyere az Upāya Társaságba, az online közösségembe a Skoolon. Itt végigjárhatod az Út a Belső Szabadsághoz programot, az Upāya-módszer három szakaszát: Jelenlét, Tudatosság, Szabadság. Mindegyik szakaszban egy tréning és egy 8+1 hetes integrációs program vár, hogy amit megértettél, a hétköznapjaidban is működjön.",
+        p: "Ha évek óta meditálsz, és csak kíváncsi voltál a bevezetőre, vagy fel akartad frissíteni az alapokat: gyere az Upāya Társaságba, az online közösségembe a Skoolon. Itt végigjárhatod az Út a Belső Szabadsághoz programot, az Upāya-módszer három modulját: Jelenlét, Tudatosság, Szabadság. Mindegyik modulban egy tréning és egy 8+1 hetes integrációs program vár, hogy amit megértettél, a hétköznapjaidban is működjön.",
       },
       { p: "A közösségben ezen felül:" },
       {
@@ -612,13 +622,13 @@ export function renderIntroLetter(
     },
     {
       title: "Egyetlen nap, és biztos alapokon állsz.",
-      lead: "A Bevezetés a Jelenlétbe tréningen egész nap melletted vagyok: látom, hogyan lélegzel és hogyan ülsz, ott helyben javítunk rajta, és kész tervvel mész haza, amellyel otthon is megmarad a gyakorlás.",
+      lead: "A Bevezetés a Jelenlétbe tréningen megtanulsz egy biztonságos légzést, amely mindig segít, és egy könnyű meditációt reggelre, estére és a stresszes pillanatokra. A napot egy vezetett mély pihenéssel zárjuk. Egész nap melletted vagyok, és kész tervvel mész haza.",
       label: "Megnézem a tréninget",
       href: training,
     },
     {
       title: "Évek óta meditálsz? Itt a következő lépésed.",
-      lead: "Az Upāya Társaságban az Upāya-módszer három szakaszán haladsz végig: a Jelenléttől a Tudatosságon át a teljes Szabadságig, egy közösséggel, amely veled gyakorol. Az első 7 nap ingyenes.",
+      lead: "Az Upāya Társaságban az Upāya-módszer három moduljával haladsz tovább: a Jelenléttől a Tudatosságon át a teljes Szabadságig, egy közösséggel, amely veled gyakorol. Az első 7 nap ingyenes.",
       label: "Kipróbálom 7 napig ingyen",
       href: skool,
     },

@@ -9,11 +9,11 @@ import { formatHuf } from "@/lib/site";
 import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 
 // Az Upāya Társaság részletes bemutatása (2026. december 10.): a főoldal elosztóoldal lett, a fizetős ajánlat
-// minden részlete (miért működik, kutatások, szakaszok, tagsági szintek, gyakori kérdések) itt van.
+// minden részlete (miért működik, kutatások, modulok, tagsági szintek, gyakori kérdések) itt van.
 export const metadata = pageMeta({
   title: "Az Upāya Társaság: online légzés- és meditációs közösség",
   description:
-    "Ősi légző- és meditációs gyakorlatok az életmódorvoslás szemléletével, online közösségben a Skoolon. Három szakasz, heti élő közös meditáció, 7 napig ingyen kipróbálható.",
+    "Ősi légző- és meditációs gyakorlatok az életmódorvoslás szemléletével, online közösségben a Skoolon. Három modul, heti élő közös meditáció, 7 napig ingyen kipróbálható.",
   path: "/upaya-tarsasag",
 });
 
@@ -108,11 +108,11 @@ const FAQ = [
   },
   {
     q: "Mi a különbség a két tagsági szint között?",
-    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét szakasz. A Premium ehhez havi egyéni konzultációt, élő kérdezési lehetőséget, havi workshopot és saját ritmusú haladást ad. A részleteket a tagsági kártyákon látod.",
+    a: "A Standardban benne van a teljes közösségi élet és a Jelenlét modul. A Premium ehhez havi egyéni konzultációt, élő kérdezési lehetőséget, havi workshopot és saját ritmusú haladást ad. A részleteket a tagsági kártyákon látod.",
   },
   {
     q: "Hogyan nyílik meg a Tudatosság és a Szabadság?",
-    a: "Belépéskor a Jelenlét (a tréning és az integrációs program) azonnal elérhető. Standard tagságban a Tudatosság és a Szabadság díj nélkül, a közösségi aktivitásod alapján, automatikusan nyílik meg. Külön teendőd nincs vele: ha végigcsinálod az integrációs programot, és hetente megírod a beszámolódat, mire a tananyagban odaérsz, a következő szakasz magától megnyílik. Premium tagságban a szakaszok az aktivitástól függetlenül, a saját ritmusodban nyílnak meg.",
+    a: "Belépéskor a Jelenlét (a tréning és az integrációs program) azonnal elérhető. Standard tagságban a Tudatosság és a Szabadság díj nélkül, a közösségi aktivitásod alapján, automatikusan nyílik meg. Külön teendőd nincs vele: ha végigcsinálod az integrációs programot, és hetente megírod a beszámolódat, mire a tananyagban odaérsz, a következő modul magától megnyílik. Premium tagságban a modulok az aktivitástól függetlenül, a saját ritmusodban nyílnak meg.",
   },
   {
     q: "Mit jelent a közösségi aktivitás?",
@@ -251,11 +251,11 @@ export default function UpayaTarsasagPage() {
         </ul>
       </section>
 
-      {/* A három szakasz */}
-      <section data-reveal id="szakaszok" className="mt-20 scroll-mt-24">
-        <SectionTitle eyebrow="Mi van benne" title="Három szakasz: jelenlét, tudatosság, szabadság." />
+      {/* A három modul */}
+      <section data-reveal id="modulok" className="mt-20 scroll-mt-24">
+        <SectionTitle eyebrow="Mi van benne" title="Három modul: jelenlét, tudatosság, szabadság." />
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">
-          Mindegyik szakasznak két része van. A <strong className="font-normal text-forest">tréning</strong> adja a
+          Mindegyik modulnak két része van. A <strong className="font-normal text-forest">tréning</strong> adja a
           tudást: rövid videók arról, mi zajlik benned, és mit tudsz tenni érte. Az{" "}
           <strong className="font-normal text-forest">integrációs program</strong> pedig segít mindezt beépíteni a
           hétköznapjaidba: 8 hét napi gyakorlással és heti beszámolóval. A 9. hét a lezárás.
@@ -264,7 +264,7 @@ export default function UpayaTarsasagPage() {
           {STAGES.map((s, i) => (
             <GildedCard key={s.key} ornate={i === 0} className="p-7">
               {i === 0 ? <Sprout className="h-10 w-10" /> : i === 1 ? <WindingPath className="h-10 w-10" /> : <DawnLandscape className="h-10 w-16" />}
-              <p className="mt-5 text-xs uppercase tracking-[0.16em] text-gold-ink">{s.n}. szakasz</p>
+              <p className="mt-5 text-xs uppercase tracking-[0.16em] text-gold-ink">{s.n}. modul</p>
               <h3 className="mt-2 font-serif text-2xl text-forest">{s.title}</h3>
               <p className="mt-2 text-sm text-forest">{s.access}</p>
               <p className="mt-4 text-sm uppercase tracking-[0.12em] text-ink-soft">Tréning</p>
@@ -275,7 +275,7 @@ export default function UpayaTarsasagPage() {
           ))}
         </div>
         <p className="mt-8 max-w-3xl text-ink-soft">
-          A következő szakasz magától jön: ahogy gyakorolsz és megírod a heti beszámolódat, a Tudatosság, majd a Szabadság
+          A következő modul magától jön: ahogy gyakorolsz és megírod a heti beszámolódat, a Tudatosság, majd a Szabadság
           díj nélkül megnyílik. Premium tagként a saját ritmusodban haladsz.
         </p>
       </section>

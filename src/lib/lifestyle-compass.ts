@@ -259,8 +259,8 @@ export const PILLARS: PillarText[] = [
       "Nézz vissza: melyik változtatás után ébredtél a legjobban? Azt tartsd meg.",
     ],
     skool: {
-      title: "A Jelenlét szakasz",
-      text: "Az Upāya Társaság első szakasza a légzés és a meditáció alapjait tanítja: megérted, mi történik a testedben feszültség alatt, és megtanulod néhány perc alatt megnyugtatni magad, este is.",
+      title: "A Jelenlét modul",
+      text: "Az Upāya Társaság első modulja a légzés és a meditáció alapjait tanítja: megérted, mi történik a testedben feszültség alatt, és megtanulod néhány perc alatt megnyugtatni magad, este is.",
     },
   },
   {
@@ -311,8 +311,8 @@ export const PILLARS: PillarText[] = [
       "Nézz vissza: mikor ment a legkönnyebben? Abból legyen a napi rutinod.",
     ],
     skool: {
-      title: "A Jelenlét szakasz és a heti közös meditáció",
-      text: "Az Upāya Társaság első szakasza azt tanítja meg, hogyan nyugtathatod meg magad néhány perc alatt, bárhol. Hetente egyszer élőben, közösen is meditálunk.",
+      title: "A Jelenlét modul és a heti közös meditáció",
+      text: "Az Upāya Társaság első modulja azt tanítja meg, hogyan nyugtathatod meg magad néhány perc alatt, bárhol. Hetente egyszer élőben, közösen is meditálunk.",
     },
   },
   {
@@ -415,8 +415,8 @@ export const PILLARS: PillarText[] = [
       "Nézz vissza: mi segített a legjobban? Azt tartsd meg a következő héten is.",
     ],
     skool: {
-      title: "A Jelenlét szakasz",
-      text: "Ha a szer a feszültség levezetését szolgálja, az Upāya Társaság első szakasza más eszközt ad: a légzés és a meditáció alapjait, amelyekkel néhány perc alatt megnyugtathatod magad. Függőség esetén orvosi segítség kell, ezt a közösség nem helyettesíti.",
+      title: "A Jelenlét modul",
+      text: "Ha a szer a feszültség levezetését szolgálja, az Upāya Társaság első modulja más eszközt ad: a légzés és a meditáció alapjait, amelyekkel néhány perc alatt megnyugtathatod magad. Függőség esetén orvosi segítség kell, ezt a közösség nem helyettesíti.",
     },
   },
 ];

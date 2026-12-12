@@ -15,6 +15,8 @@ import {
   TRAINING_FLOW,
   TRAINING_GUARANTEE,
   TRAINING_INCLUDES,
+  TRAINING_PRACTICES,
+  TRAINING_PRACTICES_NOTE,
   TRAINING_SCHEDULE,
   trainingPath,
 } from "@/lib/trainings";
@@ -30,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!t) return { title: "A tréning nem található · Kardos Bálint", robots: { index: false, follow: true } };
   return pageMeta({
     title: `${t.title}: egynapos tréning Budapesten, ${formatEventDate(t.starts_at)} · Kardos Bálint`,
-    description: `Egynapos élő tréning (${t.location ?? "Budapest"}, ${formatEventDate(t.starts_at)}): a légzés, a figyelem és a testérzékelés alapjai kis csoportban, előzetes tapasztalat nélkül.`,
+    description: `Egynapos élő tréning (${t.location ?? "Budapest"}, ${formatEventDate(t.starts_at)}): egy biztonságos légzés, egy kezdőbarát meditáció és egy vezetett mély pihenés, kis csoportban, előzetes tapasztalat nélkül.`,
     path: trainingPath(id),
   });
 }
@@ -135,8 +137,9 @@ export default async function TrainingPage({
             szívveréseddel, a légzéseddel, az idegrendszereddel, és miért működik. Nem kell hinned semmiben, elég kipróbálnod.
           </p>
           <p>
-            A nap önmagában is kerek. Este úgy mész haza, hogy van néhány egyszerű eszközöd, amelyet másnap reggeltől használhatsz,
-            és tudod, hogyan kezdj hozzá a rendszeres gyakorláshoz.
+            Az alapokat tanuljuk: egy biztonságos légzést, amely mindig segít, és egy könnyű, kezdőbarát meditációt, amelyet
+            ébredés után, lefekvés előtt és stresszes helyzetekben is használhatsz. A napot egy vezetett mély pihenéssel zárjuk.
+            Este úgy mész haza, hogy másnap reggeltől tudod, hogyan kezdj hozzá a rendszeres gyakorláshoz.
           </p>
         </section>
         <section aria-labelledby="mit-kapsz">
@@ -151,6 +154,28 @@ export default async function TrainingPage({
           </ul>
         </section>
       </div>
+
+      <section aria-labelledby="mit-tanulunk" className="mt-16">
+        <h2 id="mit-tanulunk" className="font-serif text-3xl text-forest">Mit tanulunk ezen a napon?</h2>
+        <div className="mt-6 grid gap-8 lg:grid-cols-3">
+          {TRAINING_PRACTICES.map((p) => (
+            <div key={p.title} className="rounded-xl border border-line p-6">
+              <h3 className="font-serif text-xl text-forest">{p.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{p.text}</p>
+              <p className="mt-4 text-xs uppercase tracking-[0.14em] text-gold-ink">Kinek és mire ajánlott?</p>
+              <ul className="mt-2 space-y-2 text-[15px] leading-relaxed text-ink-soft">
+                {p.forWhom.map((x) => (
+                  <li key={x} className="flex gap-3">
+                    <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">{TRAINING_PRACTICES_NOTE}</p>
+      </section>
 
       <section aria-labelledby="elonyok" className="mt-16">
         <h2 id="elonyok" className="font-serif text-3xl text-forest">Miért élőben?</h2>
@@ -170,7 +195,7 @@ export default async function TrainingPage({
           {TRAINING_SCHEDULE.charAt(0).toUpperCase() + TRAINING_SCHEDULE.slice(1)}. A gyakorlás és a rövid magyarázatok
           váltakoznak, hogy a figyelmed egész nap friss maradjon.
         </p>
-        <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {TRAINING_FLOW.map((s, i) => (
             <li key={s.title} className="border-t border-gold/40 pt-4">
               <span className="text-xs uppercase tracking-[0.16em] text-gold-ink">{i + 1}.</span>

@@ -75,7 +75,7 @@ const PATH_STEPS = [
 ];
 
 const SKOOL_POINTS = [
-  "Az alapoktól felépített tananyag légzésről és meditációról, három szakaszban",
+  "Az alapoktól felépített tananyag légzésről és meditációról, három modulban",
   "Heti élő közös meditáció és havi kérdezz-felelek",
   "Támogató közösség, amely hétről hétre megtart",
 ];
@@ -347,7 +347,7 @@ export default async function HomePage() {
             </p>
             <SkoolCta className="mt-6" fullWidth note={false} label="Kipróbálom 7 napig ingyen" event="skool-csatlakozas-fooldal" />
             <Link href="/upaya-tarsasag" data-umami-event="fooldal-tarsasag-reszletek" className={`${linkArrow} mt-5 text-sm`}>
-              Szakaszok, tagsági szintek, gyakori kérdések <ArrowRight className="h-4 w-4" aria-hidden />
+              Modulok, tagsági szintek, gyakori kérdések <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
         </div>

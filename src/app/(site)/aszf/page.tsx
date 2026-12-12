@@ -73,10 +73,10 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          A Társaság törzsanyaga három egymásra épülő szakaszból áll: <strong>Jelenlét, Tudatosság, Szabadság</strong>.
-          Mindegyik szakasz egy tréningből (videós és hanganyagos tananyag) és egy 8+1 hetes integrációs programból
+          A Társaság törzsanyaga három egymásra épülő modulból áll: <strong>Jelenlét, Tudatosság, Szabadság</strong>.
+          Mindegyik modul egy tréningből (videós és hanganyagos tananyag) és egy 8+1 hetes integrációs programból
           (napi gyakorlás, heti beszámoló a közösségben, a +1. hét a lezárás) áll. A sorrend kötött: előbb a tréning,
-          utána az integrációs program, és csak ezután a következő szakasz.
+          utána az integrációs program, és csak ezután a következő modul.
         </p>
         <p>A Társaságnak két tagsági szintje van; mindkettő havi vagy éves díjjal vehető igénybe.</p>
         <p>
@@ -104,19 +104,19 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    title: "A 2. és a 3. szakasz feloldása",
+    title: "A 2. és a 3. modul feloldása",
     body: (
       <>
         <p>
-          Csatlakozáskor mindkét tagsági szinten az <strong>1. szakasz (Jelenlét)</strong> érhető el. A{" "}
-          <strong>2. (Tudatosság)</strong> és a <strong>3. (Szabadság)</strong> szakasz így nyílik meg:
+          Csatlakozáskor mindkét tagsági szinten az <strong>1. modul (Jelenlét)</strong> érhető el. A{" "}
+          <strong>2. (Tudatosság)</strong> és a <strong>3. (Szabadság)</strong> modul így nyílik meg:
         </p>
         <ul>
           <li>
             <strong>{standard.name} tagságban díj nélkül, automatikusan, közösségi aktivitással</strong>: ha a tag eléri a
             közösségben a meghatározott szintet (a Tudatosságnál a {UNLOCK.levels.tudatossag}., a Szabadságnál az{" "}
             {UNLOCK.levels.szabadsag}. szintet). A szinteket a Skool a közösségi aktivitás alapján számolja; a
-            szintküszöböket a szolgáltató módosíthatja, a már megnyílt szakaszokat ez nem érinti;
+            szintküszöböket a szolgáltató módosíthatja, a már megnyílt modulokat ez nem érinti;
           </li>
           <li>
             <strong>{premium.name} tagságban a közösségi aktivitástól függetlenül</strong>
@@ -124,8 +124,8 @@ const sections: LegalSection[] = [
           </li>
         </ul>
         <p>
-          A szakaszok feloldásáért külön díjat nem kell fizetni. A megnyílt szakasz az aktív tagság ideje alatt érhető
-          el. Szintváltás esetén a szakaszok elérhetősége az új tagsági szint szabályai szerint alakul.
+          A modulok feloldásáért külön díjat nem kell fizetni. A megnyílt modul az aktív tagság ideje alatt érhető
+          el. Szintváltás esetén a modulok elérhetősége az új tagsági szint szabályai szerint alakul.
         </p>
       </>
     ),
@@ -403,8 +403,8 @@ const sections: LegalSection[] = [
     body: (
       <p>
         Az egyéni program, az Egy Kedves Üzenet és a korábbi Társaság-tagság 2026. november 29-ig, illetve korábban
-        megszűnt; ezekre új szerződés nem köthető. A 2. és a 3. szakasz egyszeri díjas feloldása 2026. december 4-én
-        megszűnt; a korábban így feloldott szakaszok az aktív tagság ideje alatt elérhetők maradnak. A korábbi
+        megszűnt; ezekre új szerződés nem köthető. A 2. és a 3. modul egyszeri díjas feloldása 2026. december 4-én
+        megszűnt; a korábban így feloldott modulok az aktív tagság ideje alatt elérhetők maradnak. A korábbi
         „Társasági tagság” és „Belső Kör” szint helyébe a {standard.name} és a {premium.name} tagság lépett. A már
         megkötött szerződésekre a megkötésükkor hatályos feltételek és a visszaigazolásban rögzítettek irányadók, a
         változásokra a 13. pont vonatkozik.
@@ -422,7 +422,7 @@ export default function TermsPage() {
         <p>
           Igyekeztem érthetően fogalmazni. A legfontosabbak röviden: csak magánszemélyek csatlakozhatnak; a tagság
           mindkét szinten 7 napos próbaidővel indul, havonta vagy évente megújul és bármikor lemondható; a 2. és a 3.
-          szakasz {standard.name} tagságban közösségi aktivitással, {premium.name} tagságban a saját
+          modul {standard.name} tagságban közösségi aktivitással, {premium.name} tagságban a saját
           ritmusodban nyílik meg, külön díj nélkül; a gyakorlás nem helyettesíti az orvosi kezelést.
         </p>
       }

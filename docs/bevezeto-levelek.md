@@ -407,16 +407,24 @@ A legtöbben itt, az első hetekben akadnak el, amikor egyedül folytatják. Nem
 
 **A következő lépés: Bevezetés a Jelenlétbe**
 
-Ez egy egynapos élő tréning Budapesten, kis csoportban. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz. Egy teljes nap telefon és teendők nélkül: a figyelmed eljut olyan mélységig, amit otthon, rövid alkalmakkal nehéz elérni.
+Ez egy egynapos élő tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy biztonságos légzést, amely bármikor kéznél van, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után, lefekvés előtt és stresszes helyzetekben is használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.
+
+Különösen neked szól, ha:
+
+- gyakran feszült vagy szorongó vagy, és a légzésed felületes, a mellkasodba szorul,
+- nehezen alszol el, vagy reggel sem érzed kipihentnek magad,
+- a nyakad és a vállad állandóan feszes,
+- kimerültnek érzed magad, vagy közel vagy a kiégéshez,
+- most kezdenél bele a meditációba, és biztos alapokat szeretnél.
 
 Amit hazaviszel:
 
-- Érthető képet arról, hogyan kapcsolódik össze a stressz, a légzés és a figyelem.
-- Azt, hogyan veszed észre a feszültség korai jeleit a testedben, mielőtt elhatalmasodnak.
-- Egy kényelmes, fenntartható ülést, amelyben nyugodtan tudsz gyakorolni.
-- Rövid, hétköznapi eszközöket reggelre, nehéz helyzetekre és estére.
-- Személyes visszajelzést a légzésedről és a testtartásodról.
-- Egy egyszerű tervet az első hetekre, hogy a gyakorlás otthon is megmaradjon.
+- Egy biztonságos légzést, amely bárhol és bármikor segít, és mindig jól jön.
+- Egy könnyű, kezdőbarát meditációt, amelyet ébredés után, lefekvés előtt és stresszes helyzetekben is használhatsz.
+- A vezetett mély pihenés élményét, amellyel a nap zárul.
+- Érthető képet arról, mi történik a testedben stressz alatt, és hogyan hozod vissza magad nyugalomba.
+- Személyes visszajelzést a légzésedről és az ülésedről.
+- Egy egyszerű tervet, hogy a gyakorlás otthon is megmaradjon.
 
 *(A legközelebbi tréning adatai az adatbázisból: időpont, helyszín, díj és a jelentkezés gombja; a szabad helyek számát nem írjuk ki. Ha nincs meghirdetett időpont: „A következő időpontot hamarosan meghirdetem.” és link az Élő események oldalra.)*
 
@@ -432,7 +440,7 @@ Ha előbb személyesen megismernél, mielőtt egy egész napot együtt töltünk
 
 [Megnézem a Meditációs Esteket]
 
-Ha évek óta meditálsz, és csak kíváncsi voltál a bevezetőre, vagy fel akartad frissíteni az alapokat: gyere az Upāya Társaságba, az online közösségembe a Skoolon. Itt végigjárhatod az Út a Belső Szabadsághoz programot, az Upāya-módszer három szakaszát: Jelenlét, Tudatosság, Szabadság. Mindegyik szakaszban egy tréning és egy 8+1 hetes integrációs program vár, hogy amit megértettél, a hétköznapjaidban is működjön.
+Ha évek óta meditálsz, és csak kíváncsi voltál a bevezetőre, vagy fel akartad frissíteni az alapokat: gyere az Upāya Társaságba, az online közösségembe a Skoolon. Itt végigjárhatod az Út a Belső Szabadsághoz programot, az Upāya-módszer három modulját: Jelenlét, Tudatosság, Szabadság. Mindegyik modulban egy tréning és egy 8+1 hetes integrációs program vár, hogy amit megértettél, a hétköznapjaidban is működjön.
 
 A közösségben ezen felül:
 
