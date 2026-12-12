@@ -84,7 +84,7 @@ export function Compass({ links, previous }: { links: Record<PillarId, CompassLi
 
         <div className="rounded-lg border border-gold/50 bg-paper p-6 sm:p-8">
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha továbblépnél: {weak.name.toLowerCase()}</p>
-          <h3 className="mt-2 font-serif text-2xl text-forest">Egy nap élőben, velem</h3>
+          <h3 className="mt-2 font-serif text-2xl text-forest">Élőben, velem</h3>
           <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">
             Egy teljes napon személyesen, kis csoportban tanulod meg a légzés és a figyelem alapjait. Otthon a többi ingyenes
             eszközzel is folytathatod.

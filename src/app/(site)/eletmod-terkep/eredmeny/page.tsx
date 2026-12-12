@@ -103,7 +103,7 @@ export default async function CompassResultPage({ searchParams }: { searchParams
         <div className="max-w-3xl">
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha továbblépnél</p>
           <h2 id="tovabb-cim" className="mt-2 font-serif text-2xl leading-snug text-forest sm:text-3xl">
-            Egy nap élőben, velem
+            Élőben, velem
           </h2>
           <p className="mt-4 leading-relaxed text-ink-soft">
             Egy teljes napon személyesen, kis csoportban tanulod meg a légzés és a figyelem alapjait, amelyekre a hat pillér
