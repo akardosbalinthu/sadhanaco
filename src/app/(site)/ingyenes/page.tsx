@@ -29,7 +29,7 @@ const FOR_YOU = [
 
 const HOW = [
   { title: "Feliratkozol", text: "Megadod a keresztneved és az e-mail-címed, aztán egy kattintással megerősíted a feliratkozást." },
-  { title: "Naponta kapsz egy levelet", text: "Két héten át, összesen 15 rövid levél. Mindegyik pár perc alatt elolvasható." },
+  { title: "Naponta kapsz egy levelet", text: "Két héten át minden reggel egy rövid lecke. Mindegyik pár perc alatt elolvasható." },
   { title: "Elvégzed a pár perces feladatot", text: "Nem kell hozzá eszköz vagy előképzettség. A végére minden alap a helyére kerül." },
 ];
 
@@ -76,7 +76,7 @@ function dayLabel(i: number) {
 function SignupCard({ source, id }: { source: string; id?: string }) {
   return (
     <div id={id} className="scroll-mt-24 rounded-2xl border border-line bg-paper px-5 py-5 shadow-sm sm:px-8 sm:py-8">
-      <p className="font-serif text-xl leading-snug text-forest sm:text-2xl">Kérem a {INTRO.letters} levelet</p>
+      <p className="font-serif text-xl leading-snug text-forest sm:text-2xl">Kérem a {INTRO.days} leckét</p>
       {/* Telefonon rövid marad, hogy a küldés gomb görgetés nélkül is látsszon (a részletek a cím fölött és lejjebb állnak). */}
       <p className="mt-1 text-[15px] leading-snug text-ink-soft">Díjmentes, és bármikor leiratkozhatsz.</p>
       <div className="mt-3 sm:mt-5">
@@ -94,7 +94,7 @@ export default function FreeIntroPage() {
       <section className="grid gap-5 pb-16 pt-8 sm:gap-8 sm:pt-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:pb-12 lg:pt-4">
         <div>
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
-            Ingyenes <span className="hidden sm:inline">e-mailes bevezető </span>· {INTRO.days} nap, {INTRO.letters} levél
+            Ingyenes <span className="hidden sm:inline">e-mailes bevezető </span>· {INTRO.days} nap, {INTRO.days} lecke
           </p>
           <h1 className="mt-2 text-balance font-serif text-[1.85rem] leading-tight text-forest sm:mt-3 sm:text-5xl">
             {INTRO.name}: kezdd az elején, lépésről lépésre.
@@ -138,9 +138,9 @@ export default function FreeIntroPage() {
 
       {/* A levelek */}
       <section data-reveal className="pb-20">
-        <SectionTitle eyebrow="Mit kapsz" title={`A ${INTRO.letters} levél, egymásra épülve`} />
+        <SectionTitle eyebrow="Mit kapsz" title={`A ${INTRO.days} lecke, egymásra épülve`} />
         <ol className="mt-8 max-w-3xl divide-y divide-line border-y border-line">
-          {INTRO_LETTERS.map((l, i) => (
+          {INTRO_LETTERS.slice(0, INTRO.days + 1).map((l, i) => (
             <li key={l.subject} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
               <span className="text-sm uppercase tracking-[0.12em] text-gold-ink sm:pt-1">{dayLabel(i)}</span>
               <span>

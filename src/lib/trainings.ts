@@ -13,7 +13,7 @@ import { createPublicClient } from "@/lib/supabase/public";
  * A gyakorlatok nevét a nyilvános felületen nem soroljuk fel.
  */
 
-export { TRAINING_GUARANTEE, TRAINING_PRICE_HUF, TRAINING_SCHEDULE, trainingPath } from "@/lib/training-path";
+export { TRAINING_GUARANTEE, TRAINING_INCLUDES, TRAINING_PRICE_HUF, TRAINING_SCHEDULE, trainingPath } from "@/lib/training-path";
 
 /** Miért érdemes eljönni (a tréning oldalán és az Élő események oldalon). */
 export const TRAINING_BENEFITS = [
@@ -43,15 +43,6 @@ export const TRAINING_BENEFITS = [
   },
 ] as const;
 
-/** Mit viszel haza ezen a napon. */
-export const TRAINING_INCLUDES = [
-  "Érthető képet arról, hogyan kapcsolódik össze a stressz, a légzés és a figyelem.",
-  "Azt, hogyan veszed észre a feszültség korai jeleit a testedben, mielőtt elhatalmasodnak.",
-  "Egy kényelmes, fenntartható ülést, amelyben nyugodtan tudsz gyakorolni.",
-  "Rövid, hétköznapi eszközöket reggelre, nehéz helyzetekre és estére.",
-  "Személyes visszajelzést a légzésedről és a testtartásodról.",
-  "Egy egyszerű tervet az első hetekre, hogy a gyakorlás otthon is megmaradjon.",
-] as const;
 
 /** A nap felépítése, nagy vonalakban. */
 export const TRAINING_FLOW = [

@@ -3,6 +3,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { sendBulk, type BulkMessage } from "@/lib/email";
 import { renderIntroLetter } from "@/lib/intro-letters";
 import { resolvedSiteUrl } from "@/lib/site";
+import { INTRO } from "@/lib/intro";
+import { loadTrainings, type TrainingItem } from "@/lib/trainings";
 
 export type IntroDue = { id: string; email: string; first_name: string; step: number; unsubscribe_token: string };
 
@@ -13,12 +15,17 @@ export async function sendIntroLetters(items: IntroDue[]) {
   const admin = createAdminClient();
   let sent = 0;
   let failed = 0;
+  // A továbblépő (utolsó) levélbe a legközelebbi egynapos tréning adatai kerülnek.
+  let training: TrainingItem | null = null;
+  if (items.some((it) => it.step === INTRO.letters)) {
+    training = (await loadTrainings().catch(() => []))[0] ?? null;
+  }
   for (let i = 0; i < items.length; i += 100) {
     const chunk = items.slice(i, i + 100);
     const messages: BulkMessage[] = chunk.map((it) => {
       const page = `${site()}/bevezeto/leiratkozas?t=${it.unsubscribe_token}`;
       const oneClick = `${site()}/api/bevezeto/leiratkozas?t=${it.unsubscribe_token}`;
-      const { subject, html, text } = renderIntroLetter(it.step, it.first_name, page);
+      const { subject, html, text } = renderIntroLetter(it.step, it.first_name, page, { training });
       return {
         to: it.email,
         subject,

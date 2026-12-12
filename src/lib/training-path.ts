@@ -14,3 +14,13 @@ export const TRAINING_PRICE_HUF = 29960;
  */
 export const TRAINING_GUARANTEE =
   "Elégedettségi garancia: ha a nap végén úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszautalom a teljes részvételi díjat.";
+
+/** Mit viszel haza ezen a napon (a tréning oldalán és a bevezető továbblépő levelében). */
+export const TRAINING_INCLUDES = [
+  "Érthető képet arról, hogyan kapcsolódik össze a stressz, a légzés és a figyelem.",
+  "Azt, hogyan veszed észre a feszültség korai jeleit a testedben, mielőtt elhatalmasodnak.",
+  "Egy kényelmes, fenntartható ülést, amelyben nyugodtan tudsz gyakorolni.",
+  "Rövid, hétköznapi eszközöket reggelre, nehéz helyzetekre és estére.",
+  "Személyes visszajelzést a légzésedről és a testtartásodról.",
+  "Egy egyszerű tervet az első hetekre, hogy a gyakorlás otthon is megmaradjon.",
+] as const;

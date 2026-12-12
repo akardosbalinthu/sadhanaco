@@ -23,7 +23,7 @@ export function PracticeCta({ source }: { source: "aszana" | "legzes" | "meditac
           Kérem az ingyenes bevezetőt
         </a>
         <Link href="/ingyenes" className="relative z-10 text-sm text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
-          Mi van a 15 levélben?
+          Mi van a 14 leckében?
         </Link>
       </div>
     </aside>
