@@ -144,8 +144,8 @@ export default async function HomePage() {
             <span className="font-medium text-forest underline decoration-gold/40 underline-offset-4 transition-colors duration-300 group-hover:decoration-gold">
               Kardos Bálint
             </span>
-            . RYT-500 jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. Abban segítek, hogy a nehéz
-            napokon is megőrizd a nyugalmad, és maradjon erőd azokra, akik fontosak neked.
+            . RYT-500 jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. Abban segítek, hogy nyugodt,
+            harmonikus életet teremts, amelyben jut erőd és figyelmed arra, ami igazán fontos.
           </span>
         </Link>
         <PathCtaView
