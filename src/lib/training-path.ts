@@ -17,13 +17,13 @@ export const TRAINING_GUARANTEE =
 
 /**
  * Mit tanulunk a tréningen (Bálint megadása, 2026. december 12.): egy biztonságos, mindig használható légzés, egy
- * sokoldalú, kezdőbarát meditáció reggelre, estére és stresszes helyzetekre, végül egy vezetett mélyrelaxáció, amellyel
+ * sokoldalú, kezdőbarát meditáció reggelre és estére, végül egy vezetett mélyrelaxáció, amellyel
  * a nap zárul. A gyakorlatok nevét a nyilvános felületen nem írjuk ki, csak a célt és a működést.
  */
 export const TRAINING_PRACTICES = [
   {
     title: "Egy légzés, amely mindig kéznél van",
-    text: "Biztonságos, egyszerű légzés, amely bármikor és bárhol segít. Megtanulod, hogyan lélegezz mélyen és nyugodtan, a nyak és a váll megfeszítése nélkül.",
+    text: "Biztonságos, egyszerű légzés, amely bármikor és bárhol segít, a stresszes helyzetekben is. Megtanulod, hogyan lélegezz mélyen és nyugodtan, a nyak és a váll megfeszítése nélkül.",
     forWhom: [
       "Stressz, szorongás, felületes, a mellkas felső részébe szoruló légzés",
       "Refluxos panaszok, az orvosi kezelés kiegészítéseként",
@@ -33,9 +33,9 @@ export const TRAINING_PRACTICES = [
   },
   {
     title: "Egy könnyű, kezdőbarát meditáció",
-    text: "Sokoldalú meditáció, amelyben a figyelmed lépésről lépésre végigjárja a testedet. Reggel ébredés után, este lefekvés előtt és stresszes helyzetekben a legjobb.",
+    text: "Sokoldalú, könnyen elsajátítható meditáció, amelyhez nem kell előzetes tapasztalat. Reggel ébredés után és este lefekvés előtt a legjobb.",
     forWhom: [
-      "Stressz, testi feszültség",
+      "Krónikus stressz, akut testi feszültség",
       "Elalvási nehézség",
       "Ha eltávolodtál a testedtől, és jobban szeretnéd érezni",
       "Kezdőknek, a meditáció első lépéseként",
@@ -59,8 +59,8 @@ export const TRAINING_PRACTICES_NOTE =
 
 /** Mit viszel haza ezen a napon (a tréning oldalán és a bevezető továbblépő levelében). */
 export const TRAINING_INCLUDES = [
-  "Egy biztonságos légzést, amely bárhol és bármikor segít, és mindig jól jön.",
-  "Egy könnyű, kezdőbarát meditációt, amelyet ébredés után, lefekvés előtt és stresszes helyzetekben is használhatsz.",
+  "Egy biztonságos légzést, amely bárhol és bármikor segít, a stresszes helyzetekben is.",
+  "Egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz.",
   "A vezetett mély pihenés élményét, amellyel a nap zárul.",
   "Érthető képet arról, mi történik a testedben stressz alatt, és hogyan hozod vissza magad nyugalomba.",
   "Személyes visszajelzést a légzésedről és az ülésedről.",

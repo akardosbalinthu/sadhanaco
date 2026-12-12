@@ -35,7 +35,7 @@ export const TRAINING_BENEFITS = [
   },
   {
     title: "Azonnal használható eszközök",
-    text: "Egy légzést és egy meditációt viszel haza, amelyeket másnap reggeltől használhatsz: ébredés után, lefekvés előtt, vagy egy nehéz helyzet közepén.",
+    text: "Egy légzést és egy meditációt viszel haza, amelyeket másnap reggeltől használhatsz: a légzést egy nehéz helyzet közepén, a meditációt ébredés után vagy lefekvés előtt.",
   },
   {
     title: "Egy teljes nap elmélyülés",
@@ -57,7 +57,7 @@ export const TRAINING_FLOW = [
   { title: "Megérkezés", text: "Ráhangolódunk, és megnézzük, honnan indulsz: hogyan lélegzel, hová megy a figyelmed, hol tartod a feszültséget." },
   { title: "A légzés", text: "Mi zajlik a testedben stressz alatt, és hogyan segít a légzés visszatalálni a nyugalomba. Sok közös gyakorlás, személyes visszajelzéssel." },
   { title: "Ebédszünet", text: "Egy hosszabb szünet, amikor kimozdulhatsz, ehetsz, és hagyhatod leülepedni a délelőttöt." },
-  { title: "A meditáció", text: "Egy könnyű, kezdőbarát meditáció, amelyet reggel, este és a nehéz pillanatokban is használhatsz, és sok idő a kérdésekre." },
+  { title: "A meditáció", text: "Egy könnyű, kezdőbarát meditáció, amelyet reggel ébredés után és este lefekvés előtt használhatsz, és sok idő a kérdésekre." },
   { title: "Hazavihető gyakorlás", text: "Összerakjuk a saját rövid napi gyakorlásodat, hogy holnap reggel már tudd, hogyan kezdj hozzá." },
   { title: "Zárás: mély pihenés", text: "A napot egy vezetett, fekve végzett gyakorlással zárjuk, amelyben a tested mélyen ellazul." },
 ] as const;

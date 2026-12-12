@@ -508,7 +508,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { h: "A következő lépés: Bevezetés a Jelenlétbe" },
       {
-        p: "Ez egy egynapos élő tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy biztonságos légzést, amely bármikor kéznél van, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után, lefekvés előtt és stresszes helyzetekben is használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.",
+        p: "Ez egy egynapos élő tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy biztonságos légzést, amely bármikor kéznél van, a stresszes helyzetekben is, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.",
       },
       { p: "Különösen neked szól, ha:" },
       {
@@ -622,7 +622,7 @@ export function renderIntroLetter(
     },
     {
       title: "Egyetlen nap, és biztos alapokon állsz.",
-      lead: "A Bevezetés a Jelenlétbe tréningen megtanulsz egy biztonságos légzést, amely mindig segít, és egy könnyű meditációt reggelre, estére és a stresszes pillanatokra. A napot egy vezetett mély pihenéssel zárjuk. Egész nap melletted vagyok, és kész tervvel mész haza.",
+      lead: "A Bevezetés a Jelenlétbe tréningen megtanulsz egy biztonságos légzést, amely a stresszes pillanatokban is mindig segít, és egy könnyű meditációt reggelre és estére. A napot egy vezetett mély pihenéssel zárjuk. Egész nap melletted vagyok, és kész tervvel mész haza.",
       label: "Megnézem a tréninget",
       href: training,
     },

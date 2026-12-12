@@ -407,7 +407,7 @@ A legtöbben itt, az első hetekben akadnak el, amikor egyedül folytatják. Nem
 
 **A következő lépés: Bevezetés a Jelenlétbe**
 
-Ez egy egynapos élő tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy biztonságos légzést, amely bármikor kéznél van, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után, lefekvés előtt és stresszes helyzetekben is használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.
+Ez egy egynapos élő tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy biztonságos légzést, amely bármikor kéznél van, a stresszes helyzetekben is, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.
 
 Különösen neked szól, ha:
 
@@ -419,8 +419,8 @@ Különösen neked szól, ha:
 
 Amit hazaviszel:
 
-- Egy biztonságos légzést, amely bárhol és bármikor segít, és mindig jól jön.
-- Egy könnyű, kezdőbarát meditációt, amelyet ébredés után, lefekvés előtt és stresszes helyzetekben is használhatsz.
+- Egy biztonságos légzést, amely bárhol és bármikor segít, a stresszes helyzetekben is.
+- Egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz.
 - A vezetett mély pihenés élményét, amellyel a nap zárul.
 - Érthető képet arról, mi történik a testedben stressz alatt, és hogyan hozod vissza magad nyugalomba.
 - Személyes visszajelzést a légzésedről és az ülésedről.
