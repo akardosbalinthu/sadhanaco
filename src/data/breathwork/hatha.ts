@@ -1104,7 +1104,7 @@ export const hatha: Breathwork[] = [
     summary:
       "A pránájáma klasszikus célja: a légzés szándékos be- és kilégzés nélkül, magától, erőfeszítés nélkül megáll, miközben az elme mély nyugalomban van. Nem technika, hanem a hosszú gyakorlás és a meditatív elmélyülés során spontán megjelenő állapot.",
     history: {
-      period: "Patandzsali (kb. 2-4. század) · hatha-jóga (15-17. század)",
+      period: "Patandzsali (kb. 4-5. század) · hatha-jóga (15-17. század)",
       figures: ["Patandzsali", "Szvátmárámá", "Ghéranda", "Szvámí Kuvalajánanda"],
       texts: [YS + " (2.51: a negyedik pránájáma)", HYP + " 2.71-74", GS + " 5.84-96"],
       body: "Patandzsali a Jóga-szútrákban háromféle pránájámát ír le (külső, belső és megállított), majd egy negyediket, amely „túllép a külső és belső tartományon”; a kommentárok ezt a spontán légzésszünettel azonosítják. A Hatha-jóga-pradípiká a szándékos, belégzéssel kísért szahita kumbhaka és a belégzés és kilégzés nélküli kévala kumbhaka között tesz különbséget: a kévala elsajátítójának a szöveg szerint „semmi sem elérhetetlen a három világban”.\n\nA Ghéranda-szamhitá a kévalit az adzsapa mantrával (a légzés természetes „so-ham” hangjával) kapcsolja össze.",
@@ -1179,7 +1179,7 @@ export const hatha: Breathwork[] = [
     summary:
       "A légzés fázisai (belégzés, kilégzés, haladó szinten a tartások is) egyenlő hosszúságúak, számolással mérve. Egyszerű, kiegyensúlyozó figyelemgyakorlat; mind a négy fázis egyenlővé tételével a modern dobozlégzés jógikus előképe.",
     history: {
-      period: "Patandzsali (kb. 2-4. század) · a mai forma a 20. századból",
+      period: "Patandzsali (kb. 4-5. század) · a mai forma a 20. századból",
       figures: ["Patandzsali", "B. K. S. Iyengar", "T. K. V. Desikachar"],
       texts: [YS + " (2.50: a fázisok hossza, száma és helye)", LOP, "T. K. V. Desikachar: The Heart of Yoga (1995)"],
       body: "Patandzsali szerint a pránájáma a külső, belső és megállított légzési mozgásból áll, amelyek „helyük, idejük és számuk szerint” szabályozva hosszúvá és finommá válnak (Jóga-szútrák 2.50). Az egyenlő (szama) és az egyenlőtlen (visama) arányú légzés megkülönböztetését Iyengar rendszerezte.\n\nA négy egyenlő fázisú változat lényegében azonos a 20. század végén katonai és sportpszichológiai közegben elterjedt dobozlégzéssel (39. tétel).",
@@ -1254,7 +1254,7 @@ export const hatha: Breathwork[] = [
     summary:
       "A légzési fázisok tudatosan eltérő hosszúságúak, jellemzően a kilégzés kétszer olyan hosszú, mint a belégzés, haladó szinten tartásokkal kiegészítve. A megnyújtott kilégzés miatt nyugtató hatású; a 4-7-8 légzés és a modern megnyújtott kilégzéses technikák jógikus előképe.",
     history: {
-      period: "Patandzsali (kb. 2-4. század) · a mai forma a 20. századból",
+      period: "Patandzsali (kb. 4-5. század) · a mai forma a 20. századból",
       figures: ["Patandzsali", "Tirumalai Krisnamácsárja", "B. K. S. Iyengar", "T. K. V. Desikachar"],
       texts: [YS, LOP, "T. K. V. Desikachar: The Heart of Yoga (1995)"],
       body: "A Jóga-szútrák a légzés hosszának szabályozását írják le, konkrét arányok nélkül. Az 1:4:2 arány a későbbi hatha-szövegekben és a 20. századi tanításban vált általánossá; Krisnamácsárja és fia, Desikachar a tanítvány állapotához igazított, egyéni arányokat tanított, és a kilégzés megnyújtását a nyugtató, a belégzés hangsúlyát az élénkítő célra ajánlották.\n\nAndrew Weil 4-7-8 légzése (41. tétel) ennek a hagyománynak egy modern, egyszerűsített változata.",
@@ -1707,7 +1707,7 @@ export const hatha: Breathwork[] = [
     summary:
       "Teljes kilégzés után üres tüdővel végzett légzésvisszatartás, amely alatt a gyakorló a három zárat (dzsálandhara, uddijána, múla bandha) alkalmazza, majd lassan felengedi őket. A modern indiai pránájáma-sorok része; a hasi szívó mozdulat miatt éhgyomorra és tanár mellett végzendő.",
     history: {
-      period: "Patandzsali (kb. 2-4. század) fogalmi alapja; mai formájában 20-21. század",
+      period: "Patandzsali (kb. 4-5. század) fogalmi alapja; mai formájában 20-21. század",
       figures: ["Patandzsali", "Szvátmárámá", "Bábá Rámdév"],
       texts: [YS, HYP + " 3.55-76 (a zárak)", APMB],
       body: "Patandzsali a légzésszabályozás három mozzanatát írja le: a kifelé (báhja), a befelé (ábhjantara) és a megállított (sztambha) légzést. A külső visszatartás a hatha-jógában báhja kumbhaka néven ismert, és a három zár (bandha) kíséri.\n\nA „báhja pránájáma” mint önálló gyakorlat Bábá Rámdév indiai pránájáma-sorából terjedt el, ahol a hét alapgyakorlat egyike.",

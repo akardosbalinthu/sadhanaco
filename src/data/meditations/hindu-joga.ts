@@ -18,7 +18,7 @@ export const hinduJoga: Meditation[] = [
     summary:
       "A Jóga-szútrák nyolcágú útjának három belső ága: a figyelem egy helyhez kötése (dháraná), a figyelem folyamatos áramlása a tárgy felé (dhjána), és az elmélyülés, amelyben csak a tárgy ragyog fel (szamádhi). A három együtt a szamjama, a klasszikus jóga meditációs magja.",
     history: {
-      period: "A Jóga-szútrák keletkezése vitatott, nagyjából Kr. e. 2. és Kr. u. 5. század közé teszik",
+      period: "A Jóga-szútrák keletkezése vitatott: a becslések Kr. e. 2. és Kr. u. 5. század közé esnek, a mai kutatás többsége a 4-5. századra teszi",
       figures: ["Patandzsali", "Vjásza (a Jógabhásja szerzője)", "Vácsaszpati Misra", "Szvámí Vivékánanda"],
       texts: ["Patandzsali: Jóga-szútrák (különösen I. 1-3., II. 29., III. 1-4.)", "Vjásza: Jógabhásja", "Szvámí Vivékánanda: Rádzsa-jóga (1896)"],
       body: "Patandzsali 195 tömör aforizmában foglalta össze a jóga gyakorlatát, amelyet a „tudat mozgásainak lecsendesítéseként” (citta-vrtti-nirodha) határoz meg. A nyolc ág (astánga): erkölcsi alapelvek (jama, nijama), testtartás (ászana), légzésszabályozás (pránájáma), az érzékek visszavonása (pratjáhára), majd a három belső ág.\n\nA modern posztúrális jóga a testtartásokat helyezi előtérbe, Vivékánanda 1896-os Rádzsa-jóga című könyve azonban a meditatív ágakat tette ismertté nyugaton.",

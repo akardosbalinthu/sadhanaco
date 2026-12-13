@@ -184,10 +184,90 @@ export default async function KnowledgePage() {
         </div>
       </section>
 
-      <section className="mt-16" aria-labelledby="segedoldalak">
-        <h2 id="segedoldalak" className="font-serif text-3xl text-forest">
-          Gyakorlati háttér
+      <section className="mt-16" aria-labelledby="tovabbi-gyujtemenyek">
+        <h2 id="tovabbi-gyujtemenyek" className="font-serif text-3xl text-forest">
+          További gyűjtemények
         </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">Az enciklopédiák mellett: kéztartások és zárak, az életmód hat pillére, gyakori tévhitek és a hagyományok alapszövegei.</p>
+        <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <li className="min-w-0">
+            <Link href="/mudrak" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Mudrák és bandhák</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                {MUDRAS.length} kéztartás, pecsét és zár: eredet, szöveges forrás, élettani háttér és óvatosság.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/eletmodorvoslas" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Az életmódorvoslás hat pillére</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                Táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok és a káros szerek kerülése: ajánlások, kutatások és{" "}
+                {LIFESTYLE_TOPICS.length} témalap apró lépésekkel.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/tevhitek" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Tévhitek: igaz-e, hogy…?</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                {MYTHS.length} gyakori állítás a légzésről, a meditációról és a jógáról, ítélettel és forrásokkal.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/klasszikus-szovegek" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Klasszikus szövegek</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                {CLASSIC_TEXTS.length} alapszöveg kalauza a Jóga-szútráktól a Tao Te Kingig: keletkezés, fejezetek, a rájuk épülő gyakorlatok.
+              </span>
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      <section className="mt-16" aria-labelledby="eszkozok">
+        <h2 id="eszkozok" className="font-serif text-3xl text-forest">
+          Eszközök
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">Ingyenes segítség a gyakorlás elindításához; regisztráció nélkül.</p>
+        <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <li className="min-w-0">
+            <Link href="/tudastar/napi-osszeallitas" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Napi összeállítás</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                Mozgás, légzés és meditáció mára, az állapotod és a napszak szerint, kezdőknek való adatlapokból.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/tudastar/ules" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Hogyan ülj meditációhoz?</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                {SEATING_MODES.length} ülésmód és {SEATING_PROPS.length} kellék ízületvédelmi szempontból, panasz szerinti választóval.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/asanak/tervezo" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Ászana-gyakorlástervező</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">Nyolc kérdés alapján egyéni ászanasorozat, a panaszaidat is figyelembe véve.</span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/eletmod-terkep" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Életmód-térkép</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">Háromperces önfelmérés az életmódorvoslás hat pillére mentén, első lépésekkel.</span>
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      <section className="mt-16" aria-labelledby="hatter">
+        <h2 id="hatter" className="font-serif text-3xl text-forest">
+          Háttér és források
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">Fogalmak, kutatások, történet, és hogy hogyan készülnek az adatlapok.</p>
         <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           <li className="min-w-0">
             <Link href="/fogalomtar" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
@@ -206,59 +286,10 @@ export default async function KnowledgePage() {
             </Link>
           </li>
           <li className="min-w-0">
-            <Link href="/eletmodorvoslas" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Az életmódorvoslás hat pillére</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                Táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok és a káros szerek kerülése: ajánlások, kutatások és{" "}
-                {LIFESTYLE_TOPICS.length} témalap apró lépésekkel.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/mudrak" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Mudrák és bandhák</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                {MUDRAS.length} kéztartás, pecsét és zár: eredet, szöveges forrás, élettani háttér és óvatosság.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tevhitek" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Tévhitek: igaz-e, hogy…?</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                {MYTHS.length} gyakori állítás a légzésről, a meditációról és a jógáról, ítélettel és forrásokkal.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tudastar/ules" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Hogyan ülj meditációhoz?</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                {SEATING_MODES.length} ülésmód és {SEATING_PROPS.length} kellék ízületvédelmi szempontból, panasz szerinti választóval.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/klasszikus-szovegek" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Klasszikus szövegek</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                {CLASSIC_TEXTS.length} alapszöveg kalauza a Jóga-szútráktól a Tao Te Kingig: keletkezés, fejezetek, a rájuk épülő gyakorlatok.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
             <Link href="/tudastar/idovonal" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
               <span className="block font-serif text-xl text-forest">Idővonal</span>
               <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
                 A meditáció és a légzésgyakorlatok története {TIMELINE.length} eseményben, hagyományonként szűrhetően.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tudastar/napi-osszeallitas" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Napi összeállítás</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                Mozgás, légzés és meditáció mára, az állapotod és a napszak szerint, kezdőknek való adatlapokból.
               </span>
             </Link>
           </li>

@@ -22,7 +22,7 @@ export const SCHOOLS: Record<
     label: "Klasszikus hatha-jóga pránájáma",
     short: "Hatha-jóga pránájáma",
     region: "Indiai szubkontinens",
-    era: "Patandzsali (kb. 2-4. század) · a hatha-jóga kézikönyvei a 15-17. században",
+    era: "Patandzsali (kb. 4-5. század) · a hatha-jóga kézikönyvei a 15-17. században",
     description:
       "A pránájáma a jóga nyolc ágának negyedik lépcsője: a légzés tudatos szabályozása, megnyújtása és megtartása. A rendszert a Hatha-jóga-pradípiká, a Ghéranda-szamhitá és a Síva-szamhitá írja le, a 20. században Krisnamácsárja, B. K. S. Iyengar és a bihari iskola rendszerezte újra. A gyakorlatok a légzési fázisok arányaira, a zárakra (bandha) és a légúti ellenállásra épülnek.",
   },

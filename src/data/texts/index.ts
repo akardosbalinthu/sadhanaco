@@ -31,7 +31,7 @@ export const CLASSIC_TEXTS: ClassicText[] = [
     international: "Yoga Sutras of Patanjali",
     tradition: "joga",
     author: "Patandzsali",
-    period: "Nagyjából az i. sz. 4-5. század (a keletkezés vitatott)",
+    period: "Nagyjából az Kr. u. 4-5. század (a keletkezés vitatott)",
     year: 400,
     summary:
       "A klasszikus jógafilozófia alapszövege: 195 tömör mondat (szútra) arról, hogyan csendesedik el az elme hullámzása. Innen származik a jóga nyolc ágának rendszere.",
@@ -215,7 +215,7 @@ export const CLASSIC_TEXTS: ClassicText[] = [
     international: "Bhagavad Gita",
     tradition: "joga",
     author: "A hagyomány szerint Vjásza; valójában több réteg összedolgozása",
-    period: "Nagyjából i. e. 2. század és i. sz. 2. század között",
+    period: "Nagyjából Kr. e. 2. század és Kr. u. 2. század között",
     year: 0,
     summary:
       "A Mahábhárata eposz része: Krisna és Ardzsuna párbeszéde a csata előtt a kötelességről, a cselekvésről és a jóga útjairól. A hatodik fejezet a meditációs ülés egyik legrégebbi leírása.",
@@ -270,12 +270,12 @@ export const CLASSIC_TEXTS: ClassicText[] = [
     international: "Mindfulness of Breathing Discourse (MN 118)",
     tradition: "buddhista",
     author: "A páli kánon szerint Gótama Buddha beszéde",
-    period: "Szóbeli hagyomány az i. e. 5. századtól; írásban az i. e. 1. században, Srí Lankán",
+    period: "Szóbeli hagyomány az Kr. e. 5. századtól; írásban az Kr. e. 1. században, Srí Lankán",
     year: -450,
     summary:
       "A légzésfigyelem alapszövege: tizenhat lépés, négy négyes csoportban, a légzés hosszának észrevevésétől az elengedés szemléléséig. A Madzshima-nikája 118. beszéde.",
     origin:
-      "A beszéd a kerettörténet szerint az esős évszak végén hangzott el, egy holdtölte éjszakáján, Szávatthí mellett, a szerzetesek nagy gyülekezete előtt. A páli kánon többi részéhez hasonlóan évszázadokig szóban hagyományozódott, és az i. e. 1. században írták le Srí Lankán.\n\nA légzésfigyelem a kánonban a Buddha saját gyakorlataként is szerepel, és a théraváda hagyomány ma is az egyik legfontosabb meditációs tárgynak tekinti, mert nyugalmat (szamatha) és belátást (vipasszaná) egyaránt fejleszt.",
+      "A beszéd a kerettörténet szerint az esős évszak végén hangzott el, egy holdtölte éjszakáján, Szávatthí mellett, a szerzetesek nagy gyülekezete előtt. A páli kánon többi részéhez hasonlóan évszázadokig szóban hagyományozódott, és az Kr. e. 1. században írták le Srí Lankán.\n\nA légzésfigyelem a kánonban a Buddha saját gyakorlataként is szerepel, és a théraváda hagyomány ma is az egyik legfontosabb meditációs tárgynak tekinti, mert nyugalmat (szamatha) és belátást (vipasszaná) egyaránt fejleszt.",
     structure:
       "Rövid beszéd három részben: a bevezető a gyülekezet dicséretével, a tizenhat lépés leírása, végül annak bemutatása, hogyan teljesíti be a légzésfigyelem a figyelem négy alapját és a megvilágosodás hét tényezőjét.",
     chapters: [
@@ -325,7 +325,7 @@ export const CLASSIC_TEXTS: ClassicText[] = [
     international: "The Foundations of Mindfulness (MN 10)",
     tradition: "buddhista",
     author: "A páli kánon szerint Gótama Buddha beszéde",
-    period: "Szóbeli hagyomány az i. e. 5. századtól; írásban az i. e. 1. században, Srí Lankán",
+    period: "Szóbeli hagyomány az Kr. e. 5. századtól; írásban az Kr. e. 1. században, Srí Lankán",
     year: -450,
     summary:
       "A figyelem négy alapjáról szóló beszéd: test, érzésminőség, elmeállapot és jelenségek. A mai mindfulness-gyakorlatok legfontosabb történeti forrása.",
@@ -446,12 +446,12 @@ export const CLASSIC_TEXTS: ClassicText[] = [
     international: "Tao Te Ching · Daodejing",
     tradition: "taoista",
     author: "A hagyomány szerint Lao-ce",
-    period: "A legkorábbi kéziratok i. e. 300 körüliek; a szöveg i. e. 4-3. századi",
+    period: "A legkorábbi kéziratok Kr. e. 300 körüliek; a szöveg Kr. e. 4-3. századi",
     year: -350,
     summary:
       "Az Út (tao) és az Erény (te) könyve: 81 rövid fejezet a nem-erőltetésről (vu-vej), az ürességről és a természetes egyszerűségről. Néhány fejezete a légzés és a test elcsendesítésének korai leírása.",
     origin:
-      "A hagyomány szerint Lao-ce, Konfuciusz idősebb kortársa írta, mielőtt nyugat felé elhagyta Kínát; a kutatás szerint a szöveg fokozatosan, több szerző gondolataiból formálódott. A legrégebbi ismert kéziratok a Kuotien sírból előkerült bambuszcsíkok (i. e. 300 körül, 1993-ban találták meg) és a Mawangdui selyemkéziratok (i. e. 2. század, 1973), amelyekben az Erény könyve áll elöl.\n\nA mű a taoista filozófia és vallás alapszövege lett, és a későbbi kínai meditációs hagyományok, a „leülés és felejtés” és a belső alkímia is rá hivatkoznak.",
+      "A hagyomány szerint Lao-ce, Konfuciusz idősebb kortársa írta, mielőtt nyugat felé elhagyta Kínát; a kutatás szerint a szöveg fokozatosan, több szerző gondolataiból formálódott. A legrégebbi ismert kéziratok a Kuotien sírból előkerült bambuszcsíkok (Kr. e. 300 körül, 1993-ban találták meg) és a Mawangdui selyemkéziratok (Kr. e. 2. század, 1973), amelyekben az Erény könyve áll elöl.\n\nA mű a taoista filozófia és vallás alapszövege lett, és a későbbi kínai meditációs hagyományok, a „leülés és felejtés” és a belső alkímia is rá hivatkoznak.",
     structure:
       "81 rövid, verses fejezet két részben: az Út könyve (1-37.) és az Erény könyve (38-81.). A fejezetek önállóan is olvashatók, és nem épülnek egymásra.",
     chapters: [
