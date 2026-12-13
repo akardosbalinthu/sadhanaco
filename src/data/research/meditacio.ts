@@ -1162,4 +1162,87 @@ export const RESEARCH_MEDITACIO: ResearchEntry[] = [
       "Nagy eltérések, sok kis vizsgálat; a terület akkor még kezdetleges volt.",
     cite: ["Zenner"],
   },
+  {
+    slug: "bowen-2014",
+    authors: "Bowen és mtsai",
+    year: 2014,
+    title: "Relative efficacy of mindfulness-based relapse prevention, standard relapse prevention, and treatment as usual for substance use disorders: a randomized clinical trial",
+    journal: "JAMA Psychiatry",
+    doi: "10.1001/jamapsychiatry.2013.4546",
+    pmid: "24647726",
+    type: "rct",
+    n: "286 fő",
+    topic: "meditacio",
+    finding:
+      "Szenvedélybetegség kezelése utáni utógondozásban az MBRP és a hagyományos visszaesés-megelőzés is csökkentette a visszaesést a szokásos kezeléshez képest; 12 hónap után az MBRP csoportban kevesebb volt a szerhasználat és a nagyivás.",
+    limits:
+      "A szerzők a program oktatói; önbevalláson alapuló kimenetek, jelentős lemorzsolódás.",
+    cite: ["Bowen"],
+  },
+  {
+    slug: "garland-2022",
+    authors: "Garland és mtsai",
+    year: 2022,
+    title: "Mindfulness-Oriented Recovery Enhancement vs Supportive Group Therapy for Co-occurring Opioid Misuse and Chronic Pain in Primary Care: A Randomized Clinical Trial",
+    journal: "JAMA Internal Medicine",
+    doi: "10.1001/jamainternmed.2022.0033",
+    pmid: "35226053",
+    type: "rct",
+    n: "250 fő",
+    topic: "meditacio",
+    finding:
+      "Krónikus fájdalommal élő, fájdalomcsillapítót helytelenül használó felnőtteknél a MORE után a 9 hónapos követésig többen hagytak fel a helytelen gyógyszerhasználattal, és jobban csökkent a fájdalom súlyossága és zavaró hatása, mint támogató csoportterápia után.",
+    limits:
+      "A módszer kidolgozója vezette; egyetlen állam alapellátásából toborzott minta, a hosszabb távú hatás nem ismert.",
+    cite: ["Garland"],
+  },
+  {
+    slug: "leaviss-2015",
+    authors: "Leaviss és Uttley",
+    year: 2015,
+    title: "Psychotherapeutic benefits of compassion-focused therapy: an early systematic review",
+    journal: "Psychological Medicine",
+    doi: "10.1017/S0033291714002141",
+    pmid: "25215860",
+    type: "szisztematikus",
+    n: "14 vizsgálat",
+    topic: "meditacio",
+    finding:
+      "Az együttérzés-fókuszú terápia eredményei többnyire kedvezőek voltak, különösen erős önkritikával élőknél; a szerzők ígéretesnek, de még nem bizonyítottnak tartják.",
+    limits:
+      "Korai áttekintés, mindössze három randomizált vizsgálattal; kis minták.",
+    cite: ["Leaviss"],
+  },
+  {
+    slug: "kirby-2017",
+    authors: "Kirby és mtsai",
+    year: 2017,
+    title: "A Meta-Analysis of Compassion-Based Interventions: Current State of Knowledge and Future Directions",
+    journal: "Behavior Therapy",
+    doi: "10.1016/j.beth.2017.06.003",
+    pmid: "29029675",
+    type: "metaanalizis",
+    topic: "meditacio",
+    finding:
+      "Az együttérzés-alapú programok közepes javulást hoztak az együttérzésben, az önegyüttérzésben, a depresszióban, a szorongásban és a jóllétben, aktív kontrollcsoporthoz képest is.",
+    limits:
+      "A vizsgálatok többsége kicsi; a szerzők nagyobb, módszertanilag szigorúbb vizsgálatokat sürgetnek.",
+    cite: ["Kirby"],
+  },
+  {
+    slug: "davis-2016",
+    authors: "Davis és mtsai",
+    year: 2016,
+    title: "Thankful for the little things: A meta-analysis of gratitude interventions",
+    journal: "Journal of Counseling Psychology",
+    doi: "10.1037/cou0000107",
+    pmid: "26575348",
+    type: "metaanalizis",
+    topic: "meditacio",
+    finding:
+      "A hála-gyakorlatok kis mértékben javították a jóllétet a semleges tevékenységhez képest, de más aktív pszichológiai gyakorlatoknál nem voltak jobbak, és a szorongásra nem hatottak kimutathatóan.",
+    limits:
+      "A hatások kicsik, és erősen függenek az összehasonlító csoporttól; a legtöbb vizsgálat hálanaplót, nem meditációt vizsgált.",
+    cite: ["Davis"],
+  },
 ];

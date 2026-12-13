@@ -940,4 +940,118 @@ export const hinduJoga: Meditation[] = [
     },
     related: ["koherens-legzes", "anapanaszati", "tsa-lung"],
   },
+  {
+    slug: "kaja-szthairjam",
+    number: 127,
+    name: "Kája szthairjam (a test mozdulatlansága)",
+    original: { text: "कायस्थैर्यम् · kāya sthairyam", language: "szanszkrit" },
+    international: "Kaya Sthairyam · Body Steadiness",
+    tradition: "hindu-joga",
+    lineage: "Bihari jógaiskola (Szvámí Szatjánanda Szaraszvatí, 20. század)",
+    categories: ["szomatikus", "fokuszalt"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["testtudat", "fokusz", "feszultsegoldas"],
+    states: ["szetszort", "tulporgott"],
+    summary:
+      "A bihari jógaiskola előkészítő meditációja, amelyben a gyakorló egyre teljesebb mozdulatlanságban, szoborszerűen ül, és a test egészét, a stabil ülést figyeli. A mozdulatlanság tudatosítása a hosszabb ülő meditációk alapja. Egyszerű, kezdőknek is javasolt gyakorlat.",
+    history: {
+      period: "20. század második fele, Munger (Bihar, India)",
+      figures: ["Szvámí Szatjánanda Szaraszvatí (1923-2009)", "Szvámí Nirandzsanánanda Szaraszvatí"],
+      texts: ["Szvámí Szatjánanda: Meditations from the Tantras (1974)"],
+      body: "Szvámí Szatjánanda a hagyományos tantrikus és jógagyakorlatokat rövid, lépésekre bontott technikákká rendezte. A kája szthairjam a test stabilitását (szthira) helyezi előtérbe, amelyet Patandzsali az ászana fő ismérveként említ.\n\nA bihari iskola tanításában a meditációs ülések gyakori bevezetője, az antar mauna és a jóga nidra mellett.",
+    },
+    method: {
+      anchor: "A mozdulatlan test egésze, a talajjal érintkező pontok és a test körvonalai.",
+      body: "A gyakorló kényelmes, stabil ülést választ, és néhány apró mozdulattal rendezi a testét. Ezután elhatározza, hogy a gyakorlás végéig nem mozdul, és figyelmét a test egészére irányítja: a talajjal érintkező pontokra, a test körvonalára, a gerinc egyenességére. Megfigyeli a mozgási késztetéseket, és nem enged nekik.\n\nA gyakorlás késői szakaszában a test egyetlen mozdulatlan, szilárd egységként jelenik meg a figyelemben, majd a légzés természetes áramlására lehet áttérni.",
+      handling:
+        "Ha erős fájdalom vagy zsibbadás jelentkezik, a gyakorló lassan, tudatosan igazít, majd folytatja; a mozdulatlanság nem önsanyargatás.",
+    },
+    science: {
+      body: "A kája szthairjamról nincs önálló vizsgálat. A test egészére irányuló, mozdulatlan figyelem a testtudati meditációk elvét követi; a mozgási késztetések megfigyelése az önkontroll gyakorlásának egyik formája.",
+      mechanisms: [
+        "A mozdulatlanság csökkenti a testből érkező mozgásos ingereket",
+        "A testérzetekre irányuló figyelem erősíti a testtudatot",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Hosszabb ülő meditációk előkészítése",
+      "Nyugtalanság, szétszórtság",
+      "A testtudat fejlesztése",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Ízületi vagy gerincpanasz esetén széken, alátámasztva érdemes ülni.",
+        "Traumánál a mozdulatlanság a lefagyás érzését idézheti fel; ilyenkor szabad a mozdulat, és nyitott szemmel könnyebb.",
+        "Visszérbetegségben vagy keringési zavarban a hosszú, mozdulatlan ülés kerülendő.",
+      ],
+      safety: "A mozdulatlanság választás, nem kényszer; ha a test igazításra szorul, lassan igazíts.",
+    },
+    practice: {
+      posture: "Stabil ülés párnán vagy széken.",
+      duration: "5-15 perc.",
+      equipment: "Párna vagy szék.",
+      prerequisites: "Nincs.",
+    },
+    related: ["antar-mouna", "joga-nidra", "body-scan"],
+  },
+  {
+    slug: "csidakasa-dharana",
+    number: 128,
+    name: "Csidákása dháraná (a tudat terének szemlélése)",
+    original: { text: "चिदाकाश धारणा · cidākāśa dhāraṇā", language: "szanszkrit" },
+    international: "Chidakasha Dharana · Concentration on the Space of Consciousness",
+    tradition: "hindu-joga",
+    lineage: "Bihari jógaiskola (Szvámí Szatjánanda Szaraszvatí, 20. század)",
+    categories: ["nyitott", "vizualizacios"],
+    difficulty: 2,
+    requiresInitiation: false,
+    goals: ["fokusz", "onkutatas", "stressz"],
+    states: ["ragodo", "szetszort"],
+    summary:
+      "A bihari jógaiskola dháraná-gyakorlata, amelyben a gyakorló csukott szemmel a homlok mögötti sötét „teret” figyeli, mint egy vetítővásznat, és tanúként szemléli a megjelenő színeket, képeket és gondolatokat. A csidákása jelentése: a tudat tere.",
+    history: {
+      period: "20. század második fele, Munger (Bihar, India)",
+      figures: ["Szvámí Szatjánanda Szaraszvatí (1923-2009)", "Szvámí Nirandzsanánanda Szaraszvatí"],
+      texts: ["Szvámí Nirandzsanánanda Szaraszvatí: Dharana Darshan (1993)"],
+      body: "Az upanisadok és a tantrák a szív és a fej belső „terét” (ákása) a tudat lakhelyeként írják le. Szvámí Szatjánanda ebből három dháraná-gyakorlatot rendszerezett: a homlok mögötti tér (csidákása), a szív tere (hridajákása) és a mindent átfogó tér (daharákása) szemlélését.\n\nA csidákása dháraná a bihari iskola alapozó koncentrációs gyakorlata.",
+    },
+    method: {
+      anchor: "A csukott szem mögötti sötét tér a homlok előtt, és a benne megjelenő jelenségek.",
+      body: "A gyakorló csukott szemmel ül, és figyelmét a szemhéjak mögötti, a homlok előtti sötét térre irányítja. Nem erőlteti a tekintetét felfelé, csak megfigyeli, ami a térben megjelenik: színfoltokat, fényeket, képeket, gondolatokat. Nem kapaszkodik beléjük, és nem is tolja el őket; tanúként szemléli, ahogy jönnek és mennek.\n\nKésőbbi szakaszban egy egyszerű szimbólumot is elképzelhet a térben, és annál időzhet.",
+      handling:
+        "Ha a megjelenő képek nyugtalanítók, a gyakorló kinyitja a szemét, vagy a figyelmét a légzésre, a testérzetekre helyezi át.",
+    },
+    science: {
+      body: "A csidákása dháranáról nincs önálló vizsgálat. A belső tér nyitott megfigyelése a nyitott figyelmű és a tanúi nézőpontot gyakorló meditációk elveit követi.",
+      mechanisms: [
+        "A tanúi nézőpont csökkenti a gondolatokkal való azonosulást",
+        "A belső tér megfigyelése a figyelmi kontrollt gyakoroltatja",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Gondolati nyugtalanság, rágódás",
+      "A koncentráció fejlesztése a hosszabb meditáció előtt",
+      "A belső élmények megfigyelésének gyakorlása",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Pszichotikus zavarban vagy disszociációra való hajlamnál a belső képekre irányuló figyelem nem ajánlott.",
+        "Traumánál a belső képek felkavaróak lehetnek; nyitott szemű gyakorlat vagy szakember ajánlott.",
+        "A tekintet felfelé erőltetése fejfájást okozhat; a szem maradjon laza.",
+      ],
+      safety: "Ha a belső képek túl erősek, nyisd ki a szemed, és figyeld a környezetedet.",
+    },
+    practice: {
+      posture: "Egyenes ülés, csukott szemmel.",
+      duration: "10-20 perc.",
+      equipment: "Nem szükséges.",
+      prerequisites: "Némi ülő meditációs gyakorlat.",
+    },
+    related: ["antar-mouna", "kaja-szthairjam", "sambhavi-mudra"],
+  },
 ];

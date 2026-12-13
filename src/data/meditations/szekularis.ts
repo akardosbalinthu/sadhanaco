@@ -1246,4 +1246,314 @@ export const szekularis: Meditation[] = [
     },
     related: ["atma-vicsara", "neti-neti", "dzogcsen-semde"],
   },
+  {
+    slug: "mbrp",
+    number: 122,
+    name: "Tudatos jelenléten alapuló visszaesés-megelőzés (MBRP)",
+    original: { text: "Mindfulness-Based Relapse Prevention", language: "angol" },
+    international: "Mindfulness-Based Relapse Prevention (MBRP)",
+    tradition: "szekularis",
+    lineage: "G. Alan Marlatt, Sarah Bowen, Neha Chawla (Washingtoni Egyetem, 2000-es évek)",
+    categories: ["nyitott", "szomatikus"],
+    difficulty: 2,
+    requiresInitiation: false,
+    goals: ["erzelmi", "stressz", "testtudat"],
+    states: ["tulporgott", "ragodo"],
+    summary:
+      "Nyolchetes csoportos program szenvedélybetegségből felépülőknek, amely a tudatos jelenlét gyakorlatait a visszaesés-megelőzés kognitív viselkedésterápiás elemeivel kapcsolja össze. Központi eleme a sóvárgás hullámként való megfigyelése, anélkül hogy a gyakorló engedne neki vagy harcolna vele. Szakemberek vezetik, az addiktológiai kezelés részeként.",
+    history: {
+      period: "2000-es évek, Seattle (Washingtoni Egyetem)",
+      figures: ["G. Alan Marlatt (1941-2011)", "Sarah Bowen", "Neha Chawla"],
+      texts: [
+        "Bowen, Chawla és Marlatt: Mindfulness-Based Relapse Prevention for Addictive Behaviors: A Clinician's Guide (2011)",
+        "Bowen és mtsai: Relative efficacy of mindfulness-based relapse prevention, standard relapse prevention, and treatment as usual for substance use disorders (JAMA Psychiatry, 2014)",
+      ],
+      body: "G. Alan Marlatt a hetvenes-nyolcvanas években dolgozta ki a visszaesés-megelőzés kognitív modelljét. Egy börtönben tartott vipasszana-elvonulás vizsgálata után (Bowen és mtsai, 2006) munkatársaival az MBCT mintájára olyan programot alakított ki, amely a tudatos jelenlétet a sóvárgás és a kiváltó helyzetek kezelésére használja.\n\nA program kézikönyve 2011-ben jelent meg, azóta több országban alkalmazzák addiktológiai utógondozásban.",
+    },
+    method: {
+      anchor: "A test érzetei, a légzés és a sóvárgás hulláma.",
+      body: "A csoport hetente két órát találkozik. A résztvevők testpásztázást, ülő meditációt és tudatos mozgást tanulnak, és megismerik a SOBER gyakorlatot (állj meg, figyeld meg, lélegezz, bővítsd ki a figyelmet, válaszolj tudatosan). A sóvárgás megfigyelésében („hullámlovaglás”) a gyakorló a testi érzeteket kíséri figyelemmel, és megtapasztalja, hogy a késztetés felerősödik, majd elmúlik.\n\nA program második fele a kiváltó helyzetekre, a gondolatok természetére és a támogató életmódra épül.",
+      handling:
+        "A visszaesést nem kudarcként, hanem tanulási helyzetként kezelik; a gyakorló kíváncsisággal vizsgálja, mi vezetett hozzá.",
+    },
+    science: {
+      body: "Egy 286 fős randomizált vizsgálatban (Bowen és mtsai, 2014) az MBRP és a hagyományos visszaesés-megelőzés is csökkentette a visszaesést a szokásos kezeléshez képest; 12 hónap után az MBRP csoportban kevesebb volt a szerhasználat és a nagyivás, mint a másik két csoportban. A vizsgálat szerzői a program oktatói.",
+      mechanisms: [
+        "A sóvárgás megfigyelése megszakítja a késztetés és az automatikus cselekvés kapcsolatát",
+        "A testi és érzelmi kellemetlenség elviselésének gyakorlása",
+        "A kiváltó helyzetek korábbi felismerése",
+      ],
+      evidence: "mersekelt",
+    },
+    indications: [
+      "Szenvedélybetegségből felépülők utógondozása, szakember vezetésével",
+      "Sóvárgás és kiváltó helyzetek kezelésének tanulása",
+      "Stressz és negatív érzelmek miatti visszaesés kockázata",
+    ],
+    contraindications: {
+      level: "fokozott",
+      items: [
+        "Aktív megvonási tünetek idején nem kezdhető; előbb orvosi méregtelenítés szükséges.",
+        "Súlyos, kezeletlen pszichiátriai betegség vagy öngyilkossági veszély esetén előbb orvosi ellátás kell.",
+        "Traumánál a testi érzetekre irányuló figyelem nyugtalanságot kelthet; a vezető ilyenkor rövidebb, nyitott szemű gyakorlatot ad.",
+      ],
+      safety: "Képzett vezetővel, az addiktológiai kezelés részeként; nem önálló kezelés.",
+    },
+    practice: {
+      posture: "Ülés, fekvés, egyszerű mozgás.",
+      duration: "Nyolc hét, heti kétórás alkalom és napi 20-30 perc otthoni gyakorlás.",
+      equipment: "Hanganyagok.",
+      prerequisites: "Az első kezelési szakasz befejezése, szakember javaslata.",
+    },
+    related: ["mbct", "mbsr", "rain"],
+  },
+  {
+    slug: "more-program",
+    number: 123,
+    name: "Tudatos jelenléten alapuló felépülés (MORE)",
+    original: { text: "Mindfulness-Oriented Recovery Enhancement", language: "angol" },
+    international: "Mindfulness-Oriented Recovery Enhancement (MORE)",
+    tradition: "szekularis",
+    lineage: "Eric L. Garland (Utahi Egyetem, 2000-es évek végétől)",
+    categories: ["nyitott", "szomatikus", "kontemplativ"],
+    difficulty: 2,
+    requiresInitiation: false,
+    goals: ["feszultsegoldas", "erzelmi", "testtudat"],
+    states: ["tulporgott", "befagyott", "kimerult"],
+    summary:
+      "Nyolchetes csoportos program krónikus fájdalommal élőknek és fájdalomcsillapító-függőséggel küzdőknek. Három elemet kapcsol össze: a tudatos jelenlétet, a helyzetek átkeretezését és a pozitív élmények tudatos megízlelését. Egészségügyi szakemberek vezetik, a kezelés részeként.",
+    history: {
+      period: "2000-es évek végétől, Egyesült Államok",
+      figures: ["Eric L. Garland (szociális munkás, kutató)"],
+      texts: [
+        "Garland: Mindfulness-Oriented Recovery Enhancement for Addiction, Stress, and Pain (2013)",
+        "Garland és mtsai: Mindfulness-Oriented Recovery Enhancement vs Supportive Group Therapy for Co-occurring Opioid Misuse and Chronic Pain in Primary Care (JAMA Internal Medicine, 2022)",
+      ],
+      body: "Eric Garland abból indult ki, hogy a függőség és a krónikus fájdalom gyakran együtt jár azzal, hogy a hétköznapi örömök elveszítik az erejüket, a szer pedig egyre fontosabbá válik. Ezért a tudatos jelenlét mellé olyan gyakorlatokat tett, amelyek a természetes örömforrások felé fordítják vissza a figyelmet.\n\nA program az Egyesült Államokban több állami finanszírozású vizsgálatban szerepelt, főként a fájdalomcsillapító-válság kezelésében.",
+    },
+    method: {
+      anchor: "A légzés és a testérzetek, a fájdalom és a pozitív élmények.",
+      body: "A résztvevők hetente két órát találkoznak. A tudatos jelenlét gyakorlataiban a fájdalmat összetevőire (nyomás, meleg, lüktetés) bontva figyelik, ami csökkentheti az elárasztó jellegét. Az átkeretezésben a nehéz helyzetek más szempontú értelmezését gyakorolják. Az ízlelésben (savoring) egy kellemes élményt, például egy virág látványát vagy egy kedves emléket tartanak hosszabban a figyelmükben.\n\nA program része a sóvárgás figyelmes megfigyelése és rövid, napi többszöri otthoni gyakorlás.",
+      phases: [
+        { name: "Tudatos jelenlét", description: "Légzés- és testérzet-figyelés, a fájdalom összetevőinek megfigyelése." },
+        { name: "Átkeretezés", description: "A nehéz helyzetek új szempontú értelmezése." },
+        { name: "Ízlelés", description: "Kellemes élmények tudatos, elnyújtott megélése." },
+      ],
+      handling:
+        "Ha a fájdalom felerősödik, a figyelem tágabbra nyílik, vagy egy semleges testrészre, a légzésre vált.",
+    },
+    science: {
+      body: "Egy 250 fős, randomizált vizsgálatban (Garland és mtsai, 2022) krónikus fájdalommal élő, fájdalomcsillapítót helytelenül használó felnőtteknél a MORE után a 9 hónapos követés végéig többen hagytak fel a helytelen gyógyszerhasználattal, és jobban csökkent a fájdalom súlyossága és zavaró hatása, mint a támogató csoportterápia után. A vizsgálat szerzője a módszer kidolgozója.",
+      mechanisms: [
+        "A fájdalom összetevőkre bontása csökkenti az érzelmi elárasztást",
+        "Az ízlelés gyakorlása erősíti a természetes jutalmak iránti érzékenységet",
+        "A sóvárgás megfigyelése lazítja a szer és a megkönnyebbülés automatikus kapcsolatát",
+      ],
+      evidence: "mersekelt",
+    },
+    indications: [
+      "Krónikus fájdalom, orvosi kezelés mellett",
+      "Fájdalomcsillapító-függőség vagy helytelen gyógyszerhasználat, szakember vezetésével",
+      "Stressz és örömtelenség, ha a hétköznapi élmények elveszítették az erejüket",
+    ],
+    contraindications: {
+      level: "fokozott",
+      items: [
+        "A gyógyszeres kezelést ne hagyd abba vagy csökkentsd önállóan; ez mindig orvosi döntés.",
+        "Súlyos, kezeletlen depresszió vagy öngyilkossági veszély esetén előbb orvosi ellátás kell.",
+        "Traumánál a testérzetekre irányuló figyelem nyugtalanságot kelthet; ilyenkor rövidebb, nyitott szemű gyakorlat ajánlott.",
+      ],
+      safety: "Képzett vezetővel, az orvosi kezelés részeként; nem önálló kezelés.",
+    },
+    practice: {
+      posture: "Ülés vagy fekvés, a fájdalomhoz igazítva.",
+      duration: "Nyolc hét, heti kétórás alkalom és napi rövid otthoni gyakorlás.",
+      equipment: "Hanganyagok.",
+      prerequisites: "Orvosi kezelés és szakember javaslata.",
+    },
+    related: ["mbrp", "mbsr", "body-scan"],
+  },
+  {
+    slug: "egyutterzo-en",
+    number: 124,
+    name: "Az együttérző én gyakorlata (CFT)",
+    original: { text: "Compassionate Self · Compassion-Focused Therapy", language: "angol" },
+    international: "Compassionate Self Practice (Compassion-Focused Therapy, Paul Gilbert)",
+    tradition: "szekularis",
+    lineage: "Paul Gilbert, együttérzés-fókuszú terápia (Derbyi Egyetem, Anglia, a 2000-es évektől)",
+    categories: ["sziv", "vizualizacios"],
+    difficulty: 2,
+    requiresInitiation: false,
+    goals: ["egyutterzes", "erzelmi"],
+    states: ["onkritikus", "tulporgott"],
+    summary:
+      "Az együttérzés-fókuszú terápia központi gyakorlata: a gyakorló lassú, nyugtató légzés után elképzeli és testben is felveszi egy bölcs, erős és együttérző önmaga tartását, és ebből a nézőpontból fordul a saját nehézségei felé. Erős önkritikával és szégyennel küzdőknek fejlesztették ki.",
+    history: {
+      period: "2000-es évektől, Anglia",
+      figures: ["Paul Gilbert (klinikai pszichológus)", "Deborah Lee", "Chris Irons"],
+      texts: [
+        "Paul Gilbert: The Compassionate Mind (2009)",
+        "Leaviss és Uttley: Psychotherapeutic benefits of compassion-focused therapy: an early systematic review (Psychological Medicine, 2015)",
+      ],
+      body: "Paul Gilbert azt figyelte meg, hogy erős önkritikával élő pácienseinél a kognitív terápia sokszor értelmileg meggyőz, de érzelmileg nem nyugtat meg. Az evolúciós pszichológiából kiindulva három érzelemszabályozó rendszert írt le (fenyegetés, késztetés, megnyugvás), és olyan gyakorlatokat dolgozott ki, amelyek a megnyugvás rendszerét erősítik.\n\nAz együttérzés-fókuszú terápia ma több ország közegészségügyi ellátásában is megjelenik.",
+    },
+    method: {
+      anchor: "A nyugtató légzés ritmusa és a bölcs, erős, együttérző én belső képe és testtartása.",
+      body: "A gyakorlat lassú, kissé megnyújtott kilégzésű légzéssel kezdődik, amelyet Gilbert nyugtató ritmusú légzésnek nevez, és enyhe mosollyal, nyitott testtartással folytatódik. A gyakorló ezután elképzeli, milyen lenne, ha bölcs, nyugodt erővel és szándékkal teli, együttérző ember lenne, és felveszi ennek a hangját, tartását. Ebből a nézőpontból fordul egy nehéz érzés vagy önkritikus gondolat felé, és megfogalmazza, mit mondana magának.\n\nNem kell, hogy a gyakorló „érezze” az együttérzést; a gyakorlat színészi felkészüléshez hasonlóan, szerepből indul.",
+      handling:
+        "Ha az együttérzés gondolata ellenállást vagy szomorúságot kelt, ez gyakori jelenség; a gyakorló rövidíthet, vagy egy semleges képpel folytathat.",
+    },
+    science: {
+      body: "Egy szisztematikus áttekintés (Leaviss és Uttley, 2015) szerint az együttérzés-fókuszú terápia ígéretes, különösen erős önkritika esetén, de kevés a nagy vizsgálat. Az együttérzés-alapú programok metaanalízise (Kirby és mtsai, 2017) közepes javulást talált az együttérzésben, a depresszióban és a szorongásban, főként kis mintákon.",
+      mechanisms: [
+        "A lassú, megnyújtott kilégzésű légzés a paraszimpatikus aktivitást erősíti",
+        "A belső kép és testtartás a fenyegetettségérzés helyett a megnyugvás rendszerét aktiválja",
+        "Az önkritika helyett támogató belső párbeszéd begyakorlása",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Erős önkritika, szégyen, kudarcérzés",
+      "Szorongás és lehangoltság, terápia mellett",
+      "Az önmagunkkal való bánásmód javítása",
+    ],
+    contraindications: {
+      level: "fokozott",
+      items: [
+        "Súlyos depresszióban vagy öngyilkossági veszélyben előbb orvosi ellátás kell.",
+        "Traumánál az együttérzés felé fordulás erős érzelmeket hozhat felszínre; terapeutával ajánlott.",
+        "Ha a gyakorlat tartósan felkavar, szakemberrel érdemes folytatni.",
+      ],
+      safety: "Rövid gyakorlásokkal kezdj; ha túl sok, nyisd ki a szemed, és figyelj a környezetedre.",
+    },
+    practice: {
+      posture: "Egyenes, de laza ülés, nyitott mellkassal.",
+      duration: "5-15 perc.",
+      equipment: "Nem szükséges.",
+      prerequisites: "Nincs; erős érzelmi nehézségnél terapeuta.",
+    },
+    related: ["msc", "metta", "karuna"],
+  },
+  {
+    slug: "halameditacio",
+    number: 125,
+    name: "Hálameditáció",
+    original: { text: "Gratitude meditation", language: "angol" },
+    international: "Gratitude Meditation",
+    tradition: "szekularis",
+    lineage: "Pozitív pszichológia (Robert Emmons, Michael McCullough, 2000-es évek) és vallási hálaadó hagyományok",
+    categories: ["sziv", "kontemplativ"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["erzelmi", "stressz", "alvas"],
+    states: ["ragodo", "kimerult", "onkritikus"],
+    summary:
+      "Rövid, csendes gyakorlat, amelyben a gyakorló felidéz néhány konkrét dolgot vagy embert, amiért hálás, és néhány percig elidőzik az ezzel járó érzéseknél. A pozitív pszichológia hálanaplójának meditatív változata, amely sok vallási hagyomány hálaadó imájával rokon.",
+    history: {
+      period: "2000-es évektől, a pozitív pszichológia keretében",
+      figures: ["Robert A. Emmons (pszichológus)", "Michael E. McCullough (pszichológus)"],
+      texts: [
+        "Emmons és McCullough: Counting blessings versus burdens (Journal of Personality and Social Psychology, 2003)",
+        "Davis és mtsai: Thankful for the little things: A meta-analysis of gratitude interventions (Journal of Counseling Psychology, 2016)",
+      ],
+      body: "A hála a vallási hagyományokban régóta az ima része, a pszichológia azonban csak az ezredforduló körül kezdte vizsgálni. Emmons és McCullough kísérletében a hetente hálanaplót írók jobban érezték magukat, mint a gondjaikat vagy semleges eseményeket feljegyzők.\n\nA hálanapló mellett több csendes, meditatív változat is kialakult, amelyeket mindfulness-programok és lelkigyakorlatok is használnak.",
+    },
+    method: {
+      anchor: "Egy-egy konkrét felidézett jó dolog és az általa keltett érzés a testben.",
+      body: "A gyakorló kényelmesen leül vagy lefekszik, néhány nyugodt légzéssel megérkezik. Ezután felidéz három konkrét dolgot a napjából vagy az életéből, amiért hálás: egy embert, egy apró eseményt, egy képességet. Mindegyiknél elidőzik, felidézi a részleteket, és megfigyeli, hol és hogyan érzi a testében.\n\nA gyakorlat végén néhány légzés csend következik. Esti változata elalvás előtt is végezhető.",
+      handling:
+        "Ha nem jut eszébe semmi, a legegyszerűbb dolgokkal kezd (meleg víz, egy étel íze); ha szomorúság jelenik meg, azt is megengedi.",
+    },
+    science: {
+      body: "A hála-gyakorlatok metaanalízise (Davis és mtsai, 2016) szerint a jóllétet kis mértékben javítják a semleges tevékenységhez képest, de más, aktív pszichológiai gyakorlatoknál nem jobbak, és a szorongásra nem volt kimutatható hatásuk. A legtöbb vizsgálat hálanaplóval, nem csendes meditációval dolgozott (Emmons és McCullough, 2003).",
+      mechanisms: [
+        "A figyelem a hiányok helyett a meglévő jó dolgokra irányul",
+        "A pozitív érzelmek tudatos megélése tágítja a figyelmet",
+        "Este végezve a rágódó gondolatok helyett nyugodtabb lezárást ad",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Lehangoltság, rágódás, a nap esti lezárása",
+      "A pozitív élmények iránti figyelem erősítése",
+      "Egyszerű, rövid, kezdő gyakorlat",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Gyászban vagy súlyos veszteség után a hála „kötelezővé” tétele elszigetelő lehet; ilyenkor a jelen érzései az elsők.",
+        "Súlyos depresszióban nem helyettesíti az orvosi kezelést.",
+        "Ha a gyakorlat bűntudatot kelt („hálásnak kellene lennem”), hagyd el, vagy válts semleges figyelmi gyakorlatra.",
+      ],
+      safety: "A hála nem elvárás; ha egy nap semmi nem jut eszedbe, az is rendben van.",
+    },
+    practice: {
+      posture: "Ülés vagy fekvés.",
+      duration: "3-10 perc, akár este, lefekvés előtt.",
+      equipment: "Nem szükséges (napló is használható).",
+      prerequisites: "Nincs.",
+    },
+    related: ["metta", "mudita", "body-scan"],
+  },
+  {
+    slug: "biztonsagos-hely",
+    number: 126,
+    name: "Biztonságos hely (vezetett képzeleti gyakorlat)",
+    original: { text: "Safe place imagery", language: "angol" },
+    international: "Safe Place Imagery · Calm Place Exercise",
+    tradition: "szekularis",
+    lineage: "Traumaterápiás stabilizáció (EMDR és imaginatív traumaterápia, 1990-es évektől; Francine Shapiro, Luise Reddemann)",
+    categories: ["vizualizacios", "szomatikus"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["stressz", "erzelmi", "alvas"],
+    states: ["tulporgott", "kimerult"],
+    summary:
+      "Rövid képzeleti gyakorlat, amelyben a gyakorló elképzel egy valós vagy kitalált helyet, ahol biztonságban és nyugalomban érzi magát, és minden érzékszervével felidézi. A traumaterápiában stabilizáló eszközként használják, hogy a kliens szükség esetén gyorsan visszatalálhasson a nyugalomhoz.",
+    history: {
+      period: "1990-es évektől, Egyesült Államok és Németország",
+      figures: ["Francine Shapiro (EMDR)", "Luise Reddemann (imaginatív traumaterápia)"],
+      texts: [
+        "Francine Shapiro: Eye Movement Desensitization and Reprocessing (1995)",
+        "Luise Reddemann: Imagination als heilsame Kraft (2001)",
+      ],
+      body: "A képzeleti gyakorlatok régóta részei a relaxációs módszereknek. Az EMDR protokolljában a „biztonságos hely” gyakorlata a feldolgozás előtti stabilizációs szakasz része lett, a német imaginatív traumaterápiában pedig Luise Reddemann gyűjtötte össze és rendszerezte a hasonló technikákat.\n\nMa a trauma-tudatos ellátás és a stresszkezelés egyik alapgyakorlata.",
+    },
+    method: {
+      anchor: "A biztonságos hely belső képe és az érzékszervi részletek: színek, hangok, illatok, hőmérséklet.",
+      body: "A gyakorló kényelmesen leül, és néhány nyugodt légzés után elképzel egy helyet, ahol biztonságban érzi magát: egy tájat, egy szobát vagy egy kitalált teret. Sorra felidézi, mit lát, mit hall, milyen illatokat érez, milyen a talaj a talpa alatt, milyen a levegő hőmérséklete. Megfigyeli, hogyan reagál a teste, és hol érzi a nyugalmat.\n\nA gyakorlat végén egy szót, mozdulatot vagy kézmozdulatot köthet a helyhez, amely később segít gyorsan felidézni. Végül visszatér a szobába, megmozgatja a kezét, lábát.",
+      handling:
+        "Ha a képbe nyugtalanító elem kerül, a gyakorló megváltoztathatja, kerítést húzhat, vagy másik helyet választhat; a hely az övé.",
+    },
+    science: {
+      body: "A biztonságos hely gyakorlatát önmagában kevés vizsgálat értékelte; a traumaterápiás protokollok részeként vizsgálták. A vezetett képzeleti relaxáció általános elvei szerint csökkentheti a stressz testi jeleit.",
+      mechanisms: [
+        "Az érzékszervi képzelet a valós élményhez hasonló testi nyugalmi választ kelthet",
+        "A biztonságérzet erősítése segít a tolerancia-ablakon belül maradni",
+        "A begyakorolt kép és kulcsszó gyors önszabályozó eszközt ad",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Stressz, nyugtalanság, gyors megnyugvás igénye",
+      "Traumaterápia stabilizáló szakasza, terapeutával",
+      "Elalvás előtti ellazulás",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Akinek nincs biztonságos helyre vonatkozó emléke, annak a gyakorlat fájdalmas lehet; ilyenkor kitalált hely vagy terapeuta segít.",
+        "Disszociációra hajlamosaknál nyitott szemmel, rövid ideig, terapeutával ajánlott.",
+        "Súlyos, kezeletlen trauma esetén a gyakorlat a terápia része legyen, nem önálló kezelés.",
+      ],
+      safety: "Ha bármi nyugtalanító jelenik meg, nyisd ki a szemed, figyeld meg a körülötted lévő tárgyakat, és érezd a talpad a talajon.",
+    },
+    practice: {
+      posture: "Kényelmes ülés vagy fekvés.",
+      duration: "5-15 perc.",
+      equipment: "Nem szükséges (vezetett hanganyag segíthet).",
+      prerequisites: "Nincs; trauma esetén terapeuta.",
+    },
+    related: ["joga-nidra", "autogen-trening", "body-scan"],
+  },
 ];

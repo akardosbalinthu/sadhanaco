@@ -416,4 +416,198 @@ export const kereszteny: Meditation[] = [
     },
     related: ["lectio-divina", "kereszteny-meditacio-john-main", "jezus-ima"],
   },
+  {
+    slug: "rozsafuzer",
+    number: 119,
+    name: "Rózsafüzér-ima (szemlélődő recitáció)",
+    original: { text: "Rosarium Virginis Mariae", language: "latin" },
+    international: "The Rosary · Contemplative Recitation",
+    tradition: "kereszteny",
+    lineage: "Római katolikus egyház (domonkos hagyomány; mai formájában a 15-16. századtól)",
+    categories: ["mantra", "kontemplativ"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["stressz", "fokusz", "egzisztencialis"],
+    states: ["tulporgott", "ragodo", "szetszort"],
+    summary:
+      "A katolikus hagyomány ismétlő imája: a gyakorló egy szemekből álló füzéren számolja az Üdvözlégy és a Miatyánk ismétléseit, miközben Jézus és Mária életének egy-egy eseményét (titkát) szemléli. A ritmikus recitáció a légzést is lelassítja. Közösségben és egyedül is imádkozzák.",
+    history: {
+      period: "12-13. századtól; mai formájában a 15-16. századtól",
+      figures: ["Alanus de Rupe (domonkos szerzetes, 15. század)", "V. Piusz pápa (1569)", "II. János Pál pápa (2002)"],
+      texts: [
+        "V. Piusz: Consueverunt Romani Pontifices (1569)",
+        "II. János Pál: Rosarium Virginis Mariae apostoli levél (2002)",
+        "Bernardi és mtsai: Effect of rosary prayer and yoga mantras on autonomic cardiovascular rhythms (BMJ, 2001)",
+      ],
+      body: "A középkorban az írástudatlan hívek a szerzetesek 150 zsoltárát 150 Üdvözléggyel helyettesítették, és ezeket csomókon vagy szemeken számolták. A domonkos rend a 15. században terjesztette el a mai formát, amelyet V. Piusz pápa 1569-ben rögzített.\n\n2002-ben II. János Pál a három hagyományos titoksor (örvendetes, fájdalmas, dicsőséges) mellé a világosság titkait is hozzáadta, és apostoli levelében a rózsafüzért kifejezetten szemlélődő imaként írta le.",
+    },
+    method: {
+      anchor: "Az ima szavai és az ujjak alatt haladó szemek, a háttérben egy-egy titok szemlélése.",
+      body: "A gyakorló a keresztnél és a nagy szemeknél a Hiszekegyet, a Miatyánkot és a Dicsőséget mondja, a kis szemeknél tízszer az Üdvözlégyet (ez egy tized). Minden tized előtt megnevezi a titkot, például Jézus születését, és a recitáció alatt csendben ezt az eseményt szemléli.\n\nA teljes rózsafüzér öt tizedből áll. A szavak ritmusa, a szemek tapintása és a belső kép együtt tartja a figyelmet.",
+      phases: [
+        { name: "Bevezetés", description: "Kereszt, Hiszekegy, egy Miatyánk, három Üdvözlégy, Dicsőség." },
+        { name: "Öt tized", description: "Minden tized: a titok megnevezése, Miatyánk, tíz Üdvözlégy, Dicsőség." },
+        { name: "Lezárás", description: "Záró ima és rövid csend." },
+      ],
+      handling:
+        "Ha a figyelem elkalandozik, a gyakorló nem kezdi újra, hanem a következő szemnél visszatér a szavakhoz és a titokhoz.",
+    },
+    science: {
+      body: "Bernardi és munkatársai (2001, BMJ) azt találták, hogy a latin nyelvű Üdvözlégy recitálásakor a légzés percenként kb. hat ciklusra lassul, és ez erősíti a szívritmus- és vérnyomás-ingadozás összehangolódását (baroreflex), hasonlóan a jógamantrákhoz. A vizsgálat kicsi és laboratóriumi; a hosszabb távú hatást nem mérte.",
+      mechanisms: [
+        "A recitáció ritmusa kb. 6/perces légzést ad, amely a baroreflex érzékenységét növeli",
+        "Az ismétlés és a tapintás lehorgonyozza a figyelmet",
+        "A szemlélt események értelmi és érzelmi keretet adnak",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Hívő keresztényeknek csendes, ismétlő ima",
+      "Nyugtalanság, rágódás oldása ritmikus recitációval",
+      "Közösségi ima családban, gyülekezetben",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Vallási gyakorlat: hívőknek szól, a hagyomány keretében.",
+        "Kényszeres tünetek esetén a pontos számolás szorongást erősíthet; ilyenkor lelkivezetővel vagy szakemberrel érdemes beszélni.",
+        "Súlyos depresszióban az ima nem helyettesíti az orvosi kezelést.",
+      ],
+      safety: "Nincs jó vagy rossz tempó; ha fáradt vagy, egy tized is elég.",
+    },
+    practice: {
+      posture: "Ülve, térdelve vagy séta közben.",
+      duration: "Egy tized kb. 3-5 perc, a teljes rózsafüzér 15-20 perc.",
+      equipment: "Rózsafüzér (de az ujjakon is számolható).",
+      prerequisites: "A hagyományos imák ismerete.",
+    },
+    related: ["jezus-ima", "lectio-divina", "japa"],
+  },
+  {
+    slug: "kveker-csend",
+    number: 120,
+    name: "Kvéker csendes istentisztelet (várakozó csend)",
+    original: { text: "Meeting for Worship · expectant waiting", language: "angol" },
+    international: "Quaker Silent Worship",
+    tradition: "kereszteny",
+    lineage: "Barátok Vallásos Társasága (kvékerek; George Fox, 17. század, Anglia)",
+    categories: ["nyitott", "kontemplativ"],
+    difficulty: 2,
+    requiresInitiation: false,
+    goals: ["egzisztencialis", "onkutatas", "stressz"],
+    states: ["tulporgott", "keresgelo"],
+    summary:
+      "A kvékerek istentisztelete előírt szöveg, pap és ének nélküli közös csend, amelyben a résztvevők a „belső világosságra” figyelnek. Ha valaki úgy érzi, megszólítást kapott, röviden szól, majd a csend folytatódik. A csend nem üresség, hanem figyelmes várakozás.",
+    history: {
+      period: "1650-es évektől, Anglia; ma világszerte",
+      figures: ["George Fox (1624-1691)", "Margaret Fell (1614-1702)", "Robert Barclay (1648-1690)"],
+      texts: [
+        "Robert Barclay: Apology for the True Christian Divinity (1676)",
+        "Quaker Faith & Practice (a brit kvékerek gyűjteménye, folyamatosan frissítve)",
+      ],
+      body: "George Fox a 17. századi angol polgárháború idején azt tanította, hogy minden emberben ott van Isten világossága, ezért nincs szükség papra és előírt szertartásra. Követői csendben gyűltek össze, és megvárták, amíg valakit a lélek szólásra indít.\n\nA hagyomány ma is él, és a kvékerek csendes összejövetelei a kontemplatív ima egyik legrégebbi közösségi formáját őrzik.",
+    },
+    method: {
+      anchor: "A közös csend és a belső figyelem a „belső világosság” felé.",
+      body: "A résztvevők körben vagy egymással szemben ülnek, és csendben maradnak. Mindenki a maga módján csendesíti el a gondolatait, és figyelmesen várakozik. Ha valaki úgy érzi, hogy mondanivalója a közösségnek szól, feláll, röviden beszél, majd újra csend következik; a felszólalásokra nem válaszolnak, nem vitatkoznak.\n\nAz összejövetel kézfogással zárul.",
+      handling:
+        "Ha a gondolatok elárasztanak, a résztvevő nem harcol velük; a csend közös, és nem kell teljesítenie benne semmit.",
+    },
+    science: {
+      body: "Magáról a kvéker istentiszteletről nincs kontrollált vizsgálat. A közös csendben végzett, nyitott figyelmű gyakorlás a csendes, kontemplatív imák és a nyitott figyelmű meditációk elveit követi.",
+      mechanisms: [
+        "A közös csend csökkenti a külső ingereket, és teret ad a belső figyelemnek",
+        "A közösségi keret és a rituális rend társas biztonságot ad",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Közösségi, kötetlen kontemplatív gyakorlás",
+      "Belső tisztázás, döntés előtti csend",
+      "Feszültség oldása a hétköznapi zajból kilépve",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Vallási közösség gyakorlata, nyitott a vendégek előtt, de a hagyomány keretében.",
+        "Traumánál a hosszú, strukturálatlan csend nyugtalanságot kelthet; nyitott szemmel, a térre figyelve könnyebb.",
+        "Súlyos szorongásban a csendes közösségi helyzet eleinte megterhelő lehet.",
+      ],
+      safety: "A csend közös, de bárki bármikor kinyithatja a szemét, vagy kiléphet.",
+    },
+    practice: {
+      posture: "Kényelmes ülés körben.",
+      duration: "Hagyományosan kb. 60 perc, hetente.",
+      equipment: "Nem szükséges.",
+      prerequisites: "Nincs; vendégként is részt lehet venni.",
+    },
+    related: ["kozpontosito-ima", "taize-enek", "valasztas-nelkuli-tudatossag"],
+  },
+  {
+    slug: "visio-divina",
+    number: 121,
+    name: "Visio divina (szemlélődés képpel)",
+    original: { text: "Visio divina", language: "latin" },
+    international: "Visio Divina · Sacred Seeing",
+    tradition: "kereszteny",
+    lineage: "Keresztény képszemlélődés (az ortodox ikonhagyomány és a lectio divina mai, képi változata)",
+    categories: ["kontemplativ", "vizualizacios"],
+    difficulty: 1,
+    requiresInitiation: false,
+    goals: ["fokusz", "egzisztencialis", "erzelmi"],
+    states: ["szetszort", "ragodo", "keresgelo"],
+    summary:
+      "A lectio divina mintájára épülő szemlélődés, amelyben szöveg helyett egy kép, ikon vagy szent ábrázolás áll a középpontban. A gyakorló lassan, többször ránéz, megfigyeli, mi ragadja meg, és ebből ima, majd csend lesz. Nyitott szemmel végezhető, ezért sokaknak könnyebb, mint a csukott szemű meditáció.",
+    history: {
+      period: "az ikontisztelet ókori-középkori gyökereitől; mai formájában a 20. század végétől",
+      figures: ["Damaszkuszi Szent János (ikonteológia, 8. század)", "Henri Nouwen (Behold the Beauty of the Lord, 1987)"],
+      texts: [
+        "Damaszkuszi Szent János: Három beszéd a szent képek védelmében (8. század)",
+        "Henri Nouwen: Behold the Beauty of the Lord: Praying with Icons (1987)",
+      ],
+      body: "A keleti egyház az ikonokat „ablaknak” tekinti, amelyen át a hívő szemlélődve imádkozik; Damaszkuszi Szent János a képrombolás idején ezt a felfogást védte meg. Nyugaton a 20. század végén a lectio divina négy lépését alkalmazták képekre, és a módszer visio divina néven terjedt el lelkigyakorlatokon.\n\nHenri Nouwen ikonokról írt elmélkedései sokakat vezettek ehhez a gyakorlathoz.",
+    },
+    method: {
+      anchor: "Egy kép, ikon vagy szent ábrázolás, nyitott szemmel szemlélve.",
+      body: "A gyakorló csendben leül a kép elé, és először csak hagyja, hogy a szeme bejárja. Másodszorra megfigyeli, melyik részlet ragadja meg, és annál időzik. Harmadszorra megkérdezi magától, mit kelt benne ez a részlet, és ezt imában kimondja. Végül a kép előtt csendben marad, szavak nélkül.\n\nA lépéseket nem kell mereven követni; a hangsúly a lassú, figyelmes nézésen van.",
+      phases: [
+        { name: "Nézés", description: "A kép lassú, teljes bejárása szemmel." },
+        { name: "Időzés", description: "A megragadó részletnél maradás." },
+        { name: "Ima", description: "A felkeltett gondolat vagy érzés kimondása." },
+        { name: "Csend", description: "Szavak nélküli jelenlét a kép előtt." },
+      ],
+      handling:
+        "Ha a gondolatok elkalandoznak, a tekintet visszatér a képhez, akár ugyanahhoz a részlethez.",
+    },
+    science: {
+      body: "A visio divináról nincs önálló vizsgálat. A nyitott szemű, egy tárgyra irányuló szemlélődés az összpontosító meditációk elvét követi; a látvány tartós követése a figyelmet a jelenhez köti.",
+      mechanisms: [
+        "A látvány külső horgonyt ad, amely csökkenti a belső rágódást",
+        "A lassú nézés és a csend mérsékli a stresszaktivációt",
+        "A kép érzelmi tartalma személyes elmélkedést indít",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Kontemplatív ima hívőknek, egyedül vagy csoportban",
+      "Akinek a csukott szemű meditáció nehéz, nyitott szemű lehetőség",
+      "Elmélkedés, belső tisztázás egy kép segítségével",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Vallási gyakorlat: hívőknek szól, a hagyomány keretében.",
+        "Ha egy kép nyugtalanító emlékeket idéz fel, válassz másikat, vagy hagyd abba.",
+        "Súlyos depresszióban nem helyettesíti az orvosi kezelést.",
+      ],
+      safety: "Válassz olyan képet, amely biztonságot és nyugalmat ad.",
+    },
+    practice: {
+      posture: "Kényelmes ülés a kép előtt.",
+      duration: "10-20 perc.",
+      equipment: "Kép, ikon vagy reprodukció.",
+      prerequisites: "Nincs.",
+    },
+    related: ["lectio-divina", "ignaci-szemlelodes", "trataka"],
+  },
 ];

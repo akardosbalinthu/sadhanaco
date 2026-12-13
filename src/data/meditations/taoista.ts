@@ -477,4 +477,62 @@ export const taoista: Meditation[] = [
     },
     related: ["zhan-zhuang", "tajcsi", "hat-gyogyito-hang"],
   },
+  {
+    slug: "souji",
+    number: 129,
+    name: "Az Egy megőrzése (sou-ji)",
+    original: { text: "守一 · shǒu yī", language: "kínai" },
+    international: "Shouyi · Guarding the One",
+    tradition: "taoista",
+    lineage: "Korai taoizmus (Zhuangzi-hagyomány, Baopuzi); később a Sangcsing-iskola és a csan buddhizmus",
+    categories: ["fokuszalt", "nondualis"],
+    difficulty: 3,
+    requiresInitiation: false,
+    goals: ["fokusz", "onkutatas", "stressz"],
+    states: ["szetszort", "keresgelo"],
+    summary:
+      "Az egyik legrégebbi taoista meditációs elv: a figyelem egyetlen pontban, „az Egyben” való összegyűjtése és megtartása. A korai szövegekben a lélegzet, a belső szellem vagy egy testi középpont jelenti az Egyet, a későbbiekben a megkülönböztetés nélküli, egységes tudat. A taoista csendmeditáció és a belső alkímia alapozó gyakorlata.",
+    history: {
+      period: "Kr. e. 4-3. századtól; rendszerezve a Kr. u. 3-4. századtól",
+      figures: ["Zhuangzi (Csuang-ce)", "Ge Hong (283-343)", "Daoxin (csan pátriárka, 580-651)"],
+      texts: ["Tao Te King (10. fejezet: „ölelni az Egyet”)", "Zhuangzi", "Baopuzi (Ge Hong, 4. század)"],
+      body: "A Tao Te King tizedik fejezete azt kérdezi, meg tudja-e tartani az ember az Egyet anélkül, hogy elszakadna tőle. Ge Hong a 4. században a „Baopuzi” című művében az Egy megőrzését a hosszú élet és a belső összeszedettség legfontosabb gyakorlataként írja le, több változatban.\n\nAz elv a csan buddhizmusba is átkerült: a negyedik pátriárka, Daoxin tanításában az „Egy megőrzése mozdulatlanul” a meditáció egyik formája lett.",
+    },
+    method: {
+      anchor: "Egy választott középpont (az alsó has, a szív tája vagy a lélegzet) mint „az Egy”, majd a megkülönböztetés nélküli összeszedettség.",
+      body: "A gyakorló nyugodtan ül, a légzése finomodik, és figyelmét egyetlen pontban gyűjti össze, a hagyomány szerint leggyakrabban az alsó hasban (dantien). Ha a figyelem szétszóródik, csendben visszagyűjti. Az elmélyült szakaszban a pont és a figyelő közötti különbség elhalványul, és csak az összeszedett, egységes jelenlét marad.\n\nA különböző iskolák az Egyet eltérően értelmezik (testi középpont, belső istenség, a Tao); a gyakorlat közös magja a figyelem összegyűjtése és megőrzése.",
+      handling:
+        "A szétszóródást nem kell erővel megakadályozni; a hagyomány a gyengéd visszagyűjtést hangsúlyozza, mint amikor szétszórt magokat szedünk össze.",
+    },
+    science: {
+      body: "Az Egy megőrzéséről nincs önálló vizsgálat. A gyakorlat az egy pontra összpontosító meditációk családjába tartozik, amelyek a figyelmi kontrollt és a nyugalmat erősítik.",
+      mechanisms: [
+        "Az egy pontra irányuló figyelem gyakorolja a figyelmi kontrollt",
+        "Az alsó hasra irányuló figyelem gyakran magától lassítja és mélyíti a légzést",
+        "A gondolatok tartós elengedése csökkenti a rágódást",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Szétszórtság, figyelmi nyugtalanság",
+      "A taoista csendmeditáció és a belső alkímia alapozása",
+      "Elmélyült koncentráció iránti igény",
+    ],
+    contraindications: {
+      level: "alap",
+      items: [
+        "Disszociációra való hajlamnál a megkülönböztetés nélküli állapot felé haladás nyugtalanító lehet; ilyenkor maradj az egyszerű, testi ponton.",
+        "Traumánál a test egy pontjára irányuló tartós figyelem felkavaró lehet; nyitott szemmel, rövidebben gyakorolj.",
+        "Ha a hasra irányuló figyelem feszültséget vagy erőltetett légzést okoz, lazíts, vagy válassz más pontot.",
+      ],
+      safety: "Ne erőltesd az elmélyülést; az összeszedettség magától mélyül.",
+    },
+    practice: {
+      posture: "Egyenes ülés párnán vagy széken.",
+      duration: "15-30 perc.",
+      equipment: "Párna vagy szék.",
+      prerequisites: "Némi ülő meditációs gyakorlat.",
+    },
+    related: ["zuowang", "neidan", "belso-mosoly"],
+  },
 ];
