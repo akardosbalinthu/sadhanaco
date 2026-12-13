@@ -18,6 +18,7 @@ import { RESEARCH } from "@/data/research";
 import { LIFESTYLE_TOPICS } from "@/data/lifestyle";
 import { MYTHS } from "@/data/myths";
 import { CLASSIC_TEXTS } from "@/data/texts";
+import { TIMELINE } from "@/data/timeline";
 import { MUDRAS } from "@/data/mudras";
 import { SEATING_MODES, SEATING_PROPS } from "@/data/seating";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
@@ -242,6 +243,14 @@ export default async function KnowledgePage() {
               <span className="block font-serif text-xl text-forest">Klasszikus szövegek</span>
               <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
                 {CLASSIC_TEXTS.length} alapszöveg kalauza a Jóga-szútráktól a Tao Te Kingig: keletkezés, fejezetek, a rájuk épülő gyakorlatok.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/tudastar/idovonal" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Idővonal</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                A meditáció és a légzésgyakorlatok története {TIMELINE.length} eseményben, hagyományonként szűrhetően.
               </span>
             </Link>
           </li>

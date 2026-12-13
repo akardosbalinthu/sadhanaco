@@ -31,6 +31,7 @@ const PAGES: {
   { path: "/tudastar/modszertan", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/tudastar/ules", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tudastar/napi-osszeallitas", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/tudastar/idovonal", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/fogalomtar", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/kutatastar", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/eletmodorvoslas", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-13" },

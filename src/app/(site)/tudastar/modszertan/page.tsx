@@ -177,6 +177,17 @@ export default function MethodologyPage() {
           </p>
         </section>
 
+        <section aria-labelledby="idovonal-elv">
+          <h2 id="idovonal-elv" className={h2}>
+            Idővonal
+          </h2>
+          <p className={p}>
+            Az idővonal eseményei a meglévő adatlapokból, a Klasszikus szövegekből és a Kutatástárból származnak, és mindegyik
+            oda mutat. Egy ellenőrző szkript minden eseménynél összeveti az évszámot és a megnevezett személyeket a hivatkozott
+            lappal, így az idővonal nem állíthat mást, mint az adatlap. A régi korokban évszázadot vagy korszakot adok meg.
+          </p>
+        </section>
+
         <section aria-labelledby="napi-elv">
           <h2 id="napi-elv" className={h2}>
             Napi összeállítás
