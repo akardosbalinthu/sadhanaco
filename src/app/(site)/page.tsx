@@ -65,7 +65,7 @@ const FREE_TOOLS = [
     tag: `Tudástár · ${ENTRY_COUNT} adatlap`,
     title: "Gyűjtemények, eszközök, háttértudás",
     // A számok az adatból jönnek (2026. december 13., Bálint kérése: minden darabszám látszódjon).
-    text: `${ASANAS.length} ászana rajzzal, ${BREATHWORKS.length} légzéstechnika ütemezővel, ${MEDITATIONS.length} meditáció és ${MANTRAS.length} mantra. Mellettük ${RESEARCH.length} kutatás a Kutatástárban, ${GLOSSARY.length} fogalom, ${MYTHS.length} tévhit, ${CLASSIC_TEXTS.length} klasszikus szöveg, a gyakorlás története ${TIMELINE.length} állomásban, az életmódorvoslás hat pillére ${LIFESTYLE_TOPICS.length} témával és ${RECIPES.length} recepttel, napi összeállítás és útmutató az üléshez.`,
+    text: `${ASANAS.length} ászana rajzzal, ${BREATHWORKS.length} légzéstechnika ütemezővel, ${MEDITATIONS.length} meditáció és ${MANTRAS.length} mantra. Mellettük ${RESEARCH.length} kutatás a Kutatástárban, ${GLOSSARY.length} fogalom a Fogalomtárban, ${MYTHS.length} tévhit, ${CLASSIC_TEXTS.length} klasszikus szöveg, a hagyományok története ${TIMELINE.length} állomásban, az életmódorvoslás hat pillére ${LIFESTYLE_TOPICS.length} témával és ${RECIPES.length} recepttel, napi összeállítás, személyre szabott ászana-gyakorlástervező és útmutató a meditációs üléshez.`,
     cta: "Megnyitom a Tudástárat",
   },
   {
