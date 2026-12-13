@@ -1755,4 +1755,78 @@ export const hatha: Breathwork[] = [
     },
     related: ["maha-bandha", "agniszara-krija", "kevala-kumbhaka"],
   },
+  {
+    slug: "szudarsan-krija",
+    number: 94,
+    name: "Szudarsan krija",
+    original: { text: "सुदर्शन क्रिया · sudarśana kriyā", language: "szanszkrit" },
+    international: "Sudarshan Kriya Yoga (SKY)",
+    synonyms: ["Sudarshan Kriya", "SKY", "Sudarshan Kriya Yoga", "Art of Living légzés", "Szudarsan krija jóga"],
+    school: "hatha",
+    lineage: "Az Életművészet Alapítvány (Art of Living; Srí Srí Ravi Sankar, 1982)",
+    effects: ["hiperventillacios", "egyensuly"],
+    difficulty: 4,
+    goals: ["stressz", "szorongas"],
+    states: [],
+    rhythm: {
+      ratio: "változó",
+      route: "orr",
+      rate: "lassú, közepes és gyors ciklusok váltakozása",
+      pattern: "Több részből álló, vezetett program: lassú, torokszűkítéses légzés, erőteljes fújtatólégzés, majd hosszabb, ciklikusan váltakozó lassú, közepes és gyors légzés, végül csendes pihenés. A pontos protokollt a szervezet csak saját tanfolyamán adja át.",
+      pacer: false,
+    },
+    summary:
+      "Az Életművészet Alapítvány tanfolyamain tanított, több szakaszból álló légzésprogram, amely lassú, torokszűkítéses és gyors, ciklikus légzést kapcsol össze. Az egyik legtöbbet vizsgált jógikus légzésprogram, főként szorongás és depresszió kiegészítő kezelésében. Kizárólag képzett oktatóval, a szervezet tanfolyamán végezhető.",
+    history: {
+      period: "1982-től, India; ma világszerte",
+      figures: ["Srí Srí Ravi Sankar (spirituális tanító)"],
+      texts: [
+        "Brown és Gerbarg: Sudarshan Kriya Yogic breathing in the treatment of stress, anxiety, and depression (Journal of Alternative and Complementary Medicine, 2005)",
+        "Zope és Zope: Sudarshan kriya yoga: Breathing for health (International Journal of Yoga, 2013)",
+      ],
+      body: "Srí Srí Ravi Sankar 1982-ben, egy tíznapos csendes elvonulás után kezdte tanítani a gyakorlatot, és az általa alapított Életművészet Alapítvány tanfolyamain terjedt el. A program a klasszikus pránájáma elemeit (torokszűkítéses légzés, fújtatólégzés) egy saját, ciklikus ritmussal egészíti ki.\n\nA kilencvenes évektől indiai, majd amerikai kutatócsoportok vizsgálták, különösen depresszió, poszttraumás stressz és szorongás esetén.",
+    },
+    method: {
+      body: "A program bemelegítő légzésekkel kezdődik: lassú, torokszűkítéses légzéssel, három különböző kartartásban, majd néhány kör erőteljes fújtatólégzéssel. Ezután következik maga a krija: hosszabb időn át, ciklikusan váltakozó lassú, közepes és gyors ritmusú légzés, amelyet az oktató vagy egy felvétel vezet. A végén a résztvevő hanyatt fekve pihen.\n\nA pontos ritmust, a körök számát és időtartamát a szervezet nem hozza nyilvánosságra, és itt sem közöljük: a gyakorlat tanfolyamhoz kötött.",
+      mechanics: [
+        "Lassú, torokszűkítéses légzés a bevezető szakaszban",
+        "Erőteljes, aktív be- és kilégzés a fújtatólégzésben",
+        "Ciklikusan változó ritmus, a gyors szakaszban hiperventilációs összetevővel",
+        "Pihenés fekve a program végén",
+      ],
+      cycle: "A tanfolyamon tanult hosszabb gyakorlás, utána naponta egy rövidebb, otthoni változat.",
+    },
+    science: {
+      body: "Több kis vizsgálat és áttekintés (Brown és Gerbarg, 2005; Zope és Zope, 2013) szerint a szudarsan krija a depressziós és szorongásos tünetek, valamint a poszttraumás stressz csökkenésével járhat. A kutatások egy része a módszerhez kötődő szerzőktől származik, a minták kicsik, és a vizsgálatok minősége vegyes.",
+      mechanisms: [
+        "A lassú légzés szakaszai a paraszimpatikus aktivitást, a gyors szakaszok átmenetileg a szimpatikus aktivitást erősítik",
+        "A gyors légzés átmeneti hipokapniát okoz, amely erős testi érzetekkel járhat",
+        "A ritmusváltások és a záró pihenés után a résztvevők mély ellazulást írnak le",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Stressz és szorongás kezelésének kiegészítése, tanfolyamon",
+      "Depresszió kezelésének kiegészítése, orvosi kezelés mellett",
+      "Rendszeres, strukturált légzésgyakorlás iránti igény",
+    ],
+    contraindications: {
+      level: "magas",
+      risks: ["hiperventillacio", "viz", "erzelmi"],
+      items: [
+        "Epilepszia, szívbetegség, kezeletlen magas vérnyomás, frissen lezajlott műtét esetén nem végezhető.",
+        "Várandósság alatt a gyors légzés szakaszai nem ajánlottak.",
+        "Bipoláris zavar, pszichózis és súlyos, kezeletlen trauma esetén csak orvosi döntés alapján.",
+        "Víz közelében, vezetés közben vagy egyedül, felügyelet nélkül tilos.",
+      ],
+      safety: "Kizárólag képzett oktatóval, a szervezet tanfolyamán; a gyors légzés szakaszai szédülést, zsibbadást, erős érzelmeket kelthetnek.",
+    },
+    practice: {
+      posture: "Egyenes ülés, a végén hanyatt fekvés.",
+      beginner: "Csak tanfolyamon, oktató vezetésével.",
+      advanced: "A tanfolyamon tanult napi rövid változat.",
+      prerequisites: "Tanfolyam és a kizáró okok átgondolása.",
+    },
+    related: ["uddzsaji", "bhasztrika", "koherens-legzes"],
+  },
 ];

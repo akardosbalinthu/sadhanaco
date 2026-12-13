@@ -83,4 +83,73 @@ export const szufi: Breathwork[] = [
     related: ["dirgha", "szama-vritti", "koherens-legzes"],
     meditation: "zikr",
   },
+  {
+    slug: "hus-dar-dam",
+    number: 93,
+    name: "Hús dar dam (tudatosság a lélegzetben)",
+    original: { text: "هوش در دم · hūsh dar dam", language: "perzsa" },
+    international: "Hush dar Dam · Awareness in the Breath",
+    synonyms: ["Hush dar dam", "Hosh dar dam", "Tudatosság a lélegzetben", "A lélegzet őrzése", "Pász-i anfász"],
+    school: "szufi",
+    lineage: "Naksbandi szúfi rend (Abd al-Hálik Gudzsduváni nyolc alapelve, 12. század)",
+    effects: ["paraszimpatikus", "egyensuly"],
+    difficulty: 1,
+    goals: ["fokusz", "stressz"],
+    states: ["ragodo"],
+    rhythm: {
+      ratio: "változó",
+      route: "orr",
+      rate: "természetes, nem szabályozott",
+      pattern: "A légzés ritmusa nem változik: minden be- és kilégzést tudatosan, figyelemmel kísér a gyakorló, hogy egyetlen lélegzet se teljen el figyelmetlenül.",
+      pacer: false,
+    },
+    summary:
+      "A naksbandi szúfi rend első alapelve: egyetlen lélegzet se teljen el figyelmetlenül. Nem szabályozott légzés, hanem a lélegzet folyamatos, éber kísérése a hétköznapokban. A hagyományban a szív figyelmének és Isten emlékezetének része.",
+    history: {
+      period: "12. század, Közép-Ázsia; a naksbandi rendben a 14. századtól",
+      figures: ["Abd al-Hálik Gudzsduváni (megh. 1179)", "Bahá ad-Dín Naksband (1318-1389)"],
+      texts: ["Rasahát ajn al-haját (Ali ibn Huszain Sáfí, 1503)"],
+      body: "Abd al-Hálik Gudzsduváni nyolc rövid perzsa alapelvet hagyott tanítványaira; ezek közül az első a hús dar dam, a tudatosság a lélegzetben. Bahá ad-Dín Naksband, akiről a rend a nevét kapta, három további elvvel egészítette ki a listát.\n\nA naksbandi tanítók szerint a lélegzetek számon tartása a figyelem hétköznapi gyakorlása: aki tudja, milyen állapotban vette és engedte el a lélegzetét, az a jelenben él.",
+    },
+    method: {
+      body: "A gyakorló a légzés ritmusán nem változtat. Figyelmét a be- és kilégzésre irányítja, és igyekszik minden lélegzetet tudatosan kísérni: járás, munka, beszélgetés közben is. A hagyományban a lélegzetet a csendes dzikrrel, Isten nevének belső ismétlésével kapcsolják össze, sejk vezetésével.\n\nA figyelem elkalandozása nem kudarc: a gyakorló észreveszi, és visszatér a következő lélegzethez.",
+      mechanics: [
+        "Természetes, nem irányított légzés",
+        "Folyamatos, éber figyelem a be- és kilégzés váltására",
+        "Gyakorlás ülve és a hétköznapi tevékenységek közben is",
+      ],
+      cycle: "Folyamatos, egész napos gyakorlat; kezdetben rövid, tudatosan vállalt időszakokban.",
+    },
+    science: {
+      body: "Magáról a naksbandi gyakorlatról nincs vizsgálat. A lélegzet nem irányított figyelése a légzésre figyelő meditációk közös eleme, amelyeknél a figyelmi kontroll és a kóborló gondolatok csökkenése a vizsgált hatás.",
+      mechanisms: [
+        "A légzésre irányított figyelem csökkenti a kóborló, rágódó gondolatok idejét",
+        "A természetes légzés megfigyelése gyakran magától is lassítja a légzést",
+      ],
+      evidence: "nincs",
+    },
+    indications: [
+      "Szétszórtság, rágódás, a jelenlét gyakorlása a hétköznapokban",
+      "Meditáció és csendes ima előkészítése a hagyományon belül",
+      "Egyszerű, eszköz nélküli figyelmi gyakorlat",
+    ],
+    contraindications: {
+      level: "alap",
+      risks: [],
+      items: [
+        "Pánikbetegségben a légzés figyelése eleinte felerősítheti a szorongást; ilyenkor külső horgony (hangok, talp) segíthet.",
+        "Traumánál a testi érzetekre irányuló figyelem nyugtalanságot kelthet; ilyenkor nyitott szemmel, rövid szakaszokban érdemes.",
+        "Vallási gyakorlatként tanítói kapcsolatban, a hagyomány keretében tanítják.",
+      ],
+      safety: "Ha a légzés figyelése feszültséget kelt, irányítsd a figyelmedet a környezetedre.",
+    },
+    practice: {
+      posture: "Bármilyen helyzet, járás és munka közben is.",
+      beginner: "Napi néhány tudatosan vállalt perc, például séta közben.",
+      advanced: "Folyamatos jelenlét a lélegzetben a nap nagy részében.",
+      prerequisites: "Vallási gyakorlatként tanítói kapcsolat.",
+    },
+    related: ["inayat-khan-elemi-legzesek", "dirgha", "koherens-legzes"],
+    meditation: "zikr",
+  },
 ];

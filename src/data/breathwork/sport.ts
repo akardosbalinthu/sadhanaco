@@ -717,4 +717,78 @@ export const sport: Breathwork[] = [
     },
     related: ["lateralis-legzes", "rekeszlegzes", "legzesi-letrak", "appoggio"],
   },
+  {
+    slug: "hipoxias-uszoedzes",
+    number: 95,
+    name: "Hipoxiás úszóedzés (ritkított levegővétel)",
+    original: { text: "Hypoxic swim training", language: "angol" },
+    international: "Hypoxic Swim Training · Reduced Breathing Frequency Swimming",
+    synonyms: ["Hypoxic training", "Hipoxiás edzés úszásban", "Ritkított levegővétel", "Csökkentett légzésszámú úszás", "Breathing every 5-7 strokes"],
+    school: "sport",
+    lineage: "Versenyúszó-edzésmódszertan (20. század második fele); a mai, biztonsági célú szabályozás a 2010-es évektől",
+    effects: ["co2", "biomechanikai"],
+    difficulty: 4,
+    goals: ["sport"],
+    states: [],
+    rhythm: {
+      ratio: "változó",
+      route: "szaj",
+      rate: "levegővétel minden 5., 7. vagy 9. karcsapásnál",
+      pattern: "Úszás közben a levegővételek ritkítása: a szokásos 2-3 helyett csak minden 5., 7. vagy 9. karcsapásnál vesz levegőt az úszó, rövid távokon, köztük pihenővel.",
+      pacer: false,
+    },
+    summary:
+      "Úszóedzésben használt módszer, amelyben a sportoló szándékosan ritkábban vesz levegőt, hogy hozzászokjon a magasabb szén-dioxid-szinthez és javítsa a technikáját. Felügyelet nélkül életveszélyes lehet: a víz alatti lélegzet-visszatartás és a túllégzés eszméletvesztést és fulladást okozhat. Ezt az adatlapot elsősorban a biztonsági kockázatok miatt közöljük.",
+    history: {
+      period: "20. század második fele, versenyúszás",
+      figures: ["James E. Counsilman (úszóedző)", "Xavier Woorons (sportélettani kutató)"],
+      texts: [
+        "Boyd és mtsai: Fatal and nonfatal drowning outcomes related to dangerous underwater breath-holding behaviors (MMWR, 2015)",
+        "Woorons és mtsai: Physiological adaptations to repeated sprint training in hypoxia induced by voluntary hypoventilation at low lung volume (2019)",
+      ],
+      body: "A ritkított levegővételt a versenyúszók edzői a hatvanas-hetvenes években kezdték alkalmazni, abban a hitben, hogy a magaslati edzéshez hasonló hatást ad. Később kiderült, hogy a vér oxigénszintje így nem csökken annyira, mint magaslaton, a módszer inkább a szén-dioxid-tolerancia és a technika fejlesztésére alkalmas.\n\nA 2010-es években több haláleset után, amelyekben egészséges, jó úszók vesztették el az eszméletüket víz alatti lélegzet-visszatartás közben, egyes amerikai városok és az úszószövetségek is szabályozták és korlátozták ezeket a gyakorlatokat.",
+    },
+    method: {
+      body: "Az úszó a felszínen, folyamatos úszás közben ritkítja a levegővételt: nem merül, és nem tartja vissza a lélegzetét a víz alatt. A sorozatok rövidek, köztük teljes pihenő következik, és az edző folyamatosan figyel.\n\nTilos előtte túllélegezni, tilos a víz alatti távúszás és a lélegzet-visszatartási verseny. Egyedül, felügyelet nélkül soha nem végezhető.",
+      mechanics: [
+        "Ritkított levegővétel a felszínen úszva, karcsapásszámhoz kötve",
+        "Rövid sorozatok, teljes pihenővel",
+        "Folyamatos edzői felügyelet a medence szélén",
+        "Előzetes túllégzés és víz alatti visszatartás tilalma",
+      ],
+      cycle: "Edzésen belül rövid sorozatok, például 4-8 hossz, köztük pihenő; csak felügyelettel.",
+    },
+    science: {
+      body: "Egy esetsorozat (Boyd és mtsai, 2015) New York államban 16 olyan fulladásos esetet tárt fel, amelyben víz alatti lélegzet-visszatartás, gyakran előzetes túllégzéssel együtt, eszméletvesztéshez vezetett; a résztvevők jellemzően egészséges, jó úszók voltak. A ritkított levegővétel teljesítményre gyakorolt hatását kevés, kis vizsgálat elemezte, többnyire szárazföldi sportolóknál (például Woorons és mtsai, 2019).",
+      mechanisms: [
+        "A ritkított levegővétel emeli a vér szén-dioxid-szintjét, és edzi a tolerálását",
+        "Az előzetes túllégzés elnyomja a levegővételi késztetést, így az oxigénszint előbb eshet kritikus szintre, mint ahogy az úszó levegőhiányt érez",
+        "A hipoxiás eszméletvesztés előjel nélkül, a víz alatt következhet be",
+      ],
+      evidence: "elozetes",
+    },
+    indications: [
+      "Versenyúszók technikai és szén-dioxid-tolerancia edzése, edzői felügyelettel",
+      "A levegővétel ritmusának tudatos szabályozása úszásban",
+      "Biztonsági oktatás: a víz alatti visszatartás veszélyeinek megértése",
+    ],
+    contraindications: {
+      level: "magas",
+      risks: ["visszatartas", "viz"],
+      items: [
+        "Egyedül, felügyelet nélkül soha.",
+        "Előzetes túllégzés (hiperventiláció) és víz alatti távúszás, visszatartási verseny tilos.",
+        "Epilepszia, szívbetegség, ájulásra való hajlam esetén nem végezhető.",
+        "Gyerekeknél és tapasztalatlan úszóknál nem alkalmazható.",
+      ],
+      safety: "Csak a felszínen úszva, edzői felügyelettel; víz alatti lélegzet-visszatartás és előzetes túllégzés szigorúan tilos.",
+    },
+    practice: {
+      posture: "Úszás a felszínen.",
+      beginner: "Nem kezdőknek való; edzői felügyelettel, rövid sorozatok.",
+      advanced: "Versenyúszók edzéstervének része, edzővel.",
+      prerequisites: "Biztos úszótudás, edző és a kizáró okok átgondolása.",
+    },
+    related: ["setalo-visszatartas", "co2-tabla", "oxygen-advantage"],
+  },
 ];
