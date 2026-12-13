@@ -62,7 +62,7 @@ export const kundalini: Breathwork[] = [
     ],
     contraindications: {
       level: "fokozott",
-      risks: ["hiperventillacio", "nyomas", "viz"],
+      risks: ["hiperventillacio", "visszatartas", "nyomas", "viz"],
       items: [
         "Várandósság és menstruáció idején a kundaliní-hagyomány is kerülendőnek tartja.",
         "Magas vérnyomás, szívbetegség, szívritmuszavar: ellenjavallt.",
@@ -287,7 +287,7 @@ export const kundalini: Breathwork[] = [
     ],
     contraindications: {
       level: "fokozott",
-      risks: ["hiperventillacio", "nyomas", "viz"],
+      risks: ["hiperventillacio", "visszatartas", "nyomas", "viz"],
       items: [
         "Magas vérnyomás, szívbetegség, epilepszia, pánikbetegség: ellenjavallt.",
         "Várandósság, friss hasi műtét, sérv: ellenjavallt.",

@@ -133,7 +133,7 @@ Ha pedig arra vagy kíváncsi, a stresszkezelés hol áll a többi életmódter�
 A lassú, nyugodt légzőgyakorlatok a legtöbb egészséges felnőtt számára biztonságosak. Néhány szabály mégis fontos:
 
 - **Ne erőltesd.** Ha légszomjad lesz, rövidítsd az ütemeket. A légzés legyen kényelmes és lágy. A tempó fontosabb, mint a mélység.
-- **Szédülés esetén állj meg.** A túl mély légzés hiperventilációhoz vezethet. Térj vissza a természetes légzéshez.
+- **Állj meg, ha jelez a tested.** A túl mély vagy túl gyors légzés hiperventillációhoz vezethet. Szédülésnél, látászavarnál, a kéz vagy a száj körüli zsibbadásnál, izomgörcsnél, mellkasi szorításnál vagy légszomjnál azonnal hagyd abba, és térj vissza a nyugodt, természetes orrlégzéshez. Ha a panasz néhány perc alatt nem múlik el, vagy mellkasi fájdalom jelentkezik, kérj orvosi segítséget.
 - **Légzésvisszatartás:** szívbetegség, kezeletlen magas vérnyomás, várandósság és pánikbetegség esetén a tartásos technikákat (dobozlégzés, 4-7-8) csak rövid tartással vagy tartás nélkül végezd, és kérd ki az orvosod véleményét.
 - **Az erős, gyors légzéstechnikák** (például a Wim Hof-féle vagy a holotróp légzés) más kategória: ezek nem nyugtatnak, hanem erős élettani hatást váltanak ki. Soha ne végezd őket vízben, víz közelében vagy vezetés közben.
 - **Ha a szorongásod tartós,** napokig vagy hetekig tart, vagy akadályoz a hétköznapokban, fordulj orvoshoz vagy pszichológushoz. A légzés jól kiegészíti a kezelést, de nem helyettesíti.
@@ -170,7 +170,7 @@ Ha előbb csak egy estére jönnél, egy [Meditációs Esten](/elo-esemenyek#nyi
 
 Otthon, a saját tempódban is elkezdheted: az ingyenes, 14 napos bevezetőben ([A Jelenlét Alapjai](/ingyenes)) naponta küldök egy rövid levelet egy pár perces feladattal, eszköz és előképzettség nélkül.
 
-A légzéstechnikák teljes gyűjteményét (84 technika) a [Légzéstechnikák Gyűjteményében](/legzestechnikak) találod. Ha egy technika nevére emlékszel, a fejléc keresője elgépelve, ékezet nélkül is megtalálja. A krónikus stressz hátteréről itt írtam: [Krónikus stressz: tünetek és út vissza a nyugalomhoz](/blog/kronikus-stressz-tunetei).
+A légzéstechnikák teljes gyűjteményét (95 technika) a [Légzéstechnikák Gyűjteményében](/legzestechnikak) találod. Ha egy technika nevére emlékszel, a fejléc keresője elgépelve, ékezet nélkül is megtalálja. A krónikus stressz hátteréről itt írtam: [Krónikus stressz: tünetek és út vissza a nyugalomhoz](/blog/kronikus-stressz-tunetei).
 
 ---
 

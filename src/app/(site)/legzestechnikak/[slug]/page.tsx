@@ -109,6 +109,18 @@ function SafetyBlock({ b }: { b: Breathwork }) {
         ))}
       </ul>
       <div className="mt-5 border-t border-line pt-4 leading-relaxed text-ink-soft">
+        <p className="text-sm font-medium text-forest">Mikor hagyd abba azonnal?</p>
+        <p className="mt-1">
+          Szédülésnél, látászavarnál, a kéz vagy a száj körüli zsibbadásnál, izomgörcsnél, fülzúgásnál, mellkasi szorításnál,
+          szapora vagy rendetlen szívverésnél, légszomjnál, pánikérzésnél, vagy ha erős érzelmek árasztanak el: állj meg, nyisd ki
+          a szemed, és térj vissza a nyugodt, természetes orrlégzéshez. Ha a panasz néhány perc alatt nem múlik el, vagy mellkasi
+          fájdalom jelentkezik, kérj orvosi segítséget.
+          {c.level !== "alap" && !c.risks.includes("viz")
+            ? " Ülve vagy fekve gyakorolj, soha ne vízben, járművezetés vagy gépkezelés közben."
+            : ""}
+        </p>
+      </div>
+      <div className="mt-5 border-t border-line pt-4 leading-relaxed text-ink-soft">
         <p className="text-sm font-medium text-forest">A biztonságos gyakorlás feltételei</p>
         <p className="mt-1">{c.safety}</p>
       </div>

@@ -298,7 +298,7 @@ export const tamasz: Asana[] = [
     },
     science: { body: "Célzott vizsgálat nincs. A nyak erős hátrahajlása ritka esetekben érkárosodással járhat (esetismertetések).", evidence: "nincs" },
     indications: ["Mellkasnyitás", "Csípőhajlítók nyújtása", "Testtartás"],
-    contraindications: { level: "fokozott", risks: ["derek", "nyak", "terd"], items: ["Derék- vagy nyakfájdalomnál kerüld, vagy kezek a keresztcsonton.", "A fejet ne ejtsd hátra erővel.", "Térd alá párna."] },
+    contraindications: { level: "fokozott", risks: ["derek", "nyak", "terd", "varandossag"], items: ["Derék- vagy nyakfájdalomnál kerüld, vagy kezek a keresztcsonton.", "A fejet ne ejtsd hátra erővel.", "Térd alá párna."] },
     variations: { easier: "Kezek a keresztcsonton, vagy a sarkak alatt jógatégla.", harder: "Lábujjak lefeszítve, kezek a talpon.", props: "Jógatégla, takaró." },
     related: ["anjaneyasana", "dhanurasana", "urdhva-dhanurasana"],
   },
@@ -352,7 +352,7 @@ export const tamasz: Asana[] = [
     indications: ["Haladó hátrahajlás felkészült gyakorlóknak", "A vállöv és a csípő elülső oldalának teljes nyitása, fokozatos felkészítés után"],
     contraindications: {
       level: "magas",
-      risks: ["derek", "vall", "csuklo", "vernyomas"],
+      risks: ["derek", "vall", "csuklo", "vernyomas", "varandossag"],
       items: ["Derék-, váll- vagy csuklósérülésnél kerüld.", "Magas vérnyomás, szívbetegség esetén kerüld.", "Csak fokozatos felkészítés után, tanárral."],
     },
     variations: { easier: "Híd vagy támasztott híd.", harder: "Hosszabb kitartás.", props: "Fal mellett jógatéglák a kezek alatt." },

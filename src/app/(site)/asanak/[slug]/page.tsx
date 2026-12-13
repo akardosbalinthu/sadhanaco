@@ -124,6 +124,14 @@ function SafetyBlock({ a }: { a: Asana }) {
           </li>
         ))}
       </ul>
+      <div className="mt-5 border-t border-line pt-4 leading-relaxed text-ink-soft">
+        <p className="text-sm font-medium text-forest">Mikor állj meg?</p>
+        <p className="mt-1">
+          Az izom nyúlásának tompa, egyenletes érzése rendben van. Éles, szúró vagy az ízületben jelentkező fájdalomnál, kisugárzó
+          fájdalomnál, zsibbadásnál vagy bizsergésnél, szédülésnél, illetve ha a légzésed elakad vagy kapkodóvá válik, lazíts, és
+          lépj ki a helyzetből. A fájdalmon soha ne nyomd át magad; a következő alkalommal válassz könnyebb változatot vagy kelléket.
+        </p>
+      </div>
     </section>
   );
 }
