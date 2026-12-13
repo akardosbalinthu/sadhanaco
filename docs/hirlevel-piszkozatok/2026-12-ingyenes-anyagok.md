@@ -55,80 +55,90 @@
 | Blogcikk 3 | https://akardosbalint.hu/blog/kronikus-stressz-tunetei |
 
 **Nyitott kérdések Bálintnak:**
-- Megszólítás: „Kedves {név}!” vagy „Szia {név}!”? (A piszkozatban „Kedves”.)
 - Kapták-e már a lista tagjai A Jelenlét Alapjait? Ha a lista nagy része már feliratkozott rá, az 1. blokk rövidülhet.
 - Kell-e P.S. a következő Meditációs Estről? (Most kimaradt, mert a levél csak az ingyenes anyagokról szól.)
 
 ---
 
-## 2. Piszkozat
+## 2. Piszkozat (Bálint hangján)
 
 **Tárgysor (három változat):**
-1. Minden, amit ingyen használhatsz nálam, egy levélben
-2. 481 adatlap, eszközök és egy kéthetes bevezető. Mind ingyenes.
-3. Válassz egyet, és kezdd el még ma
+1. Összeszedtem mindent, amit ingyen használhatsz
+2. 481 adatlap, néhány eszköz és egy kéthetes bevezető
+3. Ha csak egy dolgot próbálsz ki ezen a héten
 
-**Előnézeti szöveg:** Légzés, meditáció, ászanák, kutatások. Összeszedtem, mi az, amit fizetés nélkül használhatsz.
+**Előnézeti szöveg:** Nem kell mindent végignézned. Elég egy.
 
 ---
 
 Kedves {{ subscriber.first_name | default: "Olvasó" }}!
 
-Az elmúlt hetekben sokat dolgoztam a weboldalamon. Azt szerettem volna, hogy bárki elkezdhessen rajta gyakorolni, fizetés nélkül, a saját tempójában. Mostanra elég sok minden összegyűlt, ezért ebben a levélben egy helyre gyűjtöttem mindent, amit ingyen használhatsz.
+14 éves korom óta meditálok. Az elmúlt hetekben azon dolgoztam, hogy a weboldalamon egy helyen meglegyen minden, amire egy kezdőnek és egy régóta gyakorlónak is szüksége lehet. Fizetés nélkül, a saját tempójában.
 
-Nem kell mindent végignézned. Válassz egyet, ami most a legjobban illik hozzád.
+Mostanra elég sok minden összegyűlt. Annyi, hogy szerintem már én sem tudnám fejből felsorolni. Ezért most leírtam.
 
-**Ha most kezdenéd: A Jelenlét Alapjai**
+Egy kérésem van: ne nézd végig az egészet. Válassz egyet, ami most illik hozzád, és próbáld ki még ezen a héten.
 
-Kéthetes bevezető a légzéshez és a meditációhoz, e-mailben. Feliratkozás után 14 napon át minden reggel kapsz tőlem egy rövid levelet, benne egy pár perces feladattal. Két hét múlva lesz egy saját, rövid napi gyakorlásod, amit utána egyedül is folytatni tudsz.
+**Ha most kezdenéd**
+
+Írtam egy kéthetes bevezetőt, a neve A Jelenlét Alapjai. Feliratkozás után 14 napon át minden reggel kapsz tőlem egy rövid levelet, benne egy pár perces feladattal. Előbb a testeddel kezdünk, utána a légzéssel, a végén a figyelemmel. Ugyanabban a sorrendben, ahogy a jóga is felépül.
+
+Két hét múlva lesz egy saját, rövid napi gyakorlásod. Amit utána egyedül is tudsz folytatni.
 
 [Gomb: Feliratkozom a bevezetőre]
 
-**Ha utánanéznél, felmérnéd magad vagy gyakorolnál: a Tudástár**
+**Ha utánanéznél valaminek, vagy felmérnéd, hol tartasz**
 
-Ez a weboldal legnagyobb része: gyűjtemények, eszközök és háttértudás a jóga, a légzés és a meditáció világából. Mind ingyenes, és nagy részük regisztráció nélkül használható. Ha nem tudod, hol kezdd, a Tudástár elején a „Hol kezdjem?” két kérdést tesz fel, és a válaszaid alapján egyetlen dolgot ajánl.
+Ez a Tudástár. A weboldal legnagyobb része, és talán a legtöbb munka is ebben van.
 
-*Négy gyűjtemény, 481 adatlap:*
+Ha nem tudod, hol kezdd, nyisd meg a „Hol kezdjem?” részt. Két kérdést teszek fel, és a válaszod alapján egyetlen dolgot ajánlok. Nem tízet. Egyet.
 
-- Az Ászanák Gyűjteménye: 164 testhelyzet, mindegyik rajzzal, légzéssel és tekintetponttal
-- A Légzéstechnikák Gyűjteménye: 92 technika, beépített légzésütemezővel (1, 3, 5 vagy 10 perc, esti móddal)
-- A Meditációk Gyűjteménye: 135 meditáció a világ hagyományaiból
-- A Mantrák Gyűjteménye: 90 nyílt mantra, magyar kiejtéssel és jelentéssel
+*A négy gyűjtemény, összesen 481 adatlap:*
 
-Minden adatlapon ott van a háttér, a működés, és az is, mire figyelj.
+- Az Ászanák Gyűjteménye: 164 testhelyzet. Mindegyikhez van rajz, és odaírtam, mikor lélegezz be és ki, és hová nézz.
+- A Légzéstechnikák Gyűjteménye: 92 technika. Sokhoz van légzésütemező, 1, 3, 5 vagy 10 percre, este sötét módban is.
+- A Meditációk Gyűjteménye: 135 meditáció a világ hagyományaiból.
+- A Mantrák Gyűjteménye: 90 mantra, magyar kiejtéssel és jelentéssel. Csak olyanok, amelyeket a saját hagyományuk is mindenkinek tanít.
 
-*Eszközök:*
+Minden adatlapon leírtam, honnan jön, hogyan hat, és mire figyelj közben. A légzésnél, az ászanáknál és a meditációknál azt is, mikor állj meg.
 
-- Életmód-térkép: háromperces önfelmérés az életmódorvoslás hat pillére mentén (táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok, a káros szerek kerülése). Azonnal látod, melyik terület erős nálad, és melyikkel érdemes foglalkoznod, e-mailben pedig egy hétnapos tervet is kapsz hozzá. Néhány hét múlva újra kitöltheted, és látod, mi változott.
-- Ászana-gyakorlástervező: nyolc kérdésből összeállít neked egy saját ászanasorozatot. A teljes tervet e-mailben küldöm: két váltakozó gyakorlás, kitartási idők, heti beosztás, négyhetes ív, nyomtatható lappal. Ha valamilyen panaszod van, előbb kérdezd meg az orvosodat.
-- Napi összeállítás: ha csak tíz perced van, kiválaszt neked néhány kezdőknek való gyakorlatot a gyűjteményekből.
+*Eszközök, ha valami személyre szabottat szeretnél:*
 
-*Háttértudás:*
+- Életmód-térkép. 3 perc, 14 kérdés az életmódorvoslás hat pillére mentén: táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok és a káros szerek kerülése. Azonnal látod, hol vagy erős, és hol érdemes elkezdeni. E-mailben küldök hozzá egy hétnapos tervet arra a területre, ahol a legtöbbet nyerhetsz. Pár hét múlva újra kitöltheted, és látod, mi változott.
+- Ászana-gyakorlástervező. 8 kérdés: mennyi időd van, mit szeretnél, reggel vagy este gyakorolnál, mire kell figyelnünk. Ebből összeállítok neked egy saját ászanasorozatot, négy hétre, nyomtatható lappal. Ha valamilyen panaszod van, előbb kérdezd meg az orvosodat.
+- Napi összeállítás. Arra a napra, amikor csak 10 perced van, és nem akarsz gondolkodni rajta, mit csinálj.
+
+*És ami mögötte van:*
 
 - Az életmódorvoslás hat pillére: 29 téma és néhány egyszerű recept
-- Kutatástár: 227 tudományos forrás, őszintén jelölve, melyik mennyire erős bizonyíték
+- Kutatástár: 227 tudományos forrás. Mindegyiknél őszintén jelöltem, mennyire erős a bizonyíték. Van, ahol nem nagyon.
 - Fogalomtár: 104 fogalom a légzéstől az idegrendszerig
-- Tévhitek: 32 gyakori állítás, mindegyik ellenőrizve
-- Klasszikus szövegek: nyolc alapmű, amelyekből ezek a gyakorlatok származnak
-- Idővonal: a meditáció és a jóga története 84 állomásban
-- Ülés és kellékek: hogyan ülj kényelmesen, amikor meditálsz
+- Tévhitek: 32 állítás, amely gyakran előkerül. Utánanéztem, melyik igaz.
+- Klasszikus szövegek: a nyolc alapmű, amelyekből ezek a gyakorlatok származnak
+- Idővonal: a meditáció és a jóga története, 84 állomásban
+- Ülés és kellékek: hogyan ülj úgy, hogy a térded és a hátad is bírja
 
 [Gomb: Megnézem a Tudástárat]
 
-**Ha olvasnál: a blog**
+**Ha inkább olvasnál**
 
-Három hosszabb cikk, amelyeket a leggyakoribb kérdések alapján írtam:
+A blogon három hosszabb cikket találsz. A leggyakoribb kérdésekre írtam őket:
 
 - Hogyan kezdj el meditálni? Útmutató az első hetekhez
 - Légzőgyakorlatok stressz és szorongás ellen: a teljes útmutató
 - Krónikus stressz: tünetek és út vissza a nyugalomhoz
 
-Ha kipróbáltál valamit, írd meg válaszlevélben, mit gondolsz, vagy mi hiányzik. Minden levelet elolvasok, és sokat tanulok belőlük. Ha pedig ismersz valakit, akinek most jól jönne egy kis nyugalom, nyugodtan küldd tovább neki ezt a levelet.
+Ennyi. Tudom, hogy sok. De ahogy írtam: egy is elég.
 
-Szeretettel:
+Ha kipróbáltál valamit, írd meg válaszlevélben, milyen volt, vagy mi hiányzott. Minden levelet elolvasok, és ezekből tanulom meg, mire van valóban szükséged. Ha pedig eszedbe jut valaki, akinek most jólesne egy kis nyugalom, küldd tovább neki ezt a levelet.
+
 Bálint
 
 ---
+
+**Megjegyzés Bálintnak a hangnemhez:**
+- Az első mondat („14 éves korom óta meditálok”) a weboldalon is szerepel. Ha más nyitást szeretnél, ide egy saját, rövid élmény illik a legjobban.
+- „Annyi, hogy szerintem már én sem tudnám fejből felsorolni” és „Van, ahol nem nagyon”: ez a két önironikus mondat ad egy kis lazaságot. Ha túl lazának érzed, nyugodtan kihúzhatod.
 
 ## 3. Ellenőrzés a kiküldés előtt
 
