@@ -22,7 +22,7 @@ export default function NotFound() {
             Ingyenes eszközök
           </a>
           <a href={`${site}/elo-esemenyek#trening`} className={`${buttonSecondary} w-full border-gold/70 bg-paper-deep min-[440px]:w-auto`}>
-            Élő tréning
+            Élő Tréning
           </a>
         </div>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-soft">

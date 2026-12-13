@@ -32,10 +32,10 @@ const load = cache(loadTraining);
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const t = await load(id);
-  if (!t) return { title: "A tréning nem található · Kardos Bálint", robots: { index: false, follow: true } };
+  if (!t) return { title: "A Tréning nem található · Kardos Bálint", robots: { index: false, follow: true } };
   return pageMeta({
-    title: `${t.title}: egynapos tréning Budapesten, ${formatEventDate(t.starts_at)} · Kardos Bálint`,
-    description: `Egynapos élő tréning (${t.location ?? "Budapest"}, ${formatEventDate(t.starts_at)}): egy biztonságos légzés, egy kezdőbarát meditáció és egy vezetett mély pihenés, kis csoportban, előzetes tapasztalat nélkül.`,
+    title: `${t.title}: egynapos Tréning Budapesten, ${formatEventDate(t.starts_at)} · Kardos Bálint`,
+    description: `Egynapos élő Tréning (${t.location ?? "Budapest"}, ${formatEventDate(t.starts_at)}): egy biztonságos légzés, egy kezdőbarát meditáció és egy vezetett mély pihenés, kis csoportban, előzetes tapasztalat nélkül.`,
     path: trainingPath(id),
     image: TRAINING_SHARE_IMAGE,
   });
@@ -67,7 +67,7 @@ export default async function TrainingPage({
         ← Vissza az élő eseményekhez
       </Link>
 
-      <p className="mt-10 text-xs uppercase tracking-[0.18em] text-gold-ink">Egynapos élő tréning · Budapest</p>
+      <p className="mt-10 text-xs uppercase tracking-[0.18em] text-gold-ink">Egynapos élő Tréning · Budapest</p>
       <h1 className="mt-3 font-serif text-4xl text-forest sm:text-5xl">{t.title}</h1>
       <p className="mt-4 max-w-2xl text-balance font-serif text-xl leading-snug text-ink">
         Egy nap, amely után másképp veszed a levegőt. Személyesen, kis csoportban, velem.
@@ -251,19 +251,19 @@ export default async function TrainingPage({
           </li>
           <li>
             A részvételi díjat a jelentkezéskor bankkártyával fizeted (Stripe). Ha mégsem tudsz eljönni, a helyedet átadhatod
-            valaki másnak; ha a tréninget én mondom le, a teljes díjat visszakapod.
+            valaki másnak; ha a Tréninget én mondom le, a teljes díjat visszakapod.
           </li>
           <li>
-            Ha úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszaadom a teljes
+            Ha úgy érzed, nem érte meg, szólj nekem a Tréning végén, és kérdés nélkül visszaadom a teljes
             részvételi díjat.
           </li>
           <li>
-            A tréning gyorsan ad eszközöket, amelyekkel megalapozod a későbbi gyakorlásodat. Ha tovább mennél, az{" "}
+            A Tréning gyorsan ad eszközöket, amelyekkel megalapozod a későbbi gyakorlásodat. Ha tovább mennél, az{" "}
             <Link href="/upaya-tarsasag" className="text-forest underline decoration-gold/50 underline-offset-4">
               Upāya Társaságban
             </Link>{" "}
             hétről hétre, felépített programban és heti élő közös meditációval folytathatod. A Társaság tananyaga más,
-            és a tréningre épül, de a tréning nélkül is elkezdheted.
+            és a Tréningre épül, de a Tréning nélkül is elkezdheted.
           </li>
         </ul>
       </section>
@@ -286,7 +286,7 @@ export default async function TrainingPage({
               </p>
             </div>
           ) : t.seats_left === 0 ? (
-            <p className="text-ink-soft">Erre a tréningre minden hely betelt. Ha szeretnéd, hogy szóljak a következőről, írj nekem.</p>
+            <p className="text-ink-soft">Erre a Tréningre minden hely betelt. Ha szeretnéd, hogy szóljak a következőről, írj nekem.</p>
           ) : t.registration_open && price > 0 ? (
             <>
               <h2 className="mb-5 text-center font-serif text-3xl text-forest">Foglald le a helyed</h2>
@@ -297,13 +297,13 @@ export default async function TrainingPage({
               )}
               <p className="mb-6 text-sm leading-relaxed text-ink-soft">
                 A részvételi díj <span className="text-forest">{formatHuf(price)}/fő</span>, amelyet a jelentkezéskor bankkártyával
-                fizetsz (Stripe). Ha valakivel együtt jönnél, ő is töltse ki az űrlapot. Ha úgy érzed, nem érte meg, szólj a tréning végén,
+                fizetsz (Stripe). Ha valakivel együtt jönnél, ő is töltse ki az űrlapot. Ha úgy érzed, nem érte meg, szólj a Tréning végén,
                 és visszakapod a teljes díjat.
               </p>
               <OpenEveningForm eventId={t.id} price={price} training />
             </>
           ) : (
-            <p className="text-ink-soft">Erre a tréningre most nem lehet jelentkezni.</p>
+            <p className="text-ink-soft">Erre a Tréningre most nem lehet jelentkezni.</p>
           )}
         </div>
       </GildedCard>

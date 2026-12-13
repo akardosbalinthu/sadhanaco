@@ -83,7 +83,7 @@ export function trainingCalendar(ev: { id: string; title: string; starts_at: str
     title: ev.title,
     start,
     end: ev.ends_at ? new Date(ev.ends_at) : new Date(start.getTime() + 8 * 3_600_000),
-    description: "Egynapos élő tréning Kardos Bálinttal.",
+    description: "Egynapos élő Tréning Kardos Bálinttal.",
     location: ev.is_online ? "Online" : ev.location ? venueFullText(ev.location) : undefined,
     url,
   };

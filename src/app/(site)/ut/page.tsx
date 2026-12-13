@@ -19,7 +19,7 @@ import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Az út: hogyan kapcsolódnak egymáshoz a lehetőségek",
   description:
-    "Ingyenes bevezető, Meditációs Est, egynapos élő tréning és az Upāya Társaság: egy áttekintés arról, melyik mire való, és honnan hová léphetsz tovább.",
+    "Ingyenes bevezető, Meditációs Est, egynapos élő Tréning és az Upāya Társaság: egy áttekintés arról, melyik mire való, és honnan hová léphetsz tovább.",
   path: "/ut",
 });
 
@@ -44,8 +44,8 @@ const FAQ = [
     a: "Nem. Minden lépés választható, az ingyenes alapok is. Bármelyiket kihagyhatod, és az Upāya Társaságba bármikor beléphetsz, akár rögtön az elején is.",
   },
   {
-    q: "Ismétli egymást az egynapos tréning és az Upāya Társaság?",
-    a: "Nem. A kettő más tananyag, és egymásra épül: a tréning egyetlen nap alatt ad olyan eszközöket, amelyekkel megalapozod a későbbi gyakorlásodat, például az Upāya Társaságban. A tréning ugyanakkor kihagyható, a Társaságot nélküle is elkezdheted.",
+    q: "Ismétli egymást az egynapos Tréning és az Upāya Társaság?",
+    a: "Nem. A kettő más tananyag, és egymásra épül: a Tréning egyetlen nap alatt ad olyan eszközöket, amelyekkel megalapozod a későbbi gyakorlásodat, például az Upāya Társaságban. A Tréning ugyanakkor kihagyható, a Társaságot nélküle is elkezdheted.",
   },
   {
     q: "Melyik lépéssel kezdjek, ha évek óta meditálok?",
@@ -101,7 +101,7 @@ export default async function UtPage() {
       text: "Egyetlen nap alatt gyorsan kapsz eszközöket, amelyekkel megalapozhatod a későbbi gyakorlásodat, például az Upāya Társaságban: egy stresszes helyzetekben is használható légzést, egy kezdőbarát meditációt, és a nap végén mélyrelaxációt. Hazaviszed, és másnap reggel már önállóan gyakorolhatsz.",
       facts: [`${formatHuf(TRAINING_PRICE_HUF)}/fő`, "9:00 és 17:00 között", training ? `következő: ${shortDate(training.starts_at)}` : "Budapest"],
       href: training?.id ? trainingPath(training.id) : "/elo-esemenyek",
-      cta: "Megnézem a tréninget",
+      cta: "Megnézem a Tréninget",
       optional: true,
     },
     {

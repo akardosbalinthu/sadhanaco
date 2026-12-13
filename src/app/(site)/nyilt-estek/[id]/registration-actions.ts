@@ -59,7 +59,7 @@ const HINTS: Record<string, string> = {
   INVALID_PHONE: MESSAGES.phone,
   COMPANION_REQUIRED: MESSAGES.companion,
   NOTE_REQUIRED: MESSAGES.health,
-  INVALID_SEATS: "A tréningre jelentkezésenként egy helyet foglalhatsz. Ha valakivel együtt jönnél, ő is töltse ki az űrlapot.",
+  INVALID_SEATS: "A Tréningre jelentkezésenként egy helyet foglalhatsz. Ha valakivel együtt jönnél, ő is töltse ki az űrlapot.",
   CONSENT_REQUIRED: MESSAGES.healthConsent,
 };
 
@@ -135,7 +135,7 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
     if (product && !product.stripe_product_id) {
       try {
         const created = await getStripe().products.create(
-          { name: training ? "Egynapos tréning" : product.label, metadata: { code: productCode } },
+          { name: training ? "Egynapos Tréning" : product.label, metadata: { code: productCode } },
           { idempotencyKey: `price-catalog-product-${productCode}` },
         );
         await admin.from("price_catalog").update({ stripe_product_id: created.id, updated_at: new Date().toISOString() }).eq("code", productCode);
@@ -156,7 +156,7 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
             unit_amount: unit * 100,
             ...(product?.stripe_product_id
               ? { product: product.stripe_product_id }
-              : { product_data: { name: training ? `${ev?.title ?? "Egynapos tréning"} (egynapos tréning)` : `Meditációs Est: ${ev?.title ?? ""}` } }),
+              : { product_data: { name: training ? `${ev?.title ?? "Egynapos Tréning"} (egynapos Tréning)` : `Meditációs Est: ${ev?.title ?? ""}` } }),
           },
         },
       ],

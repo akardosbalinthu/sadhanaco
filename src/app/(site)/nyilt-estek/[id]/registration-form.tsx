@@ -166,9 +166,9 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
           illet meg.{" "}
           {/* Tréningnél elégedettségi garancia van (CLAUDE.md, 2026. december 10.), ezért ott a „nem kérhető vissza” mondat nem állhat (audit, 2026. december 12.). */}
           {training
-            ? "Ha a tréninggel nem vagyok elégedett, a tréning végén jelezve visszakérhetem a teljes díjat. Ezen kívül a díj nem jár vissza, de a jegyem átadhatom valaki másnak."
+            ? "Ha a Tréninggel nem vagyok elégedett, a Tréning végén jelezve visszakérhetem a teljes díjat. Ezen kívül a díj nem jár vissza, de a jegyem átadhatom valaki másnak."
             : "A részvételi díjat nem lehet visszakérni, de a jegyem átadhatom valaki másnak."}{" "}
-          Ha {training ? "a tréninget" : "az estet"} a szervező mondja le, a teljes díjat visszakapom.
+          Ha {training ? "a Tréninget" : "az estet"} a szervező mondja le, a teljes díjat visszakapom.
         </span>
       </label>
 

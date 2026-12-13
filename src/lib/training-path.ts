@@ -13,7 +13,7 @@ export const TRAINING_PRICE_HUF = 21270;
  * csak az ÁSZF-ben szerepel.
  */
 export const TRAINING_GUARANTEE =
-  "Elégedettségi garancia: ha úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszaadom a teljes részvételi díjat.";
+  "Elégedettségi garancia: ha úgy érzed, nem érte meg, szólj nekem a Tréning végén, és kérdés nélkül visszaadom a teljes részvételi díjat.";
 
 /**
  * Mit tanulunk a tréningen (Bálint megadása, 2026. december 12.): egy biztonságos, mindig használható légzés, egy
@@ -55,7 +55,7 @@ export const TRAINING_PRACTICES = [
 
 /** Megjegyzés az ajánlásokhoz: nem orvosi kezelés. */
 export const TRAINING_PRACTICES_NOTE =
-  "A gyakorlatok nem helyettesítik az orvosi kezelést. Ha panaszaid miatt orvoshoz jársz, a tréning mellette is jól használható.";
+  "A gyakorlatok nem helyettesítik az orvosi kezelést. Ha panaszaid miatt orvoshoz jársz, a Tréning mellette is jól használható.";
 
 /** Mit viszel haza ezen a napon (a tréning oldalán és a bevezető továbblépő levelében). */
 export const TRAINING_INCLUDES = [

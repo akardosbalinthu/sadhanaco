@@ -8,7 +8,7 @@ export const EMAIL_CATEGORIES = {
   utanlevel: "Levelek a bevezető után",
   tervezo: "Ászana-gyakorlásterv",
   terkep: "Életmód-térkép",
-  nyilt_est: "Meditációs Est és tréning: visszaigazolás",
+  nyilt_est: "Meditációs Est és Tréning: visszaigazolás",
   nyilt_est_ertesito: "Meditációs Est értesítési lista",
   tag_ertesito: "Értesítő a résztvevőknek",
   fizetes: "Fizetés és tagság",

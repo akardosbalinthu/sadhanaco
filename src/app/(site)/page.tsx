@@ -33,7 +33,7 @@ export const metadata = pageMeta({
   // Az ajánlási sorrend szerint az élő alkalmak (Budapest) állnak elöl (2026. december 12., audit).
   title: "Meditáció és légzőgyakorlatok Budapesten · Kardos Bálint",
   description:
-    "Egynapos élő tréning és havi Meditációs Est Budapesten, ingyenes bevezető és tudástár. Ősi jógikus gyakorlatok modern tudományos alapon.",
+    "Egynapos élő Tréning és havi Meditációs Est Budapesten, ingyenes bevezető és tudástár. Ősi jógikus gyakorlatok modern tudományos alapon.",
   path: "/",
   shareTitle: "Ősi jógikus gyakorlatok modern tudományos alapon · Upāya Társaság",
 });
@@ -135,7 +135,7 @@ export default async function HomePage() {
         </p>
         {/* Bizalmi sor (2026. december 12., audit): már az első képernyőn látszik, ki vezeti az alkalmakat, milyen végzettséggel.
             A végzettség után egy rövid mondat a haszonról és annak hasznáról (Bálint kérése, 2026. december 12.).
-            A tréning, a Meditációs Est és a többi személyes alkalom gyűjtőneve: „élő események”. */}
+            A Tréning, a Meditációs Est és a többi személyes alkalom gyűjtőneve: „élő események”. */}
         <Link href="/rolam" className="group mt-6 flex max-w-2xl items-center gap-4" data-track="fooldal-nyito-rolam">
           <Image
             src="/images/rolam/portre-feher-ing.webp"
@@ -246,7 +246,7 @@ export default async function HomePage() {
           <GildedCard ornate className="mt-10 flex flex-col p-7 transition-colors duration-500 hover:border-gold/60 sm:p-9">
             <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
               <div>
-                <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Egynapos élő tréning</p>
+                <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Egynapos élő Tréning</p>
                 <h3 className="mt-2 font-serif text-3xl text-forest sm:text-4xl">
                   {/* Az egész kártya kattintható: a cím linkje kitölti a dobozt. */}
                   <Link href={trainingHref} className="after:absolute after:inset-0 after:rounded-lg">

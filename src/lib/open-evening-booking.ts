@@ -37,7 +37,7 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
       `Visszaigazolás: ${ev.title}`,
       training ? trainingConfirmationParagraphs({ ...reg, guest_name: reg.guest_name }, ev) : confirmationParagraphs({ ...reg, guest_name: reg.guest_name }, ev),
       [
-        { href: page, label: training ? "A tréning részletei" : "Az est részletei" },
+        { href: page, label: training ? "A Tréning részletei" : "Az est részletei" },
         { href: googleCalendarUrl(cal), label: "Hozzáadom a Google Naptárhoz" },
         ...encyclopediaEntries(ev.description).map((t) => ({ href: `${site}${t.href}`, label: `${t.name}: ismertető (${ENCYCLOPEDIA[t.kind]})` })),
       ],
@@ -68,10 +68,10 @@ async function notifyAdmin(
   const training = ev.kind === "kepzes";
   const res = await sendEmail(
     SITE.adminEmail,
-    training ? `Új jelentkezés a tréningre: ${reg.guest_name} (${ev.title})` : `Új Meditációs Est jelentkezés: ${reg.guest_name} (${reg.seats} jegy)`,
+    training ? `Új jelentkezés a Tréningre: ${reg.guest_name} (${ev.title})` : `Új Meditációs Est jelentkezés: ${reg.guest_name} (${reg.seats} jegy)`,
     [
       `Új jelentkezés érkezett, a fizetés sikeres volt.`,
-      `${training ? "A tréning" : "Az est"}: ${ev.title}, ${formatEventDate(ev.starts_at)}, ${formatTime(ev.starts_at)}`,
+      `${training ? "A Tréning" : "Az est"}: ${ev.title}, ${formatEventDate(ev.starts_at)}, ${formatTime(ev.starts_at)}`,
       `Jelentkező: ${reg.guest_name} (${reg.guest_email})${reg.phone ? `, telefon: ${reg.phone}` : ""}`,
       ...(training ? [] : [`Jegyek: ${reg.seats}${reg.seats === 2 ? `, kísérő: ${reg.companion_name ?? "nincs megadva"}` : ""}`]),
       `Fizetett összeg: ${formatHuf(reg.price_huf)}`,
@@ -143,14 +143,14 @@ export function trainingConfirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent
   return [
     `Szia ${reg.guest_first_name?.trim() || reg.guest_name.trim().split(/\s+/).slice(-1)[0]}!`,
     `Köszönöm a jelentkezésed, megkaptam a fizetést (${formatHuf(reg.price_huf)}). A helyedet lefoglaltam, nagyon örülök, hogy jössz.`,
-    `A tréning: ${ev.title}`,
+    `A Tréning: ${ev.title}`,
     `Időpont: ${formatEventDate(ev.starts_at)}, ${TRAINING_SCHEDULE}.`,
     `Helyszín: ${placeLine(place)}${pending ? ". A pontos helyszínt e-mailben megírom, amint véglegessé válik." : ""}`,
     ...(bring ? [`Mit hozz magaddal? ${bring}`] : []),
     "Egész nap a saját tempódban és a saját határaidon belül gyakorolsz: bármikor lassíthatsz, megállhatsz, vagy átválthatsz nyugodt légzésre. Ha szédülsz, zsibbadást vagy rosszullétet érzel, állj meg, ülj le, és szólj nekem.",
-    "Ha van olyan egészségi állapotod, amelyről a jelentkezéskor nem írtál, de fontos lehet, kérlek, a tréning előtt válaszolj erre a levélre, és átbeszéljük.",
+    "Ha van olyan egészségi állapotod, amelyről a jelentkezéskor nem írtál, de fontos lehet, kérlek, a Tréning előtt válaszolj erre a levélre, és átbeszéljük.",
     "Ha mégsem tudsz eljönni, a helyedet átadhatod valaki másnak: elég, ha válaszolsz erre a levélre, és megírod az új résztvevő nevét és e-mail-címét.",
-    "Elégedettségi garancia: ha úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszaadom a teljes részvételi díjat.",
+    "Elégedettségi garancia: ha úgy érzed, nem érte meg, szólj nekem a Tréning végén, és kérdés nélkül visszaadom a teljes részvételi díjat.",
     "Szeretettel várlak!",
   ];
 }

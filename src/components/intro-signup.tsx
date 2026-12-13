@@ -79,7 +79,7 @@ export function IntroSignupForm({ source, onDone }: { source: string; onDone?: (
       <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
         <input name="marketing" type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-forest" />
         <span>
-          A bevezető után is kérek leveleket az új Meditációs Estekről, tréningekről, szakmai cikkekről, egyéb ingyenes
+          A bevezető után is kérek leveleket az új Meditációs Estekről, Tréningekről, szakmai cikkekről, egyéb ingyenes
           anyagokról és az Upāya Társaságról.
         </span>
       </label>

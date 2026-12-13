@@ -299,12 +299,12 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    title: "Egynapos tréningek",
+    title: "Egynapos Tréningek",
     body: (
       <ul id="kepzes" className="scroll-mt-24">
         <li>
-          Az egynapos élő tréningekre (az első: Bevezetés a Jelenlétbe) bárki jelentkezhet, aki magánszemélyként vásárol. A
-          részvételi díjat a tréning oldala tünteti fel (a Bevezetés a Jelenlétbe tréningé 21 270 Ft/fő), és a jelentkezéskor
+          Az egynapos élő Tréningekre (az első: Bevezetés a Jelenlétbe) bárki jelentkezhet, aki magánszemélyként vásárol. A
+          részvételi díjat a Tréning oldala tünteti fel (a Bevezetés a Jelenlétbe Tréningé 21 270 Ft/fő), és a jelentkezéskor
           bankkártyával kell megfizetni a Stripe fizetési oldalán. A díj szolgáltatási díj; a szolgáltató alanyi adómentes
           (AAM), a díjról számlát állít ki.
         </li>
@@ -313,28 +313,28 @@ const sections: LegalSection[] = [
           véglegessé; a szolgáltató ezt e-mailben visszaigazolja. Ha a fizetés nem fejeződik be, a hely nem foglalható le.
         </li>
         <li>
-          A tréning meghatározott időpontra szóló szolgáltatás, ezért elállási jog nem illeti meg a vásárlót, és a részvételi
+          A Tréning meghatározott időpontra szóló szolgáltatás, ezért elállási jog nem illeti meg a vásárlót, és a részvételi
           díj lemondás vagy távolmaradás esetén sem jár vissza (az alábbi elégedettségi garancia kivételével). A hely átadható: ha a résztvevő mégsem tud eljönni, e-mailben
           megírhatja a szolgáltatónak az új résztvevő nevét és e-mail-címét, aki így a helyére léphet.
         </li>
         <li>
-          Ha a tréninget a szolgáltató mondja le, erről e-mailben értesíti a jelentkezőket, és a teljes részvételi díjat az
-          eredeti fizetési módra visszatéríti. Ha a szolgáltató a tréninget másik időpontra helyezi át, a jelentkező
+          Ha a Tréninget a szolgáltató mondja le, erről e-mailben értesíti a jelentkezőket, és a teljes részvételi díjat az
+          eredeti fizetési módra visszatéríti. Ha a szolgáltató a Tréninget másik időpontra helyezi át, a jelentkező
           választhat: részt vesz az új időponton, vagy a teljes díjat visszakéri.
         </li>
         <li>
-          Elégedettségi garancia: ha a résztvevő a tréningen részt vett, és nem elégedett vele, a részvételi díj
-          visszafizetését kérheti. A kérést a tréning végén szóban kell jelezni a szolgáltatónak, majd a tréning napján
+          Elégedettségi garancia: ha a résztvevő a Tréningen részt vett, és nem elégedett vele, a részvételi díj
+          visszafizetését kérheti. A kérést a Tréning végén szóban kell jelezni a szolgáltatónak, majd a Tréning napján
           (legkésőbb 23:59-ig) írásban, e-mailben is meg kell erősíteni; később érkező kérésre a garancia nem vonatkozik. A
           szolgáltató a kérést indoklás nélkül teljesíti, és a teljes részvételi díjat az írásbeli kérés beérkezésétől
           számított legfeljebb 30 napon belül az eredeti fizetési módra visszatéríti. A garancia a ténylegesen részt vett
           résztvevőt illeti meg, jelentkezésenként egyszer.
         </li>
         <li>
-          A tréning díja az Upāya Társaság tagságát nem tartalmazza; a tagság díját és feltételeit a Skool kezeli.
+          A Tréning díja az Upāya Társaság tagságát nem tartalmazza; a tagság díját és feltételeit a Skool kezeli.
         </li>
         <li>
-          A tréning cégeknek szóló, egyedi megtartására ezek a feltételek nem vonatkoznak: annak feltételeit a felek külön
+          A Tréning cégeknek szóló, egyedi megtartására ezek a feltételek nem vonatkoznak: annak feltételeit a felek külön
           írásos megállapodásban rögzítik.
         </li>
       </ul>

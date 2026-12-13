@@ -11,7 +11,7 @@ const SHARE_IMAGE = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "Ősi jógikus gyakorlatok modern tudományos alapon. Légzés és meditáció a túlterhelt hétköznapokra: élő tréning és Meditációs Est Budapesten, online közösség.",
+  alt: "Ősi jógikus gyakorlatok modern tudományos alapon. Légzés és meditáció a túlterhelt hétköznapokra: élő Tréning és Meditációs Est Budapesten, online közösség.",
 };
 
 /**
@@ -20,7 +20,7 @@ const SHARE_IMAGE = {
  */
 export const TRAINING_SHARE_IMAGE = {
   url: "/og/trening.png",
-  alt: "Egynapos élő tréning Budapesten: egy nap a légzéssel és a meditációval, kis csoportban, előzetes tapasztalat nélkül is.",
+  alt: "Egynapos élő Tréning Budapesten: egy nap a légzéssel és a meditációval, kis csoportban, előzetes tapasztalat nélkül is.",
 };
 export const EVENING_SHARE_IMAGE = {
   url: "/og/meditacios-est.png",
@@ -128,7 +128,7 @@ export function openEveningLd(e: OpenEvening, path = `/nyilt-estek/${e.id}`) {
     name: e.title,
     // Tréningnél mindig a gondozott leírás áll: az adatbázis leírása ott gyakorlati tudnivaló („Mit hozz magaddal?”), nem bemutatás (audit, 3. kör).
     description: training
-      ? "Egynapos élő tréning Budapesten: egy biztonságos légzés, egy kezdőbarát meditáció és egy vezetett mély pihenés, kis csoportban, előzetes tapasztalat nélkül."
+      ? "Egynapos élő Tréning Budapesten: egy biztonságos légzés, egy kezdőbarát meditáció és egy vezetett mély pihenés, kis csoportban, előzetes tapasztalat nélkül."
       : e.description?.slice(0, 500) ||
         "Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül. Meditáció kezdőknek is.",
     startDate: e.starts_at,

@@ -31,7 +31,7 @@ type Also = { href: string; label: string };
 type Pick = { title: string; text: string; href: string; cta: string; also: Also[] };
 
 /** A másodlagos ajánlás mindig élő alkalom (2026. december 12., Bálint kérése): tréning, Meditációs Est; a Skool csak harmadik. */
-const TRAINING: Also = { href: "/elo-esemenyek#trening", label: "Személyesen tanulnád meg? Egynapos élő tréning" };
+const TRAINING: Also = { href: "/elo-esemenyek#trening", label: "Személyesen tanulnád meg? Egynapos élő Tréning" };
 const EVENING: Also = { href: "/elo-esemenyek#nyilt-estek", label: "Vagy gyere el egy Meditációs Estre" };
 const LIVE = [TRAINING, EVENING];
 
@@ -80,10 +80,10 @@ function recommend(need: Need, time: Time): Pick {
     case "meditacio":
       return time === "hosszu"
         ? {
-            title: "Bevezetés a Jelenlétbe: egynapos élő tréning",
+            title: "Bevezetés a Jelenlétbe: egynapos élő Tréning",
             text: "Egy teljes napon személyesen, kis csoportban tanulod meg a meditáció és a légzés alapjait, azonnali visszajelzéssel. Nem kell hozzá tapasztalat.",
             href: "/elo-esemenyek#trening",
-            cta: "Megnézem a tréninget",
+            cta: "Megnézem a Tréninget",
             also: [EVENING, { href: "/ingyenes", label: `Otthon kezdenéd? ${INTRO.days} napos ingyenes bevezető` }],
           }
         : {
@@ -108,7 +108,7 @@ function recommend(need: Need, time: Time): Pick {
         href: "/elo-esemenyek#nyilt-estek",
         cta: "Megnézem az időpontokat",
         also: [
-          { href: "/elo-esemenyek#trening", label: "Egy teljes nap velem: egynapos élő tréning" },
+          { href: "/elo-esemenyek#trening", label: "Egy teljes nap velem: egynapos élő Tréning" },
           { href: "/upaya-tarsasag", label: "Online, hétről hétre: az Upāya Társaság" },
         ],
       };

@@ -1,6 +1,6 @@
 # A Jelenlét Alapjai: az ingyenes bevezető 16 levele (14 nap, 14 lecke)
 
-Felépítés (2026. december 12., Bálint kérése): üdvözlő levél a megerősítéskor (0. nap, nem lecke), 14 napig naponta egy lecke, a 15. napon a továbblépő, értékesítő levél (három út: aki most kezdte, annak az egynapos tréning, Bevezetés a Jelenlétbe; aki előbb személyesen megismerne, annak a Meditációs Est; aki évek óta meditál, annak a Skool). A leckék tárgysorának végén: „(Jelenlét Alapozó 14/X. nap)”; az üdvözlő és a továbblépő levélben nincs jelölés. A levelek alján (a záró levél kivételével) a három lehetőség: elsősorban a Meditációs Est (bármelyik alkalomra be lehet kapcsolódni), utána az egynapos tréning, végül a Skool.
+Felépítés (2026. december 12., Bálint kérése): üdvözlő levél a megerősítéskor (0. nap, nem lecke), 14 napig naponta egy lecke, a 15. napon a továbblépő, értékesítő levél (három út: aki most kezdte, annak az egynapos Tréning, Bevezetés a Jelenlétbe; aki előbb személyesen megismerne, annak a Meditációs Est; aki évek óta meditál, annak a Skool). A leckék tárgysorának végén: „(Jelenlét Alapozó 14/X. nap)”; az üdvözlő és a továbblépő levélben nincs jelölés. A levelek alján (a záró levél kivételével) a három lehetőség: elsősorban a Meditációs Est (bármelyik alkalomra be lehet kapcsolódni), utána az egynapos Tréning, végül a Skool.
 
 Ütemezés: 1. levél a megerősítéskor, utána minden reggel 4:30-kor (1–15. nap). Forrás: `src/lib/intro-letters.ts`. Minden levél alján a leiratkozó link.
 
@@ -412,7 +412,7 @@ A legtöbben itt, az első hetekben akadnak el, amikor egyedül folytatják. Nem
 
 **A következő lépés: Bevezetés a Jelenlétbe**
 
-Ez egy egynapos élő tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy biztonságos légzést, amely bármikor kéznél van, a stresszes helyzetekben is, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.
+Ez egy egynapos élő Tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy biztonságos légzést, amely bármikor kéznél van, a stresszes helyzetekben is, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.
 
 Különösen neked szól, ha:
 
@@ -433,13 +433,13 @@ Amit hazaviszel:
 
 *(A legközelebbi tréning adatai az adatbázisból: időpont, helyszín, díj és a jelentkezés gombja; a szabad helyek számát nem írjuk ki. Ha nincs meghirdetett időpont: „A következő időpontot hamarosan meghirdetem.” és link az Élő események oldalra.)*
 
-Elégedettségi garancia: ha úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszaadom a teljes részvételi díjat.
+Elégedettségi garancia: ha úgy érzed, nem érte meg, szólj nekem a Tréning végén, és kérdés nélkül visszaadom a teljes részvételi díjat.
 
 **Melyik a te következő lépésed?**
 
-Ha most kezdted a meditációt, és korábban nem gyakoroltál rendszeresen: gyere el a tréningre. Egy nap alatt személyes visszajelzést kapsz mindarra, amit egyedül nehéz észrevenni, és biztos alapokkal folytathatod otthon.
+Ha most kezdted a meditációt, és korábban nem gyakoroltál rendszeresen: gyere el a Tréningre. Egy nap alatt személyes visszajelzést kapsz mindarra, amit egyedül nehéz észrevenni, és biztos alapokkal folytathatod otthon.
 
-[Jelentkezem a tréningre]
+[Jelentkezem a Tréningre]
 
 Ha előbb személyesen megismernél, mielőtt egy egész napot együtt töltünk: gyere el egy Meditációs Estre. Havonta egy este gyakorlunk együtt Budapesten, kis csoportban, minden alkalommal más témával és más meditációval. A részvétel 3 470 Ft.
 

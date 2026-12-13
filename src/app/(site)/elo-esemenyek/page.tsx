@@ -33,9 +33,9 @@ const GOOD_TO_KNOW = [
 const BENEFIT_ICONS = [Lightbulb, HeartHandshake, Sunrise, Waves, SproutIcon, Users];
 
 export const metadata = pageMeta({
-  title: "Élő tréning és Meditációs Est Budapesten · Kardos Bálint",
+  title: "Élő Tréning és Meditációs Est Budapesten · Kardos Bálint",
   description:
-    "Egynapos tréning a légzés és a figyelem alapjairól, és havonta Meditációs Est kis csoportban, Budapesten. Előzetes tapasztalat nélkül is.",
+    "Egynapos Tréning a légzés és a figyelem alapjairól, és havonta Meditációs Est kis csoportban, Budapesten. Előzetes tapasztalat nélkül is.",
   path: "/elo-esemenyek",
   shareTitle: "Élő események Budapesten · Kardos Bálint",
   image: TRAINING_SHARE_IMAGE,
@@ -63,7 +63,7 @@ export default async function LiveEventsPage() {
         <PageHeader eyebrow="Személyesen, Budapesten" title="Élő események">
           <p className="font-serif text-xl text-ink">Ahol együtt, egy teremben gyakorlunk.</p>
           <p>
-            Kétféle alkalmat tartok. Az <a href="#trening" className="text-forest underline decoration-gold/50 underline-offset-4">egynapos tréningen</a> egy
+            Kétféle alkalmat tartok. Az <a href="#trening" className="text-forest underline decoration-gold/50 underline-offset-4">egynapos Tréningen</a> egy
             teljes napon át, kis csoportban ismered meg a légzés, a figyelem és a testérzékelés alapjait. A{" "}
             <a href="#nyilt-estek" className="text-forest underline decoration-gold/50 underline-offset-4">Meditációs Esten</a> egy estére
             leteszed a hetet, és megtapasztalod, milyen, amikor a tested a készenlétből visszavált nyugalomba.
@@ -76,7 +76,7 @@ export default async function LiveEventsPage() {
       {trainings.length > 0 && (
         <section id="trening" aria-labelledby="trening-cim" className="mt-14 scroll-mt-24">
           <span id="kepzes" aria-hidden className="block" />
-          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Egynapos élő tréning</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Egynapos élő Tréning</p>
           <h2 id="trening-cim" className="mt-3 text-balance font-serif text-3xl leading-snug text-forest sm:text-4xl">
             Egy nap, amely után másképp veszed a levegőt.
           </h2>
@@ -253,7 +253,7 @@ function TrainingCard({ t }: { t: TrainingItem }) {
     <GildedCard ornate className="transition-colors duration-500 hover:border-gold/60 sm:p-8">
       <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
         <div>
-          <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Egynapos tréning · előzetes tapasztalat nélkül</p>
+          <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Egynapos Tréning · előzetes tapasztalat nélkül</p>
           <h3 className="mt-2 font-serif text-3xl text-forest">
             {/* Az egész kártya kattintható: a cím linkje kitölti a dobozt. */}
             {t.id ? (

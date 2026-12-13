@@ -18,7 +18,7 @@ const TIMING_LABEL: Record<string, string> = {
   kesobb: "később",
   nem_tudom: "még nem tudja",
 };
-const KIND_LABEL: Record<string, string> = { nyilt_est: "Meditációs Est", kepzes: "Egynapos tréning" };
+const KIND_LABEL: Record<string, string> = { nyilt_est: "Meditációs Est", kepzes: "Egynapos Tréning" };
 
 export default async function AdminEvents({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
@@ -203,7 +203,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
               <form action={cancelEvent} className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6 text-sm text-ink-soft">
                 <input type="hidden" name="id" value={e.id} />
                 <label className="flex items-center gap-2">
-                  <input type="checkbox" name="confirm" className="accent-[var(--color-gold)]" /> Biztosan lemondom {isTraining ? "ezt a tréninget" : "ezt az estet"}
+                  <input type="checkbox" name="confirm" className="accent-[var(--color-gold)]" /> Biztosan lemondom {isTraining ? "ezt a Tréninget" : "ezt az estet"}
                 </label>
                 <button className={smallButton}>{isTraining ? "Tréning lemondása" : "Est lemondása"}</button>
               </form>
@@ -214,7 +214,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
 
       <section>
         <H2>Élő események</H2>
-        <p className="mt-2 text-sm text-ink-soft">A közelgő és az elmúlt 45 nap Meditációs Estjei és egynapos tréningjei.</p>
+        <p className="mt-2 text-sm text-ink-soft">A közelgő és az elmúlt 45 nap Meditációs Estjei és egynapos Tréningjei.</p>
         {(events ?? []).length === 0 ? (
           <Empty>Nincs kiírt esemény.</Empty>
         ) : (
@@ -222,7 +222,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
             {events!.map((ev) => (
               <li key={ev.id} className="flex flex-wrap gap-x-3 border-b border-line/60 pb-2">
                 <span className="w-44 text-ink-soft">{fmtDateTime(ev.starts_at)}</span>
-                <span className="w-32 text-xs uppercase tracking-[0.12em] text-gold-ink">{ev.kind === "kepzes" ? "tréning" : "Meditációs Est"}</span>
+                <span className="w-32 text-xs uppercase tracking-[0.12em] text-gold-ink">{ev.kind === "kepzes" ? "Tréning" : "Meditációs Est"}</span>
                 <Link href={tp(`/admin/esemenyek?esemeny=${ev.id}`)} className="text-forest hover:text-gold-ink">
                   {ev.title}
                 </Link>
@@ -240,7 +240,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
 
       <section id="ajanlatkeresek" className="scroll-mt-24">
         <H2>Céges ajánlatkérések</H2>
-        <p className="mt-2 text-sm text-ink-soft">A „Bevezetés a Jelenlétbe” tréning oldaláról érkezett kérések. Egy év után automatikusan törlődnek.</p>
+        <p className="mt-2 text-sm text-ink-soft">A „Bevezetés a Jelenlétbe” Tréning oldaláról érkezett kérések. Egy év után automatikusan törlődnek.</p>
         {(inquiries ?? []).length === 0 ? (
           <Empty>Még nincs ajánlatkérés.</Empty>
         ) : (
@@ -285,11 +285,11 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
       </section>
 
       <section>
-        <H2>Új egynapos tréning</H2>
+        <H2>Új egynapos Tréning</H2>
         <p className="mt-2 max-w-2xl text-sm text-ink-soft">
           Az üresen hagyott díj {huf(TRAINING_PRICE_HUF)} / fő, a jelentkezéskor Stripe-on fizetve; jelentkezésenként egy hely. Az
-          időpontok Budapest-idő szerint értendők. A tréning oldala a nap ritmusát (9:00 és 17:00 között, ebédszünettel és rövid
-          szünetekkel) és a „Bevezetés a Jelenlétbe” leírását mutatja. Elégedettségi garancia: a tréning végén szóban, majd aznap e-mailben lehet visszakérni a díjat (legfeljebb 30 napon belül kell visszautalni); a visszatérítést a Stripe-ban indítsd, és a számlatételt kezeld ennek megfelelően.
+          időpontok Budapest-idő szerint értendők. A Tréning oldala a nap ritmusát (9:00 és 17:00 között, ebédszünettel és rövid
+          szünetekkel) és a „Bevezetés a Jelenlétbe” leírását mutatja. Elégedettségi garancia: a Tréning végén szóban, majd aznap e-mailben lehet visszakérni a díjat (legfeljebb 30 napon belül kell visszautalni); a visszatérítést a Stripe-ban indítsd, és a számlatételt kezeld ennek megfelelően.
         </p>
         <NewEventForm kind="kepzes" />
       </section>

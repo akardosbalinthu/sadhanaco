@@ -11,7 +11,7 @@ export function PracticeCta({ source }: { source: "aszana" | "legzes" | "meditac
     <aside aria-label="Gyakorolj velem személyesen" className="mt-12 rounded-xl border border-gold/40 bg-paper-deep/40 p-5 sm:p-6">
       <p className="font-serif text-xl leading-snug text-forest">Szeretnéd, hogy a gyakorlás a hétköznapjaid része legyen?</p>
       <p className="mt-2 max-w-2xl leading-relaxed text-ink-soft">
-        Az adatlap eligazít, de az alapokat a legbiztosabb személyesen megtanulni. Az egynapos élő tréningen kis csoportban,
+        Az adatlap eligazít, de az alapokat a legbiztosabb személyesen megtanulni. Az egynapos élő Tréningen kis csoportban,
         azonnali visszajelzéssel tanulod meg a légzés és a meditáció alapjait. Ha előbb csak kipróbálnád, gyere el egy
         Meditációs Estre.
       </p>
@@ -21,7 +21,7 @@ export function PracticeCta({ source }: { source: "aszana" | "legzes" | "meditac
           data-track={`adatlap-trening-${source}`}
           className="inline-flex min-h-11 items-center rounded-lg bg-forest px-5 text-sm font-medium text-paper transition-colors duration-300 hover:bg-forest/85"
         >
-          Megnézem az élő tréninget
+          Megnézem az élő Tréninget
         </Link>
         <Link
           href="/elo-esemenyek#nyilt-estek"

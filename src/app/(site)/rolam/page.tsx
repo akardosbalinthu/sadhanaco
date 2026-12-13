@@ -409,7 +409,7 @@ export default function AboutPage() {
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
           Ha valamelyik történetben magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, kezdd az
-          ingyenes eszközökkel, vagy gyere el egy egynapos élő tréningre Budapesten. Szeretettel várlak.
+          ingyenes eszközökkel, vagy gyere el egy egynapos élő Tréningre Budapesten. Szeretettel várlak.
         </p>
         <PathCta className="mt-8" center event="rolam-zaro" />
       </section>

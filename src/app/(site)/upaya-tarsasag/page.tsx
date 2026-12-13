@@ -79,8 +79,8 @@ const FAQ = [
     a: "Nem. A Jelenlét az alapoktól indul. Ha már évek óta gyakorolsz, arra is tudsz építeni, és rögtön itt is kezdhetsz.",
   },
   {
-    q: "Érdemes előtte elvégezni az egynapos tréninget?",
-    a: "Nem kötelező. A tréning más tananyag: egyetlen nap alatt ad eszközöket, amelyekkel megalapozod a későbbi gyakorlásodat. A Társaságot nélküle is elkezdheted.",
+    q: "Érdemes előtte elvégezni az egynapos Tréninget?",
+    a: "Nem kötelező. A Tréning más tananyag: egyetlen nap alatt ad eszközöket, amelyekkel megalapozod a későbbi gyakorlásodat. A Társaságot nélküle is elkezdheted.",
   },
   {
     q: "Mit jelent a közösségi aktivitás?",
@@ -127,7 +127,7 @@ export default function UpayaTarsasagPage() {
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
         Bármelyik lépésből ide léphetsz, akár rögtön is. Ha előbb személyesen ismerkednél, gyere el egy{" "}
         <Link href="/elo-esemenyek" className="text-forest underline decoration-gold/50 underline-offset-4">
-          egynapos tréningre vagy egy Meditációs Estre
+          egynapos Tréningre vagy egy Meditációs Estre
         </Link>
         .{" "}
         <Link href="/ut" className="text-forest underline decoration-gold/50 underline-offset-4">

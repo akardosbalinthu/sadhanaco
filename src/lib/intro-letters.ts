@@ -65,7 +65,7 @@ function trainingLines(t: TrainingItem | null | undefined) {
     `Részvételi díj: ${formatHuf(t.price_external_huf ?? TRAINING_PRICE_HUF)}`,
   ];
   const href = t.id ? `${SITE_BASE}${trainingPath(t.id)}` : training;
-  return { lines, button: { label: t.id && t.registration_open ? "Jelentkezem a tréningre" : "Megnézem a tréninget", href } };
+  return { lines, button: { label: t.id && t.registration_open ? "Jelentkezem a Tréningre" : "Megnézem a Tréninget", href } };
 }
 
 export const INTRO_LETTERS: IntroLetter[] = [
@@ -515,7 +515,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { h: "A következő lépés: Bevezetés a Jelenlétbe" },
       {
-        p: "Ez egy egynapos élő tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy biztonságos légzést, amely bármikor kéznél van, a stresszes helyzetekben is, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.",
+        p: "Ez egy egynapos élő Tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy biztonságos légzést, amely bármikor kéznél van, a stresszes helyzetekben is, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.",
       },
       { p: "Különösen neked szól, ha:" },
       {
@@ -533,7 +533,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       { p: TRAINING_GUARANTEE },
       { h: "Melyik a te következő lépésed?" },
       {
-        p: "Ha most kezdted a meditációt, és korábban nem gyakoroltál rendszeresen: gyere el a tréningre. Egy nap alatt személyes visszajelzést kapsz mindarra, amit egyedül nehéz észrevenni, és biztos alapokkal folytathatod otthon.",
+        p: "Ha most kezdted a meditációt, és korábban nem gyakoroltál rendszeresen: gyere el a Tréningre. Egy nap alatt személyes visszajelzést kapsz mindarra, amit egyedül nehéz észrevenni, és biztos alapokkal folytathatod otthon.",
       },
       { trainingButton: true },
       {
@@ -632,8 +632,8 @@ export function renderIntroLetter(
     },
     {
       title: "Egyetlen nap, és biztos alapokon állsz.",
-      lead: "A Bevezetés a Jelenlétbe tréningen megtanulsz egy biztonságos légzést, amely a stresszes pillanatokban is jól használható, és egy könnyű meditációt reggelre és estére. A napot egy vezetett mély pihenéssel zárjuk. Egész nap melletted vagyok, és kész tervvel mész haza.",
-      label: "Megnézem a tréninget",
+      lead: "A Bevezetés a Jelenlétbe Tréningen megtanulsz egy biztonságos légzést, amely a stresszes pillanatokban is jól használható, és egy könnyű meditációt reggelre és estére. A napot egy vezetett mély pihenéssel zárjuk. Egész nap melletted vagyok, és kész tervvel mész haza.",
+      label: "Megnézem a Tréninget",
       href: training,
     },
     {

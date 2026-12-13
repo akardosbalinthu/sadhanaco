@@ -36,7 +36,7 @@ function refreshPublic() {
 }
 
 const eventKind = z.enum(["nyilt_est", "kepzes"]);
-const kindName = (k: string) => (k === "kepzes" ? "A tréning" : "A Meditációs Est");
+const kindName = (k: string) => (k === "kepzes" ? "A Tréning" : "A Meditációs Est");
 
 // ---------------------------------------------------------------------------
 // Áttekintés
@@ -110,8 +110,8 @@ export async function createEvent(formData: FormData) {
     ok:
       kind === "kepzes"
         ? row.is_published
-          ? "A tréning létrejött, és kikerült az Élő események oldalra."
-          : "A tréning létrejött piszkozatként."
+          ? "A Tréning létrejött, és kikerült az Élő események oldalra."
+          : "A Tréning létrejött piszkozatként."
         : row.is_published
           ? "A Meditációs Est létrejött és kikerült az oldalra; az értesítési listán szereplők levelet kapnak."
           : "A Meditációs Est létrejött piszkozatként.",

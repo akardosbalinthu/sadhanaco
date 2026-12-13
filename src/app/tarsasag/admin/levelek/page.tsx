@@ -22,7 +22,7 @@ export default async function AdminLettersPage({ searchParams }: { searchParams:
       <Flash sp={sp} />
       <H2>Levelek a bevezető után</H2>
       <p className="mt-2 max-w-2xl text-sm text-ink-soft">
-        Itt írod a leveleket az új Meditációs Estekről, tréningekről, cikkekről és az Upāya Társaságról. Csak az kapja meg, aki
+        Itt írod a leveleket az új Meditációs Estekről, Tréningekről, cikkekről és az Upāya Társaságról. Csak az kapja meg, aki
         megerősítette a feliratkozását, nem iratkozott le, és a feliratkozáskor kérte a további leveleket (vagy a jelölőnégyzet
         bevezetése előtt iratkozott fel). Egy levél mindenkinek csak egyszer megy ki.
       </p>
