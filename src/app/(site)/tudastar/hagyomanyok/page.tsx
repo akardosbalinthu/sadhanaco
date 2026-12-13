@@ -13,6 +13,7 @@ import { ASANAS } from "@/data/asanas";
 import { CLASSIC_TEXTS, TEXT_TRADITIONS } from "@/data/texts";
 import { TIMELINE } from "@/data/timeline";
 import { GLOSSARY, GLOSSARY_CATEGORIES } from "@/data/glossary";
+import { PEOPLE } from "@/data/people";
 
 /** A hagyományok kalauza (Tudástár, 2026. december 13.): hagyománycsaládonként minden, ami a gyűjteményekben hozzá tartozik. */
 export const metadata = pageMeta({
@@ -54,6 +55,12 @@ function groupsOf(f: TraditionFamily): Group[] {
       title: "Klasszikus szövegek",
       items: texts.map((t) => ({ href: `/klasszikus-szovegek/${t.slug}`, name: t.title })),
       overview: f.texts.map((t) => ({ href: `/klasszikus-szovegek#${t}`, name: TEXT_TRADITIONS[t].label })),
+    });
+  const people = PEOPLE.filter((p) => p.family === f.id);
+  if (people.length)
+    groups.push({
+      title: "Személyek",
+      items: people.map((p) => ({ href: `/tudastar/ki-kicsoda#${p.slug}`, name: p.name })),
     });
   const terms = GLOSSARY.filter((g) => f.glossary.includes(g.category)).sort((a, b) => a.term.localeCompare(b.term, "hu"));
   if (terms.length)

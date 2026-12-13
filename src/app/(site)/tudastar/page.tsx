@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PEOPLE } from "@/data/people";
 import { YOGA_STYLES } from "@/data/yoga-styles";
 import { ArrowRight, BookOpen, Music2, PersonStanding, TriangleAlert, Waves } from "lucide-react";
 import { MEDITATIONS } from "@/data/meditations";
@@ -315,6 +316,14 @@ export default async function KnowledgePage() {
               <span className="block font-serif text-xl text-forest">A hagyományok kalauza</span>
               <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
                 Jóga, buddhizmus, taoizmus és a többi: hagyománycsaládonként minden meditáció, légzéstechnika, mantra, szöveg és fogalom.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/tudastar/ki-kicsoda" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Ki kicsoda</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                {PEOPLE.length} tanító, szerző és kutató röviden: mikor élt, és melyik gyakorlathoz kötődik a neve.
               </span>
             </Link>
           </li>
