@@ -17,6 +17,7 @@ import { GLOSSARY } from "@/data/glossary";
 import { RESEARCH } from "@/data/research";
 import { LIFESTYLE_TOPICS } from "@/data/lifestyle";
 import { MYTHS } from "@/data/myths";
+import { MUDRAS } from "@/data/mudras";
 import { SEATING_MODES, SEATING_PROPS } from "@/data/seating";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { blogIndex } from "@/lib/blog-index";
@@ -208,6 +209,14 @@ export default async function KnowledgePage() {
               <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
                 Táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok és a káros szerek kerülése: ajánlások, kutatások és{" "}
                 {LIFESTYLE_TOPICS.length} témalap apró lépésekkel.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/mudrak" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Mudrák és bandhák</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                {MUDRAS.length} kéztartás, pecsét és zár: eredet, szöveges forrás, élettani háttér és óvatosság.
               </span>
             </Link>
           </li>

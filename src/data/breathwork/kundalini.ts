@@ -512,7 +512,7 @@ export const kundalini: Breathwork[] = [
       "A medencefenék és a hasfal tudatos irányítása",
     ],
     contraindications: {
-      level: "fokozott",
+      level: "magas",
       risks: ["visszatartas", "nyomas"],
       items: [
         "Magas vérnyomás, szívbetegség, szívritmuszavar: ellenjavallt.",
