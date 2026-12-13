@@ -1,25 +1,25 @@
-# Szakmai lektori audit, 2. kör: akardosbalint.hu Tudástár
+# Szakmai lektori audit, 3. kör: akardosbalint.hu Tudástár
 
 **Dátum:** 2026. december 13.
 **Bizottság:** mesteri jógaoktató (E-RYT 500+), funkcionális mozgás- és jógaanatómus, légzés- és meditációs mester, életmódorvos, klinikai idegtudós.
-**Előzmény:** az első kör (2026. december 12.) jelentése: `docs/EXPERT_REVIEW_REPORT_2026-12-12.md`. Annak piros és narancs tételei javítva voltak. Ez a kör az azóta bővült tartalmat és a rendszerszintű biztonsági rétegeket vizsgálta újra.
-
-> **Állapot (2026. december 13., javítás után):** az összes 🟠 tétel (2.1–2.6) javítva és élesítve. 🔴 tétel ebben a körben nem volt. A 🟡 tételek (3.1–3.6) nyitottak.
+**Mód:** csak olvasás. Forrásfájl nem módosult; ez a jelentés az egyetlen új fájl.
+**Előzmények:** 1. kör: `docs/EXPERT_REVIEW_REPORT_2026-12-12.md`, 2. kör: `docs/EXPERT_REVIEW_REPORT_2026-12-13-2kor.md`. Az előző két kör piros és narancs tételei javítva vannak és élesek.
 
 ## Vizsgált tartalmi rétegek
 
-| Réteg | Forrás | Terjedelem |
-|---|---|---|
-| Ászanák | `src/data/asanas/*`, `src/app/(site)/asanak/[slug]/page.tsx` | 164 adatlap |
-| Légzéstechnikák | `src/data/breathwork/*`, `src/app/(site)/legzestechnikak/[slug]/page.tsx` | 95 adatlap, 40+ ütemező |
-| Meditációk | `src/data/meditations/*` | 136 adatlap |
-| Mantrák | `src/data/mantras/*` | 90 adatlap |
-| Mudrák és bandhák | `src/data/mudras/*` | kéz-, test- és zármudrák |
-| Kutatástár, Fogalomtár, Tévhitek, Életmódorvoslás, Idővonal | `src/data/research`, `glossary`, `myths`, `lifestyle`, `timeline.ts` | 227 kutatás, 104 fogalom |
-| Interaktív eszközök | `src/components/breath-pacer.tsx`, `src/lib/asana-planner.ts`, `src/components/start-guide.tsx`, napi összeállítás | ütemező, tervező, ajánlók |
-| Közzétett blogcikkek | Supabase `blog_posts` (3 cikk), forrás: `docs/blog-piszkozatok/` | 3 cikk |
+Ez a kör azokra a rétegekre összpontosított, amelyeket az előző két kör csak érintett:
 
-**Módszer:** szkriptes keresztellenőrzés (kockázati kulcsszavak a leírt mechanikában és a jelölők összevetése; ütemező-paraméterek és adagolás; tévhit- és ígéret-szűrő a teljes szövegre; fordított és várandóssági jelölők), majd kézi olvasás a találatoknál.
+| Réteg | Forrás |
+|---|---|
+| Életmódorvoslás: pillérek, témalapok, receptek | `src/data/lifestyle/*`, `src/lib/lifestyle-compass.ts` |
+| Mudrák és bandhák | `src/data/mudras/*` |
+| Fogalomtár, Tévhitek | `src/data/glossary/*`, `src/data/myths/index.ts` |
+| A Jelenlét Alapjai (14 lecke) | `src/lib/intro-letters.ts` |
+| Ászanatervező | `src/lib/asana-planner.ts` |
+| A december 13-i hét új meditáció | `src/data/meditations/szekularis.ts` (130-136) |
+| Légzés-biokémia és neurokémiai állítások a teljes anyagban | `src/data/**`, `docs/blog-piszkozatok/*` |
+
+**Módszer:** szkriptes kulcsszókeresés a teljes tartalomban (dopamin, endorfin, kortizol, melatonin, koffein, polivagális, vagusaktiválás, pH, alkalózis, kemoreceptor, „több oxigén”, méregtelenítés, agyfélteke, EEG-hullámok), terminológiai egységesség-számlálás, majd kézi olvasás minden találatnál.
 
 ---
 
@@ -27,137 +27,122 @@
 
 | Terület | Pontszám | Indoklás |
 |---|---|---|
-| Gyakorlásbiztonság és kockázatminimalizálás | **9/10** | Kockázatonként egységes figyelmeztetések, felügyeletet igénylő technikánál nincs ütemező. Hiányzott az adatlapokon az egységes megállási szabály (javítva). |
-| Kontraindikációk, orvosi és jogi felelősségvállalás | **9/10** | Minden gyűjtemény-adatlapon van orvosi nyilatkozat, és a hagyományos gyógyító állítások jelölve vannak. Néhány tartásos és fordított helyzetnél hiányzott jelölő (javítva). |
-| Idegrendszeri és neurobiológiai pontosság | **9/10** | A hiperventiláció élettana helyes (hipokapnia, agyi érszűkület, a „több oxigén” mítosz cáfolva), az EEG- és a vagus-állítások árnyaltak. |
-| Jógaanatómiai és biomechanikai precizitás | **9/10** | A lótuszülésnél a csípő a mozgás forrása, és térdfájdalomnál azonnal megállunk. Az általános fájdalom-stopszabály hiányzott (javítva). |
-| Légzés- és meditációs pedagógia, hagyományhűség | **8,5/10** | A kezdő és a klasszikus forma szét van választva, de a klasszikus kumbhakás változat kockázata két helyen nem látszott (javítva). |
-| Interaktív eszközök és UX-biztonság | **9,5/10** | Az ütemező adagol, és indulás előtt nyilatkozatot kér (stop-szabály, környezet). Az ajánlók csak alap óvatosságú tételt kínálnak. |
+| Idegrendszeri és neurobiológiai pontosság | **9,5/10** | A hiperventiláció biokémiája (hipokapnia, légzési alkalózis, agyi érszűkület, szabad kalcium csökkenése, tetánia) pontos és egységes. A „több oxigén” tévhitet a Tévhitek és a Fogalomtár cáfolja; a Bohr-hatást árnyaltan tárgyalja. A polivagális modell mindenhol fenntartással szerepel. Az endorfinra és a kemoreceptorok „deszenzitizálására” tett állítások egy része erősebb a bizonyítéknál. |
+| Életmódorvosi validitás és kontraindikációk | **9/10** | Az alvás, a fény, a koffein és a stressz állításai forráshoz kötöttek (Drake 2013, Chang 2015, allosztatikus terhelés). A várandóssági koffeinhatár a hazai (EFSA) ajánlásnál magasabb értéket ad meg. |
+| Jógaanatómiai és biomechanikai precizitás | **9/10** | A tervező tiltó panaszai (sérv, friss műtét, várandósság) és a fordított helyzetek kizárása következetes. Egy fordított testmudrán a várandóssági figyelmeztetés hiányos. |
+| Légzés- és meditációs pedagógia | **9,5/10** | A bevezető levelek légzési feladatai fokozatosak (4:6, illetve 3:4 kezdés; 5:5 helyett 4:4), megállási szabállyal. A meditációs adatlapokon a „Ha túl sok lesz” rész és a figyelem elkalandozásának kezelése egységes. |
+| Jógaszakmai és terminológiai hitelesség | **8,5/10** | Néhány kettős alak maradt (hiperventiláció/hiperventilláció, Bohr-hatás/Bohr-effektus, légzési/respiratorikus alkalózis, torokzár/állzár, antar/antara kumbhaka), és a dhjána szinonimái között iskolanevek állnak. |
 
-**Összkép:** a december 12-i javítások után a rendszer biztonsági gerince erős. Ebben a körben kritikus (🔴) hibát nem találtunk. A narancs tételek mind abból adódtak, hogy egy biztonsági információ csak az ütemező nyilatkozatában vagy egy rokon adatlapon szerepelt, és nem minden érintett oldalon jelent meg.
+**Összkép:** az anyag biztonsági és tudományos gerince erős; ebben a körben sem találtunk kritikus (🔴) hibát. Két 🟠 tétel van: egy életmódorvosi számadat és egy hiányzó várandóssági figyelmeztetés. A többi tétel finomhangolás, főként terminológiai egységesítés.
 
-## 2. Vörös zászlók
+## 2. Kritikus biztonsági és szakmai riasztások (vörös zászlók)
 
-Ebben a körben nincs. Az előző kör vörös zászlói (az ütemező adagolása és az állapot-ajánló) javítva maradtak: a 4-7-8 ütemező legfeljebb 8 kört kínál, és a felügyeletet igénylő technikákat az ajánló nem ajánlja. Ezt szkripttel újra ellenőriztük.
+Ebben a körben nincs. Az előző körök piros tételeit (ütemező-adagolás, állapot-ajánló) szkripttel újra ellenőriztük, javítva maradtak.
 
 ---
 
 ## 3. Részletes lektori észrevételek
 
-### 2.1 [Légzés · Gyakorlásbiztonság | 🟠 Fontos] Nincs egységes megállási szabály a légzés-adatlapokon
+### 3.1 [Életmódorvos | 🟠 Fontos] Koffein várandósság alatt: a megadott határ magasabb az európai ajánlásnál
 
-- **Hely:** `src/app/(site)/legzestechnikak/[slug]/page.tsx:111` (`SafetyBlock`)
-- **Eredeti kód / szöveg:** a blokk az óvatossági szintet, a kockázati figyelmeztetéseket, a tételeket és a `c.safety` mondatot mutatta. A tetánia előjeleit (zsibbadás a száj és a kéz körül), a látászavart, a fülzúgást és a mellkasi szorítást csak az ütemező nyilatkozata (`src/components/breath-pacer.tsx:266`) és néhány adatlap saját szövege említette.
-- **Elemzés:** ütemező nélküli adatlapon, vagy ha a gyakorló az ütemező nélkül, a leírás alapján gyakorol, a megállási jelek nem jelentek meg egységesen. Hiperventilációnál ezek a jelek percek alatt alakulnak ki, és a felhasználó nem tudja, hogy figyelmeztetésről van szó.
-- **Javítás (kész):** minden légzés-adatlapon új rész: „Mikor hagyd abba azonnal?” Ez felsorolja a szédülést, a látászavart, a kéz vagy a száj körüli zsibbadást, az izomgörcsöt, a fülzúgást, a mellkasi szorítást, a szapora vagy rendetlen szívverést, a légszomjat, a pánikérzést és az érzelmi elárasztottságot. A teendő: állj meg, nyisd ki a szemed, és térj vissza a nyugodt orrlégzéshez; ha a panasz néhány perc alatt nem múlik el, vagy mellkasi fájdalom jelentkezik, kérj orvosi segítséget. Fokozott és magas szintnél, ha a vízre vonatkozó jelölés hiányzik, a környezeti szabály is megjelenik: ülve vagy fekve, soha ne vízben, járművezetés vagy gépkezelés közben.
+- **Hely:** `src/data/lifestyle/topics.ts:263` (koffein és alvás témalap)
+- **Eredeti szöveg:** „Várandósság alatt a WHO napi legfeljebb 300 mg koffeint javasol; szívritmuszavarban beszélj orvosoddal a koffeinről.”
+- **Szakmai kritika:** a WHO 2016-os ajánlása a napi 300 mg *feletti* bevitel csökkentését javasolja, nem 300 mg-os felső határt. Az Európai Élelmiszerbiztonsági Hatóság (EFSA, 2015) és az amerikai szülészeti társaság (ACOG) napi legfeljebb 200 mg-ot tart biztonságosnak várandósság alatt. Magyar olvasónak az EFSA-érték a mérvadó, és az alacsonyabb határ a biztonságos.
+- **Javasolt megfogalmazás:** „Várandósság alatt az Európai Élelmiszerbiztonsági Hatóság (EFSA) napi legfeljebb 200 mg koffeint tart biztonságosnak, ez nagyjából két csésze kávé. Szívritmuszavarban beszélj orvosoddal a koffeinről.”
 
-### 2.2 [Anatómia · Gyakorlásbiztonság | 🟠 Fontos] Hiányzik az általános fájdalom-stopszabály az ászana-adatlapokon
+### 3.2 [Jógaanatómia · Orvosi | 🟠 Fontos] Viparíta karaní mudrá: a klasszikus, fordított forma várandóssági figyelmeztetése hiányzik
 
-- **Hely:** `src/app/(site)/asanak/[slug]/page.tsx:127` (`SafetyBlock`)
-- **Eredeti kód / szöveg:** csak az adatlap saját tételei jelentek meg (például `src/data/asanas/*` „Térdfájdalom esetén azonnal hagyd abba…”), és ez sok adatlapon hiányzott. Az előző kör 3.14-es tételeként 🟡 volt; a vezérelv 3. pontja (a nyújtási érzet és a fájdalom elkülönítése) miatt most 🟠.
-- **Elemzés:** az otthon gyakorló a nyúlás érzetét és az ízületi fájdalmat gyakran nem különbözteti meg, és „átnyomja” magát a fájdalmon. Ez a jóga leggyakoribb sérülési mintája (térd, deréktáj, váll).
-- **Javítás (kész):** minden ászana-adatlapon új rész: „Mikor állj meg?” A tompa, egyenletes nyúlás rendben van. Éles, szúró, ízületi vagy kisugárzó fájdalomnál, zsibbadásnál, szédülésnél, vagy ha a légzés elakad, lazíts és lépj ki. A fájdalmon soha ne nyomd át magad; legközelebb válassz könnyebb változatot vagy kelléket.
+- **Hely:** `src/data/mudras/test.ts:178`
+- **Eredeti szöveg:** „Zöldhályog, ideghártya-betegség, magas vérnyomás: a klasszikus, emelt medencés formát kerüld.” … „Várandósság későbbi szakaszában hanyatt fekve ne maradj hosszan.”
+- **Szakmai kritika:** a klasszikus forma a vállállás rokona (a medence a fej fölött, a kezek támasztják). A vállállás ászana-adatlapja a 2. kör óta `varandossag` jelölőt visel; a mudrán csak a hanyatt fekvésre vonatkozó, késői terhességi tanács áll. Az olvasó azt hiheti, hogy a klasszikus forma várandósan is végezhető.
+- **Javasolt megfogalmazás (a meglévő tételek mellé):** „Várandósság alatt a klasszikus, emelt medencés formát csak a várandós jógában jártas tanár útmutatásával végezd; a falnak támasztott, fekvő változat a második harmadtól rövid ideig, oldalra fordulva kilépve végezhető.”
 
-### 2.3 [Légzés · Neuro | 🟠 Fontos] Hiperventiláció utáni tartás jelölő nélkül: tűzlégzés és ágyúlégzés
+### 3.3 [Idegtudomány | 🟡 Finomhangolás] Endorfin-állítások az intenzív mozgásos meditációknál
 
-- **Hely:** `src/data/breathwork/kundalini.ts:45` és `:270` (mechanika), `:65` és `:290` (kockázatok)
-- **Eredeti szöveg / kód:** `"A kör végén rövid antar kumbhaka, gyakran mula bandhával"`, illetve `"A kör végén rövid antar kumbhaka"`, mellette `risks: ["hiperventillacio", "nyomas", "viz"]`
-- **Elemzés:** a gyors légzés utáni tartás a hipokapnia miatt késlelteti a légszomjjelzést, így a tartás a megszokottnál veszélyesebb (ez a sekélyvízi ájulás mechanizmusa). A víz-jelölő megvolt, de a légzésvisszatartás saját figyelmeztetése (vérnyomás, szívritmus, várandósság) hiányzott.
-- **Javítás (kész):** `risks: ["hiperventillacio", "visszatartas", "nyomas", "viz"]` mindkét adatlapon. Az óvatossági szint (fokozott) és az ütemező adagolása változatlan.
+- **Hely:** `src/data/meditations/osho.ts:252`, `:254`, `:705` (aerob mozgás), `:509` (nevetés)
+- **Eredeti szöveg:** „A ritmikus, intenzív mozgás endorfin- és endokannabinoid-felszabadulással jár” és „Aerob mozgás: endorfin-felszabadulás, hangulatjavulás”
+- **Szakmai kritika:** az emberi agyi endorfin-felszabadulást csak néhány PET-vizsgálat mérte (például Boecker 2008, futás; Manninen 2017, nevetés), kis mintán; a „futómámor” hangulati hatásáért a kutatások ma inkább az endokannabinoid-rendszert valószínűsítik. A kijelentő mód többet állít, mint a bizonyíték.
+- **Javasolt megfogalmazás:** „A ritmikus, intenzív mozgás kis vizsgálatok szerint az endokannabinoid- és az endorfinrendszer aktiválódásával járhat” és „Aerob mozgás: hangulatjavulás (feltételezett endokannabinoid- és endorfinhatás)”.
 
-### 2.4 [Pránájáma-pedagógia | 🟠 Fontos] A klasszikus, tartásos változat kockázata nem látszik: szítalí és szítkárí
+### 3.4 [Idegtudomány | 🟡] A kemoreceptorok „deszenzitizálása” tényként
 
-- **Hely:** `src/data/breathwork/hatha.ts:598` és `:675` (mechanika), kontraindikációk: `:620` és `:696` környéke
-- **Eredeti szöveg:** `"Klasszikus formában rövid antar kumbhaka"`, a haladó gyakorlásnál pedig „rövid belső tartással és dzsálandhara bandhával”. A kontraindikációk csak a hideg levegőt, az asztmát és a fogérzékenységet említették.
-- **Elemzés:** a rokon adatlapok (uddzsájí, szúrja és csandra bhédana, visama vritti) kimondják, hogy a kumbhakás változat magas vérnyomásnál, szívbetegségnél, zöldhályognál és várandósan ellenjavallt. Itt ez hiányzott, pedig a haladó ajánlás ugyanazt a tartást írja le. Mindkét technika alap szintű, és pánik- és alvásállapotra is ajánlott, ezért a tartásos változatra vonatkozó figyelmeztetés fontos.
-- **Javítás (kész):** új kontraindikációs tétel mindkét adatlapon: „A klasszikus, belső tartásos (kumbhakás) változat emeli a vérnyomást és a szem belső nyomását: magas vérnyomás, szívbetegség, zöldhályog és várandósság esetén csak a tartás nélküli forma gyakorolható.” (`hatha.ts:624`, `:700`)
+- **Hely:** `src/data/breathwork/hatha.ts:219`
+- **Eredeti szöveg:** „… enyhe CO2-emelkedéssel (hiperkapnia) és a kemoreceptorok fokozatos deszenzitizálásával jár.”
+- **Szakmai kritika:** a hiperkapnia ténykérdés; a CO2-érzékenység tartós csökkenését rendszeres légzésgyakorlásnál csak kis vizsgálatok írták le (például jógagyakorlóknál Spicuzza 2000). A többi adatlap (`klinikai.ts:939`, `taoista.ts:210`) helyesen feltételes módot használ.
+- **Javasolt megfogalmazás:** „… enyhe CO2-emelkedéssel (hiperkapnia) jár, és rendszeres gyakorlással kis vizsgálatok szerint a kemoreceptorok CO2-érzékenysége csökkenhet.”
 
-### 2.5 [Anatómia · Orvosi | 🟠 Fontos] Várandóssági jelölés hiányzik fordított és mély hátrahajló helyzeteknél
+### 3.5 [Terminológia | 🟡] Kettős alakok
 
-- **Hely:** `src/data/asanas/astanga.ts:652` (pincha majúrászana), `:550` (kapótászana), `:140` (marícsjászana D); `src/data/asanas/modern.ts:61` (adho mukha vrikszászana), `:35` (ardha pincha majúrászana); `src/data/asanas/tamasz.ts:280` (usztrászana), `:332` (úrdhva dhanurászana)
-- **Eredeti kód (példa):** `contraindications: { level: "magas", risks: ["vall", "vernyomas", "nyak"], items: ["Vállinstabilitás, magas vérnyomás, zöldhályog esetén tilos.", "Csak fal mellett, tanárral."] }`
-- **Elemzés:** 38 ászana viseli a `varandossag` jelölőt, köztük a fejállás és a vállállás. Ugyanakkor hiányzott három kéz- és alkartámaszos fordított helyzetről, valamint a mély hátrahajlásokról és a mély csavarásról. Várandósan az elesés kockázata, a hasizmok szétválása (diastasis) és a hasűri nyomás miatt ezeket csak a várandós jógában jártas tanár mellett szabad végezni. A tervező várandósságnál nem készít tervet, de az adatlap önálló olvasójának is látnia kell.
-- **Javítás (kész):** `"varandossag"` kockázat mind a hét adatlapon, és a szkriptes ellenőrzés nyomán a vállállás három változatán is (szupta kónászana, úrdhva padmászana, pindászana). Ez a meglévő, egységes szöveget jeleníti meg: „Várandósság alatt csak a várandós jógában jártas tanár útmutatásával végezd vagy módosítsd.”
+| Hely | Jelenlegi | Javasolt | Megjegyzés |
+|---|---|---|---|
+| 38 előfordulás, 9 fájl (például `src/data/breathwork/katarzis.ts`, `hatha.ts`, `src/lib/daily-pools.ts`, `docs/blog-piszkozatok/01-…md`) | hiperventilláció | hiperventiláció | A 2. kör 3.4-es tétele, nyitott. A technikai azonosító (`hiperventillacio`) maradhat. A blogcikk az adatbázisban is javítandó. |
+| `src/data/breathwork/sport.ts:37`, `:50`, `:53` | Bohr-effektus | Bohr-hatás | A Fogalomtár (`glossary/elettan.ts:246`) a „Bohr-hatás” alakot használja. |
+| `src/data/breathwork/hatha.ts:448`, `kundalini.ts:50`, `:52`, `:277`, `taxonomy.ts:129` | respiratorikus alkalózis | légzési alkalózis | 13 előfordulás már magyar; a Fogalomtár címszava is „Légzési alkalózis”. |
+| `src/data/breathwork/hatha.ts:1718`, `:1721` | torokzár | állzár | A 2. kör fogalomtári döntése: a „torokzár” félrevezető, a hangrés zárása külön mozzanat. |
+| `src/data/glossary/joga.ts:286` | antara kumbhaka | antar kumbhaka | A gyűjteményben 12-szer „antar kumbhaka” áll. |
+| `src/data/glossary/joga.ts:86` | szinonimák: „meditáció, csan, zen” | szinonima: „meditáció”; a csan és a zen a kapcsolódó fogalmak közé | A csan és a zen a dhjána szóból eredő iskolanév, nem a fogalom szinonimája. |
+| `src/data/meditations/hindu-joga.ts:847` | energetizáló gyakorlatok | energizáló gyakorlatok (Energization Exercises) | CLAUDE.md nyelvhelyességi döntés (2026. december 10.); a tulajdonnév eredetiben megadható. |
 
-### 2.6 [Blog · Gyakorlásbiztonság | 🟠 Fontos] A légzéses blogcikk megállási szabálya csak a szédülést említi
+### 3.6 [Életmódorvos | 🟡] Koffein-időzítés: két egyszerűsítés
 
-- **Hely:** Supabase `blog_posts`, slug: `legzogyakorlatok-stressz-szorongas-ellen` („Biztonság: mire figyelj?” szakasz); forrás: `docs/blog-piszkozatok/01-legzogyakorlatok-stressz-szorongas-ellen.md:136`
-- **Eredeti szöveg:** „**Szédülés esetén állj meg.** A túl mély légzés hiperventillációhoz vezethet. Térj vissza a természetes légzéshez.”
-- **Elemzés:** a cikk a legolvasottabb belépési pont a légzőgyakorlatokhoz. A tetánia előjeleit (zsibbadás, görcs), a látászavart és a mellkasi tüneteket nem említette, és azt sem, mikor kell orvoshoz fordulni.
-- **Javítás (kész, élesen alkalmazva):** „**Állj meg, ha jelez a tested.** A túl mély vagy túl gyors légzés hiperventillációhoz vezethet. Szédülésnél, látászavarnál, a kéz vagy a száj körüli zsibbadásnál, izomgörcsnél, mellkasi szorításnál vagy légszomjnál azonnal hagyd abba, és térj vissza a nyugodt, természetes orrlégzéshez. Ha a panasz néhány perc alatt nem múlik el, vagy mellkasi fájdalom jelentkezik, kérj orvosi segítséget.” Közben javítva a technikák száma is (84 helyett 95). Migráció: `supabase/migrations/20261213150000_blog_breath_stop_rules.sql`.
+- **Hely:** `src/lib/lifestyle-compass.ts:247`, `:266` („Délután kettő után kerüld a koffeint.”) és `src/data/lifestyle/topics.ts:259` („legkésőbb 6 órával lefekvés előtt”)
+- **Szakmai kritika:** a kettő nem mond ellent egymásnak, de a fix óra csak 20-22 óra körüli lefekvésnél felel meg a 6 órás szabálynak. Késő fekvőknél szigorúbb a szükségesnél, ami a betartást ronthatja.
+- **Javasolt megfogalmazás:** „Az utolsó koffeines italt legalább 6 órával lefekvés előtt idd meg (este 10-es lefekvésnél délután 4-ig).”
 
-### 3.1 [Hagyomány · Orvosi | 🟡 Finomhangolás] Trátaka: a szöveg gyógyító állítása kommentár nélkül
+### 3.7 Az előző kör nyitott 🟡 tételei (változatlanul nyitottak)
 
-- **Hely:** `src/data/meditations/hindu-joga.ts:82`
-- **Eredeti szöveg:** „A Hatha-jóga-pradípiká szerint a trátaka „a szem betegségeit gyógyítja”…”
-- **Javaslat:** a mondat végére: „ez a kor hagyományos, nem igazolt állítása; szembetegséget nem kezel.” (Az ászanáknál ez a minta már következetes, például a majúrászanánál.)
-
-### 3.2 [Pedagógia | 🟡] A fordított hasi légzés ütemezőjének nincs külön adagolása
-
-- **Hely:** `src/data/breathwork/taoista.ts` (`forditott-hasi-legzes`, `pacer: true`, `dose` nélkül)
-- **Elemzés:** fokozott, 3-as nehézségű technika, kezdőknek 5 perc ajánlott; az ütemező az általános 1, 3, 5 vagy 10 percet kínálja. A 10 perc a haladó ajánláson (15-20 perc) belül van, ezért nem kritikus.
-- **Javaslat:** `dose: { unit: "perc", options: [3, 5], default: 3 }`.
-
-### 3.3 [Neuro | 🟡] A polivagális modell fenntartása nem mindenhol egyforma
-
-Az előző kör 3.12-es tétele. A meditációs állapotleírás már jelzi, hogy a modell vitatott; a Fogalomtár és a blog egységes, egymondatos fenntartást kaphatna.
-
-### 3.4 [Terminológia | 🟡] Kettős írásmód: „hiperventiláció” és „hiperventilláció”
-
-A blogcikk és több adatlap a „hiperventilláció” alakot használja, a Fogalomtár és a taxonómia a „hiperventiláció” alakot. A helyes magyar alak: **hiperventiláció**. A technikai azonosító (`hiperventillacio`) maradhat.
-
-### 3.5 [UX | 🟡] Vezetés közbeni légzés
-
-Az előző kör 3.15-ös tétele. Az alap szintű, hétköznapi technikák (például a taktikai légzés) a vezetés közbeni használatot nem tiltják, a nyilatkozat viszont általánosan tiltja. Javaslat: a nyilatkozat „hosszabb gyakorlást ne végezz járművezetés közben” alakban.
-
-### 3.6 [Hagyomány | 🟡] A december 13-i bővítés történeti adatai
-
-A forrás nélkül írt évszámok és szerzők lektori listája: `docs/lektori-lista-2026-12-13.md`.
+- Trátaka, hagyományos gyógyító állítás kommentár nélkül: `src/data/meditations/hindu-joga.ts:82`.
+- A fordított hasi légzés ütemezőjének adagolása: `src/data/breathwork/taoista.ts` (`forditott-hasi-legzes`).
+- Polivagális modell: egységes, egymondatos fenntartás. A Fogalomtár (`glossary/elme.ts:131`), a meditációs taxonómia (`meditations/taxonomy.ts:255`), a szomatikus adatlapok (`breathwork/szomatikus.ts:41`, `meditations/szekularis.ts:509`) már tartalmazzák. A blogcikkekben a kifejezés nem fordul elő, így ez a tétel gyakorlatilag lezárható.
+- Vezetés közbeni rövid légzés a pacer-nyilatkozatban.
+- A december 13-i bővítés történeti adatai: `docs/lektori-lista-2026-12-13.md`.
 
 ---
 
-## 4. Kontraindikációs és terminológiai mátrix
+## 4. Terminológiai és kontraindikációs mátrix
 
-### 4.1 Technikánkénti biztonsági hiánylista (állapot a javítás után)
+### 4.1 Szanszkrit, páli és orvosi fogalomtár
 
-| Adatlap | Hiány | Pótolva |
+| Jelenlegi használat | Javasolt egységes alak | Megjegyzés |
 |---|---|---|
-| Minden légzés-adatlap (95) | Egységes stop-szabály, környezeti szabály a fokozott és a magas szintnél | ✔ 2.1 |
-| Minden ászana-adatlap (164) | Nyúlás kontra fájdalom, stop-szabály | ✔ 2.2 |
-| Tűzlégzés (24), ágyúlégzés (27) | `visszatartas` kockázat | ✔ 2.3 |
-| Szítalí (8), szítkárí (9) | A kumbhakás változat ellenjavallatai | ✔ 2.4 |
-| Pincha majúrászana, adho mukha vrikszászana, ardha pincha majúrászana, usztrászana, úrdhva dhanurászana, marícsjászana D, kapótászana, valamint a vállállás három változata (szupta kónászana, úrdhva padmászana, pindászana) | `varandossag` kockázat | ✔ 2.5 |
-| Blog: légzőgyakorlatok stressz ellen | Tetánia-jelek, orvosi segítség | ✔ 2.6 |
-| Fordított hasi légzés | Ütemező adagolása | 🟡 3.2 |
-| Trátaka | Hagyományos gyógyító állítás kommentárja | 🟡 3.1 |
+| hiperventilláció / hiperventiláció | hiperventiláció | 3.5 |
+| Bohr-effektus / Bohr-hatás | Bohr-hatás | 3.5 |
+| respiratorikus alkalózis / légzési alkalózis | légzési alkalózis | 3.5; az első előfordulásnál zárójelben „respiratorikus” állhat |
+| torokzár / állzár | dzsálandhara bandha (állzár) | 3.5 |
+| antar / antara kumbhaka | antar kumbhaka, báhja kumbhaka | 3.5 |
+| dhjána = zen, csan | dhjána: elmélyedés, meditáció; a csan és a zen a belőle eredő iskolanév | 3.5 |
+| energetizáló | élénkítő; tulajdonnévben energizáló | 3.5 |
+| pránájáma / légzőgyakorlat | pránájáma a jógahagyomány technikáinál, légzőgyakorlat általánosan | Rendben, következetes (112 előfordulás). |
+| dháraná / dhjána | dháraná: összpontosítás; dhjána: elmélyedés | Rendben: a Fogalomtár külön címszóval kezeli. |
+| szankalpa | szankalpa (elhatározás) | 4 előfordulás; Fogalomtár-címszó javasolt, mert a jóga nidrá adatlapjai használják. |
 
-**Szkriptes lefedettség a javítás után:**
-- Minden tartást leíró légzés-adatlap vagy `visszatartas` jelölést, vagy a tartásos változatra szóló kontraindikációt visel. Kivételek, ahol a szöveg kifejezetten tartás nélküli: anuloma viloma, fiziológiás sóhaj, kévala kumbhaka (spontán szünet).
-- Minden fordított ászana viseli a `vernyomas` (zöldhályog) jelölőt, és a lábak a falon (viparíta karaní) kivételével a `varandossag` jelölőt is.
-- Az intenzív és a magas szintű meditációk mindegyikén megjelenik a trauma-figyelmeztetés, akkor is, ha az adatlap tételei nem említik (`src/app/(site)/meditaciok/[slug]/page.tsx:66`).
-- A gyűjtemény-adatlapok mindegyikén van orvosi nyilatkozat.
+### 4.2 Hiányzó ellenjavallatok összegzése
 
-### 4.2 Egységes szakmai fogalomtár
-
-| Jelenlegi alak | Javasolt egységes alak | Indoklás |
+| Technika / tartalom | Hiány | Súlyosság |
 |---|---|---|
-| hiperventilláció / hiperventiláció | hiperventiláció | Magyar helyesírás (latin *ventilatio*, egy l). |
-| kumbhaka / kumbhakás / tartás | kumbhaka (szakszó), mellette „légzésvisszatartás” | Az első előfordulásnál a magyar magyarázattal, utána következetesen. |
-| dzsálandhara bandha / állzár / torokzár | dzsálandhara bandha (állzár) | A „torokzár” félrevezető: a hangrés zárása külön mozzanat. |
-| előrehajlás / előredőlés | előrehajlás | CLAUDE.md nyelvhelyességi döntés (2026. december 10.). |
-| bolygóideg / vagus ideg | vagus ideg (bolygóideg) | Az első előfordulásnál mindkettő, utána a vagus ideg. |
-| pránájáma / légzőgyakorlat | pránájáma a jógahagyomány technikáinál, légzőgyakorlat általánosan | A pránájáma a légzés szabályozása a nyolcágú jóga negyedik ágaként, nem minden légzőgyakorlat. |
-| dháraná / dhjána | dháraná: összpontosítás; dhjána: elmélyedés, meditáció | A két ág külön lépcső, nem szinonima. |
+| Koffein és alvás témalap | Várandóssági határ az EFSA szerint (200 mg) | 🟠 3.1 |
+| Viparíta karaní mudrá | Várandósság: a klasszikus, emelt medencés forma | 🟠 3.2 |
+| Trátaka | A hagyományos gyógyító állítás kommentárja | 🟡 3.7 |
+| Fordított hasi légzés | Ütemező-adagolás | 🟡 3.7 |
+
+**Szkriptes lefedettség (ebben a körben is ellenőrizve):**
+- Minden tartást leíró légzés-adatlap `visszatartas` jelölőt vagy a tartásos változatra szóló kontraindikációt visel.
+- Minden hiperventilációs technika `hiperventillacio` jelölőt visel, és a jelölő szövege a tetániát, az agyi érszűkületet és az epilepsziás roham kockázatát is megnevezi (`src/data/breathwork/taxonomy.ts:215`).
+- A bandhák közös ellenjavallat-listát és tanári kikötést kapnak, végrehajtási lépés nélkül.
+- Az ászanatervező várandósságnál, friss vagy kisugárzó fájdalmú sérvnél és 6 hónapon belüli műtétnél nem készít tervet (`src/lib/asana-planner.ts:83`); magas vérnyomásnál és zöldhályognál a fordított, fokozott és 3+ nehézségű helyzetek kimaradnak (`:263`).
+- A bevezető levelek általános biztonsági mondata (`src/lib/intro-letters.ts:33`) és a légzéses leckék megállási szabálya (`:343`, `:370`) a 4:6, illetve 5:5 ritmushoz könnyebb kezdést ad.
 
 ## 5. Erősségek
 
-- **Egységes kockázati figyelmeztetések** (`src/data/breathwork/taxonomy.ts:209`): a hiperventiláció élettana pontos (hipokapnia, agyi érszűkület, tetánia, epilepsziás roham hajlamosaknál), és a víz és a vezetés tilalma külön jelölőt kap.
-- **Ütemező-nyilatkozat** (`src/components/breath-pacer.tsx:266`): a kontraindikációk elolvasása, a testhelyzet, a környezet és a stop-szabály egy mondatban, a 4–5. nehézségnél haladó kiegészítéssel.
-- **Tévhitek és ígéretek:** a teljes szöveganyagban nincs „több oxigén”, „méregtelenít” vagy gyógyítási ígéret helyeslő formában. A hagyományos állítások forráshoz kötve, „nem igazolt” kerettel szerepelnek, a mantráknál a „gyógyító” elnevezés mellett orvosi nyilatkozattal.
-- **Bandhák:** csak az élettani történés és a tiltó helyzetek szerepelnek, végrehajtási lépés nélkül, tanárhoz kötve.
-- **Lótuszülés:** a forgás a csípőből jön, térdfájdalomnál azonnali megállás, félig lótuszülés és párna mint alternatíva.
+- **Légzés-biokémia:** a hipokapnia, a légzési alkalózis, a szabad kalcium csökkenése és a tetánia összefüggése a Fogalomtárban (`glossary/elettan.ts:179`) és a technikák adatlapjain egységes és pontos; a „lúgosító étrend” félreértését külön tisztázza.
+- **Tévhitek:** a „több oxigén” és az „agyfélteke-kapcsolgatás” állítást forráshoz kötve, árnyaltan cáfolja (`src/data/myths/index.ts:12`, `:27`, `:54`); a vagusideg „kapcsoló” mítoszát is (`lifestyle/pillars.ts:88`).
+- **Kortizol:** a Fogalomtár kimondja, hogy egy-egy nyál- vagy vérminta keveset mond (`glossary/elettan.ts:352`).
+- **Neurokémia:** a jóga nidrá dopamin-adatát a mintaszámmal (8 fő) és a becslés módjával közli (`meditations/hindu-joga.ts:324`).
+- **Új meditációk (130-136):** mind kezdő szintű, alap óvatosságú; a bizonyítékszint „előzetes”, és a rövid gyakorlások kis hatását (Schumer 2018) őszintén közli.
+- **Bevezető levelek:** a figyelem elkalandozásának, a zsibbadásnak és az erős érzelemnek a kezelése konkrét (`src/lib/intro-letters.ts:441`, `:443`).
 
 ## 6. Korlátok
 
-- A bizottság a forrásfájlokat és a közzétett blogcikkeket vizsgálta. A Skool-tananyag, a tréning élő tartalma és a bevezető levelek az első körben átnézett szövegnél nem változtak, ezért most nem kerültek újra sorra.
-- A történeti adatok ellenőrzése (évszámok, szerzők) külön lista alapján, emberi lektorálással végzendő: `docs/lektori-lista-2026-12-13.md`.
+- A Skool-tananyag és a tréning élő tartalma nincs a forrásfájlokban, ezért nem vizsgáltuk.
+- A közzétett blogcikkeket a piszkozatok (`docs/blog-piszkozatok/`) alapján néztük; az adatbázis szövege a 2. kör és a december 13-i frissítés migrációi szerint ezekkel egyezik.
+- A történeti adatok (évszámok, szerzők) ellenőrzése emberi lektorálást igényel: `docs/lektori-lista-2026-12-13.md`.
