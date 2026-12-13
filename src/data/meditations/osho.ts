@@ -76,7 +76,7 @@ export const osho: Meditation[] = [
         "Ízületi, gerinc- vagy térdproblémák: az ugrálás sérülést okozhat.",
         "Asztma: a gyors légzés rohamot provokálhat.",
       ],
-      safety: "Csak egészséges felnőtteknek, lehetőleg tapasztalt vezetővel. Az ugrálás puha, csúszásmentes talajon történjen, a katarzis során senki ne sértse magát vagy mást. Szédülés, mellkasi fájdalom vagy pánik esetén azonnal térj át nyugodt légzésre. Traumával élők ne kezdjenek katarzis-alapú gyakorlatba szakember nélkül.",
+      safety: "Csak egészséges felnőtteknek, lehetőleg tapasztalt vezetővel. Az ugrálás puha, csúszásmentes talajon történjen, a katarzis során senki ne sértse magát vagy mást. Szédülés, mellkasi fájdalom vagy pánik esetén azonnal térj át nyugodt légzésre. Állva végzett gyors légzésnél szédülés, zsibbadás vagy látászavar esetén azonnal ülj vagy feküdj le, és lélegezz lassan orron át: állva a túllégzés ájulást és elesést okozhat. Traumával élők ne kezdjenek katarzis-alapú gyakorlatba szakember nélkül.",
     },
     practice: {
       posture: "Állva, szabad mozgással, bekötött szemmel; a negyedik fázisban mozdulatlan állás.",
@@ -334,7 +334,7 @@ export const osho: Meditation[] = [
         "Asztma, krónikus légzőszervi betegség: ellenjavallt.",
         "Pszichózis, bipoláris zavar, disszociáció, kezeletlen trauma: ellenjavallt.",
       ],
-      safety: "Csak egészséges felnőtteknek, tapasztalt vezetővel. Ha zsibbadás, görcs vagy szédülés jelentkezik, lassíts, és lélegezz nyugodtan az orron át. Soha ne gyakorold vízben vagy vezetés előtt.",
+      safety: "Csak egészséges felnőtteknek, tapasztalt vezetővel. Ha zsibbadás, görcs vagy szédülés jelentkezik, lassíts, és lélegezz nyugodtan az orron át. Soha ne gyakorold vízben vagy vezetés előtt. Állva végzett gyors légzésnél szédülés, zsibbadás vagy látászavar esetén azonnal ülj vagy feküdj le, és lélegezz lassan orron át: állva a túllégzés ájulást és elesést okozhat.",
     },
     practice: {
       posture: "Állás laza térdekkel, majd ülés.",

@@ -80,8 +80,15 @@ export type BreathRhythm = {
   rate: string;
   /** A ritmusprofil szöveges leírása (körök, fokozatok, változatok). */
   pattern: string;
-  /** Kínálunk-e ütemezőt. Magas kockázatú technikánál soha. */
+  /** Kínálunk-e ütemezőt. Magas kockázatú és 4-es vagy nehezebb technikánál soha. */
   pacer: boolean;
+  /**
+   * Ismétlésszámhoz kötött technikáknál (pl. 4-7-8, oroszlánlégzés) az ütemező percek helyett körszámot kínál,
+   * az első elem a kezdő adag és az alapértelmezés. Ha hiányzik, az ütemező 1, 3 vagy 5 percig fut.
+   */
+  pacerCycles?: number[];
+  /** Ha igaz, az ütemező „gyorsabb számolás” kapcsolót is kínál (az arány marad, a fázisok 60%-ra rövidülnek). */
+  pacerFastCount?: boolean;
 };
 
 export type Breathwork = {

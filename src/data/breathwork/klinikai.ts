@@ -51,7 +51,7 @@ export const klinikai: Breathwork[] = [
       cycle: "Akutan 1-3 sóhaj; gyakorlásként 5 perc folyamatos ismétlés naponta.",
     },
     science: {
-      body: "Balban és munkatársai (2023, Cell Reports Medicine) egy hónapig, napi 5 percig hasonlították össze a ciklikus sóhajtást, a dobozlégzést, a ciklikus hiperventillációt és a mindfulness-meditációt 108 résztvevőnél. A ciklikus sóhajtás javította legjobban a pozitív hangulatot, és a nyugalmi légzésszámot is csökkentette; a légzéses gyakorlatok összességében nagyobb hangulatjavulást hoztak, mint a meditáció.\n\nA második belégzés növeli a tüdő térfogatát és a felületaktív anyag eloszlását, javítja a gázcserét. A hosszú kilégzés a légzési szinusz-aritmia révén lassítja a szívet. A spontán sóhaj a stressz utáni „megkönnyebbülés” természetes kísérője (Vlemincx és mtsai, 2013).",
+      body: "Balban és munkatársai (2023, Cell Reports Medicine) egy hónapig, napi 5 percig hasonlították össze a ciklikus sóhajtást, a dobozlégzést, a ciklikus hiperventilációt és a mindfulness-meditációt 108 résztvevőnél. A ciklikus sóhajtás javította legjobban a pozitív hangulatot, és a nyugalmi légzésszámot is csökkentette; a légzéses gyakorlatok összességében nagyobb hangulatjavulást hoztak, mint a meditáció.\n\nA második belégzés újranyithatja a kissé összeesett léghólyagocskákat (a spontán sóhaj élettani szerepe, Li és mtsai, 2016). A hosszú kilégzés a légzési szinusz-aritmia révén lassítja a szívet. A spontán sóhaj a stressz utáni „megkönnyebbülés” természetes kísérője (Vlemincx és mtsai, 2013).",
       mechanisms: [
         "Atelektázia-ellenes hatás: az összeesett alveolusok újranyílása",
         "Megnyújtott kilégzés: légzési szinusz-aritmia, paraszimpatikus fék",
@@ -150,7 +150,7 @@ export const klinikai: Breathwork[] = [
     ],
     contraindications: {
       level: "alap",
-      risks: [],
+      risks: ["visszatartas"],
       items: [
         "Pánikrohamban az üres tüdős tartás fokozhatja a légszomj-érzést: ilyenkor a tartások nélküli megnyújtott kilégzés jobb.",
         "Kezeletlen magas vérnyomás, szívbetegség: a tartásokat rövidítsd 2 másodpercre.",
@@ -205,7 +205,7 @@ export const klinikai: Breathwork[] = [
       body: "Vaschillo szovjet kutató az 1980-as években, űrhajósok vizsgálata közben figyelte meg, hogy a szív-érrendszer egy bizonyos légzésszámnál rezonanciába kerül. Lehrer és Vaschillo a Rutgers Egyetemen dolgozta ki a rezonancia-frekvenciás HRV-biofeedbacket, amelyben a gyakorló a monitoron látott szívritmus-hullámokhoz igazítja a légzését.\n\nStephen Elliott 2005-ben „koherens légzés” néven, kb. 5 légzés/perc tempóval tette egyszerűen gyakorolhatóvá; Brown és Gerbarg pszichiáterek a klinikai gyakorlatba is beépítették.",
     },
     method: {
-      body: "A gyakorló orron át, egyenletesen lélegzik, a belégzés és a kilégzés egyaránt kb. 5,5 másodperc, tartás nélkül; a fázisok folyamatosan, törés nélkül fordulnak át egymásba. A légzés lágy és nem túl mély (a túlzott térfogat hiperventillációhoz vezet), a rekeszizom dolgozik.\n\nAz egyéni rezonanciafrekvencia 4,5 és 6,5 légzés/perc között van (többnyire a magasabb termetűeknél lassabb); HRV-mérővel pontosítható, de gyakorlati célra az 5,5-ös tempó a legtöbb embernek megfelel. Ütemező (vizuális vagy hangjelzés) segíti a pontos tartást.",
+      body: "A gyakorló orron át, egyenletesen lélegzik, a belégzés és a kilégzés egyaránt kb. 5,5 másodperc, tartás nélkül; a fázisok folyamatosan, törés nélkül fordulnak át egymásba. A légzés lágy és nem túl mély (a túlzott térfogat hiperventilációhoz vezet), a rekeszizom dolgozik.\n\nAz egyéni rezonanciafrekvencia 4,5 és 6,5 légzés/perc között van (többnyire a magasabb termetűeknél lassabb); HRV-mérővel pontosítható, de gyakorlati célra az 5,5-ös tempó a legtöbb embernek megfelel. Ütemező (vizuális vagy hangjelzés) segíti a pontos tartást.",
       mechanics: [
         "Egyenlő belégzés és kilégzés, tartás nélkül",
         "Kb. 5,5 légzés/perc, folyamatos átmenetekkel",
@@ -235,7 +235,7 @@ export const klinikai: Breathwork[] = [
       risks: [],
       items: [
         "Ha a lassú tempó légszomjat okoz, kezdd 6,5 légzés/perccel, és fokozatosan lassíts.",
-        "A túl mély légzés szédülést, zsibbadást okozhat (hiperventilláció): tartsd lágyan a térfogatot.",
+        "A túl mély légzés szédülést, zsibbadást okozhat (hiperventiláció): tartsd lágyan a térfogatot.",
         "Alacsony vérnyomásnál a gyakorlás után lassan állj fel.",
         "Gyógyszeresen kezelt szívritmuszavar esetén orvosi egyeztetés javasolt.",
       ],
@@ -275,6 +275,8 @@ export const klinikai: Breathwork[] = [
       rate: "kb. 3/perc",
       pattern: "4 számolás belégzés orron, 7 számolás tartás, 8 számolás hallható, „suhogó” kilégzés szájon át. Az arány a lényeg; a számolás tempója egyénileg gyorsítható.",
       pacer: true,
+      pacerCycles: [4, 8],
+      pacerFastCount: true,
     },
     summary:
       "4 másodperces orrbelégzés, 7 másodperces tartás és 8 másodperces, hallható szájkilégzés, a nyelv hegye végig a felső fogak mögött. Andrew Weil a jógikus visama vritti (egyenlőtlen arányú légzés) alapján tette ismertté elalvás és szorongás esetére; a hosszú kilégzés erős lassító hatású.",
@@ -315,7 +317,7 @@ export const klinikai: Breathwork[] = [
     ],
     contraindications: {
       level: "alap",
-      risks: [],
+      risks: ["visszatartas"],
       items: [
         "A 7 másodperces tartás kezdőknél szédülést okozhat: első alkalommal ülve gyakorold, és gyorsítsd a számolást.",
         "Pánikrohamban a tartás fokozhatja a légszomj-érzést: ilyenkor a tartás nélküli megnyújtott kilégzés jobb.",
@@ -354,7 +356,7 @@ export const klinikai: Breathwork[] = [
       pacer: false,
     },
     summary:
-      "Konsztantyin Butejko orvos rendszere, amely a krónikus, rejtett túllégzést (hiperventillációt) kívánja korrigálni: csendes orrlégzés, a légzési térfogat tudatos csökkentése enyhe levegőéhségig, és a „kontrollszünet” nevű egyszerű lélegzetvisszatartási teszt. Asztmában a légzéses gyakorlatok a tüneteket és az életminőséget javíthatják.",
+      "Konsztantyin Butejko orvos rendszere, amely a krónikus, rejtett túllégzést (hiperventilációt) kívánja korrigálni: csendes orrlégzés, a légzési térfogat tudatos csökkentése enyhe levegőéhségig, és a „kontrollszünet” nevű egyszerű lélegzetvisszatartási teszt. Asztmában a légzéses gyakorlatok a tüneteket és az életminőséget javíthatják.",
     history: {
       period: "1950-es évek (Szovjetunió); nemzetközi terjedés az 1990-es évektől",
       figures: ["Konsztantyin Butejko (1923-2003)", "Patrick McKeown", "Peter Kolb"],
@@ -434,16 +436,16 @@ export const klinikai: Breathwork[] = [
       pacer: false,
     },
     summary:
-      "Brit fizioterápiás program, amely a rekeszizom-légzést, a relaxációt, a beszéd közbeni légzést és a tünetek megértését kapcsolja össze. Hiperventillációs szindrómában, diszfunkcionális légzésben és asztmában alkalmazzák; egy randomizált vizsgálatban asztmás betegek tüneteit és szorongását csökkentette.",
+      "Brit fizioterápiás program, amely a rekeszizom-légzést, a relaxációt, a beszéd közbeni légzést és a tünetek megértését kapcsolja össze. Hiperventilációs szindrómában, diszfunkcionális légzésben és asztmában alkalmazzák; egy randomizált vizsgálatban asztmás betegek tüneteit és szorongását csökkentette.",
     history: {
       period: "1960-as évek (Papworth Kórház, Cambridge)",
-      figures: ["L. C. Lum (a hiperventillációs szindróma kutatója)", "Elizabeth Holloway", "Robert West"],
+      figures: ["L. C. Lum (a hiperventilációs szindróma kutatója)", "Elizabeth Holloway", "Robert West"],
       texts: [
         "L. C. Lum: Hyperventilation: the tip and the iceberg (Journal of Psychosomatic Research, 1975)",
         "Holloway, West: Integrated breathing and relaxation training (the Papworth method) for adults with asthma in primary care: a randomised controlled trial (Thorax, 2007)",
         "Courtney: The functions of breathing and its dysfunctions and their relationship to breathing therapy (2009)",
       ],
-      body: "A módszer az 1960-as években a cambridge-i Papworth Kórház fizioterapeutái körében alakult ki, a hiperventillációs szindróma kutatójának, L. C. Lumnak a munkájával összefüggésben. Lum írta le, hogy a krónikus túllégzés sokféle testi tünetet (szédülés, mellkasi szorítás, zsibbadás) okozhat.\n\nHolloway és West 2007-ben a Thorax című folyóiratban publikált randomizált vizsgálatukban mutatták ki, hogy a Papworth-módszer asztmás betegeknél csökkenti a légzési tüneteket és a szorongást.",
+      body: "A módszer az 1960-as években a cambridge-i Papworth Kórház fizioterapeutái körében alakult ki, a hiperventilációs szindróma kutatójának, L. C. Lumnak a munkájával összefüggésben. Lum írta le, hogy a krónikus túllégzés sokféle testi tünetet (szédülés, mellkasi szorítás, zsibbadás) okozhat.\n\nHolloway és West 2007-ben a Thorax című folyóiratban publikált randomizált vizsgálatukban mutatták ki, hogy a Papworth-módszer asztmás betegeknél csökkenti a légzési tüneteket és a szorongást.",
     },
     method: {
       body: "A program öt elemre épül: a tünetek és a légzés kapcsolatának megértése (edukáció); a rekeszizom-légzés tanulása orron át, lassú tempóban; relaxációs tréning; a légzés beépítése a beszédbe és a mindennapi tevékenységekbe; a stresszhelyzetek felismerése és kezelése.\n\nA fizioterapeuta egyénileg, általában 5 alkalom alatt vezeti végig a beteget. A légzés lassú, alhasi, orron át történik; a beszédben a gyakorló megtanul rövidebb mondatokat mondani, és a szünetekben orron át levegőt venni a kapkodó szájbelégzés helyett.",
@@ -456,7 +458,7 @@ export const klinikai: Breathwork[] = [
       cycle: "Kb. 5 terápiás alkalom, napi otthoni gyakorlás (10-15 perc).",
     },
     science: {
-      body: "Holloway és West (2007) vizsgálatában a Papworth-módszer asztmás felnőtteknél 12 hónap után is csökkentette a légzési tüneteket, a szorongást és a depressziót, a légzésfunkció változása nélkül. A Cochrane 2020-as áttekintése a légzéses gyakorlatokat asztmában életminőség-javítónak találta.\n\nDiszfunkcionális légzésben és hiperventillációs szindrómában a légzésfizioterápia a tüneteket csökkentheti, bár a kutatások kis mintásak.",
+      body: "Holloway és West (2007) vizsgálatában a Papworth-módszer asztmás felnőtteknél 12 hónap után is csökkentette a légzési tüneteket, a szorongást és a depressziót, a légzésfunkció változása nélkül. A Cochrane 2020-as áttekintése a légzéses gyakorlatokat asztmában életminőség-javítónak találta.\n\nDiszfunkcionális légzésben és hiperventilációs szindrómában a légzésfizioterápia a tüneteket csökkentheti, bár a kutatások kis mintásak.",
       mechanisms: [
         "A túllégzés korrekciója: normalizált CO2-szint",
         "Rekeszizom-légzés: a mellkasi segédizmok tehermentesítése",
@@ -466,7 +468,7 @@ export const klinikai: Breathwork[] = [
       evidence: "mersekelt",
     },
     indications: [
-      "Hiperventillációs szindróma, diszfunkcionális légzés",
+      "Hiperventilációs szindróma, diszfunkcionális légzés",
       "Asztma (kiegészítő kezelésként)",
       "Szorongással járó légzési tünetek",
       "Beszéd közbeni légszomj",
@@ -791,7 +793,7 @@ export const klinikai: Breathwork[] = [
     ],
     contraindications: {
       level: "alap",
-      risks: [],
+      risks: ["visszatartas"],
       items: [
         "Pánikrohamban a tartás fokozhatja a légszomj-érzést: ilyenkor tartás nélküli légzés ajánlott.",
         "Ha a tartás szédülést okoz, rövidítsd 2 másodpercre.",

@@ -68,7 +68,8 @@ export function BreathworkBrowser({ cards }: { cards: BreathCard[] }) {
         (!f.hatas || c.effects.includes(f.hatas)) &&
         (!f.szint || c.level === f.szint) &&
         (!f.cel || c.goals.includes(f.cel)) &&
-        (!f.allapot || c.states.includes(f.allapot)) &&
+        // Állapot szerinti ajánlásban magas kockázatú, felügyeletet igénylő technika nem szerepel.
+        (!f.allapot || (c.states.includes(f.allapot) && c.cautionLevel !== "magas")) &&
         terms.every((t) => c.search.includes(t)),
     );
     // Állapot szerinti ajánlásnál a kíméletesebb, egyszerűbb technikák kerülnek előre.
@@ -120,6 +121,10 @@ export function BreathworkBrowser({ cards }: { cards: BreathCard[] }) {
                   <span>{state.caution}</span>
                 </p>
               )}
+              <p className="mt-4 text-xs leading-relaxed text-ink-soft">
+                Az ajánlásban csak önállóan is elkezdhető technikák szerepelnek; a magas kockázatú, felügyeletet igénylő
+                gyakorlatokat a teljes listában, a szűrők törlése után találod.
+              </p>
             </div>
           </div>
         )}

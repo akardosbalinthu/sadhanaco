@@ -11,6 +11,8 @@ import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { Crosslinks } from "@/components/crosslinks";
 import { FromTheBlog } from "@/components/blog-links";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
+import { SeatingNote } from "@/components/seating-note";
+import { needsSeatingNote } from "@/data/seating";
 
 export const dynamicParams = false;
 // Az „Erről a blogon írtam” blokk miatt: cikk közzétételekor a blog címkéje frissíti, egyébként óránként.
@@ -288,6 +290,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
               ["Előfeltételek", m.practice.prerequisites],
             ]}
           />
+          {needsSeatingNote(m.practice.posture) && <SeatingNote />}
         </Section>
 
         <Crosslinks from={`m:${m.slug}`} targets={["b", "t"]} />

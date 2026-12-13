@@ -33,7 +33,7 @@ export const SCHOOLS: Record<
     region: "India, 1969-től világszerte",
     era: "tantrikus gyökerek · mai formájában Yogi Bhajan tanításából (1969-től)",
     description:
-      "A kundaliní-jóga dinamikus, gyakran szájon át végzett, ritmikus légzéseket kapcsol testtartásokhoz, zárakhoz és mantrához. A technikák egy része a klasszikus pránájáma változata, más része a 20. századi tanítási anyagban jelent meg. Sok gyakorlat élénkítő, hiperventillációs összetevővel.",
+      "A kundaliní-jóga dinamikus, gyakran szájon át végzett, ritmikus légzéseket kapcsol testtartásokhoz, zárakhoz és mantrához. A technikák egy része a klasszikus pránájáma változata, más része a 20. századi tanítási anyagban jelent meg. Sok gyakorlat élénkítő, hiperventilációs összetevővel.",
   },
   tibeti: {
     letter: "C",
@@ -83,7 +83,7 @@ export const SCHOOLS: Record<
   katarzis: {
     letter: "H",
     label: "Katarzis-alapú, alkalizáló és tudatállapot-módosító légzésmunka",
-    short: "Katarzis és hiperventilláció",
+    short: "Katarzis és hiperventiláció",
     region: "Észak-Amerika, Európa",
     era: "1970-es évektől",
     description:
@@ -124,8 +124,8 @@ export const EFFECTS: Record<BreathEffectId, { label: string; short: string; des
     description: "Csökkentett légzésvolumen vagy légzésvisszatartás: a szén-dioxid iránti érzékenység csökkentése, a légszomj tűrése.",
   },
   hiperventillacios: {
-    label: "Hiperventillációs, hipokapniás-alkalizáló",
-    short: "Hiperventillációs",
+    label: "Hiperventilációs, hipokapniás-alkalizáló",
+    short: "Hiperventilációs",
     description: "A szükségletnél nagyobb légzésperctérfogat: a vér CO2-szintje csökken, a pH emelkedik (respiratorikus alkalózis), az agyi erek szűkülnek.",
   },
   huto: {
@@ -213,9 +213,9 @@ export const RISKS: Record<BreathRiskId, { label: string; warning: string }> = {
       "A hosszú légzésvisszatartás emeli a vérnyomást, lassíthatja vagy zavarhatja a szívritmust, és hipoxiához vezethet. Soha ne erőltesd a légszomj erős jelzésein túl; szív- és érrendszeri betegségben, kezeletlen magas vérnyomásban, várandósan kerüld.",
   },
   hiperventillacio: {
-    label: "Hiperventilláció",
+    label: "Hiperventiláció",
     warning:
-      "A felgyorsított, mély légzés csökkenti a vér szén-dioxid-szintjét: zsibbadás, izomgörcs (tetánia), szédülés, szívdobogás, ritkán ájulás léphet fel, és az agyi erek szűkülése miatt hajlamos személyeknél epilepsziás roham is kiváltódhat. Pánikbetegségben, epilepsziában, szívbetegségben, várandósan nem ajánlott. Utána tilos azonnal légzésvisszatartásos merülést végezni.",
+      "A felgyorsított, mély légzés csökkenti a vér szén-dioxid-szintjét: zsibbadás, izomgörcs (tetánia), szédülés, szívdobogás, ritkán ájulás léphet fel, és az agyi erek szűkülése miatt hajlamos személyeknél epilepsziás roham is kiváltódhat. Pánikbetegségben, epilepsziában, szívbetegségben, várandósan nem ajánlott. Utána tilos azonnal légzésvisszatartásos merülést végezni. Csak ülve vagy fekve gyakorold: állva az ájulás eleséssel és sérüléssel járhat.",
   },
   tudopakolas: {
     label: "Tüdőpakolás és nyomásváltozás",
@@ -264,8 +264,8 @@ export const STATES: Record<BreathStateId, { label: string; feeling: string; dir
     label: "Akut stressz, pánik közeli állapot",
     feeling: "Hevesen ver a szív, kapkodó, felső mellkasi légzés, szorító érzés, „nem kapok levegőt”.",
     direction: "Egy-két fiziológiás sóhaj, majd lassú, megnyújtott kilégzés orron át; semmi visszatartás, semmi gyorsítás.",
-    why: "Pánik közelében a légzés gyakran túl gyors, és a vér CO2-szintje csökken, ami maga is fokozza a tüneteket. A hosszabb kilégzés a baroreflexen és a vagus-idegen át lassítja a szívet; a fiziológiás sóhaj egy-két ciklus alatt megnyitja az összeesett léghólyagocskákat, és csökkenti a légszomj érzését.",
-    caution: "Ilyenkor kerüld a hosszú légzésvisszatartást és minden hiperventillációs technikát. Ha a tünetek mellkasi fájdalommal, kisugárzó fájdalommal, ájulással járnak, hívj orvost.",
+    why: "Pánik közelében a légzés gyakran túl gyors, és a vér CO2-szintje csökken, ami maga is fokozza a tüneteket. A hosszabb kilégzés a baroreflexen és a vagus-idegen át lassítja a szívet; a fiziológiás sóhaj második belégzése újranyithatja a kissé összeesett léghólyagocskákat, ami sokaknál gyorsan enyhíti a légszomj érzését.",
+    caution: "Ilyenkor kerüld a hosszú légzésvisszatartást és minden hiperventilációs technikát. Ha a tünetek mellkasi fájdalommal, kisugárzó fájdalommal, ájulással járnak, hívj orvost.",
   },
   alvas: {
     label: "Elalvási nehézség",
@@ -277,7 +277,7 @@ export const STATES: Record<BreathStateId, { label: string; feeling: string; dir
   faradt: {
     label: "Fáradtság, délutáni energiamélypont",
     feeling: "Tompaság, ásítozás, nehéz koncentrálni, elnehezült test.",
-    direction: "Rövid, élénkítő, aktív belégzésű vagy pumpáló légzés: jobb orrlyukas belégzés, fújtató légzés, szakaszos belégzés, néhány körben.",
+    direction: "Rövid, élénkítő, aktív belégzésű vagy pumpáló légzés: jobb orrlyukas belégzés, szakaszos belégzés, lassú tempójú kapálabháti, néhány körben.",
     why: "A gyorsabb, hangsúlyos belégzésű légzés növeli a szimpatikus aktivitást, a szívfrekvenciát és az éberséget; néhány perc elég. A hatás rövid távú: tartós fáradtságnál az alvás, a táplálkozás és a mozgás a fő kérdés.",
     caution: "Az élénkítő technikák magas vérnyomás, szívbetegség, epilepszia és várandósság esetén nem ajánlottak; szédülésnél azonnal térj vissza a nyugodt légzéshez.",
   },
@@ -291,8 +291,8 @@ export const STATES: Record<BreathStateId, { label: string; feeling: string; dir
     label: "Elfojtott feszültség, bent rekedt érzelmek",
     feeling: "Szorítás a mellkasban, összeszorított állkapocs, bent rekedt düh vagy sírás, „be vagyok zárva”.",
     direction: "Enyhébb formában hangadás, oroszlánlégzés, mély, vibráló kilégzés; erőteljesebb formában aktív, alkalizáló vagy összekapcsolt légzés, kizárólag biztonságos keretben.",
-    why: "A hangos, aktív kilégzés és a test mozgása levezeti a felgyűlt szimpatikus feszültséget; a hiperventillációs technikák erős testi élménnyel (bizsergés, remegés) és érzelmi felszabadulással járhatnak, ezt a résztvevők gyakran megkönnyebbülésként írják le.",
-    caution: "A hiperventillációs és katarzis-alapú légzés kezeletlen trauma, PTSD, pánikbetegség, epilepszia, szívbetegség, magas vérnyomás, pszichiátriai betegség és várandósság esetén nem ajánlott. Kezdd a szelídebb, hangadásos formákkal, és az intenzív módszereket tapasztalt vezetővel végezd, soha ne víz közelében.",
+    why: "A hangos, aktív kilégzés és a test mozgása levezeti a felgyűlt szimpatikus feszültséget; a hiperventilációs technikák erős testi élménnyel (bizsergés, remegés) és érzelmi felszabadulással járhatnak, ezt a résztvevők gyakran megkönnyebbülésként írják le.",
+    caution: "A hiperventilációs és katarzis-alapú légzés kezeletlen trauma, PTSD, pánikbetegség, epilepszia, szívbetegség, magas vérnyomás, pszichiátriai betegség és várandósság esetén nem ajánlott. Kezdd a szelídebb, hangadásos formákkal, és az intenzív módszereket tapasztalt vezetővel végezd, soha ne víz közelében.",
   },
   teljesitmeny: {
     label: "Vizsga, előadás, verseny előtt",

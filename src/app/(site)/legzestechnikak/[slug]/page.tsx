@@ -14,6 +14,8 @@ import { BreathPacer } from "@/components/breath-pacer";
 import { linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
+import { SeatingNote } from "@/components/seating-note";
+import { needsSeatingNote } from "@/data/seating";
 
 /** Igaz, ha a nemzetközi név már szerepel az eredeti megnevezésben (pl. angol nyelvű technikáknál). */
 function sameName(original: string, international: string): boolean {
@@ -138,9 +140,10 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
   const next = BREATHWORKS[idx + 1];
   const related = (b.related ?? []).map(getBreathwork).filter((r): r is Breathwork => Boolean(r));
   const url = absoluteUrl(`/legzestechnikak/${b.slug}`);
-  const safetyFirst = b.contraindications.level !== "alap";
   const r = b.rhythm;
-  const showPacer = r.pacer && r.steps && b.contraindications.level !== "magas";
+  const showPacer = Boolean(r.pacer && r.steps && b.contraindications.level !== "magas");
+  // Ha van ütemező, a kontraindikációk mindig elé kerülnek: az ütemező nyilatkozata ezekre hivatkozik.
+  const safetyFirst = b.contraindications.level !== "alap" || showPacer;
 
   return (
     <main className="py-12 sm:py-16">
@@ -267,12 +270,14 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
         {safetyFirst && <SafetyBlock b={b} />}
 
         {showPacer && r.steps ? (
-          <BreathPacer steps={r.steps} />
+          <BreathPacer steps={r.steps} cycles={r.pacerCycles} fastCount={r.pacerFastCount} />
         ) : (
           <p className="rounded-lg border border-line p-4 text-sm leading-relaxed text-ink-soft">
             {b.contraindications.level === "magas"
               ? "Ehhez a technikához nem kínálok légzésütemezőt: a kockázata miatt képzett oktató jelenlétében, személyes vezetéssel tanulható biztonságosan."
-              : "Ennek a technikának a ritmusa nem követhető egyenletes ütemezővel (túl gyors, szabad vagy mozgáshoz kötött), ezért itt nincs légzésütemező."}
+              : b.difficulty >= 4
+                ? "Ehhez a technikához nem kínálok légzésütemezőt: a fázisok fokozatos nyújtása tanári útmutatást igényel, és a kezdő ritmusnál hosszabb tartásokat önállóan nem érdemes gyakorolni."
+                : "Ennek a technikának a ritmusa nem követhető egyenletes ütemezővel (túl gyors, szabad vagy mozgáshoz kötött), ezért itt nincs légzésütemező."}
           </p>
         )}
 
@@ -332,6 +337,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
               ["Előfeltételek", b.practice.prerequisites],
             ]}
           />
+          {needsSeatingNote(b.practice.posture) && <SeatingNote />}
         </Section>
 
         <Crosslinks from={`b:${b.slug}`} targets={["m", "t"]} />

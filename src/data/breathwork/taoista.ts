@@ -145,7 +145,7 @@ export const taoista: Breathwork[] = [
       "A mozgás és a légzés összehangolása erőkifejtésnél",
     ],
     contraindications: {
-      level: "alap",
+      level: "fokozott",
       risks: ["nyomas"],
       items: [
         "Magas vérnyomás, sérv, friss hasi műtét, várandósság: a fokozott hasűri nyomás miatt kerülendő.",
@@ -297,7 +297,7 @@ export const taoista: Breathwork[] = [
       "Az erőltetett és a spontán légzésszünet közti különbség megértése",
     ],
     contraindications: {
-      level: "fokozott",
+      level: "magas",
       risks: ["visszatartas"],
       items: [
         "A korai forrásokban leírt hosszú légzésvisszatartás ájulást és hipoxiás károsodást okozhat: ne kövesd.",
@@ -681,7 +681,7 @@ export const taoista: Breathwork[] = [
       risks: ["visszatartas"],
       items: [
         "A légzésvisszatartásos edzésgyakorlatokat szív- és érrendszeri betegségben, pánikbetegségben, várandósság alatt kerüld.",
-        "A gyors helyreállító légzés hosszan végezve hiperventillációhoz vezethet; ha szédülsz, lassíts.",
+        "A gyors helyreállító légzés hosszan végezve hiperventilációhoz vezethet; ha szédülsz, lassíts.",
         "A légzéslétrát a kényelmes határon túl ne nyújtsd.",
         "Küzdőgyakorlatok csak képzett oktató mellett.",
       ],

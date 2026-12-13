@@ -43,11 +43,19 @@ BREATHWORKS.forEach((b, i) => {
     if ((r.steps ?? []).some((s) => s.seconds < 1)) e("ütemező 1 mp-nél rövidebb fázissal");
   }
   // Biztonsági szabályok
-  if ((c.risks.includes("hiperventillacio") || c.risks.includes("tudopakolas")) && !c.risks.includes("viz")) e("hiperventilláció vagy tüdőpakolás víz-figyelmeztetés nélkül");
+  if ((c.risks.includes("hiperventillacio") || c.risks.includes("tudopakolas")) && !c.risks.includes("viz")) e("hiperventiláció vagy tüdőpakolás víz-figyelmeztetés nélkül");
   if (c.risks.includes("tudopakolas") && c.level !== "magas") e("tüdőpakolás nem magas kockázati szinten");
   if (b.states.includes("panik") && (c.risks.includes("hiperventillacio") || c.risks.includes("visszatartas") || b.difficulty > 2))
-    e("pánik állapothoz csak könnyű, visszatartás és hiperventilláció nélküli technika ajánlható");
-  if (b.states.includes("alvas") && c.risks.includes("hiperventillacio")) e("alvás állapothoz hiperventillációs technika");
+    e("pánik állapothoz csak könnyű, visszatartás és hiperventiláció nélküli technika ajánlható");
+  if (b.states.includes("alvas") && c.risks.includes("hiperventillacio")) e("alvás állapothoz hiperventilációs technika");
+  // Szakmai lektorálás (2026. december 13.) szabályai
+  if (r.pacer && b.difficulty >= 4) e("4-es vagy nehezebb technikához ütemező");
+  if ((r.steps ?? []).some((s) => (s.kind === "bent" || s.kind === "kint") && s.seconds >= 4) && !c.risks.includes("visszatartas"))
+    e("4 mp-es vagy hosszabb tartás visszatartás-címke nélkül");
+  if (b.difficulty === 5 && c.level !== "magas") e("5-ös nehézség nem magas kockázati szinten");
+  if (c.level === "magas" && b.states.length) e("magas kockázatú technika az állapot-ajánlóban");
+  if (c.level === "alap" && c.risks.some((x) => x !== "visszatartas")) e("kiemelt kockázat (a rövid tartáson kívül) alap szinten");
+  if (r.pacerCycles && (!r.pacer || r.pacerCycles.some((n) => !Number.isInteger(n) || n < 1))) e("hibás ütemező-körszám");
   walk(b, "", b.slug);
 });
 for (const b of BREATHWORKS) for (const r of b.related ?? []) if (!slugs.has(r)) errors.push(`${b.slug}: ismeretlen rokon slug: ${r}`);

@@ -62,7 +62,7 @@ export default function BreathworkPage() {
         <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-alert" aria-hidden />
         <p>
           Az enciklopédia ismeretterjesztő célú, nem orvosi tanács, és nem helyettesíti a képzett oktatót. A
-          légzésvisszatartásos, hiperventillációs és szabadtüdős technikák eszméletvesztést okozhatnak: soha ne gyakorold
+          légzésvisszatartásos, hiperventilációs és szabadtüdős technikák eszméletvesztést okozhatnak: soha ne gyakorold
           őket vízben, víz közelében vagy járművezetés közben. Szív- és érrendszeri, légúti, neurológiai vagy pszichiátriai
           betegség, illetve várandósság esetén előbb egyeztess orvosoddal.
         </p>

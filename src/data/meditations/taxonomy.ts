@@ -251,15 +251,15 @@ export const STATES: Record<
   befagyott: {
     label: "Tompa, lefagyott, elfojtott",
     feeling: "Energiahiány, elszakadtság a testtől, „semmit sem érzek”, vagy bent rekedt düh, sírás.",
-    direction: "Mozgás, ritmus, hangadás, fokozatos aktiválás; enyhébb esetben aktív, katarzis-alapú gyakorlatok.",
-    why: "A polivagális modell szerint a dorzális vagális „lefagyásból” a szimpatikus mobilizáción át vezet az út a nyugodt jelenlét felé. A ritmikus mozgás és a hangadás aktivál, majd a csendes szakaszban a rendszer természetesen lecsillapodhat.",
+    direction: "Mozgás, ritmus, hangadás, fokozatos aktiválás: séta, csikung, lassú tánc, dúdolás. Ha a test érzékelése tompa vagy távoli, nyitott szemmel, a környezetedre is figyelve gyakorolj. Intenzív, katarzis-alapú módszert csak tapasztalt vezetővel, élő alkalmon próbálj ki.",
+    why: "A népszerű, de élettani részleteiben vitatott polivagális modell szerint a dorzális vagális „lefagyásból” a szimpatikus mobilizáción át vezet az út a nyugodt jelenlét felé. A ritmikus mozgás és a hangadás aktivál, majd a csendes szakaszban a rendszer természetesen lecsillapodhat.",
     caution: "Ha a lefagyás traumához kötődik, vagy disszociációra hajlamos vagy, ne intenzív katarzissal kezdj: traumainformált szakember segítségével, apró lépésekben (titrálás, ingázás) haladj.",
   },
   ragodo: {
     label: "Rágódó, túlgondoló",
     feeling: "Körbejáró gondolatok, aggódás, belső monológ, amely nem áll le.",
     direction: "Nyitott monitorozás, címkézés, a gondolatok mint mentális események megfigyelése.",
-    why: "A rágódás az alapértelmezett hálózat (DMN) fokozott, önreferenciális működéséhez köthető. A gondolatok megfigyelése és megnevezése (dezcentrálás) csökkenti azonosulásunkat velük; ezt a mechanizmust az MBCT-kutatások igazolják.",
+    why: "A rágódás az alapértelmezett hálózat (DMN) fokozott, önreferenciális működéséhez köthető. A gondolatok megfigyelése és megnevezése (dezcentrálás) csökkenti azonosulásunkat velük; ezt a mechanizmust az MBCT-kutatások támogatják.",
     caution: "Súlyos depressziós epizódban a csendes, befelé forduló gyakorlás felerősítheti a rágódást: ilyenkor szakember kísérete javasolt.",
   },
   szetszort: {

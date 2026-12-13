@@ -47,7 +47,7 @@ export const tibeti: Breathwork[] = [
       cycle: "Egyszer 9 légzés a meditáció előtt; szükség esetén 2-3 sorozat.",
     },
     science: {
-      body: "Erre a gyakorlatra nincs célzott kutatás. Élettanilag a lassú, mély belégzés és a hangsúlyos kilégzés rövid sorozata a légzés tudatosításával és a váltott orrlyukas légzéshez hasonló figyelmi fókusszal jár. A kilenc légvétel túl kevés a jelentős hiperventillációhoz, de az erős kilégzések enyhe szédülést okozhatnak.",
+      body: "Erre a gyakorlatra nincs célzott kutatás. Élettanilag a lassú, mély belégzés és a hangsúlyos kilégzés rövid sorozata a légzés tudatosításával és a váltott orrlyukas légzéshez hasonló figyelmi fókusszal jár. A kilenc légvétel túl kevés a jelentős hiperventilációhoz, de az erős kilégzések enyhe szédülést okozhatnak.",
       mechanisms: [
         "Lassú belégzés, hangsúlyos kilégzés: a légzés tudatosítása",
         "Egyoldali orrlégzés: figyelmi fókusz",
@@ -179,7 +179,7 @@ export const tibeti: Breathwork[] = [
       pacer: false,
     },
     summary:
-      "A tibeti tantrikus hagyomány belső hő gyakorlata: erőteljes légzések, vázalégzéses tartások és a köldök alatti tűz vizualizációja, amely a gyakorlók testhőmérsékletét mérhetően megemelheti. A legmagasabb szintű, beavatáshoz kötött gyakorlatok egyike; a légzési összetevő hiperventillációt és hosszú tartást kombinál.",
+      "A tibeti tantrikus hagyomány belső hő gyakorlata: erőteljes légzések, vázalégzéses tartások és a köldök alatti tűz vizualizációja, amely a gyakorlók testhőmérsékletét mérhetően megemelheti. A legmagasabb szintű, beavatáshoz kötött gyakorlatok egyike; a légzési összetevő hiperventilációt és hosszú tartást kombinál.",
     history: {
       period: "Indiai tantrikus forrásokból (10-11. század), Naropa hat jógájának első gyakorlata",
       figures: ["Naropa", "Marpa", "Milarepa (1052-1135)", "Herbert Benson (kutató)", "Maria Kozhevnikov (kutató)"],
@@ -202,7 +202,7 @@ export const tibeti: Breathwork[] = [
       cycle: "A hagyományban tanári előírás szerinti, akár órákig tartó ülések; a ciklusok száma egyéni.",
     },
     science: {
-      body: "Kozhevnikov és munkatársai (2013) szerint a tummo „heves légzés” változata a maghőmérsékletet a normál tartományon belül 38,3 °C-ig emelte, míg a „szelíd légzés” és a puszta vizualizáció nem okozott jelentős emelkedést; a vázalégzés izometrikus munkája termogenezissel jár. Benson (1982) a perifériás hőmérséklet emelkedését értágulattal magyarázta.\n\nA heves légzés hiperventillációt és hipokapniát, a hosszú tartás hipoxiát és hiperkapniát okoz; a két hatás váltakozása a szimpatikus aktivációval és erős testi élményekkel jár.",
+      body: "Kozhevnikov és munkatársai (2013) szerint a tummo „heves légzés” változata a maghőmérsékletet a normál tartományon belül 38,3 °C-ig emelte, míg a „szelíd légzés” és a puszta vizualizáció nem okozott jelentős emelkedést; a vázalégzés izometrikus munkája termogenezissel jár. Benson (1982) a perifériás hőmérséklet emelkedését értágulattal magyarázta.\n\nA heves légzés hiperventilációt és hipokapniát, a hosszú tartás hipoxiát és hiperkapniát okoz; a két hatás váltakozása a szimpatikus aktivációval és erős testi élményekkel jár.",
       mechanisms: [
         "Izometrikus izommunka: termogenezis, maghőmérséklet-emelkedés",
         "Heves légzés: hipokapnia, szimpatikus aktiváció",

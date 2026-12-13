@@ -119,7 +119,7 @@ az mutatja, mit vár az olvasó (útmutató, lista, magyarázat). Ennél jobbat 
    (a Google kiemelt találata és a mesterséges intelligenciás keresők is innen idéznek).
 4. **Alcímek (##) kérdésként,** ahogy az emberek keresnek: „Mi történik a testedben stressz alatt?”.
 5. **Saját tapasztalat:** legalább egy konkrét helyzet Bálint gyakorlásából vagy tanításából (a hitelesség jele).
-6. **Biztonsági rész** ott, ahol légzésvisszatartás, hiperventilláció vagy egészségi állapot szóba kerül.
+6. **Biztonsági rész** ott, ahol légzésvisszatartás, hiperventiláció vagy egészségi állapot szóba kerül.
 7. **Gyakori kérdések** a végén (3–5 kérdés, rövid válasszal).
 8. **Források:** 3–8 tudományos vagy szakmai hivatkozás, linkkel (PubMed, egyetemek, szakmai szervezetek).
 9. **Belső linkek:** legalább 5 (pillér, 2–3 klaszter, enciklopédia-adatlap, `/ingyenes`).

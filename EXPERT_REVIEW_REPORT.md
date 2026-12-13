@@ -4,6 +4,24 @@
 
 **Bizottság (egy személyben):** mesteri jógaoktató (E-RYT 500+) · jógaanatómiai specialista · légzés- és meditációs mester · életmódorvos · klinikai idegtudós
 
+## Javítási állapot (2026. december 13., második kör)
+
+Az összes 🔴 kritikus és 🟡 finomhangolási észrevétel javítva, a 🟠 fontos észrevételek közül mindaz, ami a repóban elvégezhető. A lenti 1–7. fejezet az **eredeti audit** állapotát rögzíti; a javítások tételes listája a **8. fejezetben** van.
+
+| Terület | Audit | Javítás után |
+| --- | --- | --- |
+| Gyakorlásbiztonság és kockázatminimalizálás | 7/10 | **9/10** |
+| Kontraindikációk és orvosi/jogi felelősségvállalás | 8/10 | **9/10** |
+| Idegrendszeri és neurobiológiai pontosság | 6/10 | **8,5/10** |
+| Jógaanatómiai és biomechanikai precizitás | 5/10 | **8/10** |
+| Légzés-, meditációs pedagógia és tradicionális hitelesség | 7/10 | **8,5/10** |
+| Interaktív eszközök és UX biztonsági kialakítás | 6/10 | **8,5/10** |
+| **Átlag** | 6,5 | **8,6** |
+
+Ellenőrzés: `check-breathwork` 84/0 hiba (6 új biztonsági szabállyal), `check-meditations` 118/0, `check-mantras` 77/0, `check-crosslinks` OK, `tsc --noEmit` és `eslint` hibátlan; az ütemezőt böngészőben is kipróbáltuk (4-7-8: a kontraindikációk az ütemező fölött, 4 kör után automatikus leállás, tartás nélküli és gyorsított változat helyes ritmussal; az egyperces légzésnél nincs ütemező; ülésbiztonsági blokk a zazen adatlapon).
+
+A 10/10-hez hiányzó rész a repón kívül van: a Skool-videók, hanganyagok, a lótuszkurzus és az ászana-videótár a 7. fejezet listája szerint, valamint a belépési önértékelés tényleges beépítése a Skoolba.
+
 ---
 
 ## 0. A vizsgálat terjedelme és módszere
@@ -395,3 +413,59 @@ A CLAUDE.md 7.17 kivétele szerint az enciklopédia „nem lépésről lépésre
 - Lótuszkurzus: belépési kizáró okok, fokozatos csípőnyitás, éles térdfájdalom = azonnali kilépés, alternatív ülések egyenrangúként.
 - Ászana-videótár: minden videó elején módosítások (szék, fal, segédeszköz), a nyújtási érzés és az éles, szúró ízületi fájdalom megkülönböztetése.
 - Elérhetőség: hová írjon a tag, ha gyakorlás után napokig tartó nyugtalanságot, alvászavart, idegenségérzést tapasztal (és mikor forduljon orvoshoz, pszichológushoz).
+
+---
+
+## 8. Javítások tételesen (2026. december 13.)
+
+### 8.1 Kritikus riasztások
+
+| # | Javítás | Fájl(ok) |
+| --- | --- | --- |
+| RF-1 | Az IP 1 zárásából kikerült az Alkaline breathing; helyette 15 perces koherens légzés és személyes lezáró beszélgetés. A visszahozatal feltételei (csak élő, vezetett alkalom, önértékelés, tartás nélkül, max. 2 × 20 légvétel) az „Eldöntendő” részben. | `docs/tananyag.md` |
+| RF-2 | Az Osho csakra-meditáció helyett Osho Csakra Hangok (hangadás, lassú légzés), indoklással. | `docs/tananyag.md` |
+| RF-3 | Az ütemező technikára szabott adagot kap: `pacerCycles` (4-7-8: 4 vagy 8 kör, oroszlánlégzés: 3 vagy 5 kör), körszámlálóval és a kör végén automatikus leállással; tartásos ritmusnál az alapértelmezés 1 perc. | `src/types/breathwork.ts`, `src/components/breath-pacer.tsx`, `src/data/breathwork/klinikai.ts`, `kundalini.ts` |
+| RF-4 | Ha van ütemező, a kontraindikációs blokk mindig elé kerül; a nyilatkozat szövege „a fenti kontraindikációkra” hivatkozik, és az ülő vagy fekvő testhelyzetet is tartalmazza. | `src/app/(site)/legzestechnikak/[slug]/page.tsx`, `breath-pacer.tsx` |
+| RF-5 | Sétáló légzésvisszatartás: víz, kerékpár, forgalom teljes tiltása, szint `magas`. | `src/data/breathwork/sport.ts` |
+| RF-6 | Az állapot szerinti ajánló (légzés és meditáció) nem listáz `magas` szintű technikát, és ezt a felületen jelzi; a Wim Hof és az Alkaline breathing kikerült az „elfojtott” állapotból; a „befagyott” állapot iránya szelíd, nyitott szemű aktiválást ajánl, katarzist csak élő vezetéssel. Új ellenőrző szabály: magas szint nem lehet az ajánlóban. | `legzestechnikak/browser.tsx`, `meditaciok/browser.tsx`, `katarzis.ts`, `meditations/taxonomy.ts`, `scripts/check-breathwork.ts` |
+| RF-7 | Kötelező biztonsági keret a tananyagban: 9 kérdéses belépési önértékelés teendőkkel, egységes stop-szabály, a tartások általános szabálya, a nemkívánatos meditációs élmények kezelése (szünet, járó meditáció, elérhetőség). | `docs/tananyag.md` |
+
+### 8.2 Finomhangolások (🟡)
+
+| Észrevétel | Javítás | Fájl |
+| --- | --- | --- |
+| `aria-live="assertive"` | `polite` | `breath-pacer.tsx` |
+| Első percek figyelmeztetés | Új bevezető mondat (ülve vagy fekve; erőltetett fázisnál leállítás) | `breath-pacer.tsx` |
+| Kvíz előkészítő protokoll | Egységesen 3–5 fiziológiás sóhaj + 9 kör bhrámarí a kvízben és a tananyagban | `kviz/jelenlet/page.tsx`, `docs/tananyag.md` |
+| Ezoterikus zárórituálék | „Személyes lezáró beszélgetés” | `docs/tananyag.md` |
+| „Trauma rögzül a szövetekben”, Szvapna EEG | Pontos megfogalmazás; a turíja filozófiai fogalomként jelölve | `docs/tananyag.md` |
+| Metta „haragosok”, tonglen | Traumaérzékeny leckeszövegek, a sötét füst helyett választható semleges kép | `docs/tananyag.md` |
+| Fiziológiás sóhaj „felületaktív anyag” | Az alveolus-újranyitás óvatos megfogalmazása forrással (Li és mtsai, 2016) | `klinikai.ts`, `breathwork/taxonomy.ts` |
+| Állva végzett hiperventiláció | A hiperventilációs kockázati figyelmeztetés kiegészítve („Csak ülve vagy fekve…”), és az Osho dinamikus, Csakra Légzés adatlapon külön mondat | `breathwork/taxonomy.ts`, `meditations/osho.ts` |
+| Werntz 1983 | Gyenge, nem megerősített összefüggésként | `meditations/hindu-joga.ts` |
+| Kjaer 2002 (65%) | 8 fős minta és becsült érték jelölve | `meditations/hindu-joga.ts` |
+| Polivagális modell, MBCT | „népszerű, de vitatott”; „támogatják” | `meditations/taxonomy.ts` |
+| Nemkívánatos meditációs élmények | Gyakoriság és teendők az alapozó részben | `src/data/encyclopedia-basics.ts` |
+| Csontritkulás, porckorongsérv | Módosítás a gerinces levélben (kódban és a dokumentációban) | `src/lib/intro-letters.ts`, `docs/bevezeto-levelek.md` |
+| Belépési önértékelés (3.6) | Kérdések és teendők a tananyag biztonsági keretében | `docs/tananyag.md` |
+
+### 8.3 Fontos észrevételek (🟠), amelyek szintén javítva
+
+- **Tartás rövidítése az ütemezőben:** „Az adatlap szerint / Rövidebb (legfeljebb 2 mp) / Tartás nélkül” választó minden tartásos ritmusnál, magyarázó szöveggel; 4-7-8-nál „gyorsabb számolás” (`pacerFastCount`, az arány marad, 60%-os fázisok).
+- **Egyperces légzés:** nincs ütemező (4-es nehézség); az oldal külön indoklást ír ki. Új szabály: 4-es vagy nehezebb technikához nincs ütemező.
+- **Szintek egységesítése:** Transformational Breath `magas`/d4; bhasztriká `magas` (és kikerült a „fáradt” állapotból; a fáradtság-ajánló a lassú tempójú kapálabhátit említi); kévala kumbhaka és embrionális légzés `magas`; fordított hasi légzés `fokozott`; a 4-7-8, a dobozlégzés, a háromszög- és a taktikai légzés `visszatartas` címkét kapott. Új szabályok: 5-ös nehézség csak `magas` szinten; 4 mp-es vagy hosszabb tartás csak visszatartás-címkével; `alap` szinten a rövid tartáson kívül nincs kiemelt kockázat.
+- **Wim Hof kezdő szint:** „képzett oktató jelenlétében, ülve vagy fekve”.
+- **Nádí sódhana (meditáció):** `fokozott` szint, utalás a légzéstechnikai adatlap tartásos fokozataira. A slug (`nadi-shodhana`) a már kiadott linkek miatt változatlan.
+- **Egységes ülésbiztonsági útmutató:** `src/data/seating.ts` + `src/components/seating-note.tsx`; az enciklopédiák alapozó részében és mind a 23 adatlapon (13 meditáció, 10 légzéstechnika), ahol lótusz-, térdelő, sarkon ülő vagy keresztezett lábú póz szerepel.
+- **Lótuszkurzus leírása:** csípőalapú megközelítés, éles térdfájdalomnál kilépés, egyenrangú alternatív ülés (`src/lib/community.ts`). A „Biztonságos lótuszülés mesterkurzus” terméknév üzleti döntés (CLAUDE.md, ARCULAT), ezért nem változott.
+- **E-mail bevezető:** a biztonsági lábléc (`SAFETY_NOTE`) mind a 15 levél végén megjelenik.
+- **Kvíz 1. kérdés** és az alapozó szöveg: a légzés kettős irányítású, nem „az egyetlen autonóm folyamat”.
+- **Tananyag neuro-mítoszai:** agyfélteke-szinkronizáció, finomtest = anatómia, prána = ATP, „DMN teljes lecsendesítése”, n. phrenicus, „azonnal aktiválja”, „leállítja az üss vagy fuss reakciót” pontos megfogalmazásra cserélve; szama vritti és dobozlégzés szétválasztva; a „teljes fiziológiás sóhaj” saját összeállításként jelölve.
+- **Kapálabháti és trátaka a tananyagban:** beilleszthető leckeszöveg a kizáró okokkal és az adaggal.
+- **Terminológia:** `hiperventilláció` → `hiperventiláció` (a teljes kódbázisban és dokumentációban, az azonosítók változatlanok), `polyvagális` → `polivagális`, a kvízben és a tananyagban fiziológiás sóhaj, bhrámarí, ánápánaszati, kumbhaka, nádí sódhana, kapálabháti, trátaka, jóga nidra, szama vritti, vipasszaná.
+
+### 8.4 Nyitva maradt (a repón kívül, vagy döntést igényel)
+
+- A Skool-tartalmak (videók, hanganyagok, lótuszkurzus, ászana-videótár) átnézése a 7. fejezet listája szerint, és az önértékelés, a stop-szabály tényleges beépítése a leckékbe.
+- Az Alkaline breathing esetleges visszahozatala élő alkalomra (Bálint döntése).
+- Az adatbázisban már közzétett blogcikkekben a régi írásmód (`hiperventilláció`) kézi cseréje, ha előfordul.

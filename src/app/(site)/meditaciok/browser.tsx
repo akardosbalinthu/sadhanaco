@@ -67,7 +67,8 @@ export function EncyclopediaBrowser({ cards }: { cards: MeditationCard[] }) {
         (!f.kategoria || c.categories.includes(f.kategoria)) &&
         (!f.szint || c.level === f.szint) &&
         (!f.cel || c.goals.includes(f.cel)) &&
-        (!f.allapot || c.states.includes(f.allapot)) &&
+        // Állapot szerinti ajánlásban magas kockázatú, felügyeletet igénylő technika nem szerepel.
+        (!f.allapot || (c.states.includes(f.allapot) && c.cautionLevel !== "magas")) &&
         terms.every((t) => c.search.includes(t)),
     );
   }, [cards, f]);
@@ -116,6 +117,10 @@ export function EncyclopediaBrowser({ cards }: { cards: MeditationCard[] }) {
                   <span>{state.caution}</span>
                 </p>
               )}
+              <p className="mt-4 text-xs leading-relaxed text-ink-soft">
+                Az ajánlásban csak önállóan is elkezdhető technikák szerepelnek; a magas kockázatú, felügyeletet igénylő
+                gyakorlatokat a teljes listában, a szűrők törlése után találod.
+              </p>
             </div>
           </div>
         )}

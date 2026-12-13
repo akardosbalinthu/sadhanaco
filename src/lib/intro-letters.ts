@@ -19,6 +19,10 @@ type Block =
 
 export type IntroLetter = { subject: string; preview: string; blocks: Block[] };
 
+/** Biztonsági lábléc: minden levél végén megjelenik, hogy a később bekapcsolódó vagy az első levelet kihagyó olvasó is lássa. */
+const SAFETY_NOTE =
+  "Ha bármelyik feladat közben fájdalmat érzel, szédülsz vagy kellemetlenül érzed magad, hagyd abba, és lélegezz természetesen. Ha mozgásszervi, szív- vagy légzőszervi betegséged van, vagy várandós vagy, a mozgásos feladatok előtt kérdezd meg az orvosodat. A levelek nem helyettesítik az orvosi vizsgálatot és kezelést.";
+
 const skool = COMMUNITY.skoolUrl ?? "https://akardosbalint.hu/#tagsag";
 
 export const INTRO_LETTERS: IntroLetter[] = [
@@ -50,10 +54,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       { p: "Nincs jó vagy rossz válasz. Ha furcsa, hogy figyelni kezded, és ettől kicsit megváltozik a légzésed, az teljesen természetes." },
       { p: "Ha van kedved, írd meg válaszlevélben, mit vettél észre. Minden levelet elolvasok, és nekem is segít, ha tudom, honnan indulsz." },
       { p: "Holnap jelentkezem.\nBálint" },
-      {
-        small:
-          "Ha bármelyik feladat közben fájdalmat érzel, szédülsz vagy kellemetlenül érzed magad, hagyd abba, és lélegezz természetesen. Ha mozgásszervi, szív- vagy légzőszervi betegséged van, vagy várandós vagy, a mozgásos feladatok előtt kérdezd meg az orvosodat. A levelek nem helyettesítik az orvosi vizsgálatot és kezelést.",
-      },
+      { small: SAFETY_NOTE },
     ],
   },
   // 2.
@@ -163,6 +164,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         ],
       },
       { p: "Ha a földön kényelmesebb, négykézláb is végezheted ugyanezeket a mozdulatokat. A lényeg a lassúság és az, hogy a mozdulat kövesse a légzést." },
+      { p: "Ha csontritkulásod vagy friss porckorongsérved van, a kerekített hátú előrehajlást és a csavarást csak kis mozdulattal végezd, vagy hagyd ki. Ha a hátadban vagy a lábadban éles, szúró vagy kisugárzó fájdalmat érzel, állj meg." },
       { p: "Írd meg válaszlevélben, melyik irány volt a legmerevebb." },
       { p: "Bálint" },
     ],
@@ -462,7 +464,8 @@ export function renderIntroLetter(step: number, firstName: string, unsubscribeUr
   const font = "font-family:Georgia,serif;font-size:17px;line-height:1.65;color:#1f2421";
   const html: string[] = [];
   const text: string[] = [];
-  for (const b of letter.blocks) {
+  const blocks: Block[] = letter.blocks.some((b) => "small" in b && b.small === SAFETY_NOTE) ? letter.blocks : [...letter.blocks, { small: SAFETY_NOTE }];
+  for (const b of blocks) {
     if ("p" in b) {
       html.push(`<p style="margin:0 0 16px">${esc(fill(b.p)).replace(/\n/g, "<br>")}</p>`);
       text.push(fill(b.p));

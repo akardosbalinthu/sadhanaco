@@ -321,7 +321,7 @@ export const hinduJoga: Meditation[] = [
         "Ha a gyakorló elalszik, ez nem kudarc; a hagyomány szerint a tudatosság idővel stabilabbá válik. A felmerülő gondolatokat a vezetés ritmusa szorítja ki.",
     },
     science: {
-      body: "Kjaer és munkatársai (2002, Cognitive Brain Research) PET-vizsgálattal kimutatták, hogy jóga nidra közben a ventrális striátumban a dopamin-felszabadulás kb. 65 százalékkal nőtt, és ehhez a tudatosság megmaradása és a csökkent cselekvési késztetés társult. Kisebb vizsgálatok javult alvásminőséget, csökkent szorongást és stresszt írtak le, és pilotvizsgálatok poszttraumás stresszben is ígéretesek (Stankovic, 2011).\n\nA fekvő, vezetett relaxáció csökkenti a szimpatikus aktivációt és az izomtónust.",
+      body: "Kjaer és munkatársai (2002, Cognitive Brain Research) 8 résztvevős PET-vizsgálata szerint jóga nidra közben a ventrális striátumban a dopamin-felszabadulás nőtt (a kötődési adatokból becsült érték kb. 65 százalék), és ehhez a tudatosság megmaradása és a csökkent cselekvési késztetés társult. Kisebb vizsgálatok javult alvásminőséget, csökkent szorongást és stresszt írtak le, és pilotvizsgálatok poszttraumás stresszben is ígéretesek (Stankovic, 2011).\n\nA fekvő, vezetett relaxáció csökkenti a szimpatikus aktivációt és az izomtónust.",
       mechanisms: [
         "Dopamin-felszabadulás a ventrális striátumban (Kjaer, 2002)",
         "Mély izomrelaxáció, paraszimpatikus túlsúly",
@@ -907,7 +907,7 @@ export const hinduJoga: Meditation[] = [
         "Az elkalandozást az ujjmozdulatok és a légzésszámolás ritmusa csökkenti. Ha a légzés feszülté válik, a gyakorló rövidíti az időtartamokat.",
     },
     science: {
-      body: "Telles és munkatársai több vizsgálatban kimutatták, hogy a lassú váltott orrlyukas légzés rövid távon csökkenti a vérnyomást és a pulzust, és javítja a figyelmi teljesítményt; a csak jobb orrlyukon át végzett légzés enyhén fokozta az anyagcserét és a szimpatikus aktivitást (Telles és mtsai, 1994). Az orrlégzés természetes váltakozása (orrciklus) összefüggést mutat az agyféltekék aktivitásának oldaliasságával (Werntz és mtsai, 1983).\n\nA hatások jelentős része a lassú légzésnek tulajdonítható (HRV-növekedés, paraszimpatikus túlsúly); a vizsgálatok többnyire kicsik.",
+      body: "Telles és munkatársai több vizsgálatban kimutatták, hogy a lassú váltott orrlyukas légzés rövid távon csökkenti a vérnyomást és a pulzust, és javítja a figyelmi teljesítményt; a csak jobb orrlyukon át végzett légzés enyhén fokozta az anyagcserét és a szimpatikus aktivitást (Telles és mtsai, 1994). Egy korai vizsgálat az orrciklus és az agyféltekék aktivitása közti összefüggést írt le (Werntz és mtsai, 1983); ezt a későbbi kutatások nem erősítették meg egyértelműen, ezért a féltekék „kiegyenlítése” nem igazolt hatás.\n\nA hatások jelentős része a lassú légzésnek tulajdonítható (HRV-növekedés, paraszimpatikus túlsúly); a vizsgálatok többnyire kicsik.",
       mechanisms: [
         "Lassú légzés: nagyobb HRV, vagális aktiváció",
         "Rövid távú vérnyomás- és pulzuscsökkenés",
@@ -923,14 +923,14 @@ export const hinduJoga: Meditation[] = [
       "Tompaság, reggeli aktiválás (szúrja bhédana)",
     ],
     contraindications: {
-      level: "alap",
+      level: "fokozott",
       items: [
         "Orrdugulás, orrsövényferdülés, akut nátha esetén nem végezhető.",
         "A légzésvisszatartásos formák magas vérnyomásban, szívbetegségben, terhességben kerülendők.",
         "A szúrja bhédana (aktiváló) magas vérnyomásban, szorongásban, hipertireózisban nem ajánlott.",
         "Pánikbetegségben a légzés szabályozása eleinte fokozhatja a szorongást.",
       ],
-      safety: "Kényelmes, rövid szakaszokkal, visszatartás nélkül kezdj. A légzés soha ne legyen erőltetett.",
+      safety: "Kényelmes, rövid szakaszokkal, visszatartás nélkül kezdj. A légzés soha ne legyen erőltetett. A tartásos formák részletes kockázatait és fokozatait a Légzéstechnikai Enciklopédia nádí sódhana adatlapja írja le; azokat tanárral építsd fel.",
     },
     practice: {
       posture: "Ülés, egyenes gerinccel, a jobb kéz nászágra mudrában.",

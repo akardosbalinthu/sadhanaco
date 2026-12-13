@@ -1,20 +1,20 @@
 import type { Breathwork } from "@/types/breathwork";
 
-/** H. Katarzis-alapú, alkalizáló (hiperventillációs) és tudatállapot-módosító légzésmunka (67–75.) */
+/** H. Katarzis-alapú, alkalizáló (hiperventilációs) és tudatállapot-módosító légzésmunka (67–75.) */
 export const katarzis: Breathwork[] = [
   {
     slug: "alkaline-breathing",
     number: 67,
-    name: "Alkalizáló ciklikus hiperventilláció (Alkaline Breathing)",
+    name: "Alkalizáló ciklikus hiperventiláció (Alkaline Breathing)",
     original: { text: "Alkaline Breathing · Cyclic Hyperventilation", language: "angol" },
     international: "Alkaline Breathing · Cyclic Hyperventilation",
-    synonyms: ["Alkaline breathing", "Cyclic hyperventilation", "Ciklikus hiperventilláció", "Alkalizáló légzés", "Power breathing", "Erőlégzés", "Hiperventillációs körök"],
+    synonyms: ["Alkaline breathing", "Cyclic hyperventilation", "Ciklikus hiperventiláció", "Alkalizáló légzés", "Power breathing", "Erőlégzés", "Hiperventilációs körök"],
     school: "katarzis",
     lineage: "Modern breathwork-irányzatok gyűjtőfogalma (Wim Hof, Soma Breath, tummo-alapú szekuláris módszerek)",
     effects: ["hiperventillacios", "szimpatikus"],
     difficulty: 4,
     goals: ["energia", "feszultseg"],
-    states: ["elfojtott"],
+    states: [],
     rhythm: {
       ratio: "változó",
       route: "orr-szaj",
@@ -34,7 +34,7 @@ export const katarzis: Breathwork[] = [
         "Balban és mtsai: Brief structured respiration practices enhance mood and reduce physiological arousal (Cell Reports Medicine, 2023)",
         "Laffey, Kavanagh: Hypocapnia (New England Journal of Medicine, 2002)",
       ],
-      body: "A gyors, mély légzéssel végzett körök a jógikus bhasztrika (6. tétel) és a tibeti tummo (30. tétel) elemeit idézik; a modern, szekuláris formákat Wim Hof tette világszerte ismertté a 2000-es években, és ebből számos irányzat (Soma Breath, különböző breathwork-iskolák) fejlődött ki. Az „alkaline breathing” kifejezés a vér pH-jának emelkedésére utal, és nem egy szerzőhöz kötött márkanév, hanem a ciklikus hiperventillációs módszerek gyűjtőfogalma.\n\nKox és munkatársai 2014-ben mutatták ki, hogy az ilyen légzéssel tréningezett résztvevők adrenalinszintje erősen megemelkedett, és gyulladásos válaszuk mérséklődött; Balban és munkatársai (2023) a ciklikus hiperventilláció energetizáló hatását is leírták.",
+      body: "A gyors, mély légzéssel végzett körök a jógikus bhasztrika (6. tétel) és a tibeti tummo (30. tétel) elemeit idézik; a modern, szekuláris formákat Wim Hof tette világszerte ismertté a 2000-es években, és ebből számos irányzat (Soma Breath, különböző breathwork-iskolák) fejlődött ki. Az „alkaline breathing” kifejezés a vér pH-jának emelkedésére utal, és nem egy szerzőhöz kötött márkanév, hanem a ciklikus hiperventilációs módszerek gyűjtőfogalma.\n\nKox és munkatársai 2014-ben mutatták ki, hogy az ilyen légzéssel tréningezett résztvevők adrenalinszintje erősen megemelkedett, és gyulladásos válaszuk mérséklődött; Balban és munkatársai (2023) a ciklikus hiperventiláció energetizáló hatását is leírták.",
     },
     method: {
       body: "A gyakorló kényelmes ülő vagy fekvő helyzetben, üres gyomorral mélyen, teljesen belélegzik (has, majd mellkas), és a kilégzést lazán, erőltetés nélkül engedi ki, felgyorsított tempóban, 30-40 alkalommal. A kör végén kilélegzik, és üres tüdővel tartja a levegőt, amíg az első erős légzési inger megjelenik; ezután mély helyreállító belégzés és kb. 15 másodperces tartás következik. Egy gyakorlás 3-4 körből áll.\n\nA körök alatt jellegzetes tünetek jelentkeznek: bizsergés az ujjakban és a száj körül, szédülés, könnyedség, izommerevség, akár görcs (tetánia) a kézben. Ezek a hipokapnia jelei. Egyes irányzatok a tartást elhagyják, és csak a légzési köröket végzik.",
@@ -47,7 +47,7 @@ export const katarzis: Breathwork[] = [
       cycle: "3-4 kör, összesen kb. 15-20 perc, majd néhány perc nyugodt légzés.",
     },
     science: {
-      body: "A felgyorsított, mély légzés kimossa a szén-dioxidot: a vér CO2-szintje (pCO2) jelentősen csökken, a pH emelkedik (légzési alkalózis). A hipokapnia az agyi erek összehúzódását okozza, ami csökkenti az agy vérellátását (Laffey és Kavanagh, 2002), és a szédülés, a megváltozott tudatállapot fő oka; az alkalózis a vér szabad kalciumszintjét csökkenti, ami bizsergéshez és izomgörcshöz vezet.\n\nA kilégzés utáni tartás alatt az alacsony kiinduló CO2-szint miatt a légzési inger késik, miközben az oxigénszint akár 60-70 százalékos telítettségig is csökkenhet: ez ájulást okozhat figyelmeztetés nélkül. Kox és munkatársai (2014) vizsgálatában a tréning mérsékelte a gyulladásos választ kísérleti endotoxin-terhelésnél. Balban és munkatársai (2023) szerint a ciklikus hiperventilláció javította a hangulatot és az energiaszintet.",
+      body: "A felgyorsított, mély légzés kimossa a szén-dioxidot: a vér CO2-szintje (pCO2) jelentősen csökken, a pH emelkedik (légzési alkalózis). A hipokapnia az agyi erek összehúzódását okozza, ami csökkenti az agy vérellátását (Laffey és Kavanagh, 2002), és a szédülés, a megváltozott tudatállapot fő oka; az alkalózis a vér szabad kalciumszintjét csökkenti, ami bizsergéshez és izomgörcshöz vezet.\n\nA kilégzés utáni tartás alatt az alacsony kiinduló CO2-szint miatt a légzési inger késik, miközben az oxigénszint akár 60-70 százalékos telítettségig is csökkenhet: ez ájulást okozhat figyelmeztetés nélkül. Kox és munkatársai (2014) vizsgálatában a tréning mérsékelte a gyulladásos választ kísérleti endotoxin-terhelésnél. Balban és munkatársai (2023) szerint a ciklikus hiperventiláció javította a hangulatot és az energiaszintet.",
       mechanisms: [
         "Hipokapnia és légzési alkalózis: szédülés, bizsergés, tetánia",
         "Agyi érszűkület: csökkent agyi vérátáramlás, megváltozott tudatállapot",
@@ -94,7 +94,7 @@ export const katarzis: Breathwork[] = [
     effects: ["hiperventillacios", "szimpatikus"],
     difficulty: 4,
     goals: ["energia", "feszultseg", "stressz"],
-    states: ["elfojtott"],
+    states: [],
     rhythm: {
       ratio: "változó",
       route: "orr-szaj",
@@ -157,7 +157,7 @@ export const katarzis: Breathwork[] = [
     },
     practice: {
       posture: "Kényelmes ülés vagy hanyatt fekvés.",
-      beginner: "1-2 kör 30 légvétellel, rövid tartással, oktatóval vagy hivatalos kurzus alapján.",
+      beginner: "1-2 kör 30 légvétellel, rövid tartással, képzett oktató jelenlétében (személyesen vagy élő online alkalmon), ülve vagy fekve.",
       advanced: "3-4 kör 40 légvétellel, hosszabb tartással; külön napi hideg zuhany.",
       prerequisites: "Egészséges szív és érrendszer, a kizáró okok átgondolása.",
     },
@@ -328,7 +328,7 @@ export const katarzis: Breathwork[] = [
     school: "katarzis",
     lineage: "Judith Kravitz módszere, a rebirthing és a tudatos összekapcsolt légzés vonalából",
     effects: ["hiperventillacios", "biomechanikai"],
-    difficulty: 3,
+    difficulty: 4,
     goals: ["feszultseg", "legzesminta"],
     states: [],
     rhythm: {
@@ -376,7 +376,7 @@ export const katarzis: Breathwork[] = [
       "A felső mellkasi, visszafogott légzés felismerése és oldása facilitátorral",
     ],
     contraindications: {
-      level: "fokozott",
+      level: "magas",
       risks: ["hiperventillacio", "erzelmi", "viz"],
       items: [
         "Szív- és érrendszeri betegség, epilepszia, várandósság: ellenjavallt.",
@@ -496,7 +496,7 @@ export const katarzis: Breathwork[] = [
       period: "2010-es évek (Egyesült Királyság, nemzetközi online oktatás)",
       figures: ["Niraj Naik"],
       texts: ["SOMA Breath képzési anyagai", "Serebrovskaya, Xi: Intermittent hypoxia training as non-pharmacologic therapy (Journal of the Neurological Sciences, 2016)"],
-      body: "Niraj Naik brit gyógyszerész és zenész a 2010-es években alapította a SOMA Breath módszert, amely a jógikus pránájáma ritmusait elektronikus zenei ütemekhez köti, és a Wim Hof-szerű hiperventillációs köröket a „intermittáló hipoxia” fogalmával magyarázza. A módszer nemzetközi online és élő oktatói hálózatot működtet.",
+      body: "Niraj Naik brit gyógyszerész és zenész a 2010-es években alapította a SOMA Breath módszert, amely a jógikus pránájáma ritmusait elektronikus zenei ütemekhez köti, és a Wim Hof-szerű hiperventilációs köröket a „intermittáló hipoxia” fogalmával magyarázza. A módszer nemzetközi online és élő oktatói hálózatot működtet.",
     },
     method: {
       body: "A gyakorlás ritmikus orrlégzéssel kezdődik, amelyet a zene ütemei vezetnek (pl. 4 ütem be, 4 ütem tartás, 4 ütem ki). Ezt erőteljesebb légzési körök követik, majd kilégzés után hosszú tartás (1-2 perc vagy több), amely alatt a gyakorló vizualizál; végül helyreállító belégzés és tartás. A szakaszok egy vezetett hangfelvétel vagy oktató irányítása szerint váltakoznak.",
@@ -509,9 +509,9 @@ export const katarzis: Breathwork[] = [
       cycle: "Egy vezetett ülés kb. 20-60 perc.",
     },
     science: {
-      body: "A SOMA Breath-re nincs célzott kontrollált kutatás. Az „intermittáló hipoxia” klinikai kutatásai (Serebrovskaya és Xi, 2016) szabályozott, enyhe oxigénhiányos levegő belélegzésére vonatkoznak, nem hiperventilláció utáni légzésvisszatartásra; az eredmények nem vihetők át közvetlenül. A hiperventillációs körök és a kilégzés utáni tartások élettani hatásai és kockázatai azonosak a ciklikus hiperventillációéval (56. tétel): hipokapnia, majd mély hipoxémia.",
+      body: "A SOMA Breath-re nincs célzott kontrollált kutatás. Az „intermittáló hipoxia” klinikai kutatásai (Serebrovskaya és Xi, 2016) szabályozott, enyhe oxigénhiányos levegő belélegzésére vonatkoznak, nem hiperventiláció utáni légzésvisszatartásra; az eredmények nem vihetők át közvetlenül. A hiperventilációs körök és a kilégzés utáni tartások élettani hatásai és kockázatai azonosak a ciklikus hiperventilációéval (56. tétel): hipokapnia, majd mély hipoxémia.",
       mechanisms: [
-        "Hiperventilláció: hipokapnia, alkalózis",
+        "Hiperventiláció: hipokapnia, alkalózis",
         "Kilégzés utáni tartás: hipoxémia",
         "Zenei ritmus: ritmikus légzésszinkron, érzelmi felerősítés",
       ],
@@ -536,7 +536,7 @@ export const katarzis: Breathwork[] = [
     practice: {
       posture: "Kényelmes ülés vagy fekvés.",
       beginner: "Csak a ritmikus, tartás nélküli szakaszok, vezetett felvétellel.",
-      advanced: "Teljes ülés hiperventillációs körökkel és tartásokkal, oktatóval.",
+      advanced: "Teljes ülés hiperventilációs körökkel és tartásokkal, oktatóval.",
       prerequisites: "Egészséges szív és érrendszer, a kizáró okok átgondolása.",
     },
     related: ["wim-hof", "alkaline-breathing", "szama-vritti"],
@@ -559,11 +559,11 @@ export const katarzis: Breathwork[] = [
       route: "orr-szaj",
       rate: "kb. 20-30/perc a körök alatt",
       pattern:
-        "Ciklikus hiperventillációs körök, gyakran a vázalégzéshez hasonló hasi feszítéssel, a hidegexpozíció ELŐTT, szárazon; majd a hidegben lassú, kontrollált orrlégzés. Ütemező nincs.",
+        "Ciklikus hiperventilációs körök, gyakran a vázalégzéshez hasonló hasi feszítéssel, a hidegexpozíció ELŐTT, szárazon; majd a hidegben lassú, kontrollált orrlégzés. Ütemező nincs.",
       pacer: false,
     },
     summary:
-      "A tibeti tummo szekuláris, vallási keret nélküli átvétele: ciklikus hiperventilláció és hasi feszítés a hidegexpozíció előtt az adrenalinválasz és a hőtermelés fokozására, majd a hidegben nyugodt, kontrollált légzés. A hidegsokk kezelését segíti, de a légzés és a víz együtt életveszélyes.",
+      "A tibeti tummo szekuláris, vallási keret nélküli átvétele: ciklikus hiperventiláció és hasi feszítés a hidegexpozíció előtt az adrenalinválasz és a hőtermelés fokozására, majd a hidegben nyugodt, kontrollált légzés. A hidegsokk kezelését segíti, de a légzés és a víz együtt életveszélyes.",
     history: {
       period: "2000-es évektől (Wim Hof, sportélettani és hidegterápiás edzők)",
       figures: ["Wim Hof", "Maria Kozhevnikov (kutató)", "Mike Tipton (hidegsokk-kutató)"],
@@ -575,9 +575,9 @@ export const katarzis: Breathwork[] = [
       body: "A tibeti tummo (30. tétel) a vadzsrajána buddhizmus belső tűz gyakorlata, amelyben a vázalégzés és a vizualizáció együtt hőtermelést okoz. Kozhevnikov és munkatársai (2013) kimutatták, hogy a „heves” légzési forma (vázalégzés) a testhőmérséklet emelkedéséért felelős, a vizualizáció inkább annak fenntartásában segít.\n\nA szekuláris hideg-adaptációs edzők (és elsőként Wim Hof) a légzési elemet vallási keret nélkül, a jeges fürdő és a hideg zuhany előkészítéseként tanítják. Tipton hidegsokk-kutatásai a hideg víz veszélyeit írták le.",
     },
     method: {
-      body: "Szárazon, ülve vagy állva: 2-3 ciklikus hiperventillációs kör (30 mély belégzés laza kilégzéssel), egyes változatokban a belégzés után rövid, hasi feszítéssel végzett tartás (a vázalégzéshez hasonlóan). Ezután a gyakorló pihen, a légzés normalizálódik, és csak utána lép a hidegbe.\n\nA hidegben (hideg zuhany, jeges fürdő) a cél a hidegsokk okozta kapkodó légzés megfékezése: lassú, kontrollált orrlégzés, megnyújtott kilégzéssel. A hiperventilláció és a hideg víz soha nem kerülhet egy időbe.",
+      body: "Szárazon, ülve vagy állva: 2-3 ciklikus hiperventilációs kör (30 mély belégzés laza kilégzéssel), egyes változatokban a belégzés után rövid, hasi feszítéssel végzett tartás (a vázalégzéshez hasonlóan). Ezután a gyakorló pihen, a légzés normalizálódik, és csak utána lép a hidegbe.\n\nA hidegben (hideg zuhany, jeges fürdő) a cél a hidegsokk okozta kapkodó légzés megfékezése: lassú, kontrollált orrlégzés, megnyújtott kilégzéssel. A hiperventiláció és a hideg víz soha nem kerülhet egy időbe.",
       mechanics: [
-        "Ciklikus hiperventilláció szárazon, a hideg előtt",
+        "Ciklikus hiperventiláció szárazon, a hideg előtt",
         "Választható hasi feszítés a belégzés utáni tartásban",
         "Pihenés és normalizált légzés a hidegbe lépés előtt",
         "A hidegben lassú, kontrollált orrlégzés, megnyújtott kilégzés",
@@ -585,9 +585,9 @@ export const katarzis: Breathwork[] = [
       cycle: "2-3 kör légzés, pihenés, majd fokozatos hidegexpozíció (30 másodperctől néhány percig).",
     },
     science: {
-      body: "Kozhevnikov és munkatársai (2013) szerint a tummo vázalégzése (hasi feszítéssel végzett, tartásos légzés) a testhőmérsékletet a hőtermelés révén mérsékelten emeli. A hiperventillációs körök adrenalinválaszt váltanak ki (Kox és mtsai, 2014), ami átmenetileg növeli a hőtermelést.\n\nA hideg vízbe merüléskor a hidegsokk-válasz (kapkodó légzés, légzési inger, vérnyomás-emelkedés) az első percekben a vízbe fulladás és a szívritmuszavar fő oka (Tipton és mtsai, 2017). Ha valaki hiperventilláció után merül hideg vízbe, a hidegsokk és az alacsony CO2-szint együtt ájulást okozhat.",
+      body: "Kozhevnikov és munkatársai (2013) szerint a tummo vázalégzése (hasi feszítéssel végzett, tartásos légzés) a testhőmérsékletet a hőtermelés révén mérsékelten emeli. A hiperventilációs körök adrenalinválaszt váltanak ki (Kox és mtsai, 2014), ami átmenetileg növeli a hőtermelést.\n\nA hideg vízbe merüléskor a hidegsokk-válasz (kapkodó légzés, légzési inger, vérnyomás-emelkedés) az első percekben a vízbe fulladás és a szívritmuszavar fő oka (Tipton és mtsai, 2017). Ha valaki hiperventiláció után merül hideg vízbe, a hidegsokk és az alacsony CO2-szint együtt ájulást okozhat.",
       mechanisms: [
-        "Ciklikus hiperventilláció: adrenalinválasz, szimpatikus aktiváció",
+        "Ciklikus hiperventiláció: adrenalinválasz, szimpatikus aktiváció",
         "Hasi feszítés, izommunka: hőtermelés",
         "Kontrollált légzés a hidegben: a hidegsokk-válasz mérséklése",
       ],
@@ -602,8 +602,8 @@ export const katarzis: Breathwork[] = [
       level: "magas",
       risks: ["hiperventillacio", "visszatartas", "viz"],
       items: [
-        "A hiperventillációt soha ne végezd vízben vagy a vízbe merülés közben: ájulás, fulladás veszélye.",
-        "Szívbetegség, szívritmuszavar, magas vérnyomás: a hidegsokk és a hiperventilláció egyaránt veszélyes.",
+        "A hiperventilációt soha ne végezd vízben vagy a vízbe merülés közben: ájulás, fulladás veszélye.",
+        "Szívbetegség, szívritmuszavar, magas vérnyomás: a hidegsokk és a hiperventiláció egyaránt veszélyes.",
         "Epilepszia, várandósság: ellenjavallt.",
         "Raynaud-szindróma, hidegallergia, hidegurtikária: a hideg kerülendő.",
         "Nyílt vízben soha ne gyakorolj egyedül; jeges vízben a tartózkodás percekben mérendő.",
@@ -612,7 +612,7 @@ export const katarzis: Breathwork[] = [
     },
     practice: {
       posture: "Ülés vagy állás szárazon; a hidegben álló vagy ülő helyzet.",
-      beginner: "Rövid hideg zuhany lassú orrlégzéssel, hiperventilláció nélkül.",
+      beginner: "Rövid hideg zuhany lassú orrlégzéssel, hiperventiláció nélkül.",
       advanced: "Légzési körök szárazon, pihenés, majd jeges fürdő kísérővel.",
       prerequisites: "Egészséges szív és érrendszer, fokozatos hidegszoktatás.",
     },

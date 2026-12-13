@@ -495,7 +495,7 @@ export const szekularis: Meditation[] = [
       "Testközpontú traumaterápiás módszer, amely a test érzeteinek lassú, adagolt figyelésével segíti a stresszreakció során „elakadt” energia levezetését és az idegrendszer önszabályozásának helyreállítását. Nem önálló meditáció, hanem képzett szakember által kísért folyamat, amelynek egyes elemei (pl. erőforrás-keresés, földelő figyelem) önállóan is gyakorolhatók.",
     history: {
       period: "1970-es évektől, Egyesült Államok",
-      figures: ["Peter A. Levine (szül. 1942)", "Stephen Porges (a polyvagális elmélet szerzője)", "Bessel van der Kolk"],
+      figures: ["Peter A. Levine (szül. 1942)", "Stephen Porges (a polivagális elmélet szerzője)", "Bessel van der Kolk"],
       texts: ["Peter A. Levine: Waking the Tiger (1997)", "Peter A. Levine: In an Unspoken Voice (2010)", "Bessel van der Kolk: A test mindent számon tart"],
       body: "Peter Levine biofizikus és pszichológus az állatok viselkedésének megfigyeléséből indult ki: a vadon élő állatok veszély után remegéssel, mély légzéssel vezetik le a stresszreakciót, és ritkán traumatizálódnak. Levine szerint az emberben a lefagyás (immobilitás) reakció gyakran feldolgozatlan marad, és ez okozza a traumatünetek egy részét.\n\nA módszert világszerte, Magyarországon is képzett SE-gyakorlók alkalmazzák; az elnevezés védjegy.",
     },
@@ -506,7 +506,7 @@ export const szekularis: Meditation[] = [
         "A nehéz érzésekhez a kliens csak annyira közelít, amennyire biztonságosan elviseli; elárasztás esetén a figyelem az erőforrásra vagy a környezetre tér vissza.",
     },
     science: {
-      body: "Brom és munkatársai (2017, Journal of Traumatic Stress) randomizált kontrollált vizsgálatában a SE csökkentette a poszttraumás stressz tüneteit és a depressziót. Kuhfuß és munkatársai (2021, European Journal of Psychotraumatology) szisztematikus áttekintése szerint a bizonyítékok biztatóak, de a vizsgálatok száma kevés és a módszertan vegyes.\n\nA SE elméleti alapja a polyvagális elmélet (Porges), amely a vegetatív idegrendszer hierarchikus válaszait írja le; ennek egyes élettani állításai vitatottak (pl. Grossman 2023), a klinikai keretként való alkalmazása azonban elterjedt.",
+      body: "Brom és munkatársai (2017, Journal of Traumatic Stress) randomizált kontrollált vizsgálatában a SE csökkentette a poszttraumás stressz tüneteit és a depressziót. Kuhfuß és munkatársai (2021, European Journal of Psychotraumatology) szisztematikus áttekintése szerint a bizonyítékok biztatóak, de a vizsgálatok száma kevés és a módszertan vegyes.\n\nA SE elméleti alapja a polivagális elmélet (Porges), amely a vegetatív idegrendszer hierarchikus válaszait írja le; ennek egyes élettani állításai vitatottak (pl. Grossman 2023), a klinikai keretként való alkalmazása azonban elterjedt.",
       mechanisms: [
         "Interocepció és a testi érzetek tolerálásának fokozása",
         "Titráció: kezelhető adagokban való expozíció",

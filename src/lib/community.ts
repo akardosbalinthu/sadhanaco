@@ -126,7 +126,7 @@ export const UNLOCK = {
 export const LIBRARY = [
   {
     title: "Biztonságos lótuszülés mesterkurzus",
-    text: "Lépésről lépésre, a térd és a csípő védelmével haladunk a lótuszülés felé. Közben rövid írásos bejelentkezésekkel követjük egymás haladását a közösségben.",
+    text: "Lépésről lépésre a lótuszülés felé, a csípő mozgékonyságára építve és a térd védelmével. Mindenki a saját tempójában halad: éles térdfájdalomnál azonnal kilépünk a pózból, és akinek a térde vagy a csípője nem engedi a lótuszt, ugyanilyen stabil, kényelmes ülést talál. Közben rövid írásos bejelentkezésekkel követjük egymás haladását a közösségben.",
   },
   {
     title: "Heti közös meditáció",

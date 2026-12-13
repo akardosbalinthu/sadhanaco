@@ -123,7 +123,7 @@ Három dolog, ami a tapasztalatom szerint a legtöbbet számít:
 A lassú, nyugodt légzőgyakorlatok egészséges felnőtteknek biztonságosak. Néhány szabály mégis fontos:
 
 - **Ne erőltesd.** Ha légszomjad lesz, rövidítsd az ütemeket. A légzés legyen kényelmes és lágy. A tempó fontosabb, mint a mélység.
-- **Szédülés esetén állj meg.** A túl mély légzés hiperventillációhoz vezethet. Térj vissza a természetes légzéshez.
+- **Szédülés esetén állj meg.** A túl mély légzés hiperventilációhoz vezethet. Térj vissza a természetes légzéshez.
 - **Légzésvisszatartás:** szívbetegség, kezeletlen magas vérnyomás, várandósság és pánikbetegség esetén a tartásos technikákat (dobozlégzés, 4-7-8) csak rövid tartással vagy tartás nélkül végezd, és kérd ki az orvosod véleményét.
 - **Az erős, gyors légzéstechnikák** (például a Wim Hof-féle vagy a holotróp légzés) más kategória: ezek nem nyugtatnak, hanem erős élettani hatást váltanak ki. Soha ne végezd őket vízben, víz közelében vagy vezetés közben.
 - **Ha a szorongásod tartós,** napokig vagy hetekig tart, vagy akadályoz a hétköznapokban, fordulj orvoshoz vagy pszichológushoz. A légzés jól kiegészíti a kezelést, de nem helyettesíti.

@@ -1,19 +1,20 @@
 import type { BasicsItem } from "@/components/encyclopedia-basics";
+import { SEATING_TEXT, SEATING_TITLE } from "@/data/seating";
 
 type Basics = { title: string; lead: string[]; items: BasicsItem[] };
 
 export const BREATH_BASICS: Basics = {
   title: "Mi a légzéstechnika, és miért hat?",
   lead: [
-    "A légzés az egyetlen olyan életfolyamatunk, amely magától is működik, és amelyet akaratlagosan is irányíthatunk. Percenként 12-20 alkalommal lélegzünk, többnyire észrevétlenül. A légzéstechnika ennek a folyamatnak a tudatos alakítása: a légzés ütemének, mélységének, útjának (orr vagy száj), a be- és kilégzés arányának és a légzésszünetek hosszának szándékos változtatása.",
+    "A légzés kettős irányítású életfolyamat: magától is működik, és akaratlagosan is alakíthatjuk. Percenként 12-20 alkalommal lélegzünk, többnyire észrevétlenül. A légzéstechnika ennek a folyamatnak a tudatos alakítása: a légzés ütemének, mélységének, útjának (orr vagy száj), a be- és kilégzés arányának és a légzésszünetek hosszának szándékos változtatása.",
     "Mivel a légzés kétirányú kapcsolatban áll az idegrendszerrel, a légzés megváltoztatásával a test állapotára is hatni tudunk. Ezért szerepel a légzés tudatos szabályozása szinte minden szemlélődő hagyományban, és ezért használja ma a klinikai gyakorlat és a sport is.",
   ],
   items: [
     {
       title: "Mi történik a testben?",
       text: [
-        "A lassú, hosszabb kilégzéses légzés az idegrendszer nyugalmi (paraszimpatikus) ágát, ezen belül a bolygóideget (vagus) erősíti: a szívverés lassul, a szívritmus-változékonyság (HRV) nő. A gyors, erőteljes légzés ezzel szemben élénkít, a készenléti (szimpatikus) ágat aktiválja.",
-        "A légzés a vér szén-dioxid-szintjét is módosítja. A túl gyors légzés (hiperventilláció) csökkenti, ettől szűkülnek az agy erei, ezért okozhat szédülést és zsibbadást. A lassú légzés ezt az egyensúlyt tartja meg.",
+        "A lassú, hosszabb kilégzéses légzés az idegrendszer nyugalmi (paraszimpatikus) ágát, ezen belül a bolygóideg (vagus) közvetítette szívszabályozást erősíti: a szívverés lassul, a szívritmus-változékonyság (HRV) nő. A gyors, erőteljes légzés ezzel szemben élénkít, a készenléti (szimpatikus) ágat aktiválja.",
+        "A légzés a vér szén-dioxid-szintjét is módosítja. A túl gyors légzés (hiperventiláció) csökkenti, ettől szűkülnek az agy erei, ezért okozhat szédülést és zsibbadást. A lassú légzés ezt az egyensúlyt tartja meg.",
       ],
     },
     {
@@ -35,8 +36,10 @@ export const BREATH_BASICS: Basics = {
       text: [
         "Kezdőként a lassú, kényelmes, orron át végzett légzés a legjobb kiindulópont, erőltetés nélkül. Ha szédülsz, zsibbadsz vagy kellemetlen érzésed támad, térj vissza a természetes légzéshez.",
         "A légzésvisszatartásos és a gyors légzésű technikák tapasztalt oktatót igényelnek. Szív- és érrendszeri, légúti vagy neurológiai betegség, pánikbetegség és várandósság esetén előbb egyeztess orvosoddal.",
+        "Azonnal hagyd abba, ha szédülést, látászavart, fülzúgást, zsibbadást a kezedben vagy a szád körül, izomgörcsöt, mellkasi szorítást, rendetlen szívverést, légszomjat vagy pánikot érzel. Légzőgyakorlatot soha ne végezz vízben, kádban, járművezetés vagy gépkezelés közben, a gyors és a tartásos technikákat pedig ne végezd állva.",
       ],
     },
+    { title: SEATING_TITLE, text: SEATING_TEXT },
   ],
 };
 
@@ -73,8 +76,10 @@ export const MEDITATION_BASICS: Basics = {
       text: [
         "Napi 5-10 perc rendszeres gyakorlás többet ér egy alkalmi hosszú ülésnél. Kényelmes, egyenes testtartás elég hozzá: nem kell lótuszülésben ülni.",
         "A meditáció a legtöbb ember számára biztonságos, de nem mindig könnyű. Feldolgozatlan trauma, súlyos depresszió vagy pszichotikus élmény esetén az intenzív vagy hosszú gyakorlás felerősíthet nehéz élményeket; ilyenkor képzett szakemberrel együtt érdemes kezdeni.",
+        "Kutatások szerint a rendszeresen meditálók egy része (vizsgálattól függően nagyjából 6-25 százalék) tapasztal átmeneti nehéz élményt: szorongást, régi emlékek felbukkanását, a test vagy a környezet idegenné válását. Ilyenkor rövidítsd az ülést, gyakorolj nyitott szemmel, mozdulj meg, figyelj a talpadra és a körülötted lévő hangokra. Ha az élmény napok múlva sem múlik, fordulj szakemberhez.",
       ],
     },
+    { title: SEATING_TITLE, text: SEATING_TEXT },
   ],
 };
 

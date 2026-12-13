@@ -33,6 +33,8 @@ Bálint
 
 <small>Ha bármelyik feladat közben fájdalmat érzel, szédülsz vagy kellemetlenül érzed magad, hagyd abba, és lélegezz természetesen. Ha mozgásszervi, szív- vagy légzőszervi betegséged van, vagy várandós vagy, a mozgásos feladatok előtt kérdezd meg az orvosodat. A levelek nem helyettesítik az orvosi vizsgálatot és kezelést.</small>
 
+> A biztonsági lábléc (2026. december 13-tól) minden levél végén megjelenik (`SAFETY_NOTE`, `src/lib/intro-letters.ts`).
+
 ## 2. levél (1. nap): Hol érzed a feszültséget?
 
 *Előnézet: A tested hamarabb jelez, mint ahogy észreveszed.*
@@ -131,6 +133,8 @@ A jógában a reggeli és az esti gyakorlás gyakran ezzel a hat iránnyal indul
 4. Végül ülj egyenesen, és vegyél három nyugodt lélegzetet. Figyeld, mit érzel most a hátadban.
 
 Ha a földön kényelmesebb, négykézláb is végezheted ugyanezeket a mozdulatokat. A lényeg a lassúság és az, hogy a mozdulat kövesse a légzést.
+
+Ha csontritkulásod vagy friss porckorongsérved van, a kerekített hátú előrehajlást és a csavarást csak kis mozdulattal végezd, vagy hagyd ki. Ha a hátadban vagy a lábadban éles, szúró vagy kisugárzó fájdalmat érzel, állj meg.
 
 Írd meg válaszlevélben, melyik irány volt a legmerevebb.
 

@@ -15,13 +15,13 @@ const QUESTIONS: QuizQuestion[] = [
     question: "Miért a légzés a legközvetlenebb út az idegrendszer felé?",
     options: [
       "Mert a légzést teljes egészében a szimpatikus idegrendszer irányítja.",
-      "Mert a légzés az egyetlen olyan autonóm folyamat, amelyet tudatosan is befolyásolni tudsz.",
+      "Mert a légzés magától is működik, de akaratlagosan is irányíthatod, és rajta keresztül közvetlenül hatsz a szívritmusra és az idegrendszer állapotára.",
       "Mert a légzés gyorsításával lehet a leggyorsabban megnyugodni.",
       "Mert a tüdő közvetlen idegi kapcsolatban áll az agykéreggel, a szív viszont nem.",
     ],
     correct: 1,
     explanation:
-      "A légzés magától is működik, de bármikor tudatosan is alakíthatod. Ezért rajta keresztül tudsz a legközvetlenebbül hatni az autonóm idegrendszeredre.",
+      "A légzés kettős irányítású: az agytörzs magától is működteti, de bármikor tudatosan is alakíthatod. Ezért rajta keresztül tudsz a legközvetlenebbül hatni az autonóm idegrendszeredre.",
   },
   {
     question: "Miért nyugtat meg a hosszú kilégzés?",
@@ -36,7 +36,7 @@ const QUESTIONS: QuizQuestion[] = [
       "Belégzéskor a szívverés kissé gyorsul, kilégzéskor lassul. A hosszabb kilégzés a paraszimpatikus, vagyis a megnyugtató ág felé billenti az idegrendszert. A kilégzés a fék.",
   },
   {
-    question: "Hogyan végzed a fiziológiai sóhajt, és hányszor ismétled vészfékként?",
+    question: "Hogyan végzed a fiziológiás sóhajt, és hányszor ismétled vészfékként?",
     options: [
       "Egy mély belégzés szájon át, 7 másodperc visszatartás, kilégzés orron át. Vészfékként 10-szer.",
       "Gyors, egymást követő be- és kilégzések orron át. Vészfékként 1 percig.",
@@ -48,16 +48,16 @@ const QUESTIONS: QuizQuestion[] = [
       "Mély belégzés orron át, azonnal egy rövid rátöltés, majd hosszú kilégzés szájon át. Nincs visszatartás. Feszült helyzetben 1-3 sóhaj elég, napi gyakorlásként 5 perc.",
   },
   {
-    question: "Mi a különbség a légzőgyakorlatok és az Ánápánaszati között?",
+    question: "Mi a különbség a légzőgyakorlatok és az ánápánaszati között?",
     options: [
       "Nincs különbség, mindkettőben lassítod a légzést.",
-      "A légzőgyakorlatokban csak figyeled a légzést, az Ánápánaszatiban tudatosan irányítod.",
-      "A légzőgyakorlatokban tudatosan irányítod a légzést, az Ánápánaszatiban nem avatkozol bele, csak figyeled.",
-      "Az Ánápánaszatiban szájon át lélegzel, a légzőgyakorlatokban orron át.",
+      "A légzőgyakorlatokban csak figyeled a légzést, az ánápánaszatiban tudatosan irányítod.",
+      "A légzőgyakorlatokban tudatosan irányítod a légzést, az ánápánaszatiban nem avatkozol bele, csak figyeled.",
+      "Az ánápánaszatiban szájon át lélegzel, a légzőgyakorlatokban orron át.",
     ],
     correct: 2,
     explanation:
-      "A teljes jógikus légzés, a fiziológiai sóhaj és a Bhramari aktív gyakorlatok: alakítod a légzést. Az Ánápánaszatiban úgy hagyod a légzést, ahogy van, és csak figyeled.",
+      "A teljes jógikus légzés, a fiziológiás sóhaj és a bhrámarí aktív gyakorlatok: alakítod a légzést. Az ánápánaszatiban úgy hagyod a légzést, ahogy van, és csak figyeled.",
   },
   {
     question: "Mit teszel, ha meditáció közben elkalandozol?",
@@ -74,14 +74,14 @@ const QUESTIONS: QuizQuestion[] = [
   {
     question: "Milyen sorrendben épül fel az előkészítő protokoll, és miért ebben a sorrendben?",
     options: [
-      "Bhramari, utána fiziológiai sóhaj, végül meditáció: először az érzékek, utána a test.",
-      "5 fiziológiai sóhaj, utána 9 kör Bhramari, végül Ánápánaszati: kívülről befelé haladsz, először a test, utána az érzékek, végül az elme.",
+      "Bhrámarí, utána fiziológiás sóhaj, végül meditáció: először az érzékek, utána a test.",
+      "3-5 fiziológiás sóhaj, utána 9 kör bhrámarí, végül ánápánaszati: kívülről befelé haladsz, először a test, utána az érzékek, végül az elme.",
       "Előbb meditáció, utána légzőgyakorlatok, hogy a végén felfrissülj.",
-      "5 fiziológiai sóhaj, utána Ánápánaszati, végül Bhramari, hogy a zümmögés zárja a meditációt.",
+      "3-5 fiziológiás sóhaj, utána ánápánaszati, végül bhrámarí, hogy a zümmögés zárja a meditációt.",
     ],
     correct: 1,
     explanation:
-      "A fiziológiai sóhaj megnyugtatja a testet, a Bhramari befelé fordítja az érzékeket, így az elme már nyugodtabban kezdi a meditációt. A gondolatokat nehéz közvetlenül lecsendesíteni, a test és az érzékek felől könnyebb.",
+      "A fiziológiás sóhaj megnyugtatja a testet, a bhrámarí befelé fordítja az érzékeket, így az elme már nyugodtabban kezdi a meditációt. A gondolatokat nehéz közvetlenül lecsendesíteni, a test és az érzékek felől könnyebb.",
   },
 ];
 

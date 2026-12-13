@@ -29,7 +29,7 @@ export const kundalini: Breathwork[] = [
       pacer: false,
     },
     summary:
-      "Gyors, ritmikus, egyenlő hangsúlyú be- és kilégzés orron át, a köldökközpont pumpáló mozgásával, a kundaliní-jóga legjellegzetesebb légzése. A kapálabhátihoz hasonló, de a belégzés is aktív, a ritmus folyamatos; erősen élénkítő, hiperventillációs hatású.",
+      "Gyors, ritmikus, egyenlő hangsúlyú be- és kilégzés orron át, a köldökközpont pumpáló mozgásával, a kundaliní-jóga legjellegzetesebb légzése. A kapálabhátihoz hasonló, de a belégzés is aktív, a ritmus folyamatos; erősen élénkítő, hiperventilációs hatású.",
     history: {
       period: "1969-től (Yogi Bhajan tanítása), a hatha-jóga kapálabháti és bhasztriká hagyományából",
       figures: [BHAJAN, "Gurucharan Singh Khalsa", "Shakti Parwha Kaur Khalsa"],
@@ -37,7 +37,7 @@ export const kundalini: Breathwork[] = [
       body: HISTORY_NOTE + "\n\nA tűzlégzés szinte minden kundaliní-krijában szerepel, gyakran egy testtartással (például emelt lábakkal vagy kitárt karokkal) együtt. A tanítási anyag a „köldökpont” (nábhi) erősítéséhez és az idegrendszer „megtisztításához” köti; élettanilag a kapálabháti és a gyors bhasztriká közeli rokona.",
     },
     method: {
-      body: "A belégzés és a kilégzés egyenlő idejű és erejű; a kilégzéskor a köldöktájék a gerinc felé húzódik, belégzéskor elenged, így a rekeszizom gyors, rugalmas mozgást végez. A légvételek kicsik, kb. a nyugalmi légvétel méretűek; a mellkas viszonylag nyugodt, a váll és az arc ellazult.\n\nA ritmus folyamatos, szünet nélküli; a tanítási anyag szerint helyesen végezve nem okoz szédülést, a gyakorlatban azonban kezdőknél a túl nagy légvételek gyakran hiperventillációhoz vezetnek. A kör végén mély belégzés, néhány másodperces tartás, majd ellazulás következik.",
+      body: "A belégzés és a kilégzés egyenlő idejű és erejű; a kilégzéskor a köldöktájék a gerinc felé húzódik, belégzéskor elenged, így a rekeszizom gyors, rugalmas mozgást végez. A légvételek kicsik, kb. a nyugalmi légvétel méretűek; a mellkas viszonylag nyugodt, a váll és az arc ellazult.\n\nA ritmus folyamatos, szünet nélküli; a tanítási anyag szerint helyesen végezve nem okoz szédülést, a gyakorlatban azonban kezdőknél a túl nagy légvételek gyakran hiperventilációhoz vezetnek. A kör végén mély belégzés, néhány másodperces tartás, majd ellazulás következik.",
       mechanics: [
         "Egyenlő aktív be- és kilégzés, kis térfogattal",
         "Köldöktájéki pumpálás: haránt hasizom és rekeszizom gyors váltakozása",
@@ -102,6 +102,7 @@ export const kundalini: Breathwork[] = [
       rate: "3-5 ismétlés, köztük nyugodt légzés",
       pattern: "Mély orrbelégzés, majd erőteljes, hangos „há” kilégzés tágra nyitott szájjal, kinyújtott nyelvvel, felfelé néző tekintettel. 3-5 ismétlés.",
       pacer: true,
+      pacerCycles: [3, 5],
     },
     summary:
       "Mély orrbelégzés után erőteljes, hangos kilégzés tágra nyitott szájjal, a nyelv kinyújtásával, széttárt ujjakkal, felfelé néző szemmel. Játékos, de hatásos módja az arc, az állkapocs, a torok és a rekeszizom feszültségének oldásának.",
@@ -174,10 +175,10 @@ export const kundalini: Breathwork[] = [
         { kind: "ki", seconds: 5 },
       ],
       route: "orr",
-      rate: "célként 1/perc; az ütemező a kezdő 5-5-5 ritmust követi",
+      rate: "célként 1/perc; kezdő szinten 5-5-5 mp (4 légvétel/perc)",
       pattern:
         "Egyenlő hosszúságú belégzés, belső tartás és kilégzés. Kezdő szinten 5-5-5 mp (4 légvétel/perc), fokozatosan 10-10-10 és 15-15-15 mp, végül 20-20-20 mp (1 légvétel/perc).",
-      pacer: true,
+      pacer: false,
     },
     summary:
       "Rendkívül lassú légzés egyenlő belégzési, tartási és kilégzési fázissal, amelyek a végső formában egyenként 20 másodpercesek, így percenként egyetlen légvétel történik. Hónapok alatt felépíthető, nagy önuralmat igénylő légzés- és figyelemszabályozó gyakorlat.",
@@ -339,7 +340,7 @@ export const kundalini: Breathwork[] = [
       body: HISTORY_NOTE + "\n\nA szegmentált légzés sokféle aránnyal szerepel a tanítási anyagban (4:1, 4:4, 8:8, 8:1), gyakran egy-egy mantra szótagjaihoz rendelve (például „Sa-Ta-Na-Ma”). A tanítás szerint a több szakaszos belégzés élénkít, a több szakaszos kilégzés nyugtat. A hatha-jóga vilomája (18. tétel) lassabb, szünetekkel tagolt rokona.",
     },
     method: {
-      body: "A belégzés négy egymást követő, egyenlő, rövid szippantásból áll orron át, mintha a gyakorló egy illatot szippantana be lépcsőzetesen; minden szippantás után a tüdő egy kicsivel jobban telik. Ezután egyetlen, egyenletes kilégzés üríti a tüdőt. A köldöktájék minden szippantásnál enyhén mozdul.\n\nA ritmus egyenletes; a szippantások nem lehetnek túl erősek, mert akkor a légzés hiperventillációvá válik.",
+      body: "A belégzés négy egymást követő, egyenlő, rövid szippantásból áll orron át, mintha a gyakorló egy illatot szippantana be lépcsőzetesen; minden szippantás után a tüdő egy kicsivel jobban telik. Ezután egyetlen, egyenletes kilégzés üríti a tüdőt. A köldöktájék minden szippantásnál enyhén mozdul.\n\nA ritmus egyenletes; a szippantások nem lehetnek túl erősek, mert akkor a légzés hiperventilációvá válik.",
       mechanics: [
         "Szakaszos, lökésszerű belégzés: a rekeszizom ismételt, rövid összehúzódása",
         "Egyetlen, folyamatos kilégzés",

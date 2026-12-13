@@ -13,7 +13,7 @@ A négy rend ugyanannak a négy kérdésnek négy tipikus válasza. Mindegyik k�
 
 | Dimenzió | Háttér | Mit kérdezünk |
 | --- | --- | --- |
-| Stresszválasz | polyvagális elmélet (Porges): mobilizáció, visszahúzódás/befagyás, megnyugtatás-keresés, megfeszülés | mi történik benned először feszült helyzetben |
+| Stresszválasz | polivagális elmélet (Porges): mobilizáció, visszahúzódás/befagyás, megnyugtatás-keresés, megfeszülés | mi történik benned először feszült helyzetben |
 | Interocepció | a testi jelzések érzékelése (Craig), szenzoros feldolgozási érzékenység (Aron) | hogyan és mikor veszed észre a tested jelzéseit |
 | Elkalandozó elme | Default Mode Network (Raichle): miről szól a „háttérzaj” | mivel foglalkozik a figyelmed, ha elkalandozik |
 | Szabályozás | ko-reguláció, struktúra, ingercsökkentés, mozgás; a tolerancia­ablak (Siegel) | mi tölt vissza, mi merít ki, mit vársz a gyakorlástól |

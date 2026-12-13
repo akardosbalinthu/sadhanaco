@@ -142,10 +142,10 @@ export const sport: Breathwork[] = [
       "CO2-tűrés és légszomj-tolerancia növelése",
     ],
     contraindications: {
-      level: "fokozott",
+      level: "magas",
       risks: ["visszatartas", "viz"],
       items: [
-        "Vízben (úszás közben) csak edző felügyeletével, mert a hipoxia ájulást okozhat; egyedül soha.",
+        "Vízben (úszás, merülés) soha ne gyakorold: a hipoxiás ájulás figyelmeztetés nélkül jön, és vízben halálos lehet. Kerékpáron, forgalomban, lépcsőn, egyenetlen terepen se.",
         "Forgalmas helyen, lépcsőn, egyenetlen terepen ne gyakorold: szédülés esetén elesés veszélye.",
         "Szívbetegség, szívritmuszavar, magas vérnyomás, epilepszia, várandósság: ellenjavallt.",
         "Sarlósejtes vérszegénység, súlyos vérszegénység: ellenjavallt.",
@@ -156,7 +156,7 @@ export const sport: Breathwork[] = [
     practice: {
       posture: "Járás sík, biztonságos terepen.",
       beginner: "10-20 lépés, 4-6 ismétlés, hosszú helyreállással.",
-      advanced: "60-100 lépés, 8-10 ismétlés; futás vagy kerékpár közbeni rövid szakaszok edzővel.",
+      advanced: "60-100 lépés, 8-10 ismétlés sík, biztonságos terepen; futás közben csak edző jelenlétében, kerékpáron soha.",
       prerequisites: "Biztos orrlégzés, BOLT legalább 20 másodperc, egészséges szív és érrendszer.",
     },
     related: ["oxygen-advantage", "buteyko", "co2-tabla", "o2-tabla"],
@@ -195,11 +195,11 @@ export const sport: Breathwork[] = [
       body: "A szabadtüdős merülés versenyszerű formái (statikus apnea, mélységi merülés) a 20. század második felétől fejlődtek; a CO2- és O2-táblázatok a 1990-2000-es évekre váltak az edzésmódszertan alapelemévé. Umberto Pelizzari olasz világrekorder Manual of Freediving című könyve és a nemzetközi szövetségek (AIDA, CMAS) oktatási anyagai írják le.",
     },
     method: {
-      body: "A gyakorló szárazon, hanyatt fekve, ellazultan végzi. Előzetesen meghatározza a nyugodt állapotban mért személyes maximális tartását (felügyelettel). A táblázat 8 körből áll: minden körben ugyanannyi ideig tart (pl. a maximum 50 százaléka), a körök közti pihenő 2 perctől 15 másodperces lépésekben csökken. A pihenők alatt nyugodt, normál légzés; a tartás előtti hiperventilláció tilos.\n\nA tartás végén „helyreállító légzés” következik (néhány gyors, aktív belégzés rövid tartással), a szabadtüdős biztonsági gyakorlat szerint.",
+      body: "A gyakorló szárazon, hanyatt fekve, ellazultan végzi. Előzetesen meghatározza a nyugodt állapotban mért személyes maximális tartását (felügyelettel). A táblázat 8 körből áll: minden körben ugyanannyi ideig tart (pl. a maximum 50 százaléka), a körök közti pihenő 2 perctől 15 másodperces lépésekben csökken. A pihenők alatt nyugodt, normál légzés; a tartás előtti hiperventiláció tilos.\n\nA tartás végén „helyreállító légzés” következik (néhány gyors, aktív belégzés rövid tartással), a szabadtüdős biztonsági gyakorlat szerint.",
       mechanics: [
         "Állandó tartásidő, csökkenő pihenőidő",
         "Teli tüdős tartás (belégzés után), ellazult test",
-        "Nyugodt légzés a pihenők alatt, hiperventilláció nélkül",
+        "Nyugodt légzés a pihenők alatt, hiperventiláció nélkül",
         "Helyreállító légzés minden tartás után",
       ],
       cycle: "8 kör, kb. 20-25 perc; heti 2-3 alkalom, nem egymást követő napokon.",
@@ -224,7 +224,7 @@ export const sport: Breathwork[] = [
       risks: ["visszatartas", "viz"],
       items: [
         "Vízben soha egyedül: a táblázatot vízben csak képzett biztosító (buddy) közvetlen felügyeletével, egyébként kizárólag szárazon, fekve.",
-        "Tartás előtt tilos a hiperventilláció: elnyomja a légzési ingert, és ájulást okozhat.",
+        "Tartás előtt tilos a hiperventiláció: elnyomja a légzési ingert, és ájulást okozhat.",
         "Szívbetegség, szívritmuszavar, magas vérnyomás, epilepszia, várandósság: ellenjavallt.",
         "Ne végezd vezetés közben, állva vagy olyan helyzetben, ahol egy ájulás sérülést okozhat.",
         "Megfázás, légúti fertőzés idején ne edzz.",
@@ -273,11 +273,11 @@ export const sport: Breathwork[] = [
       body: "Az O2-táblázat a CO2-táblázattal együtt alakult ki a versenyszerű szabadtüdős merülés edzésmódszertanában. A nemzetközi szövetségek (AIDA, CMAS) és a szabadtüdős iskolák oktatási anyagai a két táblázat váltakozó alkalmazását javasolják.",
     },
     method: {
-      body: "A gyakorló szárazon, hanyatt fekve, ellazultan végzi. A személyes maximum ismeretében a táblázat 8 körből áll: a körök közti pihenő állandó (pl. 2 perc), a tartás az első körben a maximum kb. 50 százaléka, majd körönként 15 másodperccel nő, de nem haladja meg a maximum kb. 80 százalékát. A pihenők alatt nyugodt légzés, hiperventilláció nélkül; minden tartás után helyreállító légzés.\n\nAz utolsó körök már jelentős oxigénhiánnyal járnak; a gyakorlás végén a test és a légzés teljes megnyugvását meg kell várni.",
+      body: "A gyakorló szárazon, hanyatt fekve, ellazultan végzi. A személyes maximum ismeretében a táblázat 8 körből áll: a körök közti pihenő állandó (pl. 2 perc), a tartás az első körben a maximum kb. 50 százaléka, majd körönként 15 másodperccel nő, de nem haladja meg a maximum kb. 80 százalékát. A pihenők alatt nyugodt légzés, hiperventiláció nélkül; minden tartás után helyreállító légzés.\n\nAz utolsó körök már jelentős oxigénhiánnyal járnak; a gyakorlás végén a test és a légzés teljes megnyugvását meg kell várni.",
       mechanics: [
         "Állandó pihenőidő, növekvő tartásidő",
         "Teli tüdős tartás, mély ellazulás",
-        "Nyugodt légzés a pihenők alatt, hiperventilláció nélkül",
+        "Nyugodt légzés a pihenők alatt, hiperventiláció nélkül",
         "Helyreállító légzés minden tartás után",
       ],
       cycle: "8 kör, kb. 25-30 perc; heti 1-2 alkalom, nem egymást követő napokon.",
@@ -302,7 +302,7 @@ export const sport: Breathwork[] = [
       risks: ["visszatartas", "viz"],
       items: [
         "Vízben soha egyedül: vízben csak képzett biztosító közvetlen felügyeletével, egyébként kizárólag szárazon, fekve.",
-        "Tartás előtt tilos a hiperventilláció.",
+        "Tartás előtt tilos a hiperventiláció.",
         "Szívbetegség, szívritmuszavar, magas vérnyomás, epilepszia, várandósság, korábbi stroke: ellenjavallt.",
         "Ne végezd vezetés közben, állva, magasban vagy olyan helyzetben, ahol egy ájulás sérülést okozhat.",
         "Ne kombináld ugyanazon a napon intenzív edzéssel vagy mélységi merüléssel.",
@@ -383,7 +383,7 @@ export const sport: Breathwork[] = [
     ],
     contraindications: {
       level: "alap",
-      risks: [],
+      risks: ["visszatartas"],
       items: [
         "Pánikrohamban az üres tüdős tartás fokozhatja a légszomjat: ilyenkor a tartás nélküli, megnyújtott kilégzés jobb.",
         "Kezeletlen magas vérnyomásban, szívbetegségben a tartásokat rövidítsd.",

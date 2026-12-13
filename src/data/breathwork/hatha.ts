@@ -368,7 +368,7 @@ export const hatha: Breathwork[] = [
       cycle: "Kezdőknek 3 kör 20-30 kilégzéssel, körönként nyugodt légvételekkel; haladóknak 3-5 kör 60-120 kilégzéssel.",
     },
     science: {
-      body: "A gyors, pumpáló légzés a percenkénti légzéstérfogatot növeli, ezért enyhe hiperventillációt és a vér CO2-szintjének csökkenését okozza; a szívfrekvencia és a szimpatikus aktivitás nő (Raghuraj és mtsai, 1998, Indian Journal of Physiology and Pharmacology, HRV-vizsgálat). Kis vizsgálatok javuló reakcióidőt és figyelmet írtak le közvetlenül a gyakorlás után.\n\nA hasfal ritmikus munkája erős hasűri nyomásingadozással jár. Esetismertetések spontán légmellet írtak le erőteljes kapálabháti után (Johnson és mtsai, 2004, Chest), ezért tüdőbetegségben kifejezetten óvatosnak kell lenni.",
+      body: "A gyors, pumpáló légzés a percenkénti légzéstérfogatot növeli, ezért enyhe hiperventilációt és a vér CO2-szintjének csökkenését okozza; a szívfrekvencia és a szimpatikus aktivitás nő (Raghuraj és mtsai, 1998, Indian Journal of Physiology and Pharmacology, HRV-vizsgálat). Kis vizsgálatok javuló reakcióidőt és figyelmet írtak le közvetlenül a gyakorlás után.\n\nA hasfal ritmikus munkája erős hasűri nyomásingadozással jár. Esetismertetések spontán légmellet írtak le erőteljes kapálabháti után (Johnson és mtsai, 2004, Chest), ezért tüdőbetegségben kifejezetten óvatosnak kell lenni.",
       mechanisms: [
         "Fokozott ventiláció: hipokapnia, enyhe alkalózis",
         "Szimpatikus aktiváció: magasabb szívfrekvencia, éberség",
@@ -414,7 +414,7 @@ export const hatha: Breathwork[] = [
     effects: ["szimpatikus", "hiperventillacios"],
     difficulty: 4,
     goals: ["energia", "fokusz"],
-    states: ["faradt"],
+    states: [],
     rhythm: {
       ratio: "változó",
       route: "orr",
@@ -424,7 +424,7 @@ export const hatha: Breathwork[] = [
       pacer: false,
     },
     summary:
-      "Erőteljes, egyenlő hangsúlyú, aktív be- és kilégzések sorozata, mint egy kovácsfújtató, a kör végén belső légzésvisszatartással. Az egyik legintenzívebb klasszikus pránájáma: erősen élénkít, felmelegít, és hiperventillációs hatású.",
+      "Erőteljes, egyenlő hangsúlyú, aktív be- és kilégzések sorozata, mint egy kovácsfújtató, a kör végén belső légzésvisszatartással. Az egyik legintenzívebb klasszikus pránájáma: erősen élénkít, felmelegít, és hiperventilációs hatású.",
     history: {
       period: "Hatha-jóga (15-17. század)",
       figures: ["Szvátmárámá", "Ghéranda", "Szvámí Kuvalajánanda", "B. K. S. Iyengar"],
@@ -442,7 +442,7 @@ export const hatha: Breathwork[] = [
       cycle: "Kezdőknek 3 kör 10-20 lassú, közepes erejű légvétellel és rövid tartással; haladóknak 3-5 kör 30-60 gyors légvétellel és hosszabb tartással.",
     },
     science: {
-      body: "A gyors bhasztriká jelentős hiperventillációt okoz: a vér CO2-szintje csökken, a pH emelkedik, a szimpatikus aktivitás és a szívfrekvencia nő, ezt bizsergés, melegség, élénkség kíséri. A rövid távú hatás az éberség és a reakcióidő javulása lehet.\n\nA lassú, percenként 6 légvételes bhasztriká viszont Pramanik és munkatársai (2009, Journal of Alternative and Complementary Medicine) vizsgálatában csökkentette a vérnyomást és a szívfrekvenciát, vagyis a ritmus a hatás irányát is megfordítja.",
+      body: "A gyors bhasztriká jelentős hiperventilációt okoz: a vér CO2-szintje csökken, a pH emelkedik, a szimpatikus aktivitás és a szívfrekvencia nő, ezt bizsergés, melegség, élénkség kíséri. A rövid távú hatás az éberség és a reakcióidő javulása lehet.\n\nA lassú, percenként 6 légvételes bhasztriká viszont Pramanik és munkatársai (2009, Journal of Alternative and Complementary Medicine) vizsgálatában csökkentette a vérnyomást és a szívfrekvenciát, vagyis a ritmus a hatás irányát is megfordítja.",
       mechanisms: [
         "Gyors formában: hipokapnia, respiratorikus alkalózis, szimpatikus aktiváció",
         "Agyi érszűkület a hipokapnia miatt: szédülés, bizsergés",
@@ -457,7 +457,7 @@ export const hatha: Breathwork[] = [
       "Lassú változatban: vérnyomás- és stresszcsökkentés",
     ],
     contraindications: {
-      level: "fokozott",
+      level: "magas",
       risks: ["hiperventillacio", "visszatartas", "nyomas", "viz"],
       items: [
         "Magas vérnyomás, szívbetegség, szívritmuszavar, stroke a kórelőzményben: ellenjavallt.",
@@ -1126,7 +1126,7 @@ export const hatha: Breathwork[] = [
       "Annak felismerése, mi a különbség az erőltetett és a spontán légzésszünet között",
     ],
     contraindications: {
-      level: "fokozott",
+      level: "magas",
       risks: ["visszatartas"],
       items: [
         "A szándékos, erőltetett előidézése hipoxiát és ájulást okozhat: ne próbáld akarattal elérni.",
