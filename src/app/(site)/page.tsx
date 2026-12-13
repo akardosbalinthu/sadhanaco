@@ -19,6 +19,12 @@ import { ASANAS } from "@/data/asanas";
 import { BREATHWORKS } from "@/data/breathwork";
 import { MEDITATIONS } from "@/data/meditations";
 import { MANTRAS } from "@/data/mantras";
+import { RESEARCH } from "@/data/research";
+import { GLOSSARY } from "@/data/glossary";
+import { MYTHS } from "@/data/myths";
+import { CLASSIC_TEXTS } from "@/data/texts";
+import { TIMELINE } from "@/data/timeline";
+import { LIFESTYLE_TOPICS, RECIPES } from "@/data/lifestyle";
 
 const ENTRY_COUNT = ASANAS.length + BREATHWORKS.length + MEDITATIONS.length + MANTRAS.length;
 
@@ -58,7 +64,8 @@ const FREE_TOOLS = [
     event: "fooldal-tudastar",
     tag: `Tudástár · ${ENTRY_COUNT} adatlap`,
     title: "Gyűjtemények, eszközök, háttértudás",
-    text: "Ászanák rajzzal, légzéstechnikák ütemezővel, meditációk és mantrák. Mellettük az életmódorvoslás hat pillére, Kutatástár, Fogalomtár, tévhitek, klasszikus szövegek, napi összeállítás és útmutató az üléshez.",
+    // A számok az adatból jönnek (2026. december 13., Bálint kérése: minden darabszám látszódjon).
+    text: `${ASANAS.length} ászana rajzzal, ${BREATHWORKS.length} légzéstechnika ütemezővel, ${MEDITATIONS.length} meditáció és ${MANTRAS.length} mantra. Mellettük ${RESEARCH.length} kutatás a Kutatástárban, ${GLOSSARY.length} fogalom, ${MYTHS.length} tévhit, ${CLASSIC_TEXTS.length} klasszikus szöveg, a gyakorlás története ${TIMELINE.length} állomásban, az életmódorvoslás hat pillére ${LIFESTYLE_TOPICS.length} témával és ${RECIPES.length} recepttel, napi összeállítás és útmutató az üléshez.`,
     cta: "Megnyitom a Tudástárat",
   },
   {
