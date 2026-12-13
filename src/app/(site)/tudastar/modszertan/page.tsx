@@ -165,6 +165,18 @@ export default function MethodologyPage() {
           </p>
         </section>
 
+        <section aria-labelledby="napi-elv">
+          <h2 id="napi-elv" className={h2}>
+            Napi összeállítás
+          </h2>
+          <p className={p}>
+            A napi összeállítás csak általános óvatossági szintű, kezdőknek való (1. és 2. nehézségű) adatlapokat ajánl; fokozott
+            vagy magas óvatosságú tétel soha nem kerül bele. Este nem ajánl élénkítő légzéstechnikát. A választás a mai dátumból
+            számolódik, ezért napon belül állandó; nem kell hozzá regisztráció, és semmilyen adatot nem tárol. Az összeállítás
+            csak az adatlapokra linkel, a légzésütemezőt nem indítja el: az adatlap óvatossági részét előbb el kell olvasni.
+          </p>
+        </section>
+
         <section aria-labelledby="javitas">
           <h2 id="javitas" className={h2}>
             Javítás és frissítés

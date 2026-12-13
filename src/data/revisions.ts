@@ -13,6 +13,7 @@ export const REVISIONS: { prefix: string; name: string; href: string; date: stri
   { prefix: "Tévhitek", name: "Tévhitek", href: "/tevhitek", date: "2026-12-13", first: "2026-12-13" },
   { prefix: "Mudrák és bandhák", name: "Mudrák és bandhák", href: "/mudrak", date: "2026-12-13", first: "2026-12-13" },
   { prefix: "Ülés és kellékek", name: "Ülés és kellékek", href: "/tudastar/ules", date: "2026-12-13", first: "2026-12-13" },
+  { prefix: "Napi összeállítás", name: "Napi összeállítás", href: "/tudastar/napi-osszeallitas", date: "2026-12-13", first: "2026-12-13" },
 ];
 
 const MONTHS = ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"];

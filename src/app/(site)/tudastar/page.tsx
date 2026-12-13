@@ -237,6 +237,14 @@ export default async function KnowledgePage() {
             </Link>
           </li>
           <li className="min-w-0">
+            <Link href="/tudastar/napi-osszeallitas" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Napi összeállítás</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                Mozgás, légzés és meditáció mára, az állapotod és a napszak szerint, kezdőknek való adatlapokból.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
             <Link href="/tudastar/modszertan" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
               <span className="block font-serif text-xl text-forest">Hogyan készülnek az adatlapok?</span>
               <span className="mt-2 block text-sm leading-relaxed text-ink-soft">Források, bizonyítékszintek, óvatossági jelölések és biztonsági elvek.</span>
