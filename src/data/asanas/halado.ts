@@ -203,7 +203,7 @@ export const halado: Asana[] = [
     difficulty: 4,
     goals: ["egyensuly", "csipo"],
     areas: ["csipo", "labak", "vall"],
-    pose: { view: "side", torso: [-90, -90], head: -90, arms: [{ a: -60, b: -100 }, { a: -64, b: -96 }], legs: [{ a: 0, b: -175 }, { a: 90, b: 90, c: 0 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, seated: 0, arms: [{ a: 150, b: -80, s: [0.65, 0.7], c: -90, f: 0.8 }, { a: 30, b: -100, s: [0.65, 0.7], c: -90, f: 0.8 }], legs: [{ a: 81.2, b: -116, s: [1.08, 1.14], c: 192, f: 1.4, sole: true }, { a: 150.3, b: 90, s: [0.19, 0.9], c: 90, f: 0.6 }] },
     summary: "Az egyik láb félig lótuszban, térde a talajon, a másik láb talpon áll, a karok sasként fonódnak. Egyensúly kis alapon, a csípő erős kifelé forgatásával.",
     history: { period: "20. század", texts: [LOY], body: `A vátájana „ló”. ${IYENGAR} ${SECOND}` },
     form: {
@@ -800,7 +800,7 @@ export const halado: Asana[] = [
     goals: ["csipo", "meditacio"],
     areas: ["csipo", "labak"],
     variantOf: "baddha-konasana",
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 90 }, { a: 80, b: 90 }], legs: [{ a: -5, b: 160 }, { a: -175, b: 20 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, seated: 1, arms: [{ a: 76, b: 58.1, s: [1, 1.13], c: 90, f: 0.8 }, { a: 104, b: 121.9, s: [1, 1.13], c: 90, f: 0.8 }], legs: [{ a: 12.3, b: 180, s: [0.78, 0.9], c: -92, f: 0.7 }, { a: 167.7, b: 0, s: [0.78, 0.9], c: -88, f: 0.7 }] },
     summary: "A talpak összeérnek, és a lábfejek úgy fordulnak, hogy a sarkak a gát alá, a lábujjak hátra kerüljenek; a térdek a talajon. A pillangó-ülés térdre és bokára nagy terhet tevő, szélső változata.",
     history: { period: "20. század", texts: [LOY], body: `A múlabandha „gyökérzár”, az alhas és a gát izmainak tartása. ${IYENGAR} ${ADV_B} A sorozat első helyzete.` },
     form: {
@@ -954,7 +954,7 @@ export const halado: Asana[] = [
     goals: ["mobilitas", "csipo"],
     areas: ["csipo", "labak"],
     variantOf: "upavistha-konasana",
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 130, b: 160 }, { a: 50, b: 20 }], legs: [{ a: 0, b: 0, c: -80 }, { a: 180, b: 180, c: -100 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, seated: 1, arms: [{ a: 84, b: 92.2, s: [1, 1.04], c: 0, f: 0.9 }, { a: 96, b: 87.8, s: [1, 1.04], c: 180, f: 0.9 }], legs: [{ a: 1, b: 0, c: -80 }, { a: 179, b: 180, c: -100 }] },
     summary: "Ülésben a lábak egyenes vonalban oldalra nyílnak, a törzs függőleges. A terpeszülés végpontja, a comb belső izmainak szélső nyújtása.",
     history: { period: "20. század", texts: [LOY], body: `A szama kóna „egyenes szög”. ${IYENGAR} ${ADV_B}` },
     form: {

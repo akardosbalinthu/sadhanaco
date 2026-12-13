@@ -431,7 +431,7 @@ export const astanga: Asana[] = [
     difficulty: 3,
     goals: ["ero"],
     areas: ["kar", "torzs"],
-    pose: { view: "side", torso: [-94, -94], head: -94, arms: [{ a: 92, b: 90, c: 0 }, { a: 90, b: 88, c: 0 }], legs: [{ a: -25, b: 160 }, { a: -23, b: 158 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, seated: 1, arms: [{ a: 88, b: 90, back: true, c: 0, f: 0.9 }, { a: 92, b: 90, back: true, c: 180, f: 0.9 }], legs: [{ a: -24.9, b: -167, s: [0.74, 1], c: 192, f: 1.5, sole: true }, { a: -155.1, b: -13, s: [0.74, 1], c: -12, f: 1.5, sole: true }] },
     summary: "Lótuszülésből a kezek a csípő mellett a talajra nyomnak, és az egész test felemelkedik. Az astanga záró sorozatában utpluthih néven a gyakorlás utolsó erőkifejtése.",
     history: { period: "20. század", texts: [LOY, YMALA], body: `A tolá „mérleg”. ${ASHTANGA} A záró sorozatban (utpluthih, „felemelkedés”) a pihenés előtti utolsó helyzet.` },
     form: {

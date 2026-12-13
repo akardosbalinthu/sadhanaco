@@ -27,6 +27,7 @@ const dir = (deg: number): Pt => ({ x: Math.cos((deg * Math.PI) / 180), y: Math.
  * A színek a téma CSS-változóiból jönnek (sötét módban is olvasható). A távoli végtagok halványabbak.
  * Anatómiai jelölések (közepes és nagy méretben): a gerinc íve (arany szaggatott vonal), a testsúlyt viselő
  * talajpontok, a térd és a boka egy függőlegesben, valamint a nyúlás iránya álló és ülő helyzetben.
+ * A felfelé néző talp (lótusz, félig lótusz) arany sávot kap, hogy látsszon, hol fekszik a lábfej.
  */
 export function AsanaFigure({
   pose,
@@ -110,6 +111,9 @@ export function AsanaFigure({
                   <circle key={`j${i}`} cx={j.x} cy={j.y} r={j.r} />
                 ))}
               </g>
+              {part.soles?.map((t, i) => (
+                <line key={`s${i}`} x1={t.a.x} y1={t.a.y} x2={t.b.x} y2={t.b.y} stroke="var(--color-gold)" strokeWidth={t.r * 1.1} strokeLinecap="round" opacity={0.9} />
+              ))}
               {part.id === "torso" && (
                 <>
                   <circle cx={r.head.x} cy={r.head.y} r={r.headR} fill="var(--color-moss-tint)" stroke="var(--color-forest)" strokeWidth={outline * 1.6} />

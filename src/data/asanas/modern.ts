@@ -349,7 +349,7 @@ export const modern: Asana[] = [
     goals: ["meditacio", "csipo"],
     areas: ["csipo"],
     variantOf: "padmasana",
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 30 }, { a: 80, b: 150 }], legs: [{ a: 10, b: 172 }, { a: 170, b: 8 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, seated: 0, arms: [{ a: 76, b: 58.7, s: [1, 1.08], c: 90, f: 0.8 }, { a: 104, b: 121, s: [1, 0.95], c: 90, f: 0.8 }], legs: [{ a: 12.1, b: -167, s: [0.68, 1], c: 192, f: 1.5, sole: true }, { a: 173.4, b: 7.8, s: [0.62, 1.29], c: 2, f: 1.3 }] },
     summary: "Meditációs ülés, az egyik lábfej a szemközti comb hajlatában, a másik a szemközti térd alatt. A lótuszülés előszobája; a csípő kifelé forgatásának fokozatos építése.",
     history: { period: "20. század", texts: [LOY, APMB], body: "A klasszikus kézikönyvek a teljes lótuszt írják le; a félig lótusz a 20. századi tanításban vált a fokozatos felkészülés lépcsőjévé." },
     form: {

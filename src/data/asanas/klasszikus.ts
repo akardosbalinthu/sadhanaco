@@ -14,7 +14,7 @@ export const klasszikus: Asana[] = [
     difficulty: 2,
     goals: ["meditacio", "csipo", "tartas"],
     areas: ["csipo", "gerinc"],
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 25 }, { a: 80, b: 155 }], legs: [{ a: 10, b: 172 }, { a: 170, b: 8 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, seated: 1, arms: [{ a: 76, b: 59.4, s: [1, 1.03], c: 90, f: 0.8 }, { a: 104, b: 120.6, s: [1, 1.03], c: 90, f: 0.8 }], legs: [{ a: 10.5, b: -177.1, s: [0.65, 0.98], c: 184, f: 1.5, sole: true }, { a: 169.5, b: -4.4, s: [0.65, 0.98], c: -4, f: 1.5, sole: true }] },
     summary: "Keresztezett lábú meditációs ülés, a lábfejek a szemközti comb és lábszár közé simulnak. A Hatha-jóga-pradípiká elsőként leírt ászanája; a sziddhászanánál kíméletesebb, mert a sarkak nem nyomódnak a gáthoz.",
     history: {
       period: "15. század",
@@ -44,7 +44,7 @@ export const klasszikus: Asana[] = [
     goals: ["csipo", "meditacio"],
     areas: ["csipo"],
     variantOf: "baddha-konasana",
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 88, b: 95 }, { a: 92, b: 85 }], legs: [{ a: -5, b: 160 }, { a: -175, b: 20 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, seated: 1, arms: [{ a: 70, b: 121.6, s: [1, 1.04], c: 100, f: 0.8 }, { a: 110, b: 58.4, s: [1, 1.04], c: 80, f: 0.8 }], legs: [{ a: 5.7, b: 168.4, s: [0.72, 0.87], c: -86, f: 1.1 }, { a: 174.3, b: 11.6, s: [0.72, 0.87], c: -94, f: 1.1 }] },
     summary: "A talpak összeérnek a gát előtt, a kezek a lábfejeket fogják, a térdek oldalra nyílnak. A klasszikus kézikönyvek négy fő ülése közé tartozik, a pillangó-ülés ősi rokona.",
     history: {
       period: "15. század",
@@ -187,7 +187,7 @@ export const klasszikus: Asana[] = [
     goals: ["csipo", "tartas", "meditacio"],
     areas: ["csipo", "vall"],
     variantOf: "padmasana",
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 115, b: 50 }, { a: 65, b: 130 }], legs: [{ a: 12, b: -172 }, { a: 168, b: -8 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, seated: 1, arms: [{ a: 55, b: 165, back: true, s: [1, 0.8] }, { a: 125, b: 15, back: true, s: [1, 0.8] }], legs: [{ a: 12.1, b: -167, s: [0.68, 1], c: 192, f: 1.5, sole: true }, { a: 167.9, b: -13, s: [0.68, 1], c: -12, f: 1.5, sole: true }] },
     summary: "Lótuszülés, a karok a hát mögött keresztezve, a kezek a nagylábujjakat fogják. A váll és a mellkas elülső oldalát nyitja, a klasszikus kézikönyvek egyik legrégebbi leírt helyzete.",
     history: {
       period: "15. század",
@@ -300,7 +300,7 @@ export const klasszikus: Asana[] = [
     difficulty: 4,
     goals: ["ero", "csipo"],
     areas: ["kar", "csipo"],
-    pose: { view: "side", torso: [-92, -92], head: -92, arms: [{ a: 92, b: 90, c: 0 }, { a: 90, b: 88, c: 0 }], legs: [{ a: -25, b: 160 }, { a: -23, b: 158 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, seated: 1, arms: [{ a: 89, b: 90, c: 90, f: 1.3 }, { a: 91, b: 90, c: 90, f: 1.3 }], legs: [{ a: -15.9, b: -167, s: [0.69, 1], c: 192, f: 1.5, sole: true }, { a: -164.1, b: -13, s: [0.69, 1], c: -12, f: 1.5, sole: true }] },
     summary: "Lótuszülésből a karok a comb és a lábszár között átfűzve a talajra támaszkodnak, és a test felemelkedik. A Hatha-jóga-pradípiká egyik ősi kartámaszos helyzete.",
     history: { period: "15. század", texts: [HYP, GS, YMALA], body: `A kukkuta „kakas”. A Hatha-jóga-pradípiká (1.23) írja le. ${ASHTANGA} Az első sorozatban az anyaméhben lévő magzat (garbha pindászana) után következik.` },
     form: {
@@ -325,7 +325,7 @@ export const klasszikus: Asana[] = [
     difficulty: 5,
     goals: ["csipo", "egyensuly"],
     areas: ["csipo", "kar", "torzs"],
-    pose: { view: "side", torso: [-112, -110], head: -98, arms: [{ a: -10, b: -100 }, { a: -8, b: -98 }], legs: [{ a: -55, b: 140 }, { a: -53, b: 138 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, seated: 1, arms: [{ a: 90, b: -94, s: [0.35, 0.9], c: -90, f: 0.7 }, { a: 90, b: -86, s: [0.35, 0.9], c: -90, f: 0.7 }], legs: [{ a: -58.6, b: -166.8, s: [1, 0.87], c: 196, f: 1.4, sole: true }, { a: -121.4, b: -13.2, s: [1, 0.87], c: -16, f: 1.4, sole: true }] },
     summary: "Lótuszülésben a karok könyékig átfűzve a comb és a lábszár között, a kezek a fülekhez vagy az archoz érnek, a test az ülőcsontokon egyensúlyoz. Az astanga első sorozatában a gerincen körbegördülve végzik.",
     history: { period: "20. század", texts: [LOY, YMALA], body: `A garbha „méh, magzat”, a pinda „gombóc, test”. ${ASHTANGA}` },
     form: {

@@ -98,7 +98,7 @@ export const allo: Asana[] = [
     difficulty: 2,
     goals: ["mobilitas", "tartas", "csipo"],
     areas: ["comb-hata", "csipo", "torzs"],
-    pose: { view: "front", torso: [-168, -168], head: -168, arms: [{ a: -90, b: -90 }, { a: 92, b: 90 }], legs: [{ a: 60, b: 60 }, { a: 120, b: 120 }] },
+    pose: { view: "front", torso: [-168, -168], head: -168, arms: [{ a: -90, b: -90 }, { a: 82, b: 82, c: 82 }], legs: [{ a: 60, b: 60 }, { a: 120, b: 120 }] },
     summary:
       "Széles terpeszben a törzs oldalra, az elöl lévő láb fölé hajlik, a karok egy függőleges vonalat alkotnak. A comb belső és hátsó oldalát, a törzs oldalát nyújtja, miközben a lábak és a törzs izmai tartanak.",
     history: {
@@ -436,7 +436,7 @@ export const allo: Asana[] = [
     difficulty: 1,
     goals: ["egyensuly", "csipo", "meditacio"],
     areas: ["labak", "csipo"],
-    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: -70, b: -102 }, { a: -110, b: -78 }], legs: [{ a: 90, b: 90 }, { a: 150, b: 22 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: -70, b: -102 }, { a: -110, b: -78 }], legs: [{ a: 90, b: 90 }, { a: 136.8, b: -10.3, s: [1.04, 1.12], c: 92, f: 1.2, sole: true }] },
     summary:
       "Egy lábon állás, a másik láb talpa a belső combhoz vagy lábszárhoz simul, a térd kifelé nyílik. A legismertebb egyensúlyozó helyzet, amely a figyelem nyugodt összeszedését is gyakorolja.",
     history: {

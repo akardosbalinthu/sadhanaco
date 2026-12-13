@@ -13,6 +13,17 @@ export type Limb = {
   b: number;
   /** Lábfej vagy kézfej szöge (opcionális). */
   c?: number;
+  /**
+   * Vetületi rövidülés (0–1): a felkar / comb és az alkar / lábszár látszó hossza, ha a végtag a néző felé vagy
+   * tőle elfelé áll (például szemből nézett ülésben a comb előre mutat). Alapból 1.
+   */
+  s?: [number, number];
+  /** A lábfej vagy kézfej látszó hossza (0–1), alapból 1 (szemből nézve c nélkül rövid). */
+  f?: number;
+  /** A végtag a törzs mögött van (szemből nézve): halványabban, a törzs alá rajzolva, például hát mögé kulcsolt kar. */
+  back?: boolean;
+  /** Felfelé néző talp (lótusz, félig lótusz): a talp vonala kiemelve, hogy látsszon, hol fekszik a lábfej. */
+  sole?: boolean;
 };
 
 export type Pose = {
@@ -32,6 +43,11 @@ export type Pose = {
   torsoScale?: number;
   /** Kellék a rajzon: matrac helyett fal, szék vagy párna. */
   prop?: "fal" | "parna";
+  /**
+   * Szemből nézett ülés vagy lábtartás (2026. december 13.): a lábak a medence elé kerülnek, a combok és a lábszárak
+   * külön rétegben, így látszik, hová kerül a lábfej. Az értéke a felül fekvő lábszár indexe (0 vagy 1).
+   */
+  seated?: 0 | 1;
 };
 
 const L = { torsoLow: 30, torsoHigh: 30, neck: 17, head: 10, upperArm: 30, foreArm: 28, hand: 7, thigh: 42, shin: 40, foot: 11 };
@@ -55,7 +71,7 @@ export type Segment = { x1: number; y1: number; x2: number; y2: number; far: boo
 /** Kúpos testrész két végponttal és sugarakkal (nyers koordinátában). */
 export type Capsule = { a: P; b: P; ra: number; rb: number };
 /** Egy rétegnyi összefüggő testrész (egy kontúrral rajzolva). */
-export type Part = { id: "far-arm" | "far-leg" | "torso" | "near-leg" | "near-arm" | "leg-0" | "leg-1" | "arm-0" | "arm-1"; far: boolean; capsules: Capsule[] };
+export type Part = { id: string; far: boolean; capsules: Capsule[]; soles?: { a: P; b: P; r: number }[] };
 
 export type Geometry = {
   /** Átalakított szakaszok (az ellenőrző szkriptnek és egyszerű rajzhoz). */
@@ -126,37 +142,47 @@ export function figureGeometry(pose: Pose): Geometry {
   if (upright) blobs.push({ p: { x: head.x, y: head.y - L.head - 14 }, r: 2 });
 
   const arms: Part[] = pose.arms.map((arm, i) => {
-    const far = !front && i === 1;
+    const far = (!front && i === 1) || (front && !!arm.back);
     const base = front ? step(shoulderC, pose.torso[1] + (i === 0 ? 90 : -90), sw) : shoulderC;
-    const elbow = step(base, arm.a, L.upperArm);
-    const wrist = step(elbow, arm.b, L.foreArm);
+    const elbow = step(base, arm.a, L.upperArm * (arm.s?.[0] ?? 1));
+    const wrist = step(elbow, arm.b, L.foreArm * (arm.s?.[1] ?? 1));
     const caps = [cap(base, elbow, RADII.upperArm[0], RADII.upperArm[1]), cap(elbow, wrist, RADII.foreArm[0], RADII.foreArm[1])];
     push(base, elbow, far, "limb");
     push(elbow, wrist, far, "limb");
     const hc = arm.c ?? arm.b;
-    const tip = step(wrist, hc, L.hand);
+    const tip = step(wrist, hc, L.hand * (arm.f ?? 1));
     caps.push(cap(wrist, tip, RADII.hand[0], RADII.hand[1]));
     if (arm.c !== undefined) push(wrist, tip, far, "extremity");
-    return { id: front ? (i === 0 ? "arm-0" : "arm-1") : far ? "far-arm" : "near-arm", far, capsules: caps };
+    return { id: front ? (arm.back ? `back-arm-${i}` : `arm-${i}`) : far ? "far-arm" : "near-arm", far, capsules: caps };
   });
   const legInfo: { knee: P; ankle: P; far: boolean; toe: P; heel: P }[] = [];
-  const legs: Part[] = pose.legs.map((leg, i) => {
-    const far = !front && i === 1;
+  const seated = front && pose.seated !== undefined;
+  const legs: Part[] = pose.legs.flatMap((leg, i) => {
+    const far = (!front && i === 1) || (front && !!leg.back);
     const base = front ? hipBase(i) : hipC;
-    const knee = step(base, leg.a, L.thigh);
-    const ankle = step(knee, leg.b, L.shin);
+    const knee = step(base, leg.a, L.thigh * (leg.s?.[0] ?? 1));
+    const ankle = step(knee, leg.b, L.shin * (leg.s?.[1] ?? 1));
     const caps = [cap(base, knee, RADII.thigh[0], RADII.thigh[1]), cap(knee, ankle, RADII.shin[0], RADII.shin[1])];
     push(base, knee, far, "limb");
     push(knee, ankle, far, "limb");
     // Lábfej: a sarok kissé a boka mögé nyúlik. Oldalnézetben c nélkül semleges bokával, a test eleje felé mutat; szemből rövid, lefelé álló lábfej.
     const fc = leg.c ?? (front ? leg.b : leg.b - 90);
-    const flen = leg.c === undefined && front ? L.foot * 0.45 : L.foot;
+    const flen = (leg.c === undefined && front ? L.foot * 0.45 : L.foot) * (leg.f ?? 1);
     const heel = step(ankle, fc + 180, 2.5);
     const toe = step(ankle, fc, flen);
     caps.push(cap(heel, toe, RADII.foot[0], RADII.foot[1]));
     if (leg.c !== undefined) push(ankle, toe, far, "extremity");
     legInfo.push({ knee, ankle, far, toe, heel });
-    return { id: front ? (i === 0 ? "leg-0" : "leg-1") : far ? "far-leg" : "near-leg", far, capsules: caps };
+    // A talp vonala: a lábfej felső (a nézőhöz közelebbi) szélén, felfelé néző talpnál.
+    const soles = leg.sole ? [{ a: heel, b: toe, r: RADII.foot[1] }] : undefined;
+    if (seated) {
+      // Comb és lábszár külön rétegben: a combok a medence előtt, rajtuk a lábszárak és a lábfejek.
+      return [
+        { id: `thigh-${i}`, far, capsules: [caps[0]] },
+        { id: `shin-${i}`, far, capsules: caps.slice(1), soles },
+      ];
+    }
+    return [{ id: front ? (leg.back ? `back-leg-${i}` : `leg-${i}`) : far ? "far-leg" : "near-leg", far, capsules: caps, soles }];
   });
 
   // Ha nem fér el, arányosan kicsinyítjük; a test legalsó felszíne kerül a talajra (felülnézetben középre).
@@ -182,7 +208,12 @@ export function figureGeometry(pose: Pose): Geometry {
   const merged: P[] = [];
   for (const c of contacts) if (!merged.length || c.x - merged[merged.length - 1].x > 9) merged.push(c);
 
-  const order: Part["id"][] = front ? ["leg-0", "leg-1", "torso", "arm-0", "arm-1"] : ["far-arm", "far-leg", "torso", "near-leg", "near-arm"];
+  const over = pose.seated ?? 1;
+  const order: string[] = !front
+    ? ["far-arm", "far-leg", "torso", "near-leg", "near-arm"]
+    : seated
+      ? ["back-arm-0", "back-arm-1", "torso", "thigh-0", "thigh-1", `shin-${1 - over}`, `shin-${over}`, "arm-0", "arm-1"]
+      : ["back-arm-0", "back-arm-1", "back-leg-0", "back-leg-1", "leg-0", "leg-1", "torso", "arm-0", "arm-1"];
   const all: Part[] = [...arms, ...legs, { id: "torso", far: false, capsules: torsoCaps }];
   const parts = order.map((id) => all.find((p) => p.id === id)!).filter(Boolean);
 
