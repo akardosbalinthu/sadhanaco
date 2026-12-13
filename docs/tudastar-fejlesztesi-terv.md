@@ -1,6 +1,6 @@
 # A Tudástár bővítése: fejlesztési terv és ütemezés
 
-Készült: 2026. december 13. · Állapot: jóváhagyva (Bálint, 2026. december 13.). Kész: 1. hét (közös kereső-bővítés, Ülés és kellékek: `/tudastar/ules`, `scripts/check-seating.ts`), élesítésre vár
+Készült: 2026. december 13. · Állapot: jóváhagyva (Bálint, 2026. december 13.). Kész: 1. hét (közös kereső-bővítés, Ülés és kellékek: `/tudastar/ules`, `scripts/check-seating.ts`) és 2–3. hét (Fogalomtár: 104 szócikk, `/fogalomtar`, automatikus linkelés az adatlapokon, `scripts/check-glossary.ts 104`), élesítésre és Bálint lektorálására vár
 Kiindulás: a Tudástár jelenleg négy gyűjtemény (164 ászana, 84 légzéstechnika, 118 meditáció, 77 mantra),
 közös keresővel, kereszthivatkozásokkal (`src/data/crosslinks.ts`), módszertani oldallal (`/tudastar/modszertan`),
 ászanatervezővel, Életmód-térképpel és bloggal.
@@ -15,7 +15,7 @@ A hanganyag és az angol nyelvű változat ebben a tervben nem szerepel (Bálint
 |---|---|---|---|---|
 | 1 | Közös alapok | infrastruktúra | | |
 | 2 | Ülés és kellékek | tartalom | 1 áttekintő + 10–12 ülésmód | `/tudastar/ules` |
-| 3 | Fogalomtár | tartalom + automatikus linkelés | kb. 120 szócikk | `/fogalomtar`, `/fogalomtar/[slug]` |
+| 3 | Fogalomtár | tartalom + automatikus linkelés | 104 szócikk (kész) | `/fogalomtar`, `/fogalomtar/[slug]` |
 | 4 | Kutatástár | tartalom + adatkinyerés | kb. 150–200 forrás | `/kutatastar`, `/kutatastar/[slug]` |
 | 5 | Az életmódorvoslás hat pillére | tartalom | 6 pillérlap + kb. 30 témalap | `/eletmodorvoslas`, `/eletmodorvoslas/[pillar]/[slug]` |
 | 6 | Tévhitek: „Igaz-e, hogy…?” | tartalom | kb. 30 tétel | `/tevhitek`, `/tevhitek/[slug]` |

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { createGlossaryLinker } from "@/components/glossary-text";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, ShieldAlert, TriangleAlert } from "lucide-react";
@@ -50,11 +51,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
-function Paragraphs({ text }: { text: string }) {
+/** Bekezdések a Fogalomtár-linkelő kimenetéből (`createGlossaryLinker`). */
+function Paragraphs({ parts }: { parts: React.ReactNode[] }) {
   return (
     <>
-      {text.split(/\n\s*\n/).map((p, i) => (
-        <p key={i}>{p.trim()}</p>
+      {parts.map((p, i) => (
+        <p key={i}>{p}</p>
       ))}
     </>
   );
@@ -141,6 +143,7 @@ function Facts({ rows }: { rows: [string, React.ReactNode][] }) {
 export default async function BreathworkDetail({ params }: { params: Promise<{ slug: string }> }) {
   const b = getBreathwork((await params).slug);
   if (!b) notFound();
+  const gl = createGlossaryLinker();
 
   const s = SCHOOLS[b.school];
   const idx = BREATHWORKS.indexOf(b);
@@ -297,11 +300,11 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
               ["Alapművek", <span key="t" className="italic">{b.history.texts.join(" · ")}</span>],
             ]}
           />
-          <Paragraphs text={b.history.body} />
+          <Paragraphs parts={gl(b.history.body)} />
         </Section>
 
         <Section id="modszer" title="Módszertani anatómia: hogyan zajlik?">
-          <Paragraphs text={b.method.body} />
+          <Paragraphs parts={gl(b.method.body)} />
           <ul className="list-disc space-y-1.5 pl-5 marker:text-gold">
             {b.method.mechanics.map((x) => (
               <li key={x}>{x}</li>
@@ -318,7 +321,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
             <span className="rounded-full bg-moss-tint px-2.5 py-1 text-moss">{EVIDENCE[b.science.evidence].label}</span>
             <span>{EVIDENCE[b.science.evidence].description}</span>
           </p>
-          <Paragraphs text={b.science.body} />
+          <Paragraphs parts={gl(b.science.body)} />
           <ul className="list-disc space-y-1.5 pl-5 marker:text-gold">
             {b.science.mechanisms.map((x) => (
               <li key={x}>{x}</li>

@@ -7,6 +7,7 @@ export const REVISIONS: { prefix: string; name: string; href: string; date: stri
   { prefix: "A Légzéstechnikák Enciklopédiája", name: "A Légzéstechnikák Enciklopédiája", href: "/legzestechnikak", date: "2026-12-07", first: "2026-12-07" },
   { prefix: "A Meditációk Enciklopédiája", name: "A Meditációk Enciklopédiája", href: "/meditaciok", date: "2026-12-07", first: "2026-12-07" },
   { prefix: "A Mantrák Enciklopédiája", name: "A Mantrák Enciklopédiája", href: "/mantrak", date: "2026-12-07", first: "2026-12-07" },
+  { prefix: "Fogalomtár", name: "Fogalomtár", href: "/fogalomtar", date: "2026-12-13", first: "2026-12-13" },
   { prefix: "Ülés és kellékek", name: "Ülés és kellékek", href: "/tudastar/ules", date: "2026-12-13", first: "2026-12-13" },
 ];
 

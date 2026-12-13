@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { createGlossaryLinker } from "@/components/glossary-text";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, ShieldAlert, TriangleAlert } from "lucide-react";
@@ -44,11 +45,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
-function Paragraphs({ text }: { text: string }) {
+/** Bekezdések a Fogalomtár-linkelő kimenetéből (`createGlossaryLinker`). */
+function Paragraphs({ parts }: { parts: React.ReactNode[] }) {
   return (
     <>
-      {text.split(/\n\s*\n/).map((p, i) => (
-        <p key={i}>{p.trim()}</p>
+      {parts.map((p, i) => (
+        <p key={i}>{p}</p>
       ))}
     </>
   );
@@ -129,6 +131,7 @@ function SafetyBlock({ a }: { a: Asana }) {
 export default async function AsanaDetail({ params }: { params: Promise<{ slug: string }> }) {
   const a = getAsana((await params).slug);
   if (!a) notFound();
+  const gl = createGlossaryLinker();
 
   const cat = CATEGORIES[a.category];
   const idx = ASANAS.indexOf(a);
@@ -328,7 +331,7 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
         {safetyFirst && <SafetyBlock a={a} />}
 
         <Section id="testhelyzet" title="A testhelyzet anatómiája">
-          <Paragraphs text={a.form.body} />
+          <Paragraphs parts={gl(a.form.body)} />
           <ul className="list-disc space-y-1.5 pl-5 marker:text-gold">
             {a.form.keyPoints.map((x) => (
               <li key={x}>{x}</li>
@@ -348,7 +351,7 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
               ...(a.history.texts.length > 0 ? ([["Források", <span key="t" className="italic">{a.history.texts.join(" · ")}</span>]] as [string, React.ReactNode][]) : []),
             ]}
           />
-          <Paragraphs text={a.history.body} />
+          <Paragraphs parts={gl(a.history.body)} />
         </Section>
 
         <Section id="hatasok" title="Mit mond a kutatás?">
@@ -356,7 +359,7 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
             <span className="rounded-full bg-moss-tint px-2.5 py-1 text-moss">{ASANA_EVIDENCE[a.science.evidence].label}</span>
             <span>{ASANA_EVIDENCE[a.science.evidence].description}</span>
           </p>
-          <Paragraphs text={a.science.body} />
+          <Paragraphs parts={gl(a.science.body)} />
         </Section>
 
         <Section id="javallatok" title="Mire jó?">

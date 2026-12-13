@@ -8,6 +8,7 @@ import { ASANAS } from "@/data/asanas";
 import { CATEGORIES as ASANA_CATEGORIES } from "@/data/asanas/taxonomy";
 import { TRADITIONS as MANTRA_TRADITIONS } from "@/data/mantras/taxonomy";
 import { SEATING_MODES, SEATING_PROPS } from "@/data/seating";
+import { GLOSSARY, GLOSSARY_CATEGORIES } from "@/data/glossary";
 import type { KnowledgeItem } from "@/lib/knowledge-search";
 
 /** A Tudástár keresőindexe: a négy enciklopédia és a segédoldalak tételei (a Tudástár keresője és a fejléc keresője közösen használja). */
@@ -44,6 +45,14 @@ export function knowledgeItems(): KnowledgeItem[] {
     international: m.international,
     group: MANTRA_TRADITIONS[m.tradition].short,
     search: normalizeSearch([m.name, m.original.text, m.international, ...m.synonyms, m.lineage, MANTRA_TRADITIONS[m.tradition].label].join(" ")),
+  })),
+  ...GLOSSARY.map((g) => ({
+    kind: "f" as const,
+    slug: g.slug,
+    name: g.term,
+    international: g.original ?? g.synonyms[0] ?? "",
+    group: GLOSSARY_CATEGORIES[g.category].label,
+    search: normalizeSearch([g.term, g.original ?? "", ...g.synonyms].join(" ")),
   })),
   ...SEATING_MODES.map((m) => ({
     kind: "u" as const,

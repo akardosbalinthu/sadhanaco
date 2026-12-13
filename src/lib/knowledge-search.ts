@@ -1,7 +1,7 @@
 /** A Tudástár keresőjének közös része (kliensen és szerveren is fut). */
 export type KnowledgeItem = {
-  /** a = ászana, b = légzéstechnika, m = meditáció, t = mantra, u = ülés és kellékek */
-  kind: "a" | "b" | "m" | "t" | "u";
+  /** a = ászana, b = légzéstechnika, m = meditáció, t = mantra, u = ülés és kellékek, f = fogalomtár */
+  kind: "a" | "b" | "m" | "t" | "u" | "f";
   slug: string;
   /** Saját cím, ha a tétel nem önálló adatlap (pl. egy oldalon belüli szakasz); egyébként `base/slug`. */
   href?: string;
@@ -17,6 +17,7 @@ export const KIND = {
   m: { label: "A Meditációk Enciklopédiája", short: "Meditáció", base: "/meditaciok", all: "/meditaciok?q=" },
   t: { label: "A Mantrák Enciklopédiája", short: "Mantra", base: "/mantrak", all: "/mantrak?q=" },
   u: { label: "Ülés és kellékek", short: "Ülés", base: "/tudastar/ules", all: null },
+  f: { label: "Fogalomtár", short: "Fogalom", base: "/fogalomtar", all: null },
 } as const;
 
 /** A négy enciklopédia (a Tudástár keresőjének oszlopai); a többi gyűjtemény találatai alattuk, közös listában jelennek meg. */

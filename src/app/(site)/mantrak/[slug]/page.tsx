@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { createGlossaryLinker } from "@/components/glossary-text";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, ShieldAlert, ShieldCheck, TriangleAlert } from "lucide-react";
@@ -34,11 +35,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 /** A hosszabb szövegmezők üres sorral tagolt bekezdései. */
-function Paragraphs({ text }: { text: string }) {
+/** Bekezdések a Fogalomtár-linkelő kimenetéből (`createGlossaryLinker`). */
+function Paragraphs({ parts }: { parts: React.ReactNode[] }) {
   return (
     <>
-      {text.split(/\n\s*\n/).map((p, i) => (
-        <p key={i}>{p.trim()}</p>
+      {parts.map((p, i) => (
+        <p key={i}>{p}</p>
       ))}
     </>
   );
@@ -111,6 +113,7 @@ function SafetyBlock({ m }: { m: Mantra }) {
 export default async function MantraPage({ params }: { params: Promise<{ slug: string }> }) {
   const m = getMantra((await params).slug);
   if (!m) notFound();
+  const gl = createGlossaryLinker();
 
   const t = TRADITIONS[m.tradition];
   const idx = MANTRAS.indexOf(m);
@@ -257,7 +260,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
             <h2 id="nyitott" className="font-serif text-2xl text-forest">
               Miért nyílt mantra?
             </h2>
-            <Paragraphs text={m.openness} />
+            <Paragraphs parts={gl(m.openness)} />
           </div>
         </section>
 
@@ -271,15 +274,15 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
                 : []),
             ]}
           />
-          <Paragraphs text={m.history.body} />
+          <Paragraphs parts={gl(m.history.body)} />
         </Section>
 
         <Section id="jelentes" title="Jelentés és értelmezés">
-          <Paragraphs text={m.meaning} />
+          <Paragraphs parts={gl(m.meaning)} />
         </Section>
 
         <Section id="gyakorlas" title="Hogyan recitálják?">
-          <Paragraphs text={m.practice.body} />
+          <Paragraphs parts={gl(m.practice.body)} />
           <Facts
             rows={[
               ["Ismétlésszám", m.practice.count],
@@ -295,7 +298,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
             <span className="rounded-full bg-moss-tint px-2.5 py-1 text-moss">{EVIDENCE[m.science.evidence].label}</span>
             <span>{EVIDENCE[m.science.evidence].description}</span>
           </p>
-          <Paragraphs text={m.science.body} />
+          <Paragraphs parts={gl(m.science.body)} />
           <ul className="list-disc space-y-1.5 pl-5 marker:text-gold">
             {m.science.mechanisms.map((x) => (
               <li key={x}>{x}</li>
@@ -314,7 +317,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
         <SafetyBlock m={m} />
 
         <Section id="tisztelet" title="Tisztelet és kulturális háttér">
-          <Paragraphs text={m.respect} />
+          <Paragraphs parts={gl(m.respect)} />
         </Section>
 
         <PracticeCta source="mantra" />

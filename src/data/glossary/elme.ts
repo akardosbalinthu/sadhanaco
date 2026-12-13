@@ -1,0 +1,421 @@
+import type { GlossaryEntry } from "@/types/glossary";
+
+/** Idegtudományi, pszichológiai és kutatásmódszertani fogalmak. */
+export const ELME: GlossaryEntry[] = [
+  {
+    slug: "alapertelmezett-halozat",
+    term: "Alapértelmezett hálózat (DMN)",
+    original: "default mode network",
+    synonyms: ["DMN", "nyugalmi hálózat", "default mode"],
+    category: "idegtudomany",
+    short:
+      "Agyterületek hálózata, amely akkor aktív, amikor nem egy külső feladatra figyelünk: elkalandozunk, emlékezünk, terveket szövünk, magunkon gondolkodunk.",
+    body:
+      "A hálózat központi részei a homloklebeny középső része és a fali lebeny hátsó, középső területei. Működése nem hiba: ez teszi lehetővé az önreflexiót és a jövő tervezését.\n\nA rágódás és az elkalandozás ehhez a hálózathoz köthető. Tapasztalt meditálóknál több vizsgálat csökkent DMN-aktivitást vagy megváltozott kapcsolatrendszert mért, ezért a meditáció kutatásában kiemelt téma.",
+    known:
+      "A DMN létezése és szerepe jól megalapozott. Az, hogy a meditáció „kikapcsolja” vagy tartósan átalakítja, egyszerűsítés: a vizsgálatok kicsik, a módszerek eltérnek, és a mért változások jelentése nem mindig egyértelmű.",
+    evidence: "mersekelt",
+    related: ["ragodas", "metakognicio", "fmri", "prefrontalis-kereg"],
+    match: ["DMN", "alapértelmezett hálózat*", "default mode*"],
+  },
+  {
+    slug: "interocepcio",
+    term: "Interocepció",
+    original: "interoception",
+    synonyms: ["belső érzékelés", "interoceptív figyelem"],
+    category: "idegtudomany",
+    short: "A test belső állapotának érzékelése: a szívverés, a légzés, az éhség, a teltség, a hőmérséklet, a feszültség érzete.",
+    body:
+      "Az interoceptív jelek feldolgozásában az inzula (insula) kiemelt szerepet játszik. A testpásztázás, a légzésfigyelés és sok más meditáció ezt a képességet gyakoroltatja.\n\nAz érzelmek megélése szorosan kapcsolódik a testi jelzésekhez, ezért az interocepció az érzelemszabályozásban is fontos.",
+    known:
+      "A meditációs gyakorlat és az interoceptív figyelem kapcsolata jól dokumentált. Az viszont vitatott, hogy a gyakorlás az interoceptív pontosságot (például a szívverés érzékelését) is mérhetően javítja-e; a vizsgálatok eredménye vegyes.",
+    evidence: "mersekelt",
+    related: ["insula", "propriocepcio", "erzelemszabalyozas"],
+    match: ["interocep*"],
+  },
+  {
+    slug: "propriocepcio",
+    term: "Propriocepció",
+    original: "proprioception",
+    synonyms: ["helyzetérzékelés", "mélyérzékelés"],
+    category: "idegtudomany",
+    short: "A test helyzetének és mozgásának érzékelése az izmokban, inakban és ízületekben lévő érzékelők révén, akkor is, ha nem nézzük a testünket.",
+    body:
+      "Ennek köszönhetően tudjuk csukott szemmel is, hol van a kezünk, és ezért tudunk egyensúlyozni. A lassú, figyelmes mozgás, az ászanák és a csikung ezt a képességet is gyakoroltatják.",
+    evidence: "mersekelt",
+    related: ["interocepcio"],
+    match: ["propriocep*"],
+  },
+  {
+    slug: "amigdala",
+    term: "Amigdala",
+    original: "amygdala",
+    synonyms: ["mandulamag"],
+    category: "idegtudomany",
+    short: "A halántéklebeny mélyén található, mandula alakú magcsoport, amely a veszély és az érzelmileg fontos ingerek gyors felismerésében vesz részt.",
+    body:
+      "Az amigdala aktivitása félelemkeltő ingerekre nő. Néhány vizsgálat nyolchetes mindfulness-program után kisebb stresszreaktivitást és az amigdala szerkezetének vagy aktivitásának változását írta le.",
+    known:
+      "A népszerű „az amigdala zsugorodik a meditációtól” állítás kevés és kis vizsgálaton alapul, és a nagyobb, szigorúbb vizsgálatok egy része nem erősítette meg. Az amigdala sem csak a félelem központja: összetett szerepe van a jelentőségteljes ingerek feldolgozásában.",
+    evidence: "elozetes",
+    related: ["prefrontalis-kereg", "erzelemszabalyozas", "fmri"],
+    match: ["amigdal*", "amygdal*", "mandulamag*"],
+  },
+  {
+    slug: "prefrontalis-kereg",
+    term: "Prefrontális kéreg",
+    original: "prefrontal cortex",
+    synonyms: ["homloklebeny elülső része"],
+    category: "idegtudomany",
+    short: "A homloklebeny elülső része, amely a tervezésben, a figyelem irányításában, a döntésekben és az érzelmi reakciók szabályozásában vesz részt.",
+    body:
+      "A figyelem szándékos irányítása és a késztetések visszatartása nagyrészt ehhez a területhez köthető. A meditáció idegtudományi kutatásaiban gyakran vizsgált terület.",
+    evidence: "mersekelt",
+    related: ["amigdala", "erzelemszabalyozas", "metakognicio"],
+    match: ["prefrontális*"],
+  },
+  {
+    slug: "insula",
+    term: "Inzula (insula)",
+    original: "insula",
+    synonyms: ["insula", "szigetlebeny"],
+    category: "idegtudomany",
+    short: "A nagyagykéreg egy mélyen fekvő része, amely a test belső jelzéseinek (interocepció) és az érzelmeknek az összekapcsolásában vesz részt.",
+    body:
+      "A testpásztázás és a légzésfigyelés közben az inzula aktivitása nő. Néhány vizsgálat tapasztalt meditálóknál vastagabb inzulakérget írt le; ezek keresztmetszeti adatok, ok-okozati kapcsolatot nem igazolnak.",
+    evidence: "elozetes",
+    related: ["interocepcio", "fmri"],
+    match: ["insula*", "inzula*", "szigetlebeny*"],
+  },
+  {
+    slug: "eeg",
+    term: "EEG és agyhullámok",
+    original: "electroencephalography",
+    synonyms: ["elektroenkefalográfia", "agyhullám", "alfa", "théta", "gamma"],
+    category: "idegtudomany",
+    short: "Az agy elektromos tevékenységének mérése a fejbőrre helyezett elektródákkal. A jelet frekvenciasávokra bontják (például alfa, théta, gamma).",
+    body:
+      "Az EEG időben nagyon pontos, de térben pontatlan: azt mutatja, mikor változik az agy működése, kevésbé azt, hol. Meditáció közben gyakran írtak le alfa- és théta-sávú változásokat, tapasztalt tibeti buddhista gyakorlóknál pedig erős gamma-aktivitást.",
+    known:
+      "Az agyhullámok nem „lelkiállapotok”: az alfa-hullám nem egyenlő a nyugalommal, a théta nem a „mély tudatossággal”. A népszerű állítások, hogy egy hang, egy zene vagy egy légzés „théta-állapotba visz”, túlnyomórészt nem igazoltak.",
+    evidence: "mersekelt",
+    related: ["fmri", "alapertelmezett-halozat"],
+    match: ["EEG", "agyhullám*"],
+  },
+  {
+    slug: "fmri",
+    term: "fMRI",
+    original: "functional magnetic resonance imaging",
+    synonyms: ["funkcionális MRI", "agyi képalkotás", "MRI"],
+    category: "idegtudomany",
+    short: "Funkcionális mágneses rezonanciás képalkotás: az agy egyes területeinek vérellátás-változását méri, ebből következtet a működésükre.",
+    body:
+      "Az fMRI térben pontos, időben lassabb, és közvetett mérés: a véroxigén-szintet követi, nem magát az idegsejt-működést. A meditáció kutatásában sokat használják, de a vizsgálatok gyakran kis létszámúak.",
+    known:
+      "„Ez az agyterület világít” típusú eredményekből óvatosan lehet következtetni: egy terület aktivitása sokféle folyamatot jelezhet. Az, hogy egy gyakorlat „átalakítja az agyat”, a legtöbbször kis, keresztmetszeti vizsgálatokon alapul.",
+    evidence: "mersekelt",
+    related: ["eeg", "alapertelmezett-halozat", "amigdala"],
+    match: ["fMRI"],
+  },
+  {
+    slug: "polivagalis-modell",
+    term: "Polivagális modell",
+    original: "polyvagal theory",
+    synonyms: ["polivagális elmélet", "ventrális vagális", "dorzális vagális"],
+    category: "idegtudomany",
+    short:
+      "Stephen Porges 1994-ben megfogalmazott modellje, amely a vagusideg két ágához három állapotot köt: biztonság és kapcsolódás, mozgósítás (harc vagy menekülés), lefagyás és lekapcsolódás.",
+    body:
+      "A modell a terápiás és a traumatudatos gyakorlatban nagyon népszerű, mert érthető nyelvet ad a túlpörgés és a lefagyás tapasztalatához. A „ventrális vagális” (biztonság) és a „dorzális vagális” (lefagyás) kifejezések innen erednek.\n\nAz adatlapok a modellt szemléltető keretként említik, nem bizonyított élettani tényként.",
+    known:
+      "A polivagális modell élettani alapjait több élettani és összehasonlító anatómiai kutató vitatja: például azt, hogy a két vaguság a modell szerinti módon, evolúciós rétegekben különülne el, és hogy a légzési szinusz-aritmia a ventrális vagusműködés megbízható mércéje lenne. Klinikai keretként hasznos lehet, tudományos elméletként nem tekinthető igazoltnak.",
+    evidence: "elozetes",
+    related: ["vagusideg", "tolerancia-ablak", "disszociacio"],
+    match: ["polivagális*", "polyvagal*", "ventrális vagális*", "dorzális vagális*"],
+  },
+  {
+    slug: "tolerancia-ablak",
+    term: "Tolerancia-ablak",
+    original: "window of tolerance",
+    synonyms: ["toleranciaablak", "a tolerancia ablaka"],
+    category: "pszichologia",
+    short:
+      "Daniel Siegel fogalma arra az izgalmi tartományra, amelyben jól tudunk figyelni, gondolkodni és érezni. Fölötte túlpörgés (szorongás, pánik), alatta lekapcsolódás (zsibbadtság, ürességérzés) jelentkezik.",
+    body:
+      "A meditáció és a légzésgyakorlat akkor tesz jót, ha a tolerancia-ablakon belül maradunk. Ha a gyakorlás az ablakon kívülre sodor, a jó lépés a nyitott szem, a mozgás, a külső hangokra vagy a talpra figyelés, és ha kell, a gyakorlás abbahagyása.\n\nTraumát átélt embereknél az ablak szűkebb lehet, ezért a befelé forduló, intenzív gyakorlatok náluk óvatosságot igényelnek.",
+    known: "A tolerancia-ablak klinikai szemléltető fogalom, nem mérhető élettani paraméter. A traumatudatos gyakorlatban széles körben használják.",
+    evidence: "elozetes",
+    related: ["disszociacio", "ptsd", "polivagalis-modell", "erzelemszabalyozas"],
+    match: ["tolerancia-ablak*", "toleranciaablak*", "tolerancia ablak*"],
+  },
+  {
+    slug: "disszociacio",
+    term: "Disszociáció",
+    original: "dissociation",
+    synonyms: ["disszociatív élmény", "lekapcsolódás"],
+    category: "pszichologia",
+    short:
+      "A tudat, az emlékezet, a testérzékelés vagy az identitás szokásos egységének átmeneti megbomlása; enyhe formában (például elbambulás) bárkinél előfordul.",
+    body:
+      "Erősebb formái a deperszonalizáció és a derealizáció, valamint a traumához kötődő lekapcsolódás. Intenzív meditáció, hosszú elvonulás és katartikus légzés kiválthat vagy felerősíthet disszociatív élményeket, különösen traumát átélt embereknél.\n\nIlyenkor a figyelem kifelé irányítása (nyitott szem, mozgás, a környezet hangjai) segít visszatérni.",
+    evidence: "mersekelt",
+    related: ["deperszonalizacio-derealizacio", "tolerancia-ablak", "ptsd"],
+    match: ["disszociáci*", "disszociatív*"],
+  },
+  {
+    slug: "deperszonalizacio-derealizacio",
+    term: "Deperszonalizáció és derealizáció",
+    original: "depersonalization, derealization",
+    synonyms: ["deperszonalizáció", "derealizáció", "elidegenedés-élmény"],
+    category: "pszichologia",
+    short:
+      "A deperszonalizáció a saját test vagy gondolatok idegenségének érzése, a derealizáció a környezet valószerűtlenségének érzése. Átmenetileg erős stressz, kialvatlanság vagy intenzív meditáció után is előfordulhat.",
+    body:
+      "Az élmény ijesztő lehet, de többnyire magától elmúlik. Ha napokig fennáll vagy visszatér, érdemes szakemberhez fordulni, és addig szüneteltetni az intenzív, befelé forduló gyakorlatokat.",
+    evidence: "mersekelt",
+    related: ["disszociacio", "tolerancia-ablak"],
+    match: ["deperszonalizáci*", "derealizáci*"],
+  },
+  {
+    slug: "ptsd",
+    term: "PTSD (poszttraumás stressz zavar)",
+    original: "post-traumatic stress disorder",
+    synonyms: ["PTSD", "poszttraumás stressz", "trauma"],
+    category: "pszichologia",
+    short:
+      "Traumatikus esemény után kialakuló zavar, amelyre a betolakodó emlékek, az elkerülés, a tartós feszültség és a hangulat negatív változása jellemző.",
+    body:
+      "A mindfulness- és légzésalapú módszereket a PTSD kezelésében kiegészítésként vizsgálják, ígéretes eredményekkel. A befelé forduló, csendes vagy intenzív gyakorlatok ugyanakkor felszínre hozhatnak nehéz élményeket, ezért PTSD-ben traumatudatos szakember útmutatásával érdemes gyakorolni.",
+    evidence: "mersekelt",
+    related: ["tolerancia-ablak", "disszociacio", "panikroham"],
+    match: ["PTSD", "poszttraumás*"],
+  },
+  {
+    slug: "panikroham",
+    term: "Pánikroham",
+    original: "panic attack",
+    synonyms: ["pánikbetegség"],
+    category: "pszichologia",
+    short:
+      "Hirtelen, néhány perc alatt csúcsra érő, intenzív félelem szívdobogással, légszomjjal, szédüléssel, remegéssel, gyakran a megőrüléstől vagy a haláltól való félelemmel.",
+    body:
+      "Pánik közben a légzés gyakran felgyorsul, és a túllégzés maga is fokozza a tüneteket. A lassú, megnyújtott kilégzés segíthet, a légzésvisszatartás és a gyors légzés viszont ronthat.\n\nAz első pánikszerű rosszullétnél orvosi kivizsgálás szükséges, mert a tünetek szívbetegségre is utalhatnak.",
+    evidence: "mersekelt",
+    related: ["hiperventilacio", "ptsd", "tolerancia-ablak"],
+    match: ["pánikroham*", "pánikbeteg*"],
+  },
+  {
+    slug: "ragodas",
+    term: "Rágódás (rumináció)",
+    original: "rumination",
+    synonyms: ["rumináció", "gondolati körforgás"],
+    category: "pszichologia",
+    short: "Ismétlődő, ugyanazon a gondolati pályán körbejáró töprengés, többnyire múltbeli problémákon vagy saját hibáinkon. A depresszió és a szorongás egyik fontos fenntartója.",
+    body:
+      "A rágódás abban különbözik a problémamegoldástól, hogy nem vezet előre. A mindfulness-alapú programok egyik fő hatásmechanizmusa a rágódás csökkentése, a gondolatoktól való eltávolodás (dezcentrálás) révén.",
+    evidence: "eros",
+    related: ["dezcentralas", "metakognicio", "alapertelmezett-halozat", "mbct"],
+    match: ["rágódás*", "rágódó*", "ruminác*"],
+  },
+  {
+    slug: "dezcentralas",
+    term: "Dezcentrálás",
+    original: "decentering",
+    synonyms: ["eltávolodás a gondolatoktól", "kognitív defúzió"],
+    category: "pszichologia",
+    short: "Az a képesség, hogy a gondolatainkat és érzéseinket múló mentális eseményként figyeljük meg, ne a valóság hű képeként vagy önmagunk részeként.",
+    body:
+      "A „Most azt gondolom, hogy kudarcot vallok” más, mint a „Kudarcot vallok”. A gondolatok megfigyelése és megnevezése a mindfulness-alapú programok egyik központi eleme.",
+    evidence: "mersekelt",
+    related: ["ragodas", "metakognicio", "mbct"],
+    match: ["dezcentrál*"],
+  },
+  {
+    slug: "metakognicio",
+    term: "Metakogníció",
+    original: "metacognition",
+    synonyms: ["metakognitív tudatosság"],
+    category: "pszichologia",
+    short: "Gondolkodás a gondolkodásról: annak észrevétele és nyomon követése, mi zajlik éppen az elménkben, például hogy elkalandozott a figyelmünk.",
+    body:
+      "Meditáció közben a pillanat, amikor észrevesszük, hogy elkalandoztunk, metakognitív élmény. A gyakorlás egyik feltételezett hatása, hogy ez a pillanat egyre korábban jön.",
+    evidence: "mersekelt",
+    related: ["dezcentralas", "ragodas", "szati"],
+    match: ["metakogn*"],
+  },
+  {
+    slug: "erzelemszabalyozas",
+    term: "Érzelemszabályozás",
+    original: "emotion regulation",
+    synonyms: ["önszabályozás", "érzelmi önszabályozás"],
+    category: "pszichologia",
+    short: "Azok a folyamatok, amelyekkel befolyásoljuk, milyen érzelmeket élünk át, mikor és milyen erősen, és hogyan fejezzük ki őket.",
+    body:
+      "Ide tartozik a helyzet átkeretezése, az elfogadás, a figyelem áthelyezése és a testi megnyugtatás, például a lassú légzés. A meditáció kutatásában az érzelemszabályozás javulása az egyik legjobban dokumentált hatás.",
+    evidence: "mersekelt",
+    related: ["tolerancia-ablak", "prefrontalis-kereg", "onegyutterzes"],
+    match: ["érzelemszabályoz*", "önszabályoz*"],
+  },
+  {
+    slug: "onegyutterzes",
+    term: "Önegyüttérzés",
+    original: "self-compassion",
+    synonyms: ["önmagunk iránti együttérzés"],
+    category: "pszichologia",
+    short:
+      "Kristin Neff meghatározásában három elem: kedvesség önmagunk iránt az önkritika helyett, a közös emberi tapasztalat felismerése, és a fájdalom tudatos, de nem túlzó megélése.",
+    body:
+      "Az önegyüttérzés nem önsajnálat és nem a felelősség elhárítása. Összefoglaló vizsgálatok szerint magasabb szintje kevesebb szorongással, depresszióval és stresszel jár, és célzott programokkal fejleszthető.",
+    evidence: "mersekelt",
+    related: ["brahmaviharak", "erzelemszabalyozas"],
+    match: ["önegyüttérzés*"],
+  },
+  {
+    slug: "flow",
+    term: "Flow-élmény",
+    original: "flow",
+    synonyms: ["áramlatélmény", "flow"],
+    category: "pszichologia",
+    short: "Csíkszentmihályi Mihály fogalma: az a teljes elmerülés egy tevékenységben, amikor a kihívás és a képességeink egyensúlyban vannak, és megszűnik az idő és az önmegfigyelés érzése.",
+    body:
+      "A flow nem azonos a meditációval: a flow-ban elmerülünk a feladatban, a meditációban többnyire figyeljük, mi történik. A mozgásos gyakorlatokban és a mantraéneklésben a kettő közel kerülhet egymáshoz.",
+    evidence: "mersekelt",
+    related: ["dhjana"],
+    match: ["re:flow(?=-|”)(?:-\\p{L}+)?", "áramlatélmény*"],
+  },
+  {
+    slug: "habituacio",
+    term: "Habituáció",
+    original: "habituation",
+    synonyms: ["hozzászokás"],
+    category: "pszichologia",
+    short: "Egy ismétlődő, jelentéktelen ingerre adott válasz fokozatos csökkenése, például hogy egy idő után már nem halljuk az óra ketyegését.",
+    body:
+      "A meditáció kutatásában vizsgálták, hogy a gyakorlott meditálók másképp szoknak-e hozzá az ismétlődő hangokhoz. Az eredmények vegyesek; a hagyomány szerinti „friss, kezdő elme” élményének idegtudományi háttere még kevéssé ismert.",
+    evidence: "elozetes",
+    related: ["eeg"],
+    match: ["habituáci*"],
+  },
+  {
+    slug: "randomizalt-kontrollalt-vizsgalat",
+    term: "Randomizált kontrollált vizsgálat",
+    original: "randomized controlled trial (RCT)",
+    synonyms: ["RCT", "randomizált vizsgálat", "kontrollcsoport"],
+    category: "kutatas",
+    short:
+      "Olyan vizsgálat, amelyben a résztvevőket sorsolással osztják be a vizsgált beavatkozás vagy egy összehasonlító (kontroll) csoport közé. Egy-egy hatás igazolásának legerősebb egyedi módszere.",
+    body:
+      "A sorsolás miatt a csoportok átlagosan hasonlók, így a különbség nagy valószínűséggel a beavatkozásnak tudható be. Fontos, mi a kontroll: a semmittevéshez (várólista) képest könnyebb hatást kimutatni, mint egy aktív összehasonlító programhoz (például relaxációhoz vagy testmozgáshoz) képest.\n\nA meditáció és a légzés vizsgálatában a vakítás nehéz, mert a résztvevő tudja, mit gyakorol.",
+    evidence: "eros",
+    related: ["metaanalizis", "hatasmeret", "bizonyitekszint"],
+    match: ["randomizált*", "RCT", "kontrollcsoport*", "kontrollált vizsgálat*"],
+  },
+  {
+    slug: "metaanalizis",
+    term: "Metaanalízis",
+    original: "meta-analysis",
+    synonyms: ["összefoglaló elemzés"],
+    category: "kutatas",
+    short: "Statisztikai módszer, amely több vizsgálat eredményét egyesíti, hogy pontosabb képet adjon egy hatás erősségéről.",
+    body:
+      "A metaanalízis csak annyira jó, amennyire a beválogatott vizsgálatok: sok kis, gyenge minőségű vizsgálat egyesítése nem ad erős bizonyítékot. Az adatlapok bizonyítékszintje elsősorban a metaanalízisekre és a szisztematikus áttekintésekre épül.",
+    evidence: "eros",
+    related: ["szisztematikus-attekintes", "hatasmeret", "cochrane", "bizonyitekszint"],
+    match: ["metaanalízis*", "metaanalitikus*", "metaanalízi*"],
+  },
+  {
+    slug: "szisztematikus-attekintes",
+    term: "Szisztematikus áttekintés",
+    original: "systematic review",
+    synonyms: ["szisztematikus irodalmi áttekintés"],
+    category: "kutatas",
+    short: "Előre rögzített módszer szerint az összes releváns vizsgálatot felkutató és minőségüket értékelő összefoglalás. Gyakran metaanalízissel együtt készül.",
+    body:
+      "A sima, „szakirodalmi” áttekintéssel szemben itt a szerző nem válogathat a neki tetsző vizsgálatok közül: a keresés és a beválogatás szabályai előre rögzítettek és ellenőrizhetők.",
+    evidence: "eros",
+    related: ["metaanalizis", "cochrane"],
+    match: ["szisztematikus áttekintés*", "szisztematikus irodalmi*"],
+  },
+  {
+    slug: "cochrane",
+    term: "Cochrane-áttekintés",
+    original: "Cochrane review",
+    synonyms: ["Cochrane"],
+    category: "kutatas",
+    short: "A nemzetközi, független Cochrane-hálózat szisztematikus áttekintése, amely szigorú, egységes módszertanáról ismert.",
+    body:
+      "A Cochrane-áttekintések kifejezetten óvatosak: gyakran állapítják meg, hogy egy hatásra kevés a jó minőségű bizonyíték. Ezért ha egy Cochrane-áttekintés kedvező hatást ír le, az erős jelzés.",
+    evidence: "eros",
+    related: ["szisztematikus-attekintes", "metaanalizis"],
+    match: ["Cochrane*"],
+  },
+  {
+    slug: "hatasmeret",
+    term: "Hatásméret",
+    original: "effect size",
+    synonyms: ["hatásnagyság", "effektusméret"],
+    category: "kutatas",
+    short: "Azt mutatja meg, mekkora egy hatás; a puszta kimutathatóság (statisztikai szignifikancia) ennél kevesebbet mond. Gyakori mértéke a standardizált különbség (Cohen d vagy Hedges g).",
+    body:
+      "Durva hüvelykujjszabály szerint 0,2 körül kicsi, 0,5 körül közepes, 0,8 fölött nagy a hatás. Goyal és munkatársai 2014-es összefoglalója szerint a meditációs programok szorongásra és depresszióra gyakorolt hatása kicsi vagy közepes (0,2-0,4 körüli), nagyjából akkora, mint amit az alapellátásban antidepresszánsokkal mérnek; aktív összehasonlító programokhoz (például testmozgáshoz) képest viszont nem bizonyultak jobbnak.",
+    evidence: "eros",
+    related: ["metaanalizis", "randomizalt-kontrollalt-vizsgalat"],
+    match: ["hatásméret*", "hatásnagyság*", "effektusméret*"],
+  },
+  {
+    slug: "bizonyitekszint",
+    term: "Bizonyítékszint",
+    original: "level of evidence",
+    synonyms: ["bizonyíték erőssége"],
+    category: "kutatas",
+    short:
+      "Annak jelölése, mennyire megbízható egy hatásra vonatkozó tudásunk. A Tudástár négyfokú skálát használ: erős, mérsékelt, előzetes, nincs.",
+    body:
+      "A besorolás a legjobb elérhető bizonyítékot veszi alapul, nem a legkedvezőbb egyedi vizsgálatot. A részletes leírás a Tudástár módszertani oldalán olvasható.",
+    evidence: "eros",
+    related: ["metaanalizis", "randomizalt-kontrollalt-vizsgalat"],
+    match: ["bizonyítékszint*"],
+  },
+  {
+    slug: "mindfulness",
+    term: "Mindfulness (tudatos jelenlét)",
+    original: "mindfulness",
+    synonyms: ["tudatos jelenlét", "éber figyelem"],
+    category: "pszichologia",
+    short:
+      "Jon Kabat-Zinn meghatározásában: szándékos, ítélkezésmentes figyelem a jelen pillanatra. A buddhista szati fogalmából eredő, világi gyakorlati és kutatási keret.",
+    body:
+      "A szó egyszerre jelent egy képességet (a figyelem minőségét), egy gyakorlatcsoportot (például légzésfigyelés, testpásztázás) és strukturált programokat (MBSR, MBCT). A kutatásokban többnyire a programokat vizsgálják.",
+    known:
+      "A mindfulness-alapú programok szorongásra, depresszióra és stresszre gyakorolt hatása összefoglaló vizsgálatokban igazolt, többnyire mérsékelt mértékben. A népszerű sajtóban gyakori, hogy egyetlen kis vizsgálatból általánosítanak, vagy a mindfulnesst mindenre ajánlják.",
+    evidence: "eros",
+    related: ["szati", "mbsr", "mbct", "metakognicio"],
+    match: ["mindfulness*", "tudatos jelenlét*"],
+  },
+  {
+    slug: "mbsr",
+    term: "MBSR",
+    original: "Mindfulness-Based Stress Reduction",
+    synonyms: ["mindfulness-alapú stresszcsökkentés"],
+    category: "pszichologia",
+    short: "Jon Kabat-Zinn 1979-ben, a Massachusettsi Egyetem orvosi karán kidolgozott nyolchetes, csoportos program a stressz és a krónikus fájdalom kezelésére.",
+    body:
+      "A program heti egy csoportos alkalomból, egy egész napos csendes gyakorlásból és napi otthoni gyakorlásból áll; elemei a testpásztázás, az ülő meditáció és a szelíd jóga. A meditáció legtöbbet kutatott világi programja.",
+    evidence: "eros",
+    related: ["mindfulness", "mbct"],
+    match: ["MBSR"],
+  },
+  {
+    slug: "mbct",
+    term: "MBCT",
+    original: "Mindfulness-Based Cognitive Therapy",
+    synonyms: ["mindfulness-alapú kognitív terápia"],
+    category: "pszichologia",
+    short: "Segal, Williams és Teasdale nyolchetes programja, amely az MBSR-t a kognitív terápia elemeivel ötvözi, a visszatérő depresszió megelőzésére.",
+    body:
+      "Összefoglaló elemzések szerint az MBCT a három vagy több depressziós epizódon átesett embereknél csökkenti a visszaesés kockázatát. Az Egyesült Királyság egészségügyi irányelvei (NICE) ajánlják.",
+    evidence: "eros",
+    related: ["mbsr", "mindfulness", "ragodas", "dezcentralas"],
+    match: ["MBCT"],
+  },
+];

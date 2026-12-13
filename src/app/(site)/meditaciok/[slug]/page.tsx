@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { createGlossaryLinker } from "@/components/glossary-text";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, Lock, ShieldAlert, TriangleAlert } from "lucide-react";
@@ -44,11 +45,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 /** A hosszabb szövegmezők üres sorral tagolt bekezdései. */
-function Paragraphs({ text }: { text: string }) {
+/** Bekezdések a Fogalomtár-linkelő kimenetéből (`createGlossaryLinker`). */
+function Paragraphs({ parts }: { parts: React.ReactNode[] }) {
   return (
     <>
-      {text.split(/\n\s*\n/).map((p, i) => (
-        <p key={i}>{p.trim()}</p>
+      {parts.map((p, i) => (
+        <p key={i}>{p}</p>
       ))}
     </>
   );
@@ -137,6 +139,7 @@ function Facts({ rows }: { rows: [string, React.ReactNode][] }) {
 export default async function MeditationPage({ params }: { params: Promise<{ slug: string }> }) {
   const m = getMeditation((await params).slug);
   if (!m) notFound();
+  const gl = createGlossaryLinker();
 
   const t = TRADITIONS[m.tradition];
   const idx = MEDITATIONS.indexOf(m);
@@ -253,7 +256,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
               ["Alapművek", <span key="t" className="italic">{m.history.texts.join(" · ")}</span>],
             ]}
           />
-          <Paragraphs text={m.history.body} />
+          <Paragraphs parts={gl(m.history.body)} />
         </Section>
 
         <Section id="modszer" title="Módszertani anatómia">
@@ -261,7 +264,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
             <span className="font-medium text-forest">A figyelem horgonya: </span>
             {m.method.anchor}
           </p>
-          <Paragraphs text={m.method.body} />
+          <Paragraphs parts={gl(m.method.body)} />
           {m.method.phases && m.method.phases.length > 0 && (
             <ol className="space-y-3">
               {m.method.phases.map((ph, i) => (
@@ -289,7 +292,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
             <span className="rounded-full bg-moss-tint px-2.5 py-1 text-moss">{EVIDENCE[m.science.evidence].label}</span>
             <span>{EVIDENCE[m.science.evidence].description}</span>
           </p>
-          <Paragraphs text={m.science.body} />
+          <Paragraphs parts={gl(m.science.body)} />
           <ul className="list-disc space-y-1.5 pl-5 marker:text-gold">
             {m.science.mechanisms.map((x) => (
               <li key={x}>{x}</li>
