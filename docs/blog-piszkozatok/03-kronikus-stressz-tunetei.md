@@ -74,7 +74,7 @@ Részletesen: [Légzőgyakorlatok stressz és szorongás ellen: a teljes útmuta
 
 ### 2. A figyelem: kilépés a pörgésből
 
-A krónikus stressz nagy része a fejben zajlik: a múlton rágódunk, a jövőn aggódunk. A meditáció azt gyakoroltatja, hogy észrevedd, amikor a gondolataid elsodornak, és visszatérj a jelenbe. Már napi 10 perc is érezhető különbséget hozhat néhány hét alatt.
+A krónikus stressz nagy része a fejben zajlik: a múlton rágódunk, a jövőn aggódunk. A meditáció azt gyakoroltatja, hogy észrevedd, amikor a gondolataid elsodornak, és visszatérj a jelenbe. Már napi 10 perc is érezhető különbséget hozhat néhány hét alatt. Ha napközben, egy feszült pillanatban lépnél ki a pörgésből, a [háromperces légzőtér](/meditaciok/haromperces-legzoter) vagy a [STOP gyakorlat](/meditaciok/stop-gyakorlat) néhány perc alatt elvégezhető.
 
 Részletesen: [Hogyan kezdj el meditálni? Útmutató az első hetekhez](/blog/hogyan-kezdj-el-meditalni).
 

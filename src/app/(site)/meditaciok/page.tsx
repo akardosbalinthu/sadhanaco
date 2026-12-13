@@ -10,7 +10,7 @@ import { MEDITATION_BASICS } from "@/data/encyclopedia-basics";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: "A Meditációk Gyűjteménye: 118 technika, 13 hagyomány",
+  title: `A Meditációk Gyűjteménye: ${MEDITATIONS.length} technika, ${TRADITION_ORDER.length} hagyomány`,
   description:
     "A théravádától a zenen, a tibeti és jógikus hagyományokon át a modern klinikai módszerekig: eredet, módszer, élettani hatások és biztonsági szempontok.",
   path: "/meditaciok",

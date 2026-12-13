@@ -95,6 +95,12 @@ export default function MethodologyPage() {
           </h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-ink-soft">
             <li>A légzésütemező csak a biztonsági tájékoztató elfogadása után indul, és a felügyeletet igénylő technikáknál nem jelenik meg.</li>
+            <li>
+              Minden légzéstechnika adatlapján ott áll, mikor kell azonnal abbahagyni a gyakorlást (például szédülés, zsibbadás a kéz
+              vagy a száj körül, mellkasi szorítás, légszomj), minden ászana adatlapján pedig az, hogyan különböztesd meg a nyúlás
+              érzését a fájdalomtól, és mikor állj meg.
+            </li>
+            <li>Minden meditáció adatlapján leírom, mit tegyél, ha a gyakorlás túl sokat hoz fel: nyitott szem, mozgás, külső horgony.</li>
             <li>Az ászana-gyakorlástervező felügyeletet igénylő helyzetet soha nem tesz a tervbe, a megjelölt panaszhoz tartozó terhelő helyzeteket kihagyja, várandósságnál pedig nem készít tervet.</li>
             <li>A kapcsolódó gyakorlatok ajánlásánál kezdő adatlap mellé nem kerül haladó, meditáció és mantra mellé pedig nem kerül magas kockázatú légzéstechnika.</li>
             <li>Az Életmód-térkép kezdőlépései között csak kezdőknek is biztonságos, alap óvatosságú gyakorlat szerepel.</li>

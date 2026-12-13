@@ -20,15 +20,15 @@ const PAGES: {
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   lastModified: string;
 }[] = [
-  { path: "/", priority: 1, changeFrequency: "weekly", lastModified: "2026-12-12" },
+  { path: "/", priority: 1, changeFrequency: "weekly", lastModified: "2026-12-13" },
   { path: "/ingyenes", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-12" },
   { path: "/elo-esemenyek", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-12-12" },
   { path: "/upaya-tarsasag", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-12" },
   { path: "/ut", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-12" },
   { path: "/rolam", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-12" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly", lastModified: "2026-12-08" },
-  { path: "/tudastar", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
-  { path: "/tudastar/modszertan", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-10" },
+  { path: "/tudastar", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/tudastar/modszertan", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tudastar/ules", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tudastar/napi-osszeallitas", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tudastar/idovonal", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
@@ -38,16 +38,16 @@ const PAGES: {
   { path: "/tevhitek", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/mudrak", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/klasszikus-szovegek", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
-  { path: "/asanak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-10" },
-  { path: "/asanak/csoportok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-10" },
+  { path: "/asanak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/asanak/csoportok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/asanak/tervezo", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-10" },
-  { path: "/eletmod-terkep", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-10" },
-  { path: "/legzestechnikak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
-  { path: "/legzestechnikak/iranyzatok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
-  { path: "/meditaciok", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
-  { path: "/meditaciok/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
-  { path: "/mantrak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
-  { path: "/mantrak/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
+  { path: "/eletmod-terkep", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/legzestechnikak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/legzestechnikak/iranyzatok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/meditaciok", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/meditaciok/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/mantrak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/mantrak/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/aszf", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-12" },
   { path: "/adatkezeles", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-12" },
   { path: "/impresszum", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-11-25" },
@@ -91,25 +91,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // A Meditációk Gyűjteménye adatlapjai (statikusak).
   const meditations: MetadataRoute.Sitemap = MEDITATIONS.map((m) => ({
     url: `${base}/meditaciok/${m.slug}`,
-    lastModified: "2026-12-07",
+    lastModified: "2026-12-13",
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
   const asanas: MetadataRoute.Sitemap = ASANAS.map((a) => ({
     url: `${base}/asanak/${a.slug}`,
-    lastModified: "2026-12-10",
+    lastModified: "2026-12-13",
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
   const breathworks: MetadataRoute.Sitemap = BREATHWORKS.map((b) => ({
     url: `${base}/legzestechnikak/${b.slug}`,
-    lastModified: "2026-12-07",
+    lastModified: "2026-12-13",
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
   const mantras: MetadataRoute.Sitemap = MANTRAS.map((m) => ({
     url: `${base}/mantrak/${m.slug}`,
-    lastModified: "2026-12-07",
+    lastModified: "2026-12-13",
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));

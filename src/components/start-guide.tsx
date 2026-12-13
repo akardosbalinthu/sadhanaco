@@ -87,11 +87,11 @@ function recommend(need: Need, time: Time): Pick {
             also: [EVENING, { href: "/ingyenes", label: `Otthon kezdenéd? ${INTRO.days} napos ingyenes bevezető` }],
           }
         : {
-            title: "A Meditációk Gyűjteménye",
-            text: "A kezdőknek ajánlott technikákkal érdemes indulni: a szűrőben a nehézség szerint is válogathatsz, és minden adatlapon látod, mit mond róla a kutatás.",
-            href: "/meditaciok",
-            cta: "Megnézem a technikákat",
-            also: LIVE,
+            title: "Háromperces légzőtér",
+            text: "Három rövid lépés: rápillantás arra, ami most jelen van, a figyelem összegyűjtése a légzésen, majd kitágítása az egész testre. Napközben, egy feszült pillanatban is elfér; az adatlapon a kutatási hátteret és a biztonsági tudnivalókat is megtalálod.",
+            href: "/meditaciok/haromperces-legzoter",
+            cta: "Megnézem a gyakorlatot",
+            also: [...LIVE, { href: "/meditaciok", label: "Vagy válassz a Meditációk Gyűjteményéből" }],
           };
     case "attekintes":
       return {

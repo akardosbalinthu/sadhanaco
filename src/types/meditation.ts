@@ -68,7 +68,7 @@ export type MeditationPhase = {
 export type Meditation = {
   /** URL-azonosító, ékezet nélkül. */
   slug: string;
-  /** Sorszám a gyűjteményben (1–118). */
+  /** Sorszám a gyűjteményben (1-től folyamatosan). */
   number: number;
   /** Magyar név (tudományos magyar átírással). */
   name: string;

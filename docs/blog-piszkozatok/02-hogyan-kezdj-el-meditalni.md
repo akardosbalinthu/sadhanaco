@@ -98,10 +98,10 @@ A meditáció nem csodaszer, és nem helyettesíti a kezelést, ha arra szüksé
 Kezdőknek három forma a legkönnyebb:
 
 1. **Légzésfigyelő meditáció:** amit fent leírtam. A légzés mindig veled van, ezért ez a legjobb kiindulópont. A legrégebbi leírt formája a buddhista gyökerekkel rendelkező [ánápánaszati](/meditaciok/anapanaszati).
-2. **Testpásztázás:** a figyelmet lassan végigvezeted a testeden, a talpadtól a fejed búbjáig. Jó, ha a gondolataid nagyon pörögnek, mert a testérzetek kapaszkodót adnak. Ha egészségszorongással vagy feldolgozatlan traumával élsz, a testérzetek figyelése felkavaró lehet: ilyenkor kezdj inkább külső horgonnyal (a hangokkal vagy a talpad érzésével). Az adatlap: [testpásztázás](/meditaciok/body-scan).
+2. **Testpásztázás:** a figyelmet lassan végigvezeted a testeden, a talpadtól a fejed búbjáig. Jó, ha a gondolataid nagyon pörögnek, mert a testérzetek kapaszkodót adnak. Ha egészségszorongással vagy feldolgozatlan traumával élsz, a testérzetek figyelése felkavaró lehet: ilyenkor kezdj inkább külső horgonnyal: a [hangok meditációjával](/meditaciok/hangok-meditacioja) vagy a [talpad érzésével](/meditaciok/talpak-a-foldon). Az adatlap: [testpásztázás](/meditaciok/body-scan).
 3. **Mantrameditáció:** egy szót vagy rövid hangsort ismételsz magadban. Ha a légzésfigyelés túl finom, a mantra erősebb fókuszt ad. Az adatlap: [dzsapa](/meditaciok/japa).
 
-A világ meditációs hagyományait (118 technikát, 13 hagyományból) a [Meditációk Gyűjteményében](/meditaciok) találod, a mantrákat (77 nyílt mantrát, szöveggel, kiejtéssel és jelentéssel) a [Mantrák Gyűjteményében](/mantrak). Mindkettő a [Tudástár](/tudastar) része, ahol egy keresővel a 443 adatlap mindegyikét eléred.
+A világ meditációs hagyományait (136 technikát, 13 hagyományból) a [Meditációk Gyűjteményében](/meditaciok) találod, a mantrákat (90 nyílt mantrát, szöveggel, kiejtéssel és jelentéssel) a [Mantrák Gyűjteményében](/mantrak). Mindkettő a [Tudástár](/tudastar) része, ahol egy keresővel a 485 adatlap mindegyikét eléred.
 
 ## Mi segít, mielőtt leülsz?
 
