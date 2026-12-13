@@ -16,6 +16,7 @@ export const REVISIONS: { prefix: string; name: string; href: string; date: stri
   { prefix: "Ülés és kellékek", name: "Ülés és kellékek", href: "/tudastar/ules", date: "2026-12-13", first: "2026-12-13" },
   { prefix: "Bizonyítéktérkép", name: "Bizonyítéktérkép", href: "/tudastar/bizonyitekterkep", date: "2026-12-13", first: "2026-12-13" },
   { prefix: "Mikor kérj segítséget?", name: "Mikor kérj segítséget?", href: "/tudastar/segitseg", date: "2026-12-13", first: "2026-12-13" },
+  { prefix: "Jógastílusok", name: "Jógastílusok", href: "/tudastar/jogastilusok", date: "2026-12-13", first: "2026-12-13" },
   { prefix: "Napi összeállítás", name: "Napi összeállítás", href: "/tudastar/napi-osszeallitas", date: "2026-12-13", first: "2026-12-13" },
 ];
 

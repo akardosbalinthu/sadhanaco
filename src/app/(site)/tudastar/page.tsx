@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { YOGA_STYLES } from "@/data/yoga-styles";
 import { ArrowRight, BookOpen, Music2, PersonStanding, TriangleAlert, Waves } from "lucide-react";
 import { MEDITATIONS } from "@/data/meditations";
 import { STATES as MED_STATES, TRADITION_ORDER, TRADITIONS } from "@/data/meditations/taxonomy";
@@ -196,8 +197,16 @@ export default async function KnowledgePage() {
         <h2 id="tovabbi-gyujtemenyek" className="font-serif text-3xl text-forest">
           További gyűjtemények
         </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">A négy gyűjtemény mellett: az életmód hat pillére, gyakori tévhitek és a hagyományok alapszövegei.</p>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">A négy gyűjtemény mellett: jógastílusok, az életmód hat pillére, gyakori tévhitek és a hagyományok alapszövegei.</p>
         <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <li className="min-w-0">
+            <Link href="/tudastar/jogastilusok" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Jógastílusok</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                {YOGA_STYLES.length} ma tanított stílus: honnan erednek, milyen egy óra, kinek valók; tempó és cél szerinti szűrővel.
+              </span>
+            </Link>
+          </li>
           <li className="min-w-0">
             <Link href="/eletmodorvoslas" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
               <span className="block font-serif text-xl text-forest">Az életmódorvoslás hat pillére</span>
