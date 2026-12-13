@@ -1,5 +1,6 @@
 "use client";
 
+import { EmailInput } from "@/components/email-input";
 import { useActionState, useEffect, useState } from "react";
 import { track } from "@/components/analytics";
 import { buttonPrimary, inputClass } from "@/components/ornaments";
@@ -12,12 +13,14 @@ const label = "mb-1.5 block text-sm text-ink";
 const hint = "mt-1 block text-xs text-ink-soft";
 
 /**
- * A Nyílt Est jelentkezési űrlapja; a jelentkezés az adatbázisba kerül, és az admin felületen látszik.
- * Elküldés után a Stripe fizetési oldalára visz; az űrlapba a jelentkezés a fizetés után kerül.
+ * A Meditációs Est és az egynapos tréning jelentkezési űrlapja; a jelentkezés az adatbázisba kerül, és az admin felületen látszik.
+ * Elküldés után a Stripe fizetési oldalára visz. A tréningre jelentkezésenként egy hely foglalható (`training`).
  */
-export function OpenEveningForm({ eventId, price }: { eventId: string; price: number }) {
+export function OpenEveningForm({ eventId, price, training = false }: { eventId: string; price: number; training?: boolean }) {
   const [state, action, pending] = useActionState(submitOpenEvening, { status: "idle" } as OpenEveningState);
   const [headcount, setHeadcount] = useState<string>("1 fő");
+  // Egészségi kérdés: a többség válasza „nincs”, ezért egy kattintással megválaszolható; szöveg csak „van” esetén kell (audit, 3. kör).
+  const [healthStatus, setHealthStatus] = useState<"" | "nincs" | "van">("");
 
 
   if (state.status === "done") {
@@ -51,7 +54,7 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
 
       <label className="block">
         <span className={label}>E-mail-cím</span>
-        <input name="email" type="email" required autoComplete="email" className={inputClass} />
+        <EmailInput name="email" required autoComplete="email" className={inputClass} />
         <span className={hint}>Ide küldöm a visszaigazolást és az esetleges utolsó információkat az esemény előtt.</span>
       </label>
 
@@ -64,8 +67,9 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
         </span>
       </label>
 
+      {!training && (
       <fieldset>
-        <legend className={label}>Hány főre szeretnél regisztrálni?</legend>
+        <legend className={label}>Hány főre jelentkezel?</legend>
         <div className="flex gap-6">
           {OPEN_EVENING_HEADCOUNTS.map((o) => (
             <label key={o} className="flex items-center gap-2 text-ink-soft">
@@ -83,8 +87,9 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
           ))}
         </div>
       </fieldset>
+      )}
 
-      {headcount === "2 fő" && (
+      {!training && headcount === "2 fő" && (
         <label className="block">
           <span className={label}>Kísérő neve</span>
           <input name="companion" required minLength={2} maxLength={120} className={inputClass} />
@@ -92,25 +97,61 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
         </label>
       )}
 
-      <label className="block">
-        <span className={label}>
-          A fizikai, mentális és érzelmi biztonságod a legfontosabb számomra. Van olyan meglévő egészségügyi állapotod,
-          krónikus betegséged vagy friss sérülésed, amelyről fontos tudnom a gyakorlatok megkezdése előtt? (Ha nincs,
-          kérlek, írd be: Nincs.)
-        </span>
-        <textarea name="health" required minLength={2} maxLength={1000} rows={3} className={inputClass} />
-        <span className={hint}>Például asztma, szívpanaszok, pánikbetegség, friss műtét.</span>
-      </label>
+      <fieldset>
+        <legend className={label}>
+          Van olyan egészségi állapotod, krónikus betegséged vagy friss sérülésed, amelyről tudnom kell a gyakorlás előtt?
+        </legend>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          {(
+            [
+              ["nincs", "Nincs ilyen"],
+              ["van", "Van, leírom"],
+            ] as const
+          ).map(([v, text]) => (
+            <label key={v} className="flex min-h-11 items-center gap-2 text-ink-soft">
+              <input
+                type="radio"
+                name="healthStatus"
+                value={v}
+                required
+                checked={healthStatus === v}
+                onChange={() => setHealthStatus(v)}
+                className="h-4 w-4 accent-forest"
+              />
+              {text}
+            </label>
+          ))}
+        </div>
+        <span className={hint}>A fizikai, mentális és érzelmi biztonságod a legfontosabb számomra.</span>
+      </fieldset>
+
+      {healthStatus === "van" && (
+        <label className="block">
+          <span className={label}>Mit fontos tudnom?</span>
+          <textarea name="health" required minLength={2} maxLength={1000} rows={3} className={inputClass} />
+          <span className={hint}>Például asztma, szívpanaszok, pánikbetegség, friss műtét.</span>
+        </label>
+      )}
+
+      {/* Az egészségi adat kezeléséhez külön, kifejezett hozzájárulás kell (GDPR 9. cikk (2) a)); csak akkor, ha leírja (audit, 3. kör). */}
+      {healthStatus === "van" && (
+        <label className="flex items-start gap-3 text-sm text-ink-soft">
+          <input type="checkbox" name="healthConsent" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+          <span>
+            Kifejezetten hozzájárulok, hogy az egészségi állapotomra vonatkozó válaszomat a gyakorlás biztonságos vezetése
+            érdekében kezeld.
+          </span>
+        </label>
+      )}
 
       <label className="flex items-start gap-3 text-sm text-ink-soft">
         <input type="checkbox" name="privacy" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
         <span>
           Elolvastam az{" "}
-          <a href="/adatkezeles#nyilt-est" target="_blank" className="text-forest underline decoration-gold/60 underline-offset-4">
-            adatkezelési tájékoztatót
+          <a href={training ? "/adatkezeles#kepzes" : "/adatkezeles#nyilt-est"} target="_blank" className="text-forest underline decoration-gold/60 underline-offset-4">
+            adatkezelési tájékoztatót<span className="sr-only"> (új lapon nyílik)</span>
           </a>
-          , és kifejezetten hozzájárulok, hogy az egészségi állapotomra vonatkozó válaszomat a gyakorlás biztonságos
-          vezetése érdekében kezeld.
+          .
         </span>
       </label>
 
@@ -118,18 +159,22 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
         <input type="checkbox" name="terms" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
         <span>
           Elfogadom az{" "}
-          <a href="/aszf#nyilt-est" target="_blank" className="text-forest underline decoration-gold/60 underline-offset-4">
-            ÁSZF-et
+          <a href={training ? "/aszf#kepzes" : "/aszf#nyilt-est"} target="_blank" className="text-forest underline decoration-gold/60 underline-offset-4">
+            ÁSZF-et<span className="sr-only"> (új lapon nyílik)</span>
           </a>
-          , és tudomásul veszem, hogy a jegy meghatározott időpontra szóló szabadidős szolgáltatás, ezért elállási jog
-          nem illet meg, és a részvételi díjat nem lehet visszakérni. A jegyem átadhatom valaki másnak. Ha az estet
-          a szervező mondja le, a teljes díjat visszakapom.
+          , és tudomásul veszem, hogy a jegy meghatározott időpontra szóló {training ? "" : "szabadidős "}szolgáltatás, ezért elállási jog nem
+          illet meg.{" "}
+          {/* Tréningnél elégedettségi garancia van (CLAUDE.md, 2026. december 10.), ezért ott a „nem kérhető vissza” mondat nem állhat (audit, 2026. december 12.). */}
+          {training
+            ? "Ha a tréninggel nem vagyok elégedett, a tréning végén jelezve visszakérhetem a teljes díjat. Ezen kívül a díj nem jár vissza, de a jegyem átadhatom valaki másnak."
+            : "A részvételi díjat nem lehet visszakérni, de a jegyem átadhatom valaki másnak."}{" "}
+          Ha {training ? "a tréninget" : "az estet"} a szervező mondja le, a teljes díjat visszakapom.
         </span>
       </label>
 
       <p className="flex items-baseline justify-between border-t border-line pt-4 text-ink">
-        <span>Fizetendő{headcount === "2 fő" ? " (2 jegy)" : ""}</span>
-        <span className="font-serif text-2xl text-forest">{formatHuf(price * (headcount === "2 fő" ? 2 : 1))}</span>
+        <span>Fizetendő{!training && headcount === "2 fő" ? " (2 jegy)" : ""}</span>
+        <span className="font-serif text-2xl text-forest">{formatHuf(price * (!training && headcount === "2 fő" ? 2 : 1))}</span>
       </p>
 
       {state.status === "error" && (
@@ -146,12 +191,12 @@ export function OpenEveningForm({ eventId, price }: { eventId: string; price: nu
 }
 
 /** A sikeres fizetés után egyszer méri a jelentkezést (a mérés csak a hozzájárulás szerint fut). */
-export function TrackPaidRegistration() {
+export function TrackPaidRegistration({ event = "nyilt-est-jelentkezes" }: { event?: string }) {
   useEffect(() => {
-    const key = "nyilt-est-fizetve:" + location.pathname;
+    const key = `${event}:` + location.pathname;
     if (sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, "1");
-    track("nyilt-est-jelentkezes");
-  }, []);
+    track(event);
+  }, [event]);
   return null;
 }

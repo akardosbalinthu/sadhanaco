@@ -1,14 +1,16 @@
-# A nyugalom alapjai: az ingyenes bevezető 15 levele
+# A Jelenlét Alapjai: az ingyenes bevezető 16 levele (14 nap, 14 lecke)
 
-Ütemezés: 1. levél a megerősítéskor, utána naponta (1–14. nap). Forrás: `src/lib/intro-letters.ts`. Minden levél alján a Skool-meghívó és a leiratkozó link.
+Felépítés (2026. december 12., Bálint kérése): üdvözlő levél a megerősítéskor (0. nap, nem lecke), 14 napig naponta egy lecke, a 15. napon a továbblépő, értékesítő levél (három út: aki most kezdte, annak az egynapos tréning, Bevezetés a Jelenlétbe; aki előbb személyesen megismerne, annak a Meditációs Est; aki évek óta meditál, annak a Skool). A leckék tárgysorának végén: „(Jelenlét Alapozó 14/X. nap)”; az üdvözlő és a továbblépő levélben nincs jelölés. A levelek alján (a záró levél kivételével) a három lehetőség: elsősorban a Meditációs Est (bármelyik alkalomra be lehet kapcsolódni), utána az egynapos tréning, végül a Skool.
+
+Ütemezés: 1. levél a megerősítéskor, utána minden reggel 4:30-kor (1–15. nap). Forrás: `src/lib/intro-letters.ts`. Minden levél alján a leiratkozó link.
 
 ## 1. levél (azonnal): Kezdjük egy perccel
 
-*Előnézet: 14 nap, 15 levél: mozgás, légzés, figyelem.*
+*Előnézet: 14 nap, 14 lecke: mozgás, légzés, figyelem.*
 
 Kedves {név}!
 
-Örülök, hogy itt vagy. A nevem Kardos Bálint. Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok.
+Örülök, hogy itt vagy. A nevem Kardos Bálint. Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) vagyok.
 
 A következő 14 napban minden nap küldök egy rövid levelet, egy pár perces feladattal. Ugyanabban a sorrendben haladunk, ahogy a jóga is felépül: először a tested mozgatásával, utána a légzéssel, végül a figyelemmel, vagyis a meditáció alapjaival.
 
@@ -35,7 +37,7 @@ Bálint
 
 > A biztonsági lábléc (2026. december 13-tól) minden levél végén megjelenik (`SAFETY_NOTE`, `src/lib/intro-letters.ts`).
 
-## 2. levél (1. nap): Hol érzed a feszültséget?
+## 2. levél (1. nap): Hol érzed a feszültséget a testedben?
 
 *Előnézet: A tested hamarabb jelez, mint ahogy észreveszed.*
 
@@ -60,7 +62,7 @@ Ne javíts ki semmit, csak vedd észre. Ha valahol feszültséget találsz, az n
 
 Bálint
 
-## 3. levél (2. nap): Egy hely és egy időpont
+## 3. levél (2. nap): Válassz helyet és időpontot a gyakorláshoz
 
 *Előnézet: A rendszeresség előbb jön, mint a gyakorlat.*
 
@@ -113,7 +115,7 @@ Ha egész nap ülsz, a nap folyamán még egyszer-kétszer ismételd meg. Írd m
 
 Bálint
 
-## 5. levél (4. nap): A gerinced hat iránya
+## 5. levél (4. nap): A gerinced hat mozgásiránya
 
 *Előnézet: Előre, hátra, oldalra, csavarva: 5 perc a gerincedért.*
 
@@ -140,7 +142,7 @@ Ha csontritkulásod vagy friss porckorongsérved van, a kerekített hátú előr
 
 Bálint
 
-## 6. levél (5. nap): Erő és egyensúly
+## 6. levél (5. nap): Erő és egyensúly két egyszerű gyakorlattal
 
 *Előnézet: Két egyszerű gyakorlat, amely évtizedekre szól.*
 
@@ -162,7 +164,7 @@ Az egy lábon állás közben gyorsan kiderül, hová kalandozik a figyelmed: ha
 
 Bálint
 
-## 7. levél (6. nap): Hogyan ülj, hogy ne a hátadra figyelj?
+## 7. levél (6. nap): Hogyan ülj kényelmesen gyakorlás közben?
 
 *Előnézet: Egy kényelmes ülés fél siker.*
 
@@ -188,7 +190,7 @@ Melyik ülés lett a tiéd? Írd meg válaszlevélben. Holnaptól ebben az ülé
 
 Bálint
 
-## 8. levél (7. nap): Hogyan mozdul a tested, amikor lélegzel?
+## 8. levél (7. nap): Hogyan mozdul a tested légzés közben?
 
 *Előnézet: Tedd a kezed a hasadra, és csak figyelj.*
 
@@ -214,7 +216,7 @@ Ha van kedved, a végén maradj még egy percig, a kezed nélkül, és figyeld a
 
 Bálint
 
-## 9. levél (8. nap): Orron át
+## 9. levél (8. nap): Miért érdemes orron át lélegezni?
 
 *Előnézet: Az orrod többet tesz a levegővel, mint gondolnád.*
 
@@ -235,7 +237,7 @@ Ha az orrod eldugult, vagy nehezen kapsz levegőt, ne erőltesd. Ilyenkor léleg
 
 Bálint
 
-## 10. levél (9. nap): A hosszabb kilégzés
+## 10. levél (9. nap): A hosszabb kilégzés megnyugtat
 
 *Előnézet: A kilégzés a tested saját fékje.*
 
@@ -259,7 +261,7 @@ Ezt bármikor használhatod a hétköznapokban is: egy nehéz beszélgetés elő
 
 Bálint
 
-## 11. levél (10. nap): Lassabban, percenként hatszor
+## 11. levél (10. nap): Lassú légzés: percenként hat légvétel
 
 *Előnézet: Egy lassú ritmus, amelyet sok vizsgálat mért.*
 
@@ -283,7 +285,7 @@ Ez a ritmus este, lefekvés előtt is jól működik. Írd meg válaszlevélben,
 
 Bálint
 
-## 12. levél (11. nap): Egyszerre egy dolog
+## 12. levél (11. nap): Figyelj egyszerre egyetlen dologra
 
 *Előnézet: Egy pohár víz, ami többet tanít, mint gondolnád.*
 
@@ -307,7 +309,7 @@ A figyelmed el fog kalandozni, mindenkié elkalandozik. Nem az a cél, hogy ez n
 
 Bálint
 
-## 13. levél (12. nap): Hová kalandozik a figyelmed?
+## 13. levél (12. nap): Hová kalandozik el a figyelmed?
 
 *Előnézet: Az elme magától vándorol. A visszatérés tanulható.*
 
@@ -330,7 +332,7 @@ Lehet, hogy ötször, lehet, hogy ötvenszer kalandozol el. Mindegyik visszatér
 
 Bálint
 
-## 14. levél (13. nap): Ülj egy kicsit tovább
+## 14. levél (13. nap): Maradj ülve egy kicsit tovább
 
 *Előnézet: Mit kezdj a viszketéssel, a nyugtalansággal és az álmossággal?*
 
@@ -342,9 +344,10 @@ Az Upāya Társaságban a vezetett meditációk 15 és 30 percesek. Ez elsőre s
 
 - Viszketés, zsibbadás: először csak figyeld meg. Ha nem múlik, lassan, tudatosan mozdulj, aztán ülj vissza.
 - Nyugtalanság, unalom: teljesen természetes. Vedd észre, nevezd meg magadban („nyugtalanság”), és maradj.
+- Erős érzelem, félelem, régi emlékek: nyisd ki a szemed, érezd a talpad és az ülésed, nézz körül. Ha nem csillapodik, hagyd abba a mai gyakorlást, és mozogj egy kicsit. Ez nem kudarc, hanem jó önszabályozás.
 - Álmosság: egyenesítsd ki a hátad, nyisd ki kicsit a szemed, és nézz a földre magad elé. Ha rendszeresen elálmosodsz, az arra is jelzés lehet, hogy kevés az alvásod. A felnőtteknek éjszakánként hét és kilenc óra közötti alvás ajánlott.
 
-Egyik sem jelenti azt, hogy rosszul csinálod. Ezek a gyakorlás részei.
+Egyik sem jelenti azt, hogy rosszul csinálod. A testi és a figyelmi jelenségek a gyakorlás részei; az erős érzelemnél pedig a gondoskodás a helyes lépés, nem a kitartás.
 
 **Mai feladat: a teljes sor (kb. 10 perc)**
 
@@ -352,45 +355,113 @@ Egyik sem jelenti azt, hogy rosszul csinálod. Ezek a gyakorlás részei.
 2. Légzés, 2 perc: orron át, hosszabb kilégzéssel.
 3. Ülés, 5 perc: a saját ülésedben figyeld a tested, a hangokat körülötted és a légzésed, ahogy magától jön.
 
-Ez a sorrend a jóga felépítése kicsiben: előbb a test, aztán a légzés, végül a figyelem. Holnap próbáld meg 7 perc üléssel, holnapután 10 perccel.
+Ez a sorrend a jóga felépítése kicsiben: előbb a test, aztán a légzés, végül a figyelem. Holnap ebből állítod össze a saját napi gyakorlásodat, egy kicsit hosszabb üléssel.
 
 Írd meg válaszlevélben, meddig jutottál, és mi jött elő közben. Ha valamin elakadtál, abban is szívesen segítek.
 
 Bálint
 
-## 15. levél (14. nap): Felkészültél. Hogyan tovább?
+## 15. levél (14. nap): Állítsd össze a saját napi gyakorlásodat
 
-*Előnézet: Két hét után arról, mire építhetsz most.*
+*Előnézet: Egy 15 perces gyakorlás, amely a tiéd marad.*
 
 Kedves {név}!
 
-Két hete kaptad az első levelet. Nézzük, mi minden van már meg:
+Ez az utolsó lecke. Két hét alatt minden darabot megkaptál, ma összerakjuk őket egy saját napi gyakorlássá, amelyet holnaptól egyedül is végezhetsz.
+
+**Mai feladat: a teljes gyakorlás (kb. 15 perc)**
+
+1. Mozgás, 3 perc: vállkörzés, a gerinc hat iránya, és fél perc egy lábon állás mindkét oldalon.
+2. Ülés, 1 perc: helyezkedj el a saját ülésedben, egyenes, de laza háttal.
+3. Légzés, 3 perc: orron át, lassan, hosszabb kilégzéssel, kb. percenként hat légvétellel.
+4. Figyelem, 7 perc: maradj a légzés érzeténél, és ha elkalandozol, egyszerűen térj vissza.
+5. Lezárás, 1 perc: mielőtt felállsz, figyeld meg, hogyan érzed most magad, és miben más ez, mint a kezdéskor.
+
+**Mi van már meg?**
 
 - észreveszed, hol jelenik meg a feszültség a testedben;
 - van egy helyed és egy időpontod a gyakorláshoz;
-- van egy rövid átmozgató sorod a gerincedért, és két gyakorlatod az erőért és az egyensúlyért;
+- van egy rövid átmozgató sorozatod a gerincedért, és két gyakorlatod az erőért és az egyensúlyért;
 - megtaláltad a neked kényelmes ülést;
-- érzed, hogyan mozdul a tested, amikor lélegzel, és tudsz orron át, lassan, hosszabb kilégzéssel lélegezni;
+- tudsz orron át, lassan, hosszabb kilégzéssel lélegezni;
 - tudod, milyen egyetlen dologra figyelni, és visszatérni, ha elkalandozol;
 - és el tudsz ülni néhány percig nyugodtan.
 
 Ha nem sikerült minden nap, semmi baj. Ez minden kezdőnél így van. A helyed és az időpontod ott vár, ahol abbahagytad.
 
-**Egy utolsó megfigyelés**
+**Hogy megmaradjon**
 
-A két hét alatt az életmódorvoslás hat pillére közül főleg a mozgással és a stresszkezeléssel foglalkoztunk. Most nézz rá a többire is: mikor fekszel le és mikor kelsz, mit és hogyan eszel, kikkel töltesz időt, és mennyi idő megy el képernyő előtt vagy szerekre, például alkoholra. Csak figyeld meg, ne változtass rajta. A nyugalmat a gyakorláson kívül ezek tartják meg.
+- Ugyanott és ugyanakkor gyakorolj, mint eddig. A megszokott helyzet többet segít, mint az akaraterő.
+- Ha egy nap kevés az időd, a légzésből és egy perc figyelemből álló rövid változat is számít. A kihagyott nap nem nullázza le, amit felépítettél.
+- Hetente egyszer nézz rá az életmódorvoslás többi pillérére is: mikor fekszel le, mit eszel, kikkel töltesz időt, és milyen gyakran nyúlsz szerekhez, például alkoholhoz. A nyugalmat a gyakorláson kívül ezek tartják meg.
 
-**Hogyan tovább?**
+Írd meg válaszlevélben, milyen volt ma a 15 perc, és mi változott benned a két hét alatt. Minden levelet elolvasok.
 
-Ezekre az alapokra épül az Upāya Társaság első szakasza, a Jelenlét. Ez egy online közösség a Skoolon, ahol ősi jógikus légző- és meditációs gyakorlatokat tanítok az életmódorvoslás szemével, minden gyakorlatnál elmagyarázva, mi történik közben a testedben.
+Holnap még egyszer írok: arról, hogyan léphetsz tovább innen.  
+Bálint
 
-Mellette heti élő közös meditáció, biztonságos lótuszülés mesterkurzus, átmozgató ászana-gyakorlatok videótára reggelre és estére, egészséges recepttár, havi kérdezz-felelek, és egy közösség, ahol a tagok a saját tapasztalataikat osztják meg egymással.
+## 16. levél (15. nap, a leckék után): Hogyan tovább? Gyakoroljunk együtt egy teljes napot
 
-A Skool-tagság 7 napig díjmentesen kipróbálható, és bármikor lemondható.
+*Előnézet: A két hét után a természetes következő lépés: egy nap személyesen, kis csoportban.*
 
-[Kipróbálom a Skool-tagságot 7 napig ingyen]
+Kedves {név}!
 
-Ha most még nem érzed időszerűnek, az is rendben van. Amit ebben a két hétben felépítettél, az így is a tiéd. Írd meg válaszlevélben, hogyan telt ez a két hét, és ha kérdésed van, azt is. Minden levelet elolvasok.
+Két hete kezdtük egy perccel. Ha végigcsináltad a feladatokat, most már van egy helyed, egy ülésed, egy nyugodt légzésed, és egy rövid napi gyakorlásod. Ez komoly alap.
 
+A legtöbben itt, az első hetekben akadnak el, amikor egyedül folytatják. Nem a kitartással van baj: egyedül nehéz észrevenni, ha a légzés megfeszül, ha az ülés kényelmetlen, vagy ha a figyelem mindig ugyanoda szökik el. Ezeket a legkönnyebben személyesen lehet rendbe tenni.
+
+**A következő lépés: Bevezetés a Jelenlétbe**
+
+Ez egy egynapos élő tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy biztonságos légzést, amely bármikor kéznél van, a stresszes helyzetekben is, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.
+
+Különösen neked szól, ha:
+
+- gyakran feszült vagy szorongó vagy, és a légzésed felületes, a mellkasodba szorul,
+- nehezen alszol el, vagy reggel sem érzed kipihentnek magad,
+- a nyakad és a vállad állandóan feszes,
+- kimerültnek érzed magad, vagy közel vagy a kiégéshez,
+- most kezdenél bele a meditációba, és biztos alapokat szeretnél.
+
+Amit hazaviszel:
+
+- Egy biztonságos légzést, amelyet a legtöbb stresszes helyzetben használhatsz.
+- Egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz.
+- A vezetett mély pihenés élményét, amellyel a nap zárul.
+- Érthető képet arról, mi történik a testedben stressz alatt, és hogyan hozod vissza magad nyugalomba.
+- Személyes visszajelzést a légzésedről és az ülésedről.
+- Egy egyszerű tervet, hogy a gyakorlás otthon is megmaradjon.
+
+*(A legközelebbi tréning adatai az adatbázisból: időpont, helyszín, díj és a jelentkezés gombja; a szabad helyek számát nem írjuk ki. Ha nincs meghirdetett időpont: „A következő időpontot hamarosan meghirdetem.” és link az Élő események oldalra.)*
+
+Elégedettségi garancia: ha úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszaadom a teljes részvételi díjat.
+
+**Melyik a te következő lépésed?**
+
+Ha most kezdted a meditációt, és korábban nem gyakoroltál rendszeresen: gyere el a tréningre. Egy nap alatt személyes visszajelzést kapsz mindarra, amit egyedül nehéz észrevenni, és biztos alapokkal folytathatod otthon.
+
+[Jelentkezem a tréningre]
+
+Ha előbb személyesen megismernél, mielőtt egy egész napot együtt töltünk: gyere el egy Meditációs Estre. Havonta egy este gyakorlunk együtt Budapesten, kis csoportban, minden alkalommal más témával és más meditációval. A részvétel 3 470 Ft.
+
+[Megnézem a Meditációs Esteket]
+
+Ha évek óta meditálsz, és csak kíváncsi voltál a bevezetőre, vagy fel akartad frissíteni az alapokat: gyere az Upāya Társaságba, az online közösségembe a Skoolon. Itt végigjárhatod az Út a Belső Szabadsághoz programot, az Upāya-módszer három modulját: Jelenlét, Tudatosság, Szabadság. Mindegyik modulban egy tréning és egy 8+1 hetes integrációs program vár, hogy amit megértettél, a hétköznapjaidban is működjön.
+
+A közösségben ezen felül:
+
+- hetente élő közös meditáció, amelyet felvételről is meghallgathatsz,
+- havonta kérdezz-felelek a gyakorlás közben felmerült kérdésekről,
+- lótuszülés mesterkurzus, a térd és a csípő védelmével,
+- ászana-videótár: a saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások,
+- egészséges recepttár a hétköznapokra,
+- havi közös túra Magyarországon, és negyedévente személyes Társasági Találkozó Budapesten.
+
+A tagság havonta 27 dollártól (kb. 9 000 Ft), és bármikor lemondható. Éves előfizetéssel 2 hónap ingyen jár, és ajándékba 4×60 perc egyéni konzultáció (csatlakozáskor, majd negyedévente).
+
+[Csatlakozom az Upāya Társasághoz]
+
+Ha bizonytalan vagy, melyik illik hozzád, írd meg válaszlevélben, hol tartasz most, és segítek dönteni. Ha most egyiket sem érzed időszerűnek, az is rendben van: amit ebben a két hétben felépítettél, az így is a tiéd.
+
+Köszönöm, hogy velem gyakoroltál.  
 Bálint
 

@@ -6,13 +6,14 @@ import { cycleSeconds, formatSeconds, getBreathwork, levelOf, normalizeSearch, B
 import { lowerFirst } from "@/data/breathwork/format";
 import { BREATH_DIFFICULTY, CAUTION, EFFECTS, EVIDENCE, GOALS, LEVELS, RISKS, ROUTES, SCHOOLS } from "@/data/breathwork/taxonomy";
 import { Crosslinks } from "@/components/crosslinks";
+import { PracticeCta } from "@/components/practice-cta";
 import { FromTheBlog } from "@/components/blog-links";
 import type { Breathwork } from "@/types/breathwork";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { RhythmBar } from "@/components/breath-rhythm";
 import { BreathPacer } from "@/components/breath-pacer";
 import { linkClass } from "@/components/ornaments";
-import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+import { absoluteUrl, fitTitle, jsonLd, nameParts, pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { SeatingNote } from "@/components/seating-note";
 import { needsSeatingNote } from "@/data/seating";
@@ -35,10 +36,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const b = getBreathwork((await params).slug);
   if (!b) return {};
   return pageMeta({
-    title: `${sameName(b.name, b.international) ? b.name : `${b.name} (${b.international})`}: ritmus, hatások, ellenjavallatok · A Világ Légzéstechnikai Enciklopédiája`,
+    title: fitTitle([
+      ...(sameName(b.name, b.international) || nameParts(b.name).paren ? [] : [`${b.name} (${b.international.split(" · ")[0]}): ritmus, hatások, ellenjavallatok`]),
+      `${b.name}: ritmus, hatások, ellenjavallatok`,
+      `${b.name}: ritmus és hatások`,
+      b.name,
+      `${nameParts(b.name).base}: ritmus és hatások`,
+      nameParts(b.name).base,
+    ]),
     description: b.summary.length > 155 ? `${b.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : b.summary,
     path: `/legzestechnikak/${b.slug}`,
-    shareTitle: `${b.name} · A Világ Légzéstechnikai Enciklopédiája`,
+    shareTitle: `${b.name} · A Légzéstechnikák Enciklopédiája`,
   });
 }
 
@@ -141,9 +149,9 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
   const related = (b.related ?? []).map(getBreathwork).filter((r): r is Breathwork => Boolean(r));
   const url = absoluteUrl(`/legzestechnikak/${b.slug}`);
   const r = b.rhythm;
-  const showPacer = Boolean(r.pacer && r.steps && b.contraindications.level !== "magas");
-  // Ha van ütemező, a kontraindikációk mindig elé kerülnek: az ütemező nyilatkozata ezekre hivatkozik.
-  const safetyFirst = b.contraindications.level !== "alap" || showPacer;
+  const showPacer = r.pacer && r.steps && b.contraindications.level !== "magas";
+  // Ahol ütemező van, a kontraindikációk mindig előtte állnak: a nyilatkozat ezek elolvasását igazoltatja (lektori audit, 2026. december 12.).
+  const safetyFirst = b.contraindications.level !== "alap" || Boolean(showPacer);
 
   return (
     <main className="py-12 sm:py-16">
@@ -161,7 +169,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
               about: { "@type": "Thing", name: b.international, alternateName: [b.name, b.original.text, ...b.synonyms] },
               author: { "@id": absoluteUrl("/#balint") },
               publisher: { "@id": absoluteUrl("/#organization") },
-              isPartOf: { "@type": "CollectionPage", name: "A Világ Légzéstechnikai Enciklopédiája", url: absoluteUrl("/legzestechnikak") },
+              isPartOf: { "@type": "CollectionPage", name: "A Légzéstechnikák Enciklopédiája", url: absoluteUrl("/legzestechnikak") },
               image: [absoluteUrl("/opengraph-image.png")],
             },
             {
@@ -169,7 +177,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
               "@type": "BreadcrumbList",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Tudástár", item: absoluteUrl("/tudastar") },
-                { "@type": "ListItem", position: 2, name: "A Világ Légzéstechnikai Enciklopédiája", item: absoluteUrl("/legzestechnikak") },
+                { "@type": "ListItem", position: 2, name: "A Légzéstechnikák Enciklopédiája", item: absoluteUrl("/legzestechnikak") },
                 { "@type": "ListItem", position: 3, name: s.label, item: absoluteUrl(`/legzestechnikak/iranyzatok#${b.school}`) },
                 { "@type": "ListItem", position: 4, name: b.name, item: url },
               ],
@@ -188,7 +196,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           <li aria-hidden>·</li>
           <li>
             <Link href="/legzestechnikak" className={linkClass}>
-              A Világ Légzéstechnikai Enciklopédiája
+              A Légzéstechnikák Enciklopédiája
             </Link>
           </li>
           <li aria-hidden>·</li>
@@ -270,7 +278,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
         {safetyFirst && <SafetyBlock b={b} />}
 
         {showPacer && r.steps ? (
-          <BreathPacer steps={r.steps} cycles={r.pacerCycles} fastCount={r.pacerFastCount} />
+          <BreathPacer steps={r.steps} dose={r.dose} advanced={b.difficulty >= 4} />
         ) : (
           <p className="rounded-lg border border-line p-4 text-sm leading-relaxed text-ink-soft">
             {b.contraindications.level === "magas"
@@ -340,7 +348,8 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           {needsSeatingNote(b.practice.posture) && <SeatingNote />}
         </Section>
 
-        <Crosslinks from={`b:${b.slug}`} targets={["m", "t"]} />
+        <PracticeCta source="legzes" />
+        <Crosslinks from={`b:${b.slug}`} targets={["a", "m", "t"]} />
         <FromTheBlog href={`/legzestechnikak/${b.slug}`} />
 
         {related.length > 0 && (
@@ -384,7 +393,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           </Link>
         )}
       </nav>
-      <EncyclopediaFeedback collection={`A Világ Légzéstechnikai Enciklopédiája · ${b.name}`} />
+      <EncyclopediaFeedback collection={`A Légzéstechnikák Enciklopédiája · ${b.name}`} />
     </main>
   );
 }

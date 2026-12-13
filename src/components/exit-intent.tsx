@@ -11,9 +11,9 @@ import { INTRO, INTRO_HIDDEN_PATHS } from "@/lib/intro";
  * Kilépési szándékra megjelenő ablak az ingyenes bevezetővel (2026. december 5.).
  *
  * Mikor jelenik meg:
- * - gépen: amikor az egér a böngészőablak teteje felé elhagyja az oldalt (fül bezárása, címsor);
- * - telefonon: amikor a látogató lejjebb görgetett, majd gyorsan visszagörget a lap teteje felé
- *   (a címsor és a vissza gomb felé tartó mozdulat).
+ * - csak gépen: amikor az egér a böngészőablak teteje felé elhagyja az oldalt (fül bezárása, címsor).
+ * - Telefonon nem jelenik meg (2026. december 12., audit): a gyors visszagörgetés olvasás közben
+ *   is gyakori, ott a felugró ablak félbeszakította volna az olvasást.
  * Feltételek: legalább 12 másodperc az oldalon ebben a munkamenetben; a süti-sáv már nincs nyitva;
  * a lábléc feliratkozó része nem látszik; nem gépel épp egy űrlapba.
  * Gyakoriság: munkamenetenként legfeljebb egyszer; bezárás után 7 napig nem jön újra;
@@ -102,7 +102,7 @@ export function ExitIntent() {
     if (!safeGet(session, SESSION_START_KEY)) safeSet(session, SESSION_START_KEY, String(Date.now()));
   }, []);
 
-  // Figyelők: gépen az egér kilépése felül, telefonon a gyors visszagörgetés.
+  // Figyelő: csak gépen, az egér kilépése felül.
   useEffect(() => {
     if (hidden || open) return;
     if (new URLSearchParams(window.location.search).get("popup") === "bevezeto") {
@@ -112,30 +112,12 @@ export function ExitIntent() {
 
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const cleanups: Array<() => void> = [];
-
     if (finePointer) {
       const onOut = (e: MouseEvent) => {
         if (e.relatedTarget === null && e.clientY <= 8) show();
       };
       document.documentElement.addEventListener("mouseout", onOut);
       cleanups.push(() => document.documentElement.removeEventListener("mouseout", onOut));
-    } else {
-      // Gyors felfelé görgetés, miután legalább másfél képernyőnyit lejjebb ment.
-      let maxY = window.scrollY;
-      let samples: Array<{ y: number; t: number }> = [];
-      const onScroll = () => {
-        const y = window.scrollY;
-        const t = performance.now();
-        maxY = Math.max(maxY, y);
-        samples.push({ y, t });
-        samples = samples.filter((s) => t - s.t < 350);
-        const first = samples[0];
-        const travelledUp = first.y - y;
-        const deepEnough = maxY > window.innerHeight * 1.5;
-        if (deepEnough && travelledUp > window.innerHeight * 0.35 && t - first.t > 0) show();
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      cleanups.push(() => window.removeEventListener("scroll", onScroll));
     }
     return () => cleanups.forEach((c) => c());
   }, [hidden, open, show]);
@@ -225,7 +207,7 @@ export function ExitIntent() {
 
         <p className="pr-10 text-xs uppercase tracking-[0.18em] text-gold-ink">Mielőtt elmész</p>
         <h2 id="exit-intent-title" className="mt-1.5 pr-8 text-balance font-serif text-[1.45rem] leading-snug text-forest sm:mt-2 sm:text-[1.7rem]">
-          {INTRO.name}: {INTRO.days} nap, {INTRO.letters} rövid levél.
+          {INTRO.name}: {`${INTRO.days}\u00a0nap, ${INTRO.days}\u00a0rövid lecke.`}
         </h2>
         <p id="exit-intent-desc" className="mt-2 text-[15px] leading-relaxed text-ink-soft sm:mt-3 sm:text-base">
           Ha még ismerkedsz a témával, kezdd itt, díjmentesen.{" "}

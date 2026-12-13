@@ -1,5 +1,5 @@
 /**
- * A Világ Légzéstechnikai Enciklopédiája adatmodellje (2026. december 7.).
+ * A Légzéstechnikák Enciklopédiája adatmodellje (2026. december 7.).
  * Ismeretterjesztő gyűjtemény: a technikák mechanikáját, ritmusát, történetét, élettani hátterét és biztonsági kereteit írja le.
  * A ritmusadatokból az adatlapon opcionális, a biztonsági figyelmeztetés elfogadása után induló légzésütemező készül.
  */
@@ -80,16 +80,17 @@ export type BreathRhythm = {
   rate: string;
   /** A ritmusprofil szöveges leírása (körök, fokozatok, változatok). */
   pattern: string;
-  /** Kínálunk-e ütemezőt. Magas kockázatú és 4-es vagy nehezebb technikánál soha. */
+  /** Kínálunk-e ütemezőt. Magas kockázatú technikánál soha. */
   pacer: boolean;
   /**
-   * Ismétlésszámhoz kötött technikáknál (pl. 4-7-8, oroszlánlégzés) az ütemező percek helyett körszámot kínál,
-   * az első elem a kezdő adag és az alapértelmezés. Ha hiányzik, az ütemező 1, 3 vagy 5 percig fut.
+   * Az ütemező adagolása, ha eltér az alapértelmezettől (1, 3, 5, 10 perc, alapból 3).
+   * „kor”: teljes ciklusok száma (a ciklus a `steps` egy teljes lefutása); „perc”: időtartam.
+   * Az ajánlatok nem léphetik túl az adatlap `practice.beginner` értékét (szakmai lektori audit, 2026. december 12.).
    */
-  pacerCycles?: number[];
-  /** Ha igaz, az ütemező „gyorsabb számolás” kapcsolót is kínál (az arány marad, a fázisok 60%-ra rövidülnek). */
-  pacerFastCount?: boolean;
+  dose?: PacerDose;
 };
+
+export type PacerDose = { unit: "kor" | "perc"; options: number[]; default: number };
 
 export type Breathwork = {
   slug: string;
@@ -136,7 +137,7 @@ export type Breathwork = {
     prerequisites: string;
   };
   related?: string[];
-  /** Kapcsolódó adatlap a Meditációs Enciklopédiában. */
+  /** Kapcsolódó adatlap a Meditációk Enciklopédiájában. */
   meditation?: string;
 };
 

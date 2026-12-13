@@ -1,9 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [{ "path": "/api/cron/bevezeto", "schedule": "17 6 * * *" }],
+  "crons": [
+    {
+      "path": "/api/cron/bevezeto",
+      "schedule": "17 6 * * *"
+    }
+  ],
   "git": {
     "deploymentEnabled": {
-      "claude/phase-1-foundation-database-3borc1": false
+      "claude/**": false
     }
   }
 }

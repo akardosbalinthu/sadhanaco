@@ -1,17 +1,16 @@
 import Image from "next/image";
+import { PathCta } from "@/components/path-cta-server";
 import { CertificateGallery } from "@/components/certificate-gallery";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { buttonSecondary, CompassDivider, CrestMagusok, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
+import { CompassDivider, CrestMagusok, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
 import { Sprout, WindingPath } from "@/components/illustrations";
-import { SkoolCta } from "@/components/skool-cta";
 import { Portrait } from "@/components/portrait";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Kardos Bálint jógaoktató és életmód-tanácsadó · Rólam",
+  title: "Kardos Bálint jógaoktató · Rólam",
   description:
-    "A gyári műszakoktól a nagykonyhán át Rishikeshig: így lettem jógaoktató (RYT-500) és életmódorvoslás-alapú életmód-tanácsadó, és így született a módszerem.",
+    "A gyári műszakoktól Rishikeshig: így lettem jógaoktató (RYT-500) és életmódorvoslás-alapú életmód-tanácsadó, és így született a módszerem.",
   path: "/rolam",
   shareTitle: "A nevem Kardos Bálint · Az utam a légzéstől Rishikeshig",
 });
@@ -46,10 +45,10 @@ const STATIONS: Station[] = [
     ],
   },
   {
-    when: "2007 · 12 évesen",
+    when: "2009 · 14 évesen",
     title: "Százig számolni, a légzésre figyelve",
     paras: [
-      "Két kisebbik testvérem tíz és tizenegy évvel fiatalabb nálam, és a korkülönbség miatt sokszor az őrületbe kergettek. Tizenkét évesen rájöttem valamire: ha ilyenkor bemegyek a szobámba, leülök az ágyra, becsukom a szemem, és csak a légzésemre figyelve elszámolok százig, utána megnyugszom, és sokkal kedvesebb tudok lenni velük.",
+      "Két kisebbik testvérem tíz és tizenegy évvel fiatalabb nálam, és a korkülönbség miatt sokszor az őrületbe kergettek. Tizennégy évesen rájöttem valamire: ha ilyenkor bemegyek a szobámba, leülök az ágyra, becsukom a szemem, és csak a légzésemre figyelve elszámolok százig, utána megnyugszom, és sokkal kedvesebb tudok lenni velük.",
       "Néhány évvel később kaptam a születésnapomra egy könyvet a buddhizmusról, és meglepve olvastam, hogy amit évek óta csinálok, annak neve van: meditáció. Legalábbis a legegyszerűbb, kezdő változata.",
     ],
   },
@@ -134,7 +133,7 @@ const STATIONS: Station[] = [
     title: "Rishikesh: két hónap a forrásnál",
     Art: WindingPath,
     paras: [
-      "Ezért minden racionalitást félretéve, szinte teljes anyagi és lelki csődben úgy döntöttem, hogy két hónapra Indiába utazom, egy 500 órás jógaoktatói képzésre. A jóga elvei közeli rokonai annak, amit addig is naponta gyakoroltam; korábban elvégeztem egy életmódorvoslás-alapú életmód-tanácsadói képzést, és tizenkét éves korom óta meditálok. Minden a helyére került.",
+      "Ezért minden racionalitást félretéve, szinte teljes anyagi és lelki csődben úgy döntöttem, hogy két hónapra Indiába utazom, egy 500 órás jógaoktatói képzésre. A jóga elvei közeli rokonai annak, amit addig is naponta gyakoroltam; korábban elvégeztem egy életmódorvoslás-alapú életmód-tanácsadói képzést, és tizennégy éves korom óta meditálok. Minden a helyére került.",
       "Közvetlenül a forrásnál akartam tanulni, és közben megtalálni, ki is vagyok valójában.",
     ],
     photos: [
@@ -146,25 +145,25 @@ const STATIONS: Station[] = [
 ];
 
 const CONVERGE = [
-  { from: "A százig számolás tizenkét évesen", to: "a meditáció, amely a Társaság gerince" },
+  { from: "A százig számolás tizennégy évesen", to: "a meditáció, amely a Társaság gerince" },
   { from: "A rishikeshi jógaoktató-képzés", to: "a módszer belső oldala: a jóga nyolc ága, az értékektől a meditációig" },
   { from: "Az életmódorvoslás és az idegtudomány", to: "a módszer külső oldala: az életmódorvoslás hat pillére (táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok és a káros szerek kerülése), mindig a magyarázattal, hogy tudd, mit miért csinálsz" },
-  { from: "A közösségszervezés", to: "a Nyílt Meditációs Estek, ahol személyesen is találkozunk" },
+  { from: "A közösségszervezés", to: "a Meditációs Estek, ahol személyesen is találkozunk" },
 ];
 
 /** Az oklevelek képei (kattintásra nagyban nyílnak). A jógaoktatói oklevél a megérkezése után kerül ide. */
 const CERTIFICATES = [
   {
     src: "/images/oklevelek/rudra-yogpeeth-200.webp",
-    alt: "A Rudra Yogpeeth (Rishikesh) oklevele: Bálint Kardos sikeresen elvégezte a 200 órás jógaoktatói képzést, 2026. október 1. és 24. között.",
-    label: "Jógaoktató, 200 óra · Rudra Yogpeeth, Rishikesh",
+    alt: "A Rudra YogPeeth (Rishikesh) oklevele: Bálint Kardos sikeresen elvégezte a 200 órás jógaoktatói képzést, 2026. október 1. és 24. között.",
+    label: "Jógaoktató, 200 óra · Rudra YogPeeth, Rishikesh",
     w: 2000,
     h: 1373,
   },
   {
     src: "/images/oklevelek/rudra-yogpeeth-300.webp",
-    alt: "A Rudra Yogpeeth (Rishikesh) oklevele: Bálint Kardos sikeresen elvégezte a 300 órás jógaoktatói képzést, 2026. november 1. és 28. között.",
-    label: "Jógaoktató, 300 óra · Rudra Yogpeeth, Rishikesh",
+    alt: "A Rudra YogPeeth (Rishikesh) oklevele: Bálint Kardos sikeresen elvégezte a 300 órás jógaoktatói képzést, 2026. november 1. és 28. között.",
+    label: "Jógaoktató, 300 óra · Rudra YogPeeth, Rishikesh",
     w: 2000,
     h: 1355,
   },
@@ -202,7 +201,7 @@ export default function AboutPage() {
       <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <PageHeader eyebrow="Rólam" title="A nevem Kardos Bálint.">
           <p className="font-serif text-xl text-ink">
-            Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
+            Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
             és a modern életmódorvoslás szemléletét ötvözve.
           </p>
           <p>
@@ -275,15 +274,10 @@ export default function AboutPage() {
         <div className="mt-14 max-w-3xl rounded-2xl bg-paper-deep/70 px-6 py-7 sm:px-8">
           <p className="font-serif text-2xl leading-snug text-forest">Ha magadra ismertél, gyakoroljunk együtt.</p>
           <p className="mt-2 leading-relaxed text-ink-soft">
-            Az Upāya Társaságban mindazt tanítom, ami nekem segített. 7 napig ingyen kipróbálhatod, vagy kezdheted az ingyenes,
-            e-mailes bevezetővel.
+            Mindazt tanítom, ami nekem segített. Kezdd ingyenes eszközökkel otthon, vagy gyere el egy teljes napra, és tanuld
+            meg személyesen, velem.
           </p>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <SkoolCta label="Kipróbálom a Skool-tagságot 7 napig ingyen" note={false} event="skool-csatlakozas-rolam-kozep" />
-            <Link href="/ingyenes" className={buttonSecondary} data-umami-event="bevezeto-rolam">
-              Kérem az ingyenes bevezetőt
-            </Link>
-          </div>
+          <PathCta className="mt-5" event="rolam-kozep" />
         </div>
       </section>
 
@@ -400,7 +394,7 @@ export default function AboutPage() {
           <ul className="mt-3 space-y-1.5 text-[15px] text-ink-soft">
             <li>Életmódorvoslás-alapú életmód-tanácsadó (LifestylePro Academy, Lifestyle Medicine Consultant)</li>
             <li>Jógaoktató (RYT-500, Rudra YogPeeth Yoga Ashram, Rishikesh)</li>
-            <li>12 éves korom óta meditálok, és 3,5 éve minden nap gyakorlom az ECO önismereti technikát</li>
+            <li>14 éves korom óta meditálok, és 3,5 éve minden nap gyakorlom az ECO önismereti technikát</li>
           </ul>
           <CertificateGallery items={CERTIFICATES} />
         </GildedCard>
@@ -414,15 +408,10 @@ export default function AboutPage() {
           Kezdjük el együtt.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-ink-soft">
-          Ha valamelyik történetben magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, csatlakozz
-          az Upāya Társasághoz. Ha előbb személyesen ismerkednél, gyere el egy Nyílt Meditációs Estre. Szeretettel várlak.
+          Ha valamelyik történetben magadra ismertél, és szeretnéd, hogy a nyugalmad nyomás alatt is megmaradjon, kezdd az
+          ingyenes eszközökkel, vagy gyere el egy egynapos élő tréningre Budapesten. Szeretettel várlak.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <SkoolCta note={false} />
-          <Link href="/nyilt-estek" className={buttonSecondary}>
-            Közelgő Nyílt Estek
-          </Link>
-        </div>
+        <PathCta className="mt-8" center event="rolam-zaro" />
       </section>
 
       <footer className="mt-20 border-t border-line pt-6 text-xs text-ink-soft">

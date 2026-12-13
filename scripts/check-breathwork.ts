@@ -1,5 +1,5 @@
 /**
- * A Légzéstechnikai Enciklopédia adatainak ellenőrzése: npx tsx scripts/check-breathwork.ts [várt darabszám]
+ * A Légzéstechnikák Enciklopédiája adatainak ellenőrzése: npx tsx scripts/check-breathwork.ts [várt darabszám]
  * Sorszámok, slugok, hivatkozások, kötelező mezők, ritmusadatok, biztonsági szabályok és hangnemszabályok.
  */
 import { BREATHWORKS } from "../src/data/breathwork";
@@ -49,13 +49,13 @@ BREATHWORKS.forEach((b, i) => {
     e("pánik állapothoz csak könnyű, visszatartás és hiperventiláció nélküli technika ajánlható");
   if (b.states.includes("alvas") && c.risks.includes("hiperventillacio")) e("alvás állapothoz hiperventilációs technika");
   // Szakmai lektorálás (2026. december 13.) szabályai
-  if (r.pacer && b.difficulty >= 4) e("4-es vagy nehezebb technikához ütemező");
   if ((r.steps ?? []).some((s) => (s.kind === "bent" || s.kind === "kint") && s.seconds >= 4) && !c.risks.includes("visszatartas"))
     e("4 mp-es vagy hosszabb tartás visszatartás-címke nélkül");
   if (b.difficulty === 5 && c.level !== "magas") e("5-ös nehézség nem magas kockázati szinten");
   if (c.level === "magas" && b.states.length) e("magas kockázatú technika az állapot-ajánlóban");
   if (c.level === "alap" && c.risks.some((x) => x !== "visszatartas")) e("kiemelt kockázat (a rövid tartáson kívül) alap szinten");
-  if (r.pacerCycles && (!r.pacer || r.pacerCycles.some((n) => !Number.isInteger(n) || n < 1))) e("hibás ütemező-körszám");
+  if (r.dose && (!r.pacer || r.dose.options.some((n) => !Number.isInteger(n) || n < 1) || !r.dose.options.includes(r.dose.default)))
+    e("hibás ütemező-adagolás");
   walk(b, "", b.slug);
 });
 for (const b of BREATHWORKS) for (const r of b.related ?? []) if (!slugs.has(r)) errors.push(`${b.slug}: ismeretlen rokon slug: ${r}`);

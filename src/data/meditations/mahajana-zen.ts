@@ -85,7 +85,7 @@ export const mahajanaZen: Meditation[] = [
       anchor: "Nincs kijelölt tárgy: maga a testtartás és a teljes, osztatlan jelenlét.",
       body: "A gyakorló a zazen testtartásban ül, félig nyitott szemmel, falnak fordulva. Dógen szavaival: „gondolj a nem-gondolkodásra… túl a gondolkodáson” (hisirjó). A figyelem nem szűkül egy pontra, de nem is kalandozik: a tudat széles, éber, és nem kapaszkodik semmibe.\n\nA testtartás pontossága (egyenes gerinc, kozmikus mudrá, nyugodt légzés) a gyakorlat hordozója: amikor a figyelem elmerül, a testtartás „emlékeztet”. A gyakorlást nem az eredmények szerint értékelik.",
       handling:
-        "A gondolatok jönnek és mennek; a gyakorló nem nyomja el és nem követi őket. Ha belemerül egy gondolatmenetbe, a testtartás és a légzés érzékelése által visszatér a puszta üléshez.",
+        "A gondolatok jönnek és mennek; a gyakorló nem nyomja el és nem követi őket. Ha belemerül egy gondolatmenetbe, a testtartás és a légzés érzékelésén keresztül visszatér a puszta üléshez.",
     },
     science: {
       body: "A sikantaza a nyitott monitorozás vagy a „tárgy nélküli figyelem” kategóriájába tartozik. Az ilyen gyakorlatokat folytatók kevésbé ragadnak le érzelmi ingereknél, és szélesebb a figyelmük. A non-duális, tárgy nélküli állapotokban a külső és belső figyelmi hálózatok közötti szokásos szembenállás csökken (Josipovic, 2014, Annals of the New York Academy of Sciences).\n\nTapasztalt zen meditálóknál kisebb fájdalomérzékenységet írtak le, a fájdalom értékelésében részt vevő területek gyengébb aktivációjával (Grant és mtsai, 2011, Pain).",
@@ -166,7 +166,7 @@ export const mahajanaZen: Meditation[] = [
         "Pszichotikus előzmények vagy instabil identitásérzet esetén nem ajánlott.",
         "Tanár nélkül nem gyakorolható érdemben: az önálló értelmezés könnyen intellektuális játékká vagy kényszeres rágódássá válik.",
       ],
-      safety: "Kizárólag képesített zen tanárral (rósi), rendszeres dokuszan mellett. Ha túlfeszültség jelentkezik, a hagyomány a figyelmet a hasba és a talpakba vezető, földelő gyakorlatokat (Hakuin naikan) ajánlja.",
+      safety: "Kizárólag képesített zen tanárral (rósi), rendszeres dokuszan mellett. Ha túlfeszültség jelentkezik, a hagyomány a figyelmet a hasba és a talpakba vezető gyakorlatokat (Hakuin naikan) ajánlja.",
     },
     practice: {
       posture: "Zazen tartás; a koan minden tevékenységben kíséri a gyakorlót.",

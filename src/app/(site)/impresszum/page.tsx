@@ -24,11 +24,11 @@ export default function ImprintPage() {
       <PageHeader eyebrow="Jogi adatok" title="Impresszum" />
       <CompassDivider className="my-12" />
       <GildedCard className="max-w-xl">
-        <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 text-sm">
+        <dl className="grid gap-x-8 text-sm sm:grid-cols-[auto_1fr] sm:gap-y-3">
           {rows.map(([k, v]) => (
             <div key={k} className="contents">
-              <dt className="text-ink-soft">{k}</dt>
-              <dd className="text-ink">{v}</dd>
+              <dt className="text-xs uppercase tracking-[0.12em] text-ink-soft sm:text-sm sm:normal-case sm:tracking-normal">{k}</dt>
+              <dd className="mb-4 mt-0.5 break-words text-ink sm:m-0">{v}</dd>
             </div>
           ))}
         </dl>

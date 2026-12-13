@@ -1,10 +1,11 @@
 "use client";
 
-import Script from "next/script";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ANALYTICS } from "@/lib/analytics-config";
+import { sendEvent } from "@/lib/metrics-client";
+import { SiteTracker } from "@/components/site-tracker";
 
 /** A két hozzájárulási gomb egyenrangú méretű; a színük a weboldal elsődleges és másodlagos gombjáét követi. */
 function consentButton(primary: boolean) {
@@ -19,7 +20,6 @@ const OPEN_EVENT = "upaya:open-consent";
 
 declare global {
   interface Window {
-    umami?: { track: (event: string, data?: Record<string, unknown>) => void };
     dataLayer?: unknown[];
     clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
     fbq?: ((...args: unknown[]) => void) & { queue?: unknown[]; loaded?: boolean; version?: string; callMethod?: (...args: unknown[]) => void; push?: unknown };
@@ -27,10 +27,10 @@ declare global {
   }
 }
 
-/** Esemény küldése a mérőeszközöknek (Umami mindig, a GTM csak hozzájárulás után van betöltve). */
-export function track(event: string) {
+/** Esemény küldése a mérőeszközöknek (a saját mérés mindig, a GTM és a Pixel csak hozzájárulás után van betöltve). */
+export function track(event: string, label?: string) {
+  sendEvent(event, label);
   try {
-    window.umami?.track(event);
     window.dataLayer?.push({ event });
     window.fbq?.("trackCustom", event);
   } catch {
@@ -62,6 +62,11 @@ function saveConsent(v: Consent) {
   } catch {
     /* privát mód: csak erre a látogatásra érvényes */
   }
+}
+
+/** Az admin felületen (aldomain vagy helyben /tarsasag) nincs hozzájárulási sáv. */
+function isAdminArea(pathname: string) {
+  return pathname.startsWith("/tarsasag") || (typeof window !== "undefined" && window.location.hostname.startsWith("tarsasag."));
 }
 
 let loaded = false;
@@ -111,7 +116,8 @@ function loadConsentedTools() {
 }
 
 /**
- * Umami (mindig) + hozzájárulási sáv a sütis mérőkhöz (GTM, Clarity).
+ * Saját, sütimentes mérés (mindig) + hozzájárulási sáv a sütis mérőkhöz (GTM, Clarity, Meta Pixel).
+ * Az Umami 2026. december 12-én kikerült (audit, 3. kör): a saját mérés mindent lefed, amit mért.
  * A két gomb egyenrangú; a döntés a böngészőben marad, a lábléc gombjával bármikor módosítható.
  */
 export function Analytics() {
@@ -148,12 +154,8 @@ export function Analytics() {
 
   return (
     <>
-      <Script
-        src="https://cloud.umami.is/script.js"
-        data-website-id={ANALYTICS.umamiWebsiteId}
-        strategy="afterInteractive"
-      />
-      {consent === null && (
+      <SiteTracker />
+      {consent === null && !isAdminArea(pathname) && (
         // Telefonon kompakt sáv a képernyő alján (a nyitó rész gombjai látszanak mellette); gépen kártya.
         <div
           role="dialog"

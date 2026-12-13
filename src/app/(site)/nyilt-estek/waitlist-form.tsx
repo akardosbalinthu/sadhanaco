@@ -1,5 +1,6 @@
 "use client";
 
+import { EmailInput } from "@/components/email-input";
 import { useActionState } from "react";
 import { Check } from "lucide-react";
 import { track } from "@/components/analytics";
@@ -10,7 +11,7 @@ import { useEffect } from "react";
 
 const label = "mb-1.5 block text-sm text-ink";
 
-/** Értesítéskérés új Nyílt Estről: keresztnév, e-mail-cím, hozzájárulás. */
+/** Értesítéskérés új Meditációs Estről: keresztnév, e-mail-cím, hozzájárulás. */
 export function OpenEveningWaitlistForm({ source }: { source: string }) {
   const [state, action, pending] = useActionState(joinOpenEveningWaitlist, { status: "idle" } as WaitlistState);
   useEffect(() => {
@@ -24,7 +25,7 @@ export function OpenEveningWaitlistForm({ source }: { source: string }) {
         <p>
           {state.already
             ? "Ez a cím már a listán van. Amint kiírok egy új estet, szólok."
-            : "Köszönöm! Amint kiírok egy új Nyílt Estet, küldök róla egy rövid levelet."}
+            : "Köszönöm! Amint kiírok egy új Meditációs Estet, küldök róla egy rövid levelet."}
         </p>
       </div>
     );
@@ -46,7 +47,7 @@ export function OpenEveningWaitlistForm({ source }: { source: string }) {
         </label>
         <label className="block">
           <span className={label}>E-mail-cím</span>
-          <input name="email" type="email" required maxLength={200} autoComplete="email" className={inputClass} />
+          <EmailInput name="email" required maxLength={200} autoComplete="email" className={inputClass} />
         </label>
       </div>
       <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
@@ -56,7 +57,7 @@ export function OpenEveningWaitlistForm({ source }: { source: string }) {
           <a href="/adatkezeles" className={linkClass} target="_blank" rel="noopener">
             adatkezelési tájékoztatót
           </a>
-          , és kérem, hogy értesíts az új Nyílt Estekről.
+          , és kérem, hogy értesíts az új Meditációs Estekről.
         </span>
       </label>
       {state.status === "error" && (

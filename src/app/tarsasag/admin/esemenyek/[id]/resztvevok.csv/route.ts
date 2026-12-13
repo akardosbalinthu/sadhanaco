@@ -13,7 +13,7 @@ function cell(v: string | number | null | undefined) {
   return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-/** Egy Nyílt Est jelentkezőinek listája CSV-ben (csak admin). */
+/** Egy Meditációs Est jelentkezőinek listája CSV-ben (csak admin). */
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!z.string().uuid().safeParse(id).success) return new NextResponse("Nem található.", { status: 404 });

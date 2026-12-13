@@ -6,11 +6,12 @@ import { getMantra, MANTRAS } from "@/data/mantras";
 import { FORMS, GOALS, MODES, TRADITIONS } from "@/data/mantras/taxonomy";
 import { CAUTION, DIFFICULTY, EVIDENCE } from "@/data/meditations/taxonomy";
 import { Crosslinks } from "@/components/crosslinks";
+import { PracticeCta } from "@/components/practice-cta";
 import { FromTheBlog } from "@/components/blog-links";
 import type { Mantra } from "@/types/mantra";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
-import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+import { absoluteUrl, fitTitle, jsonLd, pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const dynamicParams = false;
@@ -25,10 +26,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const m = getMantra((await params).slug);
   if (!m) return {};
   return pageMeta({
-    title: `${m.name}: szöveg, kiejtés, jelentés · A Világ Mantraenciklopédiája`,
+    title: fitTitle([`${m.name}: szöveg, kiejtés, jelentés`, `${m.name}: szöveg és jelentés`, m.name]),
     description: m.summary.length > 155 ? `${m.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : m.summary,
     path: `/mantrak/${m.slug}`,
-    shareTitle: `${m.name} · A Világ Mantraenciklopédiája`,
+    shareTitle: `${m.name} · A Mantrák Enciklopédiája`,
   });
 }
 
@@ -134,7 +135,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
               about: { "@type": "Thing", name: m.international, alternateName: [m.name, m.original.text] },
               author: { "@id": absoluteUrl("/#balint") },
               publisher: { "@id": absoluteUrl("/#organization") },
-              isPartOf: { "@type": "CollectionPage", name: "A Világ Mantraenciklopédiája", url: absoluteUrl("/mantrak") },
+              isPartOf: { "@type": "CollectionPage", name: "A Mantrák Enciklopédiája", url: absoluteUrl("/mantrak") },
               image: [absoluteUrl("/opengraph-image.png")],
             },
             {
@@ -142,7 +143,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
               "@type": "BreadcrumbList",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Tudástár", item: absoluteUrl("/tudastar") },
-                { "@type": "ListItem", position: 2, name: "A Világ Mantraenciklopédiája", item: absoluteUrl("/mantrak") },
+                { "@type": "ListItem", position: 2, name: "A Mantrák Enciklopédiája", item: absoluteUrl("/mantrak") },
                 { "@type": "ListItem", position: 3, name: t.label, item: absoluteUrl(`/mantrak/hagyomanyok#${m.tradition}`) },
                 { "@type": "ListItem", position: 4, name: m.name, item: url },
               ],
@@ -161,7 +162,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
           <li aria-hidden>·</li>
           <li>
             <Link href="/mantrak" className={linkClass}>
-              A Világ Mantraenciklopédiája
+              A Mantrák Enciklopédiája
             </Link>
           </li>
           <li aria-hidden>·</li>
@@ -316,7 +317,8 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
           <Paragraphs text={m.respect} />
         </Section>
 
-        <Crosslinks from={`t:${m.slug}`} targets={["b", "m"]} />
+        <PracticeCta source="mantra" />
+        <Crosslinks from={`t:${m.slug}`} targets={["a", "b", "m"]} />
         <FromTheBlog href={`/mantrak/${m.slug}`} />
 
         {related.length > 0 && (
@@ -360,7 +362,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
           </Link>
         )}
       </nav>
-      <EncyclopediaFeedback collection={`A Világ Mantraenciklopédiája · ${m.name}`} />
+      <EncyclopediaFeedback collection={`A Mantrák Enciklopédiája · ${m.name}`} />
     </main>
   );
 }

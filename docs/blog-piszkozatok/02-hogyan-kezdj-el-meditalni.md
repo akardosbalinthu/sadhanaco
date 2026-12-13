@@ -7,7 +7,13 @@ Meditálni egyszerű. Leülsz, a figyelmedet egy dologra irányítod (például 
 
 Ami nehéz, az a rendszeresség. Ebben az írásban abban segítek, hogyan kezdj hozzá úgy, hogy hetek múlva is csináld.
 
-[SAJÁT TAPASZTALAT: hogyan kezdtél te meditálni? Mi volt a legnehezebb az elején, és mi segített át rajta? 3-5 mondat.]
+Van egy 10 évvel fiatalabb húgom és egy 11 évvel fiatalabb öcsém. Velük nőttem fel, nagyon szeretem őket. De amikor még mindannyian gyerekek voltunk, nagyon könnyen fel tudtak idegesíteni, szinte bármilyen apróság miatt.
+
+14 éves voltam, amikor magamtól rájöttem valamire. Ha ilyenkor bemegyek a szobámba, leülök az ágyamra, becsukom a szemem, és csak a légzésemre figyelek, közben elképzelem, ahogy a levegő ki-be áramlik a tüdőmből, akkor 10-15 perc után sokkal nyugodtabb leszek. És ezen keresztül szeretetteljesebb is velük.
+
+Annyira rákaptam, hogy napi gyakorlat lett belőle: minden reggel, ébredés után.
+
+Évekkel később az akkori barátnőmtől kaptam egy könyvet a buddhizmusról (Láma Ole Nydahl: Ahogy a dolgok vannak). A végén a meditációról ír. Ekkor döbbentem rá, hogy amit én már évek óta magamtól gyakorlok, az az emberiség egyik legősibb spirituális gyakorlatának a kezdő változata.
 
 ## Mi a meditáció valójában?
 
@@ -15,7 +21,7 @@ A meditáció a figyelem gyakorlása. Ahogy az izmaidat edzed az edzőteremben, 
 
 Ez a visszahozás maga a gyakorlás. Nem a hiba. Minden alkalom, amikor észreveszed, hogy elkalandoztál, és visszatérsz, egy ismétlés. Mintha egy súlyzót emelnél fel újra és újra.
 
-A kutatók szerint az emberek ébren töltött idejük közel felében máshol járnak gondolatban, mint ahol éppen vannak. Egy ismert harvardi vizsgálatban ez az arány kb. 47% volt, és a résztvevők akkor voltak a legkevésbé elégedettek, amikor a gondolataik elkalandoztak. A meditáció ennek a fordítottját gyakoroltatja: jelen lenni abban, ami éppen történik.
+A kutatók szerint az emberek ébren töltött idejük közel felében máshol járnak gondolatban, mint ahol éppen vannak. Egy ismert [harvardi vizsgálatban](https://doi.org/10.1126/science.1192439) ez az arány kb. 47% volt, és a résztvevők akkor voltak a legkevésbé elégedettek, amikor a gondolataik elkalandoztak. A meditáció ennek a fordítottját gyakoroltatja: jelen lenni abban, ami éppen történik.
 
 ## A 6 lépés: így ülj le először
 
@@ -26,6 +32,8 @@ A legjobb a reggel, mielőtt a nap elkezd húzni. De az a jó időpont, amit tar
 ### 2. Ülj kényelmesen, egyenes háttal
 
 Nem kell lótuszülés. Egy szék tökéletes: talpak a földön, a hát egyenes, de nem merev, a kezek a combodon. Ha a földön ülsz, tegyél egy párnát a feneked alá, hogy a térded a csípőd alatt legyen. A cél: éber és kényelmes testtartás. Fekve is lehet, csak könnyebb elaludni.
+
+Ha a földön szeretnél ülni, az Ászanák Enciklopédiájában megnézheted, hogyan vedd fel a [kényelmes ülést](/asanak/sukhasana) vagy a [gyémántülést](/asanak/vajrasana), mire figyelj közben, és kinek nem ajánlott. A lótuszülés nem feltétele a meditációnak. Ha a térded vagy a csípőd nincs rá felkészülve, kifejezetten kerülendő.
 
 ### 3. Állíts be egy időzítőt
 
@@ -47,7 +55,7 @@ Amikor szól az időzítő, ne pattanj fel azonnal. Figyeld meg néhány lélegz
 
 ## Mennyi ideig meditálj?
 
-Kezdőként napi 5-10 perc bőven elég. Egy 2019-ben megjelent vizsgálatban már napi 13 perc meditáció 8 héten át javította a résztvevők figyelmét, munkamemóriáját és hangulatát. Négy hét után még nem jelentkezett a hatás, nyolc hét után igen. A rendszeresség tehát fontosabb, mint a hossz.
+Kezdőként napi 5-10 perc bőven elég. Egy [2019-ben megjelent vizsgálatban](https://doi.org/10.1016/j.bbr.2018.08.023) már napi 13 perc meditáció 8 héten át javította a résztvevők figyelmét, munkamemóriáját és hangulatát. Négy hét után még nem jelentkezett a hatás, nyolc hét után igen. A rendszeresség tehát fontosabb, mint a hossz.
 
 Egy reális ív:
 
@@ -57,7 +65,7 @@ Egy reális ív:
 | 3-4. hét | 8-10 perc |
 | 2. hónaptól | 10-20 perc, ahogy jólesik |
 
-Ha egy nap kimarad, nem baj. Másnap folytasd. A szokáskutatás szerint egy-egy kihagyott nap nem rontja el a szokás kialakulását.
+Ha egy nap kimarad, nem baj. Másnap folytasd. A [szokáskutatás](https://doi.org/10.1002/ejsp.674) szerint egy-egy kihagyott nap nem rontja el a szokás kialakulását.
 
 ## A leggyakoribb tévhitek
 
@@ -79,23 +87,29 @@ A meditáció gyökerei vallási hagyományokban vannak, de a figyelemgyakorlás
 
 ## Mit mond a kutatás a meditáció hatásairól?
 
-- A JAMA Internal Medicine 2014-es metaanalízise (47 vizsgálat) szerint a figyelemmeditációs programok mérsékelten csökkentik a szorongást, a lehangoltságot és a fájdalmat.
-- A figyelem elkalandozása és visszahozása mérhető agyi folyamat: egy 2012-es képalkotó vizsgálat a meditáció közbeni elkalandozás, észrevétel és visszatérés szakaszait egymástól elkülöníthető agyhálózati mintázatként írta le.
-- A napi rövid meditáció 8 hét után javította a figyelmet és a hangulatot a korábban nem meditáló résztvevőknél.
+- A JAMA Internal Medicine [2014-es metaanalízise](https://doi.org/10.1001/jamainternmed.2013.13018) (47 vizsgálat) szerint a figyelemmeditációs programok mérsékelten csökkentik a szorongást, a lehangoltságot és a fájdalmat.
+- A figyelem elkalandozása és visszahozása mérhető agyi folyamat: egy [2012-es képalkotó vizsgálat](https://doi.org/10.1016/j.neuroimage.2011.07.008) a meditáció közbeni elkalandozás, észrevétel és visszatérés szakaszait egymástól elkülöníthető agyhálózati mintázatként írta le.
+- A [napi rövid meditáció](https://doi.org/10.1016/j.bbr.2018.08.023) 8 hét után javította a figyelmet és a hangulatot a korábban nem meditáló résztvevőknél.
 
-A meditáció nem csodaszer, és nem helyettesíti a kezelést, ha arra szükség van. Jól alátámasztott, biztonságos eszköz a figyelem és a stressz kezeléséhez.
+A meditáció nem csodaszer, és nem helyettesíti a kezelést, ha arra szükség van. A legtöbb ember számára jól alátámasztott, biztonságos eszköz a figyelem és a stressz kezeléséhez.
 
 ## Milyen meditációval kezdj?
 
 Kezdőknek három forma a legkönnyebb:
 
-1. **Légzésfigyelő meditáció:** amit fent leírtam. A légzés mindig veled van, ezért ez a legjobb kiindulópont.
-2. **Testpásztázás:** a figyelmet lassan végigvezeted a testeden, a talpadtól a fejed búbjáig. Jó, ha a gondolataid nagyon pörögnek, mert a testérzetek kapaszkodót adnak.
-3. **Mantrameditáció:** egy szót vagy rövid hangsort ismételsz magadban. Ha a légzésfigyelés túl finom, a mantra erősebb fókuszt ad.
+1. **Légzésfigyelő meditáció:** amit fent leírtam. A légzés mindig veled van, ezért ez a legjobb kiindulópont. A legrégebbi leírt formája a buddhista gyökerekkel rendelkező [ánápánaszati](/meditaciok/anapanaszati).
+2. **Testpásztázás:** a figyelmet lassan végigvezeted a testeden, a talpadtól a fejed búbjáig. Jó, ha a gondolataid nagyon pörögnek, mert a testérzetek kapaszkodót adnak. Ha egészségszorongással vagy feldolgozatlan traumával élsz, a testérzetek figyelése felkavaró lehet: ilyenkor kezdj inkább külső horgonnyal (a hangokkal vagy a talpad érzésével). Az adatlap: [testpásztázás](/meditaciok/body-scan).
+3. **Mantrameditáció:** egy szót vagy rövid hangsort ismételsz magadban. Ha a légzésfigyelés túl finom, a mantra erősebb fókuszt ad. Az adatlap: [dzsapa](/meditaciok/japa).
 
-A világ meditációs hagyományait (118 technikát, 13 hagyományból) a [Meditációs Enciklopédiában](/meditaciok) találod, a mantrákat pedig a [Mantraenciklopédiában](/mantrak).
+A világ meditációs hagyományait (118 technikát, 13 hagyományból) a [Meditációk Enciklopédiájában](/meditaciok) találod, a mantrákat (77 nyílt mantrát, szöveggel, kiejtéssel és jelentéssel) a [Mantrák Enciklopédiájában](/mantrak). Mindkettő a [Tudástár](/tudastar) része, ahol egy keresővel a 443 adatlap mindegyikét eléred.
 
-Ha a légzés aktívabb szabályozása is érdekel, olvasd el ezt: [Légzőgyakorlatok stressz és szorongás ellen](/blog/legzogyakorlatok-stressz-szorongas-ellen). Sokan egy-két perc lassú légzéssel kezdik, és utána ülnek le meditálni.
+## Mi segít, mielőtt leülsz?
+
+Két dolog, ami a tapasztalatom szerint sokat könnyít az első heteken.
+
+**Néhány perc mozgás.** Ha a tested merev vagy feszült, az ülés első percei a kényelmetlenségről szólnak. A jóga hagyományában ezért jönnek a testhelyzetek a meditáció előtt: átmozgatják a csípőt, a gerincet, és a test utána szívesebben marad nyugton. Ha szeretnél egy rövid, saját sorozatot, az [ászana-gyakorlástervező](/asanak/tervezo) 8 kérdés alapján összeállítja.
+
+**Egy-két perc lassú légzés.** A hosszabb kilégzés lecsendesíti a testet, és a figyelem utána könnyebben megmarad a légzésen. A [megnyújtott kilégzés](/legzestechnikak/megnyujtott-kilegzes) adatlapján beépített ütemező vezeti a ritmust, 1 perctől.
 
 ## Hogyan tarts ki?
 
@@ -104,9 +118,17 @@ A legtöbben a második-harmadik héten hagyják abba. Nem azért, mert nem műk
 - **Ugyanabban az időben, ugyanott.** A test és az elme gyorsan megtanulja a mintát.
 - **Kösd egy meglévő szokáshoz:** reggeli kávé vagy tea után, fogmosás után.
 - **Tedd könnyűvé:** a párna vagy a szék legyen kéznél, az időzítő beállítva.
-- **Gyakorolj másokkal.** A közös gyakorlás az egyik legerősebb motiváció. Ezért tartok Budapesten [Nyílt Meditációs Esteket](/nyilt-estek), és ezért működik közösségként az Upāya Társaság.
+- **Gyakorolj másokkal.** A közös gyakorlás az egyik legerősebb motiváció. Ezért tartok Budapesten [Meditációs Esteket](/elo-esemenyek#nyilt-estek), és ezért működik online közösségként az [Upāya Társaság](/upaya-tarsasag), hetente élő közös meditációval.
 
-[SAJÁT TAPASZTALAT: egy rövid gondolat arról, mit adott neked a rendszeres gyakorlás, vagy mit látsz azoknál, akikkel együtt gyakorolsz.]
+Az elején nehéz lehet leülni és „semmit sem tenni”, miközben annyi mindenre kellene figyelni. Rendszeresen előfordul, hogy már a meditáció első perceiben jön egy ötlet, ami sürgős, fontos, és azonnal végre kell hajtani. Úgy érzed, muszáj megszakítani a gyakorlást... Ez az első nagy próba: a sürgetőnek tűnő gondolat.
+
+Ez a legnehezebb. Ekkor nem venni túl komolyan a gondolataidat és az érzéseidet, és egyszerűen tovább ülni.
+
+Valahol ez a gyakorlás egyik lényege: nem reagálok azonnal minden ingerre, ami ér. Ha az ötlet tényleg fontos, megvár. 15, 30 vagy 60 perc múlva is ott lesz, és akkor lehet vele foglalkozni, sőt kell is. De ha hagyod, hogy kiugrasszon a gyakorlásból, épp az a jelenlét és tudatosság törik ketté, amit gyakorolni szeretnél.
+
+## Mikor állj meg?
+
+A sürgető ötlet megvárhat, az erős szorongás viszont nem kitartásra való. Ha meditáció közben erős félelem, pánik, régi emlékek vagy a testedtől való elszakadás érzése jön, nyisd ki a szemed, érezd a talpadat a földön, nézz körül, és nevezz meg magadban öt tárgyat. Ha nem múlik, hagyd abba, és sétálj egyet. Ez nem kudarc, hanem jó önszabályozás. Ha rendszeresen előfordul, kérj segítséget szakembertől.
 
 ## Gyakori kérdések
 
@@ -128,11 +150,15 @@ Kezdetben a vezetett meditáció könnyebb, mert valaki végigvisz a folyamaton.
 
 ### Szorongás esetén is meditálhatok?
 
-Sokaknak segít, de van, akinél a befelé figyelés eleinte felerősíti a nyugtalanságot. Ilyenkor rövidebb, nyitott szemű gyakorlás vagy a testpásztázás jobb kezdés. Ha a szorongásod erős vagy tartós, fordulj szakemberhez.
+Sokaknak segít, de van, akinél a befelé figyelés eleinte felerősíti a nyugtalanságot. Ilyenkor rövidebb, nyitott szemű gyakorlás jobb kezdés, külső horgonnyal: figyeld a hangokat vagy a talpad érzését. Ha a szorongásod erős vagy tartós, fordulj szakemberhez.
 
 ## Kezdd el ma
 
-Ha lépésről lépésre szeretnéd elkezdeni, iratkozz fel az [ingyenes, 14 napos bevezetőre](/ingyenes). Naponta küldök egy rövid levelet egy egyszerű, pár perces feladattal: hogyan vedd észre a feszültséget a testedben, hol és hogyan ülj, és hogyan tartsd a figyelmed egy dolgon.
+Ha személyesen tanulnád meg az alapokat, gyere el az egynapos élő tréningre: [Bevezetés a Jelenlétbe](/elo-esemenyek). Egy nap alatt megtanulsz egy kezdőbarát meditációt és egy stresszes helyzetekben is jól használható légzést, személyes visszajelzéssel arról, hogyan ülsz és hogyan lélegzel.
+
+Ha előbb csak egy estére jönnél, egy [Meditációs Esten](/elo-esemenyek#nyilt-estek) kis csoportban meditálhatunk együtt Budapesten. Ha rendszeresen folytatnád, az [Upāya Társaságban](/upaya-tarsasag) bármikor csatlakozhatsz, és együtt gyakorolhatunk tovább.
+
+Otthon is elkezdheted: az ingyenes, 14 napos bevezetőben ([A Jelenlét Alapjai](/ingyenes)) naponta küldök egy rövid levelet egy pár perces feladattal: mozgás, légzés, meditáció.
 
 ---
 

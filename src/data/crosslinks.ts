@@ -1,5 +1,5 @@
 /**
- * Kapcsolatok a három enciklopédia között (légzéstechnika, meditáció, mantra).
+ * Kapcsolatok a négy enciklopédia között (ászana, légzéstechnika, meditáció, mantra).
  * Kézzel összeállított párok, mindegyikhez egy rövid, mindkét irányból olvasható indoklással.
  * A visszafelé mutató linkek ebből automatikusan keletkeznek.
  *
@@ -10,10 +10,29 @@
  * - kezdő szintű tétel (1-2) mellé nem kerül haladó (4-5) tétel.
  */
 
-export type CrossKind = "b" | "m" | "t";
+export type CrossKind = "a" | "b" | "m" | "t";
 export type CrossRef = `${CrossKind}:${string}`;
 
 export const CROSSLINKS: [CrossRef, CrossRef, string][] = [
+  // Ászanák (2026. december 10.)
+  ["a:sukhasana", "b:dirgha", "A keresztezett lábú, egyenes ülés a teljes jógikus légzés hagyományos helyzete."],
+  ["a:sukhasana", "m:anapanaszati", "A légzés figyelése egyenes, kényelmes ülésben a legkönnyebb."],
+  ["a:siddhasana", "b:nadi-sodhana", "A Hatha-jóga-pradípiká szerint a légzőgyakorlatok alaphelyzete a siddhászana."],
+  ["a:siddhasana", "m:dharana-dhyana-szamadhi", "A klasszikus jóga a stabil ülést a koncentráció és a meditáció előfeltételének tartja."],
+  ["a:padmasana", "m:dharana-dhyana-szamadhi", "A lótuszülés a jógahagyomány klasszikus meditációs ülése."],
+  ["a:vajrasana", "m:zazen-szuszokukan", "A japán szeiza ugyanez a testhelyzet, a zenben is használt ülés."],
+  ["a:tadasana", "m:zhan-zhuang", "Mindkettő az egyenes, nyugodt állás tudatosítására épül."],
+  ["a:vrksasana", "m:trataka", "Az egy ponton nyugvó tekintet az egyensúlyozást és a figyelem összeszedését is segíti."],
+  ["a:marjaryasana-bitilasana", "b:rekeszlegzes", "A mozgás a légzés ütemét követi, a has és a hát mozgása jól érezhető."],
+  ["a:bhujangasana", "b:bhudzsangini-mudra", "A kobra testhelyzetéhez kapcsolódó hagyományos légzőgyakorlat."],
+  ["a:balasana", "b:rekeszlegzes", "A gyermekpózban a légzés a hát felé tágul, ami a rekeszlégzés tudatosítását segíti."],
+  ["a:supta-baddha-konasana", "b:rekeszlegzes", "Az alátámasztott, nyitott fekvés jó helyzet a rekeszlégzés gyakorlásához."],
+  ["a:viparita-karani", "b:megnyujtott-kilegzes", "A pihentető fordított helyzetben a hosszabb kilégzés tovább segíti a lecsendesedést."],
+  ["a:viparita-karani", "m:joga-nidra", "Mindkettő az esti lecsendesedés és a mély pihenés gyakorlata."],
+  ["a:savasana", "m:joga-nidra", "A jóga nidra savászanában fekve végzett, vezetett relaxáció."],
+  ["a:savasana", "m:body-scan", "A testpásztázás hagyományosan hanyatt fekve, savászanában történik."],
+  ["a:savasana", "b:rekeszlegzes", "A hanyattfekvés a rekeszlégzés tanulásának legegyszerűbb helyzete."],
+  ["a:savasana", "t:om-santi", "A gyakorlás zárásaként a savászana után hagyományosan a béke fohásza hangzik el."],
   // Jóga, hatha, rádzsa-jóga
   ["m:dharana-dhyana-szamadhi", "b:anuloma-viloma", "Patandzsali sorrendjében a légzés szabályozása (pránájáma) előzi meg a koncentrációt."],
   ["m:dharana-dhyana-szamadhi", "b:nadi-sodhana", "Patandzsali sorrendjében a légzés szabályozása (pránájáma) előzi meg a koncentrációt."],

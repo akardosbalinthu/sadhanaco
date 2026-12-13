@@ -135,12 +135,16 @@ export function BlogBody({ text }: { text: string }) {
 
 const SITE_HOSTS = /^https?:\/\/(www\.)?akardosbalint\.hu/;
 
+/** A cikkben minden link új lapon nyílik meg (Bálint kérése, 2026. december 10.), hogy az olvasó ne veszítse el a cikket. */
+const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
+const NewTabNote = () => <span className="sr-only"> (új lapon nyílik meg)</span>;
+
 function Anchor({ href, children }: { href: string; children: ReactNode }) {
-  const internal = SITE_HOSTS.test(href) || href.startsWith("/");
   const target = SITE_HOSTS.test(href) ? href.replace(SITE_HOSTS, "") || "/" : href;
   return (
-    <a href={target} {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+    <a href={target} {...NEW_TAB}>
       {children}
+      <NewTabNote />
     </a>
   );
 }
@@ -156,8 +160,9 @@ function autolink(s: string, linker: Linker | undefined, keyBase: number): React
     linker.count++;
     if (m.start > last) out.push(s.slice(last, m.start));
     out.push(
-      <a key={`${keyBase}-${m.start}`} href={m.href} data-tudastar="">
+      <a key={`${keyBase}-${m.start}`} href={m.href} data-tudastar="" {...NEW_TAB}>
         {s.slice(m.start, m.end)}
+        <NewTabNote />
       </a>,
     );
     last = m.end;

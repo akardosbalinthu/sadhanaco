@@ -1,5 +1,7 @@
 /** Naptár-segédek: Google Naptár-link és .ics fájl egy eseményhez. */
 
+import { venueAddress, venueFullText } from "@/lib/venues";
+
 export type CalendarEvent = {
   uid: string;
   title: string;
@@ -51,4 +53,38 @@ export function buildIcs(e: CalendarEvent): string {
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");
+}
+
+/** Útvonaltervezés: ismert helyszínnél a megerősített címre, egyébként a helyszín nevére (Budapesten). */
+export function mapsUrl(location: string): string {
+  const query = venueAddress(location) ? venueFullText(location) : /budapest/i.test(location) ? location : `${location}, Budapest`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+/** Meditációs Est naptáreseménye (2026. december 10.); ha nincs megadva vége, 90 perccel számol. */
+export function openEveningCalendar(ev: { id: string; title: string; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean }, url: string): CalendarEvent {
+  const start = new Date(ev.starts_at);
+  return {
+    uid: `nyilt-est-${ev.id}`,
+    title: `Meditációs Est: ${ev.title}`,
+    start,
+    end: ev.ends_at ? new Date(ev.ends_at) : new Date(start.getTime() + 90 * 60_000),
+    description: "Meditációs Est Kardos Bálinttal.",
+    location: ev.is_online ? "Online" : ev.location ? venueFullText(ev.location) : undefined,
+    url,
+  };
+}
+
+/** Egynapos tréning naptáreseménye (2026. december 10.); ha nincs megadva vége, 8 órával számol. */
+export function trainingCalendar(ev: { id: string; title: string; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean }, url: string): CalendarEvent {
+  const start = new Date(ev.starts_at);
+  return {
+    uid: `kepzes-${ev.id}`,
+    title: ev.title,
+    start,
+    end: ev.ends_at ? new Date(ev.ends_at) : new Date(start.getTime() + 8 * 3_600_000),
+    description: "Egynapos élő tréning Kardos Bálinttal.",
+    location: ev.is_online ? "Online" : ev.location ? venueFullText(ev.location) : undefined,
+    url,
+  };
 }

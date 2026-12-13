@@ -60,6 +60,13 @@
   color-scheme: light;
 }
 
+/*
+ * A visszajelzések átlagpontszámának zöldje (CLAUDE.md 7.20). Világos alapon sötétebb árnyalat, hogy a nagy szám
+ * kontrasztja a sávos háttéren is legalább 4,4 : 1 legyen (audit, 2026. december 12.); sötét alapon az eredeti zöld (5,3 : 1).
+ */
+.score-green { color: #1a7f41; }
+:root[data-theme="dark"] .score-green { color: #22a052; }
+
 /* Az Upāya-jel két színváltozata a témához igazodva. */
 .logo-dark { display: none; }
 :root[data-theme="dark"] .logo-light { display: none; }
@@ -81,10 +88,13 @@ body {
 }
 
 /* A címek: nyugodt, elegáns talpas betű, kissé szorosabb sorközzel. */
-h1, h2, h3, .font-serif {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  letter-spacing: -0.005em;
+/* Alaprétegben, hogy a címeken megadott osztályok (pl. font-sans) felülírhassák. */
+@layer base {
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
 }
 
 /* Billentyűzetes használatnál jól látható, de nem harsány fókuszjelzés. */
@@ -272,4 +282,35 @@ p, li {
   border-bottom: 1px solid var(--color-line);
   padding: 0.6em 0.75em;
   vertical-align: top;
+}
+
+/* Nyomtatás (2026. december 10.): A4, takarékos margó; a nyomtatható lapokon (/lap/...) csak a tartalom látszik. */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  /* Sötét módban is a világos színekkel nyomtatunk, különben a világos szöveg a fehér papíron alig látszana. */
+  :root[data-theme="dark"] {
+    --color-paper: #ffffff;
+    --color-paper-deep: #f2efe8;
+    --color-moss: #2d4739;
+    --color-moss-soft: #4a6656;
+    --color-moss-tint: #e4ebe6;
+    --color-ink: #1f2421;
+    --color-ink-soft: #4d544f;
+    --color-line: #e3dfd6;
+    --color-forest: #1c2520;
+    --color-gold: #c5a059;
+    --color-gold-soft: #e9dcc0;
+    --color-gold-ink: #86662b;
+    --color-alert: #8a3b2e;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] .logo-light { display: block; }
+  :root[data-theme="dark"] .logo-dark { display: none; }
 }

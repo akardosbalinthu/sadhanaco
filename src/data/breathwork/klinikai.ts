@@ -27,6 +27,7 @@ export const klinikai: Breathwork[] = [
       rate: "kb. 6-7/perc",
       pattern: "Teljes orrbelégzés, rögtön utána egy rövid második szippantás a tüdő teljes feltöltésére, majd lassú, hosszú kilégzés szájon át. Akutan 1-3 sóhaj, gyakorlásként 5 perc.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 3, 5], default: 3 },
     },
     summary:
       "Két egymást követő orrbelégzés (egy mély, majd egy rövid ráhúzás) és egy hosszú, lassú kilégzés szájon át. A szervezet saját, spontán sóhajának tudatos változata: az összeesett léghólyagocskákat újra megnyitja, a hosszú kilégzés pedig gyorsan lassítja a szívet. Egy 2023-as randomizált vizsgálatban a napi 5 perc ciklikus sóhajtás javította a hangulatot és csökkentette a légzésszámot.",
@@ -112,7 +113,7 @@ export const klinikai: Breathwork[] = [
       pacer: true,
     },
     summary:
-      "Négy egyenlő szakasz (belégzés, tartás, kilégzés, tartás), mindegyik 4 másodperc, mintha egy négyzet oldalain haladnánk körbe. Az egyenletes, kiszámítható ritmus egyszerre nyugtat és fókuszál; a katonai és sürgősségi szakmák stresszkezelésében terjedt el.",
+      "Négy egyenlő szakasz (belégzés, tartás, kilégzés, tartás), mindegyik 4 másodperc, mintha egy négyzet oldalain haladnánk körbe. Az egyenletes, kiszámítható ritmus egyszerre nyugtat és összpontosít; a katonai és sürgősségi szakmák stresszkezelésében terjedt el.",
     history: {
       period: "Jógikus előzmény (szama vritti); modern formája a 2000-es évek, katonai képzésből",
       figures: ["Mark Divine (volt Navy SEAL parancsnok, SEALFIT)", "Dave Grossman (On Combat)"],
@@ -121,7 +122,7 @@ export const klinikai: Breathwork[] = [
         "Mark Divine: The Way of the SEAL (2013)",
         "Dave Grossman, Loren Christensen: On Combat (2004)",
       ],
-      body: "Az egyenlő arányú légzés (szama vritti, 16. tétel) a jógikus pránájáma ősi formája. A négy egyenlő fázisú dobozlégzést Mark Divine, az amerikai haditengerészet különleges egységének volt parancsnoka tette ismertté a 2010-es években, aki a jógából vette át, és a SEALFIT képzésben stresszkezelésre és fókuszálásra tanította.\n\nA rendőrségi, katonai és sürgősségi képzésekben a rokon „taktikai légzéssel” (68. tétel) együtt terjedt el, ma a klinikai stresszkezelésben is általános.",
+      body: "Az egyenlő arányú légzés (szama vritti, 16. tétel) a jógikus pránájáma ősi formája. A négy egyenlő fázisú dobozlégzést Mark Divine, az amerikai haditengerészet különleges egységének volt parancsnoka tette ismertté a 2010-es években, aki a jógából vette át, és a SEALFIT képzésben stresszkezelésre és összpontosításra tanította.\n\nA rendőrségi, katonai és sürgősségi képzésekben a rokon „taktikai légzéssel” (68. tétel) együtt terjedt el, ma a klinikai stresszkezelésben is általános.",
     },
     method: {
       body: "A gyakorló orron át 4 másodperc alatt belélegzik, 4 másodpercig tartja a levegőt teli tüdővel, 4 másodperc alatt kilélegzik, majd 4 másodpercig üres tüdővel tart. A tartások lazák: a gégefő nem zár erősen, a vállak és az arc ellazultak. Segíthet, ha a gyakorló egy négyzet oldalain vezeti végig a figyelmét vagy a tekintetét.\n\nA légzés nem kell, hogy mély legyen; a cél az egyenletes ritmus. Ha a 4 másodperces tartás nehéz, rövidebb (3 mp) fázisokkal érdemes kezdeni.",
@@ -134,7 +135,7 @@ export const klinikai: Breathwork[] = [
       cycle: "4-6 kör akut helyzetben, gyakorlásként 5 perc.",
     },
     science: {
-      body: "Balban és munkatársai (2023) vizsgálatában a dobozlégzés is javította a hangulatot és csökkentette a szorongást, bár a ciklikus sóhajtásnál kisebb mértékben. A percenkénti kb. 4 légzés a lassú légzés tartományába esik, amely növeli a HRV-t (Russo és mtsai, 2017). A rövid tartások enyhén emelik a CO2-szintet, ami a kemoreflexen át nyugtató hatású lehet.\n\nA fókuszra gyakorolt hatást főként a számolás és a ritmus kiszámíthatósága magyarázza, amely leköti a figyelmet és csökkenti a rágódást.",
+      body: "Balban és munkatársai (2023) vizsgálatában a dobozlégzés is javította a hangulatot és csökkentette a szorongást, bár a ciklikus sóhajtásnál kisebb mértékben. A percenkénti kb. 4 légzés a lassú légzés tartományába esik, amely növeli a HRV-t (Russo és mtsai, 2017). A rövid tartások enyhén emelik a CO2-szintet, ami a kemoreflexen át nyugtató hatású lehet.\n\nAz összpontosításra gyakorolt hatást főként a számolás és a ritmus kiszámíthatósága magyarázza, amely leköti a figyelmet és csökkenti a rágódást.",
       mechanisms: [
         "Lassú légzés: nagyobb HRV, paraszimpatikus aktiváció",
         "Rövid tartások: enyhe CO2-emelkedés",
@@ -143,7 +144,7 @@ export const klinikai: Breathwork[] = [
       evidence: "elozetes",
     },
     indications: [
-      "Stresszhelyzet előtti vagy közbeni fókuszálás (vizsga, előadás, sürgősségi helyzet)",
+      "Stresszhelyzet előtti vagy közbeni összpontosítás (vizsga, előadás, sürgősségi helyzet)",
       "Rágódás, szétszórt figyelem",
       "Mérsékelt szorongás",
       "A ritmikus, tartásos légzés kezdő gyakorlata",
@@ -275,8 +276,7 @@ export const klinikai: Breathwork[] = [
       rate: "kb. 3/perc",
       pattern: "4 számolás belégzés orron, 7 számolás tartás, 8 számolás hallható, „suhogó” kilégzés szájon át. Az arány a lényeg; a számolás tempója egyénileg gyorsítható.",
       pacer: true,
-      pacerCycles: [4, 8],
-      pacerFastCount: true,
+      dose: { unit: "kor", options: [4, 8], default: 4 },
     },
     summary:
       "4 másodperces orrbelégzés, 7 másodperces tartás és 8 másodperces, hallható szájkilégzés, a nyelv hegye végig a felső fogak mögött. Andrew Weil a jógikus visama vritti (egyenlőtlen arányú légzés) alapján tette ismertté elalvás és szorongás esetére; a hosszú kilégzés erős lassító hatású.",
@@ -515,6 +515,7 @@ export const klinikai: Breathwork[] = [
       rate: "kb. 8-10/perc",
       pattern: "2 másodperc nyugodt orrbelégzés, majd 4 vagy több másodperc lassú, egyenletes kilégzés résnyire zárt ajkakon, mintha egy gyertya lángját hajlítanánk meg kioltás nélkül.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 2], default: 1 },
     },
     summary:
       "Orrbelégzés, majd lassú kilégzés résnyire zárt, csücsörített ajkakon. Az ajkak fékező ellenállása enyhe túlnyomást tart fenn a légutakban, így a beszűkült kis légutak nem esnek össze, a tüdő jobban kiürül. A COPD és a légszomj legfontosabb önsegítő technikája, terhelés közben is.",

@@ -77,6 +77,7 @@ export const MEDITATION_BASICS: Basics = {
         "Napi 5-10 perc rendszeres gyakorlás többet ér egy alkalmi hosszú ülésnél. Kényelmes, egyenes testtartás elég hozzá: nem kell lótuszülésben ülni.",
         "A meditáció a legtöbb ember számára biztonságos, de nem mindig könnyű. Feldolgozatlan trauma, súlyos depresszió vagy pszichotikus élmény esetén az intenzív vagy hosszú gyakorlás felerősíthet nehéz élményeket; ilyenkor képzett szakemberrel együtt érdemes kezdeni.",
         "Kutatások szerint a rendszeresen meditálók egy része (vizsgálattól függően nagyjából 6-25 százalék) tapasztal átmeneti nehéz élményt: szorongást, régi emlékek felbukkanását, a test vagy a környezet idegenné válását. Ilyenkor rövidítsd az ülést, gyakorolj nyitott szemmel, mozdulj meg, figyelj a talpadra és a körülötted lévő hangokra. Ha az élmény napok múlva sem múlik, fordulj szakemberhez.",
+        "A gyakorlás akkor jó, ha közben elég nyugodt maradsz ahhoz, hogy figyelni tudj. Ha elsodor a feszültség, vagy épp kiürülsz és elszakadsz a testedtől, válts nyitott szemű, mozgásos vagy külső horgonyú gyakorlásra (hangok, a talp érzése), és ha kell, hagyd abba. Ez nem kudarc, hanem jó önszabályozás.",
       ],
     },
     { title: SEATING_TITLE, text: SEATING_TEXT },
@@ -94,7 +95,7 @@ export const MANTRA_BASICS: Basics = {
       title: "Honnan erednek?",
       text: [
         "A legrégebbi ismert mantrák az indiai Védák himnuszai, amelyeket több ezer éve hagyományoznak szájhagyomány útján. Innen terjedt tovább a hindu, a dzsain és a szikh hagyományba, a buddhizmussal pedig Tibetbe, Kínába és Japánba.",
-        "Más vallásokban is van hasonló gyakorlat: a keresztény Jézus-ima vagy a szúfi zikr ugyanígy egy rövid szöveg ismétlésére épül, ezek a Meditációs Enciklopédiában szerepelnek.",
+        "Más vallásokban is van hasonló gyakorlat: a keresztény Jézus-ima vagy a szúfi zikr ugyanígy egy rövid szöveg ismétlésére épül, ezek a Meditációk Enciklopédiájában szerepelnek.",
       ],
     },
     {
@@ -116,6 +117,44 @@ export const MANTRA_BASICS: Basics = {
       text: [
         "A mantrák élő vallási hagyományok részei. Sok hagyományban a mantrát a tanító adja át a tanítványnak, beavatás keretében; ezeket tiszteletből nem közlöm.",
         "A gyűjteménybe csak nyílt mantrák kerültek, amelyeket a saját hagyományuk mindenkinek tanít. Érdemes megismerni a jelentésüket, mielőtt használod őket: minden adatlapon megtalálod a szavankénti fordítást és a kulturális hátteret.",
+      ],
+    },
+  ],
+};
+
+export const ASANA_BASICS: Basics = {
+  title: "Mi az ászana?",
+  lead: [
+    "Az ászana szanszkrit szó, jelentése „ülés, ülőhely”. Patandzsali Jóga-szútrái (2.46) mindössze annyit mondanak róla, hogy legyen stabil és kellemes (sztira-szukham). A klasszikus jógában az ászana elsősorban a hosszú, nyugodt meditációs üléshez szükséges testtartás volt, a jóga nyolc ága közül a harmadik, a légzés szabályozása (pránájáma) és a meditáció előtt.",
+    "A ma ismert testhelyzetek nagy része ennél jóval újabb. A 15. századi Hatha-jóga-pradípiká 15 ászanát ír le, a 17. századi Ghéranda-szamhitá 32-t; az állóhelyzetek, a napüdvözlet és a dinamikus sorozatok többsége a 20. században, főleg T. Krisnamácsárja és tanítványai, B. K. S. Iyengar és K. Pattabhi Jois révén alakult ki.",
+  ],
+  items: [
+    {
+      title: "Mi történik a testben?",
+      text: [
+        "Az ászanák az ízületek mozgásterét, az izmok erejét és nyújthatóságát, valamint az egyensúlyérzéket dolgoztatják. Minden helyzetben vannak dolgozó és nyúló izmok; a lassú, tudatos kitartás közben a testérzékelés (propriocepció) is finomodik.",
+        "A lassú, nyugodt légzéssel végzett gyakorlás az idegrendszer nyugalmi ágát is erősíti. Ezért kerül a jógagyakorlás végére a pihenés, és ezért ajánlott az ászanák után a légzőgyakorlat és a meditáció.",
+      ],
+    },
+    {
+      title: "Mit mond az életmódorvoslás?",
+      text: [
+        "A mozgás az életmódorvoslás hat pillérének egyike. A WHO 2020-as ajánlása felnőtteknek hetente legalább 150-300 perc közepes intenzitású mozgást, legalább két napon izomerősítést, 65 év felett pedig heti háromszor egyensúlyfejlesztést javasol, és kevesebb ülést.",
+        "A jóga ebből az izomerősítést, a mozgékonyságot és az egyensúlyt fedi le jól; a szív- és érrendszeri állóképességhez kiegészítő mozgás (séta, kerékpár, úszás) kell mellé.",
+      ],
+    },
+    {
+      title: "Mire lehet jó?",
+      text: [
+        "A legerősebb bizonyíték a krónikus, nem specifikus derékfájásról szól: a Cochrane-áttekintés szerint a jóga mérsékelten javítja a fájdalmat és a mozgásfunkciót. Metaanalízisek szerint javítja az egyensúlyt és a mozgékonyságot, és csökkentheti a stressz élettani jeleit.",
+        "Az egyes testhelyzetekről külön szinte nincs kutatás: a hatások jógaprogramokra vonatkoznak. Az adatlapokon ezt őszintén jelölöm, és ott, ahol mérések vannak (például a fordított helyzetekben a szemnyomás emelkedése), azokat is leírom.",
+      ],
+    },
+    {
+      title: "Mit érdemes tudni kezdés előtt?",
+      text: [
+        "Az ászana nem teljesítmény: a jó helyzet az, amelyben a légzés nyugodt marad, és nincs éles vagy szúró fájdalom. Kellékekkel (takaró, jógatégla, heveder, fal, szék) szinte minden helyzet elérhetővé tehető.",
+        "Az adatlapok bemutatják a testhelyzetek anatómiáját és biztonsági kereteit, de nem vezetett gyakorlások. Sérülés, gerinc- vagy ízületi betegség, magas vérnyomás, zöldhályog és várandósság esetén előbb egyeztess orvosoddal, és tanulj képzett oktatótól.",
       ],
     },
   ],

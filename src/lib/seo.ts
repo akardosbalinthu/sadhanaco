@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { resolvedSiteUrl } from "@/lib/site";
+import { venueOf } from "@/lib/venues";
 
 /**
  * Oldalankénti keresőoptimalizálási adatok (2026. december 7.): cím, leírás, canonical és megosztási adatok.
@@ -10,7 +11,20 @@ const SHARE_IMAGE = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "Ősi jógikus gyakorlatok modern tudományos alapon. Az Upāya Társaság havidíjas online közösség Kardos Bálinttal.",
+  alt: "Ősi jógikus gyakorlatok modern tudományos alapon. Légzés és meditáció a túlterhelt hétköznapokra: élő tréning és Meditációs Est Budapesten, online közösség.",
+};
+
+/**
+ * Az élő alkalmak saját megosztási képe (2026. december 12., audit), hogy a tréning és az est linkje ne a közösséget hirdesse.
+ * A képeket a scripts/og-images.mjs állítja elő.
+ */
+export const TRAINING_SHARE_IMAGE = {
+  url: "/og/trening.png",
+  alt: "Egynapos élő tréning Budapesten: egy nap a légzéssel és a meditációval, kis csoportban, előzetes tapasztalat nélkül is.",
+};
+export const EVENING_SHARE_IMAGE = {
+  url: "/og/meditacios-est.png",
+  alt: "Meditációs Est Budapesten: egy nyugodt este közös meditációval, minden hónapban más témával.",
 };
 
 export function pageMeta({
@@ -37,7 +51,7 @@ export function pageMeta({
   article?: { publishedTime: string; modifiedTime?: string };
 }): Metadata {
   const url = absoluteUrl(path);
-  const shareImage = image ? { url: image.url, alt: image.alt } : SHARE_IMAGE;
+  const shareImage = image ? { url: image.url, width: 1200, height: 630, alt: image.alt } : SHARE_IMAGE;
   return {
     title,
     description,
@@ -81,28 +95,48 @@ type OpenEvening = {
   seats_left: number | null;
 };
 
+/** A helyszín strukturált adatként; ismert helyszínnél a megerősített utcacímmel (`src/lib/venues.ts`). */
+function placeLd(location: string | null) {
+  const text = location?.trim() || "Budapest";
+  const venue = venueOf(text);
+  const name = venue?.name ?? text.replace(/,\s*Budapest$/i, "");
+  return {
+    "@type": "Place",
+    name,
+    address: {
+      "@type": "PostalAddress",
+      ...(venue?.streetAddress ? { streetAddress: venue.streetAddress } : {}),
+      ...(venue?.postalCode ? { postalCode: venue.postalCode } : {}),
+      addressLocality: venue?.locality ?? "Budapest",
+      addressCountry: "HU",
+    },
+  };
+}
+
 /**
- * Egy Nyílt Est strukturált adatként (Event), hogy a Google eseménytalálatai között is megjelenhessen.
- * A helyszín szövegként érkezik (például „Udgama ECO Központ, Budapest”), ezért név és cím is ez lesz.
+ * Egy Meditációs Est vagy egynapos tréning strukturált adatként (Event), hogy a Google eseménytalálatai között is megjelenhessen.
+ * Ha nincs megadva befejezés, az est 2, a tréning 8 órás (9:00 és 17:00 között).
  */
-export function openEveningLd(e: OpenEvening) {
-  const url = absoluteUrl(`/nyilt-estek/${e.id}`);
+export function openEveningLd(e: OpenEvening, path = `/nyilt-estek/${e.id}`) {
+  const url = absoluteUrl(path);
   const free = e.donation_based || e.price_external_huf === 0;
+  const training = path.includes("/trening/");
+  const endDate = e.ends_at ?? new Date(new Date(e.starts_at).getTime() + (training ? 8 : 2) * 3600_000).toISOString();
   return {
     "@context": "https://schema.org",
     "@type": "Event",
     name: e.title,
-    description:
-      e.description?.slice(0, 500) ||
-      "Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül. Meditáció kezdőknek is.",
+    // Tréningnél mindig a gondozott leírás áll: az adatbázis leírása ott gyakorlati tudnivaló („Mit hozz magaddal?”), nem bemutatás (audit, 3. kör).
+    description: training
+      ? "Egynapos élő tréning Budapesten: egy biztonságos légzés, egy kezdőbarát meditáció és egy vezetett mély pihenés, kis csoportban, előzetes tapasztalat nélkül."
+      : e.description?.slice(0, 500) ||
+        "Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül. Meditáció kezdőknek is.",
     startDate: e.starts_at,
-    ...(e.ends_at ? { endDate: e.ends_at } : {}),
+    endDate,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: e.is_online ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
-    location: e.is_online
-      ? { "@type": "VirtualLocation", url }
-      : { "@type": "Place", name: e.location ?? "Budapest", address: { "@type": "PostalAddress", streetAddress: e.location ?? "", addressLocality: "Budapest", addressCountry: "HU" } },
-    image: [absoluteUrl("/opengraph-image.png")],
+    location: e.is_online ? { "@type": "VirtualLocation", url } : placeLd(e.location),
+    image: [absoluteUrl(training ? TRAINING_SHARE_IMAGE.url : EVENING_SHARE_IMAGE.url)],
     url,
     inLanguage: "hu-HU",
     isAccessibleForFree: free,
@@ -126,4 +160,22 @@ export function faqLd(items: readonly { q: string; a: string }[]) {
     "@type": "FAQPage",
     mainEntity: items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
+}
+
+/**
+ * Keresőbarát böngészőcím: az első jelölt, amely belefér a keresőtalálatok
+ * megjelenítési hosszába (kb. 65 karakter); ha egyik sem fér bele, a legrövidebb (audit, 2026. december 12.).
+ */
+export function fitTitle(candidates: string[], max = 65): string {
+  const list = candidates.filter(Boolean);
+  return list.find((c) => c.length <= max) ?? list.reduce((a, b) => (b.length < a.length ? b : a));
+}
+
+/**
+ * Egy adatlapnév két része: „Hegy (Tádászana)” → { base: "Hegy", paren: "Tádászana" }.
+ * A címekben így nem kerül két zárójel egymás után (audit, 2026. december 12.).
+ */
+export function nameParts(name: string): { base: string; paren: string | null } {
+  const m = name.match(/^(.*?)\s*\(([^()]+)\)$/);
+  return m ? { base: m[1], paren: m[2] } : { base: name, paren: null };
 }

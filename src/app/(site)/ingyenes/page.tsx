@@ -12,16 +12,16 @@ import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
  * (INTRO_HIDDEN_PATHS), mert az űrlap az oldal tetején és alján is ott van.
  */
 export const metadata = pageMeta({
-  title: "Jóga, légzés, meditáció kezdőknek: ingyenes, 14 napos bevezető · Kardos Bálint",
+  title: "Légzés és meditáció kezdőknek: ingyenes 14 napos bevezető",
   description:
-    "Ingyenes, 14 napos e-mailes bevezető a jóga sorrendjében: mozgás, légzés, meditáció, életmódorvoslási háttérrel. Naponta egy rövid levél, egy pár perces feladattal, előképzettség nélkül.",
+    "Ingyenes, 14 napos e-mailes bevezető: mozgás, légzés, meditáció, életmódorvoslási háttérrel. Naponta egy rövid levél és egy pár perces feladat.",
   path: "/ingyenes",
-  shareTitle: "A nyugalom alapjai: ingyenes, 14 napos e-mailes bevezető",
+  shareTitle: "A Jelenlét Alapjai: ingyenes, 14 napos e-mailes bevezető",
   shareDescription: "Mozgás, légzés, meditáció: naponta egy rövid levél, egy pár perces feladattal. Előképzettség és eszköz nélkül.",
 });
 
 const FOR_YOU = [
-  "Sokan számítanak rád, és közben egyre ritkábban jut időd arra, hogy megnyugodj.",
+  "Sokan számítanak rád, és közben egyre ritkábban jut időd magadra.",
   "Kipróbáltál már meditációs alkalmazást vagy videót, de pár nap után abbahagytad.",
   "Érdekel a légzés és a meditáció, csak nem tudod, hol kezdd.",
   "Érteni szeretnéd, mi történik a testedben gyakorlás közben.",
@@ -29,14 +29,18 @@ const FOR_YOU = [
 
 const HOW = [
   { title: "Feliratkozol", text: "Megadod a keresztneved és az e-mail-címed, aztán egy kattintással megerősíted a feliratkozást." },
-  { title: "Naponta kapsz egy levelet", text: "Két héten át, összesen 15 rövid levél. Mindegyik pár perc alatt elolvasható." },
+  { title: "Naponta kapsz egy levelet", text: "Két héten át minden reggel egy rövid lecke. Mindegyik pár perc alatt elolvasható." },
   { title: "Elvégzed a pár perces feladatot", text: "Nem kell hozzá eszköz vagy előképzettség. A végére minden alap a helyére kerül." },
 ];
 
 const FAQ = [
   {
     q: "Tényleg ingyenes?",
-    a: "Igen, teljesen díjmentes, és nem kérek hozzá bankkártyát. Az utolsó levélben elmondom, hogyan lehet továbblépni az Upāya Társaságba, de ez csak egy lehetőség, semmire nem kötelez.",
+    a: "Igen, teljesen díjmentes, és nem kérek hozzá bankkártyát. Az utolsó levélben elmondom, hogyan léphetsz tovább: online az Upāya Társaságban, vagy személyesen a Bevezetés a Jelenlétbe egynapos tréningen. Ezek csak lehetőségek, semmire nem köteleznek.",
+  },
+  {
+    q: "Mikor érkeznek a levelek?",
+    a: "Az első levél azonnal megérkezik, amint megerősítetted a feliratkozást. A többi két héten át minden reggel fél ötkor jön, a te helyi időd szerint, így reggel már ott vár a postafiókodban.",
   },
   {
     q: "Mennyi időt igényel?",
@@ -59,20 +63,20 @@ const FAQ = [
     a: "Igen, minden levél alján van egy leiratkozó link, egy kattintással működik. Az e-mail-címedet csak a bevezető leveleihez használom.",
   },
   {
-    q: "Terápia ez?",
+    q: "Ez terápia?",
     a: "Nem. A bevezető életmód- és stresszkezelési tananyag, nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt.",
   },
 ];
 
-/** Melyik napon érkezik a levél (az első a megerősítéskor, utána naponta). */
+/** Melyik napon érkezik a levél (az első a megerősítéskor, utána minden reggel 4:30-kor, helyi idő szerint). */
 function dayLabel(i: number) {
   return i === 0 ? "Azonnal" : `${i}. nap`;
 }
 
 function SignupCard({ source, id }: { source: string; id?: string }) {
   return (
-    <div id={id} className="scroll-mt-24 rounded-2xl border border-line bg-paper px-4 py-4 shadow-sm sm:px-8 sm:py-8">
-      <p className="font-serif text-xl leading-snug text-forest sm:text-2xl">Kérem a {INTRO.letters} levelet</p>
+    <div id={id} className="scroll-mt-24 rounded-2xl border border-line bg-paper px-5 py-5 shadow-sm sm:px-8 sm:py-8">
+      <p className="font-serif text-xl leading-snug text-forest sm:text-2xl">Kérem a {INTRO.days} leckét</p>
       {/* Telefonon rövid marad, hogy a küldés gomb görgetés nélkül is látsszon (a részletek a cím fölött és lejjebb állnak). */}
       <p className="mt-1 text-[15px] leading-snug text-ink-soft">Díjmentes, és bármikor leiratkozhatsz.</p>
       <div className="mt-3 sm:mt-5">
@@ -87,13 +91,13 @@ export default function FreeIntroPage() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
       {/* Nyitó rész: ígéret balra, űrlap jobbra; telefonon az űrlap közvetlenül a cím alatt. */}
-      <section className="grid gap-4 pb-16 pt-4 sm:gap-8 sm:pt-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:pb-12 lg:pt-4">
+      <section className="grid gap-5 pb-16 pt-8 sm:gap-8 sm:pt-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:pb-12 lg:pt-4">
         <div>
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
-            Ingyenes <span className="hidden sm:inline">e-mailes bevezető </span>· {INTRO.days} nap, {INTRO.letters} levél
+            Ingyenes <span className="hidden sm:inline">e-mailes bevezető </span>· {INTRO.days} nap, {INTRO.days} lecke
           </p>
           <h1 className="mt-2 text-balance font-serif text-[1.85rem] leading-tight text-forest sm:mt-3 sm:text-5xl">
-            {INTRO.name}: kezdd jól megalapozva.
+            {INTRO.name}: kezdd az elején, lépésről lépésre.
           </h1>
           <p className="mt-4 hidden max-w-xl font-serif text-xl leading-snug text-ink sm:block sm:text-2xl">
             Naponta egy rövid levél, egy pár perces feladattal.{" "}
@@ -102,7 +106,7 @@ export default function FreeIntroPage() {
             </span>
           </p>
           <ul className="mt-6 hidden max-w-xl space-y-2.5 text-ink sm:block">
-            {["Nem kell hozzá előképzettség vagy eszköz", "Naponta legfeljebb néhány perc", "Minden levélre válaszolhatsz, és én olvasom el"].map((t) => (
+            {["Nem kell hozzá előképzettség vagy eszköz", "Naponta legfeljebb néhány perc", "Minden levélre válaszolhatsz, és a válaszodat én magam olvasom el"].map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <Check className="mt-1.5 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden />
                 <span>{t}</span>
@@ -134,9 +138,9 @@ export default function FreeIntroPage() {
 
       {/* A levelek */}
       <section data-reveal className="pb-20">
-        <SectionTitle eyebrow="Mit kapsz" title={`A ${INTRO.letters} levél, egymásra épülve`} />
+        <SectionTitle eyebrow="Mit kapsz" title={`A ${INTRO.days} lecke, egymásra épülve`} />
         <ol className="mt-8 max-w-3xl divide-y divide-line border-y border-line">
-          {INTRO_LETTERS.map((l, i) => (
+          {INTRO_LETTERS.slice(0, INTRO.days + 1).map((l, i) => (
             <li key={l.subject} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
               <span className="text-sm uppercase tracking-[0.12em] text-gold-ink sm:pt-1">{dayLabel(i)}</span>
               <span>
@@ -171,7 +175,7 @@ export default function FreeIntroPage() {
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ki írja a leveleket</p>
           <h2 className="mt-2 text-balance font-serif text-3xl leading-snug text-forest">A nevem Kardos Bálint.</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-            Jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó vagyok. A légzés és a meditáció ősi
+            Jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) vagyok. A légzés és a meditáció ősi
             gyakorlatait az életmódorvoslás szemléletével tanítom: minden gyakorlatnál elmagyarázom, mi történik közben a testedben.
           </p>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">
@@ -206,7 +210,7 @@ export default function FreeIntroPage() {
             Az első levél a megerősítés után azonnal megérkezik.
           </h2>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
-            Két hét múlva lesz egy rövid átmozgató sorod, egy nyugtató légzésritmusod, egy kényelmes ülésed, és el tudsz ülni néhány
+            Két hét múlva lesz egy rövid átmozgató sorozatod, egy nyugtató légzésritmusod, egy kényelmes ülésed, és el tudsz ülni néhány
             percig nyugodtan. Erre épül a rendszeres gyakorlás.
           </p>
         </div>

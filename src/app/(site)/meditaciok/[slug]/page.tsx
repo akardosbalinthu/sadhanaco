@@ -7,8 +7,9 @@ import { CATEGORIES, CAUTION, DIFFICULTY, EVIDENCE, GOALS, LEVELS, TRADITIONS } 
 import type { Meditation } from "@/types/meditation";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
-import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+import { absoluteUrl, fitTitle, jsonLd, nameParts, pageMeta } from "@/lib/seo";
 import { Crosslinks } from "@/components/crosslinks";
+import { PracticeCta } from "@/components/practice-cta";
 import { FromTheBlog } from "@/components/blog-links";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { SeatingNote } from "@/components/seating-note";
@@ -26,10 +27,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const m = getMeditation((await params).slug);
   if (!m) return {};
   return pageMeta({
-    title: `${m.name} (${m.international}): eredet, módszer, hatások · A Világ Meditációs Enciklopédiája`,
+    // Két zárójel egymás után nem állhat (audit, 2026. december 12.): ha a név már zárójeles, a nemzetközi név kimarad.
+    title: fitTitle([
+      nameParts(m.name).paren ? "" : `${m.name} (${m.international.split(" · ")[0]}): eredet, módszer, hatások`,
+      `${m.name}: eredet, módszer, hatások`,
+      nameParts(m.name).paren ? "" : `${m.name} (${m.international.split(" · ")[0]})`,
+      m.name,
+      nameParts(m.name).base,
+      // Hosszú, felsoroló név rövidítése a keresőtalálathoz: „X, Y és Z alapú …” → „X alapú …” (audit, 3. kör).
+      m.name.replace(/,\s[^,]*?\s(?=alapú\s)/, " "),
+    ]),
     description: m.summary.length > 155 ? `${m.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : m.summary,
     path: `/meditaciok/${m.slug}`,
-    shareTitle: `${m.name} · A Világ Meditációs Enciklopédiája`,
+    shareTitle: `${m.name} · A Meditációk Enciklopédiája`,
   });
 }
 
@@ -44,9 +54,15 @@ function Paragraphs({ text }: { text: string }) {
   );
 }
 
+/** Intenzív vagy magas kockázatú technikánál a trauma-figyelmeztetés akkor is megjelenik, ha az adatlap tételei nem említik. */
+const TRAUMA_ITEM =
+  "Feldolgozatlan trauma, poszttraumás stressz zavar (PTSD) vagy disszociációra való hajlam esetén az intenzív gyakorlás nehéz élményeket hozhat felszínre: csak traumatudatos szakemberrel egyeztetve, képzett vezetővel kezdj bele.";
+
 function SafetyBlock({ m }: { m: Meditation }) {
   const c = m.contraindications;
   const strong = c.level !== "alap";
+  const needsTrauma = (m.intense || c.level === "magas") && !c.items.some((i) => /trauma|PTSD/i.test(i));
+  const items = needsTrauma ? [...c.items, TRAUMA_ITEM] : c.items;
   return (
     <section
       aria-labelledby="biztonsag"
@@ -69,7 +85,7 @@ function SafetyBlock({ m }: { m: Meditation }) {
         </div>
       </div>
       <ul className="mt-5 space-y-2.5 pl-1 leading-relaxed text-ink">
-        {c.items.map((item) => (
+        {items.map((item) => (
           <li key={item} className="flex gap-3">
             <span className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${strong ? "bg-alert" : "bg-gold"}`} aria-hidden />
             <span>{item}</span>
@@ -79,6 +95,16 @@ function SafetyBlock({ m }: { m: Meditation }) {
       <div className="mt-5 border-t border-line pt-4 leading-relaxed text-ink-soft">
         <p className="text-sm font-medium text-forest">A biztonságos gyakorlás feltételei</p>
         <p className="mt-1">{c.safety}</p>
+      </div>
+      {/* Tolerancia-ablak: minden meditációs adatlapon (szakmai lektori audit, 2026. december 12.). */}
+      <div className="mt-4 border-t border-line pt-4 leading-relaxed text-ink-soft">
+        <p className="text-sm font-medium text-forest">Ha túl sok lesz</p>
+        <p className="mt-1">
+          A gyakorlás akkor jó, ha közben elég nyugodt maradsz ahhoz, hogy figyelni tudj. Ha erős félelem, pánik, régi
+          emlékek vagy a testedtől való elszakadás érzése jön, nyisd ki a szemed, érezd a talpadat és az ülésedet, nézz körül,
+          és nevezz meg magadban néhány tárgyat. Ha nem csillapodik, hagyd abba a mai gyakorlást, és mozogj egy kicsit. Ha ez
+          rendszeresen előfordul, kérj segítséget szakembertől.
+        </p>
       </div>
     </section>
   );
@@ -136,7 +162,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
               about: { "@type": "Thing", name: m.international, alternateName: [m.name, m.original.text] },
               author: { "@id": absoluteUrl("/#balint") },
               publisher: { "@id": absoluteUrl("/#organization") },
-              isPartOf: { "@type": "CollectionPage", name: "A Világ Meditációs Enciklopédiája", url: absoluteUrl("/meditaciok") },
+              isPartOf: { "@type": "CollectionPage", name: "A Meditációk Enciklopédiája", url: absoluteUrl("/meditaciok") },
               image: [absoluteUrl("/opengraph-image.png")],
             },
             {
@@ -144,7 +170,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
               "@type": "BreadcrumbList",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Tudástár", item: absoluteUrl("/tudastar") },
-                { "@type": "ListItem", position: 2, name: "A Világ Meditációs Enciklopédiája", item: absoluteUrl("/meditaciok") },
+                { "@type": "ListItem", position: 2, name: "A Meditációk Enciklopédiája", item: absoluteUrl("/meditaciok") },
                 { "@type": "ListItem", position: 3, name: t.label, item: absoluteUrl(`/meditaciok/hagyomanyok#${m.tradition}`) },
                 { "@type": "ListItem", position: 4, name: m.name, item: url },
               ],
@@ -163,7 +189,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
           <li aria-hidden>·</li>
           <li>
             <Link href="/meditaciok" className={linkClass}>
-              A Világ Meditációs Enciklopédiája
+              A Meditációk Enciklopédiája
             </Link>
           </li>
           <li aria-hidden>·</li>
@@ -293,7 +319,8 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
           {needsSeatingNote(m.practice.posture) && <SeatingNote />}
         </Section>
 
-        <Crosslinks from={`m:${m.slug}`} targets={["b", "t"]} />
+        <PracticeCta source="meditacio" />
+        <Crosslinks from={`m:${m.slug}`} targets={["a", "b", "t"]} />
         <FromTheBlog href={`/meditaciok/${m.slug}`} />
 
         {related.length > 0 && (
@@ -337,7 +364,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
           </Link>
         )}
       </nav>
-      <EncyclopediaFeedback collection={`A Világ Meditációs Enciklopédiája · ${m.name}`} />
+      <EncyclopediaFeedback collection={`A Meditációk Enciklopédiája · ${m.name}`} />
     </main>
   );
 }

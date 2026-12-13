@@ -15,6 +15,7 @@ export function SkoolCta({
   event = "skool-csatlakozas",
   fullWidth = false,
   ariaLabel,
+  stretched = false,
 }: {
   variant?: "primary" | "secondary";
   note?: boolean;
@@ -24,14 +25,16 @@ export function SkoolCta({
   fullWidth?: boolean;
   /** Képernyőolvasónak szóló, pontosabb felirat (például a tagsági szint nevével). */
   ariaLabel?: string;
+  /** Az egész (relatív pozíciójú) kártyát kattinthatóvá teszi. */
+  stretched?: boolean;
 }) {
   const j = joinHref();
   return (
     <div className={className}>
       <a
         href={j.href}
-        className={`${variant === "primary" ? buttonPrimary : buttonSecondary}${fullWidth ? " w-full" : ""}`}
-        data-umami-event={j.open ? event : "ertesites-keres"}
+        className={`${variant === "primary" ? buttonPrimary : buttonSecondary}${fullWidth ? " w-full" : ""}${stretched ? " after:absolute after:inset-0 after:rounded-lg" : ""}`}
+        data-track={j.open ? event : "ertesites-keres"}
         aria-label={j.open ? ariaLabel : undefined}
         {...(j.open ? { target: "_blank", rel: "noopener" } : {})}
       >
@@ -40,7 +43,7 @@ export function SkoolCta({
       {note && (
         <p className="mt-3 text-sm text-ink-soft">
           {j.open
-            ? "7 napig díjmentesen kipróbálhatod. Utána a tagság havonta megújul, és bármikor lemondható."
+            ? "A tagság havonta vagy évente megújul, és bármikor lemondható. Éves előfizetéssel 2 hónap ingyen jár."
             : `Az ${COMMUNITY.name} hamarosan nyílik a Skoolon. Írj nekem, és szólok, amint csatlakozhatsz.`}
         </p>
       )}

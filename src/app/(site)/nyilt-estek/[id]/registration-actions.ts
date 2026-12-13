@@ -7,6 +7,7 @@ import { OPEN_EVENING_HEADCOUNTS } from "@/lib/open-evening-form";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getStripe } from "@/lib/stripe";
 import { resolvedSiteUrl, SITE } from "@/lib/site";
+import { trainingPath } from "@/lib/training-path";
 
 export type OpenEveningState = { status: "idle" } | { status: "error"; message: string } | { status: "done"; message: string };
 
@@ -17,29 +18,38 @@ const schema = z
     firstName: z.string().trim().min(1).max(60),
     email: z.string().trim().toLowerCase().email(),
     phone: z.string().trim().max(30).regex(/^\+?[0-9 ()/-]{6,30}$/).optional(),
-    headcount: z.enum(OPEN_EVENING_HEADCOUNTS),
+    headcount: z.enum(OPEN_EVENING_HEADCOUNTS).default("1 fő"),
     companion: z.string().trim().max(120).optional(),
-    health: z.string().trim().min(2).max(1000),
+    healthStatus: z.enum(["nincs", "van"]),
+    health: z.string().trim().max(1000).optional(),
+    healthConsent: z.literal("on").optional(),
     privacy: z.literal("on"),
     terms: z.literal("on"),
   })
-  .refine((d) => d.headcount === "1 fő" || (d.companion ?? "").length >= 2, { path: ["companion"] });
+  .refine((d) => d.headcount === "1 fő" || (d.companion ?? "").length >= 2, { path: ["companion"] })
+  // „Nincs ilyen” választásnál a rögzített válasz „Nincs” (az admin felület és a levelek így változatlanok).
+  .refine((d) => d.healthStatus === "nincs" || (d.health ?? "").length >= 2, { path: ["health"] })
+  // A leírt egészségi állapot kezeléséhez külön, kifejezett hozzájárulás kell (GDPR 9. cikk (2) a)).
+  .refine((d) => d.healthStatus === "nincs" || d.healthConsent === "on", { path: ["healthConsent"] })
+  .transform((d) => ({ ...d, health: d.healthStatus === "nincs" ? "Nincs" : (d.health as string) }));
 
 const MESSAGES: Record<string, string> = {
   lastName: "Kérlek, add meg a vezetékneved.",
   firstName: "Kérlek, add meg a keresztneved.",
   email: "Kérlek, adj meg egy érvényes e-mail-címet.",
   phone: "Kérlek, adj meg egy érvényes telefonszámot, vagy hagyd üresen a mezőt.",
-  headcount: "Kérlek, válaszd ki, hány főre regisztrálsz.",
-  companion: "Ha 2 főre regisztrálsz, kérlek, add meg a kísérőd nevét.",
-  health: "Kérlek, válaszolj az egészségi állapotra vonatkozó kérdésre (ha nincs mit jelezned, írd be: Nincs).",
-  privacy: "Kérlek, fogadd el az adatkezelési tájékoztatót, és járulj hozzá az egészségi adatod kezeléséhez.",
+  headcount: "Kérlek, válaszd ki, hány főre jelentkezel.",
+  companion: "Ha 2 főre jelentkezel, kérlek, add meg a kísérőd nevét.",
+  healthStatus: "Kérlek, válaszolj az egészségi állapotra vonatkozó kérdésre.",
+  health: "Kérlek, írd le röviden, mit fontos tudnom az egészségi állapotodról.",
+  healthConsent: "Kérlek, járulj hozzá, hogy az egészségi állapotodra vonatkozó válaszodat kezeljem, különben nem tudom biztonságosan vezetni a gyakorlást.",
+  privacy: "Kérlek, jelöld be, hogy elolvastad az adatkezelési tájékoztatót.",
   terms: "Kérlek, fogadd el az ÁSZF-et és a részvételi feltételeket.",
 };
 
 const HINTS: Record<string, string> = {
   EVENT_FULL: "Erre az alkalomra minden hely betelt.",
-  ONE_SEAT_LEFT: "Erre az alkalomra már csak egy hely maradt. Ha egyedül jönnél, válaszd az 1 főt.",
+  ONE_SEAT_LEFT: "Erre az alkalomra két hely már nem foglalható. Ha egyedül jönnél, válaszd az 1 főt.",
   ALREADY_REGISTERED: "Ezzel az e-mail-címmel már van fizetett jelentkezés erre az alkalomra.",
   REGISTRATION_NOT_OPEN: "A jelentkezés még nem nyílt meg.",
   REGISTRATION_CLOSED: "A jelentkezés erre az alkalomra lezárult.",
@@ -49,12 +59,13 @@ const HINTS: Record<string, string> = {
   INVALID_PHONE: MESSAGES.phone,
   COMPANION_REQUIRED: MESSAGES.companion,
   NOTE_REQUIRED: MESSAGES.health,
-  CONSENT_REQUIRED: MESSAGES.privacy,
+  INVALID_SEATS: "A tréningre jelentkezésenként egy helyet foglalhatsz. Ha valakivel együtt jönnél, ő is töltse ki az űrlapot.",
+  CONSENT_REQUIRED: MESSAGES.healthConsent,
 };
 
 /**
- * Nyílt Est jelentkezés (2026. januártól fizetős): hely tartása az adatbázisban
- * (reserve_open_evening, 1 vagy 2 hely) → a feltételek elfogadásának rögzítése → Stripe Checkout.
+ * Meditációs Est és egynapos tréning jelentkezése (fizetős): hely tartása az adatbázisban
+ * (reserve_open_evening; Meditációs Estre 1 vagy 2 hely, tréningre 1) → a feltételek elfogadásának rögzítése → Stripe Checkout.
  * A sikeres fizetést a Stripe webhook véglegesíti (visszaigazoló levél); a jelentkezők az admin felületen látszanak.
  */
 export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): Promise<OpenEveningState> {
@@ -73,7 +84,9 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
     phone: str("phone"),
     headcount: str("headcount"),
     companion: str("companion"),
+    healthStatus: str("healthStatus"),
     health: str("health"),
+    healthConsent: str("healthConsent"),
     privacy: str("privacy"),
     terms: str("terms"),
   });
@@ -104,14 +117,33 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
   // A keresztnév a visszaigazoló levél megszólításához („Szia Anna!”).
   await admin.from("event_registrations").update({ guest_first_name: d.firstName }).eq("id", reg.id);
 
-  const { data: ev } = await admin.from("events").select("title, price_external_huf").eq("id", d.eventId).single();
+  const { data: ev } = await admin.from("events").select("title, kind, price_external_huf").eq("id", d.eventId).single();
   const unit = ev?.price_external_huf ?? 0;
+  // A tréning külön terméken, külön útvonalon és külön webhook-ágon fut (számlatétel: kepzes).
+  const training = ev?.kind === "kepzes";
+  const productCode = training ? "kepzes" : "nyilt_est_kulsos";
+  const metaKind = training ? "training_guest" : "open_evening_guest";
+  const pagePath = training ? trainingPath(d.eventId) : `/nyilt-estek/${d.eventId}`;
 
   let url: string | null = null;
   try {
     const h = await headers();
     const { data: settings } = await admin.from("app_settings").select("terms_version").single();
-    const { data: product } = await admin.from("price_catalog").select("stripe_product_id").eq("code", "nyilt_est_kulsos").maybeSingle();
+    const { data: product } = await admin.from("price_catalog").select("stripe_product_id, label").eq("code", productCode).maybeSingle();
+    // Ha a terméknek még nincs Stripe-megfelelője (a tréningnél az első fizetéskor), létrehozzuk és elmentjük.
+    // Az idempotenciakulcs miatt párhuzamos jelentkezésekből sem lesz két termék.
+    if (product && !product.stripe_product_id) {
+      try {
+        const created = await getStripe().products.create(
+          { name: training ? "Egynapos tréning" : product.label, metadata: { code: productCode } },
+          { idempotencyKey: `price-catalog-product-${productCode}` },
+        );
+        await admin.from("price_catalog").update({ stripe_product_id: created.id, updated_at: new Date().toISOString() }).eq("code", productCode);
+        product.stripe_product_id = created.id;
+      } catch (e) {
+        console.error("A Stripe-termék létrehozása nem sikerült, termék nélkül folytatom", e);
+      }
+    }
     const base = resolvedSiteUrl().replace(/\/$/, "");
     const session = await getStripe().checkout.sessions.create({
       mode: "payment",
@@ -124,7 +156,7 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
             unit_amount: unit * 100,
             ...(product?.stripe_product_id
               ? { product: product.stripe_product_id }
-              : { product_data: { name: `Nyílt Meditációs Est: ${ev?.title ?? ""}` } }),
+              : { product_data: { name: training ? `${ev?.title ?? "Egynapos tréning"} (egynapos tréning)` : `Meditációs Est: ${ev?.title ?? ""}` } }),
           },
         },
       ],
@@ -133,15 +165,15 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
       tax_id_collection: { enabled: false },
       // A Stripe minimum 30 perc; a helyet az adatbázis ennél tovább tartja (payment_hold_minutes).
       expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
-      metadata: { kind: "open_evening_guest", registration_id: reg.id, event_id: d.eventId, seats: String(seats) },
-      payment_intent_data: { metadata: { kind: "open_evening_guest", registration_id: reg.id } },
-      success_url: `${base}/nyilt-estek/${d.eventId}?fizetes=sikeres`,
-      cancel_url: `${base}/nyilt-estek/${d.eventId}?fizetes=megszakitva`,
+      metadata: { kind: metaKind, registration_id: reg.id, event_id: d.eventId, seats: String(seats) },
+      payment_intent_data: { metadata: { kind: metaKind, registration_id: reg.id } },
+      success_url: `${base}${pagePath}?fizetes=sikeres`,
+      cancel_url: `${base}${pagePath}?fizetes=megszakitva`,
     });
     await admin.from("purchase_consents").insert({
       email: d.email,
       consent_kind: "date_bound_event_no_withdrawal",
-      product_code: "nyilt_est_kulsos",
+      product_code: productCode,
       terms_version: settings?.terms_version ?? "ismeretlen",
       stripe_checkout_session_id: session.id,
       ip_address: h.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
@@ -149,7 +181,7 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
     });
     url = session.url;
   } catch (e) {
-    console.error("Nyílt Est fizetés indítása nem sikerült", e);
+    console.error("A jelentkezés fizetésének indítása nem sikerült", e);
   }
   if (!url) {
     // A tartott hely felszabadítása, hogy ne foglalja feleslegesen a létszámot.

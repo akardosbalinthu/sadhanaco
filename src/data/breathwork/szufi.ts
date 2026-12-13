@@ -26,6 +26,7 @@ export const szufi: Breathwork[] = [
       rate: "kb. 7-8/perc, elemenként 5 légzés",
       pattern: "Négy sorozat, mindegyik öt nyugodt, teljes légzésből: a föld, a víz, a tűz és a levegő légzése, amelyek a be- és kilégzés útjában (orr vagy száj) különböznek, és mindegyikhez egy kép (az elem áramlásának iránya) tartozik.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 3], default: 3 },
     },
     summary:
       "Négy rövid, egyenként öt légzésből álló sorozat, amelyekben a légzés útja (orron vagy szájon át) és a hozzá kapcsolt kép a föld, a víz, a tűz és a levegő elemét idézi. Hazrat Inájat Khán indiai zenész és szúfi tanító a nyugati tanítványainak adta át a 20. század elején; az inájati szúfi közösségek napi reggeli gyakorlata.",

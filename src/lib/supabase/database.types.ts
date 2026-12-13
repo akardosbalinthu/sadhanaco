@@ -79,6 +79,62 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"email_log": {
+                  Row: {
+                    "id": number,"resend_id": string | null,"category": string,"to_email": string,"subject": string,"sent_at": string,"failed": boolean,"error": string | null,"delivered_at": string | null,"delayed_at": string | null,"opened_at": string | null,"open_count": number,"clicked_at": string | null,"click_count": number,"bounced_at": string | null,"complained_at": string | null,"suppressed_at": string | null,"last_event_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: number,"resend_id"?: string | null,"category"?: string,"to_email": string,"subject"?: string,"sent_at"?: string,"failed"?: boolean,"error"?: string | null,"delivered_at"?: string | null,"delayed_at"?: string | null,"opened_at"?: string | null,"open_count"?: number,"clicked_at"?: string | null,"click_count"?: number,"bounced_at"?: string | null,"complained_at"?: string | null,"suppressed_at"?: string | null,"last_event_at"?: string | null
+                  }
+                  Update: {
+                    "id"?: number,"resend_id"?: string | null,"category"?: string,"to_email"?: string,"subject"?: string,"sent_at"?: string,"failed"?: boolean,"error"?: string | null,"delivered_at"?: string | null,"delayed_at"?: string | null,"opened_at"?: string | null,"open_count"?: number,"clicked_at"?: string | null,"click_count"?: number,"bounced_at"?: string | null,"complained_at"?: string | null,"suppressed_at"?: string | null,"last_event_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"email_log_events": {
+                  Row: {
+                    "id": number,"log_id": number,"type": string,"at": string,"link": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: number,"log_id": number,"type": string,"at": string,"link"?: string | null
+                  }
+                  Update: {
+                    "id"?: number,"log_id"?: number,"type"?: string,"at"?: string,"link"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"site_views": {
+                  Row: {
+                    "id": string,"at": string,"visitor": string,"session": string,"is_entry": boolean,"path": string,"title": string | null,"ref_host": string | null,"ref_path": string | null,"utm_source": string | null,"utm_medium": string | null,"utm_campaign": string | null,"country": string | null,"device": string | null,"browser": string | null,"os": string | null,"duration_ms": number,"scroll_pct": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id": string,"at"?: string,"visitor": string,"session": string,"is_entry"?: boolean,"path": string,"title"?: string | null,"ref_host"?: string | null,"ref_path"?: string | null,"utm_source"?: string | null,"utm_medium"?: string | null,"utm_campaign"?: string | null,"country"?: string | null,"device"?: string | null,"browser"?: string | null,"os"?: string | null,"duration_ms"?: number,"scroll_pct"?: number
+                  }
+                  Update: {
+                    "id"?: string,"at"?: string,"visitor"?: string,"session"?: string,"is_entry"?: boolean,"path"?: string,"title"?: string | null,"ref_host"?: string | null,"ref_path"?: string | null,"utm_source"?: string | null,"utm_medium"?: string | null,"utm_campaign"?: string | null,"country"?: string | null,"device"?: string | null,"browser"?: string | null,"os"?: string | null,"duration_ms"?: number,"scroll_pct"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"site_events": {
+                  Row: {
+                    "id": number,"at": string,"visitor": string,"session": string | null,"path": string,"name": string,"label": string | null,"value": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: number,"at"?: string,"visitor": string,"session"?: string | null,"path": string,"name": string,"label"?: string | null,"value"?: number | null
+                  }
+                  Update: {
+                    "id"?: number,"at"?: string,"visitor"?: string,"session"?: string | null,"path"?: string,"name"?: string,"label"?: string | null,"value"?: number | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"intro_sends": {
                   Row: {
                     "bounced_at": string | null,"click_count": number,"clicked_at": string | null,"complained_at": string | null,"delivered_at": string | null,"id": number,"open_count": number,"opened_at": string | null,"resend_id": string | null,"sent_at": string,"skool_clicked_at": string | null,"step": number,"subscriber_id": string | null
@@ -95,14 +151,70 @@ export type Database = {
                   ]
                 },"intro_subscribers": {
                   Row: {
-                    "confirm_sent_at": string | null,"confirm_token": string,"confirmed_at": string | null,"created_at": string,"email": string,"first_name": string,"id": string,"last_sent_at": string | null,"next_send_at": string | null,"next_step": number | null,"privacy_consent_at": string,"source": string | null,"unsubscribe_token": string,"unsubscribed_at": string | null
+                    "confirm_reminders": number,"last_reminder_at": string | null,"confirm_sent_at": string | null,"confirm_token": string,"confirmed_at": string | null,"created_at": string,"email": string,"first_name": string,"id": string,"last_sent_at": string | null,"marketing_consent_at": string | null,"marketing_consent_source": string | null,"legacy_followup_at": string | null,"next_send_at": string | null,"next_step": number | null,"privacy_consent_at": string,"source": string | null,"time_zone": string | null,"unsubscribe_token": string,"unsubscribed_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"marketing_consent_at"?: string | null,"marketing_consent_source"?: string | null,"legacy_followup_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
                   }
                   Update: {
-                    "confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"marketing_consent_at"?: string | null,"marketing_consent_source"?: string | null,"legacy_followup_at"?: string | null,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"followup_letters": {
+                  Row: {
+                    "id": string,"subject": string,"body": string,"button_label": string | null,"button_href": string | null,"only_finished": boolean,"created_by": string | null,"created_at": string,"updated_at": string,"sending_at": string | null,"sent_at": string | null,"recipients": number,"sent_count": number,"failed_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"subject": string,"body": string,"button_label"?: string | null,"button_href"?: string | null,"only_finished"?: boolean,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string,"sending_at"?: string | null,"sent_at"?: string | null,"recipients"?: number,"sent_count"?: number,"failed_count"?: number
+                  }
+                  Update: {
+                    "id"?: string,"subject"?: string,"body"?: string,"button_label"?: string | null,"button_href"?: string | null,"only_finished"?: boolean,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string,"sending_at"?: string | null,"sent_at"?: string | null,"recipients"?: number,"sent_count"?: number,"failed_count"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"followup_sends": {
+                  Row: {
+                    "letter_id": string,"subscriber_id": string,"claimed_at": string,"sent_at": string | null,"resend_id": string | null,"failed": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "letter_id": string,"subscriber_id": string,"claimed_at"?: string,"sent_at"?: string | null,"resend_id"?: string | null,"failed"?: boolean
+                  }
+                  Update: {
+                    "letter_id"?: string,"subscriber_id"?: string,"claimed_at"?: string,"sent_at"?: string | null,"resend_id"?: string | null,"failed"?: boolean
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"asana_plan_requests": {
+                  Row: {
+                    "created_at": string,"email": string,"first_name": string,"id": string,"intro_requested": boolean,"last_requested_at": string,"plan_code": string,"privacy_consent_at": string,"request_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"email": string,"first_name": string,"id"?: string,"intro_requested"?: boolean,"last_requested_at"?: string,"plan_code": string,"privacy_consent_at": string,"request_count"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"intro_requested"?: boolean,"last_requested_at"?: string,"plan_code"?: string,"privacy_consent_at"?: string,"request_count"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"compass_requests": {
+                  Row: {
+                    "created_at": string,"email": string,"first_name": string,"id": string,"intro_requested": boolean,"last_requested_at": string,"privacy_consent_at": string,"remind_at": string | null,"remind_code": string | null,"reminder_sent_at": string | null,"request_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"email": string,"first_name": string,"id"?: string,"intro_requested"?: boolean,"last_requested_at"?: string,"privacy_consent_at": string,"remind_at"?: string | null,"remind_code"?: string | null,"reminder_sent_at"?: string | null,"request_count"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"intro_requested"?: boolean,"last_requested_at"?: string,"privacy_consent_at"?: string,"remind_at"?: string | null,"remind_code"?: string | null,"reminder_sent_at"?: string | null,"request_count"?: number
                   }
                   Relationships: [
                     
@@ -1594,6 +1706,11 @@ isOneToOne: false
               "description": string,"donation_based": boolean,"ends_at": string,"id": string,"is_online": boolean,"location": string,"price_external_huf": number,"registration_open": boolean,"seats_left": number,"starts_at": string,"title": string
             }[]
                            },
+"public_trainings":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "description": string,"donation_based": boolean,"ends_at": string,"id": string,"is_online": boolean,"location": string,"price_external_huf": number,"registration_open": boolean,"seats_left": number,"starts_at": string,"title": string
+            }[]
+                           },
 "purge_kind_message_phones":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
@@ -1980,14 +2097,62 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"record_asana_plan_request":
+{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_intro": boolean,"p_plan_code": string }; Returns: undefined
+                           },
+"record_compass_request":
+{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_intro": boolean,"p_remind_code"?: string | null }; Returns: undefined
+                           },
+"followup_recipient_count":
+{ Args: { "p_only_finished": boolean }; Returns: number
+                           },
+"claim_followup_recipients":
+{ Args: { "p_letter": string,"p_limit": number }; Returns: { "subscriber_id": string,"email": string,"first_name": string,"unsubscribe_token": string }[]
+                           },
+"claim_intro_confirm_reminders":
+{ Args: { "p_limit": number }; Returns: { "id": string,"email": string,"first_name": string,"confirm_token": string,"unsubscribe_token": string,"reminder": number }[]
+                           },
+"unclaim_intro_confirm_reminder":
+{ Args: { "p_id": string,"p_reminder": number }; Returns: undefined
+                           },
+"intro_cron_token_ok":
+{ Args: { "p_token": string }; Returns: boolean
+                           },
+"claim_compass_reminders":
+{ Args: { "p_limit": number }; Returns: { "code": string,"email": string,"first_name": string }[]
+                           },
 "subscribe_intro":
-{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_source": string }; Returns: Json
+{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_marketing"?: boolean,"p_source": string }; Returns: Json
                            },
 "confirm_intro":
-{ Args: { "p_token": string }; Returns: Json
+{ Args: { "p_time_zone"?: string; "p_token": string }; Returns: Json
                            },
 "claim_intro_due":
 { Args: { "p_horizon": string,"p_limit": number }; Returns: { "email": string,"first_name": string,"id": string,"step": number,"unsubscribe_token": string }[]
+                           },
+"log_emails":
+{ Args: { "p_rows": Json }; Returns: undefined
+                           },
+"record_email_event":
+{ Args: { "p_at": string,"p_link": string,"p_resend_id": string,"p_type": string,"p_to": string,"p_subject": string,"p_category": string }; Returns: undefined
+                           },
+"record_page_view":
+{ Args: { "p_id": string,"p_visitor": string,"p_path": string,"p_title": string | null,"p_ref_host": string | null,"p_ref_path": string | null,"p_utm_source": string | null,"p_utm_medium": string | null,"p_utm_campaign": string | null,"p_country": string | null,"p_device": string | null,"p_browser": string | null,"p_os": string | null }; Returns: undefined
+                           },
+"record_page_engagement":
+{ Args: { "p_id": string,"p_visitor": string,"p_duration_ms": number,"p_scroll": number }; Returns: undefined
+                           },
+"record_site_event":
+{ Args: { "p_visitor": string,"p_path": string,"p_name": string,"p_label": string | null,"p_value": number | null }; Returns: undefined
+                           },
+"admin_site_stats":
+{ Args: { "p_from": string,"p_to": string,"p_path"?: string | null,"p_prefix"?: string | null }; Returns: Json
+                           },
+"admin_site_live":
+{ Args: never; Returns: Json
+                           },
+"purge_site_stats":
+{ Args: never; Returns: undefined
                            },
 "record_intro_email_event":
 { Args: { "p_at": string,"p_link": string,"p_resend_id": string,"p_type": string }; Returns: undefined
@@ -2002,7 +2167,7 @@ isOneToOne: false
 { Args: { "p_token": string }; Returns: boolean
                            },
 "subscribe_open_evening_waitlist":
-{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_source": string }; Returns: Json
+{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_marketing"?: boolean,"p_source": string }; Returns: Json
                            },
 "unsubscribe_open_evening_waitlist":
 { Args: { "p_token": string }; Returns: boolean
@@ -2012,7 +2177,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "application_start": "azonnal"|"egy_heten_belul"|"egy_honapon_belul"|"kesobb"|"nem_tudom","application_status": "uj"|"foglalt"|"konzultalt"|"resztvevo"|"nem_lett"|"archiv","billing_interval": "month"|"year","business_inquiry_status": "uj"|"folyamatban"|"ajanlat_kiment"|"megnyert"|"nem_lett","consultation_status": "requested"|"scheduled"|"done"|"cancelled"|"pending_payment","enrollment_status": "aktiv"|"lezart","event_kind": "nyilt_est"|"gyakorlonap"|"elvonulas"|"online_meditacio"|"qa_elo"|"tura","kind_message_kind": "standard"|"priority","kind_message_status": "queued"|"scheduled"|"delivered"|"rejected"|"pending_confirmation"|"followup"|"failed"|"pending_payment","lesson_kind": "video"|"audio"|"text","membership_tier": "none"|"tarsasagi"|"belso_kor","order_key": "tundek"|"kertorzok"|"torpok"|"vandorok"|"magusok","payment_offer_status": "kikuldve"|"fizetve"|"visszavonva","post_kind": "normal"|"penteki_kor","program_session_status": "tervezett"|"megtartott"|"elmaradt","progression_status": "requested"|"scheduled"|"approved"|"declined"|"cancelled","reaction_kind": "koszonom"|"hasonlot","registration_status": "pending_payment"|"confirmed"|"cancelled","revenue_region": "HU"|"EU"|"NON_EU","subscription_status": "none"|"trialing"|"active"|"past_due"|"canceled"|"unpaid"|"incomplete"|"incomplete_expired"|"paused","user_role": "member"|"admin"|"superadmin","xp_source": "lesson"|"ritual"|"knowledge"|"journal"|"kozlony"|"post"|"answer"|"helpful_received"|"friday_circle"|"online_meditation"|"event_attendance"|"hike"|"kind_message"|"stage"
+            "application_start": "azonnal"|"egy_heten_belul"|"egy_honapon_belul"|"kesobb"|"nem_tudom","application_status": "uj"|"foglalt"|"konzultalt"|"resztvevo"|"nem_lett"|"archiv","billing_interval": "month"|"year","business_inquiry_status": "uj"|"folyamatban"|"ajanlat_kiment"|"megnyert"|"nem_lett","consultation_status": "requested"|"scheduled"|"done"|"cancelled"|"pending_payment","enrollment_status": "aktiv"|"lezart","event_kind": "nyilt_est"|"gyakorlonap"|"elvonulas"|"online_meditacio"|"qa_elo"|"tura"|"kepzes","kind_message_kind": "standard"|"priority","kind_message_status": "queued"|"scheduled"|"delivered"|"rejected"|"pending_confirmation"|"followup"|"failed"|"pending_payment","lesson_kind": "video"|"audio"|"text","membership_tier": "none"|"tarsasagi"|"belso_kor","order_key": "tundek"|"kertorzok"|"torpok"|"vandorok"|"magusok","payment_offer_status": "kikuldve"|"fizetve"|"visszavonva","post_kind": "normal"|"penteki_kor","program_session_status": "tervezett"|"megtartott"|"elmaradt","progression_status": "requested"|"scheduled"|"approved"|"declined"|"cancelled","reaction_kind": "koszonom"|"hasonlot","registration_status": "pending_payment"|"confirmed"|"cancelled","revenue_region": "HU"|"EU"|"NON_EU","subscription_status": "none"|"trialing"|"active"|"past_due"|"canceled"|"unpaid"|"incomplete"|"incomplete_expired"|"paused","user_role": "member"|"admin"|"superadmin","xp_source": "lesson"|"ritual"|"knowledge"|"journal"|"kozlony"|"post"|"answer"|"helpful_received"|"friday_circle"|"online_meditation"|"event_attendance"|"hike"|"kind_message"|"stage"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -2132,7 +2297,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "application_start": ["azonnal", "egy_heten_belul", "egy_honapon_belul", "kesobb", "nem_tudom"],"application_status": ["uj", "foglalt", "konzultalt", "resztvevo", "nem_lett", "archiv"],"billing_interval": ["month", "year"],"business_inquiry_status": ["uj", "folyamatban", "ajanlat_kiment", "megnyert", "nem_lett"],"consultation_status": ["requested", "scheduled", "done", "cancelled", "pending_payment"],"enrollment_status": ["aktiv", "lezart"],"event_kind": ["nyilt_est", "gyakorlonap", "elvonulas", "online_meditacio", "qa_elo", "tura"],"kind_message_kind": ["standard", "priority"],"kind_message_status": ["queued", "scheduled", "delivered", "rejected", "pending_confirmation", "followup", "failed", "pending_payment"],"lesson_kind": ["video", "audio", "text"],"membership_tier": ["none", "tarsasagi", "belso_kor"],"order_key": ["tundek", "kertorzok", "torpok", "vandorok", "magusok"],"payment_offer_status": ["kikuldve", "fizetve", "visszavonva"],"post_kind": ["normal", "penteki_kor"],"program_session_status": ["tervezett", "megtartott", "elmaradt"],"progression_status": ["requested", "scheduled", "approved", "declined", "cancelled"],"reaction_kind": ["koszonom", "hasonlot"],"registration_status": ["pending_payment", "confirmed", "cancelled"],"revenue_region": ["HU", "EU", "NON_EU"],"subscription_status": ["none", "trialing", "active", "past_due", "canceled", "unpaid", "incomplete", "incomplete_expired", "paused"],"user_role": ["member", "admin", "superadmin"],"xp_source": ["lesson", "ritual", "knowledge", "journal", "kozlony", "post", "answer", "helpful_received", "friday_circle", "online_meditation", "event_attendance", "hike", "kind_message", "stage"]
+            "application_start": ["azonnal", "egy_heten_belul", "egy_honapon_belul", "kesobb", "nem_tudom"],"application_status": ["uj", "foglalt", "konzultalt", "resztvevo", "nem_lett", "archiv"],"billing_interval": ["month", "year"],"business_inquiry_status": ["uj", "folyamatban", "ajanlat_kiment", "megnyert", "nem_lett"],"consultation_status": ["requested", "scheduled", "done", "cancelled", "pending_payment"],"enrollment_status": ["aktiv", "lezart"],"event_kind": ["nyilt_est", "gyakorlonap", "elvonulas", "online_meditacio", "qa_elo", "tura", "kepzes"],"kind_message_kind": ["standard", "priority"],"kind_message_status": ["queued", "scheduled", "delivered", "rejected", "pending_confirmation", "followup", "failed", "pending_payment"],"lesson_kind": ["video", "audio", "text"],"membership_tier": ["none", "tarsasagi", "belso_kor"],"order_key": ["tundek", "kertorzok", "torpok", "vandorok", "magusok"],"payment_offer_status": ["kikuldve", "fizetve", "visszavonva"],"post_kind": ["normal", "penteki_kor"],"program_session_status": ["tervezett", "megtartott", "elmaradt"],"progression_status": ["requested", "scheduled", "approved", "declined", "cancelled"],"reaction_kind": ["koszonom", "hasonlot"],"registration_status": ["pending_payment", "confirmed", "cancelled"],"revenue_region": ["HU", "EU", "NON_EU"],"subscription_status": ["none", "trialing", "active", "past_due", "canceled", "unpaid", "incomplete", "incomplete_expired", "paused"],"user_role": ["member", "admin", "superadmin"],"xp_source": ["lesson", "ritual", "knowledge", "journal", "kozlony", "post", "answer", "helpful_received", "friday_circle", "online_meditation", "event_attendance", "hike", "kind_message", "stage"]
           }
         }
 } as const

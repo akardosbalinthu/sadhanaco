@@ -27,7 +27,7 @@ export const tibeti: Meditation[] = [
       anchor: "Támaszték: kis kavics, virág, Buddha-kép, a légzés vagy egy hang; később támaszték nélkül maga a tudat.",
       body: "A gyakorló kiválaszt egy egyszerű támasztékot, és figyelmét lazán, de folyamatosan rajta tartja. Két mentális képesség dolgozik: a tudatosság (dran pa), amely a tárgyon tartja a figyelmet, és az éberség (shes bzhin), amely észreveszi, ha a figyelem elcsúszik.\n\nA kilenc fokozat a figyelem elhelyezésétől a folyamatos és ismételt elhelyezésen, a megszelídítésen és lecsendesítésen át az erőfeszítés nélküli, egyensúlyban lévő összeszedettségig halad. A tibeti tanítás szerint a túl feszes figyelem nyugtalanságot, a túl laza tompaságot okoz, ezért a kulcs az egyensúly, a hasonlat szerint mint egy lant húrja.",
       handling:
-        "A két fő akadály az izgatottság (rgod pa) és a tompaság (bying ba). Izgatottság esetén a gyakorló lazít, és a figyelmet lejjebb, a testbe viszi; tompaság esetén élénkebb tartást, nyitottabb szemet és tisztább fókuszt választ. A gondolatokat „tárgyként” is használhatja: puszta megfigyelésük maga a szamatha.",
+        "A két fő akadály az izgatottság (rgod pa) és a tompaság (bying ba). Izgatottság esetén a gyakorló lazít, és a figyelmet lejjebb, a testbe viszi; tompaság esetén élénkebb tartást, nyitottabb szemet és élesebb figyelmet választ. A gondolatokat „tárgyként” is használhatja: puszta megfigyelésük maga a szamatha.",
     },
     science: {
       body: "A Shamatha Projektben a három hónapos intenzív elvonuláson részt vevők vizuális megkülönböztető képessége és figyelmi stabilitása javult (MacLean és mtsai, 2010, Psychological Science), a hatások hét évvel később is részben megmaradtak. Ugyanebben a vizsgálatban a telomeráz-aktivitás növekedését írták le (Jacobs és mtsai, 2011, Psychoneuroendocrinology), ami a stresszel összefüggő sejtöregedés mérséklésére utalhat.\n\nA fókuszált figyelmi gyakorlás a figyelmi hálózatokat edzi, tapasztalt gyakorlóknál kevesebb erőfeszítéssel jár (Brefczynski-Lewis és mtsai, 2007, PNAS).",
@@ -699,7 +699,7 @@ export const tibeti: Meditation[] = [
         "Pszichotikus előzmények, disszociatív zavar esetén nem ajánlott.",
         "A „semmit sem kell tenni” tanítás félreértése spirituális elkerüléshez vezethet (a pszichés problémák spirituális fogalmakkal való elkerülése).",
       ],
-      safety: "Csak hiteles tanító bevezetése után, a hagyományos előgyakorlatokkal és etikai alapokkal. Nehéz élményeknél földelő gyakorlatok és tanári beszélgetés.",
+      safety: "Csak hiteles tanító bevezetése után, a hagyományos előgyakorlatokkal és etikai alapokkal. Nehéz élményeknél a testérzethez visszavezető gyakorlatok és tanári beszélgetés.",
     },
     practice: {
       posture: "Ülés, nyitott szemmel; később minden tevékenységben.",
@@ -813,7 +813,7 @@ export const tibeti: Meditation[] = [
     contraindications: {
       level: "alap",
       items: [
-        "Kényszerbetegségben (különösen erkölcsi, „szkrupulózus” kényszerek esetén) a tisztítás és a mantraszámolás kényszeres rituálévá válhat.",
+        "Kényszerbetegségben (különösen erkölcsi, „skrupulózus” kényszerek esetén) a tisztítás és a mantraszámolás kényszeres rituálévá válhat.",
         "Súlyos depresszióban a negatív tettekre való fókusz erősítheti az önvádat.",
         "A százezres ismétlésszám megterhelő lehet; a tanár egyénre szabhatja.",
       ],

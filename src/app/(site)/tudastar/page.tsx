@@ -1,14 +1,18 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Music2, TriangleAlert, Waves } from "lucide-react";
-import { MEDITATIONS, normalizeSearch } from "@/data/meditations";
+import { ArrowRight, BookOpen, Music2, PersonStanding, TriangleAlert, Waves } from "lucide-react";
+import { MEDITATIONS } from "@/data/meditations";
 import { STATES as MED_STATES, TRADITION_ORDER, TRADITIONS } from "@/data/meditations/taxonomy";
 import { BREATHWORKS } from "@/data/breathwork";
 import { SCHOOL_ORDER, SCHOOLS, STATES as BREATH_STATES } from "@/data/breathwork/taxonomy";
 import { MANTRAS } from "@/data/mantras";
+import { ASANAS } from "@/data/asanas";
+import { ASANA_COLLECTION, CATEGORIES as ASANA_CATEGORIES, CATEGORY_ORDER as ASANA_CATEGORY_ORDER } from "@/data/asanas/taxonomy";
 import { TRADITION_ORDER as MANTRA_TRADITION_ORDER, TRADITIONS as MANTRA_TRADITIONS } from "@/data/mantras/taxonomy";
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
-import { KnowledgeSearch, type KnowledgeItem } from "./search";
+import { KnowledgeSearch } from "./search";
+import { knowledgeItems } from "@/lib/knowledge-index";
+import { StartGuide } from "@/components/start-guide";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { blogIndex } from "@/lib/blog-index";
 import { shortSummary } from "@/lib/blog-links";
@@ -18,8 +22,8 @@ import { formatPostDate } from "@/lib/blog";
 export const revalidate = 3600;
 
 export const metadata = pageMeta({
-  title: "Tudástár: légzéstechnikai, meditációs és mantraenciklopédia · Kardos Bálint",
-  description: `${BREATHWORKS.length} légzéstechnika, ${MEDITATIONS.length} meditációs technika és ${MANTRAS.length} nyílt mantra egy helyen: eredet, módszer, élettani hatások, ellenjavallatok, közös keresővel.`,
+  title: "Tudástár: ászanák, légzéstechnikák, meditációk, mantrák",
+  description: `${ASANAS.length} jógapóz rajzzal, ${BREATHWORKS.length} légzéstechnika, ${MEDITATIONS.length} meditációs technika és ${MANTRAS.length} nyílt mantra egy helyen: eredet, módszer, hatások, ellenjavallatok, közös keresővel.`,
   path: "/tudastar",
   shareTitle: "Tudástár · Kardos Bálint",
 });
@@ -33,41 +37,29 @@ const NEEDS = [
 
 export default async function KnowledgePage() {
   const posts = (await blogIndex()).slice(0, 3);
-  const items: KnowledgeItem[] = [
-    ...BREATHWORKS.map((b) => ({
-      kind: "b" as const,
-      slug: b.slug,
-      name: b.name,
-      international: b.international,
-      group: SCHOOLS[b.school].short,
-      search: normalizeSearch([b.name, b.original.text, b.international, ...b.synonyms, b.lineage, SCHOOLS[b.school].label].join(" ")),
-    })),
-    ...MEDITATIONS.map((m) => ({
-      kind: "m" as const,
-      slug: m.slug,
-      name: m.name,
-      international: m.international,
-      group: TRADITIONS[m.tradition].short,
-      search: normalizeSearch([m.name, m.original.text, m.international, m.lineage, TRADITIONS[m.tradition].label].join(" ")),
-    })),
-    ...MANTRAS.map((m) => ({
-      kind: "t" as const,
-      slug: m.slug,
-      name: m.name,
-      international: m.international,
-      group: MANTRA_TRADITIONS[m.tradition].short,
-      search: normalizeSearch([m.name, m.original.text, m.international, ...m.synonyms, m.lineage, MANTRA_TRADITIONS[m.tradition].label].join(" ")),
-    })),
-  ];
+  const items = knowledgeItems();
 
   const collections = [
+    {
+      id: "asanak",
+      href: "/asanak",
+      map: "/asanak/csoportok",
+      mapLabel: "A csoportok térképe",
+      icon: PersonStanding,
+      title: ASANA_COLLECTION,
+      count: ASANAS.length,
+      unit: "ászana",
+      groups: ASANA_CATEGORY_ORDER.map((c) => ({ id: c, label: ASANA_CATEGORIES[c].short, href: `/asanak?csoport=${c}` })),
+      groupLabel: "csoport",
+      text: "A klasszikus meditációs ülésektől a modern állóhelyzeteken, hátrahajlásokon és fordított helyzeteken át a pihenő helyzetekig. Minden testhelyzet vonalas rajzzal, anatómiával, kutatási háttérrel és ellenjavallatokkal.",
+    },
     {
       id: "legzestechnikak",
       href: "/legzestechnikak",
       map: "/legzestechnikak/iranyzatok",
       mapLabel: "Az irányzatok térképe",
       icon: Waves,
-      title: "A Világ Légzéstechnikai Enciklopédiája",
+      title: "A Légzéstechnikák Enciklopédiája",
       count: BREATHWORKS.length,
       unit: "légzéstechnika",
       groups: SCHOOL_ORDER.map((s) => ({ id: s, label: SCHOOLS[s].short, href: `/legzestechnikak?iranyzat=${s}` })),
@@ -80,7 +72,7 @@ export default async function KnowledgePage() {
       map: "/meditaciok/hagyomanyok",
       mapLabel: "A hagyományok térképe",
       icon: BookOpen,
-      title: "A Világ Meditációs Enciklopédiája",
+      title: "A Meditációk Enciklopédiája",
       count: MEDITATIONS.length,
       unit: "meditációs technika",
       groups: TRADITION_ORDER.map((t) => ({ id: t, label: TRADITIONS[t].short, href: `/meditaciok?hagyomany=${t}` })),
@@ -93,7 +85,7 @@ export default async function KnowledgePage() {
       map: "/mantrak/hagyomanyok",
       mapLabel: "A hagyományok térképe",
       icon: Music2,
-      title: "A Világ Mantraenciklopédiája",
+      title: "A Mantrák Enciklopédiája",
       count: MANTRAS.length,
       unit: "nyílt mantra",
       groups: MANTRA_TRADITION_ORDER.map((t) => ({ id: t, label: MANTRA_TRADITIONS[t].short, href: `/mantrak?hagyomany=${t}` })),
@@ -115,17 +107,19 @@ export default async function KnowledgePage() {
             inLanguage: "hu-HU",
             author: { "@id": absoluteUrl("/#balint") },
             hasPart: [
-              { "@type": "CollectionPage", name: "A Világ Légzéstechnikai Enciklopédiája", url: absoluteUrl("/legzestechnikak") },
-              { "@type": "CollectionPage", name: "A Világ Meditációs Enciklopédiája", url: absoluteUrl("/meditaciok") },
-              { "@type": "CollectionPage", name: "A Világ Mantraenciklopédiája", url: absoluteUrl("/mantrak") },
+              { "@type": "CollectionPage", name: ASANA_COLLECTION, url: absoluteUrl("/asanak") },
+              { "@type": "CollectionPage", name: "A Légzéstechnikák Enciklopédiája", url: absoluteUrl("/legzestechnikak") },
+              { "@type": "CollectionPage", name: "A Meditációk Enciklopédiája", url: absoluteUrl("/meditaciok") },
+              { "@type": "CollectionPage", name: "A Mantrák Enciklopédiája", url: absoluteUrl("/mantrak") },
             ],
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" title="A légzés, a meditáció és a mantrák világtérképe">
+      <PageHeader eyebrow="Tudástár" title="A mozgás, a légzés, a meditáció és a mantrák világtérképe">
         <p>
-          Három gyűjtemény, egy helyen: {BREATHWORKS.length} légzéstechnika, {MEDITATIONS.length} meditációs technika és{" "}
-          {MANTRAS.length} mantra a világ hagyományaiból és a mai kutatásokból. Minden adatlapon megtalálod, honnan ered a gyakorlat, hogyan működik, mit
+          Négy gyűjtemény, egy helyen: {ASANAS.length} ászana, {BREATHWORKS.length} légzéstechnika, {MEDITATIONS.length} meditációs
+          technika és {MANTRAS.length} mantra a nagy hagyományokból és a mai kutatásokból. A sorrend a jóga útját követi:
+          a testhelyzetek előkészítik a légzést, a légzés a meditációt. Minden adatlapon megtalálod, honnan ered a gyakorlat, hogyan működik, mit
           mond róla a tudomány, és kinek nem ajánlott.
         </p>
         <p>
@@ -138,16 +132,18 @@ export default async function KnowledgePage() {
         <KnowledgeSearch items={items} />
       </section>
 
+      <StartGuide className="mt-10 max-w-5xl" />
+
       <section className="mt-16" aria-labelledby="gyujtemenyek">
         <h2 id="gyujtemenyek" className="font-serif text-3xl text-forest">
-          A három gyűjtemény
+          A négy gyűjtemény
         </h2>
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {collections.map((c) => (
-            <article key={c.id} className="flex min-w-0 flex-col rounded-xl border border-line p-5 sm:p-7">
+            <article key={c.id} className="group relative flex min-w-0 flex-col rounded-xl border border-line p-5 transition-colors duration-500 hover:border-gold/60 sm:p-7">
               <c.icon className="h-6 w-6 text-gold-ink" aria-hidden />
               <h3 className="mt-4 font-serif text-2xl leading-snug text-forest">
-                <Link href={c.href} className="transition-colors duration-300 hover:text-gold-ink">
+                <Link href={c.href} className="transition-colors duration-300 after:absolute after:inset-0 after:rounded-xl group-hover:text-gold-ink">
                   {c.title}
                 </Link>
               </h3>
@@ -160,14 +156,14 @@ export default async function KnowledgePage() {
                   <li key={g.id}>
                     <Link
                       href={g.href}
-                      className="inline-block rounded-full border border-line px-3 py-1 text-sm text-ink-soft transition-colors duration-300 hover:border-gold hover:text-forest"
+                      className="relative z-10 inline-block rounded-full border border-line px-3 py-1 text-sm text-ink-soft transition-colors duration-300 hover:border-gold hover:text-forest"
                     >
                       {g.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-6 text-sm">
+              <div className="relative z-10 mt-auto flex flex-wrap gap-x-6 gap-y-1 pt-5 text-sm [&>a]:min-h-11 [&>a]:inline-flex [&>a]:items-center">
                 <Link href={c.href} className={`${linkClass} inline-flex items-center gap-1.5`}>
                   Böngészés és szűrés <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
@@ -182,10 +178,10 @@ export default async function KnowledgePage() {
 
       <section className="mt-16" aria-labelledby="hol-kezdj">
         <h2 id="hol-kezdj" className="font-serif text-3xl text-forest">
-          Hol kezdj?
+          Ajánló az állapotod szerint
         </h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
-          Ha egy konkrét állapotból indulsz, mindhárom gyűjtemény ajánlója a kezdőknek is biztonságos technikákat teszi előre.
+          Ha egy konkrét állapotból indulsz, a légzés-, a meditáció- és a mantragyűjtemény ajánlója a kezdőknek is biztonságos technikákat teszi előre.
         </p>
         <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
           {NEEDS.map((n) => (

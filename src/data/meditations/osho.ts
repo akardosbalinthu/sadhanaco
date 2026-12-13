@@ -30,7 +30,7 @@ export const osho: Meditation[] = [
     requiresInitiation: false,
     intense: true,
     goals: ["feszultsegoldas", "testtudat"],
-    states: ["befagyott"],
+    states: [],
     summary:
       "Ötfázisú, 60 perces, reggeli aktív meditáció: kaotikus orrlégzés, érzelmi katarzis, „Hú!” kiáltással kísért ugrálás, teljes mozdulatlanság, végül ünneplő tánc. Osho legismertebb módszere, amely a felgyűlt feszültség intenzív levezetése után vezet a csendes megfigyeléshez; fizikailag és pszichésen is erősen megterhelő.",
     history: {
@@ -293,7 +293,7 @@ export const osho: Meditation[] = [
     requiresInitiation: false,
     intense: true,
     goals: ["feszultsegoldas", "testtudat"],
-    states: ["befagyott"],
+    states: [],
     summary:
       "Egyórás aktív meditáció, amelyben a gyakorló mély, gyors, nyitott szájú légzéssel a hét csakrán halad végig a gerinc tövétől a fejtetőig és vissza, csengőhangok jelzésére. Utána 15 perc csendes ülés következik. A gyors szájlégzés hiperventilációt okoz.",
     history: {
@@ -426,7 +426,7 @@ export const osho: Meditation[] = [
       period: "1980-as évek vége, India (Púna)",
       figures: [OSHO_FIGURE],
       texts: [OSHO_BOOK, "Osho: No-Mind, a nap virágai"],
-      body: "A „meditációs terápiák” Osho életének utolsó éveiben születtek, és hosszabb, több napos vagy hetes folyamatként épülnek fel. Osho szerint a halandzsa egy 8. századi szúfi mistikus, Dzsabbar nevéhez köthető „Dzsibberis” gyakorlatára vezethető vissza; ez a történeti állítás nem igazolt.\n\nA halandzsa a dinamikus meditáció katarzisához hasonlóan a felgyűlt gondolati és érzelmi feszültség kiadására szolgál, a nyelv kontrolljának elengedésével.",
+      body: "A „meditációs terápiák” Osho életének utolsó éveiben születtek, és hosszabb, több napos vagy hetes folyamatként épülnek fel. Osho szerint a halandzsa egy 8. századi szúfi misztikus, Dzsabbar nevéhez köthető „Dzsibberis” gyakorlatára vezethető vissza; ez a történeti állítás nem igazolt.\n\nA halandzsa a dinamikus meditáció katarzisához hasonlóan a felgyűlt gondolati és érzelmi feszültség kiadására szolgál, a nyelv kontrolljának elengedésével.",
     },
     method: {
       anchor: "Az első órában az értelmetlen hangok szabad áradása és a test mozgása; a második órában a csend és a mozdulatlanság.",
@@ -483,7 +483,7 @@ export const osho: Meditation[] = [
     requiresInitiation: false,
     intense: true,
     goals: ["feszultsegoldas", "erzelmi", "onkutatas"],
-    states: ["befagyott", "ragodo"],
+    states: ["ragodo"],
     summary:
       "Háromhetes, intenzív meditációs folyamat, naponta három órával: az első héten nevetés, a második héten sírás, a harmadik héten csendes szemlélődés („A hegyek figyelője”). Az érzelmek mélyrétegű kifejezésére és elengedésére épül; jelentős pszichés terhelés.",
     history: {

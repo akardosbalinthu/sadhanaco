@@ -48,7 +48,7 @@ function sourceLabel(src: string | null) {
   if (!src) return "–";
   const [path, anchor] = src.split("#");
   const page =
-    path === "/" ? "Főoldal" : path.startsWith("/meditaciok") ? "Meditációk" : path.startsWith("/legzestechnikak") ? "Légzéstechnikák" : path.startsWith("/mantrak") ? "Mantrák" : path.startsWith("/tudastar") ? "Tudástár" : path.startsWith("/ingyenes") ? "/ingyenes" : path.startsWith("/blog") ? "Blog" : path;
+    path === "/" ? "Főoldal" : path.startsWith("/asanak") ? "Ászanák" : path.startsWith("/meditaciok") ? "Meditációk" : path.startsWith("/legzestechnikak") ? "Légzéstechnikák" : path.startsWith("/mantrak") ? "Mantrák" : path.startsWith("/tudastar") ? "Tudástár" : path.startsWith("/ingyenes") ? "/ingyenes" : path.startsWith("/blog") ? "Blog" : path;
   const where = anchor === "exit" ? "kilépési ablak" : anchor === "bevezeto" ? "lábléc" : anchor === "fent" || anchor === "lent" ? "űrlap" : anchor ?? "";
   return where ? `${page} · ${where}` : page;
 }
@@ -114,7 +114,7 @@ export default async function AdminIntro() {
       <section>
         <H2>{INTRO.name}: ingyenes bevezető</H2>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">
-          {INTRO.letters} levél {INTRO.days} nap alatt, naponta. A megnyitás és a kattintás a levélküldő (Resend) jelzéseiből
+          {INTRO.letters} levél: üdvözlő levél a megerősítéskor, {INTRO.days} napig naponta egy lecke, a {INTRO.days + 1}. napon a továbblépő levél. A megnyitás és a kattintás a levélküldő (Resend) jelzéseiből
           jön, 2026. december 10. óta. A megnyitás tájékoztató jellegű: egyes levelezők (például az Apple Mail) minden levelet
           automatikusan „megnyitnak”, mások a képek letiltásával elrejtik a megnyitást.
         </p>

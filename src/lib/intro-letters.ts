@@ -1,11 +1,16 @@
 import "server-only";
-import { COMMUNITY } from "@/lib/community";
+import { approxHuf, COMMUNITY, MEMBERSHIPS } from "@/lib/community";
 import { INTRO } from "@/lib/intro";
+import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
+import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
+import { TRAINING_GUARANTEE, TRAINING_INCLUDES, TRAINING_PRICE_HUF, trainingPath } from "@/lib/training-path";
+import type { TrainingItem } from "@/lib/trainings";
 
 /**
- * „A nyugalom alapjai”: az ingyenes, 14 napos e-mailes bevezető 15 levele (2026. december 5.; 2026. december 10-től
+ * „A Jelenlét Alapjai”: az ingyenes, 14 napos e-mailes bevezető 16 levele (2026. december 5.; 2026. december 10-től
  * Bálint kérésére a jóga sorrendjében: mozgás (ászana), légzés (pránájáma), meditáció, életmódorvoslási háttérrel).
- * Ütemezés: 1. levél a megerősítéskor, utána naponta (1., 2., … 14. nap).
+ * Ütemezés: 1. levél a megerősítéskor (0. nap, nem lecke), utána naponta egy lecke (1–14. nap), végül a 15. napon a
+ * továbblépésről szóló levél (2026. december 12., Bálint kérése: elsősorban az egynapos tréning, másodsorban a Skool).
  * Nem a Skool-tananyagot tanítják, hanem felkészítenek rá; gyakorlatnév nem szerepel bennük.
  * A {név} helyére a feliratkozó keresztneve kerül.
  */
@@ -15,7 +20,11 @@ type Block =
   | { ul: string[] }
   | { ol: string[] }
   | { small: string }
-  | { button: { label: string; href: string } };
+  | { button: { label: string; href: string; secondary?: boolean } }
+  /** A legközelebbi egynapos tréning adatai és a jelentkezés gombja (kiküldéskor az adatbázisból). */
+  | { training: true }
+  /** Csak a tréning jelentkezési gombja (ugyanarra a tréningre, mint a { training } blokk). */
+  | { trainingButton: true };
 
 export type IntroLetter = { subject: string; preview: string; blocks: Block[] };
 
@@ -23,16 +32,50 @@ export type IntroLetter = { subject: string; preview: string; blocks: Block[] };
 const SAFETY_NOTE =
   "Ha bármelyik feladat közben fájdalmat érzel, szédülsz vagy kellemetlenül érzed magad, hagyd abba, és lélegezz természetesen. Ha mozgásszervi, szív- vagy légzőszervi betegséged van, vagy várandós vagy, a mozgásos feladatok előtt kérdezd meg az orvosodat. A levelek nem helyettesítik az orvosi vizsgálatot és kezelést.";
 
-const skool = COMMUNITY.skoolUrl ?? "https://akardosbalint.hu/#tagsag";
+/** „27 dollártól (kb. 9 000 Ft)”: a legolcsóbb havi tagság, a Skool-árazás szerint (`MEMBERSHIPS`). */
+const SKOOL_FROM_USD = Math.min(...MEMBERSHIPS.map((m) => m.monthlyUsd));
+const SKOOL_FROM = `${SKOOL_FROM_USD} dollártól (kb. ${formatHuf(approxHuf(SKOOL_FROM_USD))})`;
+
+const skool = COMMUNITY.skoolUrl ?? "https://akardosbalint.hu/upaya-tarsasag#tagsag";
+/** Az egynapos élő tréning (Bevezetés a Jelenlétbe) az Élő események oldalon. */
+const training = "https://akardosbalint.hu/elo-esemenyek";
+const eveningsUrl = "https://akardosbalint.hu/elo-esemenyek#nyilt-estek";
+
+/**
+ * A tárgysor vége (2026. december 12., Bálint kérése): „(Jelenlét Alapozó 14/X. nap)”. Az 1. levél a megerősítéskor megy,
+ * ez a 0. nap, ezért annak a tárgyában nincs jelölés; a 2–15. levél az 1–14. nap.
+ */
+export const introDayLabel = (step: number) =>
+  step > 1 && step <= INTRO.days + 1 ? `Jelenlét Alapozó ${INTRO.days}/${step - 1}. nap` : null;
+
+const SITE_BASE = "https://akardosbalint.hu";
+
+/** A tréningblokk sorai és gombja: a legközelebbi meghirdetett tréning, vagy ha nincs, az Élő események oldal. */
+function trainingLines(t: TrainingItem | null | undefined) {
+  if (!t) {
+    return {
+      lines: [`A következő időpontot hamarosan meghirdetem. A díj ${formatHuf(TRAINING_PRICE_HUF)}.`],
+      button: { label: "Megnézem az élő eseményeket", href: training },
+    };
+  }
+  const hm = (iso: string) => formatTime(iso).replace(/^0/, "");
+  const lines = [
+    `Időpont: ${formatEventDate(t.starts_at)}, ${hm(t.starts_at)}${t.ends_at ? ` és ${hm(t.ends_at)} között` : ""}, ebédszünettel`,
+    ...(t.location ? [`Helyszín: ${t.location}`] : []),
+    `Részvételi díj: ${formatHuf(t.price_external_huf ?? TRAINING_PRICE_HUF)}`,
+  ];
+  const href = t.id ? `${SITE_BASE}${trainingPath(t.id)}` : training;
+  return { lines, button: { label: t.id && t.registration_open ? "Jelentkezem a tréningre" : "Megnézem a tréninget", href } };
+}
 
 export const INTRO_LETTERS: IntroLetter[] = [
   // 1. Indulás (azonnal, a megerősítéskor)
   {
     subject: "Kezdjük egy perccel",
-    preview: "14 nap, 15 levél: mozgás, légzés, figyelem.",
+    preview: "14 nap, 14 lecke: mozgás, légzés, figyelem.",
     blocks: [
       { p: "Kedves {név}!" },
-      { p: "Örülök, hogy itt vagy. A nevem Kardos Bálint. Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok." },
+      { p: "Örülök, hogy itt vagy. A nevem Kardos Bálint. Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) vagyok." },
       {
         p: "A következő 14 napban minden nap küldök egy rövid levelet, egy pár perces feladattal. Ugyanabban a sorrendben haladunk, ahogy a jóga is felépül: először a tested mozgatásával, utána a légzéssel, végül a figyelemmel, vagyis a meditáció alapjaival.",
       },
@@ -59,7 +102,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 2.
   {
-    subject: "Hol érzed a feszültséget?",
+    subject: "Hol érzed a feszültséget a testedben?",
     preview: "A tested hamarabb jelez, mint ahogy észreveszed.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -67,7 +110,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         p: "Amikor sok minden nyom egyszerre, a tested reagál, gyakran már azelőtt, hogy tudatosan észrevennéd. Összeszorul az állkapocs, felhúzódik a váll, megfeszül a has, vagy egy pillanatra visszatartod a levegőt.",
       },
       {
-        p: "Az Upāya Társaságban az első leckében megnézzük, mi történik ilyenkor benned. Ahhoz, hogy ez a tudás a hétköznapokban is használható legyen, előbb meg kell tanulnod észrevenni a saját jelzéseidet. A következő napok mozgásos, légzős és figyelmes feladatai is erre a képességre épülnek.",
+        p: "Az Upāya Társaságban az első leckében megnézzük, mi történik ilyenkor benned. Ahhoz, hogy ez a tudás a hétköznapokban is használható legyen, előbb meg kell tanulnod észrevenni a saját jelzéseidet. A következő napok mozgásos, légzési és figyelemfejlesztő feladatai is erre a képességre épülnek.",
       },
       { h: "Mai feladat (3 × 30 másodperc)" },
       { p: "Ma háromszor állj meg egy pillanatra: reggel, napközben és este. Mindegyik alkalommal nézz végig a testeden:" },
@@ -79,14 +122,14 @@ export const INTRO_LETTERS: IntroLetter[] = [
           "A légzésed: folyamatos, vagy néha visszatartod?",
         ],
       },
-      { p: "Ne javíts ki semmit, csak vedd észre. Ha valahol feszültséget találsz, az nem hiba. Egy jelzés, amit most már látsz." },
+      { p: "Ne javíts ki semmit, csak vedd észre. Ha valahol feszültséget találsz, az nem hiba. Egy jelzés, amelyet most már látsz." },
       { p: "Írd meg válaszlevélben, hol találtad a legtöbb feszültséget. Minden levelet elolvasok." },
       { p: "Bálint" },
     ],
   },
   // 3.
   {
-    subject: "Egy hely és egy időpont",
+    subject: "Válassz helyet és időpontot a gyakorláshoz",
     preview: "A rendszeresség előbb jön, mint a gyakorlat.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -95,7 +138,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { h: "Az időpont" },
       {
-        p: "Kösd egy szokáshoz, ami már most is minden nap megtörténik: reggel ébredés és a telefon előtt, ebédszünet után, vagy este fogmosás után. Válassz egyet, ami a te napodba illik.",
+        p: "Kösd egy szokáshoz, ami már most is minden nap megtörténik: reggel ébredés után, még a telefon előtt, ebédszünet után, vagy este fogmosás után. Válassz egyet, ami a te napodba illik.",
       },
       { h: "A hely" },
       {
@@ -143,7 +186,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 5. Mozgás 2
   {
-    subject: "A gerinced hat iránya",
+    subject: "A gerinced hat mozgásiránya",
     preview: "Előre, hátra, oldalra, csavarva: 5 perc a gerincedért.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -171,7 +214,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 6. Mozgás 3
   {
-    subject: "Erő és egyensúly",
+    subject: "Erő és egyensúly két egyszerű gyakorlattal",
     preview: "Két egyszerű gyakorlat, amely évtizedekre szól.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -196,7 +239,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 7. Átmenet: az ülés
   {
-    subject: "Hogyan ülj, hogy ne a hátadra figyelj?",
+    subject: "Hogyan ülj kényelmesen gyakorlás közben?",
     preview: "Egy kényelmes ülés fél siker.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -224,7 +267,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 8. Légzés 1
   {
-    subject: "Hogyan mozdul a tested, amikor lélegzel?",
+    subject: "Hogyan mozdul a tested légzés közben?",
     preview: "Tedd a kezed a hasadra, és csak figyelj.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -244,7 +287,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         ],
       },
       {
-        p: "Ne akarj semmit elérni. Lehet, hogy az egyik helyen sokat érzel, a másikon szinte semmit. Ez pont az az információ, amit keresünk.",
+        p: "Ne akarj semmit elérni. Lehet, hogy az egyik helyen sokat érzel, a másikon szinte semmit. Éppen erre vagyunk kíváncsiak.",
       },
       { p: "Ha van kedved, a végén maradj még egy percig, a kezed nélkül, és figyeld az egész tested mozgását." },
       { p: "Írd meg válaszlevélben, hol érezted a legtöbb mozgást, és hol a legkevesebbet." },
@@ -253,7 +296,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 9. Légzés 2
   {
-    subject: "Orron át",
+    subject: "Miért érdemes orron át lélegezni?",
     preview: "Az orrod többet tesz a levegővel, mint gondolnád.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -277,7 +320,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 10. Légzés 3
   {
-    subject: "A hosszabb kilégzés",
+    subject: "A hosszabb kilégzés megnyugtat",
     preview: "A kilégzés a tested saját fékje.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -304,7 +347,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 11. Légzés 4
   {
-    subject: "Lassabban, percenként hatszor",
+    subject: "Lassú légzés: percenként hat légvétel",
     preview: "Egy lassú ritmus, amelyet sok vizsgálat mért.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -331,8 +374,8 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 12. Meditáció 1
   {
-    subject: "Egyszerre egy dolog",
-    preview: "Egy pohár víz, ami többet tanít, mint gondolnád.",
+    subject: "Figyelj egyszerre egyetlen dologra",
+    preview: "Egy pohár víz, amelyből sokat tanulhatsz.",
     blocks: [
       { p: "Kedves {név}!" },
       {
@@ -359,12 +402,12 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 13. Meditáció 2
   {
-    subject: "Hová kalandozik a figyelmed?",
+    subject: "Hová kalandozik el a figyelmed?",
     preview: "Az elme magától vándorol. A visszatérés tanulható.",
     blocks: [
       { p: "Kedves {név}!" },
       {
-        p: "Egy több mint kétezer ember bevonásával készült vizsgálatban a résztvevők figyelme az ébren töltött idő közel felében máshol járt, mint amit éppen csináltak, és ezekben a pillanatokban általában kevésbé érezték jól magukat. Az agyban ilyenkor egy jellemző agyi hálózat, az úgynevezett alapértelmezett hálózat aktív: ez tervez, emlékezik, és sokszor rágódik.",
+        p: "Egy több mint kétezer ember bevonásával készült vizsgálatban a résztvevők figyelme az ébren töltött idő közel felében nem azon járt, amit éppen csináltak, és ezekben a pillanatokban általában kevésbé érezték jól magukat. Az agyban ilyenkor egy jellemző agyi hálózat, az úgynevezett alapértelmezett hálózat aktív: ez tervez, emlékezik, és sokszor rágódik.",
       },
       {
         p: "A meditáció nem kikapcsolja a gondolatokat, hanem gyakoroltatja a visszatérést. Egy nagy, a JAMA Internal Medicine folyóiratban megjelent összefoglaló szerint a figyelemre épülő meditációs programok mérsékelten csökkentették a szorongás, a lehangoltság és a fájdalom tüneteit. Az életmódorvoslásban ez a stresszkezelés pillérének egyik eszköze.",
@@ -378,14 +421,14 @@ export const INTRO_LETTERS: IntroLetter[] = [
           "Folytasd 5 percig, egy halk időzítővel.",
         ],
       },
-      { p: "Lehet, hogy ötször, lehet, hogy ötvenszer kalandozol el. Mindegyik visszatérés egy ismétlés, ahogy egy guggolás is az az edzésben." },
+      { p: "Lehet, hogy ötször, lehet, hogy ötvenszer kalandozol el. Mindegyik visszatérés egy ismétlés, mint az edzésben egy-egy guggolás." },
       { p: "Írd meg válaszlevélben, hová kalandozott a legtöbbször a figyelmed: tervezésbe, emlékekbe vagy valami másba." },
       { p: "Bálint" },
     ],
   },
   // 14. Meditáció 3
   {
-    subject: "Ülj egy kicsit tovább",
+    subject: "Maradj ülve egy kicsit tovább",
     preview: "Mit kezdj a viszketéssel, a nyugtalansággal és az álmossággal?",
     blocks: [
       { p: "Kedves {név}!" },
@@ -397,11 +440,12 @@ export const INTRO_LETTERS: IntroLetter[] = [
         ul: [
           "Viszketés, zsibbadás: először csak figyeld meg. Ha nem múlik, lassan, tudatosan mozdulj, aztán ülj vissza.",
           "Nyugtalanság, unalom: teljesen természetes. Vedd észre, nevezd meg magadban („nyugtalanság”), és maradj.",
+          "Erős érzelem, félelem, régi emlékek: nyisd ki a szemed, érezd a talpad és az ülésed, nézz körül. Ha nem csillapodik, hagyd abba a mai gyakorlást, és mozogj egy kicsit. Ez nem kudarc, hanem jó önszabályozás.",
           "Álmosság: egyenesítsd ki a hátad, nyisd ki kicsit a szemed, és nézz a földre magad elé. Ha rendszeresen elálmosodsz, az arra is jelzés lehet, hogy kevés az alvásod. A felnőtteknek éjszakánként hét és kilenc óra közötti alvás ajánlott.",
         ],
       },
-      { p: "Egyik sem jelenti azt, hogy rosszul csinálod. Ezek a gyakorlás részei." },
-      { h: "Mai feladat: a teljes sor (kb. 10 perc)" },
+      { p: "Egyik sem jelenti azt, hogy rosszul csinálod. A testi és a figyelmi jelenségek a gyakorlás részei; az erős érzelemnél pedig a gondoskodás a helyes lépés, nem a kitartás." },
+      { h: "Mai feladat: a teljes sorozat (kb. 10 perc)" },
       {
         ol: [
           "Mozgás, 2 perc: vállkörzés és a gerinc hat iránya.",
@@ -409,47 +453,115 @@ export const INTRO_LETTERS: IntroLetter[] = [
           "Ülés, 5 perc: a saját ülésedben figyeld a tested, a hangokat körülötted és a légzésed, ahogy magától jön.",
         ],
       },
-      { p: "Ez a sorrend a jóga felépítése kicsiben: előbb a test, aztán a légzés, végül a figyelem. Holnap próbáld meg 7 perc üléssel, holnapután 10 perccel." },
+      { p: "Ez a sorrend a jóga felépítése kicsiben: előbb a test, aztán a légzés, végül a figyelem. Holnap ebből állítod össze a saját napi gyakorlásodat, egy kicsit hosszabb üléssel." },
       { p: "Írd meg válaszlevélben, meddig jutottál, és mi jött elő közben. Ha valamin elakadtál, abban is szívesen segítek." },
       { p: "Bálint" },
     ],
   },
-  // 15. Lezárás (14. nap)
+  // 15. A 14. nap leckéje: a saját napi gyakorlás
   {
-    subject: "Felkészültél. Hogyan tovább?",
-    preview: "Két hét után arról, mire építhetsz most.",
+    subject: "Állítsd össze a saját napi gyakorlásodat",
+    preview: "Egy 15 perces gyakorlás, amely a tiéd marad.",
     blocks: [
       { p: "Kedves {név}!" },
-      { p: "Két hete kaptad az első levelet. Nézzük, mi minden van már meg:" },
+      { p: "Ez az utolsó lecke. Két hét alatt minden darabot megkaptál, ma összerakjuk őket egy saját napi gyakorlássá, amelyet holnaptól egyedül is végezhetsz." },
+      { h: "Mai feladat: a teljes gyakorlás (kb. 15 perc)" },
+      {
+        ol: [
+          "Mozgás, 3 perc: vállkörzés, a gerinc hat iránya, és fél perc egy lábon állás mindkét oldalon.",
+          "Ülés, 1 perc: helyezkedj el a saját ülésedben, egyenes, de laza háttal.",
+          "Légzés, 3 perc: orron át, lassan, hosszabb kilégzéssel, kb. percenként hat légvétellel.",
+          "Figyelem, 7 perc: maradj a légzés érzeténél, és ha elkalandozol, egyszerűen térj vissza.",
+          "Lezárás, 1 perc: mielőtt felállsz, figyeld meg, hogyan érzed most magad, és miben más ez, mint a kezdéskor.",
+        ],
+      },
+      { h: "Mi van már meg?" },
       {
         ul: [
           "észreveszed, hol jelenik meg a feszültség a testedben;",
           "van egy helyed és egy időpontod a gyakorláshoz;",
-          "van egy rövid átmozgató sorod a gerincedért, és két gyakorlatod az erőért és az egyensúlyért;",
+          "van egy rövid átmozgató sorozatod a gerincedért, és két gyakorlatod az erőért és az egyensúlyért;",
           "megtaláltad a neked kényelmes ülést;",
-          "érzed, hogyan mozdul a tested, amikor lélegzel, és tudsz orron át, lassan, hosszabb kilégzéssel lélegezni;",
+          "tudsz orron át, lassan, hosszabb kilégzéssel lélegezni;",
           "tudod, milyen egyetlen dologra figyelni, és visszatérni, ha elkalandozol;",
           "és el tudsz ülni néhány percig nyugodtan.",
         ],
       },
       { p: "Ha nem sikerült minden nap, semmi baj. Ez minden kezdőnél így van. A helyed és az időpontod ott vár, ahol abbahagytad." },
-      { h: "Egy utolsó megfigyelés" },
+      { h: "Hogy megmaradjon" },
       {
-        p: "A két hét alatt az életmódorvoslás hat pillére közül főleg a mozgással és a stresszkezeléssel foglalkoztunk. Most nézz rá a többire is: mikor fekszel le és mikor kelsz, mit és hogyan eszel, kikkel töltesz időt, és mennyi idő megy el képernyő előtt vagy szerekre, például alkoholra. Csak figyeld meg, ne változtass rajta. A nyugalmat a gyakorláson kívül ezek tartják meg.",
+        ul: [
+          "Ugyanott és ugyanakkor gyakorolj, mint eddig. A megszokott helyzet többet segít, mint az akaraterő.",
+          "Ha egy nap kevés az időd, a légzésből és egy perc figyelemből álló rövid változat is számít. A kihagyott nap nem nullázza le, amit felépítettél.",
+          "Hetente egyszer nézz rá az életmódorvoslás többi pillérére is: mikor fekszel le, mit eszel, kikkel töltesz időt, és milyen gyakran nyúlsz szerekhez, például alkoholhoz. A nyugalmat a gyakorláson kívül ezek tartják meg.",
+        ],
       },
-      { h: "Hogyan tovább?" },
+      { p: "Írd meg válaszlevélben, milyen volt ma a 15 perc, és mi változott benned a két hét alatt. Minden levelet elolvasok." },
+      { p: "Holnap még egyszer írok: arról, hogyan léphetsz tovább innen.\nBálint" },
+    ],
+  },
+  // 16. Továbblépés (a 14 nap után, a leckék közé nem számít): kezdőknek az egynapos tréning, aki előbb személyesen
+  // megismerne, annak a Meditációs Est, a régóta gyakorlóknak a Skool
+  {
+    subject: "Hogyan tovább? Gyakoroljunk együtt egy teljes napot",
+    preview: "A két hét után a természetes következő lépés: egy nap személyesen, kis csoportban.",
+    blocks: [
+      { p: "Kedves {név}!" },
       {
-        p: "Ezekre az alapokra épül az Upāya Társaság első szakasza, a Jelenlét. Ez egy online közösség a Skoolon, ahol ősi jógikus légző- és meditációs gyakorlatokat tanítok az életmódorvoslás szemével, minden gyakorlatnál elmagyarázva, mi történik közben a testedben.",
+        p: "Két hete kezdtük egy perccel. Ha végigcsináltad a feladatokat, most már van egy helyed, egy ülésed, egy nyugodt légzésed, és egy rövid napi gyakorlásod. Ez komoly alap.",
       },
       {
-        p: "Mellette heti élő közös meditáció, biztonságos lótuszülés mesterkurzus, átmozgató ászana-gyakorlatok videótára reggelre és estére, egészséges recepttár, havi kérdezz-felelek, és egy közösség, ahol a tagok a saját tapasztalataikat osztják meg egymással.",
+        p: "A legtöbben itt, az első hetekben akadnak el, amikor egyedül folytatják. Nem a kitartással van baj: egyedül nehéz észrevenni, ha a légzés megfeszül, ha az ülés kényelmetlen, vagy ha a figyelem mindig ugyanoda szökik el. Ezeket a legkönnyebben személyesen lehet rendbe tenni.",
       },
-      { p: "A Skool-tagság 7 napig díjmentesen kipróbálható, és bármikor lemondható." },
-      { button: { label: "Kipróbálom a Skool-tagságot 7 napig ingyen", href: skool } },
+      { h: "A következő lépés: Bevezetés a Jelenlétbe" },
       {
-        p: "Ha most még nem érzed időszerűnek, az is rendben van. Amit ebben a két hétben felépítettél, az így is a tiéd. Írd meg válaszlevélben, hogyan telt ez a két hét, és ha kérdésed van, azt is. Minden levelet elolvasok.",
+        p: "Ez egy egynapos élő tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy biztonságos légzést, amely bármikor kéznél van, a stresszes helyzetekben is, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.",
       },
-      { p: "Bálint" },
+      { p: "Különösen neked szól, ha:" },
+      {
+        ul: [
+          "gyakran feszült vagy szorongó vagy, és a légzésed felületes, a mellkasodba szorul,",
+          "nehezen alszol el, vagy reggel sem érzed kipihentnek magad,",
+          "a nyakad és a vállad állandóan feszes,",
+          "kimerültnek érzed magad, vagy közel vagy a kiégéshez,",
+          "most kezdenél bele a meditációba, és biztos alapokat szeretnél.",
+        ],
+      },
+      { p: "Amit hazaviszel:" },
+      { ul: [...TRAINING_INCLUDES] },
+      { training: true },
+      { p: TRAINING_GUARANTEE },
+      { h: "Melyik a te következő lépésed?" },
+      {
+        p: "Ha most kezdted a meditációt, és korábban nem gyakoroltál rendszeresen: gyere el a tréningre. Egy nap alatt személyes visszajelzést kapsz mindarra, amit egyedül nehéz észrevenni, és biztos alapokkal folytathatod otthon.",
+      },
+      { trainingButton: true },
+      {
+        p: `Ha előbb személyesen megismernél, mielőtt egy egész napot együtt töltünk: gyere el egy Meditációs Estre. Havonta egy este gyakorlunk együtt Budapesten, kis csoportban, minden alkalommal más témával és más meditációval. A részvétel ${formatHuf(OPEN_EVENING_PRICE_HUF)}.`,
+      },
+      { button: { label: "Megnézem a Meditációs Esteket", href: eveningsUrl, secondary: true } },
+      {
+        p: "Ha évek óta meditálsz, és csak kíváncsi voltál a bevezetőre, vagy fel akartad frissíteni az alapokat: gyere az Upāya Társaságba, az online közösségembe a Skoolon. Itt végigjárhatod az Út a Belső Szabadsághoz programot, az Upāya-módszer három modulját: Jelenlét, Tudatosság, Szabadság. Mindegyik modulban egy tréning és egy 8+1 hetes integrációs program vár, hogy amit megértettél, a hétköznapjaidban is működjön.",
+      },
+      { p: "A közösségben ezen felül:" },
+      {
+        ul: [
+          "hetente élő közös meditáció, amelyet felvételről is meghallgathatsz,",
+          "havonta kérdezz-felelek a gyakorlás közben felmerült kérdésekről,",
+          "lótuszülés mesterkurzus, a térd és a csípő védelmével,",
+          "ászana-videótár: a saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások,",
+          "egészséges recepttár a hétköznapokra,",
+          "havi közös túra Magyarországon, és negyedévente személyes társasági találkozó Budapesten.",
+        ],
+      },
+      {
+        p: `A tagság havonta ${SKOOL_FROM}, és bármikor lemondható. Éves előfizetéssel 2 hónap ingyen jár, és ajándékba 4×60 perc egyéni konzultáció (csatlakozáskor, majd negyedévente).`,
+      },
+      { button: { label: "Csatlakozom az Upāya Társasághoz", href: skool, secondary: true } },
+      {
+        p: "Ha bizonytalan vagy, melyik illik hozzád, írd meg válaszlevélben, hol tartasz most, és segítek dönteni. Ha most egyiket sem érzed időszerűnek, az is rendben van: amit ebben a két hétben felépítettél, az így is a tiéd.",
+      },
+      { p: "Köszönöm, hogy velem gyakoroltál.\nBálint" },
     ],
   },
 ];
@@ -457,7 +569,12 @@ export const INTRO_LETTERS: IntroLetter[] = [
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Egy levél HTML- és szövegváltozata, a leiratkozó linkkel a láblécben. */
-export function renderIntroLetter(step: number, firstName: string, unsubscribeUrl: string) {
+export function renderIntroLetter(
+  step: number,
+  firstName: string,
+  unsubscribeUrl: string,
+  ctx?: { training?: TrainingItem | null },
+) {
   const letter = INTRO_LETTERS[step - 1];
   if (!letter) throw new Error(`Nincs ${step}. levél.`);
   const fill = (s: string) => s.replace(/\{név\}/g, firstName);
@@ -480,21 +597,63 @@ export function renderIntroLetter(step: number, firstName: string, unsubscribeUr
     } else if ("small" in b) {
       html.push(`<p style="margin:24px 0 0;font-size:13px;color:#4d544f">${esc(b.small)}</p>`);
       text.push(b.small);
-    } else if ("button" in b) {
+    } else if ("training" in b) {
+      const t = trainingLines(ctx?.training);
       html.push(
-        `<p style="margin:24px 0"><a href="${esc(b.button.href)}" style="background:#1c2520;color:#faf9f6;padding:12px 20px;border-radius:6px;text-decoration:none;font-family:Arial,sans-serif;font-size:15px">${esc(b.button.label)}</a></p>`,
+        `<div style="margin:8px 0 16px;padding:16px 18px;background:#f1eee6;border-radius:8px">${t.lines
+          .map((l) => `<p style="margin:0 0 6px">${esc(l)}</p>`)
+          .join("")}<p style="margin:16px 0 4px"><a href="${esc(t.button.href)}" style="background:#1c2520;color:#faf9f6;padding:12px 20px;border-radius:6px;text-decoration:none;font-family:Arial,sans-serif;font-size:15px">${esc(t.button.label)}</a></p></div>`,
+      );
+      text.push(`${t.lines.join("\n")}\n${t.button.label}: ${t.button.href}`);
+    } else if ("trainingButton" in b) {
+      const t = trainingLines(ctx?.training);
+      html.push(
+        `<p style="margin:24px 0"><a href="${esc(t.button.href)}" style="background:#1c2520;color:#faf9f6;padding:12px 20px;border-radius:6px;text-decoration:none;font-family:Arial,sans-serif;font-size:15px">${esc(t.button.label)}</a></p>`,
+      );
+      text.push(`${t.button.label}: ${t.button.href}`);
+    } else if ("button" in b) {
+      const look = b.button.secondary
+        ? "background:#faf9f6;color:#1c2520;border:1px solid #1c2520"
+        : "background:#1c2520;color:#faf9f6";
+      html.push(
+        `<p style="margin:24px 0"><a href="${esc(b.button.href)}" style="${look};padding:12px 20px;border-radius:6px;text-decoration:none;font-family:Arial,sans-serif;font-size:15px">${esc(b.button.label)}</a></p>`,
       );
       text.push(`${b.button.label}: ${b.button.href}`);
     }
   }
-  // Minden levél utolsó sora: meghívás az Upāya Társaságba, a 7 napos próbaidővel.
-  const joinLead = "Ha szeretnél továbblépni, csatlakozz az Upāya Társasághoz: a Skool-tagság 7 napig ingyenesen kipróbálható.";
-  const joinLabel = "Kipróbálom a Skool-tagságot 7 napig ingyen";
-  html.push(
-    `<p style="margin:28px 0 0;padding-top:16px;border-top:1px solid #e4e0d6;font-size:15px">${esc(joinLead)} <a href="${esc(skool)}" style="color:#1c2520;font-weight:bold">${esc(joinLabel)}</a></p>`,
-  );
-  text.push(`${joinLead}\n${joinLabel}: ${skool}`);
-  const footerText = `Ezt a levelet azért kapod, mert feliratkoztál az ingyenes, ${INTRO.days} napos bevezetőre (${step}/${INTRO_LETTERS.length}. levél).`;
+  // Minden levél alján (az utolsó kivételével, mert az maga a továbblépésről szól) a három lehetőség, ebben a
+  // sorrendben: elsősorban a Meditációs Est (bármikor be lehet kapcsolódni), utána az egynapos tréning, végül a Skool.
+  const offers = [
+    {
+      title: "Gyakorolj velem személyesen.",
+      lead: "Havonta egy estére összegyűlünk Budapesten egy kis csoporttal, és együtt meditálunk, minden hónapban más témával és más meditációval. Tapasztalat nem kell, bármelyik alkalomhoz csatlakozhatsz, és amit ezekben a levelekben tanulsz, ott élőben, a segítségemmel gyakorolhatod.",
+      label: "Megnézem a következő Meditációs Estet",
+      href: eveningsUrl,
+    },
+    {
+      title: "Egyetlen nap, és biztos alapokon állsz.",
+      lead: "A Bevezetés a Jelenlétbe tréningen megtanulsz egy biztonságos légzést, amely a stresszes pillanatokban is jól használható, és egy könnyű meditációt reggelre és estére. A napot egy vezetett mély pihenéssel zárjuk. Egész nap melletted vagyok, és kész tervvel mész haza.",
+      label: "Megnézem a tréninget",
+      href: training,
+    },
+    {
+      title: "Évek óta meditálsz? Itt a következő lépésed.",
+      lead: `Az Upāya Társaságban az Upāya-módszer három moduljával haladsz tovább: a Jelenléttől a Tudatosságon át a teljes Szabadságig, egy közösséggel, amely veled gyakorol. A tagság havonta ${SKOOL_FROM}.`,
+      label: "Csatlakozom a Skoolon",
+      href: skool,
+    },
+  ];
+  if (step < INTRO_LETTERS.length) {
+    offers.forEach((o, i) => {
+      const box = i === 0 ? "margin:28px 0 0;padding-top:16px;border-top:1px solid #e4e0d6" : "margin:14px 0 0";
+      html.push(
+        `<p style="${box};font-size:15px"><strong style="color:#1c2520">${esc(o.title)}</strong> ${esc(o.lead)} <a href="${esc(o.href)}" style="color:#1c2520;font-weight:bold">${esc(o.label)}</a></p>`,
+      );
+      text.push(`${o.title} ${o.lead}\n${o.label}: ${o.href}`);
+    });
+  }
+  const day = introDayLabel(step);
+  const footerText = `Ezt a levelet azért kapod, mert feliratkoztál az ingyenes, ${INTRO.days} napos bevezetőre${day ? ` (${day})` : ""}.`;
   const body = `<div style="display:none;max-height:0;overflow:hidden">${esc(letter.preview)}</div>
 <div style="background:#faf9f6;padding:32px 20px"><div style="max-width:600px;margin:0 auto;${font}">
 ${html.join("\n")}
@@ -502,5 +661,5 @@ ${html.join("\n")}
 <p style="margin:12px 0 0;color:#4d544f;font-size:12px">${esc(footerText)} <a href="${esc(unsubscribeUrl)}" style="color:#4d544f">Leiratkozás</a></p>
 </div></div>`;
   const plain = [...text, "", "Kardos Bálint · akardosbalint.hu", `${footerText} Leiratkozás: ${unsubscribeUrl}`].join("\n\n");
-  return { subject: letter.subject, html: body, text: plain };
+  return { subject: day ? `${letter.subject} (${day})` : letter.subject, html: body, text: plain };
 }

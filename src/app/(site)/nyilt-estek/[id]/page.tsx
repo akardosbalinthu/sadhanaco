@@ -7,7 +7,11 @@ import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
 import { OpenEveningForm, TrackPaidRegistration } from "./registration-form";
 import { CompassDivider, GildedCard } from "@/components/ornaments";
 import { EventDescription } from "@/components/event-description";
-import { jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
+import { EVENING_SHARE_IMAGE, jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
+import { googleCalendarUrl, mapsUrl, openEveningCalendar } from "@/lib/calendar";
+import { CalendarPlus, MapPin } from "lucide-react";
+import { resolvedSiteUrl } from "@/lib/site";
+import { venueAddress, venueOf } from "@/lib/venues";
 
 /** Az alkalom adatai; a cache miatt a metaadat és az oldal egyetlen lekérdezésen osztozik. */
 const loadEvent = cache(async (id: string) => {
@@ -22,9 +26,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const when = `${formatEventDate(event.starts_at)}, ${formatTime(event.starts_at)}`;
   const where = event.is_online ? "online" : (event.location ?? "Budapest");
   return pageMeta({
-    title: `${event.title} · ${when} · Nyílt Meditációs Est`,
-    description: `Nyílt Meditációs Est ${when}, helyszín: ${where}. Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül.`,
+    title: `${event.title} · ${when} · Meditációs Est`,
+    description: `Meditációs Est ${when}, helyszín: ${where}. Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül.`,
     path: `/nyilt-estek/${event.id}`,
+    image: EVENING_SHARE_IMAGE,
   });
 }
 
@@ -45,7 +50,7 @@ export default async function OpenEveningPage({
   return (
     <main className="py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(openEveningLd(event)) }} />
-      <Link href="/nyilt-estek" className="text-sm text-ink-soft transition-colors duration-300 hover:text-gold-ink">
+      <Link href="/elo-esemenyek#nyilt-estek" className="text-sm text-ink-soft transition-colors duration-300 hover:text-gold-ink">
         ← Vissza az alkalmakhoz
       </Link>
       <p className="mt-10 text-xs uppercase tracking-[0.18em] text-gold-ink">
@@ -53,7 +58,30 @@ export default async function OpenEveningPage({
         {event.ends_at ? ` és ${formatTime(event.ends_at)} között` : ""}
       </p>
       <h1 className="mt-3 font-serif text-4xl text-forest">{event.title}</h1>
-      {event.location && <p className="mt-2 text-ink-soft">{event.is_online ? "Online" : event.location}</p>}
+      {event.location && (
+        <p className="mt-2 text-ink-soft">
+          {event.is_online ? "Online" : (venueOf(event.location)?.name ?? event.location)}
+          {!event.is_online && venueAddress(event.location) && <span className="block text-sm">{venueAddress(event.location)}</span>}
+        </p>
+      )}
+      <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <a href={`/nyilt-estek/${event.id}/naptar.ics`} className="inline-flex min-h-10 items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
+          <CalendarPlus className="h-4 w-4" aria-hidden /> Naptárba mentem
+        </a>
+        <a
+          href={googleCalendarUrl(openEveningCalendar(event, `${resolvedSiteUrl().replace(/\/$/, "")}/nyilt-estek/${event.id}`))}
+          target="_blank"
+          rel="noopener"
+          className="inline-flex min-h-10 items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink"
+        >
+          Google Naptár
+        </a>
+        {!event.is_online && event.location && (
+          <a href={mapsUrl(event.location)} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
+            <MapPin className="h-4 w-4" aria-hidden /> Megnyitom a térképen
+          </a>
+        )}
+      </p>
       {event.description && <EventDescription text={event.description} className="mt-6 max-w-2xl" />}
 
       <CompassDivider className="my-12" />
@@ -68,7 +96,7 @@ export default async function OpenEveningPage({
             </p>
           </div>
         ) : event.seats_left === 0 ? (
-          <p className="text-ink-soft">Erre az alkalomra minden hely betelt. A következő estekről a Nyílt Estek oldalán kérhetsz értesítést.</p>
+          <p className="text-ink-soft">Erre az alkalomra minden hely betelt. A következő estekről a Meditációs Estek oldalán kérhetsz értesítést.</p>
         ) : event.registration_open && paid ? (
           <>
             <h2 className="mb-5 text-center font-serif text-3xl text-forest">Foglald le a helyed</h2>
@@ -78,7 +106,7 @@ export default async function OpenEveningPage({
               </p>
             )}
             <p className="mb-6 text-sm leading-relaxed text-ink-soft">
-              A részvételi díj <span className="text-forest">{formatHuf(price)} / fő</span>, amelyet a jelentkezéskor
+              A részvételi díj <span className="text-forest">{formatHuf(price)}/fő</span>, amelyet a jelentkezéskor
               bankkártyával fizetsz (Stripe). Egy jelentkezéssel legfeljebb két jegyet vehetsz. Ha mégsem tudsz eljönni,
               a jegyed átadhatod valaki másnak.
             </p>

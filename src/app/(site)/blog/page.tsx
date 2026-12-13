@@ -6,7 +6,7 @@ import { absoluteUrl, pageMeta } from "@/lib/seo";
 
 export const metadata = {
   ...pageMeta({
-    title: "Blog: légzés, meditáció, nyugalom a hétköznapokban · Kardos Bálint",
+    title: "Blog: légzés, meditáció, nyugalom · Kardos Bálint",
     description: "Írások a légzőgyakorlatokról, a meditációról és a stresszről, az életmódorvoslás szemével. Hogyan tarthatod meg a nyugalmad a hétköznapokban.",
     path: "/blog",
   }),
@@ -26,7 +26,7 @@ export default async function BlogPage() {
   return (
     <main className="py-16">
       <PageHeader eyebrow="Írások" title="Blog">
-        <p>Rövid írások a légzésről, a meditációról és arról, hogyan tarthatod meg a nyugalmad a hétköznapokban.</p>
+        <p>Szakmai cikkek a légzésről, a meditációról, a stresszről és az alvásról: mit tanít a hagyomány, és mit mond róla a kutatás. Forrásokkal, gyakorlati tanácsokkal, hogy a nyugalmad a hétköznapokban is megmaradjon.</p>
       </PageHeader>
 
       <section className="mt-14" aria-label="Bejegyzések">

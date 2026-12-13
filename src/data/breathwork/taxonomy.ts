@@ -109,8 +109,8 @@ export const EFFECTS: Record<BreathEffectId, { label: string; short: string; des
     description: "Lassú, megnyújtott kilégzésű légzés: erősíti a vagális szabályozást, csökkenti a szívfrekvenciát és az izgalmi szintet.",
   },
   szimpatikus: {
-    label: "Szimpatikus, energetizáló",
-    short: "Energetizáló",
+    label: "Szimpatikus, élénkítő",
+    short: "Élénkítő",
     description: "Gyors, aktív, hangsúlyos belégzésű vagy pumpáló légzés: emeli az éberséget és a szívfrekvenciát.",
   },
   egyensuly: {
@@ -197,7 +197,7 @@ export const CAUTION: Record<CautionLevel, { label: string; description: string 
   },
   fokozott: {
     label: "Fokozott óvatosság",
-    description: "Érezhető élettani hatású (vérnyomás, szívritmus, vér gázai); fokozatosan, a kizáró okok átgondolásával ajánlott.",
+    description: "Érezhető élettani hatású (vérnyomás, szívritmus, a vér oxigén- és szén-dioxid-szintje); fokozatosan, a kizáró okok átgondolásával ajánlott.",
   },
   magas: {
     label: "Magas kockázatú, felügyeletet igényel",
@@ -215,7 +215,7 @@ export const RISKS: Record<BreathRiskId, { label: string; warning: string }> = {
   hiperventillacio: {
     label: "Hiperventiláció",
     warning:
-      "A felgyorsított, mély légzés csökkenti a vér szén-dioxid-szintjét: zsibbadás, izomgörcs (tetánia), szédülés, szívdobogás, ritkán ájulás léphet fel, és az agyi erek szűkülése miatt hajlamos személyeknél epilepsziás roham is kiváltódhat. Pánikbetegségben, epilepsziában, szívbetegségben, várandósan nem ajánlott. Utána tilos azonnal légzésvisszatartásos merülést végezni. Csak ülve vagy fekve gyakorold: állva az ájulás eleséssel és sérüléssel járhat.",
+      "A felgyorsított, mély légzés csökkenti a vér szén-dioxid-szintjét: zsibbadás, izomgörcs (tetánia), szédülés, szívdobogás, ritkán ájulás léphet fel, és az agyi erek szűkülése miatt hajlamos személyeknél epilepsziás roham is kiváltódhat. Pánikbetegségben, epilepsziában, szívbetegségben, várandósan nem ajánlott. Utána tilos azonnal légzésvisszatartásos merülést végezni.",
   },
   tudopakolas: {
     label: "Tüdőpakolás és nyomásváltozás",
@@ -261,7 +261,7 @@ export const PHASES: Record<BreathPhaseKind, { label: string; short: string }> =
 /** Az állapot alapú ajánló. */
 export const STATES: Record<BreathStateId, { label: string; feeling: string; direction: string; why: string; caution?: string }> = {
   panik: {
-    label: "Akut stressz, pánik közeli állapot",
+    label: "Akut stressz, pánikközeli állapot",
     feeling: "Hevesen ver a szív, kapkodó, felső mellkasi légzés, szorító érzés, „nem kapok levegőt”.",
     direction: "Egy-két fiziológiás sóhaj, majd lassú, megnyújtott kilégzés orron át; semmi visszatartás, semmi gyorsítás.",
     why: "Pánik közelében a légzés gyakran túl gyors, és a vér CO2-szintje csökken, ami maga is fokozza a tüneteket. A hosszabb kilégzés a baroreflexen és a vagus-idegen át lassítja a szívet; a fiziológiás sóhaj második belégzése újranyithatja a kissé összeesett léghólyagocskákat, ami sokaknál gyorsan enyhíti a légszomj érzését.",
@@ -290,9 +290,9 @@ export const STATES: Record<BreathStateId, { label: string; feeling: string; dir
   elfojtott: {
     label: "Elfojtott feszültség, bent rekedt érzelmek",
     feeling: "Szorítás a mellkasban, összeszorított állkapocs, bent rekedt düh vagy sírás, „be vagyok zárva”.",
-    direction: "Enyhébb formában hangadás, oroszlánlégzés, mély, vibráló kilégzés; erőteljesebb formában aktív, alkalizáló vagy összekapcsolt légzés, kizárólag biztonságos keretben.",
-    why: "A hangos, aktív kilégzés és a test mozgása levezeti a felgyűlt szimpatikus feszültséget; a hiperventilációs technikák erős testi élménnyel (bizsergés, remegés) és érzelmi felszabadulással járhatnak, ezt a résztvevők gyakran megkönnyebbülésként írják le.",
-    caution: "A hiperventilációs és katarzis-alapú légzés kezeletlen trauma, PTSD, pánikbetegség, epilepszia, szívbetegség, magas vérnyomás, pszichiátriai betegség és várandósság esetén nem ajánlott. Kezdd a szelídebb, hangadásos formákkal, és az intenzív módszereket tapasztalt vezetővel végezd, soha ne víz közelében.",
+    direction: "Hangadás, oroszlánlégzés, mély, vibráló, de nem kapkodó kilégzés, egy kis mozgással: a feszültség kifelé, a kilégzéssel távozhat.",
+    why: "A hangos, aktív kilégzés és a test mozgása levezeti a felgyűlt szimpatikus feszültséget, a hosszabb kilégzés közben pedig a test lassan visszatalál a nyugalomhoz. Ha közben az érzelem túl erősre vált, a lassú, csendes kilégzés és a talp érzése segít visszajönni.",
+    caution: "Az intenzív, hiperventilációs vagy katarzis-alapú légzésmunka (például összekapcsolt légzés) nem önálló, otthoni gyakorlásra való, ezért itt nem ajánlom: kezeletlen trauma, PTSD, pánikbetegség, epilepszia, szívbetegség, magas vérnyomás, pszichiátriai betegség és várandósság esetén kifejezetten nem javasolt, és ha valaki kipróbálná, csak tapasztalt vezetővel, soha ne víz közelében.",
   },
   teljesitmeny: {
     label: "Vizsga, előadás, verseny előtt",

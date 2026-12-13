@@ -191,7 +191,7 @@ export const hinduJoga: Meditation[] = [
     goals: ["stressz", "fokusz", "onkutatas"],
     states: ["tulporgott", "szetszort", "ragodo"],
     summary:
-      "A természetes légzéshez kapcsolt mantra („So” belégzésre, „Ham” kilégzésre; vagy fordítva, „Ham-Sa”) figyelése, amely a hagyomány szerint magától, „ismétlés nélkül” zajlik. A Bihar-iskola formájában a légzés a test elülső és gerincmenti „pszichikus átjáróiban” halad.",
+      "A természetes légzéshez kapcsolt mantra („So” belégzésre, „Ham” kilégzésre; vagy fordítva, „Ham-Sa”) figyelése, amely a hagyomány szerint magától, „ismétlés nélkül” zajlik. A Bihar-iskola formájában a légzés a test elülső és gerinc menti „pszichikus átjáróiban” halad.",
     history: {
       period: "Upanisadok és tantrák (Kr. u. 1. évezred) · Bihar School of Yoga (20. század)",
       figures: ["Gorakhnáth (a hagyomány szerint)", "Szvámí Szatjánanda Szaraszvatí"],
@@ -199,7 +199,7 @@ export const hinduJoga: Meditation[] = [
       body: "A hagyomány szerint az ember naponta kb. 21 600 légvételt vesz, és minden légzés magától a „Hamsza” (hattyú, egyben „Az vagyok”) mantrát ismétli. Ezért nevezik „nem ismételt ismétlésnek” (adzsapá).\n\nSzvámí Szatjánanda a Meditációk a tantrákból című könyvében a gyakorlatot fokozatos, több szakaszos rendszerré dolgozta ki.",
     },
     method: {
-      anchor: "A természetes légzés és a hozzá kapcsolt So-Ham hangzás; haladó szinten a légzés útja az elülső (köldöktől torokig) és a gerincmenti átjáróban.",
+      anchor: "A természetes légzés és a hozzá kapcsolt So-Ham hangzás; haladó szinten a légzés útja az elülső (köldöktől torokig) és a gerinc menti átjáróban.",
       body: "A gyakorló először egyszerűen figyeli a természetes légzést, majd észreveszi (vagy hozzáilleszti), hogy a belégzés „So”, a kilégzés „Ham” hangot idéz. Az ismétlés nem aktív: a gyakorló „hallgatja” a légzés mantráját.\n\nA Bihar-iskola formájában a légzés figyelme a test elülső részén a köldök és a torok között, majd a gerinc mentén mozog fel és le, a légzés ütemében. A haladó szakaszokban a mantra elhalványul, és a gyakorló a „puszta létezés” érzetében pihen.",
       handling:
         "Elkalandozáskor a gyakorló visszatér a légzés hangjához. A légzést nem lassítja szándékosan; a lassulás magától következik be.",
@@ -223,7 +223,7 @@ export const hinduJoga: Meditation[] = [
       items: [
         "Légzéshez kötött szorongásban a légzés figyelése eleinte fokozhatja a feszültséget.",
         "Asztmában a légzés szándékos lassítása kerülendő.",
-        "A gerincmenti energiaáramlás képe fokozott érzékenységű személyeknél erős testi élményeket hozhat.",
+        "A gerinc menti energiaáramlás képe fokozott érzékenységű személyeknél erős testi élményeket hozhat.",
       ],
       safety: "A légzést ne irányítsd: csak figyeld. Ha kellemetlen, válts külső horgonyra.",
     },
@@ -835,7 +835,7 @@ export const hinduJoga: Meditation[] = [
     goals: ["onkutatas", "fokusz"],
     states: ["keresgelo"],
     summary:
-      "Gerincmenti légzésre és a pránának (életerő) a gerinc mentén való „keringetésére” épülő belső meditációs rendszer, amelyet beavatás (diksá) keretében adnak át. Paramahansza Jógánanda Egy jógi önéletrajza című könyve tette világszerte ismertté.",
+      "A gerinc menti légzésre és a pránának (életerő) a gerinc mentén való „keringetésére” épülő belső meditációs rendszer, amelyet beavatás (diksá) keretében adnak át. Paramahansza Jógánanda Egy jógi önéletrajza című könyve tette világszerte ismertté.",
     history: {
       period: "1861-től (Láhiri Mahásaja beavatása) · nyugaton 1920-tól",
       figures: ["Mahávatár Bábádzsí (a hagyomány szerint)", "Láhiri Mahásaja (1828-1895)", "Srí Juktésvar Giri", "Paramahansza Jógánanda (1893-1952)"],
@@ -849,7 +849,7 @@ export const hinduJoga: Meditation[] = [
         "A gondolatokat a légzés ritmusa és a gerincre irányuló figyelem csendesíti; a gyakorlás végén a gyakorló csendben, a szemöldökközre figyelve pihen meg.",
     },
     science: {
-      body: "A krija-jógára kevés célzott kutatás van, és ezek főként a rokon gyakorlatokra (pl. a Szudarsan krija nevű, eltérő ritmikus légzésre) vonatkoznak, amelyről Brown és Gerbarg (2005) kimutatták, hogy szorongásban, depresszióban és poszttraumás stresszben kiegészítő hatású lehet. A lassú, mély légzés a vagális tónust erősíti.\n\nA gerincmenti légzés figyelme az interoceptív tudatosságot is fejleszti.",
+      body: "A krija-jógára kevés célzott kutatás van, és ezek főként a rokon gyakorlatokra (pl. a Szudarsan krija nevű, eltérő ritmikus légzésre) vonatkoznak, amelyről Brown és Gerbarg (2005) kimutatták, hogy szorongásban, depresszióban és poszttraumás stresszben kiegészítő hatású lehet. A lassú, mély légzés a vagális tónust erősíti.\n\nA gerinc menti légzés figyelme az interoceptív tudatosságot is fejleszti.",
       mechanisms: [
         "Szabályozott, lassú légzés: vagális aktiváció",
         "Interoceptív figyelem a gerinc mentén",

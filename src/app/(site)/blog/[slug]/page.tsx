@@ -1,7 +1,7 @@
 import { cache } from "react";
+import { PathCta } from "@/components/path-cta-server";
 import { notFound } from "next/navigation";
 import { BlogArticle, BlogPostCard } from "@/components/blog";
-import { SkoolCta } from "@/components/skool-cta";
 import { CompassDivider } from "@/components/ornaments";
 import { BLOG_LIST_COLUMNS, excerptOf, type BlogListItem } from "@/lib/blog";
 import { linkedBlogSlugs, techniquesIn } from "@/lib/blog-links";
@@ -81,7 +81,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         inLanguage: "hu-HU",
         mainEntityOfPage: url,
         wordCount: post.body.split(/\s+/).filter(Boolean).length,
-        ...(post.cover_image_url ? { image: [post.cover_image_url] } : {}),
+        // Borítókép nélkül az általános megosztókép áll, hogy a cikk képes találatot is kaphasson (audit, 3. kör).
+        image: [post.cover_image_url ?? absoluteUrl("/opengraph-image.png")],
         author: { "@type": "Person", "@id": `${site}/#balint`, name: "Kardos Bálint", url: absoluteUrl("/rolam") },
         publisher: { "@id": `${site}/#organization` },
         isPartOf: { "@type": "Blog", "@id": `${absoluteUrl("/blog")}#blog`, name: "Kardos Bálint blogja", url: absoluteUrl("/blog") },
@@ -105,11 +106,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <div className="mx-auto mt-16 max-w-2xl">
         <CompassDivider className="mx-auto max-w-xs" />
         <div className="mt-10 rounded-lg border border-line bg-paper-deep/50 p-8 text-center">
-          <p className="font-serif text-2xl text-forest">Gyakorolj velem rendszeresen</p>
+          <p className="font-serif text-2xl text-forest">Kezdd el a gyakorlást</p>
           <p className="mx-auto mt-3 max-w-md leading-relaxed text-ink-soft">
-            Az Upāya Társaságban hétről hétre együtt gyakorlunk, lépésről lépésre haladva a légzéstől a meditációig.
+            Kezdd ingyenes eszközökkel otthon, vagy gyere el egy teljes napra, és tanuld meg személyesen, velem.
           </p>
-          <SkoolCta className="mt-6" event="skool-blog" />
+          <PathCta className="mt-6" center event="blog" />
         </div>
       </div>
 

@@ -657,6 +657,7 @@ export const sport: Breathwork[] = [
       rate: "30 légvétel kb. 2-3 perc alatt",
       pattern: "Erőteljes, gyors és teljes belégzés egy beállított ellenállású szelepen keresztül, majd lassú, laza kilégzés; 30 ismétlés, naponta kétszer.",
       pacer: true,
+      dose: { unit: "kor", options: [30], default: 30 },
     },
     summary:
       "Edzés egy légzésedző eszközzel, amelynek szelepe a belégzéssel szemben beállítható ellenállást ad, így a rekeszizom és a belégző izmok a többi izomhoz hasonlóan erősödnek. Napi kétszer 30 légvétel a maximális belégzési nyomás kb. 50 százalékán; sportolóknál javíthatja a teljesítményt, betegeknél a légszomjat csökkentheti.",

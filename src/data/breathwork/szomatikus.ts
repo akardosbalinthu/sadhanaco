@@ -26,6 +26,7 @@ export const szomatikus: Breathwork[] = [
       rate: "kb. 5-6/perc",
       pattern: "Nyugodt, teljes belégzés, majd mély, alacsony, a hasban és a mellkasban rezgő „vúúú” hang a kilégzés teljes hosszában; a hang végén szünet, amíg a következő belégzés magától megérkezik.",
       pacer: true,
+      dose: { unit: "kor", options: [3, 5, 10], default: 3 },
     },
     summary:
       "Nyugodt belégzés után mély, alacsony, a hasban rezgő „vúúú” hang a kilégzés teljes hosszában, mint egy távoli ködkürt. Peter Levine szomatikus traumaterapeuta technikája, amely a megnyújtott kilégzést a gége és a mellkas rezgésével kapcsolja össze; túlterheltség és szorongás esetén a lecsendesedést segíti.",
@@ -182,7 +183,7 @@ export const szomatikus: Breathwork[] = [
       pacer: false,
     },
     summary:
-      "Mély, szabad légzés olyan álló testtartásokban, amelyek a lábak terhelésével „földelik” a testet, és spontán izomremegést (vibrációt) váltanak ki. Alexander Lowen a reichiánus vegetoterápiából alakította ki; a testi feszülés érzékelését, a test „élettel telítését” és a feszültség levezetését szolgálja.",
+      "Mély, szabad légzés olyan álló testtartásokban, amelyek a lábak terhelésével a talajhoz kötik a testet, és spontán izomremegést (vibrációt) váltanak ki. Alexander Lowen a reichiánus vegetoterápiából alakította ki; a testi feszülés érzékelését, a test „élettel telítését” és a feszültség levezetését szolgálja.",
     history: {
       period: "1956-tól (New York)",
       figures: ["Alexander Lowen (1910-2008)", "John Pierrakos (1921-2001)", "Leslie Lowen"],
@@ -491,6 +492,7 @@ export const szomatikus: Breathwork[] = [
       rate: "kb. 6/perc",
       pattern: "Szabad, nem húzott orrbelégzés, majd lágyan leejtett állkapoccsal suttogott „á” hang a kilégzés természetes végéig; ezután a száj becsukódik, és a következő belégzés orron át magától érkezik.",
       pacer: true,
+      dose: { unit: "kor", options: [5], default: 5 },
     },
     summary:
       "Az Alexander-technika légzés- és hanggyakorlata: a gyakorló a nyelv hegyét az alsó fogak mögé helyezi, egy mosolyra gondol, lágyan leejti az állkapcsát, és a kilégzésen egy suttogott „á” hangot ad, majd becsukja a száját, és hagyja, hogy a belégzés orron át magától jöjjön. Énekesek, színészek, beszédhivatású emberek gyakorlata.",

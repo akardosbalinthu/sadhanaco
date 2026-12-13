@@ -88,7 +88,7 @@ export default async function ResultPage({ searchParams }: { searchParams: SP })
               {T.qualifiedCta} <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
             </Link>
           ) : (
-            <Link href="/nyilt-estek" className={buttonPrimary}>
+            <Link href="/elo-esemenyek#nyilt-estek" className={buttonPrimary}>
               {T.laterCta} <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
             </Link>
           )}

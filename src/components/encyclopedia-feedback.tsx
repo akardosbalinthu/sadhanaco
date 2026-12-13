@@ -1,9 +1,11 @@
 "use client";
 
+import { EmailInput } from "@/components/email-input";
 import { useActionState, useState } from "react";
 import { usePathname } from "next/navigation";
 import { buttonPrimary, inputClass, linkClass } from "@/components/ornaments";
 import { keepFields } from "@/lib/keep-fields";
+import { huDate, revisionFor } from "@/data/revisions";
 import { sendEncyclopediaFeedback, type FeedbackState } from "@/app/(site)/tudastar/feedback-actions";
 
 const label = "mb-1.5 block text-sm text-ink";
@@ -51,9 +53,8 @@ export function EncyclopediaFeedback({ collection }: { collection: string }) {
             </label>
             <label className="block">
               <span className={label}>E-mail-címed, ha választ kérsz (nem kötelező)</span>
-              <input
+              <EmailInput
                 name="email"
-                type="email"
                 maxLength={200}
                 autoComplete="email"
                 value={email}
@@ -84,6 +85,12 @@ export function EncyclopediaFeedback({ collection }: { collection: string }) {
           </button>
         </form>
       )}
+      <p className="mt-6 border-t border-line pt-4 text-sm leading-relaxed text-ink-soft">
+        Utolsó tartalmi átdolgozás: {huDate(revisionFor(collection))} ·{" "}
+        <a href="/tudastar/modszertan" className={linkClass}>
+          Hogyan készülnek az adatlapok?
+        </a>
+      </p>
     </section>
   );
 }

@@ -3,7 +3,9 @@ import { resolvedSiteUrl } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
 import { MEDITATIONS } from "@/data/meditations";
 import { BREATHWORKS } from "@/data/breathwork";
+import { ASANAS } from "@/data/asanas";
 import { MANTRAS } from "@/data/mantras";
+import { trainingPath } from "@/lib/training-path";
 
 /** A nyilvános, keresőben megjelenő oldalak. A lastModified az oldal utolsó lényeges tartalmi változása. */
 const PAGES: {
@@ -12,24 +14,31 @@ const PAGES: {
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   lastModified: string;
 }[] = [
-  { path: "/", priority: 1, changeFrequency: "weekly", lastModified: "2026-12-07" },
-  { path: "/ingyenes", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-07" },
-  { path: "/nyilt-estek", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-12-07" },
-  { path: "/rolam", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
+  { path: "/", priority: 1, changeFrequency: "weekly", lastModified: "2026-12-12" },
+  { path: "/ingyenes", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-12" },
+  { path: "/elo-esemenyek", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-12-12" },
+  { path: "/upaya-tarsasag", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-12" },
+  { path: "/ut", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-12" },
+  { path: "/rolam", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-12" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly", lastModified: "2026-12-08" },
   { path: "/tudastar", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
+  { path: "/tudastar/modszertan", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-10" },
+  { path: "/asanak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-10" },
+  { path: "/asanak/csoportok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-10" },
+  { path: "/asanak/tervezo", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-10" },
+  { path: "/eletmod-terkep", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/legzestechnikak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/legzestechnikak/iranyzatok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/meditaciok", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/meditaciok/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/mantrak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-07" },
   { path: "/mantrak/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-07" },
-  { path: "/aszf", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-04" },
-  { path: "/adatkezeles", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-07" },
+  { path: "/aszf", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-12" },
+  { path: "/adatkezeles", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-12" },
   { path: "/impresszum", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-11-25" },
 ];
 
-// Óránként frissül, hogy az új Nyílt Estek is bekerüljenek.
+// Óránként frissül, hogy az új Meditációs Estek is bekerüljenek.
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -41,11 +50,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: p.priority,
   }));
 
-  // A meghirdetett Nyílt Estek saját oldalai (Event strukturált adattal). Hiba esetén a lista nélkül is működik.
+  // A meghirdetett Meditációs Estek saját oldalai (Event strukturált adattal). Hiba esetén a lista nélkül is működik.
   let events: MetadataRoute.Sitemap = [];
   try {
     const { data } = await createPublicClient().rpc("public_open_evenings");
     events = (data ?? []).map((e) => ({ url: `${base}/nyilt-estek/${e.id}`, changeFrequency: "weekly" as const, priority: 0.6 }));
+    // Az egynapos tréningek saját oldalai.
+    const { data: trainings } = await createPublicClient().rpc("public_trainings");
+    events.push(...(trainings ?? []).map((t) => ({ url: `${base}${trainingPath(t.id)}`, changeFrequency: "weekly" as const, priority: 0.8 })));
   } catch {
     events = [];
   }
@@ -54,13 +66,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const { data } = await createPublicClient().from("blog_posts").select("slug, updated_at").order("published_at", { ascending: false });
     posts = (data ?? []).map((p) => ({ url: `${base}/blog/${p.slug}`, lastModified: p.updated_at, changeFrequency: "monthly" as const, priority: 0.6 }));
+    // A bloglista dátuma a legutóbb módosított bejegyzésé (audit, 3. kör), ha az későbbi a rögzítettnél.
+    const latest = (data ?? []).map((p) => p.updated_at).sort().at(-1);
+    const blogRow = pages.find((r) => r.url === `${base}/blog`);
+    if (blogRow && latest && new Date(latest) > new Date(blogRow.lastModified as string)) blogRow.lastModified = latest;
   } catch {
     posts = [];
   }
-  // A Világ Meditációs Enciklopédiája adatlapjai (statikusak).
+  // A Meditációk Enciklopédiája adatlapjai (statikusak).
   const meditations: MetadataRoute.Sitemap = MEDITATIONS.map((m) => ({
     url: `${base}/meditaciok/${m.slug}`,
     lastModified: "2026-12-07",
+    changeFrequency: "yearly" as const,
+    priority: 0.5,
+  }));
+  const asanas: MetadataRoute.Sitemap = ASANAS.map((a) => ({
+    url: `${base}/asanak/${a.slug}`,
+    lastModified: "2026-12-10",
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
@@ -76,5 +98,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
-  return [...pages, ...posts, ...breathworks, ...meditations, ...mantras, ...events];
+  return [...pages, ...posts, ...asanas, ...breathworks, ...meditations, ...mantras, ...events];
 }

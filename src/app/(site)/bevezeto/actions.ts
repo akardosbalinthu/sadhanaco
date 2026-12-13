@@ -2,9 +2,7 @@
 
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { sendEmail } from "@/lib/email";
-import { INTRO } from "@/lib/intro";
-import { resolvedSiteUrl } from "@/lib/site";
+import { requestIntroSubscription } from "@/lib/intro-subscribe";
 
 export type IntroState =
   | { status: "idle" }
@@ -16,6 +14,7 @@ const schema = z.object({
   email: z.string().trim().toLowerCase().email().max(200),
   privacy: z.literal("on"),
   source: z.string().max(120).optional(),
+  marketing: z.literal("on").optional(),
 });
 
 const MESSAGES: Record<string, string> = {
@@ -34,42 +33,16 @@ export async function subscribeIntro(_prev: IntroState, fd: FormData): Promise<I
     const v = fd.get(k);
     return typeof v === "string" && v.trim() !== "" ? v : undefined;
   };
-  const parsed = schema.safeParse({ firstName: str("firstName"), email: str("email"), privacy: str("privacy"), source: str("source") });
+  const parsed = schema.safeParse({ firstName: str("firstName"), email: str("email"), privacy: str("privacy"), source: str("source"), marketing: str("marketing") });
   if (!parsed.success) {
     const k = String(parsed.error.issues[0]?.path?.[0] ?? "");
     return { status: "error", message: MESSAGES[k] ?? "Kérlek, ellenőrizd a megadott adatokat." };
   }
   const d = parsed.data;
 
-  const { data, error } = await createAdminClient().rpc("subscribe_intro", {
-    p_email: d.email,
-    p_first_name: d.firstName,
-    p_source: d.source ?? "",
-    p_consent: true,
-  });
-  if (error || !data) {
-    return { status: "error", message: "Most nem sikerült a feliratkozás. Kérlek, próbáld újra pár perc múlva." };
-  }
-  const r = data as { status: "pending" | "already" | "throttled"; confirm_token?: string; first_name?: string };
-  if (r.status === "already") return { status: "done", email: d.email, already: true };
-  if (r.status === "throttled") return { status: "done", email: d.email, already: false };
-
-  const link = `${resolvedSiteUrl().replace(/\/$/, "")}/bevezeto/megerosites?t=${r.confirm_token}`;
-  const sent = await sendEmail(
-    d.email,
-    "Erősítsd meg a feliratkozásod",
-    [
-      `Kedves ${r.first_name ?? d.firstName}!`,
-      `Köszönöm, hogy feliratkoztál az ingyenes, 14 napos bevezetőre (${INTRO.name}).`,
-      "Egy kattintás még hiányzik: erősítsd meg, hogy ez a te e-mail-címed. Utána rögtön indul az első levél.",
-      "Ha nem te iratkoztál fel, nyugodtan hagyd figyelmen kívül ezt a levelet, és nem kapsz tőlem többet.",
-      "Bálint",
-    ],
-    { href: link, label: "Megerősítem a feliratkozást" },
-  );
-  if (!sent.ok) {
-    return { status: "error", message: "Most nem sikerült elküldeni a megerősítő levelet. Kérlek, próbáld újra pár perc múlva." };
-  }
+  const r = await requestIntroSubscription({ email: d.email, firstName: d.firstName, source: d.source ?? "", marketing: d.marketing === "on" });
+  if (!r.ok) return { status: "error", message: r.message };
+  if (r.already) return { status: "done", email: d.email, already: true };
   return { status: "done", email: d.email, already: false };
 }
 

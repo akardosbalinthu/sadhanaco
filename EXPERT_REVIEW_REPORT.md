@@ -1,471 +1,318 @@
-# Szakmai lektori jelentés: gyakorlásbiztonság, idegtudomány, jógaanatómia, pedagógia
+# Szakmai lektori audit: akardosbalint.hu (Upāya Társaság)
 
-**Vizsgált ág:** `claude/festive-cray-fvoh1p` · **Dátum:** 2026. december 13. · **Mód:** csak olvasás (egyetlen forrásfájl sem módosult)
+Készült: 2026. december 12. · Vizsgált állapot: `claude/vibrant-franklin-yxh4jo` ág, `3ea078c` commit, valamint az éles adatbázis `blog_posts` táblája (csak olvasó lekérdezéssel)
+Módszer: csak olvasás. Forrásfájl nem változott, ez a riport az egyetlen új fájl.
 
-**Bizottság (egy személyben):** mesteri jógaoktató (E-RYT 500+) · jógaanatómiai specialista · légzés- és meditációs mester · életmódorvos · klinikai idegtudós
+> **Állapot (2026. december 12., javítás után):** a 🔴 és 🟠 tételek javítva: 3.1 (adagolt ütemező, `dose`), 3.2 (az állapot szerinti ajánló nem ajánl felügyeletet igénylő technikát), 3.3 (biztonsági blokk az ütemező előtt), 3.4 (haladó nyilatkozat a 4–5. nehézségnél), 3.5 (blogcikk, élesen alkalmazott migráció), 3.6 (tréningszöveg), 3.7 (lótuszülés mesterkurzus), 3.8 (tervező: sérv, szívbetegség, csontritkulás, friss műtét), 3.9 (tolerancia-ablak), valamint a mátrix narancs tételei (oroszlánlégzés és IMT körszám, egyperces légzés nyilatkozata, trauma-tétel az intenzív meditációknál). A 🟡 tételek (3.10–3.17) nyitottak. Az alábbi szöveg a javítás előtti állapotot írja le.
 
-## Javítási állapot (2026. december 13., második kör)
+**A lektori bizottság nézőpontjai:** E-RYT 500 jógamester, funkcionális jógaanatómus, légzés- és meditációs mester, életmódorvos, idegtudós.
 
-Az összes 🔴 kritikus és 🟡 finomhangolási észrevétel javítva, a 🟠 fontos észrevételek közül mindaz, ami a repóban elvégezhető. A lenti 1–7. fejezet az **eredeti audit** állapotát rögzíti; a javítások tételes listája a **8. fejezetben** van.
+**Vezérelv:** egy kezdő, egyedül, otthon, oktató nélkül biztonságosan gyakorolhasson-e abból, amit az oldalon olvas és használ?
 
-| Terület | Audit | Javítás után |
-| --- | --- | --- |
-| Gyakorlásbiztonság és kockázatminimalizálás | 7/10 | **9/10** |
-| Kontraindikációk és orvosi/jogi felelősségvállalás | 8/10 | **9/10** |
-| Idegrendszeri és neurobiológiai pontosság | 6/10 | **8,5/10** |
-| Jógaanatómiai és biomechanikai precizitás | 5/10 | **8/10** |
-| Légzés-, meditációs pedagógia és tradicionális hitelesség | 7/10 | **8,5/10** |
-| Interaktív eszközök és UX biztonsági kialakítás | 6/10 | **8,5/10** |
-| **Átlag** | 6,5 | **8,6** |
+## Vizsgált tartalmi rétegek
 
-Ellenőrzés: `check-breathwork` 84/0 hiba (6 új biztonsági szabállyal), `check-meditations` 118/0, `check-mantras` 77/0, `check-crosslinks` OK, `tsc --noEmit` és `eslint` hibátlan; az ütemezőt böngészőben is kipróbáltuk (4-7-8: a kontraindikációk az ütemező fölött, 4 kör után automatikus leállás, tartás nélküli és gyorsított változat helyes ritmussal; az egyperces légzésnél nincs ütemező; ülésbiztonsági blokk a zazen adatlapon).
-
-A 10/10-hez hiányzó rész a repón kívül van: a Skool-videók, hanganyagok, a lótuszkurzus és az ászana-videótár a 7. fejezet listája szerint, valamint a belépési önértékelés tényleges beépítése a Skoolba.
-
----
-
-## 0. A vizsgálat terjedelme és módszere
-
-| Réteg | Fájlok | Mennyiség |
-| --- | --- | --- |
-| Légzéstechnikai Enciklopédia | `src/data/breathwork/*.ts`, `src/app/(site)/legzestechnikak/**` | 84 adatlap |
-| Meditációs Enciklopédia | `src/data/meditations/*.ts`, `src/app/(site)/meditaciok/**` | 118 adatlap |
-| Mantraenciklopédia | `src/data/mantras/*.ts`, `src/app/(site)/mantrak/**` | 77 adatlap (alacsony fizikai kockázat, csak terminológiai átnézés) |
-| Interaktív eszközök | `src/components/breath-pacer.tsx`, `src/components/breath-rhythm.tsx`, `src/app/(site)/legzestechnikak/browser.tsx`, `src/components/quiz.tsx` | ütemező, ritmusjelző, állapot-ajánló, kvíz |
-| Belső tananyag | `docs/tananyag.md` (a Skool-tananyag szakmai törzse) | 3 szakasz, 6 tréning/IP |
-| Tananyag-kvíz | `src/app/(site)/kviz/jelenlet/page.tsx` | 6 kérdés |
-| 14 napos e-mail bevezető | `src/lib/intro-letters.ts` | 15 levél |
-| Blog-piszkozatok | `docs/blog-piszkozatok/01–03` | 3 cikk |
-| Alapozó szövegek, jogi oldalak | `src/data/encyclopedia-basics.ts`, `src/app/(site)/aszf/page.tsx`, `rolam`, főoldal | |
-| Ellenőrző szkriptek | `scripts/check-breathwork.ts` stb. | |
-
-A 84 légzéstechnika ritmus-, nehézség-, kockázati és ütemező-adatait programmal kigyűjtöttük (tsx-szel, a `BREATHWORKS` tömbből), így az alábbi ütemező-elemzés minden technikára kiterjed.
-
-**Nem vizsgálható (nincs a repóban):** a Skoolon lévő videók és hanganyagok, a *Biztonságos lótuszülés mesterkurzus* tartalma, az ászana-videótár, a recepttár, az élő alkalmak. Ezekre a 7. fejezet ad ellenőrzőlistát.
+| Réteg | Forrás | Mit néztem |
+|---|---|---|
+| Légzéstechnikák (84) | `src/data/breathwork/*.ts`, `taxonomy.ts` | Szkripttel mind a 84 adatlap: ritmus, tartások, légzésszám, kockázati jelölők, stopszabály, víz és vezetés, várandósság, epilepszia, zöldhályog |
+| Meditációk (118) | `src/data/meditations/*.ts`, `taxonomy.ts` | Szkripttel mind a 118: trauma, tolerancia-ablak, földelő alternatíva, pszichiátriai kizárás, kezdő akadályok |
+| Ászanák (164) | `src/data/asanas/*.ts` | Szkripttel mind a 164: fordított helyzetek és zöldhályog, porckorong, éles fájdalom, kellékek; kézzel a lótusz és a vállállás |
+| Mantrák (77) | `src/data/mantras` | Egészségi ígéretek (nincs) |
+| Légzésütemező | `src/components/breath-pacer.tsx`, `legzestechnikak/[slug]/page.tsx` | Alapértékek, időtartamok, tartások, figyelmeztetések sorrendje |
+| Ajánlók és eszközök | `legzestechnikak/browser.tsx`, `meditaciok/browser.tsx`, `lib/asana-planner.ts`, `components/plan-view.tsx`, `lib/lifestyle-compass.ts`, `components/start-guide.tsx` | Állapot szerinti ajánlás, panaszszűrés, biztonsági keret |
+| Levelek és tréning | `lib/intro-letters.ts` (16 levél), `lib/training-path.ts`, `lib/trainings.ts`, `elo-esemenyek/trening/[id]/page.tsx` | Stopszabályok, ígéretek, légzési utasítások |
+| Közösség | `lib/community.ts` | Mesterkurzus-ígéretek |
+| Blog | DB `blog_posts` (1 közzétett, 2 piszkozat), `docs/blog-piszkozatok/` | Biztonsági keret, állítások |
+| Jogi és módszertani | `aszf/page.tsx`, `tudastar/modszertan/page.tsx`, `data/encyclopedia-basics.ts` | Orvosi felelősségkizárás |
+| Egyéb | `kviz/jelenlet/page.tsx` (noindex) | Idegrendszeri állítások |
 
 ---
 
-## 1. Szakmai bizottsági összefoglaló és értékelés
+## 1. Bizottsági pontszámok
 
-| Terület | Pontszám | Indoklás röviden |
-| --- | --- | --- |
-| Gyakorlásbiztonság és kockázatminimalizálás | **7/10** | Az enciklopédiák biztonsági rétege kiemelkedően alapos (egységes kockázati címkék, víz/vezetés tilalom, stop-szabályok). A **belső tananyag** viszont felügyelet nélküli online közegben olyan technikákat tanít, amelyeket a saját enciklopédia „magas kockázatú, felügyeletet igényel” kategóriába sorol. |
-| Kontraindikációk és orvosi/jogi felelősségvállalás | **8/10** | Minden adatlapon van kontraindikáció és orvosi kizáró nyilatkozat; az ÁSZF „nem egészségügyi szolgáltatás” pontja jó. Hiányzik a belépéskori egészségügyi önértékelés (szűrés) a Skool-tananyag előtt, és az e-mail bevezetőben csak az első levél hordoz biztonsági láblécet. |
-| Idegrendszeri és neurobiológiai pontosság | **6/10** | Az enciklopédia élettana (hipokapnia, agyi vazokonstrikció, Bohr-effektus árnyalt kezelése, polivagális elmélet vitatottságának jelzése) példás, **8–9/10** szintű. A belső tananyag és a kvíz azonban több neuro-mítoszt tartalmaz (agyfélteke-szinkronizáció, nádí = szimpatikus/paraszimpatikus, csakra = plexus/mirigy, prána = ATP, „a DMN teljes lecsendesítése”), ez húzza le az összpontszámot. |
-| Jógaanatómiai és biomechanikai precizitás | **5/10** | Az ülőpózok (padmászana, szidhászana, vadzsrászana) 58 helyen szerepelnek, egységes ízületvédelmi útmutató nélkül; a lótuszülés-kurzus „biztonságos” ígérete nem támasztható alá a repóban. Az e-mail bevezető mozgásanyaga biztonságos, de hiányzik a csontritkulás/porckorongsérv módosítás. |
-| Légzés-, meditációs pedagógia és tradicionális hitelesség | **7/10** | A fokozatosság, a kezdő/haladó bontás és az elakadások kezelése jó. A tananyagban jelöletlen hibrid protokollok (pl. „teljes fiziológiai sóhaj dupla antar és bahja kumbhakával”), a Sama Vritti és a dobozlégzés összemosása, valamint ezoterikus zárórituálék („szívcsakra-nyitás”, „harmadik szem csakra tisztítása”) gyengítik. |
-| Interaktív eszközök és UX biztonsági kialakítás | **6/10** | Az ütemező kapuja (kötelező nyilatkozat, magas kockázatnál tiltás, automatikus leállás, csökkentett mozgás) jó alap. Súlyos hiba: az időtartam-választó nem technikára szabott (a 4-7-8 alapértelmezésben túllépi a saját adatlap 8 körös felső határát), a hosszabb tartások nem rövidíthetők, és „alap” szintnél a kontraindikációk az ütemező **alatt** jelennek meg, miközben a jelölőnégyzet azt állítja, hogy a felhasználó már elolvasta őket. |
-
-**Összkép:** az enciklopédiák szakmailag a magyar nyelvű online tér legjobbjai közé tartoznak; a kockázat fő forrása **a belső tananyag és az enciklopédia közti ellentmondás**, valamint az ütemező néhány paramétere. A javítások többsége adat- és szövegszintű, gyorsan elvégezhető.
+| Kategória | Pont (1-10) | Indoklás egy mondatban |
+|---|---|---|
+| Gyakorlásbiztonság | **7** | Az adatlapok kockázati rendszere kiemelkedő, de az ütemező és az állapot-ajánló kikerülheti a saját adatlapok adagolási korlátait. |
+| Kontraindikációk és orvosi/jogi keret | **8** | 84/84 légzés-, 118/118 meditáció- és 164/164 ászana-adatlapon van szintezett ellenjavallat; az ÁSZF és a módszertani oldal korrekt; a tervező panaszlistája szűk. |
+| Idegrendszeri pontosság | **8** | A CO₂, a hipokapnia, az agyi érszűkület és a polivagális elmélet vitatottsága szakszerűen szerepel; néhány marketing-mondat („mindig segít”, „lélegezz mélyen”) ellentmond ennek. |
+| Jógaanatómia | **8** | A lótusz a csípő kifelé forgatásából indul, minden fordított helyzetnél szerepel a zöldhályog, a vállállás takarós; az általános „éles fájdalom = stop” szabály nem minden felületen látszik. |
+| Légzés- és meditációs pedagógia, hagyomány | **7** | A hagyományhűség és a forrásolás magas szintű; a tolerancia-ablak és a földelő alternatíva rendszerszinten hiányzik. |
+| Interaktív eszközök és UX-biztonság | **6** | Az ütemező nyilatkozata jó, de az időtartama nem függ a technikától, és az alap szintű adatlapokon a kontraindikáció az ütemező alatt van. |
 
 ---
 
-## 2. Kritikus biztonsági riasztások (Red Flags, azonnal javítandó)
+## 2. Vörös zászlók (azonnali javítást igényel)
 
-| # | Riasztás | Hely | Kockázat |
-| --- | --- | --- | --- |
-| **RF-1** | Az IP 1 zárásaként **Alkaline breathing** szerepel, amelyet a saját enciklopédia „magas kockázatú, felügyeletet igényel” szintre sorol, és ütemezőt sem ad hozzá. | `docs/tananyag.md:49` vs. `src/data/breathwork/katarzis.ts:6` (level: `magas`, difficulty 4) | Felügyelet nélküli, otthoni hiperventiláció + kilégzés utáni tartás kezdőknél (9 hét gyakorlás után): ájulás, tetánia, epilepsziás roham, pánik; kádban/zuhany alatt végezve halálos. |
-| **RF-2** | Az IP 3-ban **Osho csakra-meditáció** (a leírás alapján a Csakra Légzés: álló helyzetű, gyors, szájon át végzett légzés), amelyet az enciklopédia `magas` szintűnek jelöl. | `docs/tananyag.md:125`, `:144` vs. `src/data/meditations/osho.ts:284` (level `magas`), `:340` (testtartás: „Állás laza térdekkel”) | Állva végzett hiperventiláció: ájulás és elesés; disszociáció; kizáró okok szűrése nélkül. |
-| **RF-3** | A 4-7-8 légzés ütemezője alapértelmezésben **3 percre** áll (kb. 10 kör), 5 perc is választható (kb. 16 kör), miközben az adatlap szerint kezdőknek legfeljebb 4 kör, és „Ne végezz 8 körnél többet egyszerre”. | `src/components/breath-pacer.tsx:10`, `:20` vs. `src/data/breathwork/klinikai.ts:323`, `:329` | Saját biztonsági szabály megsértése az eszköz által; szédülés, pánikra hajlamosaknál légszomj-élmény. |
-| **RF-4** | „Alap” óvatossági szintű technikáknál a kontraindikációs blokk az ütemező, a tudományos rész és a javallatok **után** jelenik meg, de az ütemező jelölőnégyzete azt nyilatkoztatja: „Elolvastam az adatlap kontraindikációit”. | `src/app/(site)/legzestechnikak/[slug]/page.tsx:141`, `:267–277`, `:324`; `src/components/breath-pacer.tsx:152` | A felhasználó olyan szövegre tesz nyilatkozatot, amelyet nem látott; jogi és gyakorlati kockázat (pl. 4-7-8, dobozlégzés, taktikai légzés tartásai szívbetegségben). |
-| **RF-5** | A **Sétáló légzésvisszatartás** adatlapja vízben „edző felügyeletével” megengedi a gyakorlást, haladó szinten pedig kerékpározás közben ajánl tartásokat; ez ellentmond a saját `viz` figyelmeztetésnek („Soha ne gyakorold vízben…”). | `src/data/breathwork/sport.ts:148`, `:159` | Hipoxiás eszméletvesztés vízben (sekélyvízi ájulás) és kerékpáron (bukás). |
-| **RF-6** | Az „Elfojtott feszültség” állapot-ajánló a **Wim Hof** és az **Alkaline breathing** (mindkettő `magas`) adatlapjára is irányít; a meditációs „Tompa, lefagyott” állapot (amelynek leírása disszociatív tüneteket tartalmaz: „elszakadtság a testtől, semmit sem érzek”) Osho dinamikus, Csakra Légzés és Misztikus Rózsa (`magas`) gyakorlatokat ajánl. | `src/data/breathwork/katarzis.ts:17`, `:97`; `src/data/meditations/osho.ts:33`, `:296`, `:486`; `src/data/meditations/taxonomy.ts:253–258` | Érzelmileg terhelt, esetleg disszociatív felhasználó önkiválasztással intenzív katarzis- és hiperventilációs technikákhoz jut. |
-| **RF-7** | A Skool-tananyag (heti 3–7 × 45–90 perces ülések, kumbhaka, Kapalabhati, Trataka, Osho-gyakorlat) elé **nincs belépési egészségügyi önértékelés**, és nincs dokumentált „mit tegyek, ha rosszul vagyok” protokoll vagy elérhetőség. | `docs/tananyag.md` egésze; `src/lib/community.ts` | A meditációs nemkívánatos események (pl. Britton és mtsai 2021: a gyakorlók kb. 6–14%-ánál tartós negatív hatás) kezelése nincs megtervezve. |
+1. **🔴 A légzésütemező túllépi a saját adatlap adagolási korlátját.** A 4-7-8 légzésnél az adatlap szerint „Ne végezz 8 körnél többet egyszerre”, és kezdőknek 4 kört ajánl. Az ütemező alapból 3 percig fut (kb. 9,5 kör), 10 perces módban kb. 32 kört vezet, minden körben 7 másodperces tartással. Ugyanez a minta enyhébben 12 további technikánál is előfordul (oroszlánlégzés: 3 ismétlés helyett 26-86).
+2. **🔴 A „Hogy vagy most?” állapot-ajánló magas kockázatú hiperventillációs és katarzis-technikákat listáz érzelmileg sérülékeny állapotokra.** A „Elfojtott feszültség” állapotban szerepel a Wim Hof-módszer és az alkaline breathing (mindkettő „magas”). A „Tompa, lefagyott” meditációs állapotban, amelynek a saját figyelmeztetése disszociációt említ, szerepel az Osho dinamikus, az Osho csakralégzés és az Osho misztikus rózsa (mindhárom „magas”).
 
 ---
 
-## 3. Részletes lektori észrevételek
+## 3. Részletes találatok
 
-### 3.1 Interaktív eszközök (ütemező, ajánló, kvíz)
+### 3.1 [Interaktív eszközök · Légzés | 🔴] Az ütemező időtartama nem függ a technika adagolásától
 
-**[UI-biztonság | 🔴 Kritikus] Az ütemező időtartama nem technikára szabott**
-- **Hely:** `src/components/breath-pacer.tsx:10`, `:20`
-- **Eredeti kód:**
+- **Hely:** `src/components/breath-pacer.tsx:10` és `:27`, `src/data/breathwork/klinikai.ts:323`, `:329`
+- **Eredeti kód/szöveg:**
   ```ts
-  const MINUTES = [1, 3, 5] as const;
+  const MINUTES = [1, 3, 5, 10] as const;
   const [minutes, setMinutes] = useState<(typeof MINUTES)[number]>(3);
   ```
-- **Elemzés:** Minden technika ugyanazt az 1/3/5 perces választót kapja. Ütközések a saját adatlapokkal:
-  - 4-7-8 (`klinikai.ts:329`): kezdőknek 4 kör, max. 8 kör → az alapértelmezett 3 perc kb. 10 kör.
-  - Oroszlánlégzés (`kundalini.ts:150`): kezdőknek 3 ismétlés → 3 perc kb. 26 erőteljes „há” kilégzés (garat- és hangszalag-terhelés, enyhe hipokapnia).
-  - Egyperces légzés (`kundalini.ts:157`): kezdőknek 3 perc → az 5 perces opció túllépi.
-- **Javasolt megoldás:** a `BreathRhythm` típusba kerüljön technikánkénti korlát, és az ütemező ebből dolgozzon:
-  ```ts
-  // src/types/breathwork.ts
-  export type BreathRhythm = {
-    // ...
-    /** Kezdő felső határ: legfeljebb ennyi kör egy alkalommal (pl. 4-7-8: 4, oroszlánlégzés: 3). */
-    pacerMaxCycles?: number;
-    /** Választható percek; ha hiányzik: [1, 3, 5]. */
-    pacerMinutes?: number[];
-  };
-  ```
-  ```ts
-  // breath-pacer.tsx: kör alapú leállás, ha van pacerMaxCycles
-  if (nextIndex === 0 && (t >= run.sessionEnd || (maxCycles && run.cycle + 1 >= maxCycles))) { stop(true); return; }
-  ```
-  Az alapértelmezett időtartam legyen **1 perc** minden tartásos technikánál.
+  > „Ne végezz 8 körnél többet egyszerre.” · „4 kör gyorsabb számolással, ülve.” (4-7-8 légzés)
+- **Szakmai és biztonsági elemzés:** Az ütemező mindegyik technikánál ugyanazt a négy időtartamot kínálja, 3 perces alapértékkel. A 4-7-8 légzés egy köre 19 másodperc, ezért a felhasználó az alapbeállítással is túllépi az adatlapon írt legfeljebb 8 kört; 10 percnél négyszeresen. A klasszikus forrás (Weil) is 4 körrel kezd, és a tartás hipoxiás és vagális hatása miatt kezdőknél ájulásérzést okozhat, főleg fekve, elalvás előtt, ahol senki nem figyel. A légzés- és meditációs mester és az idegtudós egybehangzó véleménye: egy önálló otthoni eszközben az adagolás a legfontosabb biztonsági paraméter, és ennek technikánként kell érvényesülnie. Lásd a 4.1 mátrixot a további 12 eltérésért.
+- **Lektorált, javasolt megoldás:** Legyen a `BreathRhythm` típusban technikánkénti `maxCycles` vagy `maxMinutes` és `defaultMinutes` mező. Az ütemező csak az ennél nem hosszabb időket kínálja, vagy körszámban fusson. A 4-7-8-nál: alapból 4 kör, legfeljebb 8, utána automatikus leállás ezzel a szöveggel: „Elérted az ajánlott 4 kört. Lélegezz most néhány percig természetesen.” Az ellenőrző szkript (`check-breathwork.ts`) vizsgálja, hogy a `maxCycles × ciklusidő` ne lépje túl a `practice.beginner` értékét.
 
-**[UI-biztonság | 🔴 Kritikus] A kontraindikációk az ütemező alatt jelennek meg „alap” szintnél**
-- **Hely:** `src/app/(site)/legzestechnikak/[slug]/page.tsx:141`, `:267`, `:324`
-- **Eredeti kód:**
+### 3.2 [Pedagógia · Trauma · UX | 🔴] Az állapot-ajánló magas kockázatú technikát kínál érzelmi állapotokra
+
+- **Hely:**
+  - `src/app/(site)/legzestechnikak/browser.tsx:62-74`;
+  - `src/data/breathwork/taxonomy.ts:290-296`;
+  - `src/data/breathwork/katarzis.ts:17`, `:97` (alkaline breathing, Wim Hof: `states: ["elfojtott"]`);
+  - `src/data/meditations/taxonomy.ts:251-257`;
+  - `src/data/meditations/osho.ts` (`osho-dinamikus`, `osho-csakra-legzes`, `osho-misztikus-rozsa`: `states` tartalmazza a `befagyott` állapotot).
+- **Eredeti kód/szöveg:**
+  ```ts
+  (!f.allapot || c.states.includes(f.allapot)) &&
+  // Állapot szerinti ajánlásnál a kíméletesebb, egyszerűbb technikák kerülnek előre.
+  ```
+  > „erőteljesebb formában aktív, alkalizáló vagy összekapcsolt légzés, kizárólag biztonságos keretben.”
+  > „enyhébb esetben aktív, katarzis-alapú gyakorlatok.” (Tompa, lefagyott, elfojtott)
+- **Szakmai és biztonsági elemzés:** Az ajánló azt kérdezi: „Hogy vagy most?”. Aki erre a kérdésre válaszol, éppen benne van az állapotban: elfojtott dühvel, sírással, lefagyással, testtől való elszakadással. A traumaérzékeny gyakorlat alapelve, hogy ilyenkor a tolerancia-ablakba visszahozó, szabályozó (lassú, földelő, nyitott szemű, mozgásos) eszköz jön először. Az intenzív, hipokapniát vagy katarzist kiváltó módszer ezt az ablakot tovább szűkítheti: disszociációt, pánikot, tetániát okozhat. A rendezés a kíméletesebbet előre teszi, és a kártyán ott a „magas” jelölés, de a találatok között a magas kockázatú tétel így is ott van, egy kattintásra. Az idegtudós és az életmódorvos szerint ez a felület önkezelési ajánlásként hat, ezért itt nem elég a jelölés.
+- **Lektorált, javasolt megoldás:** Állapot szerinti szűrésnél a `cautionLevel === "magas"` tételek ne jelenjenek meg. A „fokozott” tételek külön, összecsukott blokkba kerüljenek ezzel a felirattal: „Ezek erősebb hatásúak: csak akkor, ha már jól ismered őket, és nem vagy most túlterhelt állapotban.” A `STATES.elfojtott.direction` második felét („erőteljesebb formában…”) tegyük át a `caution` mezőbe. A `befagyott` állapotból vegyük ki a három Osho-technikát; ott a földelő, mozgásos (sétáló meditáció, zhan zhuang, baduanjin) gyakorlatok maradjanak.
+
+### 3.3 [UX-biztonság | 🟠] Alap szintű adatlapon az ütemező a kontraindikáció előtt áll
+
+- **Hely:** `src/app/(site)/legzestechnikak/[slug]/page.tsx:149`, `:275-278`, `:332`; `src/components/breath-pacer.tsx:254-260`
+- **Eredeti kód/szöveg:**
   ```tsx
   const safetyFirst = b.contraindications.level !== "alap";
   {safetyFirst && <SafetyBlock b={b} />}
-  {showPacer && r.steps ? (<BreathPacer steps={r.steps} />) : (...)}
+  <BreathPacer steps={r.steps} />
   ...
   {!safetyFirst && <SafetyBlock b={b} />}
   ```
-- **Elemzés:** A jelölőnégyzet (`breath-pacer.tsx:152`) olvasott kontraindikációkra hivatkozik, de azok 4 szakasszal lejjebb vannak. A tartásos „alap” technikák (4-7-8: 7 mp, dobozlégzés és taktikai légzés: 4 mp üres tüdős tartás, háromszög-légzés) érintettek.
-- **Javasolt megoldás:** ha az ütemező megjelenik, a `SafetyBlock` mindig előtte legyen:
-  ```tsx
-  const safetyFirst = b.contraindications.level !== "alap" || Boolean(showPacer);
+  > „Elolvastam az adatlap kontraindikációit, egyik kizáró ok sem vonatkozik rám…”
+- **Szakmai és biztonsági elemzés:** A 45 alap szintű technika között ott a 4-7-8 is, amelynek 7 másodperces tartása és saját ellenjavallatai vannak (magas vérnyomás, szívbetegség, várandósság, pánik). Ezeken az oldalakon az ellenjavallatok az ütemező alatt, a lap alján vannak. A nyilatkozat így olyasmit igazoltat, amit a felhasználó az oldal sorrendje miatt jellemzően nem olvasott el.
+- **Lektorált, javasolt megoldás:** Minden adatlapon, ahol ütemező van, egy rövid, legfeljebb 3 tételes kivonat álljon közvetlenül az ütemező fölött (a `contraindications.items` első tételei), és egy belső link a teljes biztonsági blokkra. Tartást tartalmazó ritmusnál (`steps` között `bent` vagy `kint`) mindig a `safetyFirst` elrendezés legyen.
+
+### 3.4 [Légzés · Interaktív eszközök | 🟠] Haladó (4-es nehézségű) technikához ütemező, 10 perces móddal
+
+- **Hely:** `src/data/breathwork/kundalini.ts:157` (`egyperces-legzes`, `difficulty: 4`, `pacer: true`)
+- **Eredeti szöveg:** a nehézségi skála leírása: „Haladó: Intenzív hatású: tapasztalt oktató, fokozatos felépítés és a kizáró okok átgondolása szükséges.”; az ütemező 5-5-5 ritmusa 10 percen át 40 tartást jelent.
+- **Elemzés:** Az adatlap saját szintleírása oktatót kér, a felület mégis önálló, időzített gyakorlást kínál, az adatlap kezdő ajánlásánál (3 perc) hosszabb opciókkal.
+- **Javaslat:** 4-es nehézségtől ne legyen ütemező, vagy csak a kezdő ajánlás hosszáig (itt 3 perc), a „Haladó” jelölés megismétlésével a nyilatkozatban.
+
+### 3.5 [Pedagógia · Neuro | 🟠] A közzétett blogcikk biztonsági kerete hiányos, egy ajánlása ellentmond az adatlapnak
+
+- **Hely:** DB `blog_posts`, `slug = 'hogyan-kezdj-el-meditalni'` (az egyetlen közzétett cikk)
+- **Eredeti szöveg:**
+  > „Ez egy jól alátámasztott, biztonságos eszköz a figyelem és a stressz kezeléséhez.”
+  > „Ilyenkor az ego első hadurával állsz szemben… Ekkor nem venni túl komolyan a gondolataidat és az érzéseidet, és egyszerűen tovább ülni.”
+  > „Testpásztázás: … Jó, ha a gondolataid nagyon pörögnek…” · „Szorongás esetén … rövidebb, nyitott szemű gyakorlás vagy a testpásztázás jobb kezdés.”
+- **Elemzés:**
+  - A cikkből hiányzik minden kizáró ok és stopszabály, pedig a két piszkozat tartalmaz ilyet.
+  - Az „egyszerűen tovább ülni” utasítás jó a hétköznapi késztetésekre. Kivételt viszont nem tesz a felszínre törő erős érzelemre, a pánikra és a traumaemlékre. Ezeknél a helyes lépés a szemnyitás, a földelés és szükség esetén a gyakorlás abbahagyása (Britton és mtsai, 2017, PLoS One: nemkívánatos meditációs élmények).
+  - Az oldal saját testpásztázás-adatlapja (`src/data/meditations/szekularis.ts`, `body-scan`) szerint traumában és egészségszorongásban a testérzetek figyelése felkavaró lehet, a cikk mégis szorongásra ajánlja kezdésnek.
+  - A „hadúr” metafora a hangnem-útmutató földelt, nem misztifikáló elvével is ütközik.
+- **Javaslat:**
+  - Új szakasz: „Mikor állj meg?”. Szövege: „Ha meditáció közben erős félelem, pánik, régi emlékek vagy a testedtől való elszakadás érzése jön, nyisd ki a szemed, érezd a talpadat a földön, nézz körül, és nevezz meg magadban öt tárgyat. Ha nem múlik, hagyd abba, és sétálj egyet. Ha ez rendszeresen előfordul, kérj segítséget szakembertől.”
+  - A szorongásnál ajánlott kezdés legyen „rövid, nyitott szemű gyakorlás, külső horgonnyal (hangok, a talp érzése)”, a testpásztázás kerüljön ki.
+  - A „biztonságos eszköz” helyett: „a legtöbb ember számára biztonságos eszköz”.
+  - A „hadúr” mondat helyett: „Ez az első nagy próba: a sürgetőnek tűnő gondolat.”
+
+### 3.6 [Neuro · Életmódorvoslás | 🟠] Abszolút ígéretek és túllégzést kiváltó utasítás a tréning szövegében
+
+- **Hely:** `src/lib/training-path.ts:26`, `:62`; `src/app/(site)/elo-esemenyek/trening/[id]/page.tsx:148`; `src/lib/intro-letters.ts:631`
+- **Eredeti szöveg:**
+  > „Biztonságos, egyszerű légzés, amely bármikor és bárhol segít, a stresszes helyzetekben is. Megtanulod, hogyan lélegezz **mélyen** és nyugodtan…”
+  > „egy biztonságos légzést, amely a stresszes helyzetekben is **mindig** segít”
+- **Elemzés:**
+  - A „mindig” és a „bármikor és bárhol” nem igazolható. Az életmódorvos szerint ez gyógyulási ígérethez közelít, és szorongó résztvevőben kudarcélményt kelthet, ha egyszer nem hat.
+  - A „lélegezz mélyen” utasítás stresszben a nagy légvételt erősíti. Ez épp a hipokapnia és a szédülés felé visz, a lassú, kis térfogatú, hosszabb kilégzésű légzéssel szemben. Az oldal saját enciklopédiája is így írja: „A légzés legyen puha és csendes, ne mély és erőltetett.” (`intro-letters.ts:364`).
+- **Javaslat:**
+  - „Egy egyszerű, biztonságos légzés, amelyet a legtöbb stresszes helyzetben használhatsz. Megtanulod, hogyan lélegezz lassan, könnyedén, hosszabb kilégzéssel, a nyak és a váll megfeszítése nélkül.”
+  - A „mindig segít” helyett: „a stresszes helyzetekben is jól használható”.
+
+### 3.7 [Anatómia | 🟠] „Biztonságos lótuszülés mesterkurzus”: a cél nem mindenkinek elérhető
+
+- **Hely:** `src/lib/community.ts:84`, `:118-119`; `src/lib/intro-letters.ts:548`
+- **Eredeti szöveg:**
+  > „Biztonságos lótuszülés mesterkurzus” · „Lépésről lépésre, a térd és a csípő védelmével haladunk a lótuszülés felé.”
+- **Elemzés:**
+  - A funkcionális anatómus szerint a teljes lótusz feltétele a csípő nagy kifelé forgatása. Ennek határát gyakran a csontos szerkezet szabja meg (a vápa állása, a combnyak elfordulása), nem a nyújtás, így egyeseknél gyakorlással sem érhető el térdcsavarás nélkül. Az oldal saját adatlapja (`ulo.ts`, `padmasana`) helyesen írja: „ha ez hiányzik, a térd fizeti meg az árát”.
+  - A „biztonságos” jelző a célt ígéri, nem a folyamatot, és teljesítménykényszert kelthet.
+- **Javaslat:**
+  - Átnevezés: „Lótuszülés mesterkurzus, a térd és a csípő védelmével”.
+  - A leírás kiegészítése: „Van, akinek a csípője felépítése nem engedi a teljes lótuszt. Neki a fél lótusz vagy a kényelmes ülés a biztonságos végpont, és ez ugyanolyan jó meditációs ülés.”
+  - A kurzusban legyen kötelező stopszabály: térdfájdalom esetén azonnal abbahagyni.
+
+### 3.8 [Anatómia · Orvosi | 🟠] Az ászanatervező panaszlistája szűk, a porckorongsérv egy szinten van a derékfájással
+
+- **Hely:** `src/lib/asana-planner.ts:63-72`, `:199-203`
+- **Eredeti kód:**
+  ```ts
+  { id: "derek", label: "Derékfájás, porckorongsérv" },
+  ...
+  if (hit.includes("vernyomas") || a.caution === "fokozott" || a.difficulty >= 3) return { ok: false, notes: [] };
   ```
-  Alternatíva: az ütemezőn belül, a jelölőnégyzet fölött a `contraindications.items` tömör listája.
+- **Elemzés:**
+  - A heveny, kisugárzó fájdalommal, zsibbadással vagy izomgyengeséggel járó porckorongsérv orvosi kivizsgálást igényel. Ilyenkor a terhelt előrehajlás (például álló előrehajlás) alap szinten is ronthat, a tervező pedig az alap szintű „derék” kockázatú helyzeteket csak módosítási tanáccsal hagyja benne.
+  - Nincs jelölőnégyzet szívbetegségre, csontritkulásra, friss műtétre és epilepsziára, pedig az adatlapok ezeket kizáró okként használják (például a vállállásnál a csontritkulást).
+- **Javaslat:**
+  - A „Derékfájás” és a „Friss vagy kisugárzó fájdalmú porckorongsérv” legyen két külön tétel. A második válasznál, a várandóssághoz hasonlóan, ne készüljön terv, hanem ez az üzenet jelenjen meg: „Kisugárzó fájdalom, zsibbadás vagy gyengeség esetén előbb orvosi kivizsgálás kell.”
+  - Új tételek: „Szív- és érrendszeri betegség”, „Csontritkulás”, „Friss (6 hónapon belüli) műtét”. A szűrés vegye ki az előrehajló csavarást, a nagy erőkifejtést és a fej szív alá kerülését.
 
-**[UI-biztonság | 🟠 Fontos] A tartás nem rövidíthető, pedig az adatlapok ezt írják elő**
-- **Hely:** `src/components/breath-pacer.tsx:18–41`; vö. `klinikai.ts:156` („a tartásokat rövidítsd 2 másodpercre”), 4-7-8: „gyorsítsd a számolást”, blog 01: „Kezdd rövidebb ütemekkel (például 2-3-4)” (`docs/blog-piszkozatok/01-…md:93`)
-- **Elemzés:** A szív- és érrendszeri betegeknek szóló módosítás az eszközben nem valósítható meg; a felhasználó vagy kihagyja az ütemezőt, vagy a teljes tartással gyakorol.
-- **Javasolt megoldás:** két kapcsoló az ütemezőn: **„Rövidebb tartás (2 mp)”** és **„Tartás nélkül”**, valamint 4-7-8-nál **„Gyorsabb számolás (×0,6)”** (az arány megmarad: kb. 2,4 – 4,2 – 4,8 mp). Felirat: „Ha magas a vérnyomásod, szívbetegséggel élsz vagy várandós vagy, válaszd a rövidebb tartást vagy a tartás nélküli változatot.”
+### 3.9 [Pedagógia · Neuro | 🟠] A tolerancia-ablak és a földelő alternatíva rendszerszinten hiányzik
 
-**[UI-biztonság | 🟠 Fontos] Nehézség és ütemező ellentmondása: Egyperces légzés**
-- **Hely:** `src/data/breathwork/kundalini.ts:166` (difficulty: 4), `:180` (pacer: true)
-- **Elemzés:** A 4-es fokozat leírása: „tapasztalt oktató … szükséges” (`taxonomy.ts:163`), mégis önálló ütemezőt kap. A kardiológiai kizáró ok („csak tartás nélkül, rövid fázisokkal”) az ütemezőben nem teljesíthető.
-- **Javasolt megoldás:** `pacer: false`, vagy a nehézség 3-ra csökkentése a 5-5-5 kezdő formára, és a rövidített tartás kapcsoló bevezetése. Szabály a `scripts/check-breathwork.ts`-be: `if (r.pacer && b.difficulty >= 4) e("4-es vagy nehezebb technikához ütemező");`
+- **Hely:**
+  - a „toleranciaablak” fogalom 0 találat a teljes forrásban;
+  - 87/118 meditációs adatlapon nincs földelő alternatíva (nyitott szem, külső horgony, talp);
+  - `src/lib/intro-letters.ts:436-444` (a 14. levél akadálylistája);
+  - `src/data/encyclopedia-basics.ts:75`.
+- **Eredeti szöveg:**
+  > „Viszketés, zsibbadás… Nyugtalanság, unalom… Álmosság… Egyik sem jelenti azt, hogy rosszul csinálod. Ezek a gyakorlás részei.”
+- **Elemzés:** A 14 napos bevezető a legtöbb ember első önálló meditációs tapasztalata. A kezdő akadályok közül a gyakori testi és figyelmi jelenségek szerepelnek benne, az erős érzelmi elárasztás nem. A trauma pedig a gyakorlók egy kisebb, de nem elhanyagolható részét érinti. Az „Ezek a gyakorlás részei” zárómondat erős érzelemnél a kitartásra biztathat, holott ott a szabályozás a helyes lépés. A kockázatos meditációs adatlapok kiválóan kezelik ezt (például a testpásztázás, az MBSR, a vipasszaná), az általános bevezető szövegek viszont nem.
+- **Javaslat:**
+  - A 14. levél listája egy új tétellel bővüljön: „Erős érzelem, félelem, régi emlékek: nyisd ki a szemed, érezd a talpad és az ülésed, nézz körül. Ha nem csillapodik, hagyd abba a mai gyakorlást, és mozogj egy kicsit. Ez nem kudarc, hanem jó önszabályozás.”
+  - Az `encyclopedia-basics.ts` meditációs „Mit érdemes tudni kezdés előtt?” blokkjába kerüljön egy mondat a tolerancia-ablakról. Szövege: „A gyakorlás akkor jó, ha közben elég nyugodt maradsz ahhoz, hogy figyelni tudj; ha elsodor a feszültség vagy kiürülsz, válts nyitott szemű, mozgásos vagy külső horgonyú gyakorlásra.”
+  - Ugyanez a blokk kerüljön a meditációs adatlapok sablonjába is (`meditaciok/[slug]/page.tsx`), az összes adatlap egyedi bővítése nélkül.
 
-**[UI-biztonság | 🟠 Fontos] Az állapot-ajánló magas kockázatú technikákat is listáz**
-- **Hely:** `src/app/(site)/legzestechnikak/browser.tsx:62–74`; adat: `katarzis.ts:17`, `:97`; meditációk: `osho.ts:33`, `:296`, `:486`
-- **Elemzés:** A rendezés a kíméletesebbeket előre teszi, és a „Felügyeletet igényel” címke megjelenik, de egy ajánlói listán szereplés implicit javaslat. A „befagyott” állapot leírása (`meditations/taxonomy.ts:253`) disszociatív tüneteket sorol fel, amelyeknél a katarzis-alapú módszer kifejezetten kockázatos.
-- **Javasolt megoldás:** a `states` mezőt `magas` szintű technikáknál üresen kell hagyni (a `check-breathwork.ts`-be és a `check-meditations.ts`-be: `if (c.level === "magas" && b.states.length) e("magas kockázatú technika az állapot-ajánlóban");`). A „befagyott” állapot `direction` szövege:
-  > „Mozgás, ritmus, hangadás, fokozatos aktiválás: séta, csikung, lassú tánc, dúdolás. Ha a test érzékelése tompa vagy távoli, nyitott szemmel, a környezetedre is figyelve gyakorolj. Intenzív, katarzis-alapú módszert csak tapasztalt vezetővel, élő alkalmon próbálj ki.”
+### 3.10 [UX-biztonság | 🟡] Az ütemező nyilatkozata nem említi a testhelyzetet
 
-**[UI | 🟡 Finomhangolás] Képernyőolvasó: `aria-live="assertive"` minden fázisváltáskor**
-- **Hely:** `src/components/breath-pacer.tsx:117`
-- **Elemzés:** 3–4 másodpercenként megszakító bejelentés nyugtalanító lehet.
-- **Javaslat:** `aria-live="polite"`.
+- **Hely:** `src/components/breath-pacer.tsx:256-260`
+- **Eredeti szöveg:** „…nem vízben, nem járművezetés közben gyakorlok.”
+- **Elemzés:** A tartásos ritmusoknál (4-7-8, dobozlégzés, váltott orrlyukas légzés tartással) kezdőknél szédülés jelentkezhet. Állva ez eleséshez vezethet. A 4-7-8 adatlap ezt jelzi („első alkalommal ülve”), a nyilatkozat nem.
+- **Javaslat:** „…nem vízben, nem járművezetés közben, hanem ülve vagy fekve gyakorlok.”
 
-**[UI | 🟡 Finomhangolás] Hiányzik az „első percek” figyelmeztetés az ütemezőben**
-- **Hely:** `src/components/breath-pacer.tsx:93–96`
-- **Javasolt szöveg:** „Az első egy-két percben a tested még hozzászokik a ritmushoz. Ha bármelyik fázis erőltetett, állítsd le, és lélegezz a saját tempódban. Ülve vagy fekve gyakorolj, soha ne állva, vízben vagy járművezetés közben.”
+### 3.11 [Interaktív eszközök | 🟡] Az ütemező rögzített tempója eltér az adatlapok kezdő ajánlásától
 
-**[Idegtudomány | 🟠 Fontos] Kvíz: „a légzés az egyetlen autonóm folyamat, amelyet tudatosan befolyásolni tudsz”**
-- **Hely:** `src/app/(site)/kviz/jelenlet/page.tsx:18`, ugyanez `src/data/encyclopedia-basics.ts:8`
-- **Eredeti:** „Mert a légzés az egyetlen olyan autonóm folyamat, amelyet tudatosan is befolyásolni tudsz.”
-- **Elemzés:** A légzés kettős (agytörzsi automatikus és kérgi akaratlagos) szabályozású, nem tisztán autonóm folyamat; és nem az egyetlen ilyen (pislogás, nyelés, vizeletürítés is kettős szabályozású). A „helyes válasz” így tényszerűen pontatlan.
-- **Javasolt helyes válasz:** „Mert a légzés magától is működik, de akaratlagosan is irányíthatod, és rajta keresztül közvetlenül hatsz a szívritmusra és az idegrendszer állapotára.”
-- **Javasolt alapozó szöveg (`encyclopedia-basics.ts:8`):** „A légzés kettős irányítású életfolyamat: magától is működik, és akaratlagosan is alakíthatjuk.”
+- **Hely:** `src/data/breathwork/klinikai.ts:276` (4-7-8: „a számolás tempója egyénileg gyorsítható”), `:164` (dobozlégzés: „3 másodperces fázisok”; az ütemező lépései 4 másodpercesek)
+- **Elemzés:** A kezdő ajánlás rövidebb fázisokat kér, az ütemező a hosszabbat vezeti, és tempóváltásra nincs lehetőség.
+- **Javaslat:** Tempóválasztó (például „lassabb / alap / gyorsabb”, az arány megtartásával) vagy az ütemező lépései igazodjanak a `practice.beginner` értékhez.
 
-**[Pedagógia | 🟡 Finomhangolás] Kvíz és tananyag ellentmondás az előkészítő protokollban**
-- **Hely:** `kviz/jelenlet/page.tsx:78` („5 fiziológiai sóhaj, utána 9 kör Bhramari”) vs. `docs/tananyag.md:40` („10 kör fiziológiai sóhaj + Bhramari”)
-- **Elemzés:** 10 egymás utáni mély, dupla belégzés hipokapniát és szédülést okozhat; a saját adatlap is figyelmeztet erre (`klinikai.ts`, fiziológiás sóhaj: „Sok egymás utáni sóhaj gyors tempóban szédülést okozhat”).
-- **Javaslat:** egységesen **3–5 sóhaj**, közöttük 1–2 természetes légvétel.
+### 3.12 [Neuro | 🟡] A polivagális modell egy helyen fenntartás nélkül szerepel
 
-### 3.2 Belső tananyag (`docs/tananyag.md`)
-
-> A dokumentum belső, de ez a Skool-tagok által ténylegesen gyakorolt anyag forrása, ezért itt a legnagyobb a valós kockázat.
-
-**[Biztonság | 🔴 Kritikus] Alkaline breathing az IP 1 zárásában**
-- **Hely:** `docs/tananyag.md:49`
-- **Eredeti:** „Zárás (+1. hét, legalább 80%-os teljesítés): Alkaline breathing, személyes áldás.”
-- **Elemzés:** Lásd RF-1. A saját adatlap (`katarzis.ts:6–80`) kezdőknek „Oktatóval” engedi, és kizáró okai (epilepszia, szívbetegség, pánikbetegség, migrén, várandósság) szűrés nélkül nem ellenőrizhetők.
-- **Javasolt megoldás:** a zárótechnika legyen **megnyújtott kilégzés vagy koherens légzés hosszabb ülésben**, illetve szelíd hangadás (bhrámarí). Ha az Alkaline breathing megmarad, csak **élő, vezetett online alkalmon**, előzetes írásos egészségügyi önértékeléssel, ülve/fekve, kilégzés utáni tartás nélkül, legfeljebb 2 kör × 20 légvétel.
-
-**[Biztonság | 🔴 Kritikus] Osho csakra-meditáció az IP 3-ban**
-- **Hely:** `docs/tananyag.md:125`, `:144`
-- **Elemzés:** RF-2. Ha a szándék a szelídebb **Osho Csakra Hangok** (`osho.ts`, 70. adatlap, `alap`), azt kell megnevezni; ha a Csakra Légzés, akkor élő vezetés, ülő változat, szűrés.
-- **Javasolt megoldás:** csere az Osho Csakra Hangokra (hangadás, lassú légzés), vagy Nádabrahmára.
-
-**[Biztonság | 🟠 Fontos] Kapalabhati és Trataka felügyelet nélkül, szűrés nélkül**
-- **Hely:** `docs/tananyag.md:90`, `:145`
-- **Elemzés:** A Kapálabháti `fokozott` (spontán légmell esetismertetéssel, `hatha.ts`), a Trátaka `fokozott` (glaukóma, epilepszia, pszichózisra hajlam). Mindkettő bevezethető online, de csak a kizáró okok kötelező elolvasása és egy rövid önértékelés után.
-- **Javasolt modulszöveg (Skool-lecke elejére):** „Ezt a gyakorlatot ne végezd, ha magas a vérnyomásod, szívbetegséggel, epilepsziával, zöldhályoggal, sérvvel élsz, friss hasi műtéten estél át, várandós vagy, vagy pánikrohamaid vannak. Üres gyomorral, ülve gyakorolj. Szédülés, zsibbadás, mellkasi szorítás esetén azonnal hagyd abba, és lélegezz nyugodtan.”
-
-**[Idegtudomány | 🟠 Fontos] Agyfélteke-szinkronizáció**
-- **Hely:** `docs/tananyag.md:56`, `:61`, `:120`
-- **Eredeti:** „az agyféltekék szinkronizálása”; „Anuloma-Viloma és alapszintű Nadi Shodhana (agyfélteke-szinkronizáció): váltott orrlyukú légzés a két agyfélteke harmonizálására”; „Kiegyenlíti a két agyféltekét”.
-- **Elemzés:** Klasszikus neuro-mítosz. A váltott orrlyukas légzés féltekei hatásaira csak kis, nem replikált EEG-vizsgálatok vannak; az orrciklus–féltekei aktivitás összefüggés (Werntz 1983) gyenge. A saját enciklopédia sem állít ilyet.
-- **Javasolt szöveg:** „Váltott orrlyukú légzés: lassú, egyenletes ritmus és erős figyelmi fókusz. Rövid távon csökkentheti a pulzust és a vérnyomást, és a figyelmet is élesíti; a hatás nagy része a lassú légzésnek köszönhető.”
-
-**[Idegtudomány / Hagyomány | 🟠 Fontos] Finomtest–anatómia megfeleltetések**
-- **Hely:** `docs/tananyag.md:103–107`
-- **Eredeti:** „prána: … a sejtszintű energia (ATP)”; „nádik: az Ida a paraszimpatikus, a Pingala a szimpatikus idegrendszer, a Szusumna a központi idegrendszer”; „csakrák: a főbb idegfonatok (plexusok) és a belső elválasztású mirigyek”; „Kundalini: … az autonóm idegrendszer mély újraprogramozása”.
-- **Elemzés:** Pontosan az a „két világot összemosó” pontatlanság, amelyet a vezérelv tilt. A nádí/csakra rendszer fenomenológiai és szemléltető modell; anatómiai egyezést nem lehet kimutatni. A megfeleltetés egyszerre torzítja a hagyományt és a tudományt, és ütközik a CLAUDE.md „ezoterikus sallang és misztifikálás tilos” elvével.
-- **Javasolt szöveg:** „A jóga finomtest-tanítása (prána, nádík, csakrák) a belső tapasztalat leírására szolgáló hagyományos térkép. Nem anatómiai leírás: a csakrák nem azonosak az idegfonatokkal, a nádík nem azonosak a vegetatív idegrendszer ágaival. Hasznos lehet a figyelem irányításához; a mai élettani magyarázatot (légzés, vegetatív szabályozás, figyelem) mindig külön mondjuk el.”
-
-**[Idegtudomány | 🟠 Fontos] DMN, nervus phrenicus, „azonnal aktiválja”**
-- **Hely:** `docs/tananyag.md:35`, `:36`, `:39`, `:60`, `:62`
-- **Eredeti:** „aktiválja a rekeszideget (n. phrenicus)”; „azonnal aktiválja a paraszimpatikus idegrendszert”; „Lecsendesíti a túlgondolásért felelős hálózatot (DMN)”; „leállítja az »üss vagy fuss« reakciót”; „a DMN teljes lecsendesítésére”.
-- **Elemzés:** A n. phrenicus minden belégzésnél működik (motoros ideg), az „aktiválása” nem értelmes hatás. A DMN nem „túlgondolásért felelős” hálózat (tervezés, emlékezés, önreferencia, társas gondolkodás is), és sem nem lehet, sem nem cél „teljesen lecsendesíteni”; a meditáció a DMN aktivitásának és kapcsolatainak **módosulásával** jár. Az „azonnal” és „leállítja” túlzás.
-- **Javasolt szövegek:**
-  - Teljes jógikus légzés: „Háromszakaszos légzés, amelyben a rekeszizom, az alsó bordák és a mellkas összehangoltan dolgozik. Tudatosítja és kiszélesíti a megszokott légzési mintát.”
-  - Fiziológiás sóhaj: „Kettős belégzés, hosszú kilégzés. Egy-három ismétlés után sokaknál gyorsan csökken a szívfrekvencia és a feszültségérzet.”
-  - Ánápánaszati: „Csökkentheti a kalandozó, önmagunkon rágódó gondolkodást, amely az alapértelmezett hálózat (DMN) működéséhez köthető.”
-  - Sama Vritti: „Egyenletes, számolt ritmus; lassítja a légzést, és a vegetatív izgalmi szintet a nyugalom felé tolja.”
-
-**[Hagyomány | 🟠 Fontos] Sama Vritti ≠ dobozlégzés; jelöletlen hibrid protokoll**
-- **Hely:** `docs/tananyag.md:59–60`
-- **Eredeti:** „Teljes fiziológiai sóhaj: az alapszintű változat + dupla antar és szimpla bahya kumbaka.” „Sama Vritti: egyenlő arányú hasi dobozlégzés.”
-- **Elemzés:** A szama vritti az egyenlő be- és kilégzés (tartás nélkül vagy tartással); a dobozlégzés négy egyenlő fázis két tartással. A saját enciklopédia külön adatlapon kezeli őket (16. és 45.), kezdő szinten tartás nélkül. A „teljes fiziológiai sóhaj” kumbhakákkal saját fejlesztés, nincs mögötte sem hagyomány, sem kutatás (Balban 2023 kifejezetten tartás nélküli sóhajt vizsgált).
-- **Javaslat:** a Skoolban jelölni: „saját összeállítás, a fiziológiás sóhaj és a kumbhaka kombinációja”, kezdőknek tartás nélküli formával, a tartások legfeljebb 2–4 mp, levegőéhség nélkül. Írásmód: *kumbhaka* (nem „kumbaka”).
-
-**[Stílus / Hitelesség | 🟡 Finomhangolás] Ezoterikus zárórituálék**
-- **Hely:** `docs/tananyag.md:49`, `:81`, `:145`
-- **Eredeti:** „személyes áldás + szívcsakra-nyitás”; „a harmadik szem csakra tisztítása”.
-- **Elemzés:** Ütközik a CLAUDE.md 1. pontjával (ezoterikus sallang tilos), és a „Tapasztalat, nem tanácsadás” kultúrával; gyógyító-szerep látszatát is keltheti.
-- **Javasolt szöveg:** „Személyes lezáró beszélgetés: visszatekintés a kilenc hétre, és a következő szakasz szándékának megfogalmazása.”
-
-**[Idegtudomány | 🟡 Finomhangolás] „Trauma rögzül a szövetekben”, agyhullám-megfeleltetés**
-- **Hely:** `docs/tananyag.md:99`, `:109–111`
-- **Elemzés:** A „szövetekben rögzülő trauma” népszerű, de nem igazolt metafora. A *Swapna* (álom) EEG-képe REM-alvásban vegyes frekvenciájú, alacsony amplitúdójú, théta-túlsúlyú; az alfa nem jellemző rá.
-- **Javaslat:** „hogyan jelenik meg a tartós stressz a testben: izomtónus, légzési minta, alvás, emésztés”; Swapna: „REM-alvás: vegyes frekvenciájú, théta-túlsúlyú agyi aktivitás”.
-
-**[Pedagógia / Traumaérzékenység | 🟡 Finomhangolás] Metta „haragosok” hete, Tonglen**
-- **Hely:** `docs/tananyag.md:79`, `:81`
-- **Elemzés:** Bántalmazás-túlélőnél a „nehéz személy” megidézése retraumatizálhat; a Tonglen „sötét füst belégzése” képe a saját adatlap szerint is `fokozott` kockázatú (`tibeti.ts`, 28. adatlap).
-- **Javasolt szöveg (Skool):** „A nehéz személyhez ne válassz olyan embert, aki bántott vagy veszélyes volt rád. Kezdd valakivel, akivel csak apró súrlódásod volt. Ha a gyakorlat elárasztó érzéseket hoz, nyisd ki a szemed, és térj vissza egy szeretett személyhez vagy önmagadhoz.”
-
-### 3.3 Légzéstechnikai Enciklopédia: adatkonzisztencia
-
-**[Biztonság | 🔴 Kritikus] Sétáló légzésvisszatartás: víz és kerékpár**
-- **Hely:** `src/data/breathwork/sport.ts:148`, `:159`
-- **Eredeti:** „Vízben (úszás közben) csak edző felügyeletével, mert a hipoxia ájulást okozhat; egyedül soha.” / „futás vagy kerékpár közbeni rövid szakaszok edzővel.”
-- **Javasolt szöveg:** „Vízben (úszás, merülés) soha ne gyakorold: a hipoxiás ájulás figyelmeztetés nélkül jön, és vízben halálos lehet. Kerékpáron, forgalomban, lépcsőn, egyenetlen terepen se.” / Haladó: „60-100 lépés, 8-10 ismétlés, sík, biztonságos terepen; futás közben csak edzővel, kerékpáron soha.” A szintet érdemes `magas`-ra emelni (terhelés alatti hipoxémia, SpO2 < 90%).
-
-**[Biztonság | 🟠 Fontos] Nehézség és óvatossági szint eltérései**
-
-| Technika | Hely | Jelenleg | Probléma | Javaslat |
-| --- | --- | --- | --- | --- |
-| Transformational Breath | `katarzis.ts:379` | `fokozott`, d3 | 45–60 perc összekapcsolt hiperventiláció; a rokon rebirthing, holotróp `magas` | `magas`, d4 |
-| Bhasztriká | `hatha.ts:460` | `fokozott`, d4 | d4 = „tapasztalt oktató szükséges”, gyors forma + kumbhaka + bandhák | a gyors formát külön jelölni `magas`-ként, vagy a szintet emelni |
-| Kévala kumbhaka | `hatha.ts:1087`, `:1129` | d5, `fokozott` | d5 leírása „komoly kockázatú”; a technika valójában „nem gyakorolható” | új jelölés (pl. `nemGyakorlat: true`) a d5 helyett |
-| Embrionális légzés | `taoista.ts:242`, `:300` | d5, `fokozott` | ugyanez | ugyanez |
-| Fordított hasi légzés | `taoista.ts:148–149` | `alap`, de `nyomas` kockázat | a nyomás-kockázat `fokozott` szintet indokol; ütemező is jár hozzá | `fokozott` |
-| Feldenkrais-légzés | `szomatikus.ts:606` | `alap`, `visszatartas` kockázat | kis szünet; elfogadható, de a címke és a szint ne mondjon ellent | kockázati címke elhagyása vagy `fokozott` |
-| 4-7-8 | `klinikai.ts:263`, `:317` | `alap`, kockázati címke nélkül | 7 mp-es teli tüdős tartás | `visszatartas` címke, és az ütemező kör-korlátja |
-| Dobozlégzés, taktikai légzés | `klinikai.ts:89`; `sport.ts` (80.) | `alap`, címke nélkül | 4 mp üres tüdős tartás | `visszatartas` címke (az `alap` szint maradhat) |
-
-Javasolt új szabályok a `scripts/check-breathwork.ts`-be (a meglévő 40–50. sor mellé):
-```ts
-if (c.risks.length && c.level === "alap" && !c.risks.every((x) => x === "visszatartas")) e("kiemelt kockázat alap szinten");
-if ((r.steps ?? []).some((s) => (s.kind === "bent" || s.kind === "kint") && s.seconds >= 4) && !c.risks.includes("visszatartas")) e("4 mp-es vagy hosszabb tartás visszatartás-címke nélkül");
-if (b.difficulty >= 4 && r.pacer) e("4-es vagy nehezebb technikához ütemező");
-if (c.level === "magas" && b.states.length) e("magas kockázatú technika az állapot-ajánlóban");
-if (c.risks.includes("hiperventillacio") && b.difficulty >= 3 && c.level === "fokozott" && /perc/.test(b.practice.advanced) && /4[05]|60/.test(b.practice.advanced)) e("45-60 perces hiperventiláció nem magas szinten");
-```
-
-**[Biztonság | 🟠 Fontos] Wim Hof kezdő szint: „hivatalos kurzus alapján”**
-- **Hely:** `src/data/breathwork/katarzis.ts:160`
-- **Elemzés:** A hivatalos kurzus online, felügyelet nélküli; ez ellentmond a `magas` szint „képzett vezetővel” feltételének.
-- **Javasolt szöveg:** „1-2 kör 30 légvétellel, rövid tartással, képzett oktató jelenlétében (élőben vagy élő online alkalmon), ülve vagy fekve.”
-
-**[Idegtudomány | 🟡 Finomhangolás] Fiziológiás sóhaj: „felületaktív anyag eloszlása”**
-- **Hely:** `src/data/breathwork/klinikai.ts:54`; `src/data/breathwork/taxonomy.ts:267`
-- **Elemzés:** A sóhaj alveolus-újranyitó szerepe élettanilag megalapozott (Li és mtsai 2016, Nature), de a „javítja a gázcserét” egészséges, nyugalomban lévő embernél nem mérhető állítás.
-- **Javasolt szöveg:** „A második belégzés újranyithatja a kissé összeesett léghólyagocskákat; a hosszú kilégzés a légzési szinusz-aritmia révén lassítja a szívet.”
-
-**[Pedagógia | 🟡 Finomhangolás] Állva végzett hiperventiláció általános szabálya**
-- **Hely:** `src/data/breathwork/taxonomy.ts:215–219` (RISKS.hiperventillacio)
-- **Javasolt kiegészítés a `warning` végére:** „Csak ülve vagy fekve végezd: állva az ájulás eleséssel és sérüléssel járhat.”
-
-### 3.4 Meditációs Enciklopédia
-
-**[Biztonság | 🟠 Fontos] Osho Csakra Légzés és Osho dinamikus: álló helyzetű hiperventiláció**
-- **Hely:** `src/data/meditations/osho.ts:340`, `:21` (dinamikus)
-- **Elemzés:** Az adatlap helyesen `magas`, de a testtartásnál nincs ájulás/elesés figyelmeztetés.
-- **Javasolt `safety` kiegészítés:** „Ha szédülést, zsibbadást vagy látászavart érzel, azonnal ülj vagy feküdj le, és lélegezz lassan orron át: állva a túllégzés ájulást és elesést okozhat.”
-
-**[Konzisztencia | 🟠 Fontos] Nádí sódhana két adatlapon, két szinten**
-- **Hely:** `src/data/meditations/hindu-joga.ts:883` (d1, `alap`) vs. `src/data/breathwork/hatha.ts:170` (d3, `fokozott`)
-- **Elemzés:** Ugyanaz a gyakorlat, ellentétes kockázati jelzéssel; a meditációs adatlap visszatartásos formát is leír.
-- **Javaslat:** a meditációs adatlap szintje `fokozott` (vagy kifejezetten a tartás nélküli formára szűkítve, a tartásos formához a légzéstechnikai adatlapra utalva). Írásmód egységesítése: slug `nadi-sodhana` mindkettőben.
-
-**[Idegtudomány | 🟡 Finomhangolás] Werntz 1983 (orrciklus–agyfélteke)**
-- **Hely:** `src/data/meditations/hindu-joga.ts:910`
-- **Javasolt szöveg:** „Egy korai vizsgálat az orrciklus és az agyféltekék aktivitása közti összefüggést írt le (Werntz és mtsai, 1983); ezt a későbbi kutatások nem erősítették meg egyértelműen.”
-
-**[Idegtudomány | 🟡 Finomhangolás] Jóga nidra: „65 százalékos dopamin-felszabadulás”**
-- **Hely:** `src/data/meditations/hindu-joga.ts:324`
-- **Elemzés:** A Kjaer-vizsgálat 8 fős; a 65% a raklopridkötés 7,9%-os csökkenéséből becsült érték. Hivatkozva helyes, de a mintanagyság nélkül túlzó hatású.
-- **Javasolt kiegészítés:** „(8 résztvevős PET-vizsgálat; a 65 százalék a kötődési adatokból becsült érték)”.
-
-**[Idegtudomány | 🟡 Finomhangolás] Polivagális modell az ajánlóban árnyalás nélkül**
 - **Hely:** `src/data/meditations/taxonomy.ts:255`
-- **Javasolt szöveg:** „A népszerű, de élettani részleteiben vitatott polivagális modell szerint…”. Ugyanitt a 262. sorban „az MBCT-kutatások igazolják” → „az MBCT-kutatások támogatják”.
+- **Eredeti szöveg:** „A polivagális modell szerint a dorzális vagális »lefagyásból« a szimpatikus mobilizáción át vezet az út a nyugodt jelenlét felé.”
+- **Elemzés:** A légzési (`szomatikus.ts:40`) és a meditációs (`szekularis.ts:509`) adatlapok helyesen jelzik, hogy az elmélet egyes élettani állításai vitatottak (Grossman 2023). Itt ez a fenntartás hiányzik, és a mondat az ajánló indoklásaként, tényként jelenik meg.
+- **Javaslat:** „A polivagális modell, egy népszerű, de élettani részleteiben vitatott klinikai keret szerint…”
 
-**[Pedagógia | 🟡 Finomhangolás] Nemkívánatos meditációs élmények gyakorisága**
-- **Hely:** `src/data/encyclopedia-basics.ts:75`
-- **Javasolt kiegészítés:** „Kutatások szerint a rendszeresen meditálók egy része (vizsgálattól függően kb. 6–25%) tapasztal átmeneti nehéz élményt: szorongást, régi emlékek felbukkanását, a test vagy a környezet idegenné válását. Ilyenkor rövidítsd az ülést, gyakorolj nyitott szemmel, mozdulj meg, figyelj a talpadra és a körülötted lévő hangokra; ha az élmény napok múlva sem múlik, fordulj szakemberhez.”
+### 3.13 [Anatómia · Hagyomány | 🟡] Vállállás és menstruáció
 
-### 3.5 Jógaanatómia és testtartás
+- **Hely:** `src/data/asanas/fekvo.ts:74`
+- **Eredeti szöveg:** „Zöldhályog, magas vérnyomás, szívbetegség, menstruáció alatt (egyes hagyományok szerint) kerüld.”
+- **Elemzés:** Az orvosi ellenjavallatok közé keveredik egy bizonyíték nélküli hagyományos ajánlás. Az életmódorvos szerint ez külön kezelendő.
+- **Javaslat:** Két külön tétel: „Zöldhályog, magas vérnyomás, szívbetegség esetén kerüld.” és „Menstruáció alatt egyes hagyományok kerülik; orvosi ellenjavallat nincs, döntsd el a közérzeted szerint.”
 
-**[Anatómia | 🟠 Fontos] Nincs egységes ülőpóz-biztonsági útmutató**
-- **Hely:** 58 előfordulás (`padmászana`, `lótusz`, `vadzsrászana`, `szidhászana`), pl. `src/data/breathwork/hatha.ts:246`, `src/data/meditations/hindu-joga.ts:56`, `src/data/meditations/mahajana-zen.ts:346`; kivétel jó példa: `mahajana-zen.ts:49`, `:53`
-- **Elemzés:** A padmászana kérdése anatómiai: a mozgásnak a csípőízület kirotációjából kell jönnie; ha a csípő nem enged, a térd kerül csavaró (rotációs) terhelés alá, ami a mediális meniszkusz sérülésének klasszikus mechanizmusa. Az adatlapokon a póz neve megjelenik, a védelmi szabály nem.
-- **Javasolt megoldás:** új blokk a `src/data/encyclopedia-basics.ts`-be („Hogyan ülj biztonságosan?”), és minden `posture` mezőben, amely lótuszt vagy térdelést említ, utalás rá:
-  > „A stabil ülés alapja, hogy a csípőd magasabban legyen a térdednél: ülj párnára, összehajtott takaróra vagy meditációs zsámolyra, így az ágyéki szakasz megtartja természetes ívét. Keresztezett lábú ülésben a mozgás a csípőből jöjjön. A térdet soha ne feszítsd, ne csavard, és ne told le kézzel. Ha a térd belső vagy külső oldalán éles, szúró fájdalmat érzel, azonnal engedj ki a pózból: ez nem nyújtási érzés, hanem ízületi jelzés. Fél- és teljes lótusz csak akkor, ha a csípőd szabadon kirotál; térd- vagy meniszkuszsérülés, térdprotézis, csípőprotézis után ne gyakorold. Sarkon ülésnél (vadzsrászana) tegyél párnát a sarkad és a feneked közé, és a lábfejed alá takarót. A szék mindig teljes értékű választás.”
+### 3.14 [Anatómia · UX | 🟡] Az ászana-adatlapokon nem látszik az általános fájdalom-stopszabály
 
-**[Anatómia | 🟠 Fontos] „Biztonságos lótuszülés mesterkurzus”**
-- **Hely:** `src/lib/community.ts:79`, `:128–129`; `src/app/(site)/page.tsx:20`; `src/lib/intro-letters.ts:443`
-- **Elemzés:** A „biztonságos” jelző garanciának olvasható, miközben a lótusz a meniszkusz- és szalagsérülések ismert kockázati helyzete. A kurzus tartalma nem ellenőrizhető.
-- **Javasolt leírás:** „Lépésről lépésre a lótuszülés felé, a csípő mozgékonyságára építve és a térd védelmével. Mindenki a saját tempójában halad; akinek a térde vagy csípője nem engedi, ugyanilyen stabil, kényelmes ülést talál.” A kurzus elejére belépési kizáró okok (térdsérülés, térd/csípőprotézis, akut derékfájás, várandósság 2–3. trimesztere) és stop-szabály (éles térdfájdalom = azonnal ki a pózból).
+- **Hely:** `src/app/(site)/asanak/[slug]/page.tsx:431` (csak felelősségkizárás); a szabály szövege: `src/data/encyclopedia-basics.ts:150`; a 164 adatlapból 33 említi az éles vagy szúró fájdalmat
+- **Elemzés:** A tervező lapja (`plan-view.tsx:91`) tartalmazza a stopszabályt („Ami fáj, szédít vagy elakasztja a légzésed, azt hagyd ki”), az egyes adatlapok nem. Önálló gyakorlásnál a nyúlás és az éles fájdalom megkülönböztetése az egyik legfontosabb tudnivaló.
+- **Javaslat:** Az adatlap biztonsági blokkjába egy állandó sor: „A nyúlás tompa, egyenletes húzásérzet. Éles, szúró, nyilalló vagy ízületi fájdalomnál, zsibbadásnál azonnal lépj ki a helyzetből.”
 
-**[Anatómia | 🟡 Finomhangolás] E-mail bevezető: gerinccsavarás, előrehajlás**
-- **Hely:** `src/lib/intro-letters.ts:134`, `:159`, `:161`
-- **Elemzés:** A mozdulatok kíméletesek és jól adagoltak. Csontritkulásban és friss porckorongsérvben a terhelt hajlítás + csavarás kerülendő.
-- **Javasolt mondat a 6. levélbe (`:165` után):** „Ha csontritkulásod vagy friss porckorongsérved van, a kerekített hátú előrehajlást és a csavarást csak kis mozdulattal végezd, vagy hagyd ki.”
+### 3.15 [Pedagógia | 🟡] Vegyes üzenet a vezetés közbeni légzésről
 
-**[Biztonság | 🟠 Fontos] E-mail bevezető: a biztonsági lábléc csak az 1. levélben van**
-- **Hely:** `src/lib/intro-letters.ts:53–56` (egyetlen `small` blokk); `renderIntroLetter` (`:470` körül)
-- **Elemzés:** Aki a 4–10. levélnél (mozgás, légzés) kapcsolódik be vagy nem olvasta az elsőt, nem látja a stop-szabályt.
-- **Javasolt megoldás:** a `renderIntroLetter` minden levél végére tegye hozzá a meglévő szöveget (állandó láblécként), vagy legalább a 4–13. levélhez.
+- **Hely:** `src/lib/intro-letters.ts:342`; `src/components/breath-pacer.tsx:256-257`
+- **Eredeti szöveg:** „Ezt bármikor használhatod a hétköznapokban is: egy nehéz beszélgetés előtt, dugóban, vagy lefekvés előtt.”
+- **Elemzés:** A 4:6 arányú, tartás nélküli légzés vezetés közben is ártalmatlan, a nyilatkozat viszont általánosan tiltja a járművezetés közbeni gyakorlást. A kettő együtt bizonytalanságot kelt, mi szabad.
+- **Javaslat:** A levélben: „dugóban, nyitott szemmel, a számolás nélküli könnyed változatban”. A Tudástár alapszövegében pedig egy mondat: „Vezetés közben csak a tartás nélküli, lassú légzés használható, figyelemelterelés nélkül.”
 
-### 3.6 Jogi és orvosi felelősségvállalás
+### 3.16 [Neuro · Terminológia | 🟡] A Jelenlét-kvíz túlzó állítása és gyakorlatnevei
 
-**[Jogi | 🟡 Finomhangolás] Jó alap, egy hiány**
-- **Hely:** `src/app/(site)/aszf/page.tsx:55–66`, `src/app/(site)/page.tsx:148`, `rolam/page.tsx:346`, minden adatlap alja.
-- **Értékelés:** A kizáró nyilatkozatok pontosak, gyógyítási ígéret nincs (a `docs/ARCULAT.md:88` tiltólista betartva).
-- **Hiány:** a Skool-tagság előtt nincs rögzített egészségügyi önnyilatkozat. **Javaslat:** egy 8–10 kérdéses, nem tárolt vagy minimálisan tárolt önértékelés a Jelenlét modul első leckéjében (szívbetegség, magas vérnyomás, epilepszia, várandósság, glaukóma, pánikbetegség, pszichiátriai kezelés, friss műtét, sérv, disszociációs tapasztalat). Bármelyik „igen” esetén: „A tartásos és a gyors légzéstechnikákat hagyd ki, vagy előbb egyeztess orvosoddal; a lassú, tartás nélküli légzés és a nyitott szemű meditáció neked is ajánlott.”
+- **Hely:** `src/app/(site)/kviz/jelenlet/page.tsx:18`, `:39`, `:52-60` (noindex, de elérhető)
+- **Eredeti szöveg:** „Mert a légzés az egyetlen olyan autonóm folyamat, amelyet tudatosan is befolyásolni tudsz.”
+- **Elemzés:** A pislogás, a nyelés és részben a záróizmok is akaratlagosan befolyásolhatók. Az oldal „fiziológiai sóhaj” alakot használ, az enciklopédia „fiziológiás sóhajt”. A kvíz gyakorlatneveket is közöl (Ánápánaszati, Bhramari), ami a tananyag nyilvános gyakorlatnév-tilalmával ütközik, ha az oldal a megszűnt tagi felület maradványa.
+- **Javaslat:** „…a légzés az a létfontosságú autonóm folyamat, amelyet a legkönnyebben, bármikor tudatosan is alakíthatsz.” Ha a kvíz már nem használt, irányítsuk át a Tudástárra.
 
-### 3.7 Pozitívumok (megtartandó minták)
+### 3.17 [Neuro | 🟡] Kihasználatlan lehetőség: az „több oxigén” mítosz cáfolata
 
-- `src/data/breathwork/taxonomy.ts:208–240` (RISKS): egységes, klinikailag pontos figyelmeztetések; a hiperventilációs blokk helyesen írja le a hipokapnia–agyi érszűkület–tetánia láncot, és a „gyors légzés több oxigént ad az agynak” mítoszt nem ismétli.
-- `src/data/breathwork/sport.ts:37`, `:50`: a Bohr-effektus és a Butejko-elmélet árnyalt, kritikus kezelése.
-- `src/data/breathwork/klinikai.ts`, Butejko: „az inhalátort soha ne hagyd el orvosi döntés nélkül”.
-- `src/data/meditations/szekularis.ts:509`, `src/data/breathwork/szomatikus.ts:40`: a polivagális elmélet vitatottsága jelölve.
-- `scripts/check-breathwork.ts:40–50`: automatikus biztonsági invariánsok (pl. pánik-állapothoz csak könnyű technika). Ez a minta bővítendő (lásd 3.3).
-- `docs/blog-piszkozatok/01`: példás forrásolás és „nem gyógyít” megfogalmazás.
-- Az ütemező magas kockázatú technikánál nem jelenik meg, és csökkentett mozgásnál nem animál.
+- **Hely:** `src/data/encyclopedia-basics.ts:16` (a hiperventilláció és az agyi érszűkület jól le van írva); a Bohr-hatás 0 találat
+- **Elemzés:** A tartalom helyes, de nem mondja ki: a gyors, mély légzés nem juttat több oxigént az agyba; a vér oxigéntelítettsége nyugalomban amúgy is közel 100%, az alacsony CO₂ (a Bohr-hatás miatt) a hemoglobin oxigénleadását is rontja. Ez a legelterjedtebb tévhit az élénkítő légzésekről.
+- **Javaslat:** Egy mondat az alapszövegbe: „A gyors légzés nem juttat több oxigént az agyba: a vér nyugalomban is szinte teljesen telített, a kifújt szén-dioxid hiányában pedig a hemoglobin nehezebben adja le az oxigént (Bohr-hatás), az agyi erek szűkülnek.”
 
 ---
 
 ## 4. Kontraindikációs és terminológiai mátrix
 
-### 4.1 Technikánkénti biztonsági hiánylista
+### 4.1 Ütemező kontra adatlap: adagolási eltérések (mind a 40 ütemezős technika ellenőrizve)
 
-| Technika / oldal | Hely | Pótlandó |
-| --- | --- | --- |
-| 4-7-8 légzés | `klinikai.ts:254` | `visszatartas` címke; ütemező: max. 4 kör kezdőknek, 8 felső határ; „gyorsabb számolás” kapcsoló |
-| Dobozlégzés, taktikai légzés, háromszög-légzés | `klinikai.ts:89`, `sport.ts`, `klinikai.ts` (53.) | `visszatartas` címke; „rövidebb tartás” kapcsoló; kontraindikációk az ütemező előtt |
-| Oroszlánlégzés | `kundalini.ts:83` | ütemező kör-korlát (3); „erős torokfájás, hangszalag-betegség esetén halkan” |
-| Egyperces légzés | `kundalini.ts:157` | ütemező kikapcsolása vagy d3; tartás nélküli opció |
-| Fordított hasi légzés | `taoista.ts:88` | `fokozott` szint |
-| Nádí sódhana (meditáció) | `hindu-joga.ts:883` | szint egyeztetése a légzéstechnikai adatlappal |
-| Transformational Breath | `katarzis.ts:322` | `magas` szint |
-| Sétáló légzésvisszatartás | `sport.ts:148`, `:159` | víz és kerékpár teljes tiltása; `magas` szint |
-| Wim Hof | `katarzis.ts:160` | „élő oktató jelenlétében”; kivétel az állapot-ajánlóból |
-| Alkaline breathing | `katarzis.ts:17`; `tananyag.md:49` | kivétel az állapot-ajánlóból; a tananyagból eltávolítás vagy élő alkalomra korlátozás |
-| Osho Csakra Légzés, dinamikus, Misztikus Rózsa | `osho.ts:296`, `:33`, `:486`; `tananyag.md:125` | állva: ájulás/elesés figyelmeztetés; kivétel az állapot-ajánlóból; tananyagban csere |
-| Kapálabháti, Trátaka (tananyag) | `tananyag.md:145` | Skool-leckében kizáró okok és stop-szabály a gyakorlás előtt |
-| Minden hiperventilációs technika | `taxonomy.ts:215` | „csak ülve vagy fekve” |
-| Minden ülőpózt említő adatlap | 58 hely | utalás az egységes ülésbiztonsági blokkra |
-| 14 napos bevezető | `intro-letters.ts` | biztonsági lábléc minden levélben; csontritkulás/sérv módosítás |
-| Skool-tananyag egésze | `tananyag.md` | belépéskori önértékelés; nemkívánatos élmények protokollja és elérhetőség |
+Számítás: ciklusidő a `rhythm.steps` összegéből; körszám = idő / ciklusidő. A „korlát” a `practice.beginner` mező vagy egy kifejezett kontraindikáció.
 
-### 4.2 Egységes stop-szabály (javasolt, minden légzés- és meditációs leckébe beilleszthető)
+| # | Technika | Szint | Ciklus | 3 perc (alap) | 10 perc | Adatlap korlátja | Súlyosság |
+|---|---|---|---|---|---|---|---|
+| 47 | 4-7-8 légzés | alap, d2, 7 s tartás | 19 s | 9,5 kör | 31,6 kör | „4 kör”, „ne végezz 8 körnél többet” | 🔴 |
+| 25 | Oroszlánlégzés | alap, d1, erőteljes kilégzés | 7 s | 26 | 86 | „3 ismétlés” | 🟠 |
+| 26 | Egyperces légzés | fokozott, **d4**, tartás | 15 s | 12 | 40 | „3 perc”, haladó szint | 🟠 |
+| 3 | Nádí sódhana tartással | fokozott, d3 | 32 s | 5,6 | 18,8 | „5-10 kör” | 🟡 (10 percnél túllépi) |
+| 84 | Belégzőizom-edzés (IMT) | alap, d2 | 5 s | 36 | 120 | „30 légvétel”, eszközzel | 🟠 (eszköz nélkül értelmetlen, túledzés) |
+| 44 | Fiziológiás sóhaj | alap, d1 | 9 s | 20 | 67 | „1-3 sóhaj, vagy 2-3 perc” | 🟡 |
+| 7 | Bhrámarí | alap, d1 | 12 s | 15 | 50 | „5-7 kör” | 🟡 |
+| 8-10 | Szítalí, szítkárí, kákí mudrá | alap, d1 | 10 s | 18 | 60 | „8-10 kör” | 🟡 |
+| 11 | Szúrja bhédana (élénkítő) | alap, d2 | 10 s | 18 | 60 | „10 kör (2-3 perc)” | 🟡 (vérnyomás) |
+| 21 | Udgíth pránájáma | alap, d1 | 16 s | 11 | 37,5 | „5 kör” | 🟡 |
+| 40 | Nogare | alap, d1 | 9 s | 20 | 67 | „3-5 légzés” | 🟡 |
+| 59 | VOO-hanglégzés | alap, d1 | 11 s | 16 | 55 | „3-5 ismétlés” | 🟡 |
+| 65 | Alexander suttogott „á” | alap, d1 | 10 s | 18 | 60 | „5 ismétlés” | 🟡 |
+| 45 | Dobozlégzés | alap, d2 | 16 s | 11 | 37,5 | „3 mp-es fázisok, 2-3 perc” | 🟡 (tempó) |
 
-> „Azonnal hagyd abba, és térj vissza a természetes, nyugodt légzéshez, ha szédülést, látászavart, fülzúgást, zsibbadást vagy bizsergést a kezedben vagy a szád körül, izomgörcsöt, mellkasi szorítást vagy fájdalmat, szapora vagy rendetlen szívverést, légszomjat vagy pánikot érzel, vagy ha az érzelmek elárasztanak. Nyisd ki a szemed, nézz körül, nevezz meg magadban néhány tárgyat, és érezd a talpad a földön. Légzőgyakorlatot és mély relaxációt soha ne végezz vízben, kádban, járművezetés vagy gépkezelés közben, és a gyors vagy tartásos technikákat ne végezd állva. Ha a tünetek nem múlnak el néhány perc alatt, vagy mellkasi fájdalommal járnak, hívj orvost (112).”
+A többi 26 ütemezős technika adagolása (például koherens légzés, megnyújtott kilégzés, rekeszlégzés) összhangban van a 3 perces alapértékkel.
 
-### 4.3 Egységes szakmai fogalomtár
+### 4.2 Kockázati jelölők lefedettsége (szkriptes ellenőrzés)
 
-| Jelenlegi alak(ok) | Javasolt egységes alak | Szakmai indoklás |
-| --- | --- | --- |
-| hiperventilláció (54×) / hiperventiláció (18×) | **hiperventiláció** | Az orvosi helyesírás (OH.) és a magyar szakirodalom egy *l*-lel írja; a kódban a `hiperventillacio` azonosító maradhat. |
-| fiziológiai sóhaj (kvíz, tananyag) / fiziológiás sóhaj (enciklopédia) | **fiziológiás sóhaj** (ciklikus sóhajtás) | Az enciklopédia címe ez; a kvíz és a tananyag térjen át rá. |
-| polyvagális / polivagális | **polivagális** | Magyaros átírás, a többi idegen szóval összhangban. |
-| kumbaka / kumbhaka | **kumbhaka** (antar, bahja) | Szanszkrit *kumbhaka*; a „kumbaka” hibás. |
-| Nadi Shodhana / nádí sódhana | **nádí sódhana** (váltott orrlyukas légzés) | A tudományos magyar átírás, az enciklopédiával egyezően. |
-| Kapal Bhati / Kapalabhati / kapálabháti | **kapálabháti** | Egy szó; nem pránájáma, hanem sat karma (tisztító eljárás), ezt a saját adatlap helyesen jelzi. |
-| Yoga Nidra / jóga nidra | **jóga nidra** | Magyaros írásmód. |
-| Ánápánaszati / Anapanaszati / ánápánaszati | **ánápánaszati** (mondat elején nagybetűvel) | Páli *ānāpānasati*. |
-| Sama Vritti / szama vritti | **szama vritti** (egyenlő arányú légzés) | Külön kezelendő a dobozlégzéstől (négy egyenlő fázis, két tartással). |
-| Bhramari / bhrámarí | **bhrámarí** (zümmögő légzés) | |
-| Trataka / trátaka | **trátaka** | |
-| Vipassana / vipasszaná | **vipasszaná** | Páli *vipassanā*. |
-| Ujjayi / uddzsájí | **uddzsájí** | |
-| pranayama / Pranayama / pránájáma | **pránájáma** | |
-| „légzőgyakorlat” mint a pránájáma szinonimája | **pránájáma** = a légzés szabályozása és megtartása a jóga negyedik ágaként; **légzőgyakorlat** = tágabb, hagyományfüggetlen gyűjtőfogalom | A kettő nem csereszabatos; a hatha-adatlapokon a pránájáma, a klinikai adatlapokon a légzőgyakorlat a pontos. |
-| dháraná / dhjána / szamádhi | **dháraná** (összpontosítás egy tárgyon), **dhjána** (megszakítatlan elmélyülés), **szamádhi** (feloldódás a tárgyban) | A tananyagban és a meditációs adatlapon (`hindu-joga.ts`, 46.) a három lépcső különválasztása helyes; a „meditáció” szót dhjána értelemben jelölni kell. |
-| „agyfélteke-szinkronizáció” | törlendő; helyette: „lassú, egyenletes ritmus, figyelmi fókusz” | Neuro-mítosz. |
-| „a DMN lecsendesítése / teljes lecsendesítése” | **„a kalandozó, önmagán rágódó gondolkodás csökkenése (az alapértelmezett hálózat, DMN működésének változása)”** | A DMN nem kapcsolható ki, és nem csak a rágódásért felel. |
-| „vagus-stimuláló”, „erősíti a vagust” | **„a vagus közvetítette (vagális) szívszabályozást erősíti”** | Pontosabb: a légzés a szívre ható vagális aktivitást modulálja, mérhetően a HRV-n keresztül. |
-| nádí = szimpatikus/paraszimpatikus, csakra = plexus/mirigy, prána = ATP | **„hagyományos tapasztalati térkép; nem anatómiai megfeleltetés”** | A két világ összemosásának elkerülése. |
+| Ellenőrzés | Eredmény | Megjegyzés |
+|---|---|---|
+| Hiperventillációs hatású technika `hiperventillacio` kockázat nélkül | 0 | ✅ |
+| `hiperventillacio` kockázat epilepszia nélkül | 0 | ✅ A közös figyelmeztetés tartalmazza |
+| Fordított ászana zöldhályog nélkül | 0 / 15 | ✅ |
+| Magas kockázatú légzés ütemezővel | 0 / 14 | ✅ |
+| Gyors (≥ 15/perc) ütemezett ritmus | 0 | ✅ |
+| Tartásos ritmus `visszatartas` kockázat nélkül | 6 (viloma, Tohei, dobozlégzés, **4-7-8**, háromszög, taktikai) | 🟡 rövid tartások, kivéve a 4-7-8 (7 s): ott javasolt a jelölő |
+| Tartásos vagy hiperventillációs technika `viz` jelölő nélkül | 13 (például nádí sódhana, bahja pránájáma, Buteyko, lépcsőzetes visszatartás) | 🟡 A lépcsőzetes visszatartás szövegében szerepel a víz, a többinél a `viz` jelölő javasolt, ha a tartás ≥ 8 s, vagy hipoxiát cél |
+| Fokozott vagy magas szint várandóssági említés nélkül | 4 (plávini, kévala kumbhaka, ACBT, bioenergetikai légzés) | 🟡 Plávini és bioenergetikai légzés: kiegészítendő |
+| Meditáció trauma-említéssel | 29 / 118 | A kockázatosaknál megvan; a tolerancia-ablak 0 (lásd 3.9) |
+| Intenzív vagy magas meditáció trauma-említés nélkül | 12 (például tummo, tögal, krija-jóga, Osho Nataradzs, Gourishankar, Mandala) | 🟠 Az intenzív jelölésű tételeknél kötelező lenne |
+| Ászana: éles fájdalom említése | 33 / 164 | 🟡 lásd 3.14 |
 
----
+### 4.3 Állapot-ajánló: tiltandó párosítások
 
-## 5. Javasolt végrehajtási sorrend
+| Állapot | Jelenleg listázott magas kockázatú tétel | Javaslat |
+|---|---|---|
+| Elfojtott feszültség (légzés) | Wim Hof-módszer, alkaline breathing | Állapotszűrésnél ne jelenjen meg |
+| Tompa, lefagyott (meditáció) | Osho dinamikus, Osho csakralégzés, Osho misztikus rózsa | Ki az állapotból; földelő, mozgásos gyakorlatok maradnak |
+| Fáradtság (légzés) | kapálabhátí, bhasztriká, tűzlégzés, ágyúlégzés (fokozott) | Maradhat, de fokozott blokkban, „magas vérnyomás, szívbetegség, várandósság, epilepszia esetén nem” sorral |
+| Pánikközeli állapot | csak alap szintű tételek | ✅ Mintaszerű |
 
-1. **Azonnal (adat- és szövegszint, egy munkanap):** RF-1, RF-2 (tananyag csere), RF-5 (sport.ts két sor), RF-6 (`states` ürítése 7 adatlapon), RF-4 (`safetyFirst` egy sor), kvíz 1. kérdés.
-2. **Egy héten belül (komponens):** RF-3 ütemező-korlátok (`pacerMaxCycles`), „rövidebb tartás / tartás nélkül” kapcsoló, `aria-live="polite"`, ütemező bevezető mondat.
-3. **Két héten belül:** szintek egységesítése (3.3 táblázat), új invariánsok a `check-breathwork.ts`-ben és a `check-meditations.ts`-ben, egységes ülésbiztonsági blokk, e-mail lábléc.
-4. **A Skool-tananyagban:** belépési önértékelés, egységes stop-szabály (4.2) minden lecke elején, neuro-mítoszok cseréje, ezoterikus zárórituálék átnevezése, terminológia (4.3).
+### 4.4 Szószedet
 
----
-
-## 6. Módszertani megjegyzés az ütemező és a tartalmi szabály viszonyáról
-
-A CLAUDE.md 7.17 kivétele szerint az enciklopédia „nem lépésről lépésre vezetett gyakorlás”. Az ütemező valójában vezetett gyakorlást ad (ritmus, idő, fázisfeliratok, pl. „Bal orrlyukon be”). Ez szakmailag rendben van a kezdő, lassú technikáknál, de akkor a vezetett gyakorlás biztonsági követelményeinek (technikára szabott adag, módosítási lehetőség, látható kontraindikáció) is meg kell felelnie. Az 1–3. fejezet javításai ezt a rést zárják.
-
-## 7. Ellenőrzőlista a repón kívüli tartalmakhoz (Skool)
-
-- Minden légzésvideó elején: kizáró okok (30 mp), stop-szabály, testhelyzet (ülve/fekve).
-- Minden vezetett meditáció hanganyagában legalább egyszer: „Ha bármikor sok lesz, nyisd ki a szemed, és nézz körül.”
-- 45–90 perces ülések előtt: mozgásszünet és a test megmozgatásának lehetősége; járó meditáció mint egyenértékű alternatíva.
-- Lótuszkurzus: belépési kizáró okok, fokozatos csípőnyitás, éles térdfájdalom = azonnali kilépés, alternatív ülések egyenrangúként.
-- Ászana-videótár: minden videó elején módosítások (szék, fal, segédeszköz), a nyújtási érzés és az éles, szúró ízületi fájdalom megkülönböztetése.
-- Elérhetőség: hová írjon a tag, ha gyakorlás után napokig tartó nyugtalanságot, alvászavart, idegenségérzést tapasztal (és mikor forduljon orvoshoz, pszichológushoz).
+| Jelenlegi alak | Javasolt egységes alak | Szakmai indoklás |
+|---|---|---|
+| fiziológiai sóhaj (kvíz, `blog-links.ts`, blogpiszkozat) / fiziológiás sóhaj (enciklopédia) | **fiziológiás sóhaj** | Az enciklopédia, az adatlap és a slug ezt használja; a magyar szakirodalom „fiziológiás” melléknévvel él (fiziológiás sóoldat). |
+| vipasszana (`szekularis.ts:83`, `:192`, `:201`) / vipasszaná | **vipasszaná** | Páli vipassanā, hosszú záró á; a Théraváda adatlapok így írják. |
+| drishti (adatlap felirata: „Tekintet (drishti)”) | **dristi** | A dr̥ṣṭi a magyar tudományos átírásban dristi (a ṣ → s); a „sh” angol átírás, a projekt máshol következetesen magyar átírást használ (savászana, nádí). |
+| Kájánupassaná (`CLAUDE.md`) / kájánupasszaná (adat) | **kájánupasszaná** | Páli kāyānupassanā; magyar átírásban a kettőzött ss → ssz. |
+| Kundalini (Osho-tételek) / kundaliní | **kundaliní**; az Osho-módszer tulajdonneve maradhat „Osho Kundalini” | A szanszkrit kuṇḍalinī hosszú záró í; tulajdonnév (márkanév) eredeti alakban marad. |
+| pránájáma / „Pranayama” (forráscímekben) | **pránájáma**; a forráscím eredeti angol alakban maradhat | Következetes, helyes; csak a könyvcím angol. |
+| kumbhaka / kumbhakával | **kumbhaka** (toldalékkal kumbhakával) | Helyes; a magyar toldalékolás nyújtja a véghangzót. |
+| dháraná, dhjána, szamádhi | **változatlan** | Helyes és egységes (`hindu-joga.ts:8`, `:19`). |
+| mudrá / mudra | **mudrá** (a „Mahamudra”, „Shambhavi Mudra” nemzetközi névként maradhat) | Szanszkrit mudrā, hosszú záró á. |
+| szankalpa | **változatlan** | Helyes (saṅkalpa, rövid záró a). |
+| előrehajlás (felületen) / `eloredoles` (technikai azonosító) | **előrehajlás**; az azonosító maradhat | A felületen már egységes; a régi azonosító nem látható. |
 
 ---
 
-## 8. Javítások tételesen (2026. december 13.)
+## 5. Erősségek (a bizottság szerint mintaszerű)
 
-### 8.1 Kritikus riasztások
+- A légzéstechnikák háromszintű óvatossági rendszere (`alap`, `fokozott`, `magas`) és hat egységes kockázati figyelmeztetése (`RISKS`) szakmailag pontos: a sekélyvízi ájulás, a hipokapnia, az agyi érszűkület és az epilepszia kiváltása helyesen szerepel.
+- Magas kockázatú technikához nincs ütemező; gyors ütemű ütemező nincs.
+- Az ütemező csak nyilatkozat után indul, magától leáll, és a stopszabály benne van („azonnal abbahagyom”).
+- Pánikközeli állapotban kizárólag alap szintű, tartás nélküli technikák jelennek meg.
+- A polivagális elmélet vitatottsága, a SOMA Breath és az intermittáló hipoxia megkülönböztetése, a Wim Hof-módszer oxigéntelítettségi adatai őszinték, bizonyítékszinttel.
+- A lótuszülés adatlapja anatómiailag pontos (a forgás a csípőből jön, a térd nem forgatható), minden fordított helyzetnél szerepel a zöldhályog.
+- A bevezető levelek első levele általános stopszabályt és orvosi egyeztetést ír elő, a légzésnapoknál a szédülés esetére visszalépést ad.
+- Az Életmód-térkép forrásai valósak, gyógyulást nem ígér, függőségnél orvosi segítséget javasol.
+- Az ÁSZF „nem egészségügyi szolgáltatás” szakasza és a Tudástár módszertani oldala jogilag és szakmailag korrekt.
 
-| # | Javítás | Fájl(ok) |
-| --- | --- | --- |
-| RF-1 | Az IP 1 zárásából kikerült az Alkaline breathing; helyette 15 perces koherens légzés és személyes lezáró beszélgetés. A visszahozatal feltételei (csak élő, vezetett alkalom, önértékelés, tartás nélkül, max. 2 × 20 légvétel) az „Eldöntendő” részben. | `docs/tananyag.md` |
-| RF-2 | Az Osho csakra-meditáció helyett Osho Csakra Hangok (hangadás, lassú légzés), indoklással. | `docs/tananyag.md` |
-| RF-3 | Az ütemező technikára szabott adagot kap: `pacerCycles` (4-7-8: 4 vagy 8 kör, oroszlánlégzés: 3 vagy 5 kör), körszámlálóval és a kör végén automatikus leállással; tartásos ritmusnál az alapértelmezés 1 perc. | `src/types/breathwork.ts`, `src/components/breath-pacer.tsx`, `src/data/breathwork/klinikai.ts`, `kundalini.ts` |
-| RF-4 | Ha van ütemező, a kontraindikációs blokk mindig elé kerül; a nyilatkozat szövege „a fenti kontraindikációkra” hivatkozik, és az ülő vagy fekvő testhelyzetet is tartalmazza. | `src/app/(site)/legzestechnikak/[slug]/page.tsx`, `breath-pacer.tsx` |
-| RF-5 | Sétáló légzésvisszatartás: víz, kerékpár, forgalom teljes tiltása, szint `magas`. | `src/data/breathwork/sport.ts` |
-| RF-6 | Az állapot szerinti ajánló (légzés és meditáció) nem listáz `magas` szintű technikát, és ezt a felületen jelzi; a Wim Hof és az Alkaline breathing kikerült az „elfojtott” állapotból; a „befagyott” állapot iránya szelíd, nyitott szemű aktiválást ajánl, katarzist csak élő vezetéssel. Új ellenőrző szabály: magas szint nem lehet az ajánlóban. | `legzestechnikak/browser.tsx`, `meditaciok/browser.tsx`, `katarzis.ts`, `meditations/taxonomy.ts`, `scripts/check-breathwork.ts` |
-| RF-7 | Kötelező biztonsági keret a tananyagban: 9 kérdéses belépési önértékelés teendőkkel, egységes stop-szabály, a tartások általános szabálya, a nemkívánatos meditációs élmények kezelése (szünet, járó meditáció, elérhetőség). | `docs/tananyag.md` |
+## 6. Korlátok
 
-### 8.2 Finomhangolások (🟡)
-
-| Észrevétel | Javítás | Fájl |
-| --- | --- | --- |
-| `aria-live="assertive"` | `polite` | `breath-pacer.tsx` |
-| Első percek figyelmeztetés | Új bevezető mondat (ülve vagy fekve; erőltetett fázisnál leállítás) | `breath-pacer.tsx` |
-| Kvíz előkészítő protokoll | Egységesen 3–5 fiziológiás sóhaj + 9 kör bhrámarí a kvízben és a tananyagban | `kviz/jelenlet/page.tsx`, `docs/tananyag.md` |
-| Ezoterikus zárórituálék | „Személyes lezáró beszélgetés” | `docs/tananyag.md` |
-| „Trauma rögzül a szövetekben”, Szvapna EEG | Pontos megfogalmazás; a turíja filozófiai fogalomként jelölve | `docs/tananyag.md` |
-| Metta „haragosok”, tonglen | Traumaérzékeny leckeszövegek, a sötét füst helyett választható semleges kép | `docs/tananyag.md` |
-| Fiziológiás sóhaj „felületaktív anyag” | Az alveolus-újranyitás óvatos megfogalmazása forrással (Li és mtsai, 2016) | `klinikai.ts`, `breathwork/taxonomy.ts` |
-| Állva végzett hiperventiláció | A hiperventilációs kockázati figyelmeztetés kiegészítve („Csak ülve vagy fekve…”), és az Osho dinamikus, Csakra Légzés adatlapon külön mondat | `breathwork/taxonomy.ts`, `meditations/osho.ts` |
-| Werntz 1983 | Gyenge, nem megerősített összefüggésként | `meditations/hindu-joga.ts` |
-| Kjaer 2002 (65%) | 8 fős minta és becsült érték jelölve | `meditations/hindu-joga.ts` |
-| Polivagális modell, MBCT | „népszerű, de vitatott”; „támogatják” | `meditations/taxonomy.ts` |
-| Nemkívánatos meditációs élmények | Gyakoriság és teendők az alapozó részben | `src/data/encyclopedia-basics.ts` |
-| Csontritkulás, porckorongsérv | Módosítás a gerinces levélben (kódban és a dokumentációban) | `src/lib/intro-letters.ts`, `docs/bevezeto-levelek.md` |
-| Belépési önértékelés (3.6) | Kérdések és teendők a tananyag biztonsági keretében | `docs/tananyag.md` |
-
-### 8.3 Fontos észrevételek (🟠), amelyek szintén javítva
-
-- **Tartás rövidítése az ütemezőben:** „Az adatlap szerint / Rövidebb (legfeljebb 2 mp) / Tartás nélkül” választó minden tartásos ritmusnál, magyarázó szöveggel; 4-7-8-nál „gyorsabb számolás” (`pacerFastCount`, az arány marad, 60%-os fázisok).
-- **Egyperces légzés:** nincs ütemező (4-es nehézség); az oldal külön indoklást ír ki. Új szabály: 4-es vagy nehezebb technikához nincs ütemező.
-- **Szintek egységesítése:** Transformational Breath `magas`/d4; bhasztriká `magas` (és kikerült a „fáradt” állapotból; a fáradtság-ajánló a lassú tempójú kapálabhátit említi); kévala kumbhaka és embrionális légzés `magas`; fordított hasi légzés `fokozott`; a 4-7-8, a dobozlégzés, a háromszög- és a taktikai légzés `visszatartas` címkét kapott. Új szabályok: 5-ös nehézség csak `magas` szinten; 4 mp-es vagy hosszabb tartás csak visszatartás-címkével; `alap` szinten a rövid tartáson kívül nincs kiemelt kockázat.
-- **Wim Hof kezdő szint:** „képzett oktató jelenlétében, ülve vagy fekve”.
-- **Nádí sódhana (meditáció):** `fokozott` szint, utalás a légzéstechnikai adatlap tartásos fokozataira. A slug (`nadi-shodhana`) a már kiadott linkek miatt változatlan.
-- **Egységes ülésbiztonsági útmutató:** `src/data/seating.ts` + `src/components/seating-note.tsx`; az enciklopédiák alapozó részében és mind a 23 adatlapon (13 meditáció, 10 légzéstechnika), ahol lótusz-, térdelő, sarkon ülő vagy keresztezett lábú póz szerepel.
-- **Lótuszkurzus leírása:** csípőalapú megközelítés, éles térdfájdalomnál kilépés, egyenrangú alternatív ülés (`src/lib/community.ts`). A „Biztonságos lótuszülés mesterkurzus” terméknév üzleti döntés (CLAUDE.md, ARCULAT), ezért nem változott.
-- **E-mail bevezető:** a biztonsági lábléc (`SAFETY_NOTE`) mind a 15 levél végén megjelenik.
-- **Kvíz 1. kérdés** és az alapozó szöveg: a légzés kettős irányítású, nem „az egyetlen autonóm folyamat”.
-- **Tananyag neuro-mítoszai:** agyfélteke-szinkronizáció, finomtest = anatómia, prána = ATP, „DMN teljes lecsendesítése”, n. phrenicus, „azonnal aktiválja”, „leállítja az üss vagy fuss reakciót” pontos megfogalmazásra cserélve; szama vritti és dobozlégzés szétválasztva; a „teljes fiziológiás sóhaj” saját összeállításként jelölve.
-- **Kapálabháti és trátaka a tananyagban:** beilleszthető leckeszöveg a kizáró okokkal és az adaggal.
-- **Terminológia:** `hiperventilláció` → `hiperventiláció` (a teljes kódbázisban és dokumentációban, az azonosítók változatlanok), `polyvagális` → `polivagális`, a kvízben és a tananyagban fiziológiás sóhaj, bhrámarí, ánápánaszati, kumbhaka, nádí sódhana, kapálabháti, trátaka, jóga nidra, szama vritti, vipasszaná.
-
-### 8.4 Nyitva maradt (a repón kívül, vagy döntést igényel)
-
-- A Skool-tartalmak (videók, hanganyagok, lótuszkurzus, ászana-videótár) átnézése a 7. fejezet listája szerint, és az önértékelés, a stop-szabály tényleges beépítése a leckékbe.
-- Az Alkaline breathing esetleges visszahozatala élő alkalomra (Bálint döntése).
-- Az adatbázisban már közzétett blogcikkekben a régi írásmód (`hiperventilláció`) kézi cseréje, ha előfordul.
+- A vizsgálat statikus forráselemzés és szkriptes adatellenőrzés volt. Az élő tréning és a Skool-közösség tartalmát (videók, vezetett hanganyagok) nem láttam.
+- A 118 meditáció, 84 légzéstechnika és 164 ászana minden mezőjét szkript vizsgálta; kézzel a kockázatos és a kezdőknek ajánlott tételeket olvastam végig.
+- A hagyományhűséget forrásszinten (megnevezett szövegek, tanítók) ellenőriztem, eredeti szanszkrit vagy páli szöveggel nem vetettem össze.

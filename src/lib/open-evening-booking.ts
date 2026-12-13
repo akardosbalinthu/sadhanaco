@@ -1,4 +1,7 @@
 import "server-only";
+import { venueAddress, venueOf } from "@/lib/venues";
+import { buildIcs, googleCalendarUrl, openEveningCalendar, trainingCalendar } from "@/lib/calendar";
+import { TRAINING_SCHEDULE, trainingPath } from "@/lib/training-path";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 import { sendEmail } from "@/lib/email";
@@ -9,34 +12,45 @@ type Admin = SupabaseClient<Database>;
 
 /**
  * Sikeres fizetés után (Stripe webhook): a visszaigazoló levél, legfeljebb egyszer (confirmation_sent_at).
- * A jelentkezés az adatbázisban van, az admin felület Nyílt Estek oldalán látszik; külső rendszerbe nem megy.
+ * A jelentkezés az adatbázisban van, az admin felület Meditációs Estek oldalán látszik; külső rendszerbe nem megy.
  */
 export async function finalizeOpenEveningBooking(admin: Admin, registrationId: string): Promise<void> {
   const { data: reg, error } = await admin
     .from("event_registrations")
     .select(
-      "id, status, guest_name, guest_first_name, guest_email, seats, companion_name, phone, safety_note, price_huf, confirmation_sent_at, events(id, title, description, starts_at, ends_at, location, is_online, capacity)",
+      "id, status, guest_name, guest_first_name, guest_email, seats, companion_name, phone, safety_note, price_huf, confirmation_sent_at, events(id, kind, title, description, starts_at, ends_at, location, is_online, capacity)",
     )
     .eq("id", registrationId)
     .maybeSingle();
-  if (error || !reg) throw new Error(`Ismeretlen Nyílt Est foglalás: ${registrationId}`);
+  if (error || !reg) throw new Error(`Ismeretlen foglalás: ${registrationId}`);
   if (reg.status !== "confirmed" || !reg.guest_email || !reg.guest_name) return;
-  const ev = reg.events as unknown as { id: string; description: string | null; title: string; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean; capacity: number | null };
+  const ev = reg.events as unknown as { id: string; kind: string; description: string | null; title: string; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean; capacity: number | null };
 
   if (!reg.confirmation_sent_at) {
     const site = resolvedSiteUrl().replace(/\/$/, "");
-    const mail = await sendEmail(reg.guest_email, `Visszaigazolás: ${ev.title}`, confirmationParagraphs({ ...reg, guest_name: reg.guest_name }, ev), [
-      { href: `${site}/nyilt-estek/${ev.id}`, label: "Az est részletei" },
-      ...encyclopediaEntries(ev.description).map((t) => ({ href: `${site}${t.href}`, label: `${t.name}: ismertető (${ENCYCLOPEDIA[t.kind]})` })),
-    ]);
+    const training = ev.kind === "kepzes";
+    const page = `${site}${training ? trainingPath(ev.id) : `/nyilt-estek/${ev.id}`}`;
+    // Naptárba mentés: .ics melléklet (Apple, Outlook, Google is beolvassa) és Google Naptár link (2026. december 10.).
+    const cal = training ? trainingCalendar(ev, page) : openEveningCalendar(ev, page);
+    const mail = await sendEmail(
+      reg.guest_email,
+      `Visszaigazolás: ${ev.title}`,
+      training ? trainingConfirmationParagraphs({ ...reg, guest_name: reg.guest_name }, ev) : confirmationParagraphs({ ...reg, guest_name: reg.guest_name }, ev),
+      [
+        { href: page, label: training ? "A tréning részletei" : "Az est részletei" },
+        { href: googleCalendarUrl(cal), label: "Hozzáadom a Google Naptárhoz" },
+        ...encyclopediaEntries(ev.description).map((t) => ({ href: `${site}${t.href}`, label: `${t.name}: ismertető (${ENCYCLOPEDIA[t.kind]})` })),
+      ],
+      [{ filename: training ? "kepzes.ics" : "nyilt-est.ics", content: buildIcs(cal), contentType: "text/calendar; charset=utf-8; method=PUBLISH" }],
+    );
     if (mail.ok) {
       await admin.from("event_registrations").update({ confirmation_sent_at: new Date().toISOString() }).eq("id", reg.id);
     } else {
-      console.error("Nyílt Est visszaigazolás nem ment ki", reg.id, mail.error);
+      console.error("A visszaigazoló levél nem ment ki", reg.id, mail.error);
     }
     // Értesítő Bálintnak; ugyanabban az ágban, hogy foglalásonként egyszer menjen (a webhook-újrapróbálkozásnál ne ismétlődjön).
     await notifyAdmin(admin, { ...reg, guest_name: reg.guest_name, guest_email: reg.guest_email }, ev, mail.ok).catch((e) =>
-      console.error("Nyílt Est admin-értesítő nem ment ki", reg.id, e),
+      console.error("Az admin-értesítő nem ment ki", reg.id, e),
     );
   }
 }
@@ -44,21 +58,22 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
 async function notifyAdmin(
   admin: Admin,
   reg: { id: string; guest_name: string; guest_email: string; seats: number; companion_name: string | null; phone: string | null; safety_note: string | null; price_huf: number },
-  ev: { id: string; title: string; starts_at: string; capacity: number | null },
+  ev: { id: string; kind: string; title: string; starts_at: string; capacity: number | null },
   guestMailOk: boolean,
 ): Promise<void> {
   const { data: regs } = await admin.from("event_registrations").select("seats").eq("event_id", ev.id).neq("status", "cancelled");
   const taken = (regs ?? []).reduce((n, r) => n + (r.seats ?? 1), 0);
   const left = ev.capacity == null ? null : Math.max(ev.capacity - taken, 0);
   const tarsasag = resolvedTarsasagUrl().replace(/\/$/, "");
+  const training = ev.kind === "kepzes";
   const res = await sendEmail(
     SITE.adminEmail,
-    `Új Nyílt Est jelentkezés: ${reg.guest_name} (${reg.seats} jegy)`,
+    training ? `Új jelentkezés a tréningre: ${reg.guest_name} (${ev.title})` : `Új Meditációs Est jelentkezés: ${reg.guest_name} (${reg.seats} jegy)`,
     [
       `Új jelentkezés érkezett, a fizetés sikeres volt.`,
-      `Az est: ${ev.title}, ${formatEventDate(ev.starts_at)}, ${formatTime(ev.starts_at)}`,
+      `${training ? "A tréning" : "Az est"}: ${ev.title}, ${formatEventDate(ev.starts_at)}, ${formatTime(ev.starts_at)}`,
       `Jelentkező: ${reg.guest_name} (${reg.guest_email})${reg.phone ? `, telefon: ${reg.phone}` : ""}`,
-      `Jegyek: ${reg.seats}${reg.seats === 2 ? `, kísérő: ${reg.companion_name ?? "nincs megadva"}` : ""}`,
+      ...(training ? [] : [`Jegyek: ${reg.seats}${reg.seats === 2 ? `, kísérő: ${reg.companion_name ?? "nincs megadva"}` : ""}`]),
       `Fizetett összeg: ${formatHuf(reg.price_huf)}`,
       reg.safety_note?.trim() && !/^nincs\.?$/i.test(reg.safety_note.trim())
         ? "Egészségi megjegyzést is írt, az admin felületen a jelentkezők között látod."
@@ -66,9 +81,17 @@ async function notifyAdmin(
       left == null ? `Eddig ${taken} hely foglalt.` : `Foglalt helyek: ${taken} / ${ev.capacity}, szabad: ${left}.`,
       ...(guestMailOk ? [] : ["Figyelem: a jelentkezőnek a visszaigazoló levél nem ment ki, kérlek, írj neki."]),
     ],
-    { href: `${tarsasag}/admin/esemenyek`, label: "Jelentkezők az admin felületen" },
+    { href: `${tarsasag}/admin/esemenyek?esemeny=${ev.id}`, label: "Jelentkezők az admin felületen" },
   );
   if (!res.ok) throw new Error(String(res.error));
+}
+
+/** A levél helyszínsora: ismert helyszínnél a cím is, például „Udgama ECO Központ (1094 Budapest, Bokréta utca 32-36.)”. */
+function placeLine(place: string): string {
+  if (!place) return "Budapest";
+  const v = venueOf(place);
+  const address = venueAddress(place);
+  return v && address ? `${v.name} (${address})` : place;
 }
 
 type ConfirmEvent = { title: string; description: string | null; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean };
@@ -96,7 +119,7 @@ export function confirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent): strin
       : `Köszönöm a jelentkezésed, megkaptam a fizetést (${formatHuf(reg.price_huf)}). A helyedet lefoglaltam.`,
     `Az est: ${ev.title}`,
     `Időpont: ${time}`,
-    `Helyszín: ${place || "Budapest"}${pending ? ". A pontos helyszínt e-mailben megírom, amint véglegessé válik." : ""}`,
+    `Helyszín: ${placeLine(place)}${pending ? ". A pontos helyszínt e-mailben megírom, amint véglegessé válik." : ""}`,
     ...(bring ? [`Mit hozz magaddal? ${bring}`] : []),
     "Óvintézkedések:",
     ...(notFor ? [`${notFor} Ha ezek közül bármelyik érint, kérlek, az est előtt válaszolj erre a levélre, és átbeszéljük, hogyan vehetsz részt biztonságosan.`] : []),
@@ -111,17 +134,39 @@ export function confirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent): strin
   ];
 }
 
+/** Az egynapos tréning visszaigazoló levelének bekezdései. */
+export function trainingConfirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent): string[] {
+  const rawPlace = ev.is_online ? "online" : (ev.location ?? "");
+  const place = rawPlace.replace(/\s*\([^)]*\)\s*$/, "").trim();
+  const pending = /egyeztet|hamarosan|később/i.test(rawPlace) || !place;
+  const bring = sectionOf(ev.description, /^mit hozz magaddal\??$/i);
+  return [
+    `Szia ${reg.guest_first_name?.trim() || reg.guest_name.trim().split(/\s+/).slice(-1)[0]}!`,
+    `Köszönöm a jelentkezésed, megkaptam a fizetést (${formatHuf(reg.price_huf)}). A helyedet lefoglaltam, nagyon örülök, hogy jössz.`,
+    `A tréning: ${ev.title}`,
+    `Időpont: ${formatEventDate(ev.starts_at)}, ${TRAINING_SCHEDULE}.`,
+    `Helyszín: ${placeLine(place)}${pending ? ". A pontos helyszínt e-mailben megírom, amint véglegessé válik." : ""}`,
+    ...(bring ? [`Mit hozz magaddal? ${bring}`] : []),
+    "Egész nap a saját tempódban és a saját határaidon belül gyakorolsz: bármikor lassíthatsz, megállhatsz, vagy átválthatsz nyugodt légzésre. Ha szédülsz, zsibbadást vagy rosszullétet érzel, állj meg, ülj le, és szólj nekem.",
+    "Ha van olyan egészségi állapotod, amelyről a jelentkezéskor nem írtál, de fontos lehet, kérlek, a tréning előtt válaszolj erre a levélre, és átbeszéljük.",
+    "Ha mégsem tudsz eljönni, a helyedet átadhatod valaki másnak: elég, ha válaszolsz erre a levélre, és megírod az új résztvevő nevét és e-mail-címét.",
+    "Elégedettségi garancia: ha úgy érzed, nem érte meg, szólj nekem a tréning végén, és kérdés nélkül visszaadom a teljes részvételi díjat.",
+    "Szeretettel várlak!",
+  ];
+}
+
 const ENCYCLOPEDIA: Record<TechEntry["kind"], string> = {
-  m: "Meditációs Enciklopédia",
-  b: "Légzéstechnikai Enciklopédia",
-  t: "Mantraenciklopédia",
+  a: "Ászanák Enciklopédiája",
+  m: "Meditációk Enciklopédiája",
+  b: "Légzéstechnikák Enciklopédiája",
+  t: "Mantrák Enciklopédiája",
 };
 
-/** Az est leírásában linkelt Tudástár-adatlapok (meditáció, légzéstechnika, mantra), ismétlés nélkül. */
+/** Az est leírásában linkelt Tudástár-adatlapok (ászana, meditáció, légzéstechnika, mantra), ismétlés nélkül. */
 function encyclopediaEntries(description: string | null): TechEntry[] {
   if (!description) return [];
   const out = new Map<string, TechEntry>();
-  for (const url of description.match(/(?:https?:\/\/(?:www\.)?akardosbalint\.hu)?\/(?:meditaciok|legzestechnikak|mantrak)\/[a-z0-9-]+/gi) ?? []) {
+  for (const url of description.match(/(?:https?:\/\/(?:www\.)?akardosbalint\.hu)?\/(?:asanak|meditaciok|legzestechnikak|mantrak)\/[a-z0-9-]+/gi) ?? []) {
     const href = techHrefOf(url);
     const entry = href && techEntry(href);
     if (entry) out.set(entry.href, entry);

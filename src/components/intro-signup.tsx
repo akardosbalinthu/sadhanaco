@@ -1,5 +1,6 @@
 "use client";
 
+import { EmailInput } from "@/components/email-input";
 import { useActionState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { track } from "@/components/analytics";
@@ -62,7 +63,7 @@ export function IntroSignupForm({ source, onDone }: { source: string; onDone?: (
         </label>
         <label className="block">
           <span className={label}>E-mail-cím</span>
-          <input name="email" type="email" required maxLength={200} autoComplete="email" className={inputClass} />
+          <EmailInput name="email" required maxLength={200} autoComplete="email" className={inputClass} />
         </label>
       </div>
       <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
@@ -73,6 +74,13 @@ export function IntroSignupForm({ source, onDone }: { source: string; onDone?: (
             adatkezelési tájékoztatót
           </a>
           , és kérem a bevezető leveleit.
+        </span>
+      </label>
+      <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
+        <input name="marketing" type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+        <span>
+          A bevezető után is kérek leveleket az új Meditációs Estekről, tréningekről, szakmai cikkekről, egyéb ingyenes
+          anyagokról és az Upāya Társaságról.
         </span>
       </label>
       {state.status === "error" && (
@@ -95,16 +103,16 @@ export function IntroSignupSection() {
   const pathname = usePathname();
   if (INTRO_HIDDEN_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"))) return null;
   return (
-    <section id={INTRO.anchor} className="mx-auto mt-24 max-w-5xl scroll-mt-24 px-6">
+    <aside id={INTRO.anchor} aria-labelledby="bevezeto-cim" className="mx-auto mt-24 max-w-5xl scroll-mt-24 px-6">
       <div className="band py-14">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ingyenes bevezető</p>
-            <h2 className="mt-3 text-balance font-serif text-3xl leading-snug text-forest">
-              {INTRO.name}: {INTRO.days} nap, {INTRO.letters} rövid levél.
+            <h2 id="bevezeto-cim" className="mt-3 text-balance font-serif text-3xl leading-snug text-forest">
+              {INTRO.name}: {`${INTRO.days}\u00a0nap, ${INTRO.days}\u00a0rövid lecke.`}
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-              Ha még ismerkedsz a témával, kezdd itt. Két héten át minden nap küldök egy rövid levelet, egy egyszerű, pár perces
+              Ha még ismerkedsz a témával, kezdd itt. Két héten át minden reggel küldök egy rövid levelet, egy egyszerű, pár perces
               feladattal, a jóga sorrendjében: előbb a tested átmozgatása, aztán a nyugodt, lassú légzés, végül a meditáció alapjai.
               Mindegyikhez elmondom, mit mond róla az életmódorvoslás.
             </p>
@@ -113,6 +121,6 @@ export function IntroSignupSection() {
           <IntroSignupForm source={`${pathname}#${INTRO.anchor}`} />
         </div>
       </div>
-    </section>
+    </aside>
   );
 }

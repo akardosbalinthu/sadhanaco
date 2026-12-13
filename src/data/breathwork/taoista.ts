@@ -491,6 +491,7 @@ export const taoista: Breathwork[] = [
       rate: "kb. 6-7/perc",
       pattern: "Csendes orrbelégzés, majd lágy, hosszú, ellenállás nélküli kilégzés, a vállak és a karok elernyesztésével. Az ibuki ellenpárja.",
       pacer: true,
+      dose: { unit: "kor", options: [3, 5], default: 3 },
     },
     summary:
       "Az ibuki ellentéte: csendes orrbelégzés után lágy, hosszú, ellenállás nélküli kilégzés, a vállak, a karok és a törzs elernyesztésével. A kjokusin karatéban a harci feszültség azonnali levezetésére és a légzés helyreállítására használják.",
