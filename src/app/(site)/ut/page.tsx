@@ -101,7 +101,7 @@ export default async function UtPage() {
       text: "Egyetlen nap alatt gyorsan kapsz eszközöket, amelyekkel megalapozhatod a későbbi gyakorlásodat, például az Upāya Társaságban: egy stresszes helyzetekben is használható légzést, egy kezdőbarát meditációt, és a nap végén mélyrelaxációt. Hazaviszed, és másnap reggel már önállóan gyakorolhatsz.",
       facts: [`${formatHuf(TRAINING_PRICE_HUF)}/fő`, "9:00 és 17:00 között", training ? `következő: ${shortDate(training.starts_at)}` : "Budapest"],
       href: training?.id ? trainingPath(training.id) : "/elo-esemenyek",
-      cta: "Megnézem a Tréninget",
+      cta: "Megnézem a Bevezető Tréninget",
       optional: true,
     },
     {

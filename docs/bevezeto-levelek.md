@@ -439,7 +439,7 @@ Elégedettségi garancia: ha úgy érzed, nem érte meg, szólj nekem a Tréning
 
 Ha most kezdted a meditációt, és korábban nem gyakoroltál rendszeresen: gyere el a Tréningre. Egy nap alatt személyes visszajelzést kapsz mindarra, amit egyedül nehéz észrevenni, és biztos alapokkal folytathatod otthon.
 
-[Jelentkezem a Tréningre]
+[Jelentkezem a Bevezető Tréningre]
 
 Ha előbb személyesen megismernél, mielőtt egy egész napot együtt töltünk: gyere el egy Meditációs Estre. Havonta egy este gyakorlunk együtt Budapesten, kis csoportban, minden alkalommal más témával és más meditációval. A részvétel 3 470 Ft.
 

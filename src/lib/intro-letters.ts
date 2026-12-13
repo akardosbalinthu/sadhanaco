@@ -65,7 +65,7 @@ function trainingLines(t: TrainingItem | null | undefined) {
     `Részvételi díj: ${formatHuf(t.price_external_huf ?? TRAINING_PRICE_HUF)}`,
   ];
   const href = t.id ? `${SITE_BASE}${trainingPath(t.id)}` : training;
-  return { lines, button: { label: t.id && t.registration_open ? "Jelentkezem a Tréningre" : "Megnézem a Tréninget", href } };
+  return { lines, button: { label: t.id && t.registration_open ? "Jelentkezem a Bevezető Tréningre" : "Megnézem a Bevezető Tréninget", href } };
 }
 
 export const INTRO_LETTERS: IntroLetter[] = [
@@ -633,7 +633,7 @@ export function renderIntroLetter(
     {
       title: "Egyetlen nap, és biztos alapokon állsz.",
       lead: "A Bevezetés a Jelenlétbe Tréningen megtanulsz egy biztonságos légzést, amely a stresszes pillanatokban is jól használható, és egy könnyű meditációt reggelre és estére. A napot egy vezetett mély pihenéssel zárjuk. Egész nap melletted vagyok, és kész tervvel mész haza.",
-      label: "Megnézem a Tréninget",
+      label: "Megnézem a Bevezető Tréninget",
       href: training,
     },
     {

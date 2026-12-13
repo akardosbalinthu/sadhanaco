@@ -83,7 +83,7 @@ function recommend(need: Need, time: Time): Pick {
             title: "Bevezetés a Jelenlétbe: egynapos élő Tréning",
             text: "Egy teljes napon személyesen, kis csoportban tanulod meg a meditáció és a légzés alapjait, azonnali visszajelzéssel. Nem kell hozzá tapasztalat.",
             href: "/elo-esemenyek#trening",
-            cta: "Megnézem a Tréninget",
+            cta: "Megnézem a Bevezető Tréninget",
             also: [EVENING, { href: "/ingyenes", label: `Otthon kezdenéd? ${INTRO.days} napos ingyenes bevezető` }],
           }
         : {
