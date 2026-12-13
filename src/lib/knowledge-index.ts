@@ -7,9 +7,10 @@ import { MANTRAS } from "@/data/mantras";
 import { ASANAS } from "@/data/asanas";
 import { CATEGORIES as ASANA_CATEGORIES } from "@/data/asanas/taxonomy";
 import { TRADITIONS as MANTRA_TRADITIONS } from "@/data/mantras/taxonomy";
+import { SEATING_MODES, SEATING_PROPS } from "@/data/seating";
 import type { KnowledgeItem } from "@/lib/knowledge-search";
 
-/** A négy enciklopédia keresőindexe (a Tudástár keresője és a fejléc keresője közösen használja). */
+/** A Tudástár keresőindexe: a négy enciklopédia és a segédoldalak tételei (a Tudástár keresője és a fejléc keresője közösen használja). */
 export function knowledgeItems(): KnowledgeItem[] {
   return [
   ...ASANAS.map((a) => ({
@@ -43,6 +44,24 @@ export function knowledgeItems(): KnowledgeItem[] {
     international: m.international,
     group: MANTRA_TRADITIONS[m.tradition].short,
     search: normalizeSearch([m.name, m.original.text, m.international, ...m.synonyms, m.lineage, MANTRA_TRADITIONS[m.tradition].label].join(" ")),
+  })),
+  ...SEATING_MODES.map((m) => ({
+    kind: "u" as const,
+    slug: m.slug,
+    href: `/tudastar/ules#${m.slug}`,
+    name: m.name,
+    international: m.synonyms[0] ?? "",
+    group: "Ülésmód",
+    search: normalizeSearch([m.name, ...m.synonyms, "ülés ülésmód"].join(" ")),
+  })),
+  ...SEATING_PROPS.map((p) => ({
+    kind: "u" as const,
+    slug: p.slug,
+    href: `/tudastar/ules#${p.slug}`,
+    name: p.name,
+    international: p.synonyms[0] ?? "",
+    group: "Kellék",
+    search: normalizeSearch([p.name, ...p.synonyms, "kellék"].join(" ")),
   })),
   ];
 }

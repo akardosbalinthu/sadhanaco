@@ -1,6 +1,6 @@
 # A Tudástár bővítése: fejlesztési terv és ütemezés
 
-Készült: 2026. december 13. · Állapot: tervezet, Bálint jóváhagyására vár
+Készült: 2026. december 13. · Állapot: jóváhagyva (Bálint, 2026. december 13.). Kész: 1. hét (közös kereső-bővítés, Ülés és kellékek: `/tudastar/ules`, `scripts/check-seating.ts`), élesítésre vár
 Kiindulás: a Tudástár jelenleg négy gyűjtemény (164 ászana, 84 légzéstechnika, 118 meditáció, 77 mantra),
 közös keresővel, kereszthivatkozásokkal (`src/data/crosslinks.ts`), módszertani oldallal (`/tudastar/modszertan`),
 ászanatervezővel, Életmód-térképpel és bloggal.
@@ -19,13 +19,13 @@ A hanganyag és az angol nyelvű változat ebben a tervben nem szerepel (Bálint
 | 4 | Kutatástár | tartalom + adatkinyerés | kb. 150–200 forrás | `/kutatastar`, `/kutatastar/[slug]` |
 | 5 | Az életmódorvoslás hat pillére | tartalom | 6 pillérlap + kb. 30 témalap | `/eletmodorvoslas`, `/eletmodorvoslas/[pillar]/[slug]` |
 | 6 | Tévhitek: „Igaz-e, hogy…?” | tartalom | kb. 30 tétel | `/tevhitek`, `/tevhitek/[slug]` |
-| 7 | Mudrák és bandhák enciklopédiája | enciklopédia | kb. 25 mudrá + 5 bandha | `/mudrak-es-bandhak` |
+| 7 | Mudrák és bandhák enciklopédiája | enciklopédia | kb. 25 mudrá + 5 bandha | `/mudrak` |
 | 8 | Állapot szerinti napi összeállítás | eszköz | | `/tudastar/napi-osszeallitas` |
 | 9 | Mozgásos meditációk és csikung | enciklopédia | kb. 25 forma | `/mozgasos-meditaciok` |
 | 10 | Klasszikus szövegek kalauza | tartalom | 6–8 szöveg | `/klasszikus-szovegek` |
 | 11 | Idővonal | tartalom (meglévő adatból) | kb. 80 esemény | `/tudastar/idovonal` |
 
-A címek javaslatok; a végleges URL-eket az 1. fázisban rögzítjük, és utána nem változtatjuk (a külső linkek miatt).
+A címek véglegesek (2026. december 13.), és utána nem változtatjuk őket (a külső linkek miatt).
 
 ---
 
@@ -48,7 +48,7 @@ Ugyanaz a mérce, mint a meglévő négy enciklopédiánál:
 
 **Szabályi feltétel:** a CLAUDE.md 7.17-es pontja szerint gyakorlatnevet csak a felsorolt kivételek (enciklopédiák, blog)
 nevezhetnek meg. A 3., 6., 7., 8., 9., 10. és 11. fejlesztés megnevez technikákat, ezért ezekre a kivételt ki kell
-terjeszteni (lásd 6. pont, döntések). A Társaság programjának tartalmáról egyik új oldal sem ír.
+terjeszteni (megtörtént, lásd 6. pont). A Társaság programjának tartalmáról egyik új oldal sem ír.
 
 ---
 
@@ -201,16 +201,32 @@ Hétfőtől vasárnapig számolt hetek, 2026. december 14-től. Az élesítés k
 
 ---
 
-## 6. Döntések, amelyek Bálintra várnak
+## 6. Döntések (Bálint jóváhagyása, 2026. december 13.)
 
-1. **A 7.17-es kivétel kiterjesztése** a Fogalomtárra, a Tévhitekre, a Mudrák és bandhák, a Mozgásos meditációk,
-   a Klasszikus szövegek gyűjteményre és a Napi összeállításra (technikák megnevezése, a Társaság programjának említése nélkül).
-2. **A Napi összeállítás** vezetett ütemezőt is indíthat-e (a légzésütemezőt a meglévő biztonsági nyilatkozattal),
-   vagy csak adatlapokra linkel.
-3. **Recept-ízelítő:** hány recept kerülhet nyilvánosan a Skool-recepttárból.
-4. **Klasszikus szövegek:** mely magyar fordításokat ajánljuk.
-5. **URL-ek és menü:** a javasolt címek jóváhagyása; marad-e a fő menüben egyetlen „Tudástár” pont.
-6. **Lektorálási mód** gyűjteményenként (tételes vagy szúrópróba, az 5. pont szerint).
+1. **A 7.17-es kivétel kiterjesztése** (CLAUDE.md): az új gyűjtemények technikákat nevezhetnek meg, és leírhatják a
+   hátterüket, a működésüket és a kockázataikat; lépésről lépésre vezetett gyakorlást egyik sem ad, és a Társaság
+   programjáról egyik sem ír. Gyűjteményenként:
+   - Fogalomtár, Kutatástár, Tévhitek, Klasszikus szövegek, Idővonal: teljes kivétel (tudásanyag).
+   - Mudrák és bandhák: a bandháknál csak az élettani történés és a tiltó helyzetek, végrehajtási lépések nélkül
+     („tanárral tanulandó”); az uddijána és a mahá bandha esetén ez kötelező.
+   - Mozgásos meditációk: a meditációs enciklopédia mintájára.
+   - Napi összeállítás: csak meglévő adatlapokat ajánl, saját leírást nem ad.
+2. **A Napi összeállítás nem indítja közvetlenül az ütemezőt:** az adatlapra linkel, az ütemező horgonyára
+   (a kontraindikációk az ütemező fölött maradnak; kezdőknél a pihenő nélküli halmozás is így kerülhető el).
+3. **Recept-ízelítő:** legfeljebb 6 recept (két reggeli, két meleg étel, egy vacsora, egy nassolnivaló), egészségi
+   ígéret nélkül (nincs „gyulladáscsökkentő”, „méregtelenítő”), allergénjelöléssel, csak saját közlési joggal.
+4. **Fordítások:** tudományos igényű, filológiai fordítás; felekezeti kommentár nem elsődleges forrás; ahol nincs
+   megbízható magyar fordítás, angol tudományos fordítás. Javasolt lista (közlés előtt ellenőrizendő kiadási adatokkal):
+   Tao Te King: Tőkei Ferenc és Weöres Sándor; Bhagavad-gítá: Vekerdi József; Jóga-szútra: magyarul ellenőrizendő,
+   angolul Edwin Bryant (2009); Hatha Jóga Pradípiká, Gheranda Szamhitá: James Mallinson fordításai, Mallinson és Singleton:
+   *Roots of Yoga* (2017); Szatipatthána- és Ánápánaszati-szutta: magyar buddhista közösségi fordítások ellenőrzés után,
+   angolul Anālayo: *Satipaṭṭhāna*; Visuddhimagga: Bhikkhu Ñāṇamoli: *The Path of Purification*.
+5. **Címek:** `/fogalomtar`, `/kutatastar`, `/eletmodorvoslas`, `/tevhitek`, `/mudrak` (a gyűjtemény neve „Mudrák és
+   bandhák”; a Hatha Jóga Pradípiká 3. fejezete a bandhákat a tíz mudrá között sorolja fel), `/mozgasos-meditaciok`,
+   `/klasszikus-szovegek`; segédoldalak a `/tudastar/` alatt: `/tudastar/ules`, `/tudastar/napi-osszeallitas`,
+   `/tudastar/idovonal`. A fő menüben egyetlen „Tudástár” pont marad; a Tudástár főoldala három csoportot kap
+   (Gyakorlatok, Háttér, Életmód). Az Életmódorvoslás saját menüpontjáról az első 8 hét adatai után döntünk.
+6. **Lektorálási mód:** az 5. pont táblázata szerint.
 
 ---
 

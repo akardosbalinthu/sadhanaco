@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
-import { KIND, searchKnowledge, type KnowledgeItem } from "@/lib/knowledge-search";
+import { ENCYCLOPEDIA_KINDS, KIND, knowledgeHref, searchKnowledge, type KnowledgeItem } from "@/lib/knowledge-search";
 
 export type { KnowledgeItem };
 
@@ -15,7 +15,14 @@ export function KnowledgeSearch({ items }: { items: KnowledgeItem[] }) {
   const results = useMemo(() => {
     const hit = searchKnowledge(items, q);
     if (!hit.length && q.trim().length < 2) return null;
-    return { a: hit.filter((i) => i.kind === "a"), b: hit.filter((i) => i.kind === "b"), m: hit.filter((i) => i.kind === "m"), t: hit.filter((i) => i.kind === "t") };
+    const enc = new Set<string>(ENCYCLOPEDIA_KINDS);
+    return {
+      a: hit.filter((i) => i.kind === "a"),
+      b: hit.filter((i) => i.kind === "b"),
+      m: hit.filter((i) => i.kind === "m"),
+      t: hit.filter((i) => i.kind === "t"),
+      other: hit.filter((i) => !enc.has(i.kind)),
+    };
   }, [items, q]);
 
   return (
@@ -49,7 +56,7 @@ export function KnowledgeSearch({ items }: { items: KnowledgeItem[] }) {
       <div aria-live="polite">
         {results && (
           <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {(["a", "b", "m", "t"] as const).map((k) => {
+            {ENCYCLOPEDIA_KINDS.map((k) => {
               const list = results[k];
               return (
                 <section key={k} aria-label={`Találatok: ${KIND[k].label}`} className="min-w-0">
@@ -63,7 +70,7 @@ export function KnowledgeSearch({ items }: { items: KnowledgeItem[] }) {
                       {list.slice(0, LIMIT).map((i) => (
                         <li key={i.slug}>
                           <Link
-                            href={`${KIND[k].base}/${i.slug}`}
+                            href={knowledgeHref(i)}
                             className="block px-4 py-3 transition-colors duration-300 hover:bg-paper-deep/60 [overflow-wrap:anywhere]"
                           >
                             <span className="text-forest">{i.name}</span>
@@ -84,6 +91,23 @@ export function KnowledgeSearch({ items }: { items: KnowledgeItem[] }) {
               );
             })}
           </div>
+        )}
+        {results && results.other.length > 0 && (
+          <section aria-label="Találatok a Tudástár további részeiben" className="mt-6 min-w-0">
+            <h3 className="text-xs uppercase tracking-[0.18em] text-gold-ink">A Tudástár további részei · {results.other.length} találat</h3>
+            <ul className="mt-3 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+              {results.other.slice(0, LIMIT).map((i) => (
+                <li key={`${i.kind}-${i.slug}`} className="bg-paper">
+                  <Link href={knowledgeHref(i)} className="block h-full px-4 py-3 transition-colors duration-300 hover:bg-paper-deep/60 [overflow-wrap:anywhere]">
+                    <span className="text-forest">{i.name}</span>
+                    <span className="block text-sm text-ink-soft">
+                      {KIND[i.kind].label} · {i.group}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </div>
     </div>

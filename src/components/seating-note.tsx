@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { SEATING_TEXT, SEATING_TITLE } from "@/data/seating";
+import { linkClass } from "@/components/ornaments";
 
 /** Ízületvédelmi útmutató az ülőpózt említő adatlapokon (lótusz, térdelés, sarkon ülés, keresztezett láb). */
 export function SeatingNote() {
@@ -10,6 +12,11 @@ export function SeatingNote() {
           <p key={p.slice(0, 24)}>{p}</p>
         ))}
       </div>
+      <p className="mt-3">
+        <Link href="/tudastar/ules" className={`${linkClass} inline-flex min-h-11 items-center`}>
+          Ülésmódok és kellékek, panasz szerinti választóval
+        </Link>
+      </p>
     </div>
   );
 }

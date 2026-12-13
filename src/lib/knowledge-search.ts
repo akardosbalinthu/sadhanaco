@@ -1,8 +1,10 @@
 /** A Tudástár keresőjének közös része (kliensen és szerveren is fut). */
 export type KnowledgeItem = {
-  /** a = ászana, b = légzéstechnika, m = meditáció, t = mantra */
-  kind: "a" | "b" | "m" | "t";
+  /** a = ászana, b = légzéstechnika, m = meditáció, t = mantra, u = ülés és kellékek */
+  kind: "a" | "b" | "m" | "t" | "u";
   slug: string;
+  /** Saját cím, ha a tétel nem önálló adatlap (pl. egy oldalon belüli szakasz); egyébként `base/slug`. */
+  href?: string;
   name: string;
   international: string;
   group: string;
@@ -14,7 +16,16 @@ export const KIND = {
   b: { label: "A Légzéstechnikák Enciklopédiája", short: "Légzéstechnika", base: "/legzestechnikak", all: "/legzestechnikak?q=" },
   m: { label: "A Meditációk Enciklopédiája", short: "Meditáció", base: "/meditaciok", all: "/meditaciok?q=" },
   t: { label: "A Mantrák Enciklopédiája", short: "Mantra", base: "/mantrak", all: "/mantrak?q=" },
+  u: { label: "Ülés és kellékek", short: "Ülés", base: "/tudastar/ules", all: null },
 } as const;
+
+/** A négy enciklopédia (a Tudástár keresőjének oszlopai); a többi gyűjtemény találatai alattuk, közös listában jelennek meg. */
+export const ENCYCLOPEDIA_KINDS = ["a", "b", "m", "t"] as const;
+
+/** A tétel címe: saját cím, vagy a gyűjtemény alapcíme és a slug. */
+export function knowledgeHref(i: KnowledgeItem): string {
+  return i.href ?? `${KIND[i.kind].base}/${i.slug}`;
+}
 
 /** Ékezet, kis- és nagybetű, írásjelek nélkül: „Légzés” → „legzes”. */
 export function normalizeQuery(text: string): string {

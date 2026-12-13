@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
-import { KIND, searchKnowledge, type KnowledgeItem } from "@/lib/knowledge-search";
+import { KIND, knowledgeHref, searchKnowledge, type KnowledgeItem } from "@/lib/knowledge-search";
 import { sendEvent } from "@/lib/metrics-client";
 
 const LIMIT = 10;
@@ -71,7 +71,7 @@ export function SiteSearch({ buttonClassName = "" }: { buttonClassName?: string 
   }, [open]);
 
   const results = useMemo(() => (items ? searchKnowledge(items, q) : []), [items, q]);
-  const href = (i: KnowledgeItem) => `${KIND[i.kind].base}/${i.slug}`;
+  const href = knowledgeHref;
 
   return (
     <>

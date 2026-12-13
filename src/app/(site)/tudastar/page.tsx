@@ -13,6 +13,7 @@ import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { KnowledgeSearch } from "./search";
 import { knowledgeItems } from "@/lib/knowledge-index";
 import { StartGuide } from "@/components/start-guide";
+import { SEATING_MODES, SEATING_PROPS } from "@/data/seating";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { blogIndex } from "@/lib/blog-index";
 import { shortSummary } from "@/lib/blog-links";
@@ -174,6 +175,28 @@ export default async function KnowledgePage() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="mt-16" aria-labelledby="segedoldalak">
+        <h2 id="segedoldalak" className="font-serif text-3xl text-forest">
+          Gyakorlati háttér
+        </h2>
+        <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <li className="min-w-0">
+            <Link href="/tudastar/ules" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Hogyan ülj meditációhoz?</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                {SEATING_MODES.length} ülésmód és {SEATING_PROPS.length} kellék ízületvédelmi szempontból, panasz szerinti választóval.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/tudastar/modszertan" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Hogyan készülnek az adatlapok?</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">Források, bizonyítékszintek, óvatossági jelölések és biztonsági elvek.</span>
+            </Link>
+          </li>
+        </ul>
       </section>
 
       <section className="mt-16" aria-labelledby="hol-kezdj">
