@@ -25,7 +25,7 @@ const DIFFERENCE = [
   },
   {
     title: "Egy saját módszer",
-    text: "Az Upāya-módszert én állítottam össze, a jógaoktatói és az életmódorvoslási tudásomból. Az ősi jógikus légző- és meditációs gyakorlatokat az életmódorvoslás szemével rendeztem egymásra épülő modulokba. Ebben a formában máshol nem tanulhatod meg.",
+    text: "Az Út a Belső Szabadságig módszerét én állítottam össze, a jógaoktatói és az életmódorvoslási tudásomból. Az ősi jógikus légző- és meditációs gyakorlatokat az életmódorvoslás szemével rendeztem egymásra épülő modulokba. Ebben a formában máshol nem tanulhatod meg.",
   },
   {
     title: "Egy közösség, közös iránnyal",
@@ -109,12 +109,12 @@ export default function UpayaTarsasagPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
       <PageHeader eyebrow="Az út 3. lépése · Rendszeres gyakorlás" eyebrowHref="/ut" title={COMMUNITY.program}>
         <p>
-          Ez a fő programom. Az Upāya Társaságban tanítom, egy saját módszer mentén, lépésről lépésre. Az első lépés a jelenlét, a második a tudatosság, a harmadik a
+          Ez a fő programom és a saját módszerem. Az Upāya Társaságban tanítom, a Skoolon, lépésről lépésre. Az első lépés a jelenlét, a második a tudatosság, a harmadik a
           szabadság: hogy a stressz, a gondolataid és a régi reakcióid ne irányítsák a napjaidat.
         </p>
         <p>
-          Online közösség a Skoolon. Az ősi jógikus légző- és meditációs gyakorlatokat az életmódorvoslás szemléletével
-          tanítom, és hétről hétre együtt gyakorlunk.
+          Az ősi jógikus légző- és meditációs gyakorlatokat az életmódorvoslás szemléletével rendeztem egymásra épülő
+          modulokba, és a közösséggel hétről hétre együtt gyakorlunk.
         </p>
       </PageHeader>
 
@@ -150,9 +150,9 @@ export default function UpayaTarsasagPage() {
 
       {/* A módszer */}
       <section data-reveal id="modszer" className="mt-20 scroll-mt-24">
-        <SectionTitle eyebrow="Az Upāya-módszer" title="Megérted, beépíted, továbblépsz" />
+        <SectionTitle eyebrow={`${COMMUNITY.program} · a módszer`} title="Megérted, beépíted, továbblépsz" />
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft">
-          Az upāya szanszkrit szó: ügyes eszközt jelent, amely célba visz. Mindhárom modul ugyanúgy épül fel, és mindegyik az
+          A Társaság nevében az upāya szanszkrit szó: ügyes eszközt jelent, amely célba visz. Mindhárom modul ugyanúgy épül fel, és mindegyik az
           előzőre épít. Belépéskor a Jelenlét nyitott.
         </p>
         <ol className="mt-8 grid gap-4 sm:grid-cols-3">
