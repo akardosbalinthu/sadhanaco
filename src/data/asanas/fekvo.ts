@@ -202,7 +202,7 @@ export const fekvo: Asana[] = [
   {
     slug: "supta-baddha-konasana",
     number: 51,
-    name: "Fekvő pillangó (Szupta baddha konászana)",
+    name: "Fekvő pillangó (Szupta baddha kónászana)",
     original: "सुप्तबद्धकोणासन suptabaddhakoṇāsana",
     international: "Reclining Bound Angle",
     synonyms: ["Fekvő pillangó", "Reclining Butterfly"],
@@ -280,7 +280,7 @@ export const fekvo: Asana[] = [
   {
     slug: "eka-pada-rajakapotasana",
     number: 54,
-    name: "Galamb (Éka páda rádzsakapotászana)",
+    name: "Galamb (Éka páda rádzsakapótászana)",
     original: "एकपादराजकपोतासन ekapādarājakapotāsana",
     international: "Pigeon Pose",
     synonyms: ["Galamb", "Alvó galamb", "Pigeon Pose"],

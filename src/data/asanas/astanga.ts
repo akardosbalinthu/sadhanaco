@@ -10,7 +10,7 @@ export const astanga: Asana[] = [
   {
     slug: "ardha-baddha-padma-paschimottanasana",
     number: 86,
-    name: "Félig kötött lótusz-előrehajlás ülve (Ardha baddha padma pascsimottánászana)",
+    name: "Félig kötött lótusz-előrehajlás ülve (Ardha baddha padma pascsimóttánászana)",
     original: "अर्धबद्धपद्मपश्चिमोत्तानासन ardhabaddhapadmapaścimottānāsana",
     international: "Half Bound Lotus Seated Forward Bend",
     synonyms: ["Half Bound Lotus Forward Bend"],
@@ -36,7 +36,7 @@ export const astanga: Asana[] = [
   {
     slug: "triang-mukhaikapada-paschimottanasana",
     number: 87,
-    name: "Háromtagú előrehajlás (Trianga mukhaikapáda pascsimottánászana)",
+    name: "Háromtagú előrehajlás (Trianga mukhaikapáda pascsimóttánászana)",
     original: "त्रियङ्गमुखैकपादपश्चिमोत्तानासन triaṅgamukhaikapādapaścimottānāsana",
     international: "Three Limbs Facing One Foot Forward Bend",
     synonyms: ["Half Hero Forward Bend", "Háromtagú arc-egy-láb"],
@@ -190,7 +190,7 @@ export const astanga: Asana[] = [
   {
     slug: "supta-konasana",
     number: 93,
-    name: "Fekvő szög (Szupta konászana)",
+    name: "Fekvő szög (Szupta kónászana)",
     original: "सुप्तकोणासन suptakoṇāsana",
     international: "Reclining Angle Pose",
     synonyms: ["Széles terpeszű eke", "Reclining Angle"],
@@ -242,7 +242,7 @@ export const astanga: Asana[] = [
   {
     slug: "urdhva-mukha-paschimottanasana",
     number: 95,
-    name: "Felfelé néző előrehajlás (Úrdhva mukha pascsimottánászana)",
+    name: "Felfelé néző előrehajlás (Úrdhva mukha pascsimóttánászana)",
     original: "ऊर्ध्वमुखपश्चिमोत्तानासन ūrdhvamukhapaścimottānāsana",
     international: "Upward-Facing Seated Forward Bend",
     synonyms: ["Upward Facing Forward Bend"],
@@ -294,7 +294,7 @@ export const astanga: Asana[] = [
   {
     slug: "purvottanasana",
     number: 97,
-    name: "Fordított deszka (Púrvottánászana)",
+    name: "Fordított deszka (Púrvóttánászana)",
     original: "पूर्वोत्तानासन pūrvottānāsana",
     international: "Upward Plank · Reverse Plank",
     synonyms: ["Fordított deszka", "Reverse Plank", "Upward Plank"],
@@ -304,7 +304,7 @@ export const astanga: Asana[] = [
     areas: ["vall", "kar", "labak"],
     pose: { view: "side", torso: [-155, -155], head: 165, arms: [{ a: 88, b: 90, c: 180 }, { a: 90, b: 92, c: 180 }], legs: [{ a: 25, b: 25, c: 70 }, { a: 27, b: 27, c: 70 }] },
     summary: "Ülésből a medence felemelkedik, a test a kezeken és a talpakon egyenes, ferde vonalat formál, a mellkas az ég felé néz. A deszka ellentéte: a váll elülső oldalát nyitja, a hátsó láncot erősíti.",
-    history: { period: "20. század", texts: [LOY, YMALA], body: `A púrva „kelet”: a hagyomány a test elülső oldalát a keleti, a hátsót a nyugati oldalnak hívja (vö. pascsimottánászana). ${ASHTANGA} Az első sorozatban az ülő előrehajlás ellenpárja.` },
+    history: { period: "20. század", texts: [LOY, YMALA], body: `A púrva „kelet”: a hagyomány a test elülső oldalát a keleti, a hátsót a nyugati oldalnak hívja (vö. pascsimóttánászana). ${ASHTANGA} Az első sorozatban az ülő előrehajlás ellenpárja.` },
     form: {
       body: "A kezek a csípő mögött, az ujjak a lábak felé, a karok függőlegesek. A farizom, a comb hátsó izmai és a hát nyújtóizmai emelik a medencét, a váll elülső oldala nyúlik.",
       keyPoints: ["Csukló a váll alatt", "Medence emelt, nem lóg", "Nyak hosszú, a fej óvatosan hátra"],
@@ -423,7 +423,7 @@ export const astanga: Asana[] = [
   {
     slug: "tolasana",
     number: 102,
-    name: "Mérleg (Tolászana)",
+    name: "Mérleg (Tólászana)",
     original: "तोलासन tolāsana",
     international: "Scale Pose",
     synonyms: ["Scale Pose", "Utpluthih", "Emelt lótusz"],

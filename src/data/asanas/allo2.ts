@@ -113,7 +113,7 @@ export const allo2: Asana[] = [
   {
     slug: "parivrtta-trikonasana",
     number: 60,
-    name: "Fordított háromszög (Parivritta trikonászana)",
+    name: "Fordított háromszög (Parivritta trikónászana)",
     original: "परिवृत्तत्रिकोणासन parivṛttatrikoṇāsana",
     international: "Revolved Triangle",
     synonyms: ["Csavart háromszög", "Revolved Triangle"],
@@ -139,7 +139,7 @@ export const allo2: Asana[] = [
   {
     slug: "parivrtta-parsvakonasana",
     number: 61,
-    name: "Fordított oldalszög (Parivritta párszvakonászana)",
+    name: "Fordított oldalszög (Parivritta pársvakónászana)",
     original: "परिवृत्तपार्श्वकोणासन parivṛttapārśvakoṇāsana",
     international: "Revolved Side Angle",
     synonyms: ["Csavart oldalszög", "Revolved Side Angle"],
@@ -191,7 +191,7 @@ export const allo2: Asana[] = [
   {
     slug: "utkata-konasana",
     number: 63,
-    name: "Istennő (Utkata konászana)",
+    name: "Istennő (Utkata kónászana)",
     original: "उत्कटकोणासन utkaṭakoṇāsana",
     international: "Goddess Pose",
     synonyms: ["Istennő-póz", "Goddess Pose", "Horse Stance"],
@@ -317,7 +317,7 @@ export const allo2: Asana[] = [
   {
     slug: "ardha-baddha-padmottanasana",
     number: 68,
-    name: "Félig kötött lótusz-előrehajlás (Ardha baddha padmottánászana)",
+    name: "Félig kötött lótusz-előrehajlás (Ardha baddha padmóttánászana)",
     original: "अर्धबद्धपद्मोत्तानासन ardhabaddhapadmottānāsana",
     international: "Half Bound Lotus Standing Forward Bend",
     synonyms: ["Álló félig kötött lótusz", "Half Bound Lotus Forward Fold"],

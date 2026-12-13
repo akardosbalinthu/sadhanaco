@@ -17,7 +17,7 @@ export const CROSSLINKS: [CrossRef, CrossRef, string][] = [
   // Ászanák (2026. december 10.)
   ["a:sukhasana", "b:dirgha", "A keresztezett lábú, egyenes ülés a teljes jógikus légzés hagyományos helyzete."],
   ["a:sukhasana", "m:anapanaszati", "A légzés figyelése egyenes, kényelmes ülésben a legkönnyebb."],
-  ["a:siddhasana", "b:nadi-sodhana", "A Hatha-jóga-pradípiká szerint a légzőgyakorlatok alaphelyzete a siddhászana."],
+  ["a:siddhasana", "b:nadi-sodhana", "A Hatha-jóga-pradípiká szerint a légzőgyakorlatok alaphelyzete a sziddhászana."],
   ["a:siddhasana", "m:dharana-dhyana-szamadhi", "A klasszikus jóga a stabil ülést a koncentráció és a meditáció előfeltételének tartja."],
   ["a:padmasana", "m:dharana-dhyana-szamadhi", "A lótuszülés a jógahagyomány klasszikus meditációs ülése."],
   ["a:vajrasana", "m:zazen-szuszokukan", "A japán szeiza ugyanez a testhelyzet, a zenben is használt ülés."],

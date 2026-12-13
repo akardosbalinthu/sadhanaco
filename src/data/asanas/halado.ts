@@ -13,7 +13,7 @@ export const halado: Asana[] = [
   {
     slug: "parsva-dhanurasana",
     number: 128,
-    name: "Oldalra forduló íj (Párszva dhanurászana)",
+    name: "Oldalra forduló íj (Pársva dhanurászana)",
     original: "पार्श्वधनुरासन pārśvadhanurāsana",
     international: "Side Bow Pose",
     synonyms: ["Side Bow"],
@@ -24,7 +24,7 @@ export const halado: Asana[] = [
     variantOf: "dhanurasana",
     pose: { view: "side", torso: [-24, -30], head: -36, arms: [{ a: -172, b: -162 }, { a: -170, b: -160 }], legs: [{ a: -168, b: -56, c: -40 }, { a: -166, b: -54, c: -40 }] },
     summary: "Az íj helyzetéből a test az egyik, majd a másik oldalára gördül, a kezek végig fogják a bokát. A hátrahajlást a törzs oldalsó izmainak munkájával egészíti ki.",
-    history: { period: "20. század", texts: [LOY], body: `A párszva „oldalsó”. ${IYENGAR} ${SECOND} Az íj után következik.` },
+    history: { period: "20. század", texts: [LOY], body: `A pársva „oldalsó”. ${IYENGAR} ${SECOND} Az íj után következik.` },
     form: {
       body: "A térdek hajlanak, a kezek a bokát fogják, a combok és a mellkas a talaj fölé emelkednek, és ebben a feszülésben fordul a test oldalra. A váll és a csípő elülső oldala nyílik, a lábak húzása tartja az ívet.",
       keyPoints: ["A lábak húzása tartja az ívet", "Térdek nem szélesebbek a csípőnél", "Gördülés a vállon és a csípőn át"],
@@ -64,7 +64,7 @@ export const halado: Asana[] = [
   {
     slug: "dwi-pada-sirsasana",
     number: 130,
-    name: "Két láb a fej mögött (Dví páda sírsászana)",
+    name: "Két láb a fej mögött (Dvi páda sírsászana)",
     original: "द्विपादशीर्षासन dvipādaśīrṣāsana",
     international: "Two Feet Behind the Head Pose",
     synonyms: ["Both Legs Behind Head"],
@@ -75,7 +75,7 @@ export const halado: Asana[] = [
     variantOf: "eka-pada-sirsasana",
     pose: { view: "side", torso: [-70, -62], head: -50, arms: [{ a: 50, b: -60 }, { a: 52, b: -58 }], legs: [{ a: -80, b: -38, s: [1, 0.5], c: 10, f: 0.7 }, { a: -82, b: -40, s: [1, 0.5], c: 8, f: 0.7 }] },
     summary: "Mindkét láb a fej mögött keresztezik egymást, a test az ülőcsonton egyensúlyoz, a kezek a mellkas előtt összeérnek. A második sorozat egyik legnehezebb helyzete.",
-    history: { period: "20. század", texts: [LOY], body: `A dví páda „két láb”. ${IYENGAR} ${SECOND}` },
+    history: { period: "20. század", texts: [LOY], body: `A dvi páda „két láb”. ${IYENGAR} ${SECOND}` },
     form: {
       body: "Mindkét csípő teljes hajlításban és kifelé forgatásban, a bokák a tarkó mögött keresztezve. A súly az ülőcsontokon, a törzsizmok tartják az egyensúlyt, a nyak a lábak nyomásával szemben egyenes.",
       keyPoints: ["Egyensúly az ülőcsontokon", "Nyak egyenes, nem hajlik előre", "Bokák keresztezve, nem a nyak szorítja"],
@@ -115,7 +115,7 @@ export const halado: Asana[] = [
   {
     slug: "parighasana-astanga",
     number: 132,
-    name: "Ülő retesz (Parighászana, astanga)",
+    name: "Ülő kapu (Parighászana, astanga)",
     original: "परिघासन parighāsana",
     international: "Gate Latch Pose (Ashtanga)",
     synonyms: ["Parighasana Ashtanga", "Seated Gate Pose"],
@@ -140,7 +140,7 @@ export const halado: Asana[] = [
   {
     slug: "karandavasana",
     number: 133,
-    name: "Kacsa (Karandavászana)",
+    name: "Kacsa (Kárandavászana)",
     original: "कारण्डवासन kāraṇḍavāsana",
     international: "Himalayan Duck Pose",
     synonyms: ["Duck Pose"],
@@ -192,7 +192,7 @@ export const halado: Asana[] = [
   {
     slug: "vatayanasana",
     number: 135,
-    name: "Lóarc (Vátájanászana)",
+    name: "Ló (Vátájanászana)",
     original: "वातायनासन vātāyanāsana",
     international: "Horse Face Pose",
     synonyms: ["Horse Pose"],
@@ -347,7 +347,7 @@ export const halado: Asana[] = [
   {
     slug: "chakorasana",
     number: 141,
-    name: "Csakór-madár (Csakórászana)",
+    name: "Csukárfogoly (Csakórászana)",
     original: "चकोरासन cakorāsana",
     international: "Chakora Bird Pose",
     synonyms: ["Partridge Pose"],
@@ -358,7 +358,7 @@ export const halado: Asana[] = [
     variantOf: "eka-pada-sirsasana",
     pose: { view: "side", torso: [-84, -80], head: -74, arms: [{ a: 92, b: 90, c: 0 }, { a: 90, b: 88, c: 0 }], legs: [{ a: -100, b: -58, s: [1, 0.5], c: -10, f: 0.7 }, { a: -65, b: -65, c: -65 }] },
     summary: "Az egyik láb a fej mögött, a másik nyújtva a magasba emelkedik, a kezek a talajra nyomnak, és a test a talaj fölé emelkedik. Kartámasz a láb a fej mögötti helyzetek családjából.",
-    history: { period: "20. század", texts: [LOY], body: `A csakór a holdfénnyel táplálkozó mesebeli madár. ${IYENGAR} ${ADV}` },
+    history: { period: "20. század", texts: [LOY], body: `A csakóra a csukárfogoly, a hagyomány szerint holdfénnyel táplálkozó madár. ${IYENGAR} ${ADV}` },
     form: {
       body: "Az egyik láb combja a váll mögött, a lábfeje a tarkó mögött. A másik láb nyújtott, és 60 és 75 fok között a magasba emelkedik. A kezek a csípő mellett tolják a talajt, a medence a talaj fölé emelkedik.",
       keyPoints: ["Egyenes karok, aktív váll", "A felemelt láb nyújtott", "A gerinc nem görbül össze"],
@@ -528,7 +528,7 @@ export const halado: Asana[] = [
   {
     slug: "purna-matsyendrasana",
     number: 148,
-    name: "Teljes halak ura csavar (Púrna matszjéndrászana)",
+    name: "A halak urának teljes csavarása (Púrna matszjéndrászana)",
     original: "पूर्णमत्स्येन्द्रासन pūrṇamatsyendrāsana",
     international: "Full Lord of the Fishes Pose",
     synonyms: ["Paripurna Matsyendrasana"],
@@ -538,7 +538,7 @@ export const halado: Asana[] = [
     areas: ["gerinc", "csipo", "vall"],
     variantOf: "matsyendrasana",
     pose: { view: "side", torso: [-88, -92], head: -95, arms: [{ a: 30, b: -70 }, { a: 118, b: 96, c: 180 }], legs: [{ a: -48, b: 96, c: 0 }, { a: 10, b: -172 }] },
-    summary: "Az egyik láb teljes lótuszhelyzetben a szemközti csípőhajlatban, a másik talpon átvetve; a törzs teljesen elfordul, a karok a lábfejeket fogják. A halak ura csavar legmélyebb változata.",
+    summary: "Az egyik láb teljes lótuszhelyzetben a szemközti csípőhajlatban, a másik talpon átvetve; a törzs teljesen elfordul, a karok a lábfejeket fogják. A halak ura csavarás legmélyebb változata.",
     history: { period: "20. század", texts: [LOY], body: `A púrna „teljes”. ${IYENGAR} (paripúrna matszjéndrászana néven). ${ADV}` },
     form: {
       body: "A félig lótuszban lévő láb sarka a has közelében, a másik láb talpa a térd külső oldalán. A gerinc a medencétől a nyakig forog, a karok a lábfejeket fogják, a mellkas nyitott.",
@@ -554,7 +554,7 @@ export const halado: Asana[] = [
   {
     slug: "viranchyasana",
     number: 149,
-    name: "Virancsi-póz (Virancsjászana)",
+    name: "Virancsi-póz (Virincsjászana)",
     original: "विरञ्च्यासन viriñcyāsana",
     international: "Pose Dedicated to Viranchi",
     synonyms: ["Viranchyasana A, B"],
@@ -589,7 +589,7 @@ export const halado: Asana[] = [
     areas: ["gerinc", "vall", "labak"],
     pose: { view: "side", torso: [160, 132], head: 100, arms: [{ a: 120, b: 0 }, { a: 118, b: 2 }], legs: [{ a: 20, b: 20, c: -80 }, { a: 22, b: 22, c: -80 }] },
     summary: "Mély hátrahajlás alkarokon, a fejtető a talajon, a lábak előre nyújtva. A kerék-póz alkartámaszos, a vállövet erősen nyitó változata.",
-    history: { period: "20. század", texts: [LOY], body: `A viparíta „fordított”, a danda „bot”. ${IYENGAR} (dví páda viparíta dandászana néven). ${ADV}` },
+    history: { period: "20. század", texts: [LOY], body: `A viparíta „fordított”, a danda „bot”. ${IYENGAR} (dvi páda viparíta dandászana néven). ${ADV}` },
     form: {
       body: "Az alkarok a talajon, az ujjak a fej mögött kulcsolódnak, a fejtető érinti a talajt. A gerinc egyenletes ívben hajlik, a vállak teljesen nyílnak, a lábak a talpon vagy nyújtva.",
       keyPoints: ["A vállak nyílnak, nem a derék roskad", "A nyak nem viseli a súlyt", "Egyenletes ív"],
@@ -708,7 +708,7 @@ export const halado: Asana[] = [
   {
     slug: "dighasana",
     number: 155,
-    name: "Hosszan nyújtott állás (Dígászana)",
+    name: "Hosszan nyújtott állás (Dighászana)",
     original: "दिघासन dighāsana",
     international: "Long Pose",
     synonyms: ["Digasana A, B"],
@@ -760,7 +760,7 @@ export const halado: Asana[] = [
   {
     slug: "raja-kapotasana",
     number: 157,
-    name: "Galambkirály (Rádzsa kapotászana)",
+    name: "Galambkirály (Rádzsa kapótászana)",
     original: "राजकपोतासन rājakapotāsana",
     international: "King Pigeon Pose",
     synonyms: ["Full King Pigeon"],
@@ -780,7 +780,7 @@ export const halado: Asana[] = [
     science: { body: "Célzott vizsgálat nincs.", evidence: "nincs" },
     indications: ["Haladó hátrahajlás", "Vállöv és csípő elülső oldalának teljes nyitása"],
     contraindications: { level: "magas", risks: ["derek", "nyak", "terd", "varandossag"], items: ["Derék-, nyak- vagy térdpanasznál tilos."] },
-    variations: { easier: "Egylábas galambkirály (éka páda rádzsakapotászana) előkészítő változata." },
+    variations: { easier: "Egylábas galambkirály (éka páda rádzsakapótászana) előkészítő változata." },
     related: ["kapotasana", "eka-pada-rajakapotasana", "bhekasana"],
   },
 
@@ -865,7 +865,7 @@ export const halado: Asana[] = [
   {
     slug: "padangustha-dhanurasana",
     number: 161,
-    name: "Nagylábujjas íj (Pádángusztha dhanurászana)",
+    name: "Nagylábujjas íj (Pádángustha dhanurászana)",
     original: "पादाङ्गुष्ठधनुरासन pādāṅguṣṭhadhanurāsana",
     international: "Big Toe Bow Pose",
     synonyms: ["Padangustha Dhanurasana A, B"],
@@ -876,7 +876,7 @@ export const halado: Asana[] = [
     variantOf: "dhanurasana",
     pose: { view: "side", torso: [-30, -50], head: -60, arms: [{ a: -110, b: -160 }, { a: -108, b: -158 }], legs: [{ a: -160, b: -70, c: -60 }, { a: -158, b: -68, c: -60 }] },
     summary: "Íj-póz, amelyben a kezek a fej fölött, a könyököket felfelé fordítva fogják a nagylábujjakat, a lábfejek a fej felé közelítenek. Az íj legmélyebb változata.",
-    history: { period: "20. század", texts: [LOY], body: `A pádángusztha „nagylábujj”. ${IYENGAR} ${ADV_B}` },
+    history: { period: "20. század", texts: [LOY], body: `A pádángustha „nagylábujj”. ${IYENGAR} ${ADV_B}` },
     form: {
       body: "A kezek a fej fölött hátranyúlva fogják a nagylábujjakat, a könyökök felfelé néznek, a vállak teljesen nyílnak. A gerinc egyenletes ívben hajlik, a combok emelkednek.",
       keyPoints: ["A vállak nyílnak, nem a derék roskad", "A könyökök felfelé", "Egyenletes ív"],
@@ -962,7 +962,7 @@ export const halado: Asana[] = [
     science: { body: "Célzott vizsgálat nincs.", evidence: "nincs" },
     indications: ["Haladó csípőnyitás", "A comb belső oldalának nyújtása"],
     contraindications: { level: "magas", risks: ["terd", "derek"], items: ["Ágyék- vagy combközelítő-izom sérülésnél tilos."] },
-    variations: { easier: "Terpeszülés előrehajlással (upavistha kónászana), párnán ülve." },
+    variations: { easier: "Terpeszülés előrehajlással (upavista kónászana), párnán ülve." },
     related: ["upavistha-konasana", "hanumanasana"],
   },
 ];

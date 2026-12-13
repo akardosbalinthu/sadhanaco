@@ -279,7 +279,7 @@ export const tamasz: Asana[] = [
   {
     slug: "ustrasana",
     number: 41,
-    name: "Teve (Usztrászana)",
+    name: "Teve (Ustrászana)",
     original: "उष्ट्रासन uṣṭrāsana",
     international: "Camel Pose",
     synonyms: ["Teve-póz", "Camel Pose"],
@@ -361,7 +361,7 @@ export const tamasz: Asana[] = [
   {
     slug: "matsyasana",
     number: 44,
-    name: "Hal (Macsjászana)",
+    name: "Hal (Matszjászana)",
     original: "मत्स्यासन matsyāsana",
     international: "Fish Pose",
     synonyms: ["Hal-póz", "Fish Pose"],
@@ -372,7 +372,7 @@ export const tamasz: Asana[] = [
     pose: { view: "side", torso: [-170, -152], head: 140, arms: [{ a: 22, b: 4 }, { a: 24, b: 6 }], legs: [{ a: 0, b: 0, c: -60 }, { a: 2, b: 2, c: -60 }] },
     summary:
       "Háton fekve a mellkas felemelkedik, a fej hátrabillen, a fejtető könnyedén érinti a talajt. A mellkas elülső részét nyitja, gyakran a vállállás ellenhelyzeteként végzik.",
-    history: { period: "a 17. századtól", texts: [GS, LOY], body: "A Ghéranda-szamhitá 32 ászanája között lótuszülésből hátradőlő helyzetként szerepel. A macsja „hal”. A nyújtott lábú változat a 20. században terjedt el." },
+    history: { period: "a 17. századtól", texts: [GS, LOY], body: "A Ghéranda-szamhitá 32 ászanája között lótuszülésből hátradőlő helyzetként szerepel. A matszja „hal”. A nyújtott lábú változat a 20. században terjedt el." },
     form: {
       body: "Az alkarok és a könyökök a talajon, a mellkas felemelkedik, a háti szakasz homorodik. A fejtető csak könnyedén érinti a talajt; a súly a könyökökön van, nem a nyakon.\n\nA mellizmok, a bordaközi izmok és a nyak elülső oldala nyúlik.",
       keyPoints: ["Súly a könyökökön", "Háti szakasz homorodik", "Fejtető érintése könnyű", "Lábak aktívak"],

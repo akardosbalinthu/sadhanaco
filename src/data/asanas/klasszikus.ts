@@ -234,7 +234,7 @@ export const klasszikus: Asana[] = [
   {
     slug: "matsyendrasana",
     number: 80,
-    name: "Teljes gerinccsavarás (Macsjéndrászana)",
+    name: "Teljes gerinccsavarás (Matszjéndrászana)",
     original: "मत्स्येन्द्रासन matsyendrāsana",
     international: "Full Lord of the Fishes",
     synonyms: ["Teljes halak ura", "Paripurna Matsyendrasana"],
@@ -243,11 +243,11 @@ export const klasszikus: Asana[] = [
     goals: ["mobilitas", "hat"],
     areas: ["gerinc", "csipo"],
     pose: { view: "side", torso: [-88, -92], head: -95, arms: [{ a: 20, b: -80 }, { a: 118, b: 96, c: 180 }], legs: [{ a: -40, b: 98, c: 0 }, { a: 10, b: -172 }] },
-    summary: "Ülő csavarás, az egyik láb lótuszhelyzetben a szemközti csípőhajlatban, a másik láb átlép fölötte; a törzs a felhúzott térd felé fordul. A félig csavarás (ardha macsjéndrászana) teljes, klasszikus formája.",
+    summary: "Ülő csavarás, az egyik láb lótuszhelyzetben a szemközti csípőhajlatban, a másik láb átlép fölötte; a törzs a felhúzott térd felé fordul. A félig csavarás (ardha matszjéndrászana) teljes, klasszikus formája.",
     history: {
       period: "15. század",
       texts: [HYP, GS],
-      body: "Macsjéndranáth a natha hagyomány legendás alapító mestere. A Hatha-jóga-pradípiká (1.26-27) szerint a csavarás az emésztés tüzét serkenti és a betegségeket távol tartja; ezek hagyományos állítások, nem igazolt hatások. A ma gyakoribb félig csavarás a 20. században terjedt el könnyebb változatként.",
+      body: "Matszjéndranáth a natha hagyomány legendás alapító mestere. A Hatha-jóga-pradípiká (1.26-27) szerint a csavarás az emésztés tüzét serkenti és a betegségeket távol tartja; ezek hagyományos állítások, nem igazolt hatások. A ma gyakoribb félig csavarás a 20. században terjedt el könnyebb változatként.",
     },
     form: {
       body: "Az alsó láb félig lótuszban, a felső láb átlépve, a talp a talajon. A törzs a gerinc tengelye körül fordul, a kar emelőként a térd külső oldalán. A forgás nagy része a háti szakaszban.",
@@ -257,7 +257,7 @@ export const klasszikus: Asana[] = [
     science: { body: "Célzott vizsgálat nincs; az emésztésre vonatkozó hagyományos állításokat kutatás nem igazolja.", evidence: "nincs" },
     indications: ["Háti gerinc forgása haladóknak", "Csípő kifelé forgatása"],
     contraindications: { level: "fokozott", risks: ["terd", "derek", "varandossag"], items: ["Térdfájdalomnál a félig csavarást válaszd.", "Porckorongsérvnél kerüld."] },
-    variations: { easier: "Félig csavarás (ardha macsjéndrászana)." },
+    variations: { easier: "Félig csavarás (ardha matszjéndrászana)." },
     related: ["ardha-matsyendrasana", "bharadvajasana"],
   },
   {

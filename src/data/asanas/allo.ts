@@ -90,10 +90,10 @@ export const allo: Asana[] = [
   {
     slug: "trikonasana",
     number: 3,
-    name: "Háromszög (Trikonászana)",
+    name: "Háromszög (Trikónászana)",
     original: "त्रिकोणासन trikoṇāsana",
     international: "Triangle Pose",
-    synonyms: ["Utthita trikonászana", "Kinyújtott háromszög", "Extended Triangle"],
+    synonyms: ["Utthita trikónászana", "Kinyújtott háromszög", "Extended Triangle"],
     category: "allo",
     difficulty: 2,
     goals: ["mobilitas", "tartas", "csipo"],
@@ -216,10 +216,10 @@ export const allo: Asana[] = [
   {
     slug: "parsvakonasana",
     number: 6,
-    name: "Oldalszög (Párszvakonászana)",
+    name: "Oldalszög (Pársvakónászana)",
     original: "पार्श्वकोणासन pārśvakoṇāsana",
     international: "Extended Side Angle",
-    synonyms: ["Utthita párszvakonászana", "Kinyújtott oldalszög", "Side Angle Pose"],
+    synonyms: ["Utthita pársvakónászana", "Kinyújtott oldalszög", "Side Angle Pose"],
     category: "allo",
     difficulty: 2,
     goals: ["ero", "mobilitas", "legzes"],
@@ -230,7 +230,7 @@ export const allo: Asana[] = [
     history: {
       period: "20. század",
       texts: [LOY],
-      body: `${MODERN_STANDING} A párszva oldalt, a kona szöget jelent.`,
+      body: `${MODERN_STANDING} A pársva oldalt, a kóna szöget jelent.`,
     },
     form: {
       body: "Az elöl lévő térd derékszögben hajlik, a hátsó láb nyújtott. A törzs oldalra, a comb fölé dől; az alsó alkar a combon nyugszik, vagy a kéz a láb mellett a talajon, téglán van. A felső kar átlósan előre nyúlik.\n\nA felfelé néző oldal bordaközi izmai, a széles hátizom és a hátsó láb belső oldala nyúlik. A mellkas felfelé fordul, a felső váll nem esik előre.",
@@ -258,7 +258,7 @@ export const allo: Asana[] = [
   {
     slug: "prasarita-padottanasana",
     number: 7,
-    name: "Terpeszes előrehajlás (Praszárita pádottánászana)",
+    name: "Terpeszes előrehajlás (Praszárita pádóttánászana)",
     original: "प्रसारित पादोत्तानासन prasārita pādottānāsana",
     international: "Wide-Legged Forward Bend",
     synonyms: ["Széles terpeszes előrehajlás", "Prasarita", "Wide-Legged Forward Fold"],
@@ -328,7 +328,7 @@ export const allo: Asana[] = [
   {
     slug: "parsvottanasana",
     number: 9,
-    name: "Intenzív oldalnyújtás (Párszvottánászana)",
+    name: "Intenzív oldalnyújtás (Pársvóttánászana)",
     original: "पार्श्वोत्तानासन pārśvottānāsana",
     international: "Intense Side Stretch · Pyramid Pose",
     synonyms: ["Piramis", "Pyramid Pose"],
@@ -550,7 +550,7 @@ export const allo: Asana[] = [
   {
     slug: "natarajasana",
     number: 16,
-    name: "Táncos (Nataradzsászana)",
+    name: "Táncos (Natarádzsászana)",
     original: "नटराजासन naṭarājāsana",
     international: "Dancer's Pose · Lord of the Dance",
     synonyms: ["Táncos-póz", "Dancer Pose"],

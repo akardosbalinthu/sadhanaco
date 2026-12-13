@@ -56,13 +56,13 @@ export const ulo: Asana[] = [
     science: { body: "A meditációs testtartás és a figyelem összefüggéséről kevés vizsgálat van; az egyenes ülés megtartása a megemelt medencével biomechanikailag könnyebb.", evidence: "nincs" },
     indications: ["Meditáció, légzőgyakorlatok", "A csípő kifelé forgatásának gyengéd nyitása", "Lecsendesedés"],
     contraindications: { level: "alap", risks: ["terd"], items: ["Térdfájdalomnál a térd alá tégy párnát.", "Ha a láb elzsibbad, válts lábat vagy ülést."] },
-    variations: { easier: "Magas párnán, a térdek alatt alátámasztással; vagy széken.", harder: "Siddhászana vagy félig lótuszülés.", props: "Meditációs párna, takaró, jógatégla." },
+    variations: { easier: "Magas párnán, a térdek alatt alátámasztással; vagy széken.", harder: "Sziddhászana vagy félig lótuszülés.", props: "Meditációs párna, takaró, jógatégla." },
     related: ["siddhasana", "padmasana", "vajrasana"],
   },
   {
     slug: "siddhasana",
     number: 19,
-    name: "Tökéletes ülés (Siddhászana)",
+    name: "Tökéletes ülés (Sziddhászana)",
     original: "सिद्धासन siddhāsana",
     international: "Accomplished Pose",
     synonyms: ["Sziddhászana", "Accomplished Pose", "Perfect Pose"],
@@ -76,7 +76,7 @@ export const ulo: Asana[] = [
     history: {
       period: "a 15. századtól",
       texts: [HYP, GS],
-      body: "A Hatha-jóga-pradípiká (1.35-43) szerint a 84 ászana közül a siddhászana a legfontosabb, és a meditáció, a légzésszabályozás és a zárak (bandhák) alaphelyzete. A sziddha „tökéletes, beteljesült” gyakorlót jelent.",
+      body: "A Hatha-jóga-pradípiká (1.35-43) szerint a 84 ászana közül a sziddhászana a legfontosabb, és a meditáció, a légzésszabályozás és a zárak (bandhák) alaphelyzete. A sziddha „tökéletes, beteljesült” gyakorlót jelent.",
     },
     form: {
       body: "Az alsó sarok a gát közelébe kerül, a felső lábfej az alsó elé vagy a vádli és a comb közé simul, a két térd közel van a talajhoz. A csípő mélyen kifelé forog és hajlik.\n\nA medence egyenesen áll, a gerinc függőleges; a hagyomány szerint az áll enyhén leereszkedik, ez a meditációs ülés zárt, befelé figyelő tartása.",
@@ -215,7 +215,7 @@ export const ulo: Asana[] = [
   {
     slug: "baddha-konasana",
     number: 24,
-    name: "Pillangó (Baddha konászana)",
+    name: "Pillangó (Baddha kónászana)",
     original: "बद्धकोणासन baddhakoṇāsana",
     international: "Bound Angle · Butterfly Pose",
     synonyms: ["Pillangó", "Kötött szög", "Bhadrászana", "Butterfly Pose", "Cobbler's Pose"],
@@ -226,7 +226,7 @@ export const ulo: Asana[] = [
     pose: { view: "front", torso: [-90, -90], head: -90, seated: 1, arms: [{ a: 70, b: 123.8, s: [1, 0.98], c: 100, f: 0.8 }, { a: 110, b: 56.2, s: [1, 0.98], c: 80, f: 0.8 }], legs: [{ a: 3.6, b: 170.3, s: [0.76, 0.89], c: -86, f: 1.2 }, { a: 176.4, b: 9.7, s: [0.76, 0.89], c: -94, f: 1.2 }] },
     summary:
       "Ülés összeillesztett talpakkal, a térdek oldalra nyílnak. A belső combizmokat gyengéden nyújtja, és sokaknak kényelmes, nyitott ülés.",
-    history: { period: "a 15. századtól", texts: [HYP, LOY], body: "A Hatha-jóga-pradípiká (1.53-54) bhadrászanája hasonló, összeillesztett talpú ülés. A baddha konászana nevet Iyengar tette ismertté; a hétköznapi nyelvben pillangónak hívják." },
+    history: { period: "a 15. századtól", texts: [HYP, LOY], body: "A Hatha-jóga-pradípiká (1.53-54) bhadrászanája hasonló, összeillesztett talpú ülés. A baddha kónászana nevet Iyengar tette ismertté; a hétköznapi nyelvben pillangónak hívják." },
     form: {
       body: "A talpak összeérnek, a sarkak a medence felé húzódnak, a térdek oldalra nyílnak. A csípő hajlik, kifelé forog és távolít; a belső combizmok (adduktorok) nyúlnak.\n\nA medence egyenesen áll, a gerinc hosszú; előrehajlásnál a hajlás a csípőből indul.",
       keyPoints: ["Csípő kifelé forgatás és távolítás", "Belső combizmok nyúlnak", "Medence egyenes", "Térdek nem nyomva lefelé"],
@@ -241,7 +241,7 @@ export const ulo: Asana[] = [
   {
     slug: "upavistha-konasana",
     number: 25,
-    name: "Ülő terpesz (Upavistha konászana)",
+    name: "Ülő terpesz (Upavista kónászana)",
     original: "उपविष्टकोणासन upaviṣṭakoṇāsana",
     international: "Wide-Angle Seated Forward Bend",
     synonyms: ["Széles terpeszes ülés", "Wide-Angle Seated"],
@@ -252,7 +252,7 @@ export const ulo: Asana[] = [
     pose: { view: "front", torso: [-90, -90], head: -90, arms: [{ a: 100, b: 95 }, { a: 80, b: 85 }], legs: [{ a: 6, b: 6, c: -80 }, { a: 174, b: 174, c: -100 }] },
     summary:
       "Ülés széles terpeszben nyújtott lábakkal, egyenes törzzsel vagy előrehajlással. A comb belső és hátsó oldalát egyszerre nyújtja.",
-    history: { period: "20. század", texts: [LOY], body: "Az upavistha „ülő”, a kona „szög”. A helyzet a 20. századi jógában lett önálló ászana." },
+    history: { period: "20. század", texts: [LOY], body: "Az upavista „ülő”, a kóna „szög”. A helyzet a 20. századi jógában lett önálló ászana." },
     form: {
       body: "A lábak széles terpeszben, a térd és a lábujjak felfelé néznek. A medence az ülőcsontokon előrebillen, a törzs egyenesen marad vagy előredől.\n\nA belső combizmok és a comb hátsó izmai nyúlnak. Ha a medence hátrabillen, a megemelt ülés segít.",
       keyPoints: ["Térd és lábujjak felfelé", "Medence előrebillen", "Előrehajlás a csípőből", "Comb belső és hátsó izmai nyúlnak"],
@@ -293,7 +293,7 @@ export const ulo: Asana[] = [
   {
     slug: "paschimottanasana",
     number: 27,
-    name: "Ülő előrehajlás (Pascsimottánászana)",
+    name: "Ülő előrehajlás (Pascsimóttánászana)",
     original: "पश्चिमोत्तानासन paścimottānāsana",
     international: "Seated Forward Bend",
     synonyms: ["Hátoldal-nyújtás", "Pascsimatánászana", "Seated Forward Fold"],
@@ -352,7 +352,7 @@ export const ulo: Asana[] = [
   {
     slug: "ardha-matsyendrasana",
     number: 29,
-    name: "Fél gerinccsavarás (Ardha macsjéndrászana)",
+    name: "Fél gerinccsavarás (Ardha matszjéndrászana)",
     original: "अर्धमत्स्येन्द्रासन ardhamatsyendrāsana",
     international: "Half Lord of the Fishes",
     synonyms: ["Ülő csavarás", "Matsyendrasana", "Seated Twist"],
@@ -367,7 +367,7 @@ export const ulo: Asana[] = [
     history: {
       period: "a 15. századtól",
       texts: [HYP, GS],
-      body: "A Hatha-jóga-pradípiká (1.26-27) a matsjéndrászanát Macsjéndranáthról, a natha hagyomány alapítójának tartott jógiról nevezi el. A mai fél változat a 20. században terjedt el, mert a teljes forma lótuszhelyzetet kíván.",
+      body: "A Hatha-jóga-pradípiká (1.26-27) a matszjéndrászanát Matszjéndranáthról, a natha hagyomány alapítójának tartott jógiról nevezi el. A mai fél változat a 20. században terjedt el, mert a teljes forma lótuszhelyzetet kíván.",
     },
     form: {
       body: "A medence két ülőcsontja egyenletesen a talajon, a gerinc függőleges. A forgás nagy része a háti szakaszban történik, az ágyéki csigolyák csak néhány fokot forognak. A felhúzott térd a kar támasza.\n\nA törzs ferde hasizmai dolgoznak, a hát mély forgató izmai és a csípő külső oldala nyúlik. A fej utoljára fordul.",

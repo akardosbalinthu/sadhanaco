@@ -85,7 +85,7 @@ export const modern: Asana[] = [
   {
     slug: "astavakrasana",
     number: 115,
-    name: "Nyolc kanyar (Astávakrászana)",
+    name: "Astávakra-póz (Astávakrászana)",
     original: "अष्टावक्रासन aṣṭāvakrāsana",
     international: "Eight-Angle Pose",
     synonyms: ["Eight Angle Pose", "Nyolcszög-póz"],
@@ -110,7 +110,7 @@ export const modern: Asana[] = [
   {
     slug: "parsva-bakasana",
     number: 116,
-    name: "Oldalsó varjú (Párszva bakászana)",
+    name: "Oldalsó varjú (Pársva bakászana)",
     original: "पार्श्वबकासन pārśvabakāsana",
     international: "Side Crow",
     synonyms: ["Side Crow", "Oldalsó daru"],
@@ -121,7 +121,7 @@ export const modern: Asana[] = [
     variantOf: "bakasana",
     pose: { view: "side", torso: [20, 34], head: 30, arms: [{ a: 100, b: 90, c: 0 }, { a: 98, b: 88, c: 0 }], legs: [{ a: 50, b: -170, c: -150 }, { a: 52, b: -168, c: -150 }] },
     summary: "Guggolásból a törzs oldalra fordul, a kezek a lábak mellett a talajon, a combok egymáson az egyik felkaron nyugszanak, és a test felemelkedik. A varjú csavart változata.",
-    history: { period: "20. század", texts: [LOY], body: "A párszva „oldalsó”. Iyengar a Light on Yoga-ban írja le (párszva bakászana)." },
+    history: { period: "20. század", texts: [LOY], body: "A pársva „oldalsó”. Iyengar a Light on Yoga-ban írja le (pársva bakászana)." },
     form: {
       body: "A törzs a gerinc tengelye körül fordul, a combok külső oldala a felkarra támaszkodik. A könyökök hajlanak, a ferde hasizmok tartják a csavarást.",
       keyPoints: ["Könyök a csukló fölött", "Csavarás a mellkasból", "Előre néz, nem le"],
@@ -161,10 +161,10 @@ export const modern: Asana[] = [
   {
     slug: "lolasana",
     number: 118,
-    name: "Medál (Lolászana)",
+    name: "Függő (Lólászana)",
     original: "लोलासन lolāsana",
     international: "Pendant Pose",
-    synonyms: ["Pendant Pose", "Függő"],
+    synonyms: ["Pendant Pose", "Medál"],
     category: "kartamasz",
     difficulty: 4,
     goals: ["ero"],
@@ -186,10 +186,10 @@ export const modern: Asana[] = [
   {
     slug: "camatkarasana",
     number: 119,
-    name: "Vad dolog (Csamatkárászana)",
+    name: "Csoda (Csamatkárászana)",
     original: "चमत्कारासन camatkārāsana",
     international: "Wild Thing",
-    synonyms: ["Wild Thing", "Flip Dog", "Csoda-póz"],
+    synonyms: ["Wild Thing", "Flip Dog", "Vad dolog"],
     category: "hatrahajlas",
     difficulty: 3,
     goals: ["mobilitas", "energia"],
@@ -289,7 +289,7 @@ export const modern: Asana[] = [
   {
     slug: "parsva-balasana",
     number: 123,
-    name: "Tűbefűzés (Párszva bálászana)",
+    name: "Tűbefűzés (Pársva bálászana)",
     original: "पार्श्वबालासन pārśvabālāsana",
     international: "Thread the Needle",
     synonyms: ["Thread the Needle", "Tűbefűzés"],
@@ -300,7 +300,7 @@ export const modern: Asana[] = [
     variantOf: "balasana",
     pose: { view: "side", torso: [-6, 22], head: 50, arms: [{ a: 80, b: 175, c: 180 }, { a: 100, b: 10, c: 0 }], legs: [{ a: 90, b: 180, c: 180 }, { a: 88, b: 178, c: 180 }] },
     summary: "Négykézláb helyzetből az egyik kar a test alatt átbújva oldalra nyúlik, a váll és a halánték a talajra ereszkedik. A háti gerinc forgatásának és a lapockák közti terület nyújtásának kíméletes módja.",
-    history: { period: "20. század", texts: [], body: `${MODERN_CLASS} A szanszkrit név (párszva bálászana, „oldalsó gyermekpóz”) utólagos.` },
+    history: { period: "20. század", texts: [], body: `${MODERN_CLASS} A szanszkrit név (pársva bálászana, „oldalsó gyermekpóz”) utólagos.` },
     form: {
       body: "A medence a térdek fölött, a csípő nem süllyed oldalra. Az átbújtatott kar háta a talajon, a váll hátsó oldala nyúlik, a háti gerinc forog. A másik kar támasz vagy előre nyúlik.",
       keyPoints: ["Csípő a térdek fölött", "Fej a talajon, a nyak laza", "Forgás a háti szakaszból"],
@@ -315,7 +315,7 @@ export const modern: Asana[] = [
   {
     slug: "matsya-kridasana",
     number: 124,
-    name: "Úszkáló hal (Macsja krídászana)",
+    name: "Játszó hal (Matszja krídászana)",
     original: "मत्स्यक्रीडासन matsyakrīḍāsana",
     international: "Flapping Fish Pose",
     synonyms: ["Flapping Fish", "Úszó hal"],
@@ -325,7 +325,7 @@ export const modern: Asana[] = [
     areas: ["csipo", "gerinc"],
     pose: { view: "top", torso: [-90, -90], head: -90, arms: [{ a: -40, b: -150 }, { a: -150, b: 30 }], legs: [{ a: -40, b: 80 }, { a: 95, b: 90 }] },
     summary: "Félig hason fekve az egyik térd oldalra felhúzva a könyök felé, a fej a behajlított karon. Pihentető helyzet, amelyet sok iskola az alváshoz vagy a várandósság alatti pihenéshez is ajánl.",
-    history: { period: "20. század", texts: [APMB], body: "A macsja „hal”, a krídá „játék”. Szatjánanda iskolája relaxációs helyzetként írja le." },
+    history: { period: "20. század", texts: [APMB], body: "A matszja „hal”, a krídá „játék”. Szatjánanda iskolája relaxációs helyzetként írja le." },
     form: {
       body: "A test félig hason, a felhúzott térd a könyök közelében, a másik láb nyújtva. A fej a behajlított karon nyugszik, a csípő enyhén kifelé forog. A derék tehermentes.",
       keyPoints: ["Párna a térd vagy a fej alatt", "Teljes elernyedés", "Mindkét oldalra"],
@@ -391,7 +391,7 @@ export const modern: Asana[] = [
   {
     slug: "viparita-virabhadrasana",
     number: 127,
-    name: "Fordított harcos (Vipariíta vírabhadrászana)",
+    name: "Fordított harcos (Viparíta vírabhadrászana)",
     original: "विपरीतवीरभद्रासन viparītavīrabhadrāsana",
     international: "Reverse Warrior",
     synonyms: ["Reverse Warrior", "Peaceful Warrior", "Békés harcos"],
