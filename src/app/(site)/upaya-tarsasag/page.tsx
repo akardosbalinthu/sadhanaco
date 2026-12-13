@@ -8,7 +8,7 @@ import { formatHuf } from "@/lib/site";
 import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 
 // Az Upāya Társaság oldala. 2026. december 13-án teljesen átírva (Bálint kérése): a középpontban az egyedi módszer (Upāya-módszer)
-// és a cél, a szabadság (első lépés a jelenlét, második a tudatosság); modulonként a haszon és az, ami a hétköznapokban
+// és a cél, a szabadság (első lépés a jelenlét, második a tudatosság, harmadik a szabadság); modulonként a haszon és az, ami a hétköznapokban
 // következik belőle. Gyakorlatnév a nyilvános szövegben nem szerepel.
 export const metadata = pageMeta({
   title: "Az Upāya Társaság: út a belső szabadsághoz",
@@ -109,7 +109,7 @@ export default function UpayaTarsasagPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
       <PageHeader eyebrow="Az út 3. lépése · Rendszeres gyakorlás" eyebrowHref="/ut" title="Az Upāya Társaság: út a belső szabadsághoz">
         <p>
-          Itt egy saját módszer mentén haladunk, lépésről lépésre. Az első lépés a jelenlét, a második a tudatosság, a cél a
+          Itt egy saját módszer mentén haladunk, lépésről lépésre. Az első lépés a jelenlét, a második a tudatosság, a harmadik a
           szabadság: hogy a stressz, a gondolataid és a régi reakcióid ne irányítsák a napjaidat.
         </p>
         <p>
@@ -178,7 +178,7 @@ export default function UpayaTarsasagPage() {
               <GildedCard ornate={i === 0} className="flex h-full flex-col p-7">
                 {i === 0 ? <Sprout className="h-10 w-10" /> : i === 1 ? <WindingPath className="h-10 w-10" /> : <DawnLandscape className="h-10 w-16" />}
                 <p className="mt-5 text-xs uppercase tracking-[0.16em] text-gold-ink">
-                  {s.n}. modul{i === 2 ? " · a cél" : i === 0 ? " · az első lépés" : " · a második lépés"}
+                  {s.n}. modul{i === 2 ? " · a harmadik lépés" : i === 0 ? " · az első lépés" : " · a második lépés"}
                 </p>
                 <h3 className="mt-2 font-serif text-2xl text-forest">{s.title}</h3>
                 <dl className="mt-4 space-y-4 text-[15px] leading-relaxed">
