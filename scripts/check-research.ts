@@ -10,6 +10,7 @@ import { BREATHWORKS } from "../src/data/breathwork";
 import { MEDITATIONS } from "../src/data/meditations";
 import { MANTRAS } from "../src/data/mantras";
 import { GLOSSARY } from "../src/data/glossary";
+import { MYTHS } from "../src/data/myths";
 import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS } from "../src/data/lifestyle";
 
 const errors: string[] = [];
@@ -75,6 +76,7 @@ const docs = [
   ...GLOSSARY.map((x) => ({ id: `f:${x.slug}`, texts: strings(x) })),
   ...LIFESTYLE_PILLARS.map((x) => ({ id: `e:${x.slug}`, texts: strings([x.intro, x.myths, x.yoga]) })),
   ...LIFESTYLE_TOPICS.map((x) => ({ id: `e:${x.slug}`, texts: strings([x.short, x.body, x.steps, x.help ?? ""]) })),
+  ...MYTHS.map((x) => ({ id: `h:${x.slug}`, texts: [x.short, x.body] })),
 ];
 
 const cited = new Map<string, number>(RESEARCH.map((r) => [r.slug, 0]));

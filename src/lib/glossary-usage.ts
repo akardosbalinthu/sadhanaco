@@ -5,6 +5,7 @@ import { ASANAS } from "@/data/asanas";
 import { BREATHWORKS } from "@/data/breathwork";
 import { MEDITATIONS } from "@/data/meditations";
 import { MANTRAS } from "@/data/mantras";
+import { MYTHS } from "@/data/myths";
 import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS, pillarById } from "@/data/lifestyle";
 import { nameParts } from "@/lib/seo";
 
@@ -40,6 +41,10 @@ function collectionDocs(): Doc[] {
     ...LIFESTYLE_TOPICS.map((t) => ({
       text: strings([t.short, t.body, t.steps, t.help ?? ""]).join("\n"),
       use: { href: `/eletmodorvoslas/${pillarById(t.pillar).slug}/${t.slug}`, name: t.title, collection: "Életmódorvoslás" },
+    })),
+    ...MYTHS.map((m) => ({
+      text: [m.short, m.body].join("\n"),
+      use: { href: `/tevhitek/${m.slug}`, name: m.claim, collection: "Tévhitek" },
     })),
   ];
   return docs;

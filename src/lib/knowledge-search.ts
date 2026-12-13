@@ -1,7 +1,7 @@
 /** A Tudástár keresőjének közös része (kliensen és szerveren is fut). */
 export type KnowledgeItem = {
-  /** a = ászana, b = légzéstechnika, m = meditáció, t = mantra, u = ülés és kellékek, f = fogalomtár, k = kutatástár, e = életmódorvoslás */
-  kind: "a" | "b" | "m" | "t" | "u" | "f" | "k" | "e";
+  /** a = ászana, b = légzéstechnika, m = meditáció, t = mantra, u = ülés és kellékek, f = fogalomtár, k = kutatástár, e = életmódorvoslás, h = tévhitek */
+  kind: "a" | "b" | "m" | "t" | "u" | "f" | "k" | "e" | "h";
   slug: string;
   /** Saját cím, ha a tétel nem önálló adatlap (pl. egy oldalon belüli szakasz); egyébként `base/slug`. */
   href?: string;
@@ -20,6 +20,7 @@ export const KIND = {
   f: { label: "Fogalomtár", short: "Fogalom", base: "/fogalomtar", all: null },
   k: { label: "Kutatástár", short: "Kutatás", base: "/kutatastar", all: null },
   e: { label: "Életmódorvoslás", short: "Életmód", base: "/eletmodorvoslas", all: null },
+  h: { label: "Tévhitek", short: "Tévhit", base: "/tevhitek", all: null },
 } as const;
 
 /** A négy enciklopédia (a Tudástár keresőjének oszlopai); a többi gyűjtemény találatai alattuk, közös listában jelennek meg. */

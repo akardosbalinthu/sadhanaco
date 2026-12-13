@@ -136,6 +136,18 @@ export default function MethodologyPage() {
           </p>
         </section>
 
+        <section aria-labelledby="tevhit-itelet">
+          <h2 id="tevhit-itelet" className={h2}>
+            Hogyan ítélem meg a tévhiteket?
+          </h2>
+          <p className={p}>
+            A Tévhitek gyűjteményében négy ítélet van. Igaz: a kutatások jellemzően alátámasztják. Részben igaz: van benne
+            igazság, de túlzó vagy pontatlan. Nem igaz: a kutatások nem támasztják alá, vagy ellentmondanak neki. Nem tudjuk:
+            kevés vagy gyenge a bizonyíték. Minden ítélet mögött legalább egy azonosított forrás áll a Kutatástárból, és új
+            bizonyítéknál az ítélet változhat.
+          </p>
+        </section>
+
         <section aria-labelledby="javitas">
           <h2 id="javitas" className={h2}>
             Javítás és frissítés

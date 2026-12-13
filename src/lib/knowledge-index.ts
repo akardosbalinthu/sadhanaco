@@ -11,6 +11,7 @@ import { SEATING_MODES, SEATING_PROPS } from "@/data/seating";
 import { GLOSSARY, GLOSSARY_CATEGORIES } from "@/data/glossary";
 import { RESEARCH, STUDY_TYPES, citationLabel } from "@/data/research";
 import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS, pillarById } from "@/data/lifestyle";
+import { MYTHS, MYTH_CATEGORIES, MYTH_VERDICTS } from "@/data/myths";
 import type { KnowledgeItem } from "@/lib/knowledge-search";
 
 /** A Tudástár keresőindexe: a négy enciklopédia és a segédoldalak tételei (a Tudástár keresője és a fejléc keresője közösen használja). */
@@ -80,6 +81,14 @@ export function knowledgeItems(): KnowledgeItem[] {
     international: pillarById(t.pillar).name,
     group: pillarById(t.pillar).name,
     search: normalizeSearch([t.title, pillarById(t.pillar).name, "életmódorvoslás"].join(" ")),
+  })),
+  ...MYTHS.map((m) => ({
+    kind: "h" as const,
+    slug: m.slug,
+    name: `Igaz-e, hogy ${m.claim.charAt(0).toLowerCase()}${m.claim.slice(1)}?`,
+    international: MYTH_VERDICTS[m.verdict].label,
+    group: MYTH_CATEGORIES[m.category],
+    search: normalizeSearch([m.claim, "tévhit igaz-e", MYTH_CATEGORIES[m.category]].join(" ")),
   })),
   ...SEATING_MODES.map((m) => ({
     kind: "u" as const,
