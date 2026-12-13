@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PEOPLE } from "@/data/people";
+import { READING_LIST } from "@/data/reading-list";
 import { YOGA_STYLES } from "@/data/yoga-styles";
 import { ArrowRight, BookOpen, Music2, PersonStanding, TriangleAlert, Waves } from "lucide-react";
 import { MEDITATIONS } from "@/data/meditations";
@@ -324,6 +325,14 @@ export default async function KnowledgePage() {
               <span className="block font-serif text-xl text-forest">Ki kicsoda</span>
               <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
                 {PEOPLE.length} tanító, szerző és kutató röviden: mikor élt, és melyik gyakorlathoz kötődik a neve.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/tudastar/olvasolista" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Magyarul olvasható</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                {READING_LIST.length} magyarul megjelent könyv és ingyenes klasszikus szöveg a meditációról, a jógáról és a légzésről.
               </span>
             </Link>
           </li>
