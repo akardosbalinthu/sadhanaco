@@ -133,7 +133,7 @@ export const hatha: Breathwork[] = [
       cycle: "5-10 kör után néhány természetes légvétel; kezdetben 1:1, majd 1:2 arányú (pl. 4 mp be, 8 mp ki) körök.",
     },
     science: {
-      body: "Kis, randomizált vizsgálatokban a váltott orrlyukas légzés csökkentette a vérnyomást és a szívfrekvenciát, és növelte a HRV-t (pl. Telles és mtsai, 2013; Sharma és mtsai, 2013, International Journal of Yoga). A hatás nagy része a lassú légzésből és a megnyújtott kilégzésből fakad; az orrlyuk-váltás önálló hatása kevésbé bizonyított.\n\nAz orrjáratok természetes váltakozása (nazális ciklus, Kayser, 1895) a vegetatív idegrendszer szabályozása alatt áll; a „féltekék kiegyensúlyozására” vonatkozó EEG-adatok kis mintásak és ellentmondásosak.",
+      body: "Kis, randomizált vizsgálatokban a váltott orrlyukas légzés csökkentette a vérnyomást és a szívfrekvenciát, és növelte a HRV-t (pl. Telles és mtsai, 2014; Sharma és mtsai, 2013, International Journal of Yoga). A hatás nagy része a lassú légzésből és a megnyújtott kilégzésből fakad; az orrlyuk-váltás önálló hatása kevésbé bizonyított.\n\nAz orrjáratok természetes váltakozása (nazális ciklus, Kayser, 1895) a vegetatív idegrendszer szabályozása alatt áll; a „féltekék kiegyensúlyozására” vonatkozó EEG-adatok kis mintásak és ellentmondásosak.",
       mechanisms: [
         "Lassú légzés: nagyobb HRV, alacsonyabb szívfrekvencia",
         "Orrlégzés: párásított, szűrt levegő, nitrogén-monoxid az orrmelléküregekből",
@@ -216,7 +216,7 @@ export const hatha: Breathwork[] = [
       cycle: "Egy kör: bal be, tartás, jobb ki, jobb be, tartás, bal ki. Kezdőknek 5-10 kör 1:1:2 arányban; az arányt hetek alatt 1:2:2, majd 1:3:2, végül 1:4:2 felé nyújtják.",
     },
     science: {
-      body: "A rövid légzésvisszatartások és a lassú ritmus együtt a légzésszámot percenként 2-4 légvételre csökkentik, ami enyhe CO2-emelkedéssel (hiperkapnia) és a kemoreceptorok fokozatos deszenzitizálásával jár. A váltott orrlyukas légzés vizsgálatai (pl. Telles és mtsai, 2013) a vérnyomás és a szívfrekvencia csökkenését írták le; a hosszú kumbhakás formák élettani hatásait kevesen vizsgálták.\n\nA belső tartás alatt a mellkasi nyomás nő, a vénás visszaáramlás és a szív töltése átmenetileg csökken; a tartás végén a vérnyomás emelkedhet. Ezért a hosszú visszatartás szívbetegségben nem ajánlott.",
+      body: "A rövid légzésvisszatartások és a lassú ritmus együtt a légzésszámot percenként 2-4 légvételre csökkentik, ami enyhe CO2-emelkedéssel (hiperkapnia) és a kemoreceptorok fokozatos deszenzitizálásával jár. A váltott orrlyukas légzés vizsgálatai (pl. Telles és mtsai, 2014) a vérnyomás és a szívfrekvencia csökkenését írták le; a hosszú kumbhakás formák élettani hatásait kevesen vizsgálták.\n\nA belső tartás alatt a mellkasi nyomás nő, a vénás visszaáramlás és a szív töltése átmenetileg csökken; a tartás végén a vérnyomás emelkedhet. Ezért a hosszú visszatartás szívbetegségben nem ajánlott.",
       mechanisms: [
         "Nagyon lassú légzés: nagyobb HRV, baroreflex-aktiváció",
         "Enyhe hiperkapnia: CO2-tolerancia, értágulat",
@@ -523,7 +523,7 @@ export const hatha: Breathwork[] = [
       cycle: "5-10 kör, köztük néhány természetes légvétel; később 5-10 perc folyamatosan.",
     },
     science: {
-      body: "Weitzberg és Lundberg (2002, American Journal of Respiratory and Critical Care Medicine) kimutatta, hogy zümmögéskor a kilégzett levegő nitrogén-monoxid- (NO) tartalma kb. 15-szörösére nő a csendes kilégzéshez képest, mert a rezgő légoszlop felgyorsítja a levegőcserét az orrmelléküregekben. Az NO értágító és kórokozó-ellenes hatású; a melléküregek szellőzését is javíthatja.\n\nKis vizsgálatok a bhrámarí után csökkent szívfrekvenciát és vérnyomást, nagyobb HRV-t és csökkent szorongást írtak le (Kuppusamy és mtsai, 2017, áttekintés). A megnyújtott kilégzés és a hang mint figyelmi horgony a nyugtató hatás fő magyarázata.",
+      body: "Weitzberg és Lundberg (2002, American Journal of Respiratory and Critical Care Medicine) kimutatta, hogy zümmögéskor a kilégzett levegő nitrogén-monoxid- (NO) tartalma kb. 15-szörösére nő a csendes kilégzéshez képest, mert a rezgő légoszlop felgyorsítja a levegőcserét az orrmelléküregekben. Az NO értágító és kórokozó-ellenes hatású; a melléküregek szellőzését is javíthatja.\n\nKis vizsgálatok a bhrámarí után csökkent szívfrekvenciát és vérnyomást, nagyobb HRV-t és csökkent szorongást írtak le (Kuppusamy és mtsai, 2018, áttekintés). A megnyújtott kilégzés és a hang mint figyelmi horgony a nyugtató hatás fő magyarázata.",
       mechanisms: [
         "Orrmelléküregi NO-kibocsátás többszörösére növekedése",
         "Megnyújtott kilégzés: paraszimpatikus aktiváció",
@@ -600,7 +600,7 @@ export const hatha: Breathwork[] = [
       cycle: "8-10 kör, később 3-5 perc folyamatosan.",
     },
     science: {
-      body: "A szájon át beszívott levegő a nedves nyálkahártyán párolgással hűl; a hűvös érzet a szájüreg hidegreceptorain (TRPM8) keresztül keletkezik, a testhőmérsékletet érdemben nem csökkenti, de a hőérzetet igen. A lassú légzés és a megnyújtott kilégzés nyugtató hatású.\n\nA szítalíra kevés célzott vizsgálat van; kis tanulmányok (pl. Shetkar és mtsai, 2017) magas vérnyomásban szenvedőknél enyhe vérnyomáscsökkenést írtak le hűtő légzések után. A szájon át végzett belégzés kevésbé párásít és szűr, mint az orrlégzés.",
+      body: "A szájon át beszívott levegő a nedves nyálkahártyán párolgással hűl; a hűvös érzet a szájüreg hidegreceptorain (TRPM8) keresztül keletkezik, a testhőmérsékletet érdemben nem csökkenti, de a hőérzetet igen. A lassú légzés és a megnyújtott kilégzés nyugtató hatású.\n\nA szítalíra kevés célzott vizsgálat van; a lassú, hűtő légzések vérnyomásra gyakorolt hatása nincs megbízhatóan igazolva. A szájon át végzett belégzés kevésbé párásít és szűr, mint az orrlégzés.",
       mechanisms: [
         "Párolgásos hűtés, a szájüregi hidegreceptorok ingerlése",
         "Lassú légzés, hosszabb kilégzés: paraszimpatikus hatás",

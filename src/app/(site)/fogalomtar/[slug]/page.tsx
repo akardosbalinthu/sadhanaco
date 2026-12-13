@@ -32,7 +32,7 @@ const USAGE_LIMIT = 12;
 export default async function GlossaryEntryPage({ params }: { params: Promise<{ slug: string }> }) {
   const g = getGlossaryEntry((await params).slug);
   if (!g) notFound();
-  const gl = createGlossaryLinker({ exclude: g.slug });
+  const gl = createGlossaryLinker({ exclude: `/fogalomtar/${g.slug}` });
   const related = g.related.map(getGlossaryEntry).filter((r) => r !== undefined);
   const uses = glossaryUsage().get(g.slug) ?? [];
   const shown = uses.slice(0, USAGE_LIMIT);

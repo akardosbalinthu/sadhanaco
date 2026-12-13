@@ -1,5 +1,6 @@
 import "server-only";
 import { findGlossaryHits, GLOSSARY } from "@/data/glossary";
+import { findResearchHits, RESEARCH } from "@/data/research";
 import { ASANAS } from "@/data/asanas";
 import { BREATHWORKS } from "@/data/breathwork";
 import { MEDITATIONS } from "@/data/meditations";
@@ -15,25 +16,41 @@ function strings(value: unknown, out: string[] = []): string[] {
   return out;
 }
 
-let cache: Map<string, GlossaryUse[]> | null = null;
+type Doc = { text: string; use: GlossaryUse };
+let docs: Doc[] | null = null;
 
-/** Melyik adatlap szövegében fordul elő az egyes fogalom (buildkor egyszer számolva, az automatikus linkelés mintáival). */
-export function glossaryUsage(): Map<string, GlossaryUse[]> {
-  if (cache) return cache;
-  const map = new Map<string, GlossaryUse[]>(GLOSSARY.map((g) => [g.slug, []]));
+/** Az enciklopédia-adatlapok teljes szövege (buildkor egyszer összeállítva). */
+function collectionDocs(): Doc[] {
+  if (docs) return docs;
   const sources: { items: { slug: string; name: string }[]; base: string; collection: string }[] = [
     { items: ASANAS, base: "/asanak", collection: "Ászana" },
     { items: BREATHWORKS, base: "/legzestechnikak", collection: "Légzéstechnika" },
     { items: MEDITATIONS, base: "/meditaciok", collection: "Meditáció" },
     { items: MANTRAS, base: "/mantrak", collection: "Mantra" },
   ];
-  for (const { items, base, collection } of sources) {
-    for (const item of items) {
-      const text = strings(item).join("\n");
-      const found = new Set(findGlossaryHits(text).map((h) => h.slug));
-      for (const slug of found) map.get(slug)?.push({ href: `${base}/${item.slug}`, name: nameParts(item.name).base, collection });
-    }
+  docs = sources.flatMap(({ items, base, collection }) =>
+    items.map((item) => ({ text: strings(item).join("\n"), use: { href: `${base}/${item.slug}`, name: nameParts(item.name).base, collection } })),
+  );
+  return docs;
+}
+
+function usage(slugs: string[], hits: (text: string) => { slug: string }[]): Map<string, GlossaryUse[]> {
+  const map = new Map<string, GlossaryUse[]>(slugs.map((s) => [s, []]));
+  for (const d of collectionDocs()) {
+    for (const slug of new Set(hits(d.text).map((h) => h.slug))) map.get(slug)?.push(d.use);
   }
-  cache = map;
   return map;
+}
+
+let glossaryCache: Map<string, GlossaryUse[]> | null = null;
+let researchCache: Map<string, GlossaryUse[]> | null = null;
+
+/** Melyik adatlap szövegében fordul elő az egyes fogalom (az automatikus linkelés mintáival). */
+export function glossaryUsage(): Map<string, GlossaryUse[]> {
+  return (glossaryCache ??= usage(GLOSSARY.map((g) => g.slug), findGlossaryHits));
+}
+
+/** Melyik adatlap idézi az egyes kutatást (a szöveges hivatkozás mintájával). */
+export function researchUsage(): Map<string, GlossaryUse[]> {
+  return (researchCache ??= usage(RESEARCH.map((r) => r.slug), findResearchHits));
 }

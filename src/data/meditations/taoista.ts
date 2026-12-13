@@ -435,7 +435,7 @@ export const taoista: Meditation[] = [
       texts: [
         "Hung Maj: Ji Csien Cse (12. század, a nyolc brokát első ismert említése)",
         "Health Qigong Baduanjin (a szabványosított forma kézikönyve, 2003)",
-        "Zou és mtsai: Effect of Baduanjin exercise on physical and mental health: a systematic review and meta-analysis (2018)",
+        "Zou és mtsai: A Review Study on the Beneficial Effects of Baduanjin (Journal of Alternative and Complementary Medicine, 2018)",
       ],
       body: "A nyolc brokát nevét a gyakorlatsor szépségéről kapta: a brokát értékes, sokszínű selyemszövet. Az első írásos említés a 12. századból való; a hagyomány a gyakorlatsort Jüe Fej hadvezérnek tulajdonítja, aki katonái egészségének megőrzésére tanította volna.\n\nA kínai egészségmegőrző hagyomány (jangseng) része, a mozgás, a légzés és a figyelem összehangolásával. 2003-ban a Kínai Egészségügyi Csikung Szövetség szabványosította; ma a kínai kórházi rehabilitációban is használják.",
     },
@@ -446,7 +446,7 @@ export const taoista: Meditation[] = [
         "A figyelem a mozdulat és a légzés érzetén marad; ha elkalandozik, a következő nyújtás visszahozza. A hagyomány a feszítés helyett a laza, „puha” erőt hangsúlyozza.",
     },
     science: {
-      body: "A Baduanjint több tucat randomizált vizsgálat elemezte, főként Kínában. Metaanalízisek (Zou és mtsai, 2018) az életminőség, az alvás, az egyensúly és a hangulat javulását mutatták idősekben és krónikus betegségekben (például szívelégtelenség, krónikus obstruktív tüdőbetegség, térdízületi kopás); a vizsgálatok minősége vegyes, sok a kis minta.\n\nA csikung és a tajcsi együttes metaanalízisei (Jahnke és mtsai, 2010) a csontsűrűség, a szív- és érrendszeri kockázati tényezők és az önhatékonyság javulását is leírták.",
+      body: "A Baduanjint több tucat randomizált vizsgálat elemezte, főként Kínában. Áttekintések (Zou és mtsai, 2018) az életminőség, az alvás, az egyensúly és a hangulat javulását mutatták idősekben és krónikus betegségekben (például szívelégtelenség, krónikus obstruktív tüdőbetegség, térdízületi kopás); a vizsgálatok minősége vegyes, sok a kis minta.\n\nA csikung és a tajcsi együttes metaanalízisei (Jahnke és mtsai, 2010) a csontsűrűség, a szív- és érrendszeri kockázati tényezők és az önhatékonyság javulását is leírták.",
       mechanisms: [
         "Lassú nyújtás és mozgás: izomlazítás, ízületi mozgékonyság",
         "A mozgással összehangolt légzés: paraszimpatikus aktiváció",

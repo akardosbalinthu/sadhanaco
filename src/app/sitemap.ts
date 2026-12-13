@@ -6,6 +6,7 @@ import { BREATHWORKS } from "@/data/breathwork";
 import { ASANAS } from "@/data/asanas";
 import { MANTRAS } from "@/data/mantras";
 import { GLOSSARY } from "@/data/glossary";
+import { RESEARCH } from "@/data/research";
 import { trainingPath } from "@/lib/training-path";
 
 /** A nyilvános, keresőben megjelenő oldalak. A lastModified az oldal utolsó lényeges tartalmi változása. */
@@ -26,6 +27,7 @@ const PAGES: {
   { path: "/tudastar/modszertan", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/tudastar/ules", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/fogalomtar", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/kutatastar", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/asanak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/asanak/csoportok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/asanak/tervezo", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-10" },
@@ -107,5 +109,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "yearly" as const,
     priority: 0.4,
   }));
-  return [...pages, ...posts, ...asanas, ...breathworks, ...meditations, ...mantras, ...glossary, ...events];
+  const research: MetadataRoute.Sitemap = RESEARCH.map((r) => ({
+    url: `${base}/kutatastar/${r.slug}`,
+    lastModified: "2026-12-13",
+    changeFrequency: "yearly" as const,
+    priority: 0.4,
+  }));
+  return [...pages, ...posts, ...asanas, ...breathworks, ...meditations, ...mantras, ...glossary, ...research, ...events];
 }

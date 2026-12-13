@@ -65,7 +65,7 @@ export const vaisnava: Mantra[] = [
     science: {
       body: p(
         SCI.group,
-        "Wolf és Abell (2003, Journal of Alternative and Complementary Medicine) egy kis randomizált vizsgálatban azt találták, hogy négy hét napi Hare Krisna mantraéneklés csökkentette a stressz- és depressziós pontszámokat a kontrollcsoporthoz képest.",
+        "Wolf és Abell (2003, Research on Social Work Practice) egy kis randomizált vizsgálatban azt találták, hogy négy hét napi Hare Krisna mantraéneklés csökkentette a stressz- és depressziós pontszámokat a kontrollcsoporthoz képest.",
       ),
       mechanisms: [MECH.sync, MECH.dmn, MECH.breath],
       evidence: "elozetes",
@@ -180,7 +180,7 @@ export const vaisnava: Mantra[] = [
     science: {
       body: p(
         SCI.review,
-        "Bormann és munkatársai (2006, Journal of Holistic Nursing) HIV-pozitív felnőtteknél és egészségügyi dolgozóknál is a stressz és a düh csökkenését írták le a napközbeni mantraismétléssel.",
+        "Bormann és munkatársai (2006, Journal of Behavioral Medicine) HIV-pozitív felnőtteknél a napközbeni mantraismétlés mellett a tolakodó gondolatok csökkenését és a lelki jóllét javulását írták le; kórházi dolgozóknál (Bormann és mtsai, 2006, Journal of Continuing Education in Nursing) a stressz, a szorongás és a düh csökkent.",
       ),
       mechanisms: [MECH.dmn, MECH.focus, MECH.breath],
       evidence: "mersekelt",

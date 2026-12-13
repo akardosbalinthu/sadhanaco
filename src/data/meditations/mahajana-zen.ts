@@ -382,7 +382,7 @@ export const mahajanaZen: Meditation[] = [
         "A szigorú forma leköti a figyelmet: ha a gyakorló elkalandozik, a következő mozdulat visszahozza. A hibákat a forma részeként, ítélkezés nélkül kezelik.",
     },
     science: {
-      body: "Az orjókira nincs célzott kutatás. A lassú, figyelmes evés vizsgálatai (a tudatos evés programjai) a jóllakottság jobb érzékelését és a kevesebb kapkodást mutatják. A rituális, pontos mozdulatsorok kutatása szerint a rituálé csökkentheti a szorongást (Brooks és mtsai, 2016).",
+      body: "Az orjókira nincs célzott kutatás. A lassú, figyelmes evés vizsgálatai (a tudatos evés programjai) a jóllakottság jobb érzékelését és a kevesebb kapkodást mutatják.",
       mechanisms: [
         "Lassú, figyelmes evés: a jóllakottság jelzéseinek érzékelése",
         "Rituális forma: a figyelem lekötése, csökkenő szorongás",

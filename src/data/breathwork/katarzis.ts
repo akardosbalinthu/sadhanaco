@@ -208,7 +208,7 @@ export const katarzis: Breathwork[] = [
       cycle: "Egy ülés 2-3 óra; egy műhely általában két ülés (mindkét szerepben).",
     },
     science: {
-      body: "A tartós túllégzés hipokapniát, légzési alkalózist és agyi érszűkületet okoz, amely megváltozott tudatállapothoz, erős érzelmi reakciókhoz, izomgörcshöz (különösen a kézben és a száj körül: tetánia) vezethet. Rhinewine és Williams (2007) áttekintése szerint a holotróp légzés pszichoterápiás kiegészítőként való alkalmazására kevés és gyenge minőségű kutatás van.\n\nEyerman (2013) 11 000 pszichiátriai fekvőbeteg megfigyeléses beszámolójában súlyos mellékhatást nem írt le, de a vizsgálat nem kontrollált. Megfigyeléses vizsgálatok (Miller és Nielsen, 2015) az önismeret és az önértékelés javulásáról számoltak be.",
+      body: "A tartós túllégzés hipokapniát, légzési alkalózist és agyi érszűkületet okoz, amely megváltozott tudatállapothoz, erős érzelmi reakciókhoz, izomgörcshöz (különösen a kézben és a száj körül: tetánia) vezethet. Rhinewine és Williams (2007) áttekintése szerint a holotróp légzés pszichoterápiás kiegészítőként való alkalmazására kevés és gyenge minőségű kutatás van.\n\nMegfigyeléses vizsgálatok (Miller és Nielsen, 2015) az önismeret és az önértékelés javulásáról számoltak be.",
       mechanisms: [
         "Tartós hipokapnia, légzési alkalózis: megváltozott tudatállapot",
         "Agyi érszűkület: csökkent kérgi kontroll, érzelmi felerősödés",

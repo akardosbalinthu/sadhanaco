@@ -285,7 +285,7 @@ export const szomatikus: Breathwork[] = [
       cycle: "5-10 perc bemelegítésként vagy hangterápiás gyakorlásként, naponta többször rövid szakaszokban.",
     },
     science: {
-      body: "Titze (2006) szerint a hangcsatorna félig elzárása növeli a hangszalagok fölötti (szupraglottikus) nyomást, ami csökkenti a hangszalagok ütközési erejét, és hatékonyabb, kisebb erőfeszítésű hangadást tesz lehetővé. Több vizsgálat (pl. Guzman és mtsai, 2013; Granqvist és mtsai, 2015) szerint a vízben végzett csöves fonáció javítja a hangminőséget és a hang gazdaságosságát, és a hangterhelés utáni regenerációt segíti.\n\nA logopédiai irányelvek a SOVT-gyakorlatokat a hangterápia elfogadott elemei között tartják számon.",
+      body: "Titze (2006) szerint a hangcsatorna félig elzárása növeli a hangszalagok fölötti (szupraglottikus) nyomást, ami csökkenti a hangszalagok ütközési erejét, és hatékonyabb, kisebb erőfeszítésű hangadást tesz lehetővé. Több vizsgálat (pl. Guzman és mtsai, 2017; Granqvist és mtsai, 2015) szerint a vízben végzett csöves fonáció javítja a hangminőséget és a hang gazdaságosságát, és a hangterhelés utáni regenerációt segíti.\n\nA logopédiai irányelvek a SOVT-gyakorlatokat a hangterápia elfogadott elemei között tartják számon.",
       mechanisms: [
         "Megnövelt szupraglottikus nyomás: kisebb hangszalag-ütközés",
         "A hangszalagok gazdaságosabb rezgése",

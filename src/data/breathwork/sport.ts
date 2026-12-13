@@ -47,7 +47,7 @@ export const sport: Breathwork[] = [
       cycle: "Napi BOLT-mérés reggel; könnyű légzés napi 2-3 alkalommal 10 percig; orrlégzés edzés közben.",
     },
     science: {
-      body: "A Bohr-effektus valós élettani jelenség, de egészséges embernél a nyugalmi CO2-szint szűk tartományban szabályozott; nincs bizonyíték arra, hogy a könnyű légzés tartósan javítaná a szövetek oxigénellátását. Dallam és munkatársai (2018) vizsgálatában a hat hónapig orrlégzéssel edző futóknál a VO2max változatlan maradt, de azonos teljesítményen kisebb légzési perctérfogattal futottak.\n\nA kilégzés utáni tartás ideje összefügg a CO2-érzékenységgel és a légszomj-érzékeléssel (Courtney és Cohen, 2008), de a BOLT nem validált mérőeszköz. Az orrlégzés párásítja és szűri a levegőt, és az orrmelléküregekben termelt nitrogén-monoxidot is a légutakba juttatja (Lundberg, 2008).",
+      body: "A Bohr-effektus valós élettani jelenség, de egészséges embernél a nyugalmi CO2-szint szűk tartományban szabályozott; nincs bizonyíték arra, hogy a könnyű légzés tartósan javítaná a szövetek oxigénellátását. Dallam és munkatársai (2018) vizsgálatában a hat hónapig orrlégzéssel edző futóknál a VO2max változatlan maradt, de azonos teljesítményen kisebb légzési perctérfogattal futottak.\n\nA kilégzés utáni tartás ideje inkább a légszomj tűrését tükrözi: nem jelzi előre a kilégzett levegő szén-dioxid-szintjét (Courtney és Cohen, 2008), és a BOLT nem validált mérőeszköz. Az orrlégzés párásítja és szűri a levegőt, és az orrmelléküregekben termelt nitrogén-monoxidot is a légutakba juttatja (Lundberg, 2008).",
       mechanisms: [
         "Csökkent légzési perctérfogat: a CO2-érzékenység csökkenése",
         "Bohr-effektus (elméleti alap)",
@@ -110,9 +110,9 @@ export const sport: Breathwork[] = [
       figures: ["Konsztantyin Butejko", "Patrick McKeown", "Xavier Woorons (Lille-i Egyetem)", "Erika Schagatay (Mid Sweden University)"],
       texts: [
         "Patrick McKeown: The Oxygen Advantage (2015)",
-        "Woorons és mtsai: Prolonged expiratory breath holding during exercise induces hypoxemia (Respiratory Physiology & Neurobiology, 2007)",
+        "Woorons és mtsai: Prolonged expiration down to residual volume leads to severe arterial hypoxemia in athletes during submaximal exercise (Respiratory Physiology & Neurobiology, 2007)",
         "Schagatay és mtsai: Effects of physical and apnea training on apneic time and the diving response in humans (European Journal of Applied Physiology, 2000)",
-        "de Bruijn és mtsai: Effect of apneas on erythropoietin in humans (European Journal of Applied Physiology, 2008)",
+        "de Bruijn és mtsai: Increased erythropoietin concentration after repeated apneas in humans (European Journal of Applied Physiology, 2008)",
       ],
       body: "A Buteyko-módszer a „lépések” (steps) gyakorlatában már az 1960-as években alkalmazta a járás közbeni, kilégzés utáni tartást. Patrick McKeown az Oxygen Advantage-ban „szimulált magaslati edzésként” népszerűsítette. Xavier Woorons francia sportfiziológus a 2000-es évektől vizsgálta tudományosan, „alacsony tüdőtérfogaton végzett önkéntes hipoventilláció” (VHL) néven, főként úszóknál és futóknál.\n\nErika Schagatay a lép összehúzódását vizsgálta lélegzetvisszatartás során.",
     },
@@ -127,7 +127,7 @@ export const sport: Breathwork[] = [
       cycle: "6-10 ismétlés, köztük 30-60 másodperc helyreállás; heti 2-4 alkalom.",
     },
     science: {
-      body: "Woorons és munkatársai (2007) szerint a kilégzés utáni tartás terhelés közben jelentős hipoxémiát okoz (az oxigéntelítettség 90 százalék alá csökken), ami a magaslati edzéshez hasonló élettani ingert jelent. Több kis vizsgálatban a hipoventillációs edzés javította az ismételt sprintképességet (Woorons és mtsai, 2017, 2019).\n\nA lélegzetvisszatartás a lép összehúzódását okozza, ami átmenetileg növeli a keringő vörösvértestek számát (Schagatay és mtsai, 2001). De Bruijn és munkatársai (2008) 15 maximális tartás után kis mértékű, átmeneti eritropoetin-emelkedést mértek; ennek tartós vérképző hatása nem igazolt.",
+      body: "Woorons és munkatársai (2007) szerint a kilégzés utáni tartás terhelés közben jelentős hipoxémiát okoz (az oxigéntelítettség 90 százalék alá csökken), ami a magaslati edzéshez hasonló élettani ingert jelent. Több kis vizsgálatban a hipoventillációs edzés javította az ismételt sprintképességet (Fornasier-Santos és mtsai, 2018; Woorons és mtsai, 2019).\n\nA lélegzetvisszatartás a lép összehúzódását okozza, ami átmenetileg növeli a keringő vörösvértestek számát (Schagatay és mtsai, 2001). De Bruijn és munkatársai (2008) 15 maximális tartás után kis mértékű, átmeneti eritropoetin-emelkedést mértek; ennek tartós vérképző hatása nem igazolt.",
       mechanisms: [
         "Hipoxémia és hiperkapnia terhelés közben",
         "Lép-összehúzódás: átmenetileg több keringő vörösvértest",
@@ -429,7 +429,7 @@ export const sport: Breathwork[] = [
       texts: [
         "Bramble, Carrier: Running and breathing in mammals (Science, 1983)",
         "Budd Coates, Claire Kowalchik: Running on Air (2013)",
-        "Daley és mtsai: Locomotor-respiratory coupling in human running (Journal of Experimental Biology, 2013)",
+        "Daley és mtsai: Impact loading and locomotor-respiratory coordination significantly influence breathing dynamics in running humans (PLoS ONE, 2013)",
       ],
       body: "Bramble és Carrier 1983-ban a Science-ben írta le, hogy a négylábú emlősök légzése mereven kötött a lépéseikhez, az embernél viszont rugalmasabb, változó arányú összekapcsolódás figyelhető meg (2:1, 3:2, 4:1). Budd Coates amerikai futóedző a Running on Air (2013) című könyvében páratlan ritmusú légzési módszert dolgozott ki, azzal a feltevéssel, hogy a kilégzés kezdetekor ható nagyobb terhelés így felváltva oszlik meg a két testoldal között.",
     },
@@ -504,11 +504,11 @@ export const sport: Breathwork[] = [
       figures: ["Clarence Dail (orvos, a glosszofaringeális légzés leírója)", "Mats Lindholm és Claes Lundgren (kutatók)"],
       texts: [
         "Dail: „Glossopharyngeal breathing” by paralyzed patients (California Medicine, 1951)",
-        "Lindholm, Lundgren: Alveolar volume expansion and gas exchange during glossopharyngeal insufflation (Journal of Applied Physiology, 2006)",
-        "Seccombe és mtsai: a tüdőpakolás keringési hatásainak vizsgálata (Journal of Applied Physiology, 2006)",
+        "Loring és mtsai: Transpulmonary pressures and lung mechanics with glossopharyngeal insufflation and exsufflation beyond normal lung volumes in competitive breath-hold divers (Journal of Applied Physiology, 2007)",
+        "Seccombe és mtsai: Features of glossopharyngeal breathing in breath-hold divers (Journal of Applied Physiology, 2006)",
         "Lindholm, Lundgren: The physiology and pathophysiology of human breath-hold diving (Journal of Applied Physiology, 2009)",
       ],
-      body: "Clarence Dail orvos 1951-ben írta le, hogy a gyermekbénulás miatt légzőizom-gyengeségben szenvedő betegek a nyelv és a garat pumpáló mozdulataival („békalégzés”) képesek levegőt juttatni a tüdejükbe; ezt ma is tanítják gerincvelő-sérülteknek és izombetegeknek. A szabadtüdős búvárok az 1980-1990-es évektől alkalmazzák a tüdőtérfogat növelésére.\n\nLindholm és Lundgren vizsgálatai szerint a pakolással a tüdőtérfogat akár 1-4 literrel is nőhet a teljes tüdőkapacitás fölé.",
+      body: "Clarence Dail orvos 1951-ben írta le, hogy a gyermekbénulás miatt légzőizom-gyengeségben szenvedő betegek a nyelv és a garat pumpáló mozdulataival („békalégzés”) képesek levegőt juttatni a tüdejükbe; ezt ma is tanítják gerincvelő-sérülteknek és izombetegeknek. A szabadtüdős búvárok az 1980-1990-es évektől alkalmazzák a tüdőtérfogat növelésére.\n\nSeccombe és munkatársai (2006) mérései szerint a pakolás szabadtüdős búvároknál átlagosan közel 2 literrel növelte a mért tüdőtérfogatot.",
     },
     method: {
       body: "A gyakorló teljesen belélegzik, majd lezárja a hangrést, és a szájüregbe és a garatba szívott kis levegőadagot a nyelv és a garatizmok pumpáló mozdulatával (a hangrés rövid megnyitásával) a tüdőbe préseli. Ezt ismétli, akár 10-50 alkalommal. A mozdulat a hal kopoltyújának vagy a béka légzésének mozgására emlékeztet.\n\nA szárazon végzett pakolás a tüdő és a mellkasfal nyújthatóságát is fejleszti (rugalmasság-edzés). Az oktatók fokozatos, hetekig tartó haladást tanítanak, kezdetben néhány pakolással.",
@@ -521,7 +521,7 @@ export const sport: Breathwork[] = [
       cycle: "Szárazon: néhány pakolás, majd fokozatosan több; mindig fekve vagy ülve, felügyelettel.",
     },
     science: {
-      body: "A tüdőpakolás növeli a tüdőtérfogatot és a tüdőben a túlnyomást (Lindholm és Lundgren, 2006). A megemelkedett mellkasi nyomás csökkenti a szív felé áramló vénás vért, ami a vérnyomás esésével és ájulással járhat (Seccombe és mtsai, 2006). A tüdő túlfeszülése tüdőszakadást (pneumothorax), a levegő mellüregbe vagy a nyaki szövetekbe jutását (pneumomediastinum, bőr alatti emfizéma) és légembóliát okozhat; ezeket szabadtüdős búvároknál dokumentálták (Lindholm és Lundgren, 2009).\n\nA glosszofaringeális légzés gerincvelő-sérülteknél és izombetegeknél a köhögés erejét és a hangot javítja; ez egészen más, orvosi alkalmazás.",
+      body: "A tüdőpakolás növeli a tüdőtérfogatot és a tüdőben a túlnyomást (Loring és mtsai, 2007). A megemelkedett mellkasi nyomás csökkenti a szív felé áramló vénás vért, ami a vérnyomás esésével és ájulással járhat (Lindholm és Lundgren, 2009). A tüdő túlfeszülése tüdőszakadást (pneumothorax), a levegő mellüregbe vagy a nyaki szövetekbe jutását (pneumomediastinum, bőr alatti emfizéma) és légembóliát okozhat; ezeket szabadtüdős búvároknál dokumentálták (Lindholm és Lundgren, 2009).\n\nA glosszofaringeális légzés gerincvelő-sérülteknél és izombetegeknél a köhögés erejét és a hangot javítja; ez egészen más, orvosi alkalmazás.",
       mechanisms: [
         "Tüdőtérfogat-növelés a teljes tüdőkapacitás fölé",
         "Fokozott mellkasi nyomás: csökkent vénás visszaáramlás, vérnyomásesés",
@@ -584,7 +584,7 @@ export const sport: Breathwork[] = [
       figures: ["Mats Lindholm és Claes Lundgren (kutatók)", "Eric Fattah (szabadtüdős oktató)"],
       texts: [
         "Lindholm, Lundgren: The physiology and pathophysiology of human breath-hold diving (Journal of Applied Physiology, 2009)",
-        "Loring és mtsai: a glosszofaringeális exsufflatio tüdőtérfogatra gyakorolt hatásának vizsgálata (Journal of Applied Physiology, 2007)",
+        "Loring és mtsai: Transpulmonary pressures and lung mechanics with glossopharyngeal insufflation and exsufflation beyond normal lung volumes in competitive breath-hold divers (Journal of Applied Physiology, 2007)",
         "Molchanovs és AIDA haladó oktatási anyagai (rugalmassági edzés)",
       ],
       body: "A mélységi szabadtüdős merülésben a tüdő a nyomás miatt összenyomódik; nagy mélységben a tüdőtérfogat a reziduális térfogat alá csökken. A búvárok a 2000-es évektől szárazon végzett rugalmassági edzéssel, köztük a fordított pakolással készítik fel a mellkast és a rekeszizmot erre a helyzetre. Loring és munkatársai (2007) a glosszofaringeális exsufflatiót élettani vizsgálatban írták le.",
