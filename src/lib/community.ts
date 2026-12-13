@@ -8,6 +8,8 @@ import { notifyHref } from "@/lib/cta";
 
 export const COMMUNITY = {
   name: "Upāya Társaság",
+  // A fő (flagship) program, amelyet az Upāya Társaságban, a Skoolon tanítok (2026. december 13., Bálint döntése).
+  program: "Út a Belső Szabadságig",
   motto: "Jelenlét · Tudatosság · Szabadság",
   // A Skool-közösség címe (2026. december 2.); a NEXT_PUBLIC_SKOOL_URL felülírhatja.
   skoolUrl: process.env.NEXT_PUBLIC_SKOOL_URL?.trim() || "https://www.skool.com/upaya-tarsasag-8097",

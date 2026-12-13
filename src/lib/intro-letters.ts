@@ -541,7 +541,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { button: { label: "Megnézem a Meditációs Esteket", href: eveningsUrl, secondary: true } },
       {
-        p: "Ha évek óta meditálsz, és csak kíváncsi voltál a bevezetőre, vagy fel akartad frissíteni az alapokat: gyere az Upāya Társaságba, az online közösségembe a Skoolon. Itt végigjárhatod az Út a Belső Szabadsághoz programot, az Upāya-módszer három modulját: Jelenlét, Tudatosság, Szabadság. Mindegyik modulban egy tréning és egy 8+1 hetes integrációs program vár, hogy amit megértettél, a hétköznapjaidban is működjön.",
+        p: "Ha évek óta meditálsz, és csak kíváncsi voltál a bevezetőre, vagy fel akartad frissíteni az alapokat: gyere az Upāya Társaságba, az online közösségembe a Skoolon. Itt végigjárhatod a fő programomat, az Út a Belső Szabadságig három modulját: Jelenlét, Tudatosság, Szabadság. Mindegyik modulban egy tréning és egy 8+1 hetes integrációs program vár, hogy amit megértettél, a hétköznapjaidban is működjön.",
       },
       { p: "A közösségben ezen felül:" },
       {
@@ -638,7 +638,7 @@ export function renderIntroLetter(
     },
     {
       title: "Évek óta meditálsz? Itt a következő lépésed.",
-      lead: `Az Upāya Társaságban az Upāya-módszer három moduljával haladsz tovább: a Jelenléttől a Tudatosságon át a teljes Szabadságig, egy közösséggel, amely veled gyakorol. A tagság havonta ${SKOOL_FROM}.`,
+      lead: `Az Upāya Társaságban az Út a Belső Szabadságig programmal haladsz tovább: három modul, Jelenlét, Tudatosság és Szabadság, egy közösséggel, amely veled gyakorol. A tagság havonta ${SKOOL_FROM}.`,
       label: "Csatlakozom a Skoolon",
       href: skool,
     },

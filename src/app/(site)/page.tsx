@@ -80,7 +80,7 @@ const PATH_STEPS = [
 ];
 
 const SKOOL_POINTS = [
-  "Az alapoktól felépített tananyag légzésről és meditációról, három modulban",
+  "Út a Belső Szabadságig: a fő programom légzésről és meditációról, három egymásra épülő modulban",
   "Heti élő közös meditáció és havi kérdezz-felelek",
   "Támogató közösség, amely hétről hétre a gyakorlásban tart",
 ];

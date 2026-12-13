@@ -9,11 +9,11 @@ import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 
 // Az Upāya Társaság oldala. 2026. december 13-án teljesen átírva (Bálint kérése): a középpontban az egyedi módszer (Upāya-módszer)
 // és a cél, a szabadság (első lépés a jelenlét, második a tudatosság, harmadik a szabadság); modulonként a haszon és az, ami a hétköznapokban
-// következik belőle. Gyakorlatnév a nyilvános szövegben nem szerepel.
+// következik belőle. Ugyanaznap: a fő program neve „Út a Belső Szabadságig”, ez az oldal címe. Gyakorlatnév a nyilvános szövegben nem szerepel.
 export const metadata = pageMeta({
-  title: "Az Upāya Társaság: út a belső szabadsághoz",
+  title: "Út a Belső Szabadságig · Upāya Társaság",
   description:
-    "Saját módszer három modulban: Jelenlét, Tudatosság, Szabadság. Légzés és meditáció lépésről lépésre, heti beszámolóval, közösségben, a Skoolon.",
+    "A fő programom három modulban: Jelenlét, Tudatosság, Szabadság, mindegyikhez integrációs programmal. Légzés és meditáció lépésről lépésre, a Skoolon.",
   path: "/upaya-tarsasag",
 });
 
@@ -107,9 +107,9 @@ export default function UpayaTarsasagPage() {
   return (
     <main className="py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
-      <PageHeader eyebrow="Az út 3. lépése · Rendszeres gyakorlás" eyebrowHref="/ut" title="Az Upāya Társaság: út a belső szabadsághoz">
+      <PageHeader eyebrow="Az út 3. lépése · Rendszeres gyakorlás" eyebrowHref="/ut" title={COMMUNITY.program}>
         <p>
-          Itt egy saját módszer mentén haladunk, lépésről lépésre. Az első lépés a jelenlét, a második a tudatosság, a harmadik a
+          Ez a fő programom. Az Upāya Társaságban tanítom, egy saját módszer mentén, lépésről lépésre. Az első lépés a jelenlét, a második a tudatosság, a harmadik a
           szabadság: hogy a stressz, a gondolataid és a régi reakcióid ne irányítsák a napjaidat.
         </p>
         <p>
@@ -168,9 +168,10 @@ export default function UpayaTarsasagPage() {
 
       {/* A három modul: mit tanulsz, mit ad, mi következik belőle */}
       <section data-reveal id="modulok" className="mt-20 scroll-mt-24">
-        <SectionTitle eyebrow="Út a Belső Szabadsághoz" title="Jelenlét, Tudatosság, Szabadság" />
+        <SectionTitle eyebrow={`${COMMUNITY.program} · a három modul`} title="Jelenlét, Tudatosság, Szabadság" />
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft">
-          Három modul, egymásra épülve. Mindegyiknél leírom, mit tanulsz, mit ad ez neked, és mit hoz a hétköznapjaidba.
+          Három modul, egymásra épülve, és mindegyikhez tartozik egy integrációs program: 8 hét gyakorlás a hétköznapokban és egy
+          lezáró hét. Mindegyiknél leírom, mit tanulsz, mit ad ez neked, és mit hoz a hétköznapjaidba.
         </p>
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {STAGES.map((s, i) => (

@@ -108,7 +108,7 @@ export default async function UtPage() {
       n: 3,
       tag: "Online · hétről hétre",
       title: "Az Upāya Társaság",
-      text: "Rendszeres gyakorlás közösségben, a Skoolon. Három egymásra épülő modul (Jelenlét, Tudatosság, Szabadság), heti élő közös meditáció, havi kérdezz-felelek. Itt épül be a gyakorlás a hétköznapjaidba.",
+      text: "Rendszeres gyakorlás közösségben, a Skoolon. Itt tanítom a fő programomat, az Út a Belső Szabadságig három egymásra épülő modulját (Jelenlét, Tudatosság, Szabadság), mindegyikhez integrációs programmal. Mellette heti élő közös meditáció, havi kérdezz-felelek. Itt épül be a gyakorlás a hétköznapjaidba.",
       facts: [`havi ${formatUsd(fromUsd)}-tól (kb. ${formatHuf(approxHuf(fromUsd))})`, "éves előfizetéssel 2 hónap ingyen", "bármikor lemondható"],
       href: "/upaya-tarsasag",
       cta: "Megnézem az Upāya Társaságot",

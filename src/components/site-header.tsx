@@ -86,7 +86,7 @@ export function SiteFooter() {
       </div>
       <div className="footer-links mx-auto flex max-w-5xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-ink-soft">
         <div className="max-w-sm space-y-3">
-          <p className="text-xs uppercase leading-relaxed tracking-[0.18em] text-gold-ink">Upāya Társaság · Jelenlét, Tudatosság, Szabadság</p>
+          <p className="text-xs uppercase leading-relaxed tracking-[0.18em] text-gold-ink">Upāya Társaság · Út a Belső Szabadságig</p>
           <p className="text-xs leading-relaxed">
             Az Upāya Társaság életmód- és stresszkezelési közösség; nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt.
           </p>

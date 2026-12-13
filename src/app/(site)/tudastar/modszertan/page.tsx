@@ -113,7 +113,7 @@ export default function MethodologyPage() {
           </h2>
           <p className={p}>
             A Tudástár ismeretterjesztő gyűjtemény. Nem orvosi tanács, nem diagnózis, és nem helyettesíti a kezelést. Nem ad
-            lépésről lépésre vezetett gyakorlást, és nem írja le, mi szerepel az Upāya Társaság programjában. A haladó és felügyeletet
+            lépésről lépésre vezetett gyakorlást, és nem írja le, mi szerepel az Upāya Társaság Út a Belső Szabadságig programjában. A haladó és felügyeletet
             igénylő gyakorlatokat képzett oktatótól érdemes tanulni. Ha egészségi panaszod van, a gyakorlás előtt beszélj az
             orvosoddal.
           </p>

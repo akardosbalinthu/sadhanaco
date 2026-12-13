@@ -270,7 +270,7 @@ export const PILLARS: PillarText[] = [
     ],
     skool: {
       title: "A Jelenlét modul",
-      text: "Az Upāya Társaság első modulja a légzés és a meditáció alapjait tanítja: megérted, mi történik a testedben feszültség alatt, és megtanulod néhány perc alatt megnyugtatni magad, este is.",
+      text: "Az Upāya Társaságban tanított Út a Belső Szabadságig program első modulja a légzés és a meditáció alapjait tanítja: megérted, mi történik a testedben feszültség alatt, és megtanulod néhány perc alatt megnyugtatni magad, este is.",
     },
   },
   {
@@ -322,7 +322,7 @@ export const PILLARS: PillarText[] = [
     ],
     skool: {
       title: "A Jelenlét modul és a heti közös meditáció",
-      text: "Az Upāya Társaság első modulja azt tanítja meg, hogyan nyugtathatod meg magad néhány perc alatt, bárhol. Hetente egyszer élőben, közösen is meditálunk.",
+      text: "Az Upāya Társaságban tanított Út a Belső Szabadságig program első modulja azt tanítja meg, hogyan nyugtathatod meg magad néhány perc alatt, bárhol. Hetente egyszer élőben, közösen is meditálunk.",
     },
   },
   {
@@ -426,7 +426,7 @@ export const PILLARS: PillarText[] = [
     ],
     skool: {
       title: "A Jelenlét modul",
-      text: "Ha a szer a feszültség levezetését szolgálja, az Upāya Társaság első modulja más eszközt ad: a légzés és a meditáció alapjait, amelyekkel néhány perc alatt megnyugtathatod magad. Függőség esetén orvosi segítség kell, ezt a közösség nem helyettesíti.",
+      text: "Ha a szer a feszültség levezetését szolgálja, az Út a Belső Szabadságig program első modulja az Upāya Társaságban más eszközt ad: a légzés és a meditáció alapjait, amelyekkel néhány perc alatt megnyugtathatod magad. Függőség esetén orvosi segítség kell, ezt a közösség nem helyettesíti.",
     },
   },
 ];
