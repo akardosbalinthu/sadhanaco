@@ -165,6 +165,18 @@ export default function MethodologyPage() {
           </p>
         </section>
 
+        <section aria-labelledby="szovegek-elv">
+          <h2 id="szovegek-elv" className={h2}>
+            Klasszikus szövegek
+          </h2>
+          <p className={p}>
+            A szövegkalauz saját összefoglalókból áll; a fordításokat nem idézem, és rövid szövegközlésnél saját, szó szerinti
+            fordítást adok. A keletkezési időknél a mai filológiai kutatás becslését követem, és jelzem, ha vitatott. Ajánlott
+            kiadásként csak valóban megjelent, ellenőrzött fordítást nevezek meg, és jelzem, ha a magyarázat egy adott hagyomány
+            szemléletét tükrözi. A szövegekben leírt technikák mai tudnivalói és kockázatai a kapcsolódó adatlapokon vannak.
+          </p>
+        </section>
+
         <section aria-labelledby="napi-elv">
           <h2 id="napi-elv" className={h2}>
             Napi összeállítás

@@ -17,6 +17,7 @@ import { GLOSSARY } from "@/data/glossary";
 import { RESEARCH } from "@/data/research";
 import { LIFESTYLE_TOPICS } from "@/data/lifestyle";
 import { MYTHS } from "@/data/myths";
+import { CLASSIC_TEXTS } from "@/data/texts";
 import { MUDRAS } from "@/data/mudras";
 import { SEATING_MODES, SEATING_PROPS } from "@/data/seating";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
@@ -233,6 +234,14 @@ export default async function KnowledgePage() {
               <span className="block font-serif text-xl text-forest">Hogyan ülj meditációhoz?</span>
               <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
                 {SEATING_MODES.length} ülésmód és {SEATING_PROPS.length} kellék ízületvédelmi szempontból, panasz szerinti választóval.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/klasszikus-szovegek" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Klasszikus szövegek</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                {CLASSIC_TEXTS.length} alapszöveg kalauza a Jóga-szútráktól a Tao Te Kingig: keletkezés, fejezetek, a rájuk épülő gyakorlatok.
               </span>
             </Link>
           </li>

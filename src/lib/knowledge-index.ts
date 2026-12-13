@@ -13,6 +13,7 @@ import { RESEARCH, STUDY_TYPES, citationLabel } from "@/data/research";
 import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS, pillarById } from "@/data/lifestyle";
 import { MYTHS, MYTH_CATEGORIES, MYTH_VERDICTS } from "@/data/myths";
 import { MUDRAS, MUDRA_KINDS } from "@/data/mudras";
+import { CLASSIC_TEXTS, TEXT_TRADITIONS } from "@/data/texts";
 import type { KnowledgeItem } from "@/lib/knowledge-search";
 
 /** A Tudástár keresőindexe: a négy enciklopédia és a segédoldalak tételei (a Tudástár keresője és a fejléc keresője közösen használja). */
@@ -90,6 +91,14 @@ export function knowledgeItems(): KnowledgeItem[] {
     international: m.international,
     group: MUDRA_KINDS[m.kind].label,
     search: normalizeSearch([m.name, m.original.text, m.international, ...m.synonyms, "mudra bandha"].join(" ")),
+  })),
+  ...CLASSIC_TEXTS.map((t) => ({
+    kind: "s" as const,
+    slug: t.slug,
+    name: t.title,
+    international: t.international,
+    group: TEXT_TRADITIONS[t.tradition].label,
+    search: normalizeSearch([t.title, t.original.text, t.international, t.author, "klasszikus szöveg"].join(" ")),
   })),
   ...MYTHS.map((m) => ({
     kind: "h" as const,

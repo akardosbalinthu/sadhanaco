@@ -9,6 +9,7 @@ import { GLOSSARY } from "@/data/glossary";
 import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS, pillarById } from "@/data/lifestyle";
 import { MYTHS } from "@/data/myths";
 import { MUDRAS } from "@/data/mudras";
+import { CLASSIC_TEXTS } from "@/data/texts";
 import { RESEARCH } from "@/data/research";
 import { trainingPath } from "@/lib/training-path";
 
@@ -35,6 +36,7 @@ const PAGES: {
   { path: "/eletmodorvoslas", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tevhitek", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/mudrak", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/klasszikus-szovegek", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/asanak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/asanak/csoportok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/asanak/tervezo", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-10" },
@@ -127,6 +129,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...LIFESTYLE_TOPICS.map((t) => `/eletmodorvoslas/${pillarById(t.pillar).slug}/${t.slug}`),
     ...MYTHS.map((m) => `/tevhitek/${m.slug}`),
     ...MUDRAS.map((m) => `/mudrak/${m.slug}`),
+    ...CLASSIC_TEXTS.map((t) => `/klasszikus-szovegek/${t.slug}`),
   ].map((path) => ({ url: `${base}${path}`, lastModified: "2026-12-13", changeFrequency: "yearly" as const, priority: 0.5 }));
   return [...pages, ...posts, ...asanas, ...breathworks, ...meditations, ...mantras, ...glossary, ...research, ...lifestyle, ...events];
 }

@@ -7,6 +7,7 @@ import { MEDITATIONS } from "@/data/meditations";
 import { MANTRAS } from "@/data/mantras";
 import { MYTHS } from "@/data/myths";
 import { MUDRAS } from "@/data/mudras";
+import { CLASSIC_TEXTS } from "@/data/texts";
 import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS, pillarById } from "@/data/lifestyle";
 import { nameParts } from "@/lib/seo";
 
@@ -36,6 +37,10 @@ function collectionDocs(): Doc[] {
     ...sources.flatMap(({ items, base, collection }) =>
       items.map((item) => ({ text: strings(item).join("\n"), use: { href: `${base}/${item.slug}`, name: nameParts(item.name).base, collection } })),
     ),
+    ...CLASSIC_TEXTS.map((t) => ({
+      text: strings([t.origin, t.structure, t.reading, ...t.chapters.map((c) => c.summary)]).join("\n"),
+      use: { href: `/klasszikus-szovegek/${t.slug}`, name: t.title, collection: "Klasszikus szöveg" },
+    })),
     ...LIFESTYLE_PILLARS.map((p) => ({
       text: strings([p.intro, p.myths, p.yoga]).join("\n"),
       use: { href: `/eletmodorvoslas/${p.slug}`, name: p.name, collection: "Életmódorvoslás" },
