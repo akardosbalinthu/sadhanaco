@@ -138,10 +138,10 @@ Minden új rész ugyanazon a lektori körön megy át, mint a meglévő gyűjtem
 
 | # | Rész | Útvonal | Ellenőrzés |
 |---|------|---------|------------|
-| 1 | Bizonyítéktérkép | `/tudastar/bizonyitekterkep` | kutatástár-szkript |
+| 1 | Bizonyítéktérkép | `/tudastar/bizonyitekterkep` | `check-evidence-map` |
 | 2 | Mikor kérj segítséget? | `/tudastar/segitseg` | (a segélyvonal-számokat a hivatalos oldalakon érdemes még egyszer megnézni) |
 | 3 | Tévhitek bővítése | `/tevhitek` | `check-myths` |
-| 4 | Jógastílusok | `/tudastar/jogastilusok` | `check-styles` |
+| 4 | Jógastílusok | `/tudastar/jogastilusok` | `check-yoga-styles` |
 | 5 | Fogalomtár (130 fogalom, Anatómia és Életmódorvoslás kategória, kiejtési tábla) | `/fogalomtar` | `check-glossary 130` |
 | 6 | Hivatalos ajánlások (21 sor) | `/eletmodorvoslas/ajanlasok` | `check-lifestyle` |
 | 7 | A hagyományok kalauza | `/tudastar/hagyomanyok` | build |
