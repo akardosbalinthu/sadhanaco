@@ -263,7 +263,7 @@ export const hinduJoga: Meditation[] = [
         "A gondolatok elhalványulnak, ahogy a hang iránti figyelem elmélyül. Ha a hang eltűnik, a gyakorló türelmesen vár, figyelmét a hallás terében tartja.",
     },
     science: {
-      body: "A nádánuszandhánára nincs kontrollált kutatás. A leírt belső hangok egy része a normál élettani zajokkal (vérkeringés, izomrángás, a hallórendszer spontán aktivitása) magyarázható; csendes környezetben a legtöbb ember hall valamilyen belső zúgást. A tinnitusban (fülzúgás) szenvedőknél a mindfulness-alapú megközelítés csökkentette a tinnitusszal járó distresszt (McKenna és mtsai, 2017, Ear and Hearing).\n\nA hallási figyelem fenntartása a fókuszált figyelmi gyakorlatok közé tartozik.",
+      body: "A nádánuszandhánára nincs kontrollált kutatás. A leírt belső hangok egy része a normál élettani zajokkal (vérkeringés, izomrángás, a hallórendszer spontán aktivitása) magyarázható; csendes környezetben a legtöbb ember hall valamilyen belső zúgást. A tinnitusban (fülzúgás) szenvedőknél a mindfulness-alapú megközelítés csökkentette a tinnitusszal járó distresszt (McKenna és mtsai, 2017, Psychotherapy and Psychosomatics).\n\nA hallási figyelem fenntartása a fókuszált figyelmi gyakorlatok közé tartozik.",
       mechanisms: [
         "Fenntartott hallási figyelem",
         "A belső zajokhoz való viszony megváltozása (elfogadás, habituáció)",
