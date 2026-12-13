@@ -29,8 +29,8 @@ import { formatPostDate } from "@/lib/blog";
 export const revalidate = 3600;
 
 export const metadata = pageMeta({
-  title: "Tudástár: ászanák, légzéstechnikák, meditációk, mantrák",
-  description: `${ASANAS.length} jógapóz rajzzal, ${BREATHWORKS.length} légzéstechnika, ${MEDITATIONS.length} meditációs technika és ${MANTRAS.length} nyílt mantra egy helyen: eredet, módszer, hatások, ellenjavallatok, közös keresővel.`,
+  title: "Tudástár: ászanák, légzés, meditáció, kutatások, eszközök",
+  description: `Ingyenes tudástár ${ASANAS.length + BREATHWORKS.length + MEDITATIONS.length + MANTRAS.length} adatlappal (ászanák, légzés, meditáció, mantrák), kutatásokkal, fogalomtárral és eszközökkel, hogy tudd, mit gyakorolsz.`,
   path: "/tudastar",
   shareTitle: "Tudástár · Kardos Bálint",
 });
@@ -122,16 +122,25 @@ export default async function KnowledgePage() {
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" title="A mozgás, a légzés, a meditáció és a mantrák világtérképe">
+      <PageHeader eyebrow="Tudástár" title="Tudd, mit gyakorolsz, és miért működik">
         <p>
-          Négy gyűjtemény, egy helyen: {ASANAS.length} ászana, {BREATHWORKS.length} légzéstechnika, {MEDITATIONS.length} meditációs
-          technika és {MANTRAS.length} mantra a nagy hagyományokból és a mai kutatásokból. A sorrend a jóga útját követi:
-          a testhelyzetek előkészítik a légzést, a légzés a meditációt. Minden adatlapon megtalálod, honnan ered a gyakorlat, hogyan működik, mit
-          mond róla a tudomány, és kinek nem ajánlott.
+          Ingyenes, kereshető tudástár a mozgáshoz, a légzéshez és a meditációhoz.{" "}
+          {ASANAS.length + BREATHWORKS.length + MEDITATIONS.length + MANTRAS.length} adatlap: {ASANAS.length} ászana rajzzal,{" "}
+          {BREATHWORKS.length} légzéstechnika ütemezővel, {MEDITATIONS.length} meditáció és {MANTRAS.length} nyílt mantra. Mindegyiknél
+          ott van, honnan ered, hogyan hat, mit mond róla a kutatás, és kinek nem való.
         </p>
         <p>
-          Azért állítottam össze, hogy könnyebben eligazodj: megértsd, mi mire való, és tájékozottan válassz tanárt vagy
-          irányt. Ez térkép, nem gyakorlási útmutató.
+          Mellettük minden, ami a megértéshez kell: az életmódorvoslás hat pillére, {RESEARCH.length} kutatás összefoglalója a
+          Kutatástárban, {GLOSSARY.length} fogalom, a gyakori tévhitek, a klasszikus szövegek és a gyakorlás története. És eszközök,
+          amelyekkel még ma elindulhatsz: Életmód-térkép, ászana-gyakorlástervező, napi összeállítás, útmutató az üléshez.
+        </p>
+        <p>
+          Nem kell egyedül eligazodnod. A{" "}
+          <a href="#hol-kezdjem" className={linkClass}>
+            Hol kezdjem?
+          </a>{" "}
+          két kérdés után megmutatja, mivel érdemes kezdened. Ez térkép, nem gyakorlási útmutató: segít megérteni, mi mire való,
+          és tájékozottan választani.
         </p>
       </PageHeader>
 

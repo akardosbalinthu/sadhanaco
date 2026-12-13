@@ -57,8 +57,8 @@ const FREE_TOOLS = [
     href: "/tudastar",
     event: "fooldal-tudastar",
     tag: `Tudástár · ${ENTRY_COUNT} adatlap`,
-    title: "Ászanák, légzés, meditáció, mantrák",
-    text: "Négy gyűjtemény kereshetően, kutatási háttérrel és ellenjavallatokkal; a légzéstechnikákhoz ütemezővel.",
+    title: "Gyűjtemények, eszközök, háttértudás",
+    text: "Ászanák rajzzal, légzéstechnikák ütemezővel, meditációk és mantrák. Mellettük az életmódorvoslás hat pillére, Kutatástár, Fogalomtár, tévhitek, klasszikus szövegek, napi összeállítás és útmutató az üléshez.",
     cta: "Megnyitom a Tudástárat",
   },
   {
@@ -144,7 +144,7 @@ export default async function HomePage() {
             <span className="font-medium text-forest underline decoration-gold/40 underline-offset-4 transition-colors duration-300 group-hover:decoration-gold">
               Kardos Bálint
             </span>
-            . RYT-500 jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. Megtanítalak meditálni, hogy a
+            . Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. Megtanítalak meditálni, hogy a
             stressz kevésbé sodorjon el, és jobban jelen legyél a saját életedben.
           </span>
         </Link>
@@ -152,7 +152,7 @@ export default async function HomePage() {
           className="mt-7"
           event="fooldal-nyito"
           trainingHref={trainingHref}
-          trainingLabel={trainingCtaLabel(nextTraining?.starts_at)}
+          trainingLabel={trainingCtaLabel(nextTraining?.starts_at, nextTraining?.title)}
           eveningHref={nextEvening ? `/nyilt-estek/${nextEvening.id}` : "/elo-esemenyek#nyilt-estek"}
           eveningLabel={eveningCtaLabel(nextEvening?.starts_at)}
         />

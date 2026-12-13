@@ -22,7 +22,7 @@ export async function PathCta(
     <PathCtaView
       {...props}
       trainingHref={next?.id ? trainingPath(next.id) : undefined}
-      trainingLabel={trainingCtaLabel(next?.starts_at)}
+      trainingLabel={trainingCtaLabel(next?.starts_at, next?.title)}
       eveningHref={evening ? `/nyilt-estek/${evening.id}` : undefined}
       eveningLabel={eveningCtaLabel(evening?.starts_at)}
     />
