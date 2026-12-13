@@ -13,7 +13,7 @@ import { SiteSearch, SiteSearchRow } from "@/components/site-search";
 const nav = [
   { href: "/", label: "Főoldal" },
   { href: "/ut", label: "Az út" },
-  { href: "/ingyenes", label: "Alapozó" },
+  { href: "/ingyenes", label: "Ingyenes alapozó" },
   { href: "/tudastar", label: "Tudástár" },
   { href: "/elo-esemenyek", label: "Élő események" },
   { href: "/upaya-tarsasag", label: "Rendszeres gyakorlás" },
@@ -27,7 +27,7 @@ export function SiteHeader() {
   return (
     <header className="relative top-0 z-40 border-b border-gold/30 bg-paper/90 backdrop-blur-sm sm:sticky">
       {/* Telefonon egy sor: név, kereső, témaváltó és hamburgermenü; gépen a menü is a sorban. */}
-      <div className="site-header-inner mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-5 py-3 min-[380px]:px-6 sm:gap-x-6 sm:py-4">
+      <div className="site-header-inner mx-auto flex max-w-5xl xl:max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-5 py-3 min-[380px]:px-6 sm:gap-x-6 sm:py-4">
         {/* Keskeny (320 px-es) kijelzőn kisebb név, hogy a felső sor ne törjön meg. */}
         <Link href="/" className="inline-flex min-h-11 items-center gap-2 font-serif text-base text-forest min-[380px]:gap-2.5 min-[380px]:text-lg">
           {/* Az Upāya Társaság jele, a témához igazodva: világos módban zöld, sötétben krémszínű hullámokkal. */}
@@ -36,7 +36,7 @@ export function SiteHeader() {
           <Image src="/images/brand/upaya-jel-sotet.webp" alt="" width={240} height={130} loading="lazy" sizes="48px" className="logo-dark h-6 w-auto" />
           {SITE.name}
         </Link>
-        <div className="flex items-center gap-1.5 sm:gap-2 lg:order-3 lg:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2 lg:order-3 lg:gap-2 xl:gap-3">
           {/* Telefonon a témaváltó a hamburgermenüben van, hogy a felső sor ne törjön meg. */}
           <SiteSearch buttonClassName="hidden min-[380px]:inline-flex" />
           <div className="hidden sm:block">
@@ -46,10 +46,10 @@ export function SiteHeader() {
         </div>
         <nav
           aria-label="Fő menü"
-          className="hidden items-center gap-x-1 text-sm text-ink-soft lg:order-2 lg:ml-auto lg:flex"
+          className="hidden items-center gap-x-0 text-[13px] text-ink-soft lg:order-2 lg:ml-auto lg:flex xl:gap-x-1 xl:text-sm"
         >
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} className={`${navLink} inline-flex min-h-11 items-center whitespace-nowrap px-2`}>
+            <Link key={item.href} href={item.href} className={`${navLink} inline-flex min-h-11 items-center whitespace-nowrap px-1 xl:px-2`}>
               {item.label}
             </Link>
           ))}

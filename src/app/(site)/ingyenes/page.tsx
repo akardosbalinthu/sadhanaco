@@ -90,22 +90,25 @@ export default function FreeIntroPage() {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
-      {/* Nyitó rész: ígéret balra, űrlap jobbra; telefonon az űrlap közvetlenül a cím alatt. */}
-      <section className="grid gap-5 pb-16 pt-8 sm:gap-8 sm:pt-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:pb-12 lg:pt-4">
+      {/* Nyitó rész: magyarázat balra, űrlap jobbra. Telefonon előbb a magyarázat (mit kapsz, hogyan működik), utána az űrlap
+          (2026. december 13., Bálint kérése: a cím alatt azonnal megjelenő űrlapnál nem derült ki, mire iratkozik fel a látogató). */}
+      <section className="grid gap-8 pb-16 pt-8 sm:pt-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:pb-12 lg:pt-4">
         <div>
           <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
-            Ingyenes <span className="hidden sm:inline">e-mailes bevezető </span>· {INTRO.days} nap, {INTRO.days} lecke
+            Ingyenes e-mailes bevezető · {INTRO.days} nap, {INTRO.days} lecke
           </p>
           <h1 className="mt-2 text-balance font-serif text-[1.85rem] leading-tight text-forest sm:mt-3 sm:text-5xl">
             {INTRO.name}: kezdd az elején, lépésről lépésre.
           </h1>
-          <p className="mt-4 hidden max-w-xl font-serif text-xl leading-snug text-ink sm:block sm:text-2xl">
-            Naponta egy rövid levél, egy pár perces feladattal.{" "}
-            <span className="hidden sm:inline">
-              A jóga sorrendjében haladunk: mozgás, légzés, meditáció, mindegyikhez az életmódorvoslás tudományos hátterével.
-            </span>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink sm:font-serif sm:text-2xl sm:leading-snug">
+            Ingyenes, kéthetes bevezető a légzéshez és a meditációhoz, e-mailben. Feliratkozás után {INTRO.days} napon át minden reggel
+            kapsz tőlem egy rövid levelet, benne egy pár perces feladattal.
           </p>
-          <ul className="mt-6 hidden max-w-xl space-y-2.5 text-ink sm:block">
+          <p className="mt-4 max-w-xl text-ink-soft sm:text-lg">
+            A jóga sorrendjében haladunk: előbb átmozgatjuk a testet, aztán a légzés jön, végül a meditáció. Mindegyikhez elmondom,
+            mit mond róla az életmódorvoslás. Két hét múlva lesz egy saját, rövid napi gyakorlásod.
+          </p>
+          <ul className="mt-6 max-w-xl space-y-2.5 text-ink">
             {["Nem kell hozzá előképzettség vagy eszköz", "Naponta legfeljebb néhány perc", "Minden levélre válaszolhatsz, és a válaszodat én magam olvasom el"].map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <Check className="mt-1.5 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden />

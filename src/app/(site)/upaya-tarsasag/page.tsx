@@ -7,17 +7,69 @@ import { SkoolCta } from "@/components/skool-cta";
 import { formatHuf } from "@/lib/site";
 import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 
-// Az Upāya Társaság oldala (2026. december 12-én átdolgozva, Bálint kérése): rövid bemutatás az „Az út” narratívájában.
-// Az út 3. lépése, a rendszeres gyakorlás helye; ide bármelyik lépésből, vagy rögtön is be lehet lépni.
-// A hosszú értékesítő részek (ígéretek, pillérek, kutatások, vélemények) lekerültek.
+// Az Upāya Társaság oldala. 2026. december 13-án teljesen átírva (Bálint kérése): a középpontban az egyedi módszer (Upāya-módszer)
+// és a cél, a szabadság (első lépés a jelenlét, második a tudatosság); modulonként a haszon és az, ami a hétköznapokban
+// következik belőle. Gyakorlatnév a nyilvános szövegben nem szerepel.
 export const metadata = pageMeta({
-  title: "Az Upāya Társaság: rendszeres gyakorlás közösségben",
+  title: "Az Upāya Társaság: út a belső szabadsághoz",
   description:
-    "Online közösség a Skoolon: hétről hétre haladsz a jelenléttől a belső szabadságig, légzéssel és meditációval, heti élő közös meditációval.",
+    "Saját módszer három modulban: Jelenlét, Tudatosság, Szabadság. Légzés és meditáció lépésről lépésre, heti beszámolóval, közösségben, a Skoolon.",
   path: "/upaya-tarsasag",
 });
 
+/** Miben más: a három megkülönböztető pont. */
+const DIFFERENCE = [
+  {
+    title: "Egy út, sorrenddel",
+    text: "Meditációs videót és légzőgyakorlatot ma bárhol találsz. A legtöbben mégsem anyag híján akadnak el. Azért akadnak el, mert nincs sorrend: ma ezt próbálják, holnap azt, és semmi nem épül fel. Itt minden lépésnek helye van, és mindig tudod, mi következik.",
+  },
+  {
+    title: "Egy saját módszer",
+    text: "Az Upāya-módszert én állítottam össze, a jógaoktatói és az életmódorvoslási tudásomból. Az ősi jógikus légző- és meditációs gyakorlatokat az életmódorvoslás szemével rendeztem egymásra épülő modulokba. Ebben a formában máshol nem tanulhatod meg.",
+  },
+  {
+    title: "Egy közösség, közös iránnyal",
+    text: "Itt mindenki ugyanazon az úton halad. Hetente beszámolunk egymásnak: mi működött, és hol akadtunk el. Tapasztalatot osztunk meg, tanácsot nem osztogatunk. Így könnyebb kitartani akkor is, amikor egy hét nehezebb.",
+  },
+];
+
+/** Hogyan halad egy modul. */
+const METHOD = [
+  {
+    title: "Tréning: megérted",
+    text: "Rövid videós tréning arról, mi történik a testedben és a figyelmedben, és milyen gyakorlatokkal hathatsz rá. Minden gyakorlatnál elmondom, mit mond róla a tudomány.",
+  },
+  {
+    title: "8 hét: beépíted",
+    text: "Reggel és este néhány perc, a hét néhány napján egy hosszabb ülés, és heti beszámoló a közösségben. Így lesz a tudásból szokás, a szokásból képesség.",
+  },
+  {
+    title: "+1 hét: továbblépsz",
+    text: "Visszatekintünk a kilenc hétre, és átvezetlek a következő modulba. A következő modul a közösségi aktivitásoddal, díj nélkül nyílik meg.",
+  },
+];
+
+/** Modulonként: mit tanulsz, mit ad ez, és mi következik belőle a hétköznapokban. */
+const MODULE_GAINS: Record<string, { gain: string; then: string }> = {
+  jelenlet: {
+    gain: "Bármikor le tudod csendesíteni magad: egy nehéz megbeszélés előtt, egy veszekedés után, vagy este, amikor nem jön az álom.",
+    then: "Az estéid újra a tieid. Amikor hazaérsz, ott vagy a szeretteiddel, és nem fejben a munkában.",
+  },
+  tudatossag: {
+    gain: "Észreveszed a feszültséget és a régi reakcióidat, mielőtt elsodornának. Lesz egy pillanatod, amelyben választhatsz.",
+    then: "Nyugodtabban döntesz, kevesebb olyat mondasz, amit utána megbánsz, és a kapcsolataid könnyebbek lesznek.",
+  },
+  szabadsag: {
+    gain: "A gondolataidat és az állapotaidat meg tudod figyelni úgy, hogy közben nem azonosulsz velük.",
+    then: "Ez a belső szabadság: a napjaidat nem a körülmények és a régi szokásaid irányítják. Ezért indulunk el.",
+  },
+};
+
 const FAQ = [
+  {
+    q: "Miben más, mint egy meditációs alkalmazás vagy egy videótár?",
+    a: "Az alkalmazások és a videótárak sok anyagot adnak, sorrend nélkül. Itt egy módszer szerint haladsz: minden modul az előzőre épül, mindegyikhez nyolc hét gyakorlás tartozik heti beszámolóval, és egy közösség, amely ugyanazon az úton jár.",
+  },
   {
     q: "Mennyi időt igényel?",
     a: "Reggel és este néhány perc gyakorlással indulsz, a hét néhány napján egy hosszabb üléssel. Úgy építettem fel, hogy egy zsúfolt hétbe is beleférjen.",
@@ -55,11 +107,14 @@ export default function UpayaTarsasagPage() {
   return (
     <main className="py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
-      <PageHeader eyebrow="Az út 3. lépése · Rendszeres gyakorlás" eyebrowHref="/ut" title="Az Upāya Társaság">
+      <PageHeader eyebrow="Az út 3. lépése · Rendszeres gyakorlás" eyebrowHref="/ut" title="Az Upāya Társaság: út a belső szabadsághoz">
         <p>
-          Itt lesz a gyakorlás a hétköznapjaid része. Online közösség a Skoolon, ahol hétről hétre haladsz a jelenléttől a
-          tudatosságon át a belső szabadságig. Az ősi jógikus légző- és meditációs gyakorlatokat az életmódorvoslás
-          szemléletével tanítom.
+          Itt egy saját módszer mentén haladunk, lépésről lépésre. Az első lépés a jelenlét, a második a tudatosság, a cél a
+          szabadság: hogy a stressz, a gondolataid és a régi reakcióid ne irányítsák a napjaidat.
+        </p>
+        <p>
+          Online közösség a Skoolon. Az ősi jógikus légző- és meditációs gyakorlatokat az életmódorvoslás szemléletével
+          tanítom, és hétről hétre együtt gyakorlunk.
         </p>
       </PageHeader>
 
@@ -80,23 +135,67 @@ export default function UpayaTarsasagPage() {
         </Link>
       </p>
 
-      {/* Az út a szabadságig: a három modul */}
-      <section data-reveal id="modulok" className="mt-20 scroll-mt-24">
-        <SectionTitle eyebrow="Út a Belső Szabadsághoz" title="Három modul, egymásra épülve" />
+      {/* Miben más */}
+      <section data-reveal className="mt-20">
+        <SectionTitle eyebrow="Miben más" title="Egy újabb gyűjtemény helyett egy út" />
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {DIFFERENCE.map((d) => (
+            <div key={d.title} className="rounded-lg bg-paper-deep/70 px-6 py-6">
+              <h3 className="font-serif text-xl text-forest">{d.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{d.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* A módszer */}
+      <section data-reveal id="modszer" className="mt-20 scroll-mt-24">
+        <SectionTitle eyebrow="Az Upāya-módszer" title="Megérted, beépíted, továbblépsz" />
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft">
-          Mindegyik modulban egy rövid videós tréning adja a megértést, utána egy 8+1 hetes integrációs program segít
-          beépíteni a hétköznapjaidba, napi gyakorlással és heti beszámolóval. Belépéskor a Jelenlét nyitott, a következő
-          modul a közösségi aktivitásoddal, díj nélkül nyílik meg.
+          Az upāya szanszkrit szó: ügyes eszközt jelent, amely célba visz. Mindhárom modul ugyanúgy épül fel, és mindegyik az
+          előzőre épít. Belépéskor a Jelenlét nyitott.
+        </p>
+        <ol className="mt-8 grid gap-4 sm:grid-cols-3">
+          {METHOD.map((m, i) => (
+            <li key={m.title} className="rounded-lg border border-line px-5 py-5">
+              <p className="font-serif text-3xl text-gold-ink">{i + 1}.</p>
+              <p className="mt-2 font-serif text-lg text-forest">{m.title}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{m.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* A három modul: mit tanulsz, mit ad, mi következik belőle */}
+      <section data-reveal id="modulok" className="mt-20 scroll-mt-24">
+        <SectionTitle eyebrow="Út a Belső Szabadsághoz" title="Jelenlét, Tudatosság, Szabadság" />
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft">
+          Három modul, egymásra épülve. Mindegyiknél leírom, mit tanulsz, mit ad ez neked, és mit hoz a hétköznapjaidba.
         </p>
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {STAGES.map((s, i) => (
             <li key={s.key}>
-              <GildedCard ornate={i === 0} className="h-full p-7">
+              <GildedCard ornate={i === 0} className="flex h-full flex-col p-7">
                 {i === 0 ? <Sprout className="h-10 w-10" /> : i === 1 ? <WindingPath className="h-10 w-10" /> : <DawnLandscape className="h-10 w-16" />}
-                <p className="mt-5 text-xs uppercase tracking-[0.16em] text-gold-ink">{s.n}. modul</p>
+                <p className="mt-5 text-xs uppercase tracking-[0.16em] text-gold-ink">
+                  {s.n}. modul{i === 2 ? " · a cél" : i === 0 ? " · az első lépés" : " · a második lépés"}
+                </p>
                 <h3 className="mt-2 font-serif text-2xl text-forest">{s.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{s.training}</p>
-                <p className="mt-4 text-sm text-forest">{s.access}</p>
+                <dl className="mt-4 space-y-4 text-[15px] leading-relaxed">
+                  <div>
+                    <dt className="text-xs uppercase tracking-[0.14em] text-gold-ink">Amit megtanulsz</dt>
+                    <dd className="mt-1 text-ink-soft">{s.training}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase tracking-[0.14em] text-gold-ink">Amit ad</dt>
+                    <dd className="mt-1 text-ink">{MODULE_GAINS[s.key].gain}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase tracking-[0.14em] text-gold-ink">Ami ebből következik</dt>
+                    <dd className="mt-1 text-ink">{MODULE_GAINS[s.key].then}</dd>
+                  </div>
+                </dl>
+                <p className="mt-auto pt-5 text-sm text-forest">{s.access}</p>
               </GildedCard>
             </li>
           ))}
@@ -191,7 +290,10 @@ export default function UpayaTarsasagPage() {
 
       <section data-reveal className="mt-20 text-center">
         <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">{COMMUNITY.motto}</p>
-        <h2 className="mx-auto mt-4 max-w-2xl text-balance font-serif text-3xl leading-snug text-forest">Gyakoroljunk együtt.</h2>
+        <h2 className="mx-auto mt-4 max-w-2xl text-balance font-serif text-3xl leading-snug text-forest">
+          A cél a szabadság. Az első lépés a jelenlét.
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">Gyere, és induljunk el együtt.</p>
         <div className="mt-8 flex justify-center">
           <SkoolCta label="Csatlakozom a Skoolon" note={false} event="skool-csatlakozas-tarsasag-zaro" />
         </div>
