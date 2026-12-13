@@ -159,7 +159,7 @@ export default async function HomePage() {
           className="mt-7"
           event="fooldal-nyito"
           trainingHref={trainingHref}
-          trainingLabel={trainingCtaLabel(nextTraining?.starts_at, nextTraining?.title)}
+          trainingLabel={trainingCtaLabel(nextTraining?.starts_at)}
           eveningHref={nextEvening ? `/nyilt-estek/${nextEvening.id}` : "/elo-esemenyek#nyilt-estek"}
           eveningLabel={eveningCtaLabel(nextEvening?.starts_at)}
         />

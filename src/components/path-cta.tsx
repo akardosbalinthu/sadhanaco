@@ -11,17 +11,12 @@ export const shortDate = (iso: string) =>
  * Élő események oldalra visz, ezért ott „Megnézem”.
  */
 /** Névelő a tréning neve elé: „a” vagy „az” (magánhangzóval kezdődő név előtt). */
-const article = (word: string) => (/^[aáeéiíoóöőuúüű]/i.test(word) ? "az" : "a");
 /**
- * A tréning nevével és dátumával, mint a Meditációs Est gombja (2026. december 13., Bálint kérése):
- * „Jelentkezem a Bevezetés a Jelenlétbe tréningre · január 30.” A tréning saját oldalán név nélkül hívjuk.
+ * A gombon a tréning neve nem szerepel, csak „a tréning” és a dátum (2026. december 13., Bálint döntése:
+ * így hivatkozunk rá; a képzés címe marad Bevezetés a Jelenlétbe): „Jelentkezem a tréningre · január 30.”
  */
-export const trainingCtaLabel = (startsAt?: string | null, title?: string | null) =>
-  startsAt
-    ? title
-      ? `Jelentkezem ${article(title)} ${title} tréningre · ${shortDate(startsAt)}`
-      : `Jelentkezem a tréningre · ${shortDate(startsAt)}`
-    : "Megnézem az élő tréninget";
+export const trainingCtaLabel = (startsAt?: string | null) =>
+  startsAt ? `Jelentkezem a tréningre · ${shortDate(startsAt)}` : "Megnézem az élő tréninget";
 export const eveningCtaLabel = (startsAt?: string | null) =>
   startsAt ? `Jelentkezem a Meditációs Estre · ${shortDate(startsAt)}` : "Megnézem a Meditációs Esteket";
 
