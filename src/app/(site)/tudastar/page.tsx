@@ -362,6 +362,14 @@ export default async function KnowledgePage() {
             </Link>
           </li>
           <li className="min-w-0">
+            <Link href="/tudastar/oktatovalasztas" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Oktatói képesítések</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                Mit jelent az RYT-200 vagy az E-RYT, kell-e végzettség a jógaoktatáshoz, és mit kérdezz meg egy oktatótól.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
             <Link href="/tudastar/segitseg" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
               <span className="block font-serif text-xl text-forest">Mikor kérj segítséget?</span>
               <span className="mt-2 block text-sm leading-relaxed text-ink-soft">

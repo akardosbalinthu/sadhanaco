@@ -127,12 +127,31 @@ Jelölés: **Érték** (látogatónak és SEO-nak), **Munka** (kicsi / közepes 
 
 Minden új rész ugyanazon a lektori körön megy át, mint a meglévő gyűjtemények (CLAUDE.md, szakmai lektori audit), és saját ellenőrző szkriptet kap (`scripts/check-*.ts`).
 
-## 6. Bálint döntései, mielőtt bármi elkészül
+## 6. Bálint döntései (2026. december 13.)
 
-1. Melyik pontok kerüljenek be, és milyen sorrendben?
-2. Jógastílusok és Ki kicsoda: a vitatott ügyek (például per, visszaélési vádak) szerepeljenek semlegesen, forrással, vagy maradjanak ki?
-3. „Mikor kérj segítséget?”: a lábléc minden oldalon linkeljen rá?
-4. Oktatóválasztás: írjunk-e a képesítésekről, mivel az Bálint saját képesítését is érinti?
+1. Mind a 12 javaslat elkészülhet, a dokumentum sorrendjében.
+2. A vitatott ügyek (perek, visszaélési vádak) nem szerepelnek; az érintett személyek és stílusok kimaradnak.
+3. A „Ki kicsoda”, az olvasólista, a mérőeszközök (pontozás nélkül), a HRV-cikk és az oktatói képesítések is elkészülnek.
+4. A lábléc segítséglinkjéről nem született kifejezett döntés; a link bekerült, Bálint jóváhagyására vár.
+
+## 7. Ami elkészült (2026. december 13., élesítésre vár)
+
+| # | Rész | Útvonal | Ellenőrzés |
+|---|------|---------|------------|
+| 1 | Bizonyítéktérkép | `/tudastar/bizonyitekterkep` | kutatástár-szkript |
+| 2 | Mikor kérj segítséget? | `/tudastar/segitseg` | (a segélyvonal-számokat a hivatalos oldalakon érdemes még egyszer megnézni) |
+| 3 | Tévhitek bővítése | `/tevhitek` | `check-myths` |
+| 4 | Jógastílusok | `/tudastar/jogastilusok` | `check-styles` |
+| 5 | Fogalomtár (130 fogalom, Anatómia és Életmódorvoslás kategória, kiejtési tábla) | `/fogalomtar` | `check-glossary 130` |
+| 6 | Hivatalos ajánlások (21 sor) | `/eletmodorvoslas/ajanlasok` | `check-lifestyle` |
+| 7 | A hagyományok kalauza | `/tudastar/hagyomanyok` | build |
+| 8 | Ki kicsoda (65 személy) | `/tudastar/ki-kicsoda` | `check-people` |
+| 9 | Magyarul olvasható (20 könyv) | `/tudastar/olvasolista` | `check-reading` |
+| 10 | Mérőeszközök kalauza (12 kérdőív, pontozás nélkül) | `/tudastar/meroeszkozok` | `check-instruments` |
+| 11 | HRV-mérés okosórával és gyűrűvel | `/tudastar/hrv-meres` | `check-research 236` |
+| 12 | Oktatói képesítések és oktatóválasztás | `/tudastar/oktatovalasztas` | build |
+
+Emberi ellenőrzést érdemel: a magyar kiadások adatai és az Okostányér számai keresési találatokból lettek ellenőrizve; a magyar jogi helyzetet a Magyar Jógaoktatók Szövetsége tájékoztatására hivatkozva írjuk le, jogi tanács nélkül.
 
 ## Források
 
