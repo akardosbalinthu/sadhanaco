@@ -15,6 +15,7 @@ import { CLASSIC_TEXTS } from "../src/data/texts";
 import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS } from "../src/data/lifestyle";
 import { EVIDENCE_CELLS } from "../src/data/evidence-map";
 import { HELP_DIFFICULTIES } from "../src/data/help";
+import { HRV_GUIDE } from "../src/data/hrv-guide";
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -82,6 +83,7 @@ const docs = [
   ...MYTHS.map((x) => ({ id: `h:${x.slug}`, texts: [x.short, x.body] })),
   ...CLASSIC_TEXTS.map((x) => ({ id: `s:${x.slug}`, texts: strings(x) })),
   { id: "segitseg", texts: strings(HELP_DIFFICULTIES) },
+  { id: "hrv-meres", texts: strings(HRV_GUIDE) },
 ];
 
 const cited = new Map<string, number>(RESEARCH.map((r) => [r.slug, 0]));

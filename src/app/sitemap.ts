@@ -37,6 +37,7 @@ const PAGES: {
   { path: "/tudastar/ki-kicsoda", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tudastar/olvasolista", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tudastar/meroeszkozok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/tudastar/hrv-meres", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tudastar/idovonal", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/fogalomtar", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/kutatastar", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },

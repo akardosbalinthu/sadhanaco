@@ -20,6 +20,7 @@ export const REVISIONS: { prefix: string; name: string; href: string; date: stri
   { prefix: "Ki kicsoda", name: "Ki kicsoda", href: "/tudastar/ki-kicsoda", date: "2026-12-13", first: "2026-12-13" },
   { prefix: "Magyarul olvasható", name: "Magyarul olvasható", href: "/tudastar/olvasolista", date: "2026-12-13", first: "2026-12-13" },
   { prefix: "Mérőeszközök kalauza", name: "Mérőeszközök kalauza", href: "/tudastar/meroeszkozok", date: "2026-12-13", first: "2026-12-13" },
+  { prefix: "HRV-mérés", name: "HRV-mérés okosórával és gyűrűvel", href: "/tudastar/hrv-meres", date: "2026-12-13", first: "2026-12-13" },
   { prefix: "Jógastílusok", name: "Jógastílusok", href: "/tudastar/jogastilusok", date: "2026-12-13", first: "2026-12-13" },
   { prefix: "Napi összeállítás", name: "Napi összeállítás", href: "/tudastar/napi-osszeallitas", date: "2026-12-13", first: "2026-12-13" },
 ];

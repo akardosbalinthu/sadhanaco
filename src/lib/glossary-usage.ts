@@ -8,6 +8,7 @@ import { MANTRAS } from "@/data/mantras";
 import { MYTHS } from "@/data/myths";
 import { CLASSIC_TEXTS } from "@/data/texts";
 import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS, pillarById } from "@/data/lifestyle";
+import { HRV_GUIDE } from "@/data/hrv-guide";
 import { nameParts } from "@/lib/seo";
 
 export type GlossaryUse = { href: string; name: string; collection: string };
@@ -47,6 +48,10 @@ function collectionDocs(): Doc[] {
       text: strings([t.short, t.body, t.steps, t.help ?? ""]).join("\n"),
       use: { href: `/eletmodorvoslas/${pillarById(t.pillar).slug}/${t.slug}`, name: t.title, collection: "Életmódorvoslás" },
     })),
+    {
+      text: HRV_GUIDE.map((s) => s.body).join("\n"),
+      use: { href: "/tudastar/hrv-meres", name: "HRV-mérés okosórával és gyűrűvel", collection: "Útmutató" },
+    },
     ...MYTHS.map((m) => ({
       text: [m.short, m.body].join("\n"),
       use: { href: `/tevhitek/${m.slug}`, name: m.claim, collection: "Tévhitek" },

@@ -346,6 +346,14 @@ export default async function KnowledgePage() {
             </Link>
           </li>
           <li className="min-w-0">
+            <Link href="/tudastar/hrv-meres" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">HRV-mérés okosórával</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                Mit mér az óra és a gyűrű, mennyire pontos az EKG-hoz képest, és hogyan olvasd a reggeli számot.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
             <Link href="/tudastar/meroeszkozok" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
               <span className="block font-serif text-xl text-forest">Mérőeszközök kalauza</span>
               <span className="mt-2 block text-sm leading-relaxed text-ink-soft">

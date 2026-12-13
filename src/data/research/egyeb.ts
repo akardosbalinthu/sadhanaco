@@ -914,4 +914,38 @@ export const RESEARCH_EGYEB: ResearchEntry[] = [
       "Csak nőket vizsgált; daganatos betegeknél nem volt hatás, és az álmatlanságról csak három vizsgálat szólt.",
     cite: ["Wang"],
   },
+  {
+    slug: "miller-2022",
+    authors: "Miller és mtsai",
+    year: 2022,
+    title: "A Validation of Six Wearable Devices for Estimating Sleep, Heart Rate and Heart Rate Variability in Healthy Adults",
+    journal: "Sensors",
+    doi: "10.3390/s22166317",
+    pmid: "36016077",
+    type: "kiserleti",
+    n: "53 egészséges felnőtt, 6 eszköz",
+    topic: "elettan",
+    finding:
+      "Alváslaboratóriumi összevetésben mind a hat viselhető eszköz (óra, gyűrű, karpánt) jól elkülönítette az alvást az ébrenléttől, az alvásszakaszokat viszont csak mérsékelten (kb. 50-65 százalékos egyezés). A szívfrekvenciát és a HRV-t az alvás előtt és alatt EKG-hoz mérték.",
+    limits:
+      "Egyetlen éjszaka, fiatal, egészséges felnőttek; a kutatócsoport kutatási támogatást kapott az egyik gyártótól, amely a vizsgálatban nem vett részt.",
+    cite: ["Miller"],
+  },
+  {
+    slug: "dial-2025",
+    authors: "Dial és mtsai",
+    year: 2025,
+    title: "Validation of nocturnal resting heart rate and heart rate variability in consumer wearables",
+    journal: "Physiological Reports",
+    doi: "10.14814/phy2.70527",
+    pmid: "40834291",
+    type: "kiserleti",
+    n: "13 egészséges felnőtt, 536 éjszaka, 5 eszköz",
+    topic: "elettan",
+    finding:
+      "Az éjszakai nyugalmi pulzust és HRV-t EKG-hoz mérve az eszközök pontossága jelentősen eltért: a HRV átlagos eltérése a legjobbaknál kb. 6-8, a leggyengébbeknél 10-16 százalék volt.",
+    limits:
+      "Kevés résztvevő, csak éjszakai mérés nyugalomban; a modellek és a szoftverek gyorsan változnak, az eredmény csak a vizsgált változatokra érvényes.",
+    cite: ["Dial"],
+  },
 ];
