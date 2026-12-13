@@ -69,7 +69,11 @@ export default function LifestylePage() {
             Életmód-térkép
           </Link>{" "}
           három perc alatt megmutatja, melyik pillérben van a legtöbb lehetőséged, és onnan egyenesen a megfelelő pillérlapra
-          jutsz.
+          jutsz. A számszerű ajánlásokat (mozgás, alvás, zöldség, só, koffein) egy táblázatban a{" "}
+          <Link href="/eletmodorvoslas/ajanlasok" className={linkClass}>
+            Hivatalos ajánlások
+          </Link>{" "}
+          oldalon találod.
         </p>
       </section>
 

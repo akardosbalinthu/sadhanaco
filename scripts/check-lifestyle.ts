@@ -9,6 +9,7 @@ import { getAsana } from "../src/data/asanas";
 import { getBreathwork } from "../src/data/breathwork";
 import { getMeditation } from "../src/data/meditations";
 import { PILLAR_PAGE, PILLARS } from "../src/lib/lifestyle-compass";
+import { GUIDELINES } from "../src/data/lifestyle/guidelines";
 
 const errors: string[] = [];
 
@@ -28,6 +29,11 @@ function walk(value: unknown, path: string) {
 walk(LIFESTYLE_PILLARS, "pillars");
 walk(LIFESTYLE_TOPICS, "topics");
 walk(RECIPES, "recipes");
+walk(GUIDELINES, "guidelines");
+for (const g of GUIDELINES) {
+  if (g.url && !/^https:\/\//.test(g.url)) errors.push(`guidelines: ${g.text.slice(0, 30)}: a link nem https`);
+  if (g.year < 2010 || g.year > 2026) errors.push(`guidelines: ${g.text.slice(0, 30)}: gyanús évszám`);
+}
 walk(LIFESTYLE_DISCLAIMER, "disclaimer");
 if (!/nem orvos/.test(LIFESTYLE_DISCLAIMER)) errors.push("disclaimer: hiányzik a „nem orvos” mondat");
 

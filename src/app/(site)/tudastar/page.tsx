@@ -217,6 +217,14 @@ export default async function KnowledgePage() {
             </Link>
           </li>
           <li className="min-w-0">
+            <Link href="/eletmodorvoslas/ajanlasok" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Hivatalos ajánlások</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                Mennyi mozgás, alvás, zöldség, só és koffein? A WHO, az MDOSZ és a szakmai társaságok ajánlásai egy táblázatban, forrással.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
             <Link href="/tevhitek" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
               <span className="block font-serif text-xl text-forest">Tévhitek: igaz-e, hogy…?</span>
               <span className="mt-2 block text-sm leading-relaxed text-ink-soft">

@@ -37,6 +37,7 @@ const PAGES: {
   { path: "/fogalomtar", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/kutatastar", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/eletmodorvoslas", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/eletmodorvoslas/ajanlasok", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tevhitek", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/klasszikus-szovegek", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/asanak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-13" },

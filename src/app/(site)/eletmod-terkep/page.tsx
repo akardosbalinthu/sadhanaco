@@ -1,4 +1,5 @@
-import { PageHeader } from "@/components/ornaments";
+import Link from "next/link";
+import { PageHeader, linkClass } from "@/components/ornaments";
 import { pageMeta } from "@/lib/seo";
 import { compassLinks } from "@/data/compass-links";
 import { verifyCode } from "@/lib/signed-code";
@@ -42,6 +43,13 @@ export default async function CompassPage({ searchParams }: { searchParams: Prom
       <div className="mt-12">
         <Compass links={compassLinks()} previous={previous} />
       </div>
+      <p className="mt-12 max-w-3xl text-sm leading-relaxed text-ink-soft">
+        A pillérek mögötti számszerű ajánlásokat (mozgás, alvás, zöldség, só, koffein) forrásokkal a{" "}
+        <Link href="/eletmodorvoslas/ajanlasok" className={linkClass}>
+          Hivatalos ajánlások
+        </Link>{" "}
+        oldalon gyűjtöttem össze.
+      </p>
     </main>
   );
 }
