@@ -1245,4 +1245,55 @@ export const RESEARCH_MEDITACIO: ResearchEntry[] = [
       "A hatások kicsik, és erősen függenek az összehasonlító csoporttól; a legtöbb vizsgálat hálanaplót, nem meditációt vizsgált.",
     cite: ["Davis"],
   },
+  {
+    slug: "a-tjak-2015",
+    authors: "A-Tjak és mtsai",
+    year: 2015,
+    title: "A meta-analysis of the efficacy of acceptance and commitment therapy for clinically relevant mental and physical health problems",
+    journal: "Psychotherapy and Psychosomatics",
+    doi: "10.1159/000365764",
+    pmid: "25547522",
+    type: "metaanalizis",
+    n: "39 vizsgálat, 1821 fő",
+    topic: "meditacio",
+    finding:
+      "Az elfogadás- és elköteleződés-terápia (ACT) a várólistánál, a pszichológiai placebónál és a szokásos ellátásnál hatékonyabb volt, és a kognitív viselkedésterápiától nem tért el jelentősen szorongásban, depresszióban, függőségben és testi panaszoknál.",
+    limits:
+      "A teljes terápiás programot vizsgálta, az egyes gyakorlatok (például a defúziós képzeleti gyakorlatok) külön hatását nem.",
+    cite: ["A-Tjak"],
+  },
+  {
+    slug: "schumer-2018",
+    authors: "Schumer és mtsai",
+    year: 2018,
+    title: "Brief mindfulness training for negative affectivity: A systematic review and meta-analysis",
+    journal: "Journal of Consulting and Clinical Psychology",
+    doi: "10.1037/ccp0000324",
+    pmid: "29939051",
+    type: "metaanalizis",
+    n: "65 vizsgálat, 5489 fő",
+    topic: "meditacio",
+    finding:
+      "Az egy alkalomtól legfeljebb két hétig tartó rövid mindfulness-gyakorlások kis mértékben csökkentették a negatív hangulatot (szorongás, stressz, rágódás) a kontrollcsoportokhoz képest.",
+    limits:
+      "A publikációs torzítást figyelembe véve a hatás közel nullára csökkent; a résztvevők többsége fiatal, meditációs tapasztalat nélküli egyetemista volt.",
+    cite: ["Schumer"],
+  },
+  {
+    slug: "singh-2003",
+    authors: "Singh és mtsai",
+    year: 2003,
+    title: "Soles of the Feet: a mindfulness-based self-control intervention for aggression by an individual with mild mental retardation and mental illness",
+    journal: "Research in Developmental Disabilities",
+    doi: "10.1016/s0891-4222(03)00026-x",
+    pmid: "12742385",
+    type: "esettanulmany",
+    n: "1 fő",
+    topic: "meditacio",
+    finding:
+      "Egy enyhe értelmi akadályozottsággal és pszichiátriai betegséggel élő férfi a figyelem talpra helyezésével megtanulta kontrollálni agresszív viselkedését, kiköltözhetett az intézetből, és az egyéves követés alatt nem volt agresszív megnyilvánulása.",
+    limits:
+      "Egyetlen eset leírása, kontrollcsoport nélkül; az eredmény nem általánosítható.",
+    cite: ["Singh"],
+  },
 ];

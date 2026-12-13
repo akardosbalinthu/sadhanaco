@@ -252,8 +252,10 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
           <Facts
             rows={[
               ["Kor", m.history.period],
-              ["Kulcsfigurák", m.history.figures.join(", ")],
-              ["Alapművek", <span key="t" className="italic">{m.history.texts.join(" · ")}</span>],
+              ...(m.history.figures.length ? [["Kulcsfigurák", m.history.figures.join(", ")] as [string, React.ReactNode]] : []),
+              ...(m.history.texts.length
+                ? [["Alapművek", <span key="t" className="italic">{m.history.texts.join(" · ")}</span>] as [string, React.ReactNode]]
+                : []),
             ]}
           />
           <Paragraphs parts={gl(m.history.body)} />

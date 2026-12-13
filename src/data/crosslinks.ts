@@ -271,4 +271,11 @@ export const CROSSLINKS: [CrossRef, CrossRef, string][] = [
   ["a:virabhadrasana-2", "b:uddzsaji", "Az álló helyzetekben a dinamikus jógastílusok a torokszűkítéses légzést használják."],
   ["a:trikonasana", "b:lateralis-legzes", "Az oldalra nyúló háromszögpózban a felső bordák tágulása jól érezhető."],
   ["a:garudasana", "m:trataka", "Az egyensúlyozó helyzetben a nyugodt tekintetpont a figyelem összeszedését segíti."],
+  ["m:haromperces-legzoter", "b:rekeszlegzes", "A légzőtér középső lépése a has emelkedésére és süllyedésére figyel, ahogy a rekeszlégzés is."],
+  ["m:stop-gyakorlat", "b:fiziologias-sohaj", "Mindkettő néhány lélegzetnyi megállás egy feszült helyzet közepén."],
+  ["m:talpak-a-foldon", "a:tadasana", "A hegypózban a talp egyenletes terhelése ugyanaz a semleges horgony, mint a gyakorlatban."],
+  ["m:hangok-meditacioja", "a:savasana", "A hullapózban a figyelem gyakran a környezet hangjainál pihen meg."],
+  ["m:onegyutterzes-szunet", "b:megnyujtott-kilegzes", "A kéz a mellkason és a hosszabb kilégzés együtt is a megnyugvás felé segít."],
+  ["m:ot-erzek-horgony", "b:haromszog-legzes", "Mindkettő egyszerű, számolós eszköz erős szorongás pillanatára."],
+  ["m:levelek-a-patakon", "b:megnyujtott-kilegzes", "Elalvás előtti gondolatpörgésnél a hosszabb kilégzés a képzeleti gyakorlat jó előkészítője."],
 ];
