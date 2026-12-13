@@ -50,7 +50,7 @@ export const fekvo: Asana[] = [
     difficulty: 4,
     goals: ["lecsendesedes", "ero"],
     areas: ["nyak", "vall", "torzs"],
-    pose: { view: "side", torso: [90, 90], head: 180, arms: [{ a: 0, b: -80 }, { a: 2, b: -78 }], legs: [{ a: -90, b: -90 }, { a: -88, b: -88 }] },
+    pose: { view: "side", torso: [90, 90], head: 180, arms: [{ a: 0, b: -110, s: [0.75, 0.95] }, { a: 2, b: -108, s: [0.75, 0.95] }], legs: [{ a: -90, b: -90 }, { a: -88, b: -88 }] },
     summary:
       "A test a vállakon nyugszik, a törzs és a lábak függőlegesen felfelé nyúlnak, a kezek a hátat támasztják. Iyengar az ászanák „királynőjének” nevezte; a nyakra nehezedő terhelés miatt felkészítést és jó kivitelezést kíván.",
     history: {

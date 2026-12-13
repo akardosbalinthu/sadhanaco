@@ -469,7 +469,7 @@ export const allo: Asana[] = [
     difficulty: 3,
     goals: ["egyensuly", "mobilitas"],
     areas: ["vall", "csipo", "labak"],
-    pose: { view: "side", torso: [-74, -78], head: -82, arms: [{ a: 10, b: -78 }, { a: 14, b: -74 }], legs: [{ a: 52, b: 112, c: 0 }, { a: 58, b: 120, c: 10 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, seated: 1, arms: [{ a: 150, b: -80, s: [0.65, 0.7], c: -90, f: 0.8 }, { a: 30, b: -100, s: [0.65, 0.7], c: -90, f: 0.8 }], legs: [{ a: 88.1, b: 90, s: [0.71, 0.95], f: 1.2 }, { a: 66.3, b: 66, s: [0.65, 0.74], c: 100, f: 0.9 }] },
     summary:
       "Egy lábon, enyhe térdhajlítással állva a másik láb a támaszkodó láb köré tekeredik, a karok a mellkas előtt fonódnak össze. A felső hát és a csípő külső oldalát nyújtja, összpontosítást kíván.",
     history: {

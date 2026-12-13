@@ -102,7 +102,7 @@ export const klasszikus: Asana[] = [
     difficulty: 2,
     goals: ["csipo", "mobilitas"],
     areas: ["csipo", "labak"],
-    pose: { view: "side", torso: [-86, -88], head: -90, arms: [{ a: 82, b: 70 }, { a: 84, b: 72 }], legs: [{ a: 13, b: 178, c: 180 }, { a: 14, b: 177, c: 180 }] },
+    pose: { view: "front", torso: [-90, -90], head: -90, seated: 1, arms: [{ a: 76, b: 75.6, s: [1, 1.54], c: 90, f: 0.8 }, { a: 104, b: 104.4, s: [1, 1.54], c: 90, f: 0.8 }], legs: [{ a: 47.3, b: 172.9, s: [0.84, 0.4], c: 0, f: 0.9 }, { a: 132.7, b: 7.1, s: [0.84, 0.4], c: 180, f: 0.9 }] },
     summary: "Térdelő ülés, a nagylábujjak összeérnek, a sarkak szétnyílnak, és a medence a sarkak közé ereszkedik, a térdek szélesen. A Ghéranda-szamhitá békapóza; a mai órák „békája” (széles térd, alkartámasz) egy másik, mélyebb csípőnyújtás.",
     history: {
       period: "17. század",

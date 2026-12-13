@@ -19,7 +19,7 @@ export const astanga: Asana[] = [
     goals: ["csipo", "mobilitas"],
     areas: ["csipo", "comb-hata", "vall"],
     variantOf: "paschimottanasana",
-    pose: { view: "side", torso: [-28, -12], head: 8, arms: [{ a: 18, b: 8 }, { a: 150, b: 30 }], legs: [STRAIGHT, HALF_LOTUS] },
+    pose: { view: "side", torso: [-28, -12], head: 8, arms: [{ a: 18, b: 8 }, { a: 150, b: 30 }], legs: [{ a: -2, b: 176, s: [0.85, 0.75], c: 170, f: 0.9, sole: true }, { a: 5, b: 5, c: -80 }] },
     summary: "Ülő előrehajlás, az egyik láb félig lótuszban a szemközti csípőhajlatban, a kéz hátul fogja a lábfejet. Az astanga első sorozatának egyik csípőnyitó előrehajlása.",
     history: { period: "20. század", texts: [LOY, YMALA], body: ASHTANGA },
     form: {
@@ -354,7 +354,7 @@ export const astanga: Asana[] = [
     goals: ["egyensuly", "csipo"],
     areas: ["nyak", "csipo", "vall"],
     variantOf: "sarvangasana",
-    pose: { view: "side", torso: [92, 92], head: 180, arms: [{ a: -30, b: -80 }, { a: -28, b: -78 }], legs: [{ a: -50, b: -170 }, { a: -48, b: -166 }] },
+    pose: { view: "side", torso: [90, 90], head: 180, arms: [{ a: -120, b: -120, c: -120, f: 0.8 }, { a: -118, b: -118, c: -118, f: 0.8 }], legs: [{ a: 180, b: -10, s: [0.75, 0.6], c: -10, f: 0.8 }, { a: 178, b: -12, s: [0.75, 0.6], c: -12, f: 0.8 }] },
     summary: "Vállállásban a lábak lótuszba kulcsolódnak, a nyújtott karok a térdeket tartják. A záró sorozat haladó, egyensúlyozó fordított helyzete.",
     history: { period: "20. század", texts: [LOY, YMALA], body: ASHTANGA },
     form: {
@@ -380,7 +380,7 @@ export const astanga: Asana[] = [
     goals: ["lecsendesedes", "csipo"],
     areas: ["nyak", "gerinc", "csipo"],
     variantOf: "sarvangasana",
-    pose: { view: "side", torso: [88, 94], head: 180, arms: [{ a: 140, b: -20 }, { a: 138, b: -22 }], legs: [{ a: 150, b: -20 }, { a: 148, b: -18 }] },
+    pose: { view: "side", torso: [72, 86], head: 180, arms: [{ a: -150, b: 150, s: [0.9, 0.8] }, { a: -148, b: 152, s: [0.9, 0.8] }], legs: [{ a: 140, b: 20, s: [0.8, 0.6], c: 20, f: 0.8 }, { a: 138, b: 18, s: [0.8, 0.6], c: 18, f: 0.8 }] },
     summary: "A fordított lótuszból a lótuszban lévő lábak a mellkas és a fej felé ereszkednek, a karok átölelik őket. Teljes gerinchajlítás a vállakon, a záró sorozat része.",
     history: { period: "20. század", texts: [LOY, YMALA], body: `A pinda „gombóc, test”. ${ASHTANGA}` },
     form: {
@@ -634,7 +634,7 @@ export const astanga: Asana[] = [
     difficulty: 4,
     goals: ["ero", "mobilitas"],
     areas: ["kar", "comb-hata", "torzs"],
-    pose: { view: "side", torso: [25, 15], head: 0, arms: [{ a: 96, b: 88, c: 0 }, { a: 94, b: 86, c: 0 }], legs: [{ a: -14, b: -14, c: -24 }, { a: -12, b: -12, c: -22 }] },
+    pose: { view: "side", torso: [-6, -8], head: -6, arms: [{ a: 96, b: 88, c: 0 }, { a: 94, b: 86, c: 0 }], legs: [{ a: -20, b: -20, c: -20 }, { a: -18, b: -18, c: -18 }] },
     summary: "A kezek a lábak között a talajon, a combok a felkarokon, a nyújtott lábak előre és felfelé emelkednek. Erőt és a comb hátsó oldalának nagy mozgásterét kívánja.",
     history: { period: "20. század", texts: [LOY, YMALA], body: `A tittibha egy rovar (más értelmezés szerint gázlómadár) neve. ${ASHTANGA}` },
     form: {

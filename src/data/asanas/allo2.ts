@@ -224,7 +224,7 @@ export const allo2: Asana[] = [
     difficulty: 2,
     goals: ["csipo", "mobilitas"],
     areas: ["csipo", "comb-hata", "labak"],
-    pose: { view: "front", torso: [-80, -85], head: -88, arms: [{ a: 100, b: -120 }, { a: 80, b: -60 }], legs: [{ a: 20, b: 110 }, { a: 141, b: 141 }] },
+    pose: { view: "front", torso: [-80, -85], head: -88, arms: [{ a: 66, b: -144.7, s: [1, 1.01], c: -90, f: 0.8 }, { a: 114, b: -35.3, s: [1, 1.01], c: -90, f: 0.8 }], legs: [{ a: 20, b: 110 }, { a: 141, b: 141 }] },
     summary: "Széles terpeszben az egyik térd mélyen hajlik, a másik láb nyújtva marad, lábujjai felfelé néznek. A nyújtott oldal belső combját és a hajlított oldal csípőjét és bokáját mozgatja.",
     history: { period: "20. század", texts: [LOY], body: "Szkanda a háború istene a hindu mitológiában. Iyengar ezen a néven egy egészen más, haladó helyzetet ír le; az oldalsó guggolás a mai órákon kapta a nevet." },
     form: {

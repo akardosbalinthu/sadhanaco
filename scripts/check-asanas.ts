@@ -9,8 +9,8 @@ import { SEQUENCES, SEQUENCE_GROUPS, CLASSIC } from "../src/data/asanas/styles";
 const expected = Number(process.argv[2] ?? 164);
 /** Kivételek: sík vetületben nem ábrázolható ízületi helyzetek (lótusz, láb a fej mögött, kötés, oldalra nyúló végtag) és valódi, erős csípőfeszítés. */
 const PROJECTION = new Set([
-  "tittibhasana", "astavakrasana", "supta-kurmasana", "sucirandhrasana", "yoga-nidrasana", "bhairavasana", "skandasana-astanga",
-  "akarna-dhanurasana", "yoga-dandasana", "urdhva-padmasana", "karandavasana", "eka-pada-sirsasana", "dwi-pada-sirsasana",
+  "supta-kurmasana", "sucirandhrasana", "yoga-nidrasana", "bhairavasana", "skandasana-astanga",
+  "akarna-dhanurasana", "yoga-dandasana", "urdhva-padmasana", "pindasana", "karandavasana", "eka-pada-sirsasana", "dwi-pada-sirsasana",
   "chakorasana", "durvasasana", "urdhva-kukkutasana", "viranchyasana", "trivikramasana", "ardha-baddha-padmottanasana",
   "marichyasana-a", "marichyasana-b", "parsva-balasana", "pasasana", "baddha-hasta-sirsasana", "parivrtta-utkatasana",
   "bharadvajasana", "parighasana-astanga", "supta-urdhva-pada-vajrasana",

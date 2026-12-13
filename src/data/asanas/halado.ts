@@ -1,10 +1,7 @@
 import type { Asana } from "@/types/asana";
 import { LOY } from "./sources";
 
-const HEAD_LEG = { a: -100, b: -12, c: -80 };
 const STRAIGHT = { a: 5, b: 5, c: -80 };
-const SEATED_ARMS = [{ a: 60, b: -40 }, { a: 62, b: -38 }] as const;
-const LOTUS_SIDE = { a: -10, b: 172 };
 const IYENGAR = "Iyengar a Light on Yoga-ban írja le.";
 const ADV = "Az astanga harmadik sorozatában (Advanced A, Szthira bhága) szerepel, amelyet csak a második sorozat biztos ismerete után tanítanak.";
 const ADV_B = "Az astanga negyedik sorozatában (Advanced B) szerepel; ezt a sorozatot kevesen gyakorolják, és tanáronként eltérő részletekkel tanítják.";
@@ -50,7 +47,7 @@ export const halado: Asana[] = [
     difficulty: 5,
     goals: ["csipo", "mobilitas"],
     areas: ["csipo", "comb-hata", "gerinc", "nyak"],
-    pose: { view: "side", torso: [-88, -80], head: -70, arms: [{ a: 50, b: -60 }, { a: 52, b: -58 }], legs: [STRAIGHT, HEAD_LEG] },
+    pose: { view: "side", torso: [-88, -80], head: -70, arms: [{ a: 50, b: -60 }, { a: 52, b: -58 }], legs: [{ a: -100, b: -58, s: [1, 0.5], c: -10, f: 0.7 }, { a: 5, b: 5, c: -80 }] },
     summary: "Ülésben az egyik láb a fej mögé kerül, a lábszár a tarkón nyugszik, a másik láb előre nyúlik, a kezek a mellkas előtt összeérnek. A csípő kifelé forgatásának és hajlításának egyik végpontja.",
     history: { period: "20. század", texts: [LOY], body: `Az éka páda „egy láb”, a sírsa „fej”. ${IYENGAR} ${SECOND} A láb a fej mögötti helyzetek sorát nyitja.` },
     form: {
@@ -76,7 +73,7 @@ export const halado: Asana[] = [
     goals: ["csipo", "mobilitas", "egyensuly"],
     areas: ["csipo", "gerinc", "nyak", "torzs"],
     variantOf: "eka-pada-sirsasana",
-    pose: { view: "side", torso: [-70, -62], head: -50, arms: [{ a: 50, b: -60 }, { a: 52, b: -58 }], legs: [HEAD_LEG, { a: -98, b: -16, c: -80 }] },
+    pose: { view: "side", torso: [-70, -62], head: -50, arms: [{ a: 50, b: -60 }, { a: 52, b: -58 }], legs: [{ a: -80, b: -38, s: [1, 0.5], c: 10, f: 0.7 }, { a: -82, b: -40, s: [1, 0.5], c: 8, f: 0.7 }] },
     summary: "Mindkét láb a fej mögött keresztezik egymást, a test az ülőcsonton egyensúlyoz, a kezek a mellkas előtt összeérnek. A második sorozat egyik legnehezebb helyzete.",
     history: { period: "20. század", texts: [LOY], body: `A dví páda „két láb”. ${IYENGAR} ${SECOND}` },
     form: {
@@ -152,7 +149,7 @@ export const halado: Asana[] = [
     goals: ["ero", "egyensuly"],
     areas: ["vall", "torzs", "csipo"],
     variantOf: "pincha-mayurasana",
-    pose: { view: "side", torso: [70, 82], head: 90, arms: [{ a: 88, b: 0, c: 0 }, { a: 90, b: 2, c: 0 }], legs: [{ a: -40, b: -170 }, { a: -38, b: -166 }] },
+    pose: { view: "side", torso: [105, 80], head: 150, arms: [{ a: 90, b: 180, c: 180 }, { a: 88, b: 178, c: 180 }], legs: [{ a: 100, b: -45, s: [0.9, 0.5] }, { a: 98, b: -47, s: [0.9, 0.5] }] },
     summary: "Alkarállásból a lábak lótuszülésbe fonódnak, a lótusz a felkarokra ereszkedik, majd visszaemelkedik. A második sorozat egyik leginkább erőt kívánó eleme.",
     history: { period: "20. század", texts: [LOY], body: `A kárandava egy vízimadár. ${IYENGAR} ${SECOND}` },
     form: {
@@ -359,11 +356,11 @@ export const halado: Asana[] = [
     goals: ["ero", "csipo"],
     areas: ["kar", "csipo", "comb-hata"],
     variantOf: "eka-pada-sirsasana",
-    pose: { view: "side", torso: [-84, -80], head: -74, arms: [{ a: 92, b: 90, c: 0 }, { a: 90, b: 88, c: 0 }], legs: [{ a: -20, b: -20, c: -100 }, HEAD_LEG] },
-    summary: "Az egyik láb a fej mellett egyenesen a magasba nyúlik, a kezek a talajra nyomnak, és a test a talaj fölé emelkedik. Kartámasz a láb a fej mögötti helyzetek családjából.",
+    pose: { view: "side", torso: [-84, -80], head: -74, arms: [{ a: 92, b: 90, c: 0 }, { a: 90, b: 88, c: 0 }], legs: [{ a: -100, b: -58, s: [1, 0.5], c: -10, f: 0.7 }, { a: -65, b: -65, c: -65 }] },
+    summary: "Az egyik láb a fej mögött, a másik nyújtva a magasba emelkedik, a kezek a talajra nyomnak, és a test a talaj fölé emelkedik. Kartámasz a láb a fej mögötti helyzetek családjából.",
     history: { period: "20. század", texts: [LOY], body: `A csakór a holdfénnyel táplálkozó mesebeli madár. ${IYENGAR} ${ADV}` },
     form: {
-      body: "A felemelt láb combja a váll mögött, a láb egyenesen felfelé. A kezek a csípő mellett tolják a talajt, a medence és a kinyújtott láb a talaj fölé emelkedik.",
+      body: "Az egyik láb combja a váll mögött, a lábfeje a tarkó mögött. A másik láb nyújtott, és 60 és 75 fok között a magasba emelkedik. A kezek a csípő mellett tolják a talajt, a medence a talaj fölé emelkedik.",
       keyPoints: ["Egyenes karok, aktív váll", "A felemelt láb nyújtott", "A gerinc nem görbül össze"],
       breath: "Rövid orrlégzés.",
     },
@@ -385,7 +382,7 @@ export const halado: Asana[] = [
     goals: ["csipo", "mobilitas"],
     areas: ["csipo", "comb-hata", "nyak"],
     variantOf: "eka-pada-sirsasana",
-    pose: { view: "side", torso: [180, 180], head: 180, arms: [{ a: -60, b: -100 }, { a: -62, b: -98 }], legs: [{ a: 0, b: 0, c: -70 }, { a: -166, b: 150, c: 60 }] },
+    pose: { view: "side", torso: [180, 180], head: 180, arms: [{ a: -20, b: -90, s: [0.8, 0.8], c: -90, f: 0.8 }, { a: -22, b: -92, s: [0.8, 0.8], c: -90, f: 0.8 }], legs: [{ a: -158, b: 150, s: [1, 0.55], c: 90, f: 0.7 }, { a: 0, b: 0, c: -70 }] },
     summary: "Háton fekve az egyik láb a fej mögött, a másik nyújtva a talajon, a kezek a mellkas előtt összeérnek. A láb a fej mögötti helyzet fekvő változata.",
     history: { period: "20. század", texts: [LOY], body: `Bhairava „a félelmetes”, Siva egyik alakja. ${IYENGAR} (az oldalsó kartámaszos változatot kála bhairavászanának hívja). ${ADV}` },
     form: {
@@ -411,7 +408,7 @@ export const halado: Asana[] = [
     goals: ["csipo", "mobilitas"],
     areas: ["csipo", "comb-hata", "nyak"],
     variantOf: "eka-pada-sirsasana",
-    pose: { view: "side", torso: [-20, -6], head: 10, arms: [{ a: 16, b: 8 }, { a: 18, b: 10 }], legs: [STRAIGHT, { a: -60, b: -160, c: 180 }] },
+    pose: { view: "side", torso: [-20, -6], head: 10, arms: [{ a: 16, b: 8 }, { a: 18, b: 10 }], legs: [{ a: -30, b: 10, s: [1, 0.5], c: 80, f: 0.7 }, { a: 5, b: 5, c: -80 }] },
     summary: "Ülésben az egyik láb a fej mögött, a törzs a kinyújtott láb fölé hajlik, a kezek a lábfejet fogják. Más helyzet, mint a mai órák oldalsó kitörése, amely ugyanezt a nevet viseli.",
     history: { period: "20. század", texts: [LOY], body: `Szkanda a háború istene, Siva fia. ${IYENGAR} ${ADV} A mai órákon a szkandászana név egy oldalsó, mély kitörést jelöl.` },
     form: {
@@ -437,7 +434,7 @@ export const halado: Asana[] = [
     goals: ["egyensuly", "csipo"],
     areas: ["csipo", "labak", "nyak"],
     variantOf: "eka-pada-sirsasana",
-    pose: { view: "side", torso: [-92, -88], head: -80, arms: [{ a: 50, b: -60 }, { a: 52, b: -58 }], legs: [{ a: 90, b: 90, c: 0 }, HEAD_LEG] },
+    pose: { view: "side", torso: [-92, -88], head: -80, arms: [{ a: 50, b: -60 }, { a: 52, b: -58 }], legs: [{ a: -100, b: -58, s: [1, 0.5], c: -10, f: 0.7 }, { a: 90, b: 90, c: 0 }] },
     summary: "Állásban az egyik láb a fej mögött, a kezek a mellkas előtt összeérnek. A láb a fej mögötti helyzetek álló, egyensúlyt kívánó változata.",
     history: { period: "20. század", texts: [LOY], body: `Durvászasz a lobbanékony természetű bölcs a hindu mondákban. ${IYENGAR} ${ADV}` },
     form: {
@@ -488,7 +485,7 @@ export const halado: Asana[] = [
     difficulty: 5,
     goals: ["ero", "egyensuly", "csipo"],
     areas: ["kar", "csipo", "torzs"],
-    pose: { view: "side", torso: [24, 30], head: 30, arms: [{ a: 108, b: 92, c: 0 }, { a: 106, b: 90, c: 0 }], legs: [{ a: 30, b: -170 }, { a: 178, b: 178, c: 170 }] },
+    pose: { view: "side", torso: [24, 30], head: 30, arms: [{ a: 108, b: 92, c: 0 }, { a: 106, b: 90, c: 0 }], legs: [{ a: 42, b: 95, s: [0.95, 0.35], c: 95, f: 0.7 }, { a: -172, b: -172, c: -172 }] },
     summary: "Kartámasz, amelyben az egyik lábszár keresztben a felkarokon fekszik, a másik láb hátra nyúlik. A csípőnyitást és a kar erejét egyszerre kívánja.",
     history: { period: "20. század", texts: [LOY], body: `Gálava a hindu hagyomány egyik bölcse. ${IYENGAR} ${ADV}` },
     form: {
@@ -565,7 +562,7 @@ export const halado: Asana[] = [
     difficulty: 5,
     goals: ["csipo", "mobilitas"],
     areas: ["csipo", "gerinc", "vall", "nyak"],
-    pose: { view: "side", torso: [-88, -82], head: -74, arms: [SEATED_ARMS[0], { a: 130, b: 60 }], legs: [LOTUS_SIDE, HEAD_LEG] },
+    pose: { view: "side", torso: [-88, -82], head: -74, arms: [{ a: 60, b: -40 }, { a: 130, b: 60 }], legs: [{ a: -100, b: -58, s: [1, 0.5], c: -10, f: 0.7 }, { a: -10, b: 172 }] },
     summary: "Ülésben az egyik láb félig lótuszban, a másik a fej mögött, a karok a hát mögött vagy a mellkas előtt. A lótusz és a láb a fej mögötti helyzet ötvözete.",
     history: { period: "20. század", texts: [LOY], body: `Virancsi Brahmá egyik neve. ${IYENGAR} (két változatban). ${ADV}` },
     form: {

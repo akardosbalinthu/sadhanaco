@@ -391,7 +391,7 @@ export const ulo: Asana[] = [
     difficulty: 1,
     goals: ["hat", "lecsendesedes", "mobilitas"],
     areas: ["gerinc", "csipo"],
-    pose: { view: "top", torso: [-90, -90], head: -90, arms: [{ a: 0, b: 0 }, { a: 180, b: 180 }], legs: [{ a: 20, b: 100 }, { a: 28, b: 106 }] },
+    pose: { view: "top", torso: [-90, -90], head: -90, arms: [{ a: 0, b: 0 }, { a: 180, b: 180 }], legs: [{ a: -6, b: 88 }, { a: 2, b: 94 }] },
     summary:
       "Háton fekve a felhúzott térdek az egyik oldalra dőlnek, a vállak a talajon maradnak. Gyengéd, passzív csavarás a gerinc és a csípő elernyesztésére.",
     history: { period: "20. század", texts: [LOY], body: "A dzsathara „has”, a parivartana „fordítás”. Iyengar nyújtott lábú, erősítő változatot ír le; a mai órákon a hajlított térdű, passzív forma terjedt el." },

@@ -93,7 +93,7 @@ export const modern: Asana[] = [
     difficulty: 4,
     goals: ["ero", "csipo"],
     areas: ["kar", "torzs", "comb-hata"],
-    pose: { view: "side", torso: [30, 25], head: 10, arms: [{ a: 110, b: 80, c: 0 }, { a: 108, b: 78, c: 0 }], legs: [{ a: 12, b: 8, c: -70 }, { a: 14, b: 10, c: -70 }] },
+    pose: { view: "side", torso: [6, 6], head: 8, arms: [{ a: 118, b: 90, c: 0 }, { a: 116, b: 88, c: 0 }], legs: [{ a: 8, b: 8, c: 8 }, { a: 10, b: 10, c: 10 }] },
     summary: "Kartámaszban a lábak az egyik felkar fölött összekulcsolva oldalra nyúlnak, a törzs előre dől. Erőt és csípőmozgékonyságot kíván, inkább technikai, mint nyers erő kérdése.",
     history: { period: "20. század", texts: [LOY], body: "Astávakra a hindu hagyomány bölcse, aki a legenda szerint nyolc helyen görbe testtel született. Iyengar a Light on Yoga-ban írja le." },
     form: {
@@ -144,7 +144,7 @@ export const modern: Asana[] = [
     difficulty: 5,
     goals: ["ero", "egyensuly"],
     areas: ["kar", "torzs", "comb-hata"],
-    pose: { view: "side", torso: [4, 8], head: 10, arms: [{ a: 112, b: 90, c: 0 }, { a: 110, b: 88, c: 0 }], legs: [{ a: 180, b: 180, c: 170 }, { a: 178, b: 178, c: 170 }] },
+    pose: { view: "side", torso: [2, 4], head: 6, arms: [{ a: 112, b: 90, c: 0 }, { a: 110, b: 88, c: 0 }], legs: [{ a: -4, b: -4, c: -4 }, { a: 178, b: 178, c: 170 }] },
     summary: "Kartámaszban, hajlított könyökökön a törzs vízszintes, az egyik láb oldalra vagy előre, a másik hátra nyúlik. A csavart kartámaszok egyik csúcsa.",
     history: { period: "20. század", texts: [LOY], body: "Kaundinja a hagyomány egyik bölcse. Iyengar két változatát írja le (I: lábak oldalra csavarva, II: egyik láb előre, a másik hátra)." },
     form: {
