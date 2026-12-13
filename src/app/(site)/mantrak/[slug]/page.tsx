@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: fitTitle([`${m.name}: szöveg, kiejtés, jelentés`, `${m.name}: szöveg és jelentés`, m.name]),
     description: m.summary.length > 155 ? `${m.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : m.summary,
     path: `/mantrak/${m.slug}`,
-    shareTitle: `${m.name} · A Mantrák Enciklopédiája`,
+    shareTitle: `${m.name} · A Mantrák Gyűjteménye`,
   });
 }
 
@@ -138,7 +138,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
               about: { "@type": "Thing", name: m.international, alternateName: [m.name, m.original.text] },
               author: { "@id": absoluteUrl("/#balint") },
               publisher: { "@id": absoluteUrl("/#organization") },
-              isPartOf: { "@type": "CollectionPage", name: "A Mantrák Enciklopédiája", url: absoluteUrl("/mantrak") },
+              isPartOf: { "@type": "CollectionPage", name: "A Mantrák Gyűjteménye", url: absoluteUrl("/mantrak") },
               image: [absoluteUrl("/opengraph-image.png")],
             },
             {
@@ -146,7 +146,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
               "@type": "BreadcrumbList",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Tudástár", item: absoluteUrl("/tudastar") },
-                { "@type": "ListItem", position: 2, name: "A Mantrák Enciklopédiája", item: absoluteUrl("/mantrak") },
+                { "@type": "ListItem", position: 2, name: "A Mantrák Gyűjteménye", item: absoluteUrl("/mantrak") },
                 { "@type": "ListItem", position: 3, name: t.label, item: absoluteUrl(`/mantrak/hagyomanyok#${m.tradition}`) },
                 { "@type": "ListItem", position: 4, name: m.name, item: url },
               ],
@@ -165,7 +165,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
           <li aria-hidden>·</li>
           <li>
             <Link href="/mantrak" className={linkClass}>
-              A Mantrák Enciklopédiája
+              A Mantrák Gyűjteménye
             </Link>
           </li>
           <li aria-hidden>·</li>
@@ -365,7 +365,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
           </Link>
         )}
       </nav>
-      <EncyclopediaFeedback collection={`A Mantrák Enciklopédiája · ${m.name}`} />
+      <EncyclopediaFeedback collection={`A Mantrák Gyűjteménye · ${m.name}`} />
     </main>
   );
 }

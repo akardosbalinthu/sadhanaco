@@ -132,7 +132,7 @@ export default function SeatingPage() {
           {SEATING_MODES.length} ülésmód
         </h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
-          A legkevésbé terhelőtől a legtöbb mozgékonyságot igénylőig. Ahol van, a testhelyzet anatómiáját az Ászanák Enciklopédiájának
+          A legkevésbé terhelőtől a legtöbb mozgékonyságot igénylőig. Ahol van, a testhelyzet anatómiáját az Ászanák Gyűjteményének
           adatlapja írja le részletesen.
         </p>
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">

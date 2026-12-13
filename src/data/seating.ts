@@ -1,6 +1,6 @@
 /**
  * Egységes ülésbiztonsági útmutató (szakmai lektorálás, 2026. december 13.).
- * Az enciklopédiák alapozó részében teljes terjedelemben, azokon az adatlapokon pedig, amelyek testtartásánál
+ * A gyűjtemények alapozó részében teljes terjedelemben, azokon az adatlapokon pedig, amelyek testtartásánál
  * keresztezett lábú, lótusz-, térdelő vagy sarkon ülő póz szerepel, a „Gyakorlási keretek” alatt jelenik meg.
  */
 import type { SeatingMode, SeatingProp, SeatingSituation } from "@/types/seating";

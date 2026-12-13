@@ -10,11 +10,11 @@ import { BREATH_BASICS } from "@/data/encyclopedia-basics";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: `A Légzéstechnikák Enciklopédiája: ${BREATHWORKS.length} technika`,
+  title: `A Légzéstechnikák Gyűjteménye: ${BREATHWORKS.length} technika`,
   description:
     "A pránájámától a klinikai légzésterápiákon és a csikungon át a szabadtüdős merülésig: ritmus, mechanika, élettani hatások, kontraindikációk és légzésütemező.",
   path: "/legzestechnikak",
-  shareTitle: "A Légzéstechnikák Enciklopédiája · Kardos Bálint",
+  shareTitle: "A Légzéstechnikák Gyűjteménye · Kardos Bálint",
 });
 
 export default function BreathworkPage() {
@@ -29,7 +29,7 @@ export default function BreathworkPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            name: "A Légzéstechnikák Enciklopédiája",
+            name: "A Légzéstechnikák Gyűjteménye",
             url: absoluteUrl("/legzestechnikak"),
             inLanguage: "hu-HU",
             author: { "@id": absoluteUrl("/#balint") },
@@ -46,7 +46,7 @@ export default function BreathworkPage() {
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="A Légzéstechnikák Enciklopédiája">
+      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="A Légzéstechnikák Gyűjteménye">
         <p>
           {BREATHWORKS.length} légzéstechnika {SCHOOL_ORDER.length} irányzatból, a hatha-jóga ősforrásaitól a klinikai
           légzésterápiákon át a szabadtüdős merülésig. Minden adatlapon megtalálod a technika ritmusát, mechanikáját,
@@ -61,7 +61,7 @@ export default function BreathworkPage() {
       <aside className="mt-8 flex max-w-3xl gap-3 rounded-lg border border-alert/30 bg-paper-deep/50 p-4 text-sm leading-relaxed text-ink-soft">
         <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-alert" aria-hidden />
         <p>
-          Az enciklopédia ismeretterjesztő célú, nem orvosi tanács, és nem helyettesíti a képzett oktatót. A
+          A gyűjtemény ismeretterjesztő célú, nem orvosi tanács, és nem helyettesíti a képzett oktatót. A
           légzésvisszatartásos, hiperventilációs és szabadtüdős technikák eszméletvesztést okozhatnak: soha ne gyakorold
           őket vízben, víz közelében vagy járművezetés közben. Szív- és érrendszeri, légúti, neurológiai vagy pszichiátriai
           betegség, illetve várandósság esetén előbb egyeztess orvosoddal.
@@ -107,11 +107,11 @@ export default function BreathworkPage() {
       <p className="mt-16 max-w-3xl text-sm text-ink-soft">
         A meditációs hagyományokról külön gyűjtemény szól:{" "}
         <Link href="/meditaciok" className={linkClass}>
-          A Meditációk Enciklopédiája
+          A Meditációk Gyűjteménye
         </Link>
         .
       </p>
-      <EncyclopediaFeedback collection={"A Légzéstechnikák Enciklopédiája"} />
+      <EncyclopediaFeedback collection={"A Légzéstechnikák Gyűjteménye"} />
     </main>
   );
 }

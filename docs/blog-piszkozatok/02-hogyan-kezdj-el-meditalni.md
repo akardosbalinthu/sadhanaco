@@ -33,7 +33,7 @@ A legjobb a reggel, mielőtt a nap elkezd húzni. De az a jó időpont, amit tar
 
 Nem kell lótuszülés. Egy szék tökéletes: talpak a földön, a hát egyenes, de nem merev, a kezek a combodon. Ha a földön ülsz, tegyél egy párnát a feneked alá, hogy a térded a csípőd alatt legyen. A cél: éber és kényelmes testtartás. Fekve is lehet, csak könnyebb elaludni.
 
-Ha a földön szeretnél ülni, az Ászanák Enciklopédiájában megnézheted, hogyan vedd fel a [kényelmes ülést](/asanak/sukhasana) vagy a [gyémántülést](/asanak/vajrasana), mire figyelj közben, és kinek nem ajánlott. A lótuszülés nem feltétele a meditációnak. Ha a térded vagy a csípőd nincs rá felkészülve, kifejezetten kerülendő.
+Ha a földön szeretnél ülni, az Ászanák Gyűjteményében megnézheted, hogyan vedd fel a [kényelmes ülést](/asanak/sukhasana) vagy a [gyémántülést](/asanak/vajrasana), mire figyelj közben, és kinek nem ajánlott. A lótuszülés nem feltétele a meditációnak. Ha a térded vagy a csípőd nincs rá felkészülve, kifejezetten kerülendő.
 
 ### 3. Állíts be egy időzítőt
 
@@ -101,7 +101,7 @@ Kezdőknek három forma a legkönnyebb:
 2. **Testpásztázás:** a figyelmet lassan végigvezeted a testeden, a talpadtól a fejed búbjáig. Jó, ha a gondolataid nagyon pörögnek, mert a testérzetek kapaszkodót adnak. Ha egészségszorongással vagy feldolgozatlan traumával élsz, a testérzetek figyelése felkavaró lehet: ilyenkor kezdj inkább külső horgonnyal (a hangokkal vagy a talpad érzésével). Az adatlap: [testpásztázás](/meditaciok/body-scan).
 3. **Mantrameditáció:** egy szót vagy rövid hangsort ismételsz magadban. Ha a légzésfigyelés túl finom, a mantra erősebb fókuszt ad. Az adatlap: [dzsapa](/meditaciok/japa).
 
-A világ meditációs hagyományait (118 technikát, 13 hagyományból) a [Meditációk Enciklopédiájában](/meditaciok) találod, a mantrákat (77 nyílt mantrát, szöveggel, kiejtéssel és jelentéssel) a [Mantrák Enciklopédiájában](/mantrak). Mindkettő a [Tudástár](/tudastar) része, ahol egy keresővel a 443 adatlap mindegyikét eléred.
+A világ meditációs hagyományait (118 technikát, 13 hagyományból) a [Meditációk Gyűjteményében](/meditaciok) találod, a mantrákat (77 nyílt mantrát, szöveggel, kiejtéssel és jelentéssel) a [Mantrák Gyűjteményében](/mantrak). Mindkettő a [Tudástár](/tudastar) része, ahol egy keresővel a 443 adatlap mindegyikét eléred.
 
 ## Mi segít, mielőtt leülsz?
 

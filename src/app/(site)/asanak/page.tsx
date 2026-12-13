@@ -64,7 +64,7 @@ export default function AsanasPage() {
       <aside className="mt-8 flex max-w-3xl gap-3 rounded-lg border border-alert/30 bg-paper-deep/50 p-4 text-sm leading-relaxed text-ink-soft">
         <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-alert" aria-hidden />
         <p>
-          Az enciklopédia ismeretterjesztő célú, nem orvosi tanács, és nem helyettesíti a képzett oktatót. Az adatlapok a
+          A gyűjtemény ismeretterjesztő célú, nem orvosi tanács, és nem helyettesíti a képzett oktatót. Az adatlapok a
           testhelyzeteket mutatják be, nem vezetett gyakorlások. Sérülés, gerinc- vagy ízületi betegség, magas vérnyomás,
           zöldhályog vagy várandósság esetén előbb egyeztess orvosoddal; a fordított és a haladó helyzeteket tanártól tanuld.
         </p>
@@ -120,11 +120,11 @@ export default function AsanasPage() {
       <p className="mt-16 max-w-3xl text-sm text-ink-soft">
         A jóga következő lépcsőiről külön gyűjtemény szól:{" "}
         <Link href="/legzestechnikak" className={linkClass}>
-          A Légzéstechnikák Enciklopédiája
+          A Légzéstechnikák Gyűjteménye
         </Link>{" "}
         és{" "}
         <Link href="/meditaciok" className={linkClass}>
-          A Meditációk Enciklopédiája
+          A Meditációk Gyűjteménye
         </Link>
         .
       </p>

@@ -11,7 +11,7 @@ import { sendEncyclopediaFeedback, type FeedbackState } from "@/app/(site)/tudas
 const label = "mb-1.5 block text-sm text-ink";
 
 /**
- * Visszajelző űrlap az enciklopédiák aljára: vélemény, hiány, hiba vagy ötlet, Bálintnak e-mailben.
+ * Visszajelző űrlap a gyűjtemények aljára: vélemény, hiány, hiba vagy ötlet, Bálintnak e-mailben.
  * A `collection` a levél tárgyába kerül; az oldal címét a böngészőből veszi.
  */
 export function EncyclopediaFeedback({ collection }: { collection: string }) {
@@ -22,7 +22,7 @@ export function EncyclopediaFeedback({ collection }: { collection: string }) {
   return (
     <section aria-labelledby="visszajelzes" className="mt-20 max-w-3xl rounded-xl border border-line bg-paper-deep/40 p-5 sm:p-7">
       <h2 id="visszajelzes" className="font-serif text-2xl text-forest sm:text-3xl">
-        Visszajelzés az enciklopédiáról
+        Visszajelzés a gyűjteményről
       </h2>
       <p className="mt-2 leading-relaxed text-ink-soft">
         Hasznosnak találtad? Valami hiányzik, vagy hibát látsz? Írd meg nekem: minden üzenetet elolvasok, és szükség esetén javítok.

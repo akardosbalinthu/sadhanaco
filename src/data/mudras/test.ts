@@ -21,10 +21,10 @@ export const MUDRAS_TEST: Mudra[] = [
     synonyms: ["Shambhavi mudra", "Bhrúmadhja dristi"],
     kind: "fej",
     sources: ["Hatha-jóga-pradípiká, 4. fejezet", "Ghéranda-szamhitá, 3. fejezet"],
-    summary: "A tekintet a szemöldökköz felé fordul, miközben a figyelem befelé irányul. A meditációs enciklopédiában külön adatlapja van.",
+    summary: "A tekintet a szemöldökköz felé fordul, miközben a figyelem befelé irányul. A meditációs gyűjteményben külön adatlapja van.",
     form: "Nyitott vagy félig nyitott szemmel a tekintet finoman felfelé, a szemöldökköz irányába fordul.",
     history:
-      "A Hatha-jóga-pradípiká a befelé forduló figyelem jeleként írja le: a tekintet kifelé irányul, de a gyakorló nem lát. A Ghéranda-szamhitá a mudrák között tárgyalja. Részletes leírása a Meditációk Enciklopédiájában található.",
+      "A Hatha-jóga-pradípiká a befelé forduló figyelem jeleként írja le: a tekintet kifelé irányul, de a gyakorló nem lát. A Ghéranda-szamhitá a mudrák között tárgyalja. Részletes leírása a Meditációk Gyűjteményében található.",
     science: {
       body: "Célzott kutatás nincs. Hosszan tartva a szemizmok elfáradhatnak, és fejfájást okozhat.",
       evidence: "nincs",
@@ -87,7 +87,7 @@ export const MUDRAS_TEST: Mudra[] = [
     summary: "Az ajkak csőrszerűen előrecsücsörödnek, és ezen át lassan, hűvösen áramlik be a levegő. Légzéstechnikaként külön adatlapja van.",
     form: "Az ajkak előrecsücsörödnek, mint a varjú csőre; a tekintet lehet az orr hegyén.",
     history:
-      "A Ghéranda-szamhitá a mudrák között írja le, a varjú csőréről elnevezve. Hűtő légzésként a szítalí és a szítkárí rokona. Részletes leírása a Légzéstechnikák Enciklopédiájában található.",
+      "A Ghéranda-szamhitá a mudrák között írja le, a varjú csőréről elnevezve. Hűtő légzésként a szítalí és a szítkárí rokona. Részletes leírása a Légzéstechnikák Gyűjteményében található.",
     science: { body: "Célzott kutatás nincs. A szájon át végzett, lassú belégzés a lassú légzés általános élettani hatásaival járhat.", evidence: "nincs" },
     contraindications: { level: "alap", items: ["Hideg, poros levegőben vagy légúti fertőzésnél kerüld, mert a szájon át belélegzett levegő nem melegszik és nem szűrődik."] },
     related: [{ kind: "legzes", slug: "kaki-mudra" }],
@@ -125,7 +125,7 @@ export const MUDRAS_TEST: Mudra[] = [
     summary: "Levegő nyelése a szájon át, ahogy a kígyó iszik. Légzéstechnikaként külön adatlapja van.",
     form: "A száj enyhén nyitva, a levegő nyelésszerűen jut a nyelőcső felé, majd a böfögéssel távozik.",
     history:
-      "A Ghéranda-szamhitá a mudrák között írja le, és az emésztőrendszer erősítését tulajdonítja neki; ez hagyományos állítás. Részletes leírása a Légzéstechnikák Enciklopédiájában található.",
+      "A Ghéranda-szamhitá a mudrák között írja le, és az emésztőrendszer erősítését tulajdonítja neki; ez hagyományos állítás. Részletes leírása a Légzéstechnikák Gyűjteményében található.",
     science: { body: "Kutatás nincs. A levegő nyelése puffadást és gyomorpanaszt okozhat.", evidence: "nincs" },
     contraindications: { level: "fokozott", items: ["Reflux, gyomorfekély, nyelési zavar esetén kerüld.", "Teli gyomorral ne végezd."] },
     related: [{ kind: "legzes", slug: "bhudzsangini-mudra" }],

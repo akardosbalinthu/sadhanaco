@@ -67,7 +67,7 @@ export default async function KnowledgePage() {
       map: "/legzestechnikak/iranyzatok",
       mapLabel: "Az irányzatok térképe",
       icon: Waves,
-      title: "A Légzéstechnikák Enciklopédiája",
+      title: "A Légzéstechnikák Gyűjteménye",
       count: BREATHWORKS.length,
       unit: "légzéstechnika",
       groups: SCHOOL_ORDER.map((s) => ({ id: s, label: SCHOOLS[s].short, href: `/legzestechnikak?iranyzat=${s}` })),
@@ -80,7 +80,7 @@ export default async function KnowledgePage() {
       map: "/meditaciok/hagyomanyok",
       mapLabel: "A hagyományok térképe",
       icon: BookOpen,
-      title: "A Meditációk Enciklopédiája",
+      title: "A Meditációk Gyűjteménye",
       count: MEDITATIONS.length,
       unit: "meditációs technika",
       groups: TRADITION_ORDER.map((t) => ({ id: t, label: TRADITIONS[t].short, href: `/meditaciok?hagyomany=${t}` })),
@@ -93,7 +93,7 @@ export default async function KnowledgePage() {
       map: "/mantrak/hagyomanyok",
       mapLabel: "A hagyományok térképe",
       icon: Music2,
-      title: "A Mantrák Enciklopédiája",
+      title: "A Mantrák Gyűjteménye",
       count: MANTRAS.length,
       unit: "nyílt mantra",
       groups: MANTRA_TRADITION_ORDER.map((t) => ({ id: t, label: MANTRA_TRADITIONS[t].short, href: `/mantrak?hagyomany=${t}` })),
@@ -116,9 +116,9 @@ export default async function KnowledgePage() {
             author: { "@id": absoluteUrl("/#balint") },
             hasPart: [
               { "@type": "CollectionPage", name: ASANA_COLLECTION, url: absoluteUrl("/asanak") },
-              { "@type": "CollectionPage", name: "A Légzéstechnikák Enciklopédiája", url: absoluteUrl("/legzestechnikak") },
-              { "@type": "CollectionPage", name: "A Meditációk Enciklopédiája", url: absoluteUrl("/meditaciok") },
-              { "@type": "CollectionPage", name: "A Mantrák Enciklopédiája", url: absoluteUrl("/mantrak") },
+              { "@type": "CollectionPage", name: "A Légzéstechnikák Gyűjteménye", url: absoluteUrl("/legzestechnikak") },
+              { "@type": "CollectionPage", name: "A Meditációk Gyűjteménye", url: absoluteUrl("/meditaciok") },
+              { "@type": "CollectionPage", name: "A Mantrák Gyűjteménye", url: absoluteUrl("/mantrak") },
             ],
           }),
         }}
@@ -188,7 +188,7 @@ export default async function KnowledgePage() {
         <h2 id="tovabbi-gyujtemenyek" className="font-serif text-3xl text-forest">
           További gyűjtemények
         </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">Az enciklopédiák mellett: kéztartások és zárak, az életmód hat pillére, gyakori tévhitek és a hagyományok alapszövegei.</p>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">A négy gyűjtemény mellett: kéztartások és zárak, az életmód hat pillére, gyakori tévhitek és a hagyományok alapszövegei.</p>
         <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           <li className="min-w-0">
             <Link href="/mudrak" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">

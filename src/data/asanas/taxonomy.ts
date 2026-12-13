@@ -1,7 +1,7 @@
 import type { AsanaCategoryId, AsanaGoalId, AsanaLevelId, AsanaRiskId, BodyAreaId, CautionLevel, Difficulty, EvidenceLevel } from "@/types/asana";
 
 /** A gyűjtemény neve. */
-export const ASANA_COLLECTION = "Az Ászanák Enciklopédiája";
+export const ASANA_COLLECTION = "Az Ászanák Gyűjteménye";
 
 /** Testhelyzet-családok, a gyakorlási sorrendhez igazodva. */
 export const CATEGORIES: Record<AsanaCategoryId, { label: string; short: string; description: string }> = {

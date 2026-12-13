@@ -275,7 +275,7 @@ export const JOGA: GlossaryEntry[] = [
     category: "joga",
     short: "Szó szerint látás, tekintet. Az a pont, amelyre a jógagyakorlás vagy a meditáció közben a tekintet nyugszik, például az orrhegy, a szemöldökök köze vagy a köldök.",
     body:
-      "A rögzített tekintet segíti az egyensúlyt és az összpontosítást. Az Ászanák Enciklopédiája minden testhelyzethez megadja a hagyományos tekintetpontot.",
+      "A rögzített tekintet segíti az egyensúlyt és az összpontosítást. Az Ászanák Gyűjteménye minden testhelyzethez megadja a hagyományos tekintetpontot.",
     related: ["aszana", "mudra"],
     match: ["drisht*", "drist*", "tekintetpont*"],
   },
@@ -313,7 +313,7 @@ export const JOGA: GlossaryEntry[] = [
     short:
       "Szó szerint „az elme eszköze”. Ismételt szótag, szó vagy mondat, amelyet hangosan, suttogva vagy gondolatban ismételnek, a figyelem összeszedésére vagy odaadó gyakorlatként.",
     body:
-      "A mantra a hindu, a buddhista, a szikh és a dzsain hagyományban is központi szerepű, és rokon gyakorlatai a keresztény és a szúfi hagyományban is megtalálhatók. A Mantrák Enciklopédiája csak nyílt, beavatás nélkül is tanított mantrákat közöl.",
+      "A mantra a hindu, a buddhista, a szikh és a dzsain hagyományban is központi szerepű, és rokon gyakorlatai a keresztény és a szúfi hagyományban is megtalálhatók. A Mantrák Gyűjteménye csak nyílt, beavatás nélkül is tanított mantrákat közöl.",
     known:
       "Kutatások szerint a mantraismétlés csökkentheti a gondolati elkalandozást és a stresszt, hasonlóan más figyelemösszpontosító gyakorlatokhoz. A mantrák „rezgésének” különleges egészségi hatásáról szóló állítások nem igazoltak.",
     related: ["dzsapa", "kirtan", "bhakti"],

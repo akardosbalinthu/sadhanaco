@@ -1,5 +1,5 @@
 /**
- * Kapcsolatok a négy enciklopédia között (ászana, légzéstechnika, meditáció, mantra).
+ * Kapcsolatok a négy gyűjtemény között (ászana, légzéstechnika, meditáció, mantra).
  * Kézzel összeállított párok, mindegyikhez egy rövid, mindkét irányból olvasható indoklással.
  * A visszafelé mutató linkek ebből automatikusan keletkeznek.
  *

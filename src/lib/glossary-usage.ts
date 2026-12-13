@@ -23,7 +23,7 @@ function strings(value: unknown, out: string[] = []): string[] {
 type Doc = { text: string; use: GlossaryUse };
 let docs: Doc[] | null = null;
 
-/** Az enciklopédia-adatlapok és az életmódorvoslási lapok teljes szövege (buildkor egyszer összeállítva). */
+/** A gyűjtemény-adatlapok és az életmódorvoslási lapok teljes szövege (buildkor egyszer összeállítva). */
 function collectionDocs(): Doc[] {
   if (docs) return docs;
   const sources: { items: { slug: string; name: string }[]; base: string; collection: string }[] = [

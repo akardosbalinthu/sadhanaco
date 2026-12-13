@@ -1,6 +1,6 @@
 /**
  * Ászana-gyakorlástervező (2026. december 10., Bálint kérésére).
- * Néhány kérdés alapján egyéni ászanasort állít össze az enciklopédia adataiból. A válaszokat egy rövid kód
+ * Néhány kérdés alapján egyéni ászanasort állít össze a gyűjtemény adataiból. A válaszokat egy rövid kód
  * tárolja (a teljes terv linkje ebből készül), a terv determinisztikus: ugyanarra a kódra mindig ugyanazt adja.
  * Biztonság: a „felügyeletet igényel” helyzetek soha nem kerülnek bele; a megjelölt panaszokhoz tartozó helyzetek
  * közül a fokozott óvatosságot kívánók és a haladók kimaradnak, az alapszintűek módosítási tanáccsal maradnak.
@@ -89,7 +89,7 @@ export const BLOCK_TEXT: Record<BlockingFlag, { title: string; paragraphs: strin
     title: "Várandósság alatt egyéni figyelem kell",
     paragraphs: [
       "A várandósság hétről hétre változtatja, mi biztonságos: a hason fekvő, a mély csavaró, az erős hasizom-munkát kívánó és a fordított helyzetek egy része kerülendő, és sok minden a terhesség szakaszán múlik. Ezt egy automatikus terv nem tudja felelősen követni, ezért itt nem készítek tervet.",
-      "Keress várandós jógában képzett oktatót, és a kezdés előtt beszéld meg az orvosoddal vagy a szülésznőddel. Az enciklopédia adatlapjain minden helyzetnél külön jelzem, ha várandósság alatt módosítani kell.",
+      "Keress várandós jógában képzett oktatót, és a kezdés előtt beszéld meg az orvosoddal vagy a szülésznőddel. A gyűjtemény adatlapjain minden helyzetnél külön jelzem, ha várandósság alatt módosítani kell.",
     ],
   },
   serv: {
@@ -103,7 +103,7 @@ export const BLOCK_TEXT: Record<BlockingFlag, { title: string; paragraphs: strin
     title: "Friss műtét után előbb az orvosod szava számít",
     paragraphs: [
       "A műtét utáni hónapokban a gyógyuló szövetek terhelhetősége egyéni: a műtét helyétől, típusától és a gyógyulás menetétől függ. Ezt egy automatikus terv nem tudja felelősen követni, ezért itt nem készítek tervet.",
-      "Kérdezd meg az orvosodat, mikor és milyen mozgást kezdhetsz, és ha lehet, gyógytornásszal indulj. Az enciklopédia adatlapjain minden helyzetnél megtalálod, mire kell figyelni.",
+      "Kérdezd meg az orvosodat, mikor és milyen mozgást kezdhetsz, és ha lehet, gyógytornásszal indulj. A gyűjtemény adatlapjain minden helyzetnél megtalálod, mire kell figyelni.",
     ],
   },
 };

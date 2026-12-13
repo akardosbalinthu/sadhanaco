@@ -126,7 +126,7 @@ export function confirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent): strin
     "Az esten mindenki a saját tempójában és a saját határain belül gyakorol: bármikor lassíthatsz, megállhatsz, vagy átválthatsz nyugodt légzésre. Ha szédülsz, zsibbadást vagy rosszullétet érzel, állj meg, ülj le, és szólj nekem.",
     ...(entries.length
       ? [
-          `Ha előre olvasnál a gyakorlatról, a lenti ${entries.length > 1 ? "linkeken" : "linken"} megtalálod az ismertetőjét az enciklopédiámban: eredete, menete, tudományos háttere és a kockázatai.`,
+          `Ha előre olvasnál a gyakorlatról, a lenti ${entries.length > 1 ? "linkeken" : "linken"} megtalálod az ismertetőjét a gyűjteményemben: eredete, menete, tudományos háttere és a kockázatai.`,
         ]
       : []),
     `${two ? "Ha valamelyikőtök mégsem tud eljönni, a jegyet" : "Ha mégsem tudsz eljönni, a jegyedet"} átadhatod valaki másnak: elég, ha válaszolsz erre a levélre, és megírod az új résztvevő nevét és e-mail-címét.`,
@@ -156,10 +156,10 @@ export function trainingConfirmationParagraphs(reg: ConfirmReg, ev: ConfirmEvent
 }
 
 const ENCYCLOPEDIA: Record<TechEntry["kind"], string> = {
-  a: "Ászanák Enciklopédiája",
-  m: "Meditációk Enciklopédiája",
-  b: "Légzéstechnikák Enciklopédiája",
-  t: "Mantrák Enciklopédiája",
+  a: "Ászanák Gyűjteménye",
+  m: "Meditációk Gyűjteménye",
+  b: "Légzéstechnikák Gyűjteménye",
+  t: "Mantrák Gyűjteménye",
 };
 
 /** Az est leírásában linkelt Tudástár-adatlapok (ászana, meditáció, légzéstechnika, mantra), ismétlés nélkül. */

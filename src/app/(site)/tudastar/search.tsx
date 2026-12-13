@@ -9,7 +9,7 @@ export type { KnowledgeItem };
 
 const LIMIT = 8;
 
-/** Közös kereső a négy enciklopédiában: név, eredeti megnevezés, nemzetközi név, szinonimák és hagyomány szerint. */
+/** Közös kereső a négy gyűjteményben: név, eredeti megnevezés, nemzetközi név, szinonimák és hagyomány szerint. */
 export function KnowledgeSearch({ items }: { items: KnowledgeItem[] }) {
   const [q, setQ] = useState("");
   const results = useMemo(() => {
@@ -28,7 +28,7 @@ export function KnowledgeSearch({ items }: { items: KnowledgeItem[] }) {
   return (
     <div>
       <label htmlFor="tudastar-kereso" className="text-sm font-medium text-forest">
-        Keresés mind a négy enciklopédiában
+        Keresés mind a négy gyűjteményben
       </label>
       <div className="relative mt-2">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" aria-hidden />

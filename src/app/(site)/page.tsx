@@ -58,7 +58,7 @@ const FREE_TOOLS = [
     event: "fooldal-tudastar",
     tag: `Tudástár · ${ENTRY_COUNT} adatlap`,
     title: "Ászanák, légzés, meditáció, mantrák",
-    text: "Négy enciklopédia kereshetően, kutatási háttérrel és ellenjavallatokkal; a légzéstechnikákhoz ütemezővel.",
+    text: "Négy gyűjtemény kereshetően, kutatási háttérrel és ellenjavallatokkal; a légzéstechnikákhoz ütemezővel.",
     cta: "Megnyitom a Tudástárat",
   },
   {

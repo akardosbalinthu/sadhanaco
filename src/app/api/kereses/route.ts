@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { knowledgeItems } from "@/lib/knowledge-index";
 
 /**
- * A fejléc keresőjének indexe (2026. december 10.): a négy enciklopédia tételei, buildkor egyszer elkészítve.
+ * A fejléc keresőjének indexe (2026. december 10.): a négy gyűjtemény tételei, buildkor egyszer elkészítve.
  * A kereső csak megnyitáskor tölti le, így az oldalak betöltését nem lassítja.
  */
 export const dynamic = "force-static";

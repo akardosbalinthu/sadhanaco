@@ -10,11 +10,11 @@ import { MANTRA_BASICS } from "@/data/encyclopedia-basics";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: `A Mantrák Enciklopédiája: ${MANTRAS.length} nyílt mantra, ${TRADITION_ORDER.length} hagyomány`,
+  title: `A Mantrák Gyűjteménye: ${MANTRAS.length} nyílt mantra, ${TRADITION_ORDER.length} hagyomány`,
   description:
     "Nyílt mantrák kilenc hagyományból: szöveg, magyar kiejtés, jelentés, eredet és kutatások. Védikus békefohászok, kírtanok, köztük a Tina Turner által énekeltek.",
   path: "/mantrak",
-  shareTitle: "A Mantrák Enciklopédiája · Kardos Bálint",
+  shareTitle: "A Mantrák Gyűjteménye · Kardos Bálint",
 });
 
 export default function MantraEncyclopediaPage() {
@@ -29,7 +29,7 @@ export default function MantraEncyclopediaPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            name: "A Mantrák Enciklopédiája",
+            name: "A Mantrák Gyűjteménye",
             url: absoluteUrl("/mantrak"),
             inLanguage: "hu-HU",
             author: { "@id": absoluteUrl("/#balint") },
@@ -46,7 +46,7 @@ export default function MantraEncyclopediaPage() {
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title={"A Mantrák Enciklopédiája"}>
+      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title={"A Mantrák Gyűjteménye"}>
         <p>
           {MANTRAS.length} mantra {TRADITION_ORDER.length} hagyományból, a védikus békefohászoktól a kírtanokon át a
           szikh, dzsain és buddhista recitációkig. Minden adatlapon megtalálod a mantra szövegét, magyar kiejtését,
@@ -62,7 +62,7 @@ export default function MantraEncyclopediaPage() {
       <aside className="mt-8 flex max-w-3xl gap-3 rounded-lg border border-line bg-paper-deep/50 p-4 text-sm leading-relaxed text-ink-soft">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden />
         <p>
-          Az enciklopédia ismeretterjesztő célú: nem vallási tanítás, és nem helyettesíti a hagyományok képzett
+          A gyűjtemény ismeretterjesztő célú: nem vallási tanítás, és nem helyettesíti a hagyományok képzett
           tanítóit vagy az orvosi, pszichológiai ellátást. A mantrák élő vallási hagyományok részei; az adatlapok
           azt is leírják, hogyan lehet őket tisztelettel használni.
         </p>
@@ -157,7 +157,7 @@ export default function MantraEncyclopediaPage() {
           ))}
         </ul>
       </section>
-      <EncyclopediaFeedback collection={"A Mantrák Enciklopédiája"} />
+      <EncyclopediaFeedback collection={"A Mantrák Gyűjteménye"} />
     </main>
   );
 }

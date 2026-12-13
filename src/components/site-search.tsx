@@ -26,11 +26,11 @@ const QUICK = [
   { href: "/eletmod-terkep", label: "Életmód-térkép", note: "3 perces önfelmérés" },
   { href: "/asanak/tervezo", label: "Ászana-gyakorlástervező", note: "egyéni ászanasorozat" },
   { href: "/elo-esemenyek", label: "Élő események: Bevezetés a Jelenlétbe tréning és Meditációs Estek", note: "Budapest" },
-  { href: "/tudastar", label: "Tudástár", note: "mind a négy enciklopédia" },
+  { href: "/tudastar", label: "Tudástár", note: "mind a négy gyűjtemény" },
 ];
 
 /**
- * Kereső a fejlécben (2026. december 10.): bármelyik oldalról megnyitható (gomb, „/” vagy Ctrl+K), a négy enciklopédiában keres,
+ * Kereső a fejlécben (2026. december 10.): bármelyik oldalról megnyitható (gomb, „/” vagy Ctrl+K), a négy gyűjteményben keres,
  * ékezet nélkül és kisebb elgépeléssel is. Az index csak az első megnyitáskor töltődik le (/api/kereses).
  */
 export function SiteSearch({ buttonClassName = "" }: { buttonClassName?: string }) {

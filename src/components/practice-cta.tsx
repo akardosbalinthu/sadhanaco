@@ -2,7 +2,7 @@ import Link from "next/link";
 import { INTRO } from "@/lib/intro";
 
 /**
- * Diszkrét ajánló az enciklopédia-adatlapok szakmai részének végén. 2026. december 12-től (Bálint kérése) elsősorban az
+ * Diszkrét ajánló a gyűjtemény-adatlapok szakmai részének végén. 2026. december 12-től (Bálint kérése) elsősorban az
  * élő alkalmakat ajánlja: az egynapos tréninget, utána a Meditációs Estet; az ingyenes bevezető csak szöveges link.
  * Nem állítja, hogy az adott technika szerepel a tréningen vagy a Társaság programjában.
  */

@@ -42,11 +42,11 @@ Stressz alatt a légzés gyakran feljebb csúszik a mellkasba, és a nyak, a vá
 
 Egy egyszerű megfigyelés: tedd az egyik kezed a mellkasodra, a másikat a hasadra, és lélegezz néhányat úgy, ahogy szoktál. Melyik kéz mozdul többet? Ha a felső, az nem hiba. Csak információ arról, hogy a tested most milyen üzemmódban van.
 
-Részletesebben: [rekeszlégzés a Légzéstechnikák Enciklopédiájában](/legzestechnikak/rekeszlegzes).
+Részletesebben: [rekeszlégzés a Légzéstechnikák Gyűjteményében](/legzestechnikak/rekeszlegzes).
 
 ## A legfontosabb légzőgyakorlatok stressz és szorongás ellen
 
-Az alábbi technikák a legtöbb egészséges felnőtt számára biztonságosak, és a legjobban kutatottak közé tartoznak. Mindegyik adatlapját megtalálod a [Légzéstechnikák Enciklopédiájában](/legzestechnikak), részletes ritmussal, élettani magyarázattal és ellenjavallatokkal.
+Az alábbi technikák a legtöbb egészséges felnőtt számára biztonságosak, és a legjobban kutatottak közé tartoznak. Mindegyik adatlapját megtalálod a [Légzéstechnikák Gyűjteményében](/legzestechnikak), részletes ritmussal, élettani magyarázattal és ellenjavallatokkal.
 
 Az öt technika adatlapján légzésütemező is van, hogy ne a számolásra kelljen figyelned. Elfogadod a rövid biztonsági tudnivalót, kiválasztod, hány percig vagy hány körön át gyakorolsz (az ütemező csak a kezdőknek ajánlott mennyiséget kínálja fel), és egy kör vezet: belégzésre kitágul, kilégzésre összehúzódik, tartásnál megáll. Kérhetsz halk hangjelzést vagy rezgést a fázisváltásnál, így csukott szemmel is követheted. Este sötét, teljes képernyős módban fut, és amíg gyakorolsz, a kijelző nem alszik el.
 
@@ -138,7 +138,7 @@ A lassú, nyugodt légzőgyakorlatok a legtöbb egészséges felnőtt számára 
 - **Az erős, gyors légzéstechnikák** (például a Wim Hof-féle vagy a holotróp légzés) más kategória: ezek nem nyugtatnak, hanem erős élettani hatást váltanak ki. Soha ne végezd őket vízben, víz közelében vagy vezetés közben.
 - **Ha a szorongásod tartós,** napokig vagy hetekig tart, vagy akadályoz a hétköznapokban, fordulj orvoshoz vagy pszichológushoz. A légzés jól kiegészíti a kezelést, de nem helyettesíti.
 
-A Légzéstechnikák Enciklopédiájában minden technikánál jelölöm az óvatossági szintet és az ellenjavallatokat. A felügyeletet igénylő technikáknál ütemező sincs, mert azokat nem egyedül, képernyő előtt érdemes megtanulni. Hogy mi alapján jelölök, és milyen forrásokkal dolgozom, a [módszertani oldalon](/tudastar/modszertan) írom le.
+A Légzéstechnikák Gyűjteményében minden technikánál jelölöm az óvatossági szintet és az ellenjavallatokat. A felügyeletet igénylő technikáknál ütemező sincs, mert azokat nem egyedül, képernyő előtt érdemes megtanulni. Hogy mi alapján jelölök, és milyen forrásokkal dolgozom, a [módszertani oldalon](/tudastar/modszertan) írom le.
 
 ## Gyakori kérdések
 
@@ -170,7 +170,7 @@ Ha előbb csak egy estére jönnél, egy [Meditációs Esten](/elo-esemenyek#nyi
 
 Otthon, a saját tempódban is elkezdheted: az ingyenes, 14 napos bevezetőben ([A Jelenlét Alapjai](/ingyenes)) naponta küldök egy rövid levelet egy pár perces feladattal, eszköz és előképzettség nélkül.
 
-A légzéstechnikák teljes gyűjteményét (84 technika) a [Légzéstechnikák Enciklopédiájában](/legzestechnikak) találod. Ha egy technika nevére emlékszel, a fejléc keresője elgépelve, ékezet nélkül is megtalálja. A krónikus stressz hátteréről itt írtam: [Krónikus stressz: tünetek és út vissza a nyugalomhoz](/blog/kronikus-stressz-tunetei).
+A légzéstechnikák teljes gyűjteményét (84 technika) a [Légzéstechnikák Gyűjteményében](/legzestechnikak) találod. Ha egy technika nevére emlékszel, a fejléc keresője elgépelve, ékezet nélkül is megtalálja. A krónikus stressz hátteréről itt írtam: [Krónikus stressz: tünetek és út vissza a nyugalomhoz](/blog/kronikus-stressz-tunetei).
 
 ---
 

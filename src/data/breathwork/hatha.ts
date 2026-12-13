@@ -1639,7 +1639,7 @@ export const hatha: Breathwork[] = [
       body: "A Ghéranda-szamhitá harmadik fejezete a mudrákat (pecséteket) sorolja fel. A bhudzsanginí mudrá leírása szerint a gyakorló kitárja a száját, és a torkán át levegőt szív be; a szöveg szerint ez legyőzi a has betegségeit, különösen az emésztési zavarokat. A neve a kígyó (bhudzsanga) levegőt nyelő mozdulatára utal.\n\nA modern hatha-jóga tanítók közül Szvámí Szatjánanda iskolája említi a tisztító gyakorlatok között.",
     },
     method: {
-      body: "A gyakorló egyenes gerinccel ül, a száját kissé kinyitja, a nyakát enyhén előretolja, mintha egy kígyó szívná a levegőt. Lassan levegőt szív be a száján, és a torok nyelő mozdulatával a levegőt a nyelőcső felé irányítja, nem a tüdőbe. Rövid megtartás után a levegőt böfögéssel vagy lassan kiengedi.\n\nAz enciklopédia a technikát ismerteti; tanár nélkül nem ajánlott, mert a lenyelt levegő kellemetlen puffadást okozhat.",
+      body: "A gyakorló egyenes gerinccel ül, a száját kissé kinyitja, a nyakát enyhén előretolja, mintha egy kígyó szívná a levegőt. Lassan levegőt szív be a száján, és a torok nyelő mozdulatával a levegőt a nyelőcső felé irányítja, nem a tüdőbe. Rövid megtartás után a levegőt böfögéssel vagy lassan kiengedi.\n\nAz gyűjtemény a technikát ismerteti; tanár nélkül nem ajánlott, mert a lenyelt levegő kellemetlen puffadást okozhat.",
       mechanics: [
         "Kissé nyitott száj, előretolt nyak",
         "A garat és a nyelőcső nyelő mozdulata (aerofágia)",
@@ -1713,7 +1713,7 @@ export const hatha: Breathwork[] = [
       body: "Patandzsali a légzésszabályozás három mozzanatát írja le: a kifelé (báhja), a befelé (ábhjantara) és a megállított (sztambha) légzést. A külső visszatartás a hatha-jógában báhja kumbhaka néven ismert, és a három zár (bandha) kíséri.\n\nA „báhja pránájáma” mint önálló gyakorlat Bábá Rámdév indiai pránájáma-sorából terjedt el, ahol a hét alapgyakorlat egyike.",
     },
     method: {
-      body: "A gyakorló egyenes gerinccel ül, mélyen belélegzik, majd teljesen kilélegzik. Üres tüdővel az állát a mellkasához közelíti (torokzár), a hasfalat befelé és felfelé húzza a bordák alá (haszár), és a medencefeneket enyhén megemeli (gátzár). Kényelmes ideig így marad, majd a zárakat a gátzártól kezdve oldja, a fejét felemeli, és lassan belélegzik. Néhány természetes lélegzet után ismétel.\n\nAz enciklopédia a technikát ismerteti; tanár nélkül, különösen a hasi zár miatt, nem ajánlott.",
+      body: "A gyakorló egyenes gerinccel ül, mélyen belélegzik, majd teljesen kilélegzik. Üres tüdővel az állát a mellkasához közelíti (torokzár), a hasfalat befelé és felfelé húzza a bordák alá (haszár), és a medencefeneket enyhén megemeli (gátzár). Kényelmes ideig így marad, majd a zárakat a gátzártól kezdve oldja, a fejét felemeli, és lassan belélegzik. Néhány természetes lélegzet után ismétel.\n\nAz gyűjtemény a technikát ismerteti; tanár nélkül, különösen a hasi zár miatt, nem ajánlott.",
       mechanics: [
         "Teljes kilégzés, majd üres tüdővel végzett tartás",
         "Dzsálandhara bandha (torokzár), uddijána bandha (haszár), múla bandha (gátzár)",

@@ -4,7 +4,7 @@ import { z } from "zod";
 import { sendEmail } from "@/lib/email";
 import { absoluteUrl } from "@/lib/seo";
 
-/** Az enciklopédiákról érkező jelzések címzettje (Bálint kérése, 2026. december 7.). */
+/** A gyűjteményekről érkező jelzések címzettje (Bálint kérése, 2026. december 7.). */
 const FEEDBACK_TO = "akardosbalint.hu@gmail.com";
 
 export type FeedbackState = { status: "idle" } | { status: "error"; message: string } | { status: "done" };
@@ -51,7 +51,7 @@ export async function sendEncyclopediaFeedback(_prev: FeedbackState, fd: FormDat
 
   const res = await sendEmail(
     FEEDBACK_TO,
-    `Enciklopédia-visszajelzés: ${d.collection}`,
+    `Gyűjtemény-visszajelzés: ${d.collection}`,
     [
       `Új visszajelzés érkezett: ${d.collection}`,
       `Oldal: ${absoluteUrl(d.path)}`,

@@ -12,10 +12,10 @@ export type KnowledgeItem = {
 };
 
 export const KIND = {
-  a: { label: "Az Ászanák Enciklopédiája", short: "Ászana", base: "/asanak", all: "/asanak?q=" },
-  b: { label: "A Légzéstechnikák Enciklopédiája", short: "Légzéstechnika", base: "/legzestechnikak", all: "/legzestechnikak?q=" },
-  m: { label: "A Meditációk Enciklopédiája", short: "Meditáció", base: "/meditaciok", all: "/meditaciok?q=" },
-  t: { label: "A Mantrák Enciklopédiája", short: "Mantra", base: "/mantrak", all: "/mantrak?q=" },
+  a: { label: "Az Ászanák Gyűjteménye", short: "Ászana", base: "/asanak", all: "/asanak?q=" },
+  b: { label: "A Légzéstechnikák Gyűjteménye", short: "Légzéstechnika", base: "/legzestechnikak", all: "/legzestechnikak?q=" },
+  m: { label: "A Meditációk Gyűjteménye", short: "Meditáció", base: "/meditaciok", all: "/meditaciok?q=" },
+  t: { label: "A Mantrák Gyűjteménye", short: "Mantra", base: "/mantrak", all: "/mantrak?q=" },
   u: { label: "Ülés és kellékek", short: "Ülés", base: "/tudastar/ules", all: null },
   f: { label: "Fogalomtár", short: "Fogalom", base: "/fogalomtar", all: null },
   k: { label: "Kutatástár", short: "Kutatás", base: "/kutatastar", all: null },
@@ -25,7 +25,7 @@ export const KIND = {
   s: { label: "Klasszikus szövegek", short: "Szöveg", base: "/klasszikus-szovegek", all: null },
 } as const;
 
-/** A négy enciklopédia (a Tudástár keresőjének oszlopai); a többi gyűjtemény találatai alattuk, közös listában jelennek meg. */
+/** A négy gyűjtemény (a Tudástár keresőjének oszlopai); a többi gyűjtemény találatai alattuk, közös listában jelennek meg. */
 export const ENCYCLOPEDIA_KINDS = ["a", "b", "m", "t"] as const;
 
 /** A tétel címe: saját cím, vagy a gyűjtemény alapcíme és a slug. */

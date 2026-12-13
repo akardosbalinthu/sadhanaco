@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ]),
     description: b.summary.length > 155 ? `${b.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : b.summary,
     path: `/legzestechnikak/${b.slug}`,
-    shareTitle: `${b.name} · A Légzéstechnikák Enciklopédiája`,
+    shareTitle: `${b.name} · A Légzéstechnikák Gyűjteménye`,
   });
 }
 
@@ -172,7 +172,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
               about: { "@type": "Thing", name: b.international, alternateName: [b.name, b.original.text, ...b.synonyms] },
               author: { "@id": absoluteUrl("/#balint") },
               publisher: { "@id": absoluteUrl("/#organization") },
-              isPartOf: { "@type": "CollectionPage", name: "A Légzéstechnikák Enciklopédiája", url: absoluteUrl("/legzestechnikak") },
+              isPartOf: { "@type": "CollectionPage", name: "A Légzéstechnikák Gyűjteménye", url: absoluteUrl("/legzestechnikak") },
               image: [absoluteUrl("/opengraph-image.png")],
             },
             {
@@ -180,7 +180,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
               "@type": "BreadcrumbList",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Tudástár", item: absoluteUrl("/tudastar") },
-                { "@type": "ListItem", position: 2, name: "A Légzéstechnikák Enciklopédiája", item: absoluteUrl("/legzestechnikak") },
+                { "@type": "ListItem", position: 2, name: "A Légzéstechnikák Gyűjteménye", item: absoluteUrl("/legzestechnikak") },
                 { "@type": "ListItem", position: 3, name: s.label, item: absoluteUrl(`/legzestechnikak/iranyzatok#${b.school}`) },
                 { "@type": "ListItem", position: 4, name: b.name, item: url },
               ],
@@ -199,7 +199,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           <li aria-hidden>·</li>
           <li>
             <Link href="/legzestechnikak" className={linkClass}>
-              A Légzéstechnikák Enciklopédiája
+              A Légzéstechnikák Gyűjteménye
             </Link>
           </li>
           <li aria-hidden>·</li>
@@ -396,7 +396,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           </Link>
         )}
       </nav>
-      <EncyclopediaFeedback collection={`A Légzéstechnikák Enciklopédiája · ${b.name}`} />
+      <EncyclopediaFeedback collection={`A Légzéstechnikák Gyűjteménye · ${b.name}`} />
     </main>
   );
 }

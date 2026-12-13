@@ -1,6 +1,6 @@
 export type BasicsItem = { title: string; text: string[] };
 
-/** Az enciklopédiák nyitó, ismeretterjesztő szakasza: mit jelent a téma, mit érdemes tudni róla. */
+/** A gyűjtemények nyitó, ismeretterjesztő szakasza: mit jelent a téma, mit érdemes tudni róla. */
 export function EncyclopediaBasics({ title, lead, items }: { title: string; lead: string[]; items: BasicsItem[] }) {
   return (
     <section aria-labelledby="alapok" className="mt-12">

@@ -129,7 +129,7 @@ export default async function PlanPage({ searchParams }: { searchParams: Promise
             }
           />
           <p className="mt-6 text-sm text-ink-soft">
-            Vagy böngészd tovább <Link href="/asanak" className={linkClass}>Az Ászanák Enciklopédiáját</Link>.
+            Vagy böngészd tovább <Link href="/asanak" className={linkClass}>Az Ászanák Gyűjteményét</Link>.
           </p>
         </div>
       </section>

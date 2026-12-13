@@ -10,11 +10,11 @@ import { MEDITATION_BASICS } from "@/data/encyclopedia-basics";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 
 export const metadata = pageMeta({
-  title: "A Meditációk Enciklopédiája: 118 technika, 13 hagyomány",
+  title: "A Meditációk Gyűjteménye: 118 technika, 13 hagyomány",
   description:
     "A théravádától a zenen, a tibeti és jógikus hagyományokon át a modern klinikai módszerekig: eredet, módszer, élettani hatások és biztonsági szempontok.",
   path: "/meditaciok",
-  shareTitle: "A Meditációk Enciklopédiája · Kardos Bálint",
+  shareTitle: "A Meditációk Gyűjteménye · Kardos Bálint",
 });
 
 export default function EncyclopediaPage() {
@@ -29,7 +29,7 @@ export default function EncyclopediaPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            name: "A Meditációk Enciklopédiája",
+            name: "A Meditációk Gyűjteménye",
             url: absoluteUrl("/meditaciok"),
             inLanguage: "hu-HU",
             author: { "@id": absoluteUrl("/#balint") },
@@ -46,7 +46,7 @@ export default function EncyclopediaPage() {
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="A Meditációk Enciklopédiája">
+      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="A Meditációk Gyűjteménye">
         <p>
           {MEDITATIONS.length} meditációs technika {TRADITION_ORDER.length} hagyományból, a páli kánontól a modern klinikai
           protokollokig. Minden adatlapon megtalálod a technika eredetét, módszertani szerkezetét, a mai kutatások
@@ -61,7 +61,7 @@ export default function EncyclopediaPage() {
       <aside className="mt-8 flex max-w-3xl gap-3 rounded-lg border border-alert/30 bg-paper-deep/50 p-4 text-sm leading-relaxed text-ink-soft">
         <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-alert" aria-hidden />
         <p>
-          Az enciklopédia ismeretterjesztő célú, nem orvosi vagy pszichológiai tanács, és nem helyettesíti a képzett
+          A gyűjtemény ismeretterjesztő célú, nem orvosi vagy pszichológiai tanács, és nem helyettesíti a képzett
           tanárt. Az intenzív légzéses, katarzis-alapú és elvonulásos technikák komoly élettani és lelki hatásokat
           válthatnak ki: mielőtt elkezded, olvasd el az adatlap biztonsági részét, és kétség esetén egyeztess orvosoddal.
         </p>
@@ -102,7 +102,7 @@ export default function EncyclopediaPage() {
           ))}
         </ul>
       </section>
-      <EncyclopediaFeedback collection={"A Meditációk Enciklopédiája"} />
+      <EncyclopediaFeedback collection={"A Meditációk Gyűjteménye"} />
     </main>
   );
 }

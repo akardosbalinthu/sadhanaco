@@ -26,7 +26,7 @@ export const categoryLabel = (c: string) => (EMAIL_CATEGORIES as Record<string, 
 /** Kategória a tárgyból (tartalék, ha a kiküldő nem adta meg). */
 export function categoryFromSubject(subject: string, toAdmin = false): EmailCategory {
   const s = subject.toLowerCase();
-  if (s.startsWith("enciklopédia-visszajelzés")) return "visszajelzes";
+  if (s.startsWith("gyűjtemény-visszajelzés") || s.startsWith("enciklopédia-visszajelzés")) return "visszajelzes";
   if (toAdmin) return "admin";
   if (s.includes("erősítsd meg") || s.includes("megerősít")) return "bevezeto_megerosites";
   if (s.includes("ászana-gyakorlásterv")) return "tervezo";

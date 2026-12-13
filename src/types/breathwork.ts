@@ -1,5 +1,5 @@
 /**
- * A Légzéstechnikák Enciklopédiája adatmodellje (2026. december 7.).
+ * A Légzéstechnikák Gyűjteménye adatmodellje (2026. december 7.).
  * Ismeretterjesztő gyűjtemény: a technikák mechanikáját, ritmusát, történetét, élettani hátterét és biztonsági kereteit írja le.
  * A ritmusadatokból az adatlapon opcionális, a biztonsági figyelmeztetés elfogadása után induló légzésütemező készül.
  */
@@ -137,7 +137,7 @@ export type Breathwork = {
     prerequisites: string;
   };
   related?: string[];
-  /** Kapcsolódó adatlap a Meditációk Enciklopédiájában. */
+  /** Kapcsolódó adatlap a Meditációk Gyűjteményében. */
   meditation?: string;
 };
 

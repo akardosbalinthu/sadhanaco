@@ -930,7 +930,7 @@ export const hinduJoga: Meditation[] = [
         "A szúrja bhédana (aktiváló) magas vérnyomásban, szorongásban, hipertireózisban nem ajánlott.",
         "Pánikbetegségben a légzés szabályozása eleinte fokozhatja a szorongást.",
       ],
-      safety: "Kényelmes, rövid szakaszokkal, visszatartás nélkül kezdj. A légzés soha ne legyen erőltetett. A tartásos formák részletes kockázatait és fokozatait a Légzéstechnikai Enciklopédia nádí sódhana adatlapja írja le; azokat tanárral építsd fel.",
+      safety: "Kényelmes, rövid szakaszokkal, visszatartás nélkül kezdj. A légzés soha ne legyen erőltetett. A tartásos formák részletes kockázatait és fokozatait a Légzéstechnikai Gyűjtemény nádí sódhana adatlapja írja le; azokat tanárral építsd fel.",
     },
     practice: {
       posture: "Ülés, egyenes gerinccel, a jobb kéz nászágra mudrában.",

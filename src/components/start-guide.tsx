@@ -87,7 +87,7 @@ function recommend(need: Need, time: Time): Pick {
             also: [EVENING, { href: "/ingyenes", label: `Otthon kezdenéd? ${INTRO.days} napos ingyenes bevezető` }],
           }
         : {
-            title: "A Meditációk Enciklopédiája",
+            title: "A Meditációk Gyűjteménye",
             text: "A kezdőknek ajánlott technikákkal érdemes indulni: a szűrőben a nehézség szerint is válogathatsz, és minden adatlapon látod, mit mond róla a kutatás.",
             href: "/meditaciok",
             cta: "Megnézem a technikákat",

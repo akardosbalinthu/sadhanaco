@@ -93,7 +93,7 @@ export default function CategoriesPage() {
             Nevezetes sorozatok
           </h2>
           <p className="mt-4 leading-relaxed text-ink-soft">
-            Itt a sorozatok helyzeteit látod sorrendben, egyszerűsítve: az enciklopédiában szereplő ászanákkal, az ismétlődő
+            Itt a sorozatok helyzeteit látod sorrendben, egyszerűsítve: a gyűjteményben szereplő ászanákkal, az ismétlődő
             átmenetek és a kisebb változatok nélkül. A sorozatok áttekintést adnak, nem gyakorlási útmutatót; a haladó sorozatokat
             tapasztalt tanár vezetésével tanulják.
           </p>

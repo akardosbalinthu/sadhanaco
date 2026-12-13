@@ -88,7 +88,7 @@ export function SafetyBox({ flags }: { flags: PlannerFlagId[] }) {
       <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-alert" aria-hidden />
       <div className="space-y-2">
         <p>
-          A terv ismeretterjesztő célú javaslat az enciklopédia adataiból, nem orvosi tanács, és nem helyettesíti a képzett
+          A terv ismeretterjesztő célú javaslat a gyűjtemény adataiból, nem orvosi tanács, és nem helyettesíti a képzett
           oktatót. Ami fáj, szédít vagy elakasztja a légzésed, azt hagyd ki. A felügyeletet igénylő (fordított és haladó)
           helyzetek nem kerülnek a tervbe.
         </p>

@@ -16,7 +16,7 @@ import { MUDRAS, MUDRA_KINDS } from "@/data/mudras";
 import { CLASSIC_TEXTS, TEXT_TRADITIONS } from "@/data/texts";
 import type { KnowledgeItem } from "@/lib/knowledge-search";
 
-/** A Tudástár keresőindexe: a négy enciklopédia és a segédoldalak tételei (a Tudástár keresője és a fejléc keresője közösen használja). */
+/** A Tudástár keresőindexe: a négy gyűjtemény és a segédoldalak tételei (a Tudástár keresője és a fejléc keresője közösen használja). */
 export function knowledgeItems(): KnowledgeItem[] {
   return [
   ...ASANAS.map((a) => ({

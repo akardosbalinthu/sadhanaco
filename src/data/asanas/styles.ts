@@ -53,7 +53,7 @@ export const SEQUENCES: Record<SequenceId, { group: SequenceGroupId; label: stri
     label: "Negyedik sorozat (Advanced B, Szthira bhága)",
     short: "Astanga IV.",
     description: "A második haladó sorozat a harmadikra épül: még mélyebb hátrahajlásokat, a test mögé kulcsolt kéztartásokat és láb a fej mögött kartámaszokat tartalmaz. Nagyon kevesen gyakorolják, és csak tanári engedéllyel.",
-    note: "A negyedik sorozatnak nincs egységesen közölt listája; itt azok a helyzetek látszanak, amelyekben a források egyeznek, a gyakori sorrendben. Nem szerepel külön adatlapon a Nahusászana (A, B, C), a Sajanászana, a Buddhászana, a Kapilászana, a Marícsjászana E, F, G és H, a Bhudzsa-, a Parsva- és az Adho-dandászana, valamint az Omkárászana. A régi felosztás a harmadik utáni részt egyetlen Advanced B sorozatként, az újabb a negyedik, ötödik és hatodik sorozatként tanítja; az ötödik és a hatodik sorozat teljes listáját nyilvánosan nem közlik egységesen, ezért az enciklopédia nem dolgozza fel.",
+    note: "A negyedik sorozatnak nincs egységesen közölt listája; itt azok a helyzetek látszanak, amelyekben a források egyeznek, a gyakori sorrendben. Nem szerepel külön adatlapon a Nahusászana (A, B, C), a Sajanászana, a Buddhászana, a Kapilászana, a Marícsjászana E, F, G és H, a Bhudzsa-, a Parsva- és az Adho-dandászana, valamint az Omkárászana. A régi felosztás a harmadik utáni részt egyetlen Advanced B sorozatként, az újabb a negyedik, ötödik és hatodik sorozatként tanítja; az ötödik és a hatodik sorozat teljes listáját nyilvánosan nem közlik egységesen, ezért a gyűjtemény nem dolgozza fel.",
     slugs: ["mulabandhasana", "vrschikasana", "akarna-dhanurasana", "padangustha-dhanurasana", "yoga-dandasana", "urdhva-dandasana", "samakonasana"],
   },
   "astanga-zaro": {
@@ -91,7 +91,7 @@ export const SEQUENCES: Record<SequenceId, { group: SequenceGroupId; label: stri
     group: "hatha",
     label: "A Ghéranda-szamhitá 32 ászanája",
     short: "Ghéranda 32 ászana",
-    description: "A 17. századi kézikönyv harminckét ászanát sorol fel, a szöveg sorrendjében; ezek közül azok látszanak itt, amelyek az enciklopédiában szerepelnek.",
+    description: "A 17. századi kézikönyv harminckét ászanát sorol fel, a szöveg sorrendjében; ezek közül azok látszanak itt, amelyek a gyűjteményben szerepelnek.",
     note: "Néhány név alatt a kézikönyv más helyzetet ír le, mint a mai gyakorlat (például a szék); ezt az adatlap története jelzi.",
     slugs: ["siddhasana", "padmasana", "bhadrasana", "vajrasana", "svastikasana", "simhasana", "gomukhasana", "virasana", "dhanurasana", "savasana", "matsyasana", "matsyendrasana", "paschimottanasana", "utkatasana", "mayurasana", "kukkutasana", "kurmasana", "vrksasana", "mandukasana", "garudasana", "shalabhasana", "makarasana", "ustrasana", "bhujangasana"],
   },

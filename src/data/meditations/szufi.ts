@@ -293,7 +293,7 @@ export const szufi: Meditation[] = [
         "Szívritmuszavar vagy szívpanasz esetén a szívtájékra irányuló figyelem szorongást kelthet; orvossal egyeztess.",
         "Tanító nélküli, önálló gyakorlás nem ajánlott: a hagyomány átadáshoz köti.",
       ],
-      safety: "A gyakorlatot a rend sejkje adja át és kíséri; az enciklopédia csak ismerteti, gyakorlási útmutatót nem ad.",
+      safety: "A gyakorlatot a rend sejkje adja át és kíséri; a gyűjtemény csak ismerteti, gyakorlási útmutatót nem ad.",
     },
     practice: {
       posture: "Ülés térdelve vagy keresztbe tett lábbal, csukott szemmel.",

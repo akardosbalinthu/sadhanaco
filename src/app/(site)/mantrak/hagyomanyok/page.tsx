@@ -16,7 +16,7 @@ export const metadata = pageMeta({
 export default function MantraTraditionsPage() {
   return (
     <main className="py-16">
-      <PageHeader eyebrow="Tudástár · A Mantrák Enciklopédiája" eyebrowHref="/mantrak" title="A mantrák hagyományai">
+      <PageHeader eyebrow="Tudástár · A Mantrák Gyűjteménye" eyebrowHref="/mantrak" title="A mantrák hagyományai">
         <p>
           Minden mantra egy élő hagyományból érkezik, a saját nyelvével, történetével és szokásaival. Itt hagyományonként
           látod, honnan erednek, mi jellemzi őket, és mely mantráik nyitottak mindenki számára.
@@ -87,7 +87,7 @@ export default function MantraTraditionsPage() {
           );
         })}
       </div>
-      <EncyclopediaFeedback collection={"A Mantrák Enciklopédiája · hagyományok"} />
+      <EncyclopediaFeedback collection={"A Mantrák Gyűjteménye · hagyományok"} />
     </main>
   );
 }

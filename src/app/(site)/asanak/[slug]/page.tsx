@@ -385,7 +385,7 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
         {(base || variants.length > 0) && (
           <section aria-labelledby="csalad" className="space-y-4">
             <h2 id="csalad" className="font-serif text-2xl text-forest">
-              {variants.length > 0 ? "Változatai az enciklopédiában" : "Az alapforma és társai"}
+              {variants.length > 0 ? "Változatai a gyűjteményben" : "Az alapforma és társai"}
             </h2>
             <ul className="grid gap-3 sm:grid-cols-3">
               {(variants.length > 0 ? variants : [base!, ...variantsOf(base!.slug).filter((v) => v.slug !== a.slug)]).map((v) => (

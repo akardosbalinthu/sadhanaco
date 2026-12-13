@@ -1145,7 +1145,7 @@ export const klinikai: Breathwork[] = [
       pacer: true,
     },
     summary:
-      "Egy érzékelővel ellátott készülék a légzés üteméhez igazodó dallammal fokozatosan percenként 10 alá lassítja a légzést, megnyújtott kilégzéssel, napi 15 percben. Magas vérnyomás kiegészítő kezelésére fejlesztették ki; az enciklopédia ütemezője ugyanezt az elvet követi, eszköz és mérés nélkül.",
+      "Egy érzékelővel ellátott készülék a légzés üteméhez igazodó dallammal fokozatosan percenként 10 alá lassítja a légzést, megnyújtott kilégzéssel, napi 15 percben. Magas vérnyomás kiegészítő kezelésére fejlesztették ki; a gyűjtemény ütemezője ugyanezt az elvet követi, eszköz és mérés nélkül.",
     history: {
       period: "1990-es évek vége, Izrael; FDA-engedély 2002",
       figures: ["Benjamin Gavish (a módszer kidolgozója)", "Robert D. Brook (az AHA 2013-as állásfoglalásának vezető szerzője)"],

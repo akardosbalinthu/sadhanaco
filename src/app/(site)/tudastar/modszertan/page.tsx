@@ -9,7 +9,7 @@ import { REVISIONS, huDate } from "@/data/revisions";
 export const metadata = pageMeta({
   title: "Hogyan készülnek az adatlapok? A Tudástár módszertana",
   description:
-    "Források, bizonyítékszintek, óvatossági jelölések és javítási elvek: így készül az ászana-, légzéstechnikai, meditációs és mantraenciklopédia.",
+    "Források, bizonyítékszintek, óvatossági jelölések és javítási elvek: így készül az ászana-, légzéstechnikai, meditációs és mantragyűjtemény.",
   path: "/tudastar/modszertan",
 });
 
@@ -112,7 +112,7 @@ export default function MethodologyPage() {
             orvosoddal.
           </p>
           <p className={p}>
-            A Mantrák Enciklopédiájába csak nyílt mantrák kerülnek: olyanok, amelyeket a saját hagyományuk beavatás és személyes átadás
+            A Mantrák Gyűjteményébe csak nyílt mantrák kerülnek: olyanok, amelyeket a saját hagyományuk beavatás és személyes átadás
             nélkül is mindenkinek tanít. Minden adatlapon leírom, miért tekintem nyíltnak, a vitatott vagy beavatáshoz kötött mantrák
             pedig kimaradnak.
           </p>

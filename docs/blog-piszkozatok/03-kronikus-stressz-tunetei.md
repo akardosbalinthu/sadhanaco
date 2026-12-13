@@ -86,7 +86,7 @@ A stressz rontja az alvást, a rossz alvás pedig érzékenyebbé tesz a stressz
 - este egy rövid, nyugtató rutin: tompított fény, néhány perc lassú légzés
 - lehetőleg minden nap ugyanabban az időben kelj, hétvégén is
 
-Ha este nehezen kapcsolsz ki, a fekve végzett, vezetett mély pihenés jó átmenet lehet a nap és az alvás között. Két ismert formáját a Meditációk Enciklopédiájában találod: [jóga nidra](/meditaciok/joga-nidra) és [NSDR](/meditaciok/nsdr). A testhelyzetek közül a [lábak a falon](/asanak/viparita-karani) helyzet sokaknak a legegyszerűbb esti levezetés.
+Ha este nehezen kapcsolsz ki, a fekve végzett, vezetett mély pihenés jó átmenet lehet a nap és az alvás között. Két ismert formáját a Meditációk Gyűjteményében találod: [jóga nidra](/meditaciok/joga-nidra) és [NSDR](/meditaciok/nsdr). A testhelyzetek közül a [lábak a falon](/asanak/viparita-karani) helyzet sokaknak a legegyszerűbb esti levezetés.
 
 ### 4. A mozgás és a kapcsolatok
 
