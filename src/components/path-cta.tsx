@@ -13,10 +13,10 @@ export const shortDate = (iso: string) =>
 /** Névelő a tréning neve elé: „a” vagy „az” (magánhangzóval kezdődő név előtt). */
 /**
  * A gombon a tréning neve nem szerepel, csak „a tréning” és a dátum (2026. december 13., Bálint döntése:
- * így hivatkozunk rá; a képzés címe marad Bevezetés a Jelenlétbe): „Jelentkezem a tréningre · január 30.”
+ * így hivatkozunk rá, nagy T-vel; a képzés címe marad Bevezetés a Jelenlétbe): „Jelentkezem a Tréningre · január 30.”
  */
 export const trainingCtaLabel = (startsAt?: string | null) =>
-  startsAt ? `Jelentkezem a tréningre · ${shortDate(startsAt)}` : "Megnézem az élő tréninget";
+  startsAt ? `Jelentkezem a Tréningre · ${shortDate(startsAt)}` : "Megnézem a Tréninget";
 export const eveningCtaLabel = (startsAt?: string | null) =>
   startsAt ? `Jelentkezem a Meditációs Estre · ${shortDate(startsAt)}` : "Megnézem a Meditációs Esteket";
 
