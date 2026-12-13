@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PEOPLE } from "@/data/people";
+import { INSTRUMENTS } from "@/data/instruments";
 import { READING_LIST } from "@/data/reading-list";
 import { YOGA_STYLES } from "@/data/yoga-styles";
 import { ArrowRight, BookOpen, Music2, PersonStanding, TriangleAlert, Waves } from "lucide-react";
@@ -341,6 +342,14 @@ export default async function KnowledgePage() {
               <span className="block font-serif text-xl text-forest">Idővonal</span>
               <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
                 A meditáció és a légzésgyakorlatok története {TIMELINE.length} eseményben, hagyományonként szűrhetően.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/tudastar/meroeszkozok" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Mérőeszközök kalauza</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                Mit mér a PSS, a PSQI vagy az FFMQ? A kutatásokban használt {INSTRUMENTS.length} kérdőív röviden, pontozás nélkül.
               </span>
             </Link>
           </li>

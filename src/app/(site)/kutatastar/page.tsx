@@ -42,7 +42,11 @@ export default function ResearchPage() {
           <Link href="/tudastar/bizonyitekterkep" className={linkClass}>
             bizonyítéktérképen
           </Link>{" "}
-          látod őket.
+          látod őket, a vizsgálatokban használt kérdőíveket pedig a{" "}
+          <Link href="/tudastar/meroeszkozok" className={linkClass}>
+            Mérőeszközök kalauza
+          </Link>{" "}
+          mutatja be.
         </p>
       </PageHeader>
 
