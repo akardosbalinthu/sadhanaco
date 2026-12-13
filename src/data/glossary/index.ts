@@ -7,20 +7,24 @@ import { ELETTAN } from "./elettan";
 import { ELME } from "./elme";
 import { JOGA } from "./joga";
 import { HAGYOMANYOK } from "./hagyomanyok";
+import { ANATOMIA } from "./anatomia";
+import { ELETMOD } from "./eletmod";
 
-export const GLOSSARY: GlossaryEntry[] = [...ELETTAN, ...ELME, ...JOGA, ...HAGYOMANYOK];
+export const GLOSSARY: GlossaryEntry[] = [...ELETTAN, ...ANATOMIA, ...ELME, ...ELETMOD, ...JOGA, ...HAGYOMANYOK];
 
 export const GLOSSARY_CATEGORIES: Record<GlossaryCategory, { label: string; group: "tudomany" | "hagyomany" }> = {
   elettan: { label: "Élettan", group: "tudomany" },
   idegtudomany: { label: "Idegtudomány", group: "tudomany" },
   pszichologia: { label: "Pszichológia", group: "tudomany" },
   kutatas: { label: "Kutatásmódszertan", group: "tudomany" },
+  anatomia: { label: "Anatómia", group: "tudomany" },
+  eletmod: { label: "Életmódorvoslás", group: "tudomany" },
   joga: { label: "Jóga", group: "hagyomany" },
   buddhista: { label: "Buddhista hagyomány", group: "hagyomany" },
   "egyeb-hagyomany": { label: "Taoista, szúfi és keresztény hagyomány", group: "hagyomany" },
 };
 
-export const GLOSSARY_CATEGORY_ORDER: GlossaryCategory[] = ["elettan", "idegtudomany", "pszichologia", "kutatas", "joga", "buddhista", "egyeb-hagyomany"];
+export const GLOSSARY_CATEGORY_ORDER: GlossaryCategory[] = ["elettan", "idegtudomany", "pszichologia", "kutatas", "anatomia", "eletmod", "joga", "buddhista", "egyeb-hagyomany"];
 
 const bySlug = new Map(GLOSSARY.map((g) => [g.slug, g]));
 

@@ -8,6 +8,9 @@ import { ASANAS } from "../src/data/asanas";
 import { BREATHWORKS } from "../src/data/breathwork";
 import { MEDITATIONS } from "../src/data/meditations";
 import { MANTRAS } from "../src/data/mantras";
+import { MYTHS } from "../src/data/myths";
+import { CLASSIC_TEXTS } from "../src/data/texts";
+import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS } from "../src/data/lifestyle";
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -30,6 +33,13 @@ const DISPUTED = ["polivagalis-modell", "vagusideg", "hrv", "csakra", "kundalini
 const NO_OCCURRENCE_OK: Record<string, string> = {
   "tolerancia-ablak": "minden meditációs adatlap „Ha túl sok lesz” blokkjában szerepel (komponensszöveg, nem adat)",
   bizonyitekszint: "minden adatlap bizonyítékszint-jelölése erre utal (komponensszöveg, nem adat)",
+  "keresztcsonti-csipoizulet": "önálló anatómiai alapfogalom; az adatlapok a keresztcsontot említik, az ízületet nem",
+  fascia: "önálló anatómiai alapfogalom a nyújtásról szóló kérdésekhez",
+  hipermobilitas: "önálló anatómiai alapfogalom; a túlnyújtás kockázatához",
+  "ortosztatikus-hipotenzio": "önálló élettani alapfogalom; a fordított és a hosszú álló helyzetek utáni szédüléshez",
+  alvashigienia: "életmódorvoslási alapfogalom; az alvás pillérének szövege körülírja",
+  kronotipus: "életmódorvoslási alapfogalom az alvás pilléréhez",
+  alkoholegyseg: "életmódorvoslási alapfogalom; a szövegek grammban és pohárban írnak",
 };
 
 const expected = Number(process.argv[2] ?? 0);
@@ -88,6 +98,16 @@ const counts = new Map(GLOSSARY.map((g) => [g.slug, 0]));
 for (const item of [...ASANAS, ...BREATHWORKS, ...MEDITATIONS, ...MANTRAS]) {
   const found = new Set(findGlossaryHits(strings(item).join("\n")).map((h) => h.slug));
   for (const s of found) counts.set(s, (counts.get(s) ?? 0) + 1);
+}
+// A „Hol fordul elő” lista a klasszikus szövegeket, az életmódorvoslási lapokat és a tévhiteket is figyeli (src/lib/glossary-usage.ts).
+const otherDocs = [
+  ...CLASSIC_TEXTS.map((t) => strings([t.origin, t.structure, t.reading, ...t.chapters.map((c) => c.summary)])),
+  ...LIFESTYLE_PILLARS.map((p) => strings([p.intro, p.myths, p.yoga])),
+  ...LIFESTYLE_TOPICS.map((t) => strings([t.short, t.body, t.steps, t.help ?? ""])),
+  ...MYTHS.map((m) => [m.short, m.body]),
+];
+for (const doc of otherDocs) {
+  for (const s of new Set(findGlossaryHits(doc.join("\n")).map((h) => h.slug))) counts.set(s, (counts.get(s) ?? 0) + 1);
 }
 for (const [slug, n] of counts) {
   if (n === 0 && !(slug in NO_OCCURRENCE_OK)) warnings.push(`${slug}: egyetlen adatlapon sem fordul elő`);

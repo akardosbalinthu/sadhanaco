@@ -11,6 +11,8 @@ export type GlossaryCategory =
   | "idegtudomany"
   | "pszichologia"
   | "kutatas"
+  | "anatomia"
+  | "eletmod"
   | "joga"
   | "buddhista"
   | "egyeb-hagyomany";
