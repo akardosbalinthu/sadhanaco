@@ -9,6 +9,7 @@ export const REVISIONS: { prefix: string; name: string; href: string; date: stri
   { prefix: "A Mantrák Enciklopédiája", name: "A Mantrák Enciklopédiája", href: "/mantrak", date: "2026-12-07", first: "2026-12-07" },
   { prefix: "Kutatástár", name: "Kutatástár", href: "/kutatastar", date: "2026-12-13", first: "2026-12-13" },
   { prefix: "Fogalomtár", name: "Fogalomtár", href: "/fogalomtar", date: "2026-12-13", first: "2026-12-13" },
+  { prefix: "Életmódorvoslás", name: "Az életmódorvoslás hat pillére", href: "/eletmodorvoslas", date: "2026-12-13", first: "2026-12-13" },
   { prefix: "Ülés és kellékek", name: "Ülés és kellékek", href: "/tudastar/ules", date: "2026-12-13", first: "2026-12-13" },
 ];
 

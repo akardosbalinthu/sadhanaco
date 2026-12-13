@@ -8,6 +8,16 @@
  */
 
 export type PillarId = "taplalkozas" | "mozgas" | "alvas" | "stressz" | "kapcsolatok" | "szerek";
+
+/** A pillér lapja a Tudástárban (Az életmódorvoslás hat pillére, 2026. december 13.). */
+export const PILLAR_PAGE: Record<PillarId, string> = {
+  taplalkozas: "/eletmodorvoslas/taplalkozas",
+  mozgas: "/eletmodorvoslas/mozgas",
+  alvas: "/eletmodorvoslas/alvas",
+  stressz: "/eletmodorvoslas/stresszkezeles",
+  kapcsolatok: "/eletmodorvoslas/kapcsolatok",
+  szerek: "/eletmodorvoslas/karos-szerek",
+};
 export type Level = "low" | "mid" | "high";
 
 type Option = { label: string; score: number };

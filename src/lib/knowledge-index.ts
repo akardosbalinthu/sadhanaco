@@ -10,6 +10,7 @@ import { TRADITIONS as MANTRA_TRADITIONS } from "@/data/mantras/taxonomy";
 import { SEATING_MODES, SEATING_PROPS } from "@/data/seating";
 import { GLOSSARY, GLOSSARY_CATEGORIES } from "@/data/glossary";
 import { RESEARCH, STUDY_TYPES, citationLabel } from "@/data/research";
+import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS, pillarById } from "@/data/lifestyle";
 import type { KnowledgeItem } from "@/lib/knowledge-search";
 
 /** A Tudástár keresőindexe: a négy enciklopédia és a segédoldalak tételei (a Tudástár keresője és a fejléc keresője közösen használja). */
@@ -62,6 +63,23 @@ export function knowledgeItems(): KnowledgeItem[] {
     international: r.title,
     group: STUDY_TYPES[r.type].label,
     search: normalizeSearch([r.authors, String(r.year), r.title, r.journal].join(" ")),
+  })),
+  ...LIFESTYLE_PILLARS.map((p) => ({
+    kind: "e" as const,
+    slug: p.slug,
+    name: p.name,
+    international: "Az életmódorvoslás pillére",
+    group: "Pillér",
+    search: normalizeSearch([p.name, p.tagline, "életmódorvoslás életmód"].join(" ")),
+  })),
+  ...LIFESTYLE_TOPICS.map((t) => ({
+    kind: "e" as const,
+    slug: t.slug,
+    href: `/eletmodorvoslas/${pillarById(t.pillar).slug}/${t.slug}`,
+    name: t.title,
+    international: pillarById(t.pillar).name,
+    group: pillarById(t.pillar).name,
+    search: normalizeSearch([t.title, pillarById(t.pillar).name, "életmódorvoslás"].join(" ")),
   })),
   ...SEATING_MODES.map((m) => ({
     kind: "u" as const,

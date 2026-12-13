@@ -2,7 +2,7 @@ import { LifestyleRadar } from "@/components/lifestyle-map";
 import { GildedCard } from "@/components/ornaments";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { LEVEL_LABEL, PILLAR_BY_ID, researchShort, type CompassResult, type PillarId } from "@/lib/lifestyle-compass";
+import { LEVEL_LABEL, PILLAR_BY_ID, PILLAR_PAGE, researchShort, type CompassResult, type PillarId } from "@/lib/lifestyle-compass";
 import type { CompassLink } from "@/data/compass-links";
 
 const toneClass = { low: "bg-gold-soft/60 text-gold-ink", mid: "bg-moss-tint text-forest", high: "bg-forest text-paper" } as const;
@@ -90,6 +90,11 @@ export function CompassPillars({
               <strong className="font-semibold text-forest">{lv.verdict}</strong> {lv.start}
             </p>
             {links?.[r.id]?.length ? <StarterLinks links={links[r.id]} compact={!detailed} /> : null}
+            <p className="mt-3 text-sm print:hidden">
+              <Link href={PILLAR_PAGE[r.id]} className="inline-flex min-h-11 items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 hover:decoration-gold">
+                A pillér lapja a Tudástárban: {p.name} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+            </p>
             {detailed && (
               <>
                 <ol className="mt-4 list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink-soft">

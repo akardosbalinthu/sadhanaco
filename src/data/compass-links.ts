@@ -47,18 +47,21 @@ export type CompassLink = { href: string; title: string; kind: string; why: stri
 
 const KIND_LABEL = { legzes: "Légzéstechnika", meditacio: "Meditáció", aszana: "Ászana", tervezo: "Ingyenes eszköz" } as const;
 
+/** Egy hivatkozás feloldása adatlapcímre; a hiányzó vagy nem kezdőnek való tétel hibát dob. */
+export function resolvePracticeRef(r: Ref, where = "compass-links"): CompassLink {
+  if (r.kind === "tervezo") return { href: `/asanak/tervezo?${r.query}`, title: r.title, kind: KIND_LABEL.tervezo, why: r.why };
+  const item = r.kind === "legzes" ? getBreathwork(r.slug) : r.kind === "meditacio" ? getMeditation(r.slug) : getAsana(r.slug);
+  if (!item) throw new Error(`${where}: hiányzó adatlap: ${r.kind}/${r.slug}`);
+  if (item.difficulty > 2 || item.contraindications.level === "magas") throw new Error(`${where}: nem kezdőnek való: ${r.slug}`);
+  const base = r.kind === "legzes" ? "/legzestechnikak" : r.kind === "meditacio" ? "/meditaciok" : "/asanak";
+  return { href: `${base}/${r.slug}`, title: item.name, kind: KIND_LABEL[r.kind], why: r.why };
+}
+
 /** A kezdőcsomag pillérenként, az adatlapok nevével és címével (a hiányzó vagy nem kezdőnek való tétel hibát dob). */
 export function compassLinks(): Record<PillarId, CompassLink[]> {
   const out = {} as Record<PillarId, CompassLink[]>;
   for (const [pillar, refs] of Object.entries(REFS) as [PillarId, Ref[]][]) {
-    out[pillar] = refs.map((r) => {
-      if (r.kind === "tervezo") return { href: `/asanak/tervezo?${r.query}`, title: r.title, kind: KIND_LABEL.tervezo, why: r.why };
-      const item = r.kind === "legzes" ? getBreathwork(r.slug) : r.kind === "meditacio" ? getMeditation(r.slug) : getAsana(r.slug);
-      if (!item) throw new Error(`compass-links: hiányzó adatlap: ${r.kind}/${r.slug}`);
-      if (item.difficulty > 2 || item.contraindications.level === "magas") throw new Error(`compass-links: nem kezdőnek való: ${r.slug}`);
-      const base = r.kind === "legzes" ? "/legzestechnikak" : r.kind === "meditacio" ? "/meditaciok" : "/asanak";
-      return { href: `${base}/${r.slug}`, title: item.name, kind: KIND_LABEL[r.kind], why: r.why };
-    });
+    out[pillar] = refs.map((r) => resolvePracticeRef(r));
   }
   return out;
 }

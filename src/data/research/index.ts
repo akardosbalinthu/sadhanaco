@@ -6,8 +6,9 @@ import type { ResearchEntry, ResearchTopic, StudyType } from "@/types/research";
 import { RESEARCH_LEGZES } from "./legzes";
 import { RESEARCH_MEDITACIO } from "./meditacio";
 import { RESEARCH_EGYEB } from "./egyeb";
+import { RESEARCH_ELETMOD } from "./eletmod";
 
-export const RESEARCH: ResearchEntry[] = [...RESEARCH_LEGZES, ...RESEARCH_MEDITACIO, ...RESEARCH_EGYEB];
+export const RESEARCH: ResearchEntry[] = [...RESEARCH_LEGZES, ...RESEARCH_MEDITACIO, ...RESEARCH_EGYEB, ...RESEARCH_ELETMOD];
 
 export const STUDY_TYPES: Record<StudyType, { label: string; description: string }> = {
   metaanalizis: { label: "Metaanalízis", description: "Több vizsgálat eredményeinek statisztikai összesítése." },
@@ -27,9 +28,10 @@ export const RESEARCH_TOPICS: Record<ResearchTopic, string> = {
   hang: "Hang, mantra és ének",
   mozgas: "Mozgás és testhelyzet",
   elettan: "Élettan és biztonság",
+  eletmod: "Életmódorvoslás",
 };
 
-export const RESEARCH_TOPIC_ORDER: ResearchTopic[] = ["legzes", "meditacio", "hang", "mozgas", "elettan"];
+export const RESEARCH_TOPIC_ORDER: ResearchTopic[] = ["legzes", "meditacio", "hang", "mozgas", "elettan", "eletmod"];
 
 const bySlug = new Map(RESEARCH.map((r) => [r.slug, r]));
 

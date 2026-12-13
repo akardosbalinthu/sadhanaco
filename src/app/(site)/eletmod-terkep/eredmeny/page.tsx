@@ -4,7 +4,7 @@ import { SkoolLink } from "@/components/path-cta";
 import { PageHeader, buttonSecondary, linkClass } from "@/components/ornaments";
 import { CompassPillars, CompassRadar } from "@/components/compass-view";
 import { PrintButton } from "@/components/print-button";
-import { decodeCompass, PILLAR_BY_ID, scoreCompass } from "@/lib/lifestyle-compass";
+import { decodeCompass, PILLAR_BY_ID, PILLAR_PAGE, scoreCompass } from "@/lib/lifestyle-compass";
 import { verifyCode } from "@/lib/signed-code";
 import { compassLinks } from "@/data/compass-links";
 
@@ -74,6 +74,13 @@ export default async function CompassResultPage({ searchParams }: { searchParams
             </li>
           ))}
         </ol>
+        <p className="mt-5 text-sm print:hidden">
+          Ha mélyebben is érdekel:{" "}
+          <Link href={PILLAR_PAGE[result.weakest]} className={linkClass}>
+            {weak.name.toLowerCase()} az életmódorvoslás szemével
+          </Link>
+          , ajánlásokkal és kutatásokkal.
+        </p>
       </section>
 
       <section className="mt-14 break-before-page" aria-labelledby="pillerek-cim">

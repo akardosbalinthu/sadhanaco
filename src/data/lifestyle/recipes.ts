@@ -1,0 +1,148 @@
+import type { Allergen, Recipe } from "@/types/lifestyle";
+
+/**
+ * Recept-ízelítő a táplálkozás pillérlapján (2026. december 13.): legfeljebb 6 egyszerű, növényi recept,
+ * allergénjelöléssel és egészségi ígéret nélkül. Ideiglenes válogatás: Bálint a Skool-recepttár receptjeire cserélheti.
+ */
+export const RECIPES: Recipe[] = [
+  {
+    slug: "zabkasa-bogyos-gyumolccsel",
+    name: "Zabkása bogyós gyümölccsel",
+    minutes: 10,
+    serves: 1,
+    ingredients: [
+      "50 g zabpehely",
+      "250 ml víz vagy növényi ital",
+      "1 marék bogyós gyümölcs (friss vagy fagyasztott)",
+      "1 evőkanál darált lenmag",
+      "csipet fahéj",
+    ],
+    steps: [
+      "A zabpelyhet a vízzel vagy a növényi itallal felforralod, majd kis lángon 3-5 percig főzöd, közben kevergeted.",
+      "Belekevered a lenmagot és a fahéjat.",
+      "Tálba szeded, és a tetejére teszed a gyümölcsöt.",
+    ],
+    allergens: ["gluten"],
+    tip: "Gluténérzékenység esetén gluténmentesnek jelölt zabpelyhet válassz. Szójaitallal a szója is allergén.",
+  },
+  {
+    slug: "voroslencse-fozelek",
+    name: "Vöröslencse-főzelék",
+    minutes: 30,
+    serves: 4,
+    ingredients: [
+      "250 g vöröslencse",
+      "1 fej vöröshagyma",
+      "2 gerezd fokhagyma",
+      "1 evőkanál olívaolaj",
+      "1 teáskanál őrölt kömény, 1 teáskanál édes pirospaprika",
+      "1 doboz (400 g) hámozott paradicsom",
+      "kb. 700 ml víz, só, bors",
+    ],
+    steps: [
+      "A lencsét hideg vízben átöblíted.",
+      "Az olajon megpárolod az apróra vágott hagymát, majd hozzáadod a fokhagymát és a fűszereket.",
+      "Hozzáadod a lencsét, a paradicsomot és a vizet, és kb. 20 percig főzöd, amíg a lencse szétfő.",
+      "Sóval, borssal ízesíted.",
+    ],
+    allergens: [],
+    tip: "Teljes kiőrlésű kenyérrel vagy barna rizzsel tálalhatod.",
+  },
+  {
+    slug: "csicseriborsos-salata",
+    name: "Csicseriborsós saláta",
+    minutes: 15,
+    serves: 2,
+    ingredients: [
+      "1 doboz (400 g) főtt csicseriborsó",
+      "1 uborka",
+      "2 paradicsom",
+      "fél fej lilahagyma",
+      "1 csokor petrezselyem",
+      "1 citrom leve, 2 evőkanál olívaolaj, só, bors",
+    ],
+    steps: [
+      "A csicseriborsót leszűröd és átöblíted.",
+      "A zöldségeket felkockázod, a petrezselymet felaprítod.",
+      "Mindent összekeversz a citromlével, az olívaolajjal, sóval és borssal.",
+    ],
+    allergens: [],
+    tip: "Hűtőben másnapig eláll, ebédre is elviheted.",
+  },
+  {
+    slug: "sutotokos-quinoa-tal",
+    name: "Sült zöldséges quinoatál",
+    minutes: 40,
+    serves: 2,
+    ingredients: [
+      "100 g quinoa",
+      "fél sütőtök vagy 2 répa",
+      "1 fej brokkoli",
+      "1 evőkanál olívaolaj, só, bors",
+      "1 evőkanál tahini, fél citrom leve, kevés víz",
+    ],
+    steps: [
+      "A sütőt 200 fokra előmelegíted. A felkockázott tököt és a brokkolirózsákat olajjal, sóval, borssal összeforgatod, és 25 percig sütöd.",
+      "A quinoát alaposan átöblíted, és kétszeres mennyiségű vízben 15 percig főzöd.",
+      "A tahinit a citromlével és kevés vízzel öntetté kevered.",
+      "A quinoára teszed a sült zöldséget, és meglocsolod az öntettel.",
+    ],
+    allergens: ["szezam"],
+    tip: "A tahini szezámmagból készül; helyette olívaolajos-citromos öntet is jó.",
+  },
+  {
+    slug: "babgulyas-novenyi",
+    name: "Babgulyás hús nélkül",
+    minutes: 45,
+    serves: 4,
+    ingredients: [
+      "2 doboz (2 × 400 g) főtt tarkabab",
+      "1 fej vöröshagyma, 2 gerezd fokhagyma",
+      "2 répa, 1 fehérrépa, 1 kis zellergumó",
+      "2 burgonya, 1 paprika, 1 paradicsom",
+      "1 evőkanál olaj, 1 evőkanál édes pirospaprika, 1 teáskanál kömény",
+      "kb. 1,5 liter víz, só, bors",
+    ],
+    steps: [
+      "Az olajon megpárolod a hagymát, levéve a tűzről hozzáadod a pirospaprikát.",
+      "Hozzáadod a felkockázott zöldségeket, a köményt és a vizet, és 20 percig főzöd.",
+      "Hozzáadod a babot és a burgonyát, és további 15 percig főzöd, amíg a burgonya megpuhul.",
+      "Sóval, borssal ízesíted.",
+    ],
+    allergens: ["zeller"],
+    tip: "Zellerallergia esetén hagyd ki a zellert, és tegyél bele több répát.",
+  },
+  {
+    slug: "zabos-almas-sutemeny",
+    name: "Sült alma zabmorzsával",
+    minutes: 30,
+    serves: 4,
+    ingredients: [
+      "4 alma",
+      "60 g zabpehely",
+      "30 g darált dió",
+      "2 evőkanál olaj",
+      "1 evőkanál juharszirup vagy méz",
+      "1 teáskanál fahéj",
+    ],
+    steps: [
+      "A sütőt 180 fokra előmelegíted. Az almát felkockázod, és egy kis tűzálló tálba teszed.",
+      "A zabpelyhet, a diót, az olajat, a szirupot és a fahéjat összemorzsolod.",
+      "Az almára szórod, és 20-25 percig sütöd, amíg a teteje aranybarna lesz.",
+    ],
+    allergens: ["gluten", "dio"],
+    tip: "Növényi étrendben juharszirupot használj méz helyett.",
+  },
+];
+
+export const ALLERGEN_LABEL: Record<Allergen, string> = {
+  gluten: "Glutén",
+  dio: "Diófélék",
+  mogyoro: "Földimogyoró",
+  szezam: "Szezám",
+  szoja: "Szója",
+  zeller: "Zeller",
+  mustar: "Mustár",
+  tej: "Tej",
+  tojas: "Tojás",
+};

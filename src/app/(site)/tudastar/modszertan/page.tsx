@@ -118,6 +118,24 @@ export default function MethodologyPage() {
           </p>
         </section>
 
+        <section aria-labelledby="eletmod">
+          <h2 id="eletmod" className={h2}>
+            Az életmódorvoslás pillérlapjai
+          </h2>
+          <p className={p}>
+            A hat pillér lapjain az ajánlások a WHO és a szakmai társaságok (például az amerikai alvásorvosi társaság vagy a brit
+            NICE) nyilvános irányelveiből származnak, a kutatási állítások pedig a Kutatástár azonosított közleményeiből. A
+            táplálkozási és életmódkutatások nagy része megfigyeléses, ezért ezeknél együttjárásról írok, nem bizonyított okról. A
+            témalapok bizonyítékszintje ugyanazt a skálát követi, mint az adatlapoké.
+          </p>
+          <p className={p}>
+            Életmódorvoslás-alapú életmód-tanácsadó vagyok, nem orvos: a lapok általános ismereteket adnak, gyógyulást nem ígérnek,
+            és mindegyik alján orvosi felelősségkizárás áll. A kapcsolódó gyakorlások között csak kezdőknek való, nem magas
+            óvatosságú adatlap szerepel. A recept-ízelítő egyszerű, növényi ételeket mutat, allergénjelöléssel, egészségi ígéret
+            nélkül.
+          </p>
+        </section>
+
         <section aria-labelledby="javitas">
           <h2 id="javitas" className={h2}>
             Javítás és frissítés

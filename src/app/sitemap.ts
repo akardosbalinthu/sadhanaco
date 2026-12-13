@@ -6,6 +6,7 @@ import { BREATHWORKS } from "@/data/breathwork";
 import { ASANAS } from "@/data/asanas";
 import { MANTRAS } from "@/data/mantras";
 import { GLOSSARY } from "@/data/glossary";
+import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS, pillarById } from "@/data/lifestyle";
 import { RESEARCH } from "@/data/research";
 import { trainingPath } from "@/lib/training-path";
 
@@ -28,6 +29,7 @@ const PAGES: {
   { path: "/tudastar/ules", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/fogalomtar", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/kutatastar", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/eletmodorvoslas", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/asanak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/asanak/csoportok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/asanak/tervezo", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-10" },
@@ -115,5 +117,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "yearly" as const,
     priority: 0.4,
   }));
-  return [...pages, ...posts, ...asanas, ...breathworks, ...meditations, ...mantras, ...glossary, ...research, ...events];
+  const lifestyle: MetadataRoute.Sitemap = [
+    ...LIFESTYLE_PILLARS.map((p) => `/eletmodorvoslas/${p.slug}`),
+    ...LIFESTYLE_TOPICS.map((t) => `/eletmodorvoslas/${pillarById(t.pillar).slug}/${t.slug}`),
+  ].map((path) => ({ url: `${base}${path}`, lastModified: "2026-12-13", changeFrequency: "yearly" as const, priority: 0.5 }));
+  return [...pages, ...posts, ...asanas, ...breathworks, ...meditations, ...mantras, ...glossary, ...research, ...lifestyle, ...events];
 }

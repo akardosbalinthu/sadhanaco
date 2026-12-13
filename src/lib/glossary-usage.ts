@@ -5,6 +5,7 @@ import { ASANAS } from "@/data/asanas";
 import { BREATHWORKS } from "@/data/breathwork";
 import { MEDITATIONS } from "@/data/meditations";
 import { MANTRAS } from "@/data/mantras";
+import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS, pillarById } from "@/data/lifestyle";
 import { nameParts } from "@/lib/seo";
 
 export type GlossaryUse = { href: string; name: string; collection: string };
@@ -19,7 +20,7 @@ function strings(value: unknown, out: string[] = []): string[] {
 type Doc = { text: string; use: GlossaryUse };
 let docs: Doc[] | null = null;
 
-/** Az enciklopédia-adatlapok teljes szövege (buildkor egyszer összeállítva). */
+/** Az enciklopédia-adatlapok és az életmódorvoslási lapok teljes szövege (buildkor egyszer összeállítva). */
 function collectionDocs(): Doc[] {
   if (docs) return docs;
   const sources: { items: { slug: string; name: string }[]; base: string; collection: string }[] = [
@@ -28,9 +29,19 @@ function collectionDocs(): Doc[] {
     { items: MEDITATIONS, base: "/meditaciok", collection: "Meditáció" },
     { items: MANTRAS, base: "/mantrak", collection: "Mantra" },
   ];
-  docs = sources.flatMap(({ items, base, collection }) =>
-    items.map((item) => ({ text: strings(item).join("\n"), use: { href: `${base}/${item.slug}`, name: nameParts(item.name).base, collection } })),
-  );
+  docs = [
+    ...sources.flatMap(({ items, base, collection }) =>
+      items.map((item) => ({ text: strings(item).join("\n"), use: { href: `${base}/${item.slug}`, name: nameParts(item.name).base, collection } })),
+    ),
+    ...LIFESTYLE_PILLARS.map((p) => ({
+      text: strings([p.intro, p.myths, p.yoga]).join("\n"),
+      use: { href: `/eletmodorvoslas/${p.slug}`, name: p.name, collection: "Életmódorvoslás" },
+    })),
+    ...LIFESTYLE_TOPICS.map((t) => ({
+      text: strings([t.short, t.body, t.steps, t.help ?? ""]).join("\n"),
+      use: { href: `/eletmodorvoslas/${pillarById(t.pillar).slug}/${t.slug}`, name: t.title, collection: "Életmódorvoslás" },
+    })),
+  ];
   return docs;
 }
 

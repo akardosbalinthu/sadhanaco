@@ -13,7 +13,7 @@ export type StudyType =
   | "kvalitativ"
   | "attekintes";
 
-export type ResearchTopic = "legzes" | "meditacio" | "hang" | "mozgas" | "elettan";
+export type ResearchTopic = "legzes" | "meditacio" | "hang" | "mozgas" | "elettan" | "eletmod";
 
 export type ResearchEntry = {
   /** URL-azonosító: első szerző és év, ékezet nélkül (pl. goyal-2014). */
