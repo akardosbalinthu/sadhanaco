@@ -150,6 +150,9 @@ export const CROSSLINKS: [CrossRef, CrossRef, string][] = [
   ["m:zazen-szuszokukan", "t:negy-nagy-fogadalom", "A zen közösségekben az ülés a négy nagy fogadalommal zárul."],
   ["m:sikantaza", "t:negy-nagy-fogadalom", "A szótó zen közösségekben az ülés a négy nagy fogadalommal zárul."],
   // Bővítés: új meditációk és légzéstechnikák (2026. december 7.)
+  ["m:szamajika", "t:logassza", "A számájika és a kájótszarga idején a Logassza a leggyakrabban ismételt szöveg."],
+  ["m:zazen-szuszokukan", "t:zange-mon", "A zen közös ülések és szertartások elején a megbánás versét recitálják."],
+  ["m:rozsafuzer", "b:koherens-legzes", "A latin rózsafüzér recitálása magától kb. 6/perces légzést ad, ez a koherens légzés üteme."],
   ["b:hus-dar-dam", "m:zikr", "A naksbandi rendben a lélegzet tudatossága és a csendes dzikr együtt jár."],
   ["b:inayat-khan-elemi-legzesek", "m:zikr", "Az inájati szúfi közösségekben az elemi légzések a dzikr előtti ráhangolódást szolgálják."],
   ["b:eszkozvezerelt-lassu-legzes", "m:relaxacios-valasz", "Mindkettő a lassú légzés és a passzív figyelem vérnyomás- és stresszcsökkentő hatására épül."],
