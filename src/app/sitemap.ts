@@ -33,6 +33,7 @@ const PAGES: {
   { path: "/tudastar/bizonyitekterkep", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tudastar/segitseg", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tudastar/jogastilusok", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/tudastar/hagyomanyok", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tudastar/idovonal", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/fogalomtar", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/kutatastar", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },

@@ -311,6 +311,14 @@ export default async function KnowledgePage() {
             </Link>
           </li>
           <li className="min-w-0">
+            <Link href="/tudastar/hagyomanyok" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">A hagyományok kalauza</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                Jóga, buddhizmus, taoizmus és a többi: hagyománycsaládonként minden meditáció, légzéstechnika, mantra, szöveg és fogalom.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
             <Link href="/tudastar/idovonal" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
               <span className="block font-serif text-xl text-forest">Idővonal</span>
               <span className="mt-2 block text-sm leading-relaxed text-ink-soft">

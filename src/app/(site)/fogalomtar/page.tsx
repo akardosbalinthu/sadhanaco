@@ -127,7 +127,7 @@ export default function GlossaryPage() {
           </p>
         </div>
         <div className="mt-6 overflow-x-auto">
-          <table className="w-full min-w-[32rem] text-left text-sm">
+          <table className="w-full text-left text-sm">
             <caption className="sr-only">A szanszkrit átírás szabályai</caption>
             <thead>
               <tr className="border-b border-forest/20 text-forest">
