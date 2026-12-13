@@ -408,6 +408,388 @@ export const MYTHS: Myth[] = [
     research: ["tipton-2017"],
     links: [{ kind: "legzes", slug: "wim-hof" }],
   },
+  // Bővítés (2026. december 13.)
+  {
+    slug: "4-7-8-egy-perc-alatt-elalszol",
+    category: "legzes",
+    claim: "A 4-7-8 légzéssel egy perc alatt el lehet aludni",
+    verdict: "nemtudjuk",
+    short:
+      "A 4-7-8 légzés rövid távon lassíthatja a szívverést, de azt, hogy egy perc alatt elaltatna, egyetlen vizsgálat sem mérte.",
+    body:
+      "Egy kontrollált vizsgálatban a 4-7-8 légzés után csökkent a szívfrekvencia és a szisztolés vérnyomás, és javult a HRV, különösen azoknál, akik nem voltak alváshiányosak (Vierra és mtsai, 2022). Ez a nyugalmi állapot felé tolódásra utal, ami az elalvást segítheti.\n\nAz elalvás idejét azonban a vizsgálat nem mérte, és más kutatás sem igazolja az „egy perc alatt” ígéretét. Aki tartósan nehezen alszik el, annak a krónikus álmatlanságra kidolgozott kognitív viselkedésterápia a legjobban alátámasztott módszer.",
+    research: ["vierra-2022"],
+    links: [{ kind: "legzes", slug: "legzes-4-7-8" }],
+  },
+  {
+    slug: "legzogyakorlat-mindenkinek-artalmatlan",
+    category: "legzes",
+    claim: "A légzőgyakorlatok mindenkinek ártalmatlanok, hiszen csak lélegzünk",
+    verdict: "nem",
+    short:
+      "A lassú, nyugodt légzés többnyire biztonságos, de az erőteljes, gyors vagy visszatartásos technikák szédülést, ájulást, ritkán súlyos szövődményt is okozhatnak.",
+    body:
+      "A gyors, mély légzés kifújja a szén-dioxidot, ettől összehúzódnak az agyi erek, és csökken az agy vérellátása (Laffey és Kavanagh, 2002); ez szédüléshez, zsibbadáshoz, ájuláshoz vezethet. Egy esetleírásban erőteljes kapálabháti gyakorlás után légmell alakult ki (Johnson és mtsai, 2004).\n\nA legsúlyosabb kockázat a víz: túllégzés után a víz alatti lélegzet-visszatartás halálos fulladásos eseteket okozott (Boyd és mtsai, 2015). Ezért erőteljes vagy visszatartásos légzést soha ne gyakorolj vízben, vezetés közben vagy állva, és szív-, tüdő- vagy lelki betegségben előbb kérdezd meg az orvosodat.",
+    research: ["laffey-2002", "johnson-2004", "boyd-2015"],
+    links: [
+      { kind: "fogalom", slug: "hiperventilacio" },
+      { kind: "legzes", slug: "kapalabhati" },
+    ],
+  },
+  {
+    slug: "lassu-legzest-nem-vizsgaltak",
+    category: "legzes",
+    claim: "A lassú légzés hatása csak jógis hagyomány, tudományosan nem vizsgálták",
+    verdict: "nem",
+    short:
+      "A lassú légzés az egyik legtöbbet vizsgált légzésmód: több száz vizsgálat mérte az élettani hatását.",
+    body:
+      "Egy 223 vizsgálatot összesítő metaanalízis szerint a szándékos lassú légzés növelte a vagális aktivitást tükröző HRV-mutatókat gyakorlás közben, utána és több alkalmas program után is (Laborde és mtsai, 2022). Egy rendszerezett áttekintés szerint a percenként tíz alatti légzés kedvezőbb érzelmi állapottal és kevesebb szorongással járt (Zaccaro és mtsai, 2018).\n\nA hatás magyarázata is kutatott: a legjobban alátámasztott a baroreflex erősödése a percenként kb. hat légzésnél (Lehrer és Gevirtz, 2014). A klinikai haszon mértéke ugyanakkor betegségenként eltér, és sok vizsgálat rövid távú.",
+    research: ["laborde-2022", "zaccaro-2018", "lehrer-2014"],
+    links: [
+      { kind: "legzes", slug: "koherens-legzes" },
+      { kind: "fogalom", slug: "baroreflex" },
+    ],
+  },
+  {
+    slug: "hrv-minel-magasabb-annal-jobb",
+    category: "legzes",
+    claim: "A HRV minél magasabb, annál egészségesebb vagy",
+    verdict: "reszben",
+    short:
+      "A magasabb HRV általában a jobb alkalmazkodóképesség jele, de a számot a légzés, a testhelyzet és a mérés módja is erősen befolyásolja, ezért magában keveset mond.",
+    body:
+      "A szívritmus-variabilitás (HRV) azt mutatja, mennyire ingadozik a szívverések közti idő. A lassú légzés gyakorlás közben is jelentősen növeli (Laborde és mtsai, 2022), mert a légzés és a szívritmus összehangolódik (Lehrer és Gevirtz, 2014). Egy pillanatnyi magas érték tehát az egészségi állapot mellett a légzés ritmusát is tükrözi.\n\nA HRV egyénenként nagyon eltér, ezért a mások értékével való összevetésnek kevés az értelme. A saját, azonos körülmények között mért értékek változása többet mond, mint egy-egy szám, és egészségi döntést egyetlen mérésre nem érdemes alapozni.",
+    research: ["laborde-2022", "lehrer-2014"],
+    links: [{ kind: "fogalom", slug: "hrv" }],
+  },
+  {
+    slug: "meditacionak-nincs-mellekhatasa",
+    category: "meditacio",
+    claim: "A meditációnak nincsenek mellékhatásai",
+    verdict: "nem",
+    short:
+      "Egy szisztematikus áttekintés szerint a meditálók átlagosan 8 százaléka tapasztalt valamilyen nemkívánatos élményt, leggyakrabban szorongást vagy levertséget.",
+    body:
+      "Farias és mtsai (2020) 83 vizsgálat adatait összesítve átlagosan 8,3 százalékos előfordulást találtak; a kísérleti vizsgálatokban 3,7, a megfigyelésesekben 33,2 százalékot. A leggyakoribb a szorongás, a levertség és a gondolkodás vagy az észlelés zavara volt, olyanoknál is, akiknek korábban nem volt lelki betegségük.\n\nInterjúk alapján a nehéz élmények köre széles: felszínre törő emlékek, idegenségérzés, alvászavar (Lindahl és mtsai, 2017). Ez nem jelenti, hogy a meditáció veszélyes, de érdemes rövid gyakorlással kezdeni, figyelni a jelekre, és tudni, mikor kell megállni.",
+    research: ["farias-2020", "lindahl-2017"],
+    links: [
+      { kind: "fogalom", slug: "tolerancia-ablak" },
+      { kind: "fogalom", slug: "deperszonalizacio-derealizacio" },
+    ],
+  },
+  {
+    slug: "par-perc-mindfulness-tartosan-hat",
+    category: "meditacio",
+    claim: "Néhány perc mindfulness is tartósan csökkenti a stresszt",
+    verdict: "reszben",
+    short:
+      "A hosszabb, többhetes programok mérsékelten csökkentik a stresszt; a néhány alkalmas, rövid gyakorlások hatása a szigorúbb elemzésben közel nullára csökkent.",
+    body:
+      "Egy 65 vizsgálatot összesítő metaanalízisben az egy alkalomtól legfeljebb két hétig tartó rövid mindfulness-gyakorlások kis mértékben csökkentették a negatív hangulatot, de a publikációs torzítás figyelembevételével a hatás közel nullára csökkent (Schumer és mtsai, 2018).\n\nEgészséges felnőtteknél a nyolchetes MBSR-program viszont mérsékelten csökkentette a stresszt, a szorongást és a depressziót (Khoury és mtsai, 2015). A rövid gyakorlás jó kezdet lehet, de a tartós változáshoz a kutatások szerint rendszeresség kell.",
+    research: ["schumer-2018", "khoury-2015"],
+    links: [
+      { kind: "meditacio", slug: "haromperces-legzoter" },
+      { kind: "fogalom", slug: "mbsr" },
+    ],
+  },
+  {
+    slug: "meditacio-legjobb-almatlansagra",
+    category: "meditacio",
+    claim: "Álmatlanság ellen a meditáció a leghatásosabb módszer",
+    verdict: "nem",
+    short:
+      "A mindfulness mérsékelten javíthatja az alvás minőségét, de a bizonyított alvásterápiáknál nem jobb. Krónikus álmatlanságra a kognitív viselkedésterápia a legjobban alátámasztott.",
+    body:
+      "Egy 18 randomizált vizsgálatot összesítő metaanalízisben a mindfulness-programok a nem specifikus kontrollokhoz képest mérsékelten javították az alvás minőségét, a bizonyított alvásterápiákhoz képest viszont nem voltak jobbak (Rusch és mtsai, 2019).\n\nKrónikus álmatlanságban a kognitív viselkedésterápia (CBT-I) klinikailag érdemben rövidítette az elalvási időt és az éjszakai ébrenlétet, és a javulás tartósnak tűnt (Trauer és mtsai, 2015). A meditáció kiegészítő lehet, de tartós álmatlanságnál érdemes orvossal vagy alvásszakemberrel beszélni.",
+    research: ["rusch-2019", "trauer-2015"],
+    links: [{ kind: "meditacio", slug: "joga-nidra" }],
+  },
+  {
+    slug: "mindfulness-megszunteti-a-fajdalmat",
+    category: "meditacio",
+    claim: "A mindfulness megszünteti a krónikus fájdalmat",
+    verdict: "reszben",
+    short:
+      "Krónikus fájdalomban a mindfulness kis mértékben csökkentheti a fájdalmat, és javíthatja a hangulatot és az életminőséget; a fájdalom megszűnését nem igazolták.",
+    body:
+      "Egy 38 randomizált vizsgálatot feldolgozó metaanalízis szerint a mindfulness-meditáció kis mértékben csökkentette a fájdalmat, és javította a depressziós tüneteket és az életminőséget; a bizonyíték minősége alacsony volt (Hilton és mtsai, 2017).\n\nKrónikus derékfájásban az MBSR a kognitív viselkedésterápiához hasonlóan, a szokásos ellátásnál jobban csökkentette a fájdalmat és a funkciókorlátozást (Cherkin és mtsai, 2016). A hatás inkább a fájdalommal való viszony és a mindennapi működés javulása, mint a fájdalom eltűnése.",
+    research: ["hilton-2017", "cherkin-2016"],
+    links: [{ kind: "meditacio", slug: "mbsr" }],
+  },
+  {
+    slug: "szereto-kedvesseg-csak-jokivansag",
+    category: "meditacio",
+    claim: "A szerető kedvesség meditációja csak jókívánság, mérhető hatása nincs",
+    verdict: "nem",
+    short:
+      "Több vizsgálat szerint közepes mértékben növeli a pozitív érzelmeket, és ez az élettel való elégedettségre is kihathat.",
+    body:
+      "Egy 24 vizsgálatot összesítő metaanalízisben a szerető kedvesség meditációja közepes mértékben növelte a napi pozitív érzelmeket (Zeng és mtsai, 2015). Egy hét hetes programban a pozitív érzelmek gyarapodásán keresztül javult az élettel való elégedettség, és csökkentek a depressziós tünetek (Fredrickson és mtsai, 2008).\n\nEgy másik vizsgálatban a pozitív érzelmek a megélt társas kapcsolódáson keresztül a vagális tónus javulásával is jártak (Kok és mtsai, 2013). A hatások jellemzően kicsik vagy közepesek, és a klinikai alkalmazhatóság még nem tisztázott.",
+    research: ["zeng-2015", "fredrickson-2008", "kok-2013"],
+    links: [{ kind: "meditacio", slug: "metta" }],
+  },
+  {
+    slug: "onegyutterzes-onsajnalat",
+    category: "meditacio",
+    claim: "Az önegyüttérzés valójában önsajnálat és elkényeztetés",
+    verdict: "nem",
+    short:
+      "A kutatásokban az önegyüttérzés kevesebb rágódással, stresszel és szorongással jár, és a programok hatása egy év után is megmaradhat.",
+    body:
+      "Az önegyüttérzés a kutatásokban azt jelenti, hogy nehéz helyzetben ugyanolyan megértéssel fordulunk magunk felé, mint egy barát felé, és felismerjük, hogy a nehézség közös emberi tapasztalat. Ez nem azonos a sajnálkozással vagy a felelősség elhárításával.\n\nRandomizált vizsgálatok metaanalízisében az önegyüttérzés-programok csökkentették a rágódást, a stresszt, a depressziót és a szorongást (Ferrari és mtsai, 2019). A tudatos önegyüttérzés programja után a javulás egy év elteltével is megmaradt (Neff és Germer, 2013), és az együttérzés-alapú programok aktív kontrollhoz képest is közepes javulást hoztak (Kirby és mtsai, 2017).",
+    research: ["ferrari-2019", "neff-2013", "kirby-2017"],
+    links: [
+      { kind: "fogalom", slug: "onegyutterzes" },
+      { kind: "meditacio", slug: "onegyutterzes-szunet" },
+    ],
+  },
+  {
+    slug: "halanaplo-mindig-jobb-kedvet-hoz",
+    category: "meditacio",
+    claim: "A hálanapló vezetése mindenkinek gyorsan jobb kedvet hoz",
+    verdict: "reszben",
+    short:
+      "A hála feljegyzése kis mértékben javíthatja a jóllétet, de más pozitív pszichológiai gyakorlatoknál nem hatásosabb, és a szorongásra nem hatott kimutathatóan.",
+    body:
+      "Egy korai vizsgálatban a hála rendszeres feljegyzése több mutatóban javította a jóllétet, leginkább a pozitív hangulatot (Emmons és McCullough, 2003).\n\nEgy későbbi metaanalízis szerint a hála-gyakorlatok a semleges tevékenységhez képest kis mértékben javították a jóllétet, de más aktív pszichológiai gyakorlatoknál nem voltak jobbak, és a szorongásra nem hatottak kimutathatóan (Davis és mtsai, 2016). A hálanapló tehát hasznos lehet, de nem csodaszer, és a hatás egyénenként eltér.",
+    research: ["emmons-2003", "davis-2016"],
+    links: [{ kind: "meditacio", slug: "halameditacio" }],
+  },
+  {
+    slug: "termeszet-es-varos-ugyanaz",
+    category: "meditacio",
+    claim: "Mindegy, hogy a városban vagy a természetben sétálsz, a lelkedre ugyanúgy hat",
+    verdict: "nem",
+    short:
+      "Kis vizsgálatokban a természetben töltött idő jobban csökkentette a rágódást és a stresszhormont, mint a városi környezet.",
+    body:
+      "Egy randomizált vizsgálatban egy 90 perces természeti séta csökkentette a rágódást és a hozzá kapcsolódó agyterület aktivitását, a városi séta nem (Bratman és mtsai, 2015). Egy metaanalízis szerint az erdőben töltött idő után rövid távon alacsonyabb volt a nyál kortizolszintje, mint városi környezetben (Antonelli és mtsai, 2019).\n\nA vizsgálatok kicsik és eltérőek, és a várakozás is szerepet játszhat. A mozgás bárhol hasznos, de ha teheted, a zöld környezet a kutatások szerint többet adhat.",
+    research: ["bratman-2015", "antonelli-2019"],
+    links: [{ kind: "meditacio", slug: "erdofurdo" }],
+  },
+  {
+    slug: "erzelmek-kimondasa-ront",
+    category: "meditacio",
+    claim: "Ha megnevezed, amit érzel, csak még jobban belemerülsz",
+    verdict: "nem",
+    short:
+      "Kísérletekben az érzelmek szavakba öntése csökkentette az amigdala válaszát a negatív képekre, vagyis inkább csillapít, mint felerősít.",
+    body:
+      "Egy fMRI-vizsgálatban az érzelmek megnevezése (angolul affect labeling) csökkentette az amigdala válaszát negatív érzelmi képekre, és növelte a jobb oldali prefrontális kéreg egy területének aktivitását (Lieberman és mtsai, 2007). Ez arra utal, hogy a megnevezés az érzelemszabályozás egyik egyszerű eszköze lehet.\n\nA megnevezés nem azonos a rágódással: egy rövid, ítélet nélküli megnevezés más, mint ugyanazon a gondolaton órákig körözni. Több meditációs módszer is épít erre a felismerésre.",
+    research: ["lieberman-2007"],
+    links: [
+      { kind: "fogalom", slug: "amigdala" },
+      { kind: "fogalom", slug: "erzelemszabalyozas" },
+    ],
+  },
+  {
+    slug: "depresszios-visszaeses-csak-gyogyszer",
+    category: "meditacio",
+    claim: "A depresszió visszatérését csak gyógyszerrel lehet megelőzni",
+    verdict: "nem",
+    short:
+      "Visszatérő depresszióban a mindfulness-alapú kognitív terápia a szokásos ellátásnál jobban csökkentette a visszaesés kockázatát. A gyógyszer elhagyásáról csak az orvos dönthet.",
+    body:
+      "Kilenc randomizált vizsgálat egyéni betegadatainak elemzésében a mindfulness-alapú kognitív terápia (MBCT) 60 hét alatt csökkentette a depressziós visszaesés kockázatát a szokásos ellátáshoz képest, a súlyosabb maradványtünetekkel élőknél nagyobb mértékben (Kuyken és mtsai, 2016).\n\nEz a visszaesés megelőzéséről szól, akut depresszió kezelésére nem ad bizonyítékot. Az MBCT egy nyolchetes, képzett oktató által vezetett program, és a gyógyszeres kezelés megváltoztatása csak a kezelőorvossal együtt történhet.",
+    research: ["kuyken-2016"],
+    links: [{ kind: "meditacio", slug: "mbct" }],
+  },
+  // Hang
+  {
+    slug: "kozos-ekeles-csak-szorakozas",
+    category: "hang",
+    claim: "A közös éneklés csak szórakozás, a testre nincs hatása",
+    verdict: "nem",
+    short:
+      "Kis vizsgálatokban a közös, lassú éneklés és a recitálás lassította a légzést, összehangolta a szívritmust és növelte a HRV-t.",
+    body:
+      "Egy vizsgálatban a közös, egyszerű szerkezetű éneklésnél az énekesek légzése és szívritmusa összehangolódott, és a lassú, ismétlődő dallamok növelték a HRV-t (Vickhoff és mtsai, 2013). Egy másikban a rózsafüzér-ima és a jógamantrák recitálása a légzést percenként kb. hatra lassította, ami felerősítette a szív- és érrendszeri ritmusokat (Bernardi és mtsai, 2001).\n\nA hatás valószínűleg főként a lassú, szabályos légzésből adódik. Kis létszámú élettani kísérletekről van szó; egészségi hatásokat ezek önmagukban nem igazolnak.",
+    research: ["vickhoff-2013", "bernardi-2001"],
+    links: [
+      { kind: "fogalom", slug: "kirtan" },
+      { kind: "fogalom", slug: "legzesi-szinusz-aritmia" },
+    ],
+  },
+  {
+    slug: "mantra-csak-ha-erted",
+    category: "hang",
+    claim: "A mantra csak akkor hat, ha érted a jelentését",
+    verdict: "nemtudjuk",
+    short:
+      "Egy szó csendes ismétlése jelentéstől függetlenül is csökkentheti a kósza gondolatokat; azt, hogy a jelentés megértése mit ad hozzá, nem vizsgálták.",
+    body:
+      "Egy fMRI-vizsgálatban egy egyszerű szó csendes ismétlése az agykéreg kiterjedt területein, az alapértelmezett hálózatban is csökkent aktivitással járt, és kevesebb volt a kósza gondolat (Berkovich-Ohana és mtsai, 2015). Ez arra utal, hogy az ismétlés önmagában is a figyelem horgonya lehet.\n\nA hagyományok egy része a jelentésnek és a hozzá kapcsolódó szándéknak nagy szerepet tulajdonít, más része a hangzásnak. Hogy a jelentés megértése mennyit tesz hozzá a hatáshoz, arról nincs összehasonlító vizsgálat.",
+    research: ["berkovich-ohana-2015"],
+    links: [
+      { kind: "fogalom", slug: "dzsapa" },
+      { kind: "fogalom", slug: "alapertelmezett-halozat" },
+    ],
+  },
+  {
+    slug: "eroltetett-mosoly-jobb-kedv",
+    category: "meditacio",
+    claim: "Ha erőltetve mosolyogsz, attól jobb kedved lesz",
+    verdict: "reszben",
+    short:
+      "Egy 19 országban megismételt vizsgálat szerint a szándékos mosolygás kis mértékben erősítheti a boldogság érzését; nagy hangulatváltozást nem okoz.",
+    body:
+      "A „mosoly visszahat a hangulatra” elképzelést régóta vitatják, mert a korai eredmények egy része nem volt megismételhető. Egy nagy, 19 ország laboratóriumaiban elvégzett vizsgálatban a szándékos mosolygás és az arckifejezés utánzása kis mértékben erősítette, sőt elő is idézte a boldogság érzését (Coles és mtsai, 2022).\n\nA hatás valós, de kicsi. Nehéz érzéseket nem érdemes mosollyal elnyomni; a mosolygás inkább apró, kellemes kiegészítés lehet, például egy meditáció végén.",
+    research: ["coles-2022"],
+    links: [{ kind: "fogalom", slug: "interocepcio" }],
+  },
+  // Jóga
+  {
+    slug: "joga-kivaltja-vernyomascsokkentot",
+    category: "joga",
+    claim: "A jóga kiválthatja a vérnyomáscsökkentő gyógyszert",
+    verdict: "nem",
+    short:
+      "A jóga csökkentheti a vérnyomást, de nagyon alacsony minőségű bizonyíték alapján; gyógyszert nem pótol, legfeljebb kiegészítheti.",
+    body:
+      "Egy 30 randomizált vizsgálatot összesítő metaanalízisben a jóga a várólistához képest csökkentette a szisztolés és a diasztolés vérnyomást, aktív kontrollhoz képest azonban kisebb és bizonytalanabb volt a hatás, és a bizonyíték minősége nagyon alacsony (Geiger és mtsai, 2025).\n\nA rendszeres mozgás általában is csökkenti a nyugalmi vérnyomást, a legjobban az izometriás gyakorlatok (Edwards és mtsai, 2023). Magas vérnyomásban a jóga és a mozgás jó kiegészítő lehet, de a gyógyszerről csak az orvos dönthet.",
+    research: ["geiger-2025", "edwards-2023"],
+    links: [{ kind: "aszana", slug: "savasana" }],
+  },
+  {
+    slug: "joga-segit-depresszioban",
+    category: "joga",
+    claim: "A jóga segít depresszióban",
+    verdict: "reszben",
+    short:
+      "Rövid távon csökkentheti a depresszió súlyosságát, de kevés a jó minőségű vizsgálat, és hosszú távú adat nincs; kiegészítő lehetőség, nem kezelés.",
+    body:
+      "Egy 12 randomizált vizsgálatot összesítő metaanalízis szerint a jóga rövid távon csökkentette a depresszió súlyosságát a szokásos ellátáshoz képest, és korlátozott bizonyíték szerint a relaxációhoz és az aerob mozgáshoz képest is (Cramer és mtsai, 2013).\n\nCsak három vizsgálat volt alacsony torzítási kockázatú, hosszú távú hatást nem lehetett elemezni, és a biztonságról egyik vizsgálat sem számolt be. A szerzők kiegészítő lehetőségnek tartják. Depresszióban a kezelésről mindig szakemberrel kell dönteni.",
+    research: ["cramer-2013"],
+    links: [{ kind: "fogalom", slug: "randomizalt-kontrollalt-vizsgalat" }],
+  },
+  {
+    slug: "joga-megszunteti-a-szorongasos-zavart",
+    category: "joga",
+    claim: "A jóga megszünteti a szorongásos zavart",
+    verdict: "reszben",
+    short:
+      "Emelkedett szorongásnál kis mértékben csökkentheti a szorongást, diagnosztizált szorongásos zavarban azonban nem volt kimutatható hatása.",
+    body:
+      "Egy nyolc randomizált vizsgálatot összesítő metaanalízisben a jóga kis mértékben csökkentette a szorongást a kezelés nélküli csoporthoz képest. A hatás az emelkedett szorongású, de diagnózis nélküli résztvevőknél jelentkezett; a diagnosztikai kritériumok szerint szorongásos zavarral élőknél nem volt kimutatható (Cramer és mtsai, 2018).\n\nA vizsgálatok kicsik és rövid távúak voltak. Szorongásos zavarban a jóga kiegészítő lehet, de a kezelést nem pótolja.",
+    research: ["cramer-2018"],
+    links: [{ kind: "fogalom", slug: "panikroham" }],
+  },
+  {
+    slug: "joga-javitja-az-alvast",
+    category: "joga",
+    claim: "A jóga megszünteti az álmatlanságot",
+    verdict: "reszben",
+    short:
+      "Alvásproblémával élő nőknél a jóga javította a kérdőívvel mért alvásminőséget, az álmatlanság súlyosságára azonban nem volt kimutatható hatása.",
+    body:
+      "Egy 19 vizsgálatot feldolgozó metaanalízisben alvásproblémával élő nőknél a jóga javította a kérdőívvel mért alvásminőséget, az álmatlanság súlyosságát mérő kérdőíven azonban nem volt különbség (Wang és mtsai, 2020). Daganatos betegeknél nem volt hatás.\n\nAz alvásminőség javulása és az álmatlanság megszűnése nem ugyanaz. Krónikus álmatlanságban a kognitív viselkedésterápia a legjobban alátámasztott módszer; a jóga ehhez kiegészítés lehet.",
+    research: ["wang-2020"],
+    links: [{ kind: "meditacio", slug: "joga-nidra" }],
+  },
+  {
+    slug: "joga-kockazatmentes",
+    category: "joga",
+    claim: "A jóga teljesen kockázatmentes, mert lassú",
+    verdict: "nem",
+    short:
+      "A jóga általában biztonságos, de nem kockázatmentes: derékfájásban több mellékhatással járt, mint a mozgás hiánya, és egyes helyzetek a szemnyomást is megemelik.",
+    body:
+      "Krónikus derékfájásban a jóga több mellékhatással járt, mint a mozgás hiánya, de nem többel, mint más mozgásformák (Wieland és mtsai, 2022). A mellékhatások többnyire enyhék voltak, például átmeneti fájdalomfokozódás.\n\nA fejjel lefelé hajló helyzetekben a szemnyomás gyorsan emelkedik (Jasien és mtsai, 2015), fejállásban nagyjából kétszeresére (Baskaran és mtsai, 2006), ami zöldhályogban kockázatos. Ezért számít a helyzetek megválasztása és a panaszok jelzése az oktatónak.",
+    research: ["wieland-2022", "jasien-2015", "baskaran-2006"],
+    links: [
+      { kind: "fogalom", slug: "zoldhalyog" },
+      { kind: "aszana", slug: "sirsasana" },
+    ],
+  },
+  // Életmód
+  {
+    slug: "keves-alkohol-vedi-az-agyat",
+    category: "eletmod",
+    claim: "Kevés alkohol védi az agyat",
+    verdict: "nem",
+    short:
+      "Egy 30 éves követés szerint már a mérsékelt ivás is nagyobb hippokampusz-sorvadással járt, és a kevés ivás nem védett.",
+    body:
+      "Egy 30 évig tartó brit követéses vizsgálatban a több alkohol dózisfüggően nagyobb hippokampusz-sorvadással járt; heti 14-21 egység mellett is háromszoros volt az esély, és a kevés ivás az absztinenciához képest nem védett (Topiwala és mtsai, 2017).\n\nA globális betegségteher-vizsgálat szerint az egészségi veszteséget a heti nulla ital minimalizálja (Griswold és mtsai, 2018). Megfigyeléses adatokról van szó, de egyik sem támasztja alá, hogy az alkohol bármilyen mennyiségben védené az agyat.",
+    research: ["topiwala-2017", "griswold-2018"],
+    links: [],
+  },
+  {
+    slug: "esti-edzes-ellensulyozza-az-ulest",
+    category: "eletmod",
+    claim: "Egy esti edzés ellensúlyozza az egész napos ülést",
+    verdict: "reszben",
+    short:
+      "Egy nagy elemzés szerint napi kb. 60-75 perc közepes intenzitású mozgás eltüntette a sok üléssel járó többletkockázatot; egy rövidebb edzés ezt csak részben teszi.",
+    body:
+      "Több mint egymillió ember adatai alapján a sok üléssel járó magasabb halálozási kockázat napi kb. 60-75 perc közepes intenzitású mozgás mellett eltűnt; a napi három óránál több tévénézés kockázatát a mozgás csak mérsékelte (Ekelund és mtsai, 2016).\n\nA WHO ajánlása ezért az ülés csökkentését is kéri a heti mozgás mellett. Minden mozgás többet ér a semminél, de a napközbeni felállás és séta is számít.",
+    research: ["ekelund-2016"],
+    links: [],
+  },
+  {
+    slug: "kepernyo-nem-szamit-alvas-elott",
+    category: "eletmod",
+    claim: "A lefekvés előtti képernyőzés nem befolyásolja az alvást",
+    verdict: "nem",
+    short:
+      "Egy kontrollált vizsgálatban a fénykibocsátó képernyőn olvasás lassította az elalvást, csökkentette a melatonint és későbbre tolta a belső órát.",
+    body:
+      "Egy randomizált vizsgálatban a lefekvés előtt fénykibocsátó e-könyv-olvasón olvasók lassabban aludtak el, kevesebb melatonint termeltek, később tolódott a belső órájuk, és másnap reggel kevésbé voltak éberek, mint a nyomtatott könyvet olvasók (Chang és mtsai, 2015).\n\nA hatást a fény mellett a tartalom is befolyásolja: az izgalmas vagy feszültséget keltő tartalom külön is ébren tarthat. Lefekvés előtt egy-két óra képernyőmentes idő a legtöbbeknek segít.",
+    research: ["chang-2015"],
+    links: [
+      { kind: "fogalom", slug: "melatonin" },
+      { kind: "fogalom", slug: "cirkadian-ritmus" },
+    ],
+  },
+  {
+    slug: "delutani-koffein-nem-zavar",
+    category: "eletmod",
+    claim: "A délutáni koffein nem zavarja az éjszakai alvást",
+    verdict: "nem",
+    short:
+      "Egy vizsgálatban a lefekvés előtt hat órával bevett közepes adag koffein is kb. egy órával rövidítette az alvást.",
+    body:
+      "Egy kontrollált vizsgálatban a közepes adag koffein lefekvéskor, valamint három vagy hat órával előtte bevéve is mérhetően rontotta az alvást; hat órával előtte bevéve is kb. egy órával rövidebb lett az alvásidő (Drake és mtsai, 2013).\n\nA résztvevők a zavart nem mindig érzékelték, az alvásmérés viszont kimutatta. Aki rosszul alszik, annak érdemes a koffeint a nap korábbi részére tenni, vagy elhagyni.",
+    research: ["drake-2013"],
+    links: [{ kind: "fogalom", slug: "cirkadian-ritmus" }],
+  },
+  {
+    slug: "magany-csak-lelki-kerdes",
+    category: "eletmod",
+    claim: "A magány csak lelki kérdés, a testi egészségre nincs hatása",
+    verdict: "nem",
+    short:
+      "Nagy összefoglaló elemzések szerint a társas elszigeteltség és a magány nagyobb halálozási, szívbetegség- és stroke-kockázattal jár együtt.",
+    body:
+      "Egy metaanalízis szerint a társas elszigeteltség, a magányosság és az egyedül élés 26-32 százalékkal nagyobb halálozási valószínűséggel járt (Holt-Lunstad és mtsai, 2015). Egy másik szerint a gyenge társas kapcsolatok 29 százalékkal nagyobb koszorúér-betegség- és 32 százalékkal nagyobb stroke-kockázattal jártak együtt (Valtorta és mtsai, 2016).\n\nMegfigyeléses adatokról van szó, és a kapcsolatok és az egészség kölcsönösen hatnak egymásra. A kapcsolatok ápolása ezért az életmódorvoslás hat pillérének egyike.",
+    research: ["holt-lunstad-2015", "valtorta-2016"],
+    links: [],
+  },
+  {
+    slug: "kesoi-leszokas-nem-eri-meg",
+    category: "eletmod",
+    claim: "Középkorban már nem éri meg leszokni a dohányzásról",
+    verdict: "nem",
+    short:
+      "Egy nagy követéses vizsgálat szerint a 40 év előtti leszokás kb. 90 százalékkal csökkentette a dohányzással járó többlethalálozást, és a későbbi leszokás is éveket adott vissza.",
+    body:
+      "Egy nagy amerikai követéses vizsgálatban a dohányosok legalább tíz évet veszítettek a várható élettartamukból. A 40 éves kor előtti leszokás kb. 90 százalékkal csökkentette a folytatott dohányzással járó többlethalálozást, és a később leszokók is nyertek éveket a folytatókhoz képest (Jha és mtsai, 2013).\n\nA leszokás bármely életkorban megéri. Ingyenes támogatást a leszokást segítő zöld számon is kérhetsz.",
+    research: ["jha-2013"],
+    links: [],
+  },
+  {
+    slug: "mozgas-csak-a-testnek-jo",
+    category: "eletmod",
+    claim: "A mozgás csak a testnek jó, a hangulatra nem hat",
+    verdict: "nem",
+    short:
+      "Egy közel száz áttekintést összefoglaló elemzés szerint a fizikai aktivitás közepes mértékben csökkentette a depresszió, a szorongás és a lelki megterhelés tüneteit.",
+    body:
+      "Egy 97 szisztematikus áttekintést feldolgozó ernyő-áttekintés szerint a fizikai aktivitás közepes mértékben csökkentette a depresszió, a szorongás és a lelki megterhelés tüneteit a szokásos ellátáshoz képest, sokféle felnőtt csoportban (Singh és mtsai, 2023).\n\nA beválogatott áttekintések többsége módszertanilag gyenge minősítést kapott, és a mozgás a kezelést nem helyettesíti. A hangulatra hatás azonban jól dokumentált, és a séta is számít.",
+    research: ["singh-2023"],
+    links: [],
+  },
 ];
 
 export const MYTH_VERDICTS: Record<MythVerdict, { label: string; description: string }> = {
