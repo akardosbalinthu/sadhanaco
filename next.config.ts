@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       { source: "/tura-meghivo", destination: "/", permanent: true },
       // A Nyílt Estek oldal Élő események lett (2026. december 10.); az egyes estek oldalai maradnak a /nyilt-estek/... alatt.
       { source: "/nyilt-estek", destination: "/elo-esemenyek", permanent: true },
+      { source: "/mudrak", destination: "/tudastar", permanent: true },
+      { source: "/mudrak/:slug", destination: "/tudastar", permanent: true },
       // A sitemap 2026. december 12-ig hibás címen (/elo-esemenyek/kepzes/...) adta meg a tréningeket.
       { source: "/elo-esemenyek/kepzes/:id", destination: "/elo-esemenyek/trening/:id", permanent: true },
     ];

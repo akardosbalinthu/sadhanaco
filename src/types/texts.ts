@@ -5,7 +5,7 @@
 export type TextTradition = "joga" | "buddhista" | "taoista";
 
 export type TextRef = {
-  kind: "legzes" | "meditacio" | "aszana" | "mudra" | "fogalom" | "sorozat";
+  kind: "legzes" | "meditacio" | "aszana" | "fogalom" | "sorozat";
   slug: string;
   /** Mi a kapcsolat a szöveggel (rövid, például „II. 44-70.: a nyolc kumbhaka egyike”). */
   note: string;

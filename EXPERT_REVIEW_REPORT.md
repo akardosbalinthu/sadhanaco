@@ -52,6 +52,8 @@ Ebben a körben nincs. Az előző körök piros tételeit (ütemező-adagolás, 
 
 ### 3.2 [Jógaanatómia · Orvosi | 🟠 Fontos] Viparíta karaní mudrá: a klasszikus, fordított forma várandóssági figyelmeztetése hiányzik
 
+> **Lezárva (2026. december 13.):** a Mudrák és bandhák gyűjtemény Bálint döntése alapján megszűnt, az adatlap már nem elérhető.
+
 - **Hely:** `src/data/mudras/test.ts:178`
 - **Eredeti szöveg:** „Zöldhályog, ideghártya-betegség, magas vérnyomás: a klasszikus, emelt medencés formát kerüld.” … „Várandósság későbbi szakaszában hanyatt fekve ne maradj hosszan.”
 - **Szakmai kritika:** a klasszikus forma a vállállás rokona (a medence a fej fölött, a kezek támasztják). A vállállás ászana-adatlapja a 2. kör óta `varandossag` jelölőt visel; a mudrán csak a hanyatt fekvésre vonatkozó, késői terhességi tanács áll. Az olvasó azt hiheti, hogy a klasszikus forma várandósan is végezhető.

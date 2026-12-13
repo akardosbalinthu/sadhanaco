@@ -6,7 +6,6 @@ import { BREATHWORKS } from "@/data/breathwork";
 import { MEDITATIONS } from "@/data/meditations";
 import { MANTRAS } from "@/data/mantras";
 import { MYTHS } from "@/data/myths";
-import { MUDRAS } from "@/data/mudras";
 import { CLASSIC_TEXTS } from "@/data/texts";
 import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS, pillarById } from "@/data/lifestyle";
 import { nameParts } from "@/lib/seo";
@@ -31,7 +30,6 @@ function collectionDocs(): Doc[] {
     { items: BREATHWORKS, base: "/legzestechnikak", collection: "Légzéstechnika" },
     { items: MEDITATIONS, base: "/meditaciok", collection: "Meditáció" },
     { items: MANTRAS, base: "/mantrak", collection: "Mantra" },
-    { items: MUDRAS, base: "/mudrak", collection: "Mudrá" },
   ];
   docs = [
     ...sources.flatMap(({ items, base, collection }) =>

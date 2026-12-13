@@ -154,23 +154,6 @@ export default function MethodologyPage() {
           </p>
         </section>
 
-        <section aria-labelledby="mudrak-elv">
-          <h2 id="mudrak-elv" className={h2}>
-            Mudrák és bandhák
-          </h2>
-          <p className={p}>
-            A mudrák adatlapjai a klasszikus szövegek (például a Hatha-jóga-pradípiká és a Ghéranda-szamhitá) és az ikonográfia
-            alapján írják le az eredetet és a hagyományos jelentést. A szövegek egészségi ígéreteit hagyományos állításként
-            jelölöm, és ahol nincs kutatás, ott a bizonyítékszint „nincs célzott kutatás”.
-          </p>
-          <p className={p}>
-            A bandhák nyomásfokozó hatásúak, ezért mindegyiknél kötelező tiltó helyzet a magas vérnyomás, a szívbetegség, a
-            zöldhályog, a várandósság és a hasi műtét utáni időszak. A bandháknál csak az élettani történést és a tiltó
-            helyzeteket írom le, végrehajtási lépések nélkül: tanárral tanulandók. A légzésvisszatartással járó bandhák magas
-            kockázatúak.
-          </p>
-        </section>
-
         <section aria-labelledby="szovegek-elv">
           <h2 id="szovegek-elv" className={h2}>
             Klasszikus szövegek

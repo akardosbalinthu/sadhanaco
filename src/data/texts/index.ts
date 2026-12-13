@@ -70,7 +70,6 @@ export const CLASSIC_TEXTS: ClassicText[] = [
       { kind: "fogalom", slug: "pratjahara", note: "II. 54-55.: az érzékek visszavonása" },
       { kind: "meditacio", slug: "dharana-dhyana-szamadhi", note: "III. 1-4.: a figyelem rögzítése, a meditáció és az elmélyülés" },
       { kind: "legzes", slug: "kevala-kumbhaka", note: "II. 51.: a negyedik pránájáma, amelyet a hatha-jóga később a kévala kumbhakával azonosított" },
-      { kind: "mudra", slug: "csin-mudra", note: "A meditációs ülés későbbi, hagyományos kéztartása; maga a szöveg nem említi" },
     ],
     editions: [
       { label: "Edwin F. Bryant: The Yoga Sūtras of Patañjali (North Point Press, 2009)", note: `${ENGLISH_NOTE} A klasszikus kommentárok tartalmát is összefoglalja.` },
@@ -128,13 +127,6 @@ export const CLASSIC_TEXTS: ClassicText[] = [
       { kind: "legzes", slug: "bhramari", note: "II. fejezet: kumbhaka" },
       { kind: "legzes", slug: "murcsha", note: "II. fejezet: kumbhaka" },
       { kind: "legzes", slug: "plavini", note: "II. fejezet: kumbhaka" },
-      { kind: "mudra", slug: "maha-mudra", note: "III. fejezet: a tíz mudrá egyike" },
-      { kind: "mudra", slug: "maha-bandha", note: "III. fejezet: a tíz mudrá egyike" },
-      { kind: "mudra", slug: "khecsari-mudra", note: "III. fejezet: a tíz mudrá egyike" },
-      { kind: "mudra", slug: "uddijana-bandha", note: "III. fejezet: a tíz mudrá egyike" },
-      { kind: "mudra", slug: "mula-bandha", note: "III. fejezet: a tíz mudrá egyike" },
-      { kind: "mudra", slug: "dzsalandhara-bandha", note: "III. fejezet: a tíz mudrá egyike" },
-      { kind: "mudra", slug: "viparita-karani-mudra", note: "III. fejezet: a tíz mudrá egyike" },
       { kind: "meditacio", slug: "nadanuszandhana", note: "IV. fejezet: a belső hangra figyelés" },
     ],
     editions: [
@@ -198,11 +190,6 @@ export const CLASSIC_TEXTS: ClassicText[] = [
       { kind: "meditacio", slug: "trataka", note: "I. fejezet: a tisztító eljárások egyike" },
       { kind: "legzes", slug: "kevala-kumbhaka", note: "V. fejezet: a kévalí kumbhaka" },
       { kind: "legzes", slug: "bhramari", note: "V. fejezet: a nyolc kumbhaka egyike" },
-      { kind: "mudra", slug: "asvini-mudra", note: "III. fejezet: a 25 mudrá egyike" },
-      { kind: "mudra", slug: "tadagi-mudra", note: "III. fejezet: a 25 mudrá egyike" },
-      { kind: "mudra", slug: "sambhavi-mudra", note: "III. és VI. fejezet: a finom meditáció" },
-      { kind: "mudra", slug: "kaki-mudra", note: "III. fejezet: a 25 mudrá egyike" },
-      { kind: "mudra", slug: "bhudzsangini-mudra", note: "III. fejezet: a 25 mudrá egyike" },
     ],
     editions: [
       { label: "James Mallinson: The Gheranda Samhita (YogaVidya.com, 2004)", note: `${ENGLISH_NOTE} A keletkezés kérdéseit is tárgyalja.` },
@@ -256,7 +243,6 @@ export const CLASSIC_TEXTS: ClassicText[] = [
       { kind: "fogalom", slug: "bhagavad-gita", note: "A szöveg rövid fogalomtári leírása" },
       { kind: "fogalom", slug: "bhakti", note: "7-12. fejezet: az odaadás útja" },
       { kind: "fogalom", slug: "dhjana", note: "6. fejezet: a meditáció jógája" },
-      { kind: "mudra", slug: "naszikagra-dristi", note: "VI. 13.: a tekintet az orrhegyre irányul" },
     ],
     editions: [
       { label: "Barbara Stoler Miller: The Bhagavad-Gita (Bantam Books, 1986)", note: "Olvasmányos, irodalmi igényű angol fordítás, felekezeti magyarázat nélkül." },

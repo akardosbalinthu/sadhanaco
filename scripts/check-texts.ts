@@ -7,7 +7,6 @@ import { getAsana } from "../src/data/asanas";
 import { SEQUENCES } from "../src/data/asanas/styles";
 import { getBreathwork } from "../src/data/breathwork";
 import { getMeditation } from "../src/data/meditations";
-import { getMudra } from "../src/data/mudras";
 import { getGlossaryEntry } from "../src/data/glossary";
 
 const expected = Number(process.argv[2] ?? CLASSIC_TEXTS.length);
@@ -40,7 +39,6 @@ for (const t of CLASSIC_TEXTS) {
       r.kind === "legzes" ? getBreathwork(r.slug)
       : r.kind === "meditacio" ? getMeditation(r.slug)
       : r.kind === "aszana" ? getAsana(r.slug)
-      : r.kind === "mudra" ? getMudra(r.slug)
       : r.kind === "fogalom" ? getGlossaryEntry(r.slug)
       : r.slug in SEQUENCES;
     if (!ok) err(t.slug, `hiányzó adatlap: ${r.kind}/${r.slug}`);

@@ -3,7 +3,6 @@ import { getAsana } from "@/data/asanas";
 import { SEQUENCES } from "@/data/asanas/styles";
 import { getBreathwork } from "@/data/breathwork";
 import { getMeditation } from "@/data/meditations";
-import { getMudra } from "@/data/mudras";
 import { getGlossaryEntry } from "@/data/glossary";
 import { CAUTION } from "@/data/breathwork/taxonomy";
 import { nameParts } from "@/lib/seo";
@@ -45,10 +44,6 @@ export function resolveTextRef(r: TextRef): ResolvedTextRef {
     case "aszana": {
       const a = getAsana(r.slug) ?? fail();
       return out(`/asanak/${r.slug}`, nameParts(a!.name).base);
-    }
-    case "mudra": {
-      const m = getMudra(r.slug) ?? fail();
-      return out(`/mudrak/${r.slug}`, nameParts(m!.name).base, m!.contraindications.level);
     }
     case "fogalom": {
       const g = getGlossaryEntry(r.slug) ?? fail();

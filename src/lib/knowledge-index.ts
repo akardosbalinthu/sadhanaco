@@ -12,7 +12,6 @@ import { GLOSSARY, GLOSSARY_CATEGORIES } from "@/data/glossary";
 import { RESEARCH, STUDY_TYPES, citationLabel } from "@/data/research";
 import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS, pillarById } from "@/data/lifestyle";
 import { MYTHS, MYTH_CATEGORIES, MYTH_VERDICTS } from "@/data/myths";
-import { MUDRAS, MUDRA_KINDS } from "@/data/mudras";
 import { CLASSIC_TEXTS, TEXT_TRADITIONS } from "@/data/texts";
 import type { KnowledgeItem } from "@/lib/knowledge-search";
 
@@ -83,14 +82,6 @@ export function knowledgeItems(): KnowledgeItem[] {
     international: pillarById(t.pillar).name,
     group: pillarById(t.pillar).name,
     search: normalizeSearch([t.title, pillarById(t.pillar).name, "életmódorvoslás"].join(" ")),
-  })),
-  ...MUDRAS.map((m) => ({
-    kind: "d" as const,
-    slug: m.slug,
-    name: m.name,
-    international: m.international,
-    group: MUDRA_KINDS[m.kind].label,
-    search: normalizeSearch([m.name, m.original.text, m.international, ...m.synonyms, "mudra bandha"].join(" ")),
   })),
   ...CLASSIC_TEXTS.map((t) => ({
     kind: "s" as const,
