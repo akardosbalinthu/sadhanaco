@@ -137,7 +137,7 @@ export default function UpayaTarsasagPage() {
 
       {/* Miben más */}
       <section data-reveal className="mt-20">
-        <SectionTitle eyebrow="Miben más" title="Egy újabb gyűjtemény helyett egy út" />
+        <SectionTitle eyebrow="Miben más" title="Mi valójában az Upāya Társaság?" />
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {DIFFERENCE.map((d) => (
             <div key={d.title} className="rounded-lg bg-paper-deep/70 px-6 py-6">
