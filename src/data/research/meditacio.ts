@@ -1296,4 +1296,55 @@ export const RESEARCH_MEDITACIO: ResearchEntry[] = [
       "Egyetlen eset leírása, kontrollcsoport nélkül; az eredmény nem általánosítható.",
     cite: ["Singh"],
   },
+  {
+    slug: "rusch-2019",
+    authors: "Rusch és mtsai",
+    year: 2019,
+    title: "The effect of mindfulness meditation on sleep quality: a systematic review and meta-analysis of randomized controlled trials",
+    journal: "Annals of the New York Academy of Sciences",
+    doi: "10.1111/nyas.13996",
+    pmid: "30575050",
+    type: "metaanalizis",
+    n: "18 vizsgálat, 1654 fő",
+    topic: "meditacio",
+    finding:
+      "A mindfulness-meditációs programok mérsékelten javították az alvás minőségét a nem specifikus aktív kontrollokhoz képest, a bizonyított alvásterápiákhoz képest viszont nem voltak jobbak.",
+    limits:
+      "A szerzők előzetesnek tartják az eredményt; a bizonyíték erőssége alacsony és mérsékelt között van, az alvást többnyire kérdőívvel mérték.",
+    cite: ["Rusch"],
+  },
+  {
+    slug: "hilton-2017",
+    authors: "Hilton és mtsai",
+    year: 2017,
+    title: "Mindfulness Meditation for Chronic Pain: Systematic Review and Meta-analysis",
+    journal: "Annals of Behavioral Medicine",
+    doi: "10.1007/s12160-016-9844-2",
+    pmid: "27658913",
+    type: "metaanalizis",
+    n: "38 vizsgálat",
+    topic: "meditacio",
+    finding:
+      "Krónikus fájdalomban a mindfulness-meditáció kis mértékben csökkentette a fájdalmat, és javította a depressziós tüneteket és az életminőséget a kontrollcsoportokhoz képest.",
+    limits:
+      "A GRADE szerint alacsony minőségű bizonyíték; a biztonságról csak hét vizsgálat számolt be.",
+    cite: ["Hilton"],
+  },
+  {
+    slug: "farias-2020",
+    authors: "Farias és mtsai",
+    year: 2020,
+    title: "Adverse events in meditation practices and meditation-based therapies: a systematic review",
+    journal: "Acta Psychiatrica Scandinavica",
+    doi: "10.1111/acps.13225",
+    pmid: "32820538",
+    type: "szisztematikus",
+    n: "83 vizsgálat, 6703 fő",
+    topic: "meditacio",
+    finding:
+      "A meditációs vizsgálatok kétharmadában leírtak legalább egyféle nemkívánatos eseményt; az összesített előfordulás 8,3 százalék volt (kísérleti vizsgálatokban 3,7, megfigyelésesekben 33,2 százalék). A leggyakoribb a szorongás, a levertség és a gondolkodás, észlelés zavara volt, korábbi lelki betegség nélkül is.",
+    limits:
+      "A vizsgálatok nagyon eltérő módon gyűjtötték a nemkívánatos eseményeket, ezért az előfordulás becslése bizonytalan; az ok-okozati kapcsolat nem mindig tisztázott.",
+    cite: ["Farias"],
+  },
 ];

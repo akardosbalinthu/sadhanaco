@@ -846,4 +846,72 @@ export const RESEARCH_EGYEB: ResearchEntry[] = [
       "A szerzők szerint jobb módszertanú, hosszabb követésű vizsgálatok kellenek a végleges következtetéshez.",
     cite: ["Zou"],
   },
+  {
+    slug: "cramer-2013",
+    authors: "Cramer és mtsai",
+    year: 2013,
+    title: "Yoga for depression: a systematic review and meta-analysis",
+    journal: "Depression and Anxiety",
+    doi: "10.1002/da.22166",
+    pmid: "23922209",
+    type: "metaanalizis",
+    n: "12 vizsgálat, 619 fő",
+    topic: "mozgas",
+    finding:
+      "A jóga rövid távon csökkentette a depresszió súlyosságát a szokásos ellátáshoz képest (mérsékelt bizonyíték), és korlátozott bizonyíték szerint a relaxációhoz és az aerob mozgáshoz képest is.",
+    limits:
+      "Csak három vizsgálat torzítási kockázata volt alacsony; hosszú távú hatást nem lehetett elemezni, és a biztonságról egyik vizsgálat sem számolt be. A szerzők kiegészítő lehetőségnek tartják.",
+    cite: ["Cramer"],
+  },
+  {
+    slug: "cramer-2018",
+    authors: "Cramer és mtsai",
+    year: 2018,
+    title: "Yoga for anxiety: A systematic review and meta-analysis of randomized controlled trials",
+    journal: "Depression and Anxiety",
+    doi: "10.1002/da.22762",
+    pmid: "29697885",
+    type: "metaanalizis",
+    n: "8 vizsgálat, 319 fő",
+    topic: "mozgas",
+    finding:
+      "A jóga kis mértékben csökkentette a szorongást a kezelés nélküli csoporthoz képest emelkedett szorongású embereknél; diagnosztizált szorongásos zavarban a hatás nem volt kimutatható.",
+    limits:
+      "Kevés, kis vizsgálat, rövid távú eredmények; a biztonságról csak három vizsgálat számolt be (sérülésszaporulat nélkül).",
+    cite: ["Cramer"],
+  },
+  {
+    slug: "geiger-2025",
+    authors: "Geiger és mtsai",
+    year: 2025,
+    title: "A systematic review and meta-analysis of yoga for arterial hypertension",
+    journal: "PLoS One",
+    doi: "10.1371/journal.pone.0323268",
+    pmid: "40367243",
+    type: "metaanalizis",
+    n: "30 vizsgálat, 2283 fő",
+    topic: "mozgas",
+    finding:
+      "Magas vérnyomásban és a határértéken a jóga a várólistához képest csökkentette a szisztolés és a diasztolés vérnyomást; aktív kontrollhoz képest a hatás kisebb és bizonytalanabb volt.",
+    limits:
+      "A GRADE szerint nagyon alacsony minőségű bizonyíték, a vizsgálatok nagyon eltérőek; gyógyszeres kezelést nem pótol.",
+    cite: ["Geiger"],
+  },
+  {
+    slug: "wang-2020",
+    authors: "Wang és mtsai",
+    year: 2020,
+    title: "The effect of yoga on sleep quality and insomnia in women with sleep problems: a systematic review and meta-analysis",
+    journal: "BMC Psychiatry",
+    doi: "10.1186/s12888-020-02566-4",
+    pmid: "32357858",
+    type: "metaanalizis",
+    n: "19 vizsgálat, 1832 fő",
+    topic: "mozgas",
+    finding:
+      "Alvásproblémával élő nőknél a jóga javította a kérdőívvel mért alvásminőséget, az álmatlanság súlyosságára azonban nem volt kimutatható hatása.",
+    limits:
+      "Csak nőket vizsgált; daganatos betegeknél nem volt hatás, és az álmatlanságról csak három vizsgálat szólt.",
+    cite: ["Wang"],
+  },
 ];

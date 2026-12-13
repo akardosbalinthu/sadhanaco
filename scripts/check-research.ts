@@ -13,6 +13,8 @@ import { GLOSSARY } from "../src/data/glossary";
 import { MYTHS } from "../src/data/myths";
 import { CLASSIC_TEXTS } from "../src/data/texts";
 import { LIFESTYLE_PILLARS, LIFESTYLE_TOPICS } from "../src/data/lifestyle";
+import { EVIDENCE_CELLS } from "../src/data/evidence-map";
+import { HELP_DIFFICULTIES } from "../src/data/help";
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -79,6 +81,7 @@ const docs = [
   ...LIFESTYLE_TOPICS.map((x) => ({ id: `e:${x.slug}`, texts: strings([x.short, x.body, x.steps, x.help ?? ""]) })),
   ...MYTHS.map((x) => ({ id: `h:${x.slug}`, texts: [x.short, x.body] })),
   ...CLASSIC_TEXTS.map((x) => ({ id: `s:${x.slug}`, texts: strings(x) })),
+  { id: "segitseg", texts: strings(HELP_DIFFICULTIES) },
 ];
 
 const cited = new Map<string, number>(RESEARCH.map((r) => [r.slug, 0]));
@@ -120,6 +123,9 @@ for (const d of docs) {
     }
   }
 }
+
+// A bizonyítéktérkép cellái slug szerint hivatkoznak.
+for (const c of EVIDENCE_CELLS) for (const s of c.sources) if (cited.has(s)) cited.set(s, cited.get(s)! + 1);
 
 for (const [slug, count] of cited) if (count === 0) errors.push(`${slug}: egyik adatlap sem idézi`);
 for (const [key, ids] of unmatched) warnings.push(`azonosítatlan hivatkozás: ${key} (${[...new Set(ids)].join(", ")})`);

@@ -115,6 +115,7 @@ export function SiteFooter() {
             ["/kutatastar", "Kutatástár"],
             ["/eletmodorvoslas", "Az életmódorvoslás hat pillére"],
             ["/klasszikus-szovegek", "Klasszikus szövegek"],
+            ["/tudastar/segitseg", "Mikor kérj segítséget?"],
             ["/aszf", "ÁSZF"],
             ["/adatkezeles", "Adatkezelés"],
             ["/impresszum", "Impresszum"],

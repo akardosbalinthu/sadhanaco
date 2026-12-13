@@ -105,7 +105,11 @@ function SafetyBlock({ m }: { m: Meditation }) {
           A gyakorlás akkor jó, ha közben elég nyugodt maradsz ahhoz, hogy figyelni tudj. Ha erős félelem, pánik, régi
           emlékek vagy a testedtől való elszakadás érzése jön, nyisd ki a szemed, érezd a talpadat és az ülésedet, nézz körül,
           és nevezz meg magadban néhány tárgyat. Ha nem csillapodik, hagyd abba a mai gyakorlást, és mozogj egy kicsit. Ha ez
-          rendszeresen előfordul, kérj segítséget szakembertől.
+          rendszeresen előfordul,{" "}
+          <Link href="/tudastar/segitseg" className={linkClass}>
+            kérj segítséget szakembertől
+          </Link>
+          .
         </p>
       </div>
     </section>

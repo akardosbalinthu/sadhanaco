@@ -286,10 +286,26 @@ export default async function KnowledgePage() {
             </Link>
           </li>
           <li className="min-w-0">
+            <Link href="/tudastar/bizonyitekterkep" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Bizonyítéktérkép</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                Stressz, szorongás, alvás, vérnyomás, fájdalom: mennyire erős a bizonyíték a meditációra, a jógára és a légzésre.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
             <Link href="/tudastar/idovonal" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
               <span className="block font-serif text-xl text-forest">Idővonal</span>
               <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
                 A meditáció és a légzésgyakorlatok története {TIMELINE.length} eseményben, hagyományonként szűrhetően.
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link href="/tudastar/segitseg" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+              <span className="block font-serif text-xl text-forest">Mikor kérj segítséget?</span>
+              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
+                Segélyvonalak éjjel-nappal, a gyakorlás lehetséges nehézségei, és hogy kihez fordulhatsz.
               </span>
             </Link>
           </li>

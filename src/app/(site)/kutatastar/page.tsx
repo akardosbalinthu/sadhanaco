@@ -38,7 +38,11 @@ export default function ResearchPage() {
         </p>
         <p>
           {strong} összefoglaló elemzés (metaanalízis vagy szisztematikus áttekintés) és {rct} randomizált kontrollált vizsgálat van
-          köztük. Az adatlapokon a szöveges hivatkozás pontozott aláhúzással ide mutat.
+          köztük. Az adatlapokon a szöveges hivatkozás pontozott aláhúzással ide mutat. Panaszonként rendezve a{" "}
+          <Link href="/tudastar/bizonyitekterkep" className={linkClass}>
+            bizonyítéktérképen
+          </Link>{" "}
+          látod őket.
         </p>
       </PageHeader>
 
