@@ -4,7 +4,7 @@ import type { Meditation } from "@/types/meditation";
 export const kabbala: Meditation[] = [
   {
     slug: "hitbodedut",
-    number: 96,
+    number: 95,
     name: "Hitbodedut (elvonult, személyes ima)",
     original: { text: "הִתְבּוֹדְדוּת hitbodedut", language: "héber" },
     international: "Hitbodedut",
@@ -62,7 +62,7 @@ export const kabbala: Meditation[] = [
   },
   {
     slug: "hitbonenut",
-    number: 97,
+    number: 96,
     name: "Hitbonenut (intellektuális kontempláció)",
     original: { text: "הִתְבּוֹנְנוּת hitbonenut", language: "héber" },
     international: "Hitbonenut · Chabad Contemplation",
@@ -120,7 +120,7 @@ export const kabbala: Meditation[] = [
   },
   {
     slug: "tzeruf",
-    number: 98,
+    number: 97,
     name: "Betű- és névpermutációs meditáció (Ceruf, Ábrahám Abulafia)",
     original: { text: "צֵרוּף הָאוֹתִיּוֹת tzeruf ha-otiyot", language: "héber" },
     international: "Letter Permutation (Abulafian Prophetic Kabbalah)",

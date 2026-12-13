@@ -4,7 +4,7 @@ import type { Breathwork } from "@/types/breathwork";
 export const katarzis: Breathwork[] = [
   {
     slug: "alkaline-breathing",
-    number: 67,
+    number: 64,
     name: "Alkalizáló ciklikus hiperventiláció (Alkaline Breathing)",
     original: { text: "Alkaline Breathing · Cyclic Hyperventilation", language: "angol" },
     international: "Alkaline Breathing · Cyclic Hyperventilation",
@@ -34,7 +34,7 @@ export const katarzis: Breathwork[] = [
         "Balban és mtsai: Brief structured respiration practices enhance mood and reduce physiological arousal (Cell Reports Medicine, 2023)",
         "Laffey, Kavanagh: Hypocapnia (New England Journal of Medicine, 2002)",
       ],
-      body: "A gyors, mély légzéssel végzett körök a jógikus bhasztrika (6. tétel) és a tibeti tummo (30. tétel) elemeit idézik; a modern, szekuláris formákat Wim Hof tette világszerte ismertté a 2000-es években, és ebből számos irányzat (Soma Breath, különböző breathwork-iskolák) fejlődött ki. Az „alkaline breathing” kifejezés a vér pH-jának emelkedésére utal, és nem egy szerzőhöz kötött márkanév, hanem a ciklikus hiperventilációs módszerek gyűjtőfogalma.\n\nKox és munkatársai 2014-ben mutatták ki, hogy az ilyen légzéssel tréningezett résztvevők adrenalinszintje erősen megemelkedett, és gyulladásos válaszuk mérséklődött; Balban és munkatársai (2023) a ciklikus hiperventiláció élénkítő hatását is leírták.",
+      body: "A gyors, mély légzéssel végzett körök a jógikus bhasztrika és a tibeti tummo elemeit idézik; a modern, szekuláris formákat Wim Hof tette világszerte ismertté a 2000-es években, és ebből számos irányzat (Soma Breath, különböző breathwork-iskolák) fejlődött ki. Az „alkaline breathing” kifejezés a vér pH-jának emelkedésére utal, és nem egy szerzőhöz kötött márkanév, hanem a ciklikus hiperventilációs módszerek gyűjtőfogalma.\n\nKox és munkatársai 2014-ben mutatták ki, hogy az ilyen légzéssel tréningezett résztvevők adrenalinszintje erősen megemelkedett, és gyulladásos válaszuk mérséklődött; Balban és munkatársai (2023) a ciklikus hiperventiláció élénkítő hatását is leírták.",
     },
     method: {
       body: "A gyakorló kényelmes ülő vagy fekvő helyzetben, üres gyomorral mélyen, teljesen belélegzik (has, majd mellkas), és a kilégzést lazán, erőltetés nélkül engedi ki, felgyorsított tempóban, 30-40 alkalommal. A kör végén kilélegzik, és üres tüdővel tartja a levegőt, amíg az első erős légzési inger megjelenik; ezután mély helyreállító belégzés és kb. 15 másodperces tartás következik. Egy gyakorlás 3-4 körből áll.\n\nA körök alatt jellegzetes tünetek jelentkeznek: bizsergés az ujjakban és a száj körül, szédülés, könnyedség, izommerevség, akár görcs (tetánia) a kézben. Ezek a hipokapnia jelei. Egyes irányzatok a tartást elhagyják, és csak a légzési köröket végzik.",
@@ -84,7 +84,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "wim-hof",
-    number: 68,
+    number: 65,
     name: "Wim Hof-módszer (légzésprotokoll)",
     original: { text: "Wim Hof Method (WHM) · Wim Hof-methode", language: "angol és holland" },
     international: "Wim Hof Method Breathing",
@@ -115,7 +115,7 @@ export const katarzis: Breathwork[] = [
         "Muzik és mtsai: „Brain over body”: a study on the willful regulation of autonomic function during cold exposure (NeuroImage, 2018)",
         "Almahayni, Hammond: Does the Wim Hof Method have a beneficial impact on physiological and psychological outcomes? A systematic review (PLOS ONE, 2024)",
       ],
-      body: "Wim Hof számos hidegtűrési világrekordot állított fel (például jégben töltött idő, félmaraton a sarkkörön túl mezítláb), és módszerét a tibeti tummo (30. tétel) ihlette, saját kísérletezésével alakította ki. A „Jégember” néven ismertté vált Hof módszere három pillérre épül: légzés, hideg, elkötelezettség.\n\nA nijmegeni Radboud Egyetemen Kox és Pickkers 2014-ben a PNAS-ban közölte, hogy a módszerrel tréningezett önkéntesek kísérleti endotoxin-terhelés után kevesebb gyulladásos tünetet mutattak, és adrenalinszintjük erősen megemelkedett. Almahayni és Hammond 2024-es szisztematikus áttekintése szerint a bizonyítékok vegyesek, a vizsgálatok kicsik.",
+      body: "Wim Hof számos hidegtűrési világrekordot állított fel (például jégben töltött idő, félmaraton a sarkkörön túl mezítláb), és módszerét a tibeti tummo ihlette, saját kísérletezésével alakította ki. A „Jégember” néven ismertté vált Hof módszere három pillérre épül: légzés, hideg, elkötelezettség.\n\nA nijmegeni Radboud Egyetemen Kox és Pickkers 2014-ben a PNAS-ban közölte, hogy a módszerrel tréningezett önkéntesek kísérleti endotoxin-terhelés után kevesebb gyulladásos tünetet mutattak, és adrenalinszintjük erősen megemelkedett. Almahayni és Hammond 2024-es szisztematikus áttekintése szerint a bizonyítékok vegyesek, a vizsgálatok kicsik.",
     },
     method: {
       body: "1. Mély belégzés orron vagy szájon át a hasba, majd a mellkasba, és laza kilégzés, erőltetés nélkül, 30-40 alkalommal, ritmikusan. 2. Az utolsó kilégzés után a levegő kint marad: tartás üres tüdővel, amíg az első erős légzési inger megjelenik (kezdőknél 30 mp-1 perc, gyakorlottaknál 2-3 perc). 3. Mély helyreállító belégzés, és a levegő tartása kb. 15 másodpercig, majd kilégzés. Ez egy kör; 3-4 kör követi egymást.\n\nA módszer hivatalos oktatása a hidegexpozíciót (hideg zuhany, jeges fürdő) is magában foglalja, de a légzést és a hideget soha nem szabad egyszerre, vízben végezni.",
@@ -166,7 +166,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "holotrop-legzes",
-    number: 69,
+    number: 66,
     name: "Holotróp légzés",
     original: { text: "Holotropic Breathwork", language: "angol" },
     international: "Holotropic Breathwork",
@@ -244,7 +244,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "rebirthing",
-    number: 70,
+    number: 67,
     name: "Rebirthing (tudatos összekapcsolt légzés)",
     original: { text: "Rebirthing · Conscious Connected Breathing", language: "angol" },
     international: "Rebirthing Breathwork · Conscious Connected Breathing",
@@ -320,7 +320,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "transformational-breath",
-    number: 71,
+    number: 68,
     name: "Transformational Breath (transzformációs légzés)",
     original: { text: "Transformational Breath", language: "angol" },
     international: "Transformational Breath",
@@ -396,7 +396,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "biodynamic-breathwork",
-    number: 72,
+    number: 69,
     name: "Biodinamikus légzés- és traumaoldó rendszer (BBTRS)",
     original: { text: "Biodynamic Breathwork & Trauma Release System (BBTRS)", language: "angol" },
     international: "Biodynamic Breathwork & Trauma Release System",
@@ -471,7 +471,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "soma-breath",
-    number: 73,
+    number: 70,
     name: "SOMA Breath (ritmikus légzés zenére)",
     original: { text: "SOMA Breath", language: "angol" },
     international: "SOMA Breath",
@@ -509,7 +509,7 @@ export const katarzis: Breathwork[] = [
       cycle: "Egy vezetett ülés kb. 20-60 perc.",
     },
     science: {
-      body: "A SOMA Breath-re nincs célzott kontrollált kutatás. Az „intermittáló hipoxia” klinikai kutatásai (Serebrovskaya és Xi, 2016) szabályozott, enyhe oxigénhiányos levegő belélegzésére vonatkoznak, nem hiperventiláció utáni légzésvisszatartásra; az eredmények nem vihetők át közvetlenül. A hiperventilációs körök és a kilégzés utáni tartások élettani hatásai és kockázatai azonosak a ciklikus hiperventilációéval (56. tétel): hipokapnia, majd mély hipoxémia.",
+      body: "A SOMA Breath-re nincs célzott kontrollált kutatás. Az „intermittáló hipoxia” klinikai kutatásai (Serebrovskaya és Xi, 2016) szabályozott, enyhe oxigénhiányos levegő belélegzésére vonatkoznak, nem hiperventiláció utáni légzésvisszatartásra; az eredmények nem vihetők át közvetlenül. A hiperventilációs körök és a kilégzés utáni tartások élettani hatásai és kockázatai azonosak a ciklikus hiperventilációéval: hipokapnia, majd mély hipoxémia.",
       mechanisms: [
         "Hiperventiláció: hipokapnia, alkalózis",
         "Kilégzés utáni tartás: hipoxémia",
@@ -543,7 +543,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "hideg-adaptacios-legzes",
-    number: 74,
+    number: 71,
     name: "Tummo-alapú szekuláris hideg-adaptációs légzés",
     original: { text: "Cold Adaptation Breathing · Secular Tummo", language: "angol" },
     international: "Cold Adaptation Breathing · Secular Tummo",
@@ -572,7 +572,7 @@ export const katarzis: Breathwork[] = [
         "Kox és mtsai (PNAS, 2014)",
         "Tipton és mtsai: Cold water immersion: kill or cure? (Experimental Physiology, 2017)",
       ],
-      body: "A tibeti tummo (30. tétel) a vadzsrajána buddhizmus belső tűz gyakorlata, amelyben a vázalégzés és a vizualizáció együtt hőtermelést okoz. Kozhevnikov és munkatársai (2013) kimutatták, hogy a „heves” légzési forma (vázalégzés) a testhőmérséklet emelkedéséért felelős, a vizualizáció inkább annak fenntartásában segít.\n\nA szekuláris hideg-adaptációs edzők (és elsőként Wim Hof) a légzési elemet vallási keret nélkül, a jeges fürdő és a hideg zuhany előkészítéseként tanítják. Tipton hidegsokk-kutatásai a hideg víz veszélyeit írták le.",
+      body: "A tibeti tummo a vadzsrajána buddhizmus belső tűz gyakorlata, amelyben a vázalégzés és a vizualizáció együtt hőtermelést okoz. Kozhevnikov és munkatársai (2013) kimutatták, hogy a „heves” légzési forma (vázalégzés) a testhőmérséklet emelkedéséért felelős, a vizualizáció inkább annak fenntartásában segít.\n\nA szekuláris hideg-adaptációs edzők (és elsőként Wim Hof) a légzési elemet vallási keret nélkül, a jeges fürdő és a hideg zuhany előkészítéseként tanítják. Tipton hidegsokk-kutatásai a hideg víz veszélyeit írták le.",
     },
     method: {
       body: "Szárazon, ülve vagy állva: 2-3 ciklikus hiperventilációs kör (30 mély belégzés laza kilégzéssel), egyes változatokban a belégzés után rövid, hasi feszítéssel végzett tartás (a vázalégzéshez hasonlóan). Ezután a gyakorló pihen, a légzés normalizálódik, és csak utána lép a hidegbe.\n\nA hidegben (hideg zuhany, jeges fürdő) a cél a hidegsokk okozta kapkodó légzés megfékezése: lassú, kontrollált orrlégzés, megnyújtott kilégzéssel. A hiperventiláció és a hideg víz soha nem kerülhet egy időbe.",
@@ -621,7 +621,7 @@ export const katarzis: Breathwork[] = [
   },
   {
     slug: "atao-breathwork",
-    number: 75,
+    number: 72,
     name: "ATAO Breathwork",
     original: { text: "A Testem az Otthonom", language: "magyar" },
     international: "ATAO Breathwork",

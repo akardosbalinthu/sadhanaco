@@ -4,7 +4,7 @@ import type { Breathwork } from "@/types/breathwork";
 export const tibeti: Breathwork[] = [
   {
     slug: "kilenc-tisztito-legzes",
-    number: 31,
+    number: 28,
     name: "Kilenc tisztító légzés (rlung ro sel ba)",
     original: { text: "rlung ro sel ba (lung ro szelva)", language: "tibeti" },
     international: "Nine Purification Breaths · Nine Breathings of Purification",
@@ -81,7 +81,7 @@ export const tibeti: Breathwork[] = [
   },
   {
     slug: "vazalegzes",
-    number: 32,
+    number: 29,
     name: "Vázalégzés (bum pa can)",
     original: { text: "bum pa can (bumcsen)", language: "tibeti" },
     international: "Vase Breathing · Kumbhaka",
@@ -154,12 +154,12 @@ export const tibeti: Breathwork[] = [
       advanced: "Tanári előírás szerinti sorozatok, a tummo vagy a tsa lung részeként.",
       prerequisites: "Tanári átadás, biztos rekeszlégzés, éhgyomor, egészséges szív.",
     },
-    related: ["tummo-legzes", "kilenc-tisztito-legzes", "maha-bandha", "forditott-hasi-legzes"],
+    related: ["tummo-legzes", "kilenc-tisztito-legzes", "forditott-hasi-legzes"],
     meditation: "tsa-lung",
   },
   {
     slug: "tummo-legzes",
-    number: 33,
+    number: 30,
     name: "Tummo légzés (belső hő)",
     original: { text: "gtum mo (tummo) · चण्डाली caṇḍālī", language: "tibeti · szanszkrit" },
     international: "Tummo · Inner Fire Breathing",
@@ -192,7 +192,7 @@ export const tibeti: Breathwork[] = [
       body: "A tummo Naropa hat jógájának első gyakorlata; Milarepa, a nagy tibeti jógi életrajza szerint a hideg hegyi barlangokban egyetlen pamutruhában élt a belső tűz erejével. A hagyományban a gyakorlat elsődleges célja nem a melegedés, hanem a finom test energiáinak a központi csatornába vezetése és a tudat természetének felismerése.\n\nHerbert Benson 1982-ben a Nature-ben közölte, hogy tummo-gyakorló szerzeteseknél az ujjak és a lábujjak hőmérséklete akár 8 °C-kal emelkedett. Kozhevnikov és munkatársai 2013-ban a maghőmérséklet emelkedését is mérték, és kimutatták, hogy ezt a légzési összetevő (heves légzés és vázalégzés) okozza.",
     },
     method: {
-      body: "A hagyományos gyakorlat előkészítő szakaszokból (menedékvétel, guru-jóga, a csatornák és központok vizualizációja), fizikai gyakorlatokból (tsa lung, trul khor) és a légzés-vizualizációs fő gyakorlatból áll. A légzési részben erőteljes, mély légzések sorozata („heves légzés”) után a gyakorló vázalégzéssel tartja a levegőt, és a köldök alatt egy apró, forró láng fellobbanását vizualizálja, amely a központi csatornában felfelé halad.\n\nA modern, szekuláris változatok (például a Wim Hof-módszer és a hideg-adaptációs légzés, 57. és 63. tétel) a légzési összetevőt a vizualizáció és a hagyományos keret nélkül használják.",
+      body: "A hagyományos gyakorlat előkészítő szakaszokból (menedékvétel, guru-jóga, a csatornák és központok vizualizációja), fizikai gyakorlatokból (tsa lung, trul khor) és a légzés-vizualizációs fő gyakorlatból áll. A légzési részben erőteljes, mély légzések sorozata („heves légzés”) után a gyakorló vázalégzéssel tartja a levegőt, és a köldök alatt egy apró, forró láng fellobbanását vizualizálja, amely a központi csatornában felfelé halad.\n\nA modern, szekuláris változatok (például a Wim Hof-módszer és a hideg-adaptációs légzés) a légzési összetevőt a vizualizáció és a hagyományos keret nélkül használják.",
       mechanics: [
         "Erőteljes, mély légzés sorozatban: hiperventiláció",
         "Vázalégzés: alhasi lenyomás, medencefenék-emelés, hosszú tartás",

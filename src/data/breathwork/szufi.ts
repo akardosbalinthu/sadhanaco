@@ -4,7 +4,7 @@ import type { Breathwork } from "@/types/breathwork";
 export const szufi: Breathwork[] = [
   {
     slug: "inayat-khan-elemi-legzesek",
-    number: 43,
+    number: 40,
     name: "A négy elem légzései (Inájat Khán)",
     original: { text: "Elemental Purification Breaths", language: "angol" },
     international: "Four Elemental Breaths (Hazrat Inayat Khan)",
@@ -85,7 +85,7 @@ export const szufi: Breathwork[] = [
   },
   {
     slug: "hus-dar-dam",
-    number: 93,
+    number: 90,
     name: "Hús dar dam (tudatosság a lélegzetben)",
     original: { text: "هوش در دم · hūsh dar dam", language: "perzsa" },
     international: "Hush dar Dam · Awareness in the Breath",

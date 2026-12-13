@@ -4,7 +4,7 @@ import type { Meditation } from "@/types/meditation";
 export const szufi: Meditation[] = [
   {
     slug: "zikr",
-    number: 84,
+    number: 83,
     name: "Dzikr (Istenre való emlékezés)",
     original: { text: "ذِكْر dhikr (dzsalí · khafí)", language: "arab" },
     international: "Dhikr · Remembrance of God",
@@ -63,7 +63,7 @@ export const szufi: Meditation[] = [
   },
   {
     slug: "muraqaba",
-    number: 85,
+    number: 84,
     name: "Murákaba (szúfi éber őrködés)",
     original: { text: "مُرَاقَبَة murāqaba", language: "arab" },
     international: "Muraqaba · Sufi Contemplation",
@@ -121,7 +121,7 @@ export const szufi: Meditation[] = [
   },
   {
     slug: "sama",
-    number: 86,
+    number: 85,
     name: "Szamá (szúfi kerengés, mevlevi hagyomány)",
     original: { text: "سَمَاع samāʿ · sema (török)", language: "arab · török" },
     international: "Sema · Whirling Meditation",
@@ -181,7 +181,7 @@ export const szufi: Meditation[] = [
   },
   {
     slug: "tafakkur",
-    number: 87,
+    number: 86,
     name: "Tafakkur (elmélkedés a teremtésről)",
     original: { text: "تفكّر tafakkur", language: "arab" },
     international: "Tafakkur · Contemplation",
@@ -243,7 +243,7 @@ export const szufi: Meditation[] = [
   },
   {
     slug: "lataif",
-    number: 88,
+    number: 87,
     name: "Latá'if (a finom központok meditációja, naksbandi)",
     original: { text: "لطائف laṭāʾif", language: "arab" },
     international: "Lataif · Subtle Centers (Naqshbandi)",

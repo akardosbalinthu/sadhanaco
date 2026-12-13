@@ -4,7 +4,7 @@ import type { Meditation } from "@/types/meditation";
 export const kereszteny: Meditation[] = [
   {
     slug: "jezus-ima",
-    number: 89,
+    number: 88,
     name: "Jézus-ima (hészükhazmus)",
     original: { text: "Προσευχὴ τοῦ Ἰησοῦ · ἡσυχασμός (hészükhaszmosz)", language: "görög" },
     international: "Jesus Prayer · Hesychasm",
@@ -62,7 +62,7 @@ export const kereszteny: Meditation[] = [
   },
   {
     slug: "kozpontosito-ima",
-    number: 90,
+    number: 89,
     name: "Központosító ima (Centering Prayer)",
     original: { text: "Centering Prayer", language: "angol" },
     international: "Centering Prayer",
@@ -120,7 +120,7 @@ export const kereszteny: Meditation[] = [
   },
   {
     slug: "nemtudas-felhoje",
-    number: 91,
+    number: 90,
     name: "A nemtudás felhője kontempláció",
     original: { text: "The Cloud of Unknowing", language: "középangol" },
     international: "Cloud of Unknowing Contemplation",
@@ -178,7 +178,7 @@ export const kereszteny: Meditation[] = [
   },
   {
     slug: "lectio-divina",
-    number: 92,
+    number: 91,
     name: "Lectio divina (szent olvasás)",
     original: { text: "Lectio divina (lectio · meditatio · oratio · contemplatio)", language: "latin" },
     international: "Lectio Divina",
@@ -236,7 +236,7 @@ export const kereszteny: Meditation[] = [
   },
   {
     slug: "ignaci-szemlelodes",
-    number: 93,
+    number: 92,
     name: "Ignáci imaginatív szemlélődés és examen",
     original: { text: "Exercitia spiritualia · contemplatio · examen", language: "latin, spanyol" },
     international: "Ignatian Contemplation · Daily Examen",
@@ -294,7 +294,7 @@ export const kereszteny: Meditation[] = [
   },
   {
     slug: "kereszteny-meditacio-john-main",
-    number: 94,
+    number: 93,
     name: "Keresztény meditáció John Main szerint (Maranatha)",
     original: { text: "Christian Meditation · Maranatha (arámi: מרנא תא)", language: "angol · arámi" },
     international: "Christian Meditation (John Main, WCCM)",
@@ -356,7 +356,7 @@ export const kereszteny: Meditation[] = [
   },
   {
     slug: "taize-enek",
-    number: 95,
+    number: 94,
     name: "Taizé-ének és csendes ima",
     original: { text: "Prière de Taizé · chants de Taizé", language: "francia" },
     international: "Taizé Prayer · Taizé Chant",
@@ -418,7 +418,7 @@ export const kereszteny: Meditation[] = [
   },
   {
     slug: "rozsafuzer",
-    number: 119,
+    number: 118,
     name: "Rózsafüzér-ima (szemlélődő recitáció)",
     original: { text: "Rosarium Virginis Mariae", language: "latin" },
     international: "The Rosary · Contemplative Recitation",
@@ -485,7 +485,7 @@ export const kereszteny: Meditation[] = [
   },
   {
     slug: "kveker-csend",
-    number: 120,
+    number: 119,
     name: "Kvéker csendes istentisztelet (várakozó csend)",
     original: { text: "Meeting for Worship · expectant waiting", language: "angol" },
     international: "Quaker Silent Worship",
@@ -545,7 +545,7 @@ export const kereszteny: Meditation[] = [
   },
   {
     slug: "visio-divina",
-    number: 121,
+    number: 120,
     name: "Visio divina (szemlélődés képpel)",
     original: { text: "Visio divina", language: "latin" },
     international: "Visio Divina · Sacred Seeing",

@@ -5,7 +5,7 @@
 import { BREATHWORKS } from "../src/data/breathwork";
 import { getMeditation } from "../src/data/meditations";
 
-const expected = Number(process.argv[2] ?? 95);
+const expected = Number(process.argv[2] ?? 92);
 const errors: string[] = [];
 const slugs = new Set<string>();
 

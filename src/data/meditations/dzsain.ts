@@ -4,7 +4,7 @@ import type { Meditation } from "@/types/meditation";
 export const dzsain: Meditation[] = [
   {
     slug: "preksa-dhjana",
-    number: 62,
+    number: 61,
     name: "Prékszá dhjána",
     original: { text: "प्रेक्षा ध्यान prekṣā dhyāna", language: "szanszkrit, prákrit" },
     international: "Preksha Meditation",
@@ -72,7 +72,7 @@ export const dzsain: Meditation[] = [
   },
   {
     slug: "szamajika",
-    number: 63,
+    number: 62,
     name: "Számájika (a kiegyensúlyozottság ideje)",
     original: { text: "सामायिक sāmāyika", language: "prákrit, szanszkrit" },
     international: "Samayika",

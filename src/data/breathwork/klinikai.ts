@@ -4,7 +4,7 @@ import type { Breathwork } from "@/types/breathwork";
 export const klinikai: Breathwork[] = [
   {
     slug: "fiziologias-sohaj",
-    number: 44,
+    number: 41,
     name: "Fiziológiás sóhaj (ciklikus sóhajtás)",
     original: { text: "Physiological Sigh · Cyclic Sighing", language: "angol" },
     international: "Physiological Sigh · Cyclic Sighing",
@@ -88,7 +88,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "dobozlegzes",
-    number: 45,
+    number: 42,
     name: "Dobozlégzés (négyszöglégzés)",
     original: { text: "Box Breathing · Four-Square Breathing", language: "angol" },
     international: "Box Breathing · Square Breathing",
@@ -122,7 +122,7 @@ export const klinikai: Breathwork[] = [
         "Mark Divine: The Way of the SEAL (2013)",
         "Dave Grossman, Loren Christensen: On Combat (2004)",
       ],
-      body: "Az egyenlő arányú légzés (szama vritti, 16. tétel) a jógikus pránájáma ősi formája. A négy egyenlő fázisú dobozlégzést Mark Divine, az amerikai haditengerészet különleges egységének volt parancsnoka tette ismertté a 2010-es években, aki a jógából vette át, és a SEALFIT képzésben stresszkezelésre és összpontosításra tanította.\n\nA rendőrségi, katonai és sürgősségi képzésekben a rokon „taktikai légzéssel” (68. tétel) együtt terjedt el, ma a klinikai stresszkezelésben is általános.",
+      body: "Az egyenlő arányú légzés (szama vritti) a jógikus pránájáma ősi formája. A négy egyenlő fázisú dobozlégzést Mark Divine, az amerikai haditengerészet különleges egységének volt parancsnoka tette ismertté a 2010-es években, aki a jógából vette át, és a SEALFIT képzésben stresszkezelésre és összpontosításra tanította.\n\nA rendőrségi, katonai és sürgősségi képzésekben a rokon „taktikai légzéssel” együtt terjedt el, ma a klinikai stresszkezelésben is általános.",
     },
     method: {
       body: "A gyakorló orron át 4 másodperc alatt belélegzik, 4 másodpercig tartja a levegőt teli tüdővel, 4 másodperc alatt kilélegzik, majd 4 másodpercig üres tüdővel tart. A tartások lazák: a gégefő nem zár erősen, a vállak és az arc ellazultak. Segíthet, ha a gyakorló egy négyzet oldalain vezeti végig a figyelmét vagy a tekintetét.\n\nA légzés nem kell, hogy mély legyen; a cél az egyenletes ritmus. Ha a 4 másodperces tartás nehéz, rövidebb (3 mp) fázisokkal érdemes kezdeni.",
@@ -170,7 +170,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "koherens-legzes",
-    number: 46,
+    number: 43,
     name: "Koherens légzés (rezonancia-frekvenciás légzés)",
     original: { text: "Coherent Breathing · Resonance Frequency Breathing", language: "angol" },
     international: "Coherent Breathing · Resonance Frequency Breathing",
@@ -253,7 +253,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "legzes-4-7-8",
-    number: 47,
+    number: 44,
     name: "4-7-8 légzés (relaxációs légzés)",
     original: { text: "4-7-8 Breathing · Relaxing Breath", language: "angol" },
     international: "4-7-8 Breathing · Relaxing Breath",
@@ -288,7 +288,7 @@ export const klinikai: Breathwork[] = [
         "Andrew Weil: Breathing: The Master Key to Self Healing (hangoskönyv, 1999)",
         "Vierra és mtsai: Effects of sleep deprivation and 4-7-8 breathing control on heart rate variability (Physiological Reports, 2022)",
       ],
-      body: "Andrew Weil amerikai orvos, az integratív orvoslás egyik úttörője az 1990-es években kezdte tanítani a „relaxáló légzést”, amelyet a jógikus pránájámából, az egyenlőtlen arányú visama vrittiből (17. tétel) alakított ki. Weil a technikát „az idegrendszer természetes nyugtatójának” nevezte, és naponta kétszer, négy körben ajánlotta.\n\nA 2010-es években az interneten vált igen népszerűvé, főként elalvást segítő technikaként.",
+      body: "Andrew Weil amerikai orvos, az integratív orvoslás egyik úttörője az 1990-es években kezdte tanítani a „relaxáló légzést”, amelyet a jógikus pránájámából, az egyenlőtlen arányú visama vrittiből alakított ki. Weil a technikát „az idegrendszer természetes nyugtatójának” nevezte, és naponta kétszer, négy körben ajánlotta.\n\nA 2010-es években az interneten vált igen népszerűvé, főként elalvást segítő technikaként.",
     },
     method: {
       body: "A nyelv hegye a felső metszőfogak mögötti ínyen nyugszik az egész gyakorlat alatt. A gyakorló először szájon át teljesen kilélegzik, majd csukott szájjal, orron át, csendesen belélegzik négyig számolva; hétig tartja a levegőt; végül szájon át, a nyelv körül, hallható „suhogó” hanggal kilélegzik nyolcig számolva. Ez egy kör.\n\nA számolás tempója a gyakorló kapacitásához igazítható: a lényeg az 4:7:8 arány. Weil kezdetben legfeljebb négy kört ajánl, egy hónap után nyolcat.",
@@ -336,7 +336,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "buteyko",
-    number: 48,
+    number: 45,
     name: "Buteyko-módszer (csökkentett légzés és kontrollszünet)",
     original: { text: "Метод Бутейко (Metod Butejko)", language: "orosz" },
     international: "Buteyko Breathing Method",
@@ -366,7 +366,7 @@ export const klinikai: Breathwork[] = [
         "Patrick McKeown: Close Your Mouth (2004), The Oxygen Advantage (2015)",
         "Santino és mtsai: Breathing exercises for adults with asthma (Cochrane Review, 2020)",
       ],
-      body: "Butejko ukrán származású orvos az 1950-es években azt figyelte meg, hogy súlyos betegeinél a légzés gyors és mély, és azt feltételezte, hogy a krónikus túllégzés okozta alacsony CO2-szint számos betegség (asztma, magas vérnyomás) fenntartója. Módszerét a Szovjetunióban több évtizedes elutasítás után az 1980-as években ismerték el.\n\nAz 1990-es években Ausztráliában és Nagy-Britanniában terjedt el; Bowler és munkatársai 1998-ban randomizált vizsgálatban mutatták ki asztmában a hörgőtágító-használat csökkenését. Patrick McKeown ír oktató tette széles körben ismertté, és ebből fejlesztette ki az „Oxygen Advantage” módszert (64. tétel).",
+      body: "Butejko ukrán származású orvos az 1950-es években azt figyelte meg, hogy súlyos betegeinél a légzés gyors és mély, és azt feltételezte, hogy a krónikus túllégzés okozta alacsony CO2-szint számos betegség (asztma, magas vérnyomás) fenntartója. Módszerét a Szovjetunióban több évtizedes elutasítás után az 1980-as években ismerték el.\n\nAz 1990-es években Ausztráliában és Nagy-Britanniában terjedt el; Bowler és munkatársai 1998-ban randomizált vizsgálatban mutatták ki asztmában a hörgőtágító-használat csökkenését. Patrick McKeown ír oktató tette széles körben ismertté, és ebből fejlesztette ki az „Oxygen Advantage” módszert.",
     },
     method: {
       body: "Az alap a folyamatos orrlégzés éjjel-nappal (alváskor a módszer egyes oktatói szájtapaszt javasolnak, ez vitatott). A „csökkentett légzés” gyakorlatban a gyakorló ellazul, és a belégzés térfogatát és sebességét finoman csökkenti, amíg enyhe, kellemesen tűrhető levegőéhséget érez, és ezt 3-5 percig fenntartja; a légzés nem áll meg, csak kisebb és csendesebb lesz.\n\nA „kontrollszünet” (Control Pause, CP) mérése: nyugodt, normál kilégzés után az orr befogásával tartás az első határozott légzési ingerig (nem a maximumig). A klasszikus értelmezés szerint 40 másodperc körüli érték jelzi a jó légzési mintát, 20 alatti a túllégzést. A módszer része az egészséges testtartás és a mozgás közbeni orrlégzés is.",
@@ -416,7 +416,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "papworth",
-    number: 49,
+    number: 46,
     name: "Papworth-módszer",
     original: { text: "Papworth Method", language: "angol" },
     international: "Papworth Method",
@@ -493,7 +493,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "ajakfekes-legzes",
-    number: 50,
+    number: 47,
     name: "Ajakfékes légzés",
     original: { text: "Pursed-Lip Breathing", language: "angol" },
     international: "Pursed-Lip Breathing",
@@ -575,7 +575,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "rekeszlegzes",
-    number: 51,
+    number: 48,
     name: "Klinikai rekeszlégzés (hasi légzés)",
     original: { text: "Diaphragmatic Breathing · Belly Breathing", language: "angol" },
     international: "Diaphragmatic Breathing",
@@ -610,7 +610,7 @@ export const klinikai: Breathwork[] = [
       body: "A rekeszlégzés a jógikus és taoista hagyományokban (dírgha, dantien-légzés) ősi gyakorlat; a nyugati orvoslásban a 20. század elején a légzésfizioterápia tette tanítható technikává műtét utáni és tüdőbetegek számára. A 20. század második felében a pszichológiai stresszkezelés (relaxációs tréning, kognitív viselkedésterápia) is átvette.\n\nHodges és Gandevia kutatásai a rekeszizom testtartási (stabilizáló) szerepét is feltárták; Eherer és munkatársai a reflux kezelésében vizsgálták.",
     },
     method: {
-      body: "A gyakorló kezdetben hanyatt, felhúzott térddel fekszik, egyik kezét a hasára (a köldök fölé), a másikat a mellkasára teszi. Orron át lassan belélegzik úgy, hogy a hasán lévő kéz emelkedjen, a mellkasán lévő alig mozduljon; kilégzéskor a has visszatér. A has „felfújását” nem kell erőltetni: a rekeszizom süllyedése tolja előre a hasfalat.\n\nHa fekve megy, ülve, majd állva és mozgás közben is gyakorolja. A rekeszizom mozgása előre, oldalra és hátra egyaránt tágítja a törzset (lásd 46. tétel).",
+      body: "A gyakorló kezdetben hanyatt, felhúzott térddel fekszik, egyik kezét a hasára (a köldök fölé), a másikat a mellkasára teszi. Orron át lassan belélegzik úgy, hogy a hasán lévő kéz emelkedjen, a mellkasán lévő alig mozduljon; kilégzéskor a has visszatér. A has „felfújását” nem kell erőltetni: a rekeszizom süllyedése tolja előre a hasfalat.\n\nHa fekve megy, ülve, majd állva és mozgás közben is gyakorolja. A rekeszizom mozgása előre, oldalra és hátra egyaránt tágítja a törzset.",
       mechanics: [
         "Rekeszizom-dominanciájú légzés, ellazult nyak és váll",
         "Kéz a hason és a mellkason: tapintásos visszajelzés",
@@ -656,7 +656,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "lateralis-legzes",
-    number: 52,
+    number: 49,
     name: "360 fokos bordaközi (laterális) légzés",
     original: { text: "Lateral Breathing · 360° Breathing · Umbrella Breathing", language: "angol" },
     international: "Lateral Breathing · 360° Breathing · Umbrella Breathing",
@@ -737,7 +737,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "haromszog-legzes",
-    number: 53,
+    number: 50,
     name: "Háromszög-légzés",
     original: { text: "Triangle Breathing", language: "angol" },
     international: "Triangle Breathing",
@@ -766,7 +766,7 @@ export const klinikai: Breathwork[] = [
       period: "21. századi stresszkezelési és oktatási gyakorlat",
       figures: [],
       texts: ["Iskolai és klinikai stresszkezelési segédanyagok (pl. „vizuális légzés” kártyák)"],
-      body: "A háromszög-légzésnek nincs ismert megalkotója: a 21. századi stresszkezelési, iskolai mindfulness- és pszichoedukációs anyagokban terjedt el a dobozlégzés (39. tétel) egyszerűsített változataként. A vizuális segédletek (egy háromszög, amelynek oldalain a figyelem végighalad) különösen gyerekeknél és kezdőknél népszerűek.",
+      body: "A háromszög-légzésnek nincs ismert megalkotója: a 21. századi stresszkezelési, iskolai mindfulness- és pszichoedukációs anyagokban terjedt el a dobozlégzés egyszerűsített változataként. A vizuális segédletek (egy háromszög, amelynek oldalain a figyelem végighalad) különösen gyerekeknél és kezdőknél népszerűek.",
     },
     method: {
       body: "A gyakorló orron át 4 másodperc alatt belélegzik (a háromszög első oldala), 4 másodpercig lazán tartja a levegőt (második oldal), és 4 másodperc alatt kilélegzik (harmadik oldal); utána rögtön újra belélegzik. A figyelem vagy az ujj egy elképzelt vagy lerajzolt háromszög oldalain halad.\n\nVáltozatai is léteznek: például belégzés, kilégzés és üres tüdős tartás, vagy eltérő fázishosszak (3-3-6).",
@@ -812,7 +812,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "megnyujtott-kilegzes",
-    number: 54,
+    number: 51,
     name: "2:1 megnyújtott kilégzéses légzés",
     original: { text: "Extended Exhale Breathing", language: "angol" },
     international: "Extended Exhale Breathing · 1:2 Breathing",
@@ -843,7 +843,7 @@ export const klinikai: Breathwork[] = [
         "Van Diest és mtsai: Inhalation/exhalation ratio modulates the effect of slow breathing on heart rate variability and relaxation (Applied Psychophysiology and Biofeedback, 2014)",
         "De Couck és mtsai: How breathing can help you make better decisions (International Journal of Psychophysiology, 2019)",
       ],
-      body: "A kilégzés megnyújtása a jógikus pránájámában (visama vritti, 17. tétel) és számos más hagyományban ősi nyugtató eszköz. A modern pszichofiziológia a légzési szinusz-aritmia jelenségén keresztül magyarázta: belégzéskor a szívritmus gyorsul, kilégzéskor lassul.\n\nVan Diest és munkatársai (2014) mutatták ki, hogy azonos légzésszám mellett a rövidebb belégzés és a hosszabb kilégzés nagyobb ellazulást eredményez.",
+      body: "A kilégzés megnyújtása a jógikus pránájámában (visama vritti) és számos más hagyományban ősi nyugtató eszköz. A modern pszichofiziológia a légzési szinusz-aritmia jelenségén keresztül magyarázta: belégzéskor a szívritmus gyorsul, kilégzéskor lassul.\n\nVan Diest és munkatársai (2014) mutatták ki, hogy azonos légzésszám mellett a rövidebb belégzés és a hosszabb kilégzés nagyobb ellazulást eredményez.",
     },
     method: {
       body: "A gyakorló orron át nyugodtan belélegzik 4 másodperc alatt, majd 8 másodperc alatt lassan, egyenletesen kilélegzik orron vagy enyhén csücsörített ajkakon át, tartás nélkül. A kilégzés legyen egyenletes, nem erőltetett; a végén nem kell a tüdőt teljesen kipréselni.\n\nKezdőknek a 3:6 vagy 4:6 arány könnyebb; ha légszomj jelentkezik, a belégzés mélysége csökkentendő, nem a kilégzés hossza erőltetendő.",
@@ -891,7 +891,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "lepcsozetes-visszatartas",
-    number: 55,
+    number: 52,
     name: "Lépcsőzetes belégzés-visszatartás",
     original: { text: "Step-Up Breathing · Progressive Retention Breathing", language: "angol" },
     international: "Step-Up Breathing · Progressive Retention Breathing",
@@ -936,7 +936,7 @@ export const klinikai: Breathwork[] = [
       cycle: "Lépcsőnként 3-5 kör, összesen 10-15 perc; a végén néhány perc természetes légzés.",
     },
     science: {
-      body: "A lépcsőzetes tartásnövelésre nincs célzott kutatás. A fokozatosan emelkedő CO2-szint enyhe hiperkapniát okoz, amely a kemoreceptorokon át fokozódó légzési ingert vált ki; ennek nyugodt tűrése a kutatások szerint a CO2-érzékenység csökkenésével járhat (lásd Buteyko-módszer, 42. tétel). A lassú légzés és a hosszabb kilégzés paraszimpatikus hatású.\n\nPánikbetegségben a CO2-érzékenység fokozott (Klein, 1993, „téves fulladásriasztás” elmélet), ezért a tartások ott rohamot válthatnak ki.",
+      body: "A lépcsőzetes tartásnövelésre nincs célzott kutatás. A fokozatosan emelkedő CO2-szint enyhe hiperkapniát okoz, amely a kemoreceptorokon át fokozódó légzési ingert vált ki; ennek nyugodt tűrése a kutatások szerint a CO2-érzékenység csökkenésével járhat (lásd Buteyko-módszer). A lassú légzés és a hosszabb kilégzés paraszimpatikus hatású.\n\nPánikbetegségben a CO2-érzékenység fokozott (Klein, 1993, „téves fulladásriasztás” elmélet), ezért a tartások ott rohamot válthatnak ki.",
       mechanisms: [
         "Fokozatos hiperkapnia: a kemoreceptorok CO2-tűrésének növekedése",
         "Az enyhe légzési inger nyugodt tűrése: interoceptív expozíció",
@@ -970,7 +970,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "heartmath",
-    number: 56,
+    number: 53,
     name: "Szívfókuszú légzés (HeartMath)",
     original: { text: "Heart-Focused Breathing · Quick Coherence Technique", language: "angol" },
     international: "Heart-Focused Breathing · HeartMath Quick Coherence",
@@ -1005,7 +1005,7 @@ export const klinikai: Breathwork[] = [
       body: "Doc Childre 1991-ben alapította a HeartMath Institute-ot, amely a stresszkezelést a szívritmus-variabilitás (HRV) „koherens”, szinuszhullámszerű mintázatához kapcsolta. Rollin McCraty kutatásai szerint a pozitív érzelmek felidézése a lassú légzéssel együtt erősíti ezt a mintázatot.\n\nA módszert vállalati, egészségügyi és oktatási programokban, saját biofeedback-eszközökkel terjesztik.",
     },
     method: {
-      body: "A „gyors koherencia” technika három lépése: (1) szívfókusz: a figyelem a mellkas közepére, a szív területére irányul; (2) szívfókuszú légzés: a gyakorló úgy képzeli, hogy a levegő a szív területén áramlik be és ki, egyenletes, kb. 5 másodperces belégzéssel és kilégzéssel; (3) pozitív érzés: egy kellemes érzés (hála, törődés, valaki iránti szeretet) felidézése és megtartása.\n\nA légzés lágy, a tempó a rezonancialégzés (40. tétel) tartományába esik.",
+      body: "A „gyors koherencia” technika három lépése: (1) szívfókusz: a figyelem a mellkas közepére, a szív területére irányul; (2) szívfókuszú légzés: a gyakorló úgy képzeli, hogy a levegő a szív területén áramlik be és ki, egyenletes, kb. 5 másodperces belégzéssel és kilégzéssel; (3) pozitív érzés: egy kellemes érzés (hála, törődés, valaki iránti szeretet) felidézése és megtartása.\n\nA légzés lágy, a tempó a rezonancialégzés tartományába esik.",
       mechanics: [
         "Figyelem a szív területén (mellkas közepe)",
         "Egyenletes, kb. 5-5 másodperces légzés, tartás nélkül",
@@ -1015,7 +1015,7 @@ export const klinikai: Breathwork[] = [
       cycle: "1-3 perc akut helyzetben, gyakorlásként 5-15 perc.",
     },
     science: {
-      body: "A szívfókuszú légzés hatásának nagy része a percenkénti 6 légzésből következik, amely a rezonancia révén maximalizálja a HRV-t (lásd 40. tétel). McCraty és munkatársai vizsgálatai szerint a pozitív érzés felidézése erősíti a koherens HRV-mintázatot; ezek a kutatások azonban jórészt az intézet saját munkái.\n\nA HeartMath egyes, a szív elektromágneses mezejének távolhatására vonatkozó állításai nem igazoltak. A HRV-biofeedback általános hatásai (Lehrer és mtsai, 2020) jól alátámasztottak.",
+      body: "A szívfókuszú légzés hatásának nagy része a percenkénti 6 légzésből következik, amely a rezonancia révén maximalizálja a HRV-t. McCraty és munkatársai vizsgálatai szerint a pozitív érzés felidézése erősíti a koherens HRV-mintázatot; ezek a kutatások azonban jórészt az intézet saját munkái.\n\nA HeartMath egyes, a szív elektromágneses mezejének távolhatására vonatkozó állításai nem igazoltak. A HRV-biofeedback általános hatásai (Lehrer és mtsai, 2020) jól alátámasztottak.",
       mechanisms: [
         "Percenkénti 6 légzés: kardiovaszkuláris rezonancia, nagyobb HRV",
         "Pozitív érzelem felidézése: érzelemszabályozás",
@@ -1048,7 +1048,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "acbt",
-    number: 57,
+    number: 54,
     name: "Aktív légzésciklus (ACBT)",
     original: { text: "Active Cycle of Breathing Techniques", language: "angol" },
     international: "Active Cycle of Breathing Techniques (ACBT)",
@@ -1122,7 +1122,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "eszkozvezerelt-lassu-legzes",
-    number: 58,
+    number: 55,
     name: "Eszközvezérelt lassú légzés vérnyomáscsökkentésre",
     original: { text: "Device-Guided Breathing", language: "angol" },
     international: "Device-Guided Slow Breathing (RESPeRATE)",
@@ -1202,7 +1202,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "kapnometrias-legzestrening",
-    number: 85,
+    number: 82,
     name: "Kapnometriás légzéstréning (CART)",
     original: { text: "Capnometry-Assisted Respiratory Training", language: "angol" },
     international: "Capnometry-Assisted Respiratory Training (CART)",
@@ -1275,7 +1275,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "osztonzo-spirometria",
-    number: 86,
+    number: 83,
     name: "Ösztönző spirometria",
     original: { text: "Incentive spirometry", language: "angol" },
     international: "Incentive Spirometry",
@@ -1349,7 +1349,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "pep-legzes",
-    number: 87,
+    number: 84,
     name: "PEP-légzés (pozitív kilégzési nyomás)",
     original: { text: "Positive Expiratory Pressure", language: "angol" },
     international: "Positive Expiratory Pressure (PEP)",
@@ -1423,7 +1423,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "autogen-drenazs",
-    number: 88,
+    number: 85,
     name: "Autogén drenázs",
     original: { text: "Drainage autogène", language: "francia" },
     international: "Autogenic Drainage",
@@ -1496,7 +1496,7 @@ export const klinikai: Breathwork[] = [
   },
   {
     slug: "ujjkoveto-legzes",
-    number: 89,
+    number: 86,
     name: "Ujjkövető légzés (ötujjas légzés)",
     original: { text: "Five-finger breathing", language: "angol" },
     international: "Five-Finger Breathing · Hand Tracing Breath",

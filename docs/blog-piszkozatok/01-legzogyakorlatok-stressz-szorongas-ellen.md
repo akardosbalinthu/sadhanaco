@@ -170,7 +170,7 @@ Ha előbb csak egy estére jönnél, egy [Meditációs Esten](/elo-esemenyek#nyi
 
 Otthon, a saját tempódban is elkezdheted: az ingyenes, 14 napos bevezetőben ([A Jelenlét Alapjai](/ingyenes)) naponta küldök egy rövid levelet egy pár perces feladattal, eszköz és előképzettség nélkül.
 
-A légzéstechnikák teljes gyűjteményét (95 technika) a [Légzéstechnikák Gyűjteményében](/legzestechnikak) találod. Ha egy technika nevére emlékszel, a fejléc keresője elgépelve, ékezet nélkül is megtalálja. A krónikus stressz hátteréről itt írtam: [Krónikus stressz: tünetek és út vissza a nyugalomhoz](/blog/kronikus-stressz-tunetei).
+A légzéstechnikák teljes gyűjteményét (92 technika) a [Légzéstechnikák Gyűjteményében](/legzestechnikak) találod. Ha egy technika nevére emlékszel, a fejléc keresője elgépelve, ékezet nélkül is megtalálja. A krónikus stressz hátteréről itt írtam: [Krónikus stressz: tünetek és út vissza a nyugalomhoz](/blog/kronikus-stressz-tunetei).
 
 ---
 

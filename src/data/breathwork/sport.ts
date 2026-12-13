@@ -4,7 +4,7 @@ import type { Breathwork } from "@/types/breathwork";
 export const sport: Breathwork[] = [
   {
     slug: "oxygen-advantage",
-    number: 76,
+    number: 73,
     name: "Oxygen Advantage: BOLT-teszt és könnyű légzés",
     original: { text: "Oxygen Advantage · BOLT (Body Oxygen Level Test) · Light Breathing", language: "angol" },
     international: "Oxygen Advantage · BOLT · Light Breathing",
@@ -37,7 +37,7 @@ export const sport: Breathwork[] = [
       body: "Patrick McKeown ír légzésoktató Buteyko-oktatóként kezdte, majd a The Oxygen Advantage (2015) című könyvében sportolók számára fogalmazta újra a módszert. A BOLT (Body Oxygen Level Test) a Buteyko-féle kontrollszünet változata.\n\nA módszer elméleti alapja a Bohr-effektus, amelyet Christian Bohr dán fiziológus írt le 1904-ben: a magasabb CO2-szint és az alacsonyabb pH elősegíti, hogy a hemoglobin leadja az oxigént a szöveteknek.",
     },
     method: {
-      body: "BOLT-mérés: nyugalomban, 10 perc pihenés után a gyakorló normálisan be- és kilélegzik orron át, majd a kilégzés után befogja az orrát, és méri, hány másodperc múlva érzi az első határozott légzési ingert (nem a maximumot). A tartás után a légzésnek nyugodtnak kell maradnia; ha kapkodni kell, a tartás túl hosszú volt. McKeown értelmezésében a 20 másodperc alatti érték gyenge, a 40 másodperc körüli jó.\n\nKönnyű légzés: ellazult testtartásban a gyakorló a belégzés térfogatát finoman csökkenti, a kilégzést lazán engedi, amíg enyhe, tűrhető levegőéhséget érez, és ezt 3-5 percig fenntartja. Edzés közben a cél a folyamatos orrlégzés, olyan intenzitáson, amelyen ez fenntartható. A módszer része a lélegzetvisszatartás séta közben is (65. tétel).",
+      body: "BOLT-mérés: nyugalomban, 10 perc pihenés után a gyakorló normálisan be- és kilélegzik orron át, majd a kilégzés után befogja az orrát, és méri, hány másodperc múlva érzi az első határozott légzési ingert (nem a maximumot). A tartás után a légzésnek nyugodtnak kell maradnia; ha kapkodni kell, a tartás túl hosszú volt. McKeown értelmezésében a 20 másodperc alatti érték gyenge, a 40 másodperc körüli jó.\n\nKönnyű légzés: ellazult testtartásban a gyakorló a belégzés térfogatát finoman csökkenti, a kilégzést lazán engedi, amíg enyhe, tűrhető levegőéhséget érez, és ezt 3-5 percig fenntartja. Edzés közben a cél a folyamatos orrlégzés, olyan intenzitáson, amelyen ez fenntartható. A módszer része a lélegzetvisszatartás séta közben is.",
       mechanics: [
         "Folyamatos orrlégzés nyugalomban és edzés közben",
         "A légvételi térfogat csökkentése enyhe levegőéhségig",
@@ -84,7 +84,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "setalo-visszatartas",
-    number: 77,
+    number: 74,
     name: "Sétáló légzésvisszatartás (szimulált magaslati edzés)",
     original: { text: "Breath-Hold Walking · Simulated Altitude Training", language: "angol" },
     international: "Breath-Hold Walking · Simulated Altitude Training · VHL",
@@ -163,7 +163,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "co2-tabla",
-    number: 78,
+    number: 75,
     name: "CO2-apnea-táblázat (szabadtüdős szén-dioxid-tűrés edzés)",
     original: { text: "CO2 Table · Static Apnea CO2 Tolerance Table", language: "angol" },
     international: "CO2 Apnea Table",
@@ -241,7 +241,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "o2-tabla",
-    number: 79,
+    number: 76,
     name: "O2-apnea-táblázat (szabadtüdős hipoxiatűrés edzés)",
     original: { text: "O2 Table · Static Apnea Hypoxia Table", language: "angol" },
     international: "O2 Apnea Table",
@@ -319,7 +319,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "taktikai-legzes",
-    number: 80,
+    number: 77,
     name: "Taktikai légzés (harci légzés)",
     original: { text: "Tactical Breathing · Combat Breathing · Autogenic Breathing", language: "angol" },
     international: "Tactical Breathing · Combat Breathing",
@@ -401,7 +401,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "legzesi-letrak",
-    number: 81,
+    number: 78,
     name: "Légzési létrák (kadencialégzés futáshoz)",
     original: { text: "Breathing Ladders · Rhythmic Breathing · Cadence Breathing", language: "angol" },
     international: "Rhythmic Breathing for Running · Breathing Ladders",
@@ -477,7 +477,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "tudopakolas",
-    number: 82,
+    number: 79,
     name: "Tüdőpakolás (glosszofaringeális insufflatio)",
     original: { text: "Lung Packing · Glossopharyngeal Insufflation (GI)", language: "angol" },
     international: "Lung Packing · Glossopharyngeal Insufflation",
@@ -557,7 +557,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "forditott-tudopakolas",
-    number: 83,
+    number: 80,
     name: "Fordított tüdőpakolás (glosszofaringeális exsufflatio)",
     original: { text: "Reverse Packing · Glossopharyngeal Exsufflation (GE)", language: "angol" },
     international: "Reverse Packing · Glossopharyngeal Exsufflation",
@@ -635,7 +635,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "imt",
-    number: 84,
+    number: 81,
     name: "IMT: ellenállásos belégzőizom-tréning",
     original: { text: "Inspiratory Muscle Training (IMT)", language: "angol" },
     international: "Inspiratory Muscle Training",
@@ -719,7 +719,7 @@ export const sport: Breathwork[] = [
   },
   {
     slug: "hipoxias-uszoedzes",
-    number: 95,
+    number: 92,
     name: "Hipoxiás úszóedzés (ritkított levegővétel)",
     original: { text: "Hypoxic swim training", language: "angol" },
     international: "Hypoxic Swim Training · Reduced Breathing Frequency Swimming",

@@ -4,7 +4,7 @@ import type { Meditation } from "@/types/meditation";
 export const szikh: Meditation[] = [
   {
     slug: "nam-szimran",
-    number: 64,
+    number: 63,
     name: "Nám szimran (a Név emlékezete)",
     original: { text: "ਨਾਮ ਸਿਮਰਨ nām simran", language: "pandzsábi (gurmukhí írás)" },
     international: "Naam Simran · Naam Japna",

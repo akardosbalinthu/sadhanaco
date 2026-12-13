@@ -117,7 +117,7 @@ export const hinduJoga: Meditation[] = [
       equipment: "Gyertya vagy kis tárgy.",
       prerequisites: "Nincs; szembetegség esetén orvosi engedély.",
     },
-    related: ["kasina", "sambhavi-mudra", "osho-gourishankar"],
+    related: ["kasina", "osho-gourishankar"],
   },
   {
     slug: "japa",
@@ -704,66 +704,8 @@ export const hinduJoga: Meditation[] = [
     related: ["anapanaszati", "koherens-legzes", "valasztas-nelkuli-tudatossag"],
   },
   {
-    slug: "sambhavi-mudra",
-    number: 58,
-    name: "Sámbhaví mudrá (szemöldökközi tekintet)",
-    original: { text: "Śāmbhavī mudrā", language: "szanszkrit" },
-    international: "Shambhavi Mudra · Eyebrow Center Gazing",
-    tradition: "hindu-joga",
-    lineage: "Hatha-jóga, tantrikus jóga",
-    categories: ["fokuszalt", "vizualizacios"],
-    difficulty: 3,
-    requiresInitiation: false,
-    goals: ["fokusz", "onkutatas"],
-    states: ["szetszort", "keresgelo"],
-    summary:
-      "A tekintet szemöldökközre (ádzsnyá csakra) irányítása, gyakran nyitott vagy félig nyitott szemmel, miközben a figyelem befelé fordul. A Hatha-jóga-pradípiká szerint „a figyelem belül, a tekintet kívül, pislogás nélkül”.",
-    history: {
-      period: "Hatha-jóga, 15. század",
-      figures: ["Szvátmárama", "Gheranda", "Szvámí Szatjánanda"],
-      texts: ["Hatha-jóga-pradípiká IV. 35-37.", "Gheranda-szanhitá III. 64-67.", "Szvámí Szatjánanda: Ászana, pránájáma, mudrá, bandha"],
-      body: "A „sámbhaví” jelentése Sivához (Sambhuhoz) tartozó; a hagyomány szerint Siva maga tanította Párvatínak. A hatha-jóga a laja (feloldódás) egyik legfőbb eszközének tartja.\n\nFontos megkülönböztetni az Isha Foundation (Szadhguru) „Shambhavi Mahamudra Kriya” nevű, légzéssel és hangadással kombinált gyakorlatától, amely önálló, beavatáshoz kötött módszer.",
-    },
-    method: {
-      anchor: "A szemöldökköz pontja, ahová a tekintet felfelé és befelé irányul.",
-      body: "A gyakorló egyenesen ül, a fejét nem dönti hátra, és a szemeit felfelé és befelé fordítja, mintha a szemöldökközre nézne. A két szemöldök belső vége között egy enyhe „V” alak látható, ha a gyakorló nyitott szemmel végzi. A figyelem befelé fordul, a gondolatok elcsendesednek.\n\nA gyakorlás fokozatosan hosszabbodik; a haladó formákban mantrával (OM) vagy a belső fény vizualizációjával kombinálják. A szemek a gyakorlás végén lassan, lazán térnek vissza alaphelyzetbe.",
-      handling:
-        "Ha a szem elfárad, a gyakorló pihenteti, majd újrakezdi. A gondolatokat a tekintet fixációja és a befelé irányuló figyelem csendesíti.",
-    },
-    science: {
-      body: "A klasszikus sámbhaví mudrára nincs kontrollált kutatás. A felfelé irányuló tekintet szemmozgáshoz kötött reflexekkel és az EEG alfa-aktivitásának változásával járhat; a meditációs gyakorlatokban a tekintet rögzítése csökkenti a vizuális ingerfeldolgozást és a gondolati váltásokat. Az azonos nevű Isha-gyakorlatról kis vizsgálatok jobb jóllétet írtak le, de az a módszer eltér a klasszikus mudrától.",
-      mechanisms: [
-        "Tekintetfixáció: a szemmozgások és a vizuális feldolgozás csökkenése",
-        "Befelé irányuló figyelem (pratjáhára)",
-        "Lehetséges EEG alfa-aktivitás-változás",
-      ],
-      evidence: "nincs",
-    },
-    indications: [
-      "Koncentráció fejlesztése",
-      "Meditáció elmélyítése jógagyakorlók számára",
-      "Átmenet a pránájámából a meditációba",
-    ],
-    contraindications: {
-      level: "fokozott",
-      items: [
-        "Zöldhályog, retinabetegség, friss szemműtét: ellenjavallt.",
-        "Fejfájás, szemfáradtság: a gyakorlat erőltetése rontja.",
-        "Epilepsziában a tartós felfelé irányuló tekintet egyes esetekben rohamot provokálhat; orvosi egyeztetés szükséges.",
-      ],
-      safety: "Néhány másodperccel kezdd, a szemeket ne erőltesd. Fájdalom vagy szédülés esetén azonnal hagyd abba.",
-    },
-    practice: {
-      posture: "Ülés, egyenes gerinccel, nyitott vagy félig nyitott szemmel.",
-      duration: "Kezdetben néhány másodperc, fokozatosan 5-10 percig.",
-      equipment: "Nem szükséges.",
-      prerequisites: "Nincs; tanár ajánlott.",
-    },
-    related: ["trataka", "dharana-dhyana-szamadhi", "osho-mandala"],
-  },
-  {
     slug: "kirtan-kriya",
-    number: 59,
+    number: 58,
     name: "Kírtan krija (Sza-Ta-Na-Ma meditáció)",
     original: { text: "Kīrtan kriyā · Sa Ta Na Ma", language: "szanszkrit, gurmukhi hagyomány" },
     international: "Kirtan Kriya",
@@ -822,7 +764,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "krija-joga",
-    number: 60,
+    number: 59,
     name: "Krija-jóga (Láhiri Mahásaja és Jógánanda vonala)",
     original: { text: "Kriyā yoga", language: "szanszkrit" },
     international: "Kriya Yoga",
@@ -881,7 +823,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "nadi-shodhana",
-    number: 61,
+    number: 60,
     name: "Nádí sódhana, szúrja és csandra bhédana alapú meditatív légzésfigyelés",
     original: { text: "Nāḍī śodhana · Sūrya bhedana · Candra bhedana", language: "szanszkrit" },
     international: "Alternate Nostril Breathing",
@@ -942,7 +884,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "kaja-szthairjam",
-    number: 127,
+    number: 126,
     name: "Kája szthairjam (a test mozdulatlansága)",
     original: { text: "कायस्थैर्यम् · kāya sthairyam", language: "szanszkrit" },
     international: "Kaya Sthairyam · Body Steadiness",
@@ -999,7 +941,7 @@ export const hinduJoga: Meditation[] = [
   },
   {
     slug: "csidakasa-dharana",
-    number: 128,
+    number: 127,
     name: "Csidákása dháraná (a tudat terének szemlélése)",
     original: { text: "चिदाकाश धारणा · cidākāśa dhāraṇā", language: "szanszkrit" },
     international: "Chidakasha Dharana · Concentration on the Space of Consciousness",
@@ -1052,6 +994,6 @@ export const hinduJoga: Meditation[] = [
       equipment: "Nem szükséges.",
       prerequisites: "Némi ülő meditációs gyakorlat.",
     },
-    related: ["antar-mouna", "kaja-szthairjam", "sambhavi-mudra"],
+    related: ["antar-mouna", "kaja-szthairjam"],
   },
 ];

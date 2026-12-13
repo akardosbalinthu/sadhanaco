@@ -4,7 +4,7 @@ import type { Breathwork } from "@/types/breathwork";
 export const taoista: Breathwork[] = [
   {
     slug: "dantien-legzes",
-    number: 34,
+    number: 31,
     name: "Hasi, természetes légzés (dantien-légzés)",
     original: { text: "腹式呼吸 fùshì hūxī · 丹田呼吸 dāntián hūxī", language: "kínai" },
     international: "Dantian Breathing · Natural Abdominal Breathing",
@@ -86,7 +86,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "forditott-hasi-legzes",
-    number: 35,
+    number: 32,
     name: "Fordított hasi légzés (taoista harcművészeti légzés)",
     original: { text: "逆腹式呼吸 nì fùshì hūxī", language: "kínai" },
     international: "Reverse Abdominal Breathing · Taoist Breathing",
@@ -166,7 +166,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "teknoslegzes",
-    number: 36,
+    number: 33,
     name: "Teknőslégzés",
     original: { text: "龜息 guī xī", language: "kínai" },
     international: "Turtle Breathing",
@@ -207,7 +207,7 @@ export const taoista: Breathwork[] = [
       cycle: "Folyamatos légzés 10-30 percig ülve vagy fekve.",
     },
     science: {
-      body: "A teknőslégzésre nincs célzott kutatás. A nagyon lassú, kis térfogatú légzés enyhe hiperkapniát okoz, ami a Buteyko-módszer és az „Oxygen Advantage” könnyű légzéséhez (42. és 64. tétel) hasonlóan a kemoreceptorok CO2-érzékenységét csökkentheti. A lassú légzés paraszimpatikus hatását több vizsgálat igazolja (Russo és mtsai, 2017, Breathe).",
+      body: "A teknőslégzésre nincs célzott kutatás. A nagyon lassú, kis térfogatú légzés enyhe hiperkapniát okoz, ami a Buteyko-módszer és az „Oxygen Advantage” könnyű légzéséhez hasonlóan a kemoreceptorok CO2-érzékenységét csökkentheti. A lassú légzés paraszimpatikus hatását több vizsgálat igazolja (Russo és mtsai, 2017, Breathe).",
       mechanisms: [
         "Csökkent légzési perctérfogat: enyhe hiperkapnia",
         "Lassú légzés: paraszimpatikus aktiváció",
@@ -240,7 +240,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "embrionalis-legzes",
-    number: 37,
+    number: 34,
     name: "Embrionális légzés",
     original: { text: "胎息 tāi xī", language: "kínai" },
     international: "Embryonic Breathing",
@@ -273,7 +273,7 @@ export const taoista: Breathwork[] = [
       body: "Ko Hung a Pao-pu-ce-ben azt írja, hogy aki elsajátította az embrionális légzést, „orr és száj nélkül lélegzik, mint a magzat az anyaméhben”; gyakorlásként a légzés visszatartását és a szívverések számolását ajánlja, akár ezer szívverésig. A Tang-kori Taj-si king a belső szellem és a légzés egyesülésének állapotaként írja le.\n\nA későbbi belső alkímiában a hosszú tartások helyett a spontán, rendkívül finom légzés vált hangsúlyossá, amely a meditatív elmélyülés velejárója.",
     },
     method: {
-      body: "A gyakorló a természetes és a teknőslégzésből kiindulva a figyelmet a köldök és az alsó dantien területén tartja, és a légzést tovább finomítja, amíg a külső légzés szinte megszűnik, és a hasban egy finom, belső mozgás érzete jelentkezik. A hagyomány szerint ilyenkor a „pre-natális csí” működik.\n\nA korai, hosszú tartásos gyakorlatokat a modern tanítók nem ajánlják; a mai gyakorlatban a cél a spontán, erőfeszítés nélküli légzésszünet, amely a kévala kumbhakával (15. tétel) rokon.",
+      body: "A gyakorló a természetes és a teknőslégzésből kiindulva a figyelmet a köldök és az alsó dantien területén tartja, és a légzést tovább finomítja, amíg a külső légzés szinte megszűnik, és a hasban egy finom, belső mozgás érzete jelentkezik. A hagyomány szerint ilyenkor a „pre-natális csí” működik.\n\nA korai, hosszú tartásos gyakorlatokat a modern tanítók nem ajánlják; a mai gyakorlatban a cél a spontán, erőfeszítés nélküli légzésszünet, amely a kévala kumbhakával rokon.",
       mechanics: [
         "Rendkívül finom, minimális külső légzés",
         "A figyelem a köldök és az alsó dantien körül",
@@ -317,7 +317,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "borlegzes",
-    number: 38,
+    number: 35,
     name: "Bőr- és póruslégzés (testlégzés)",
     original: { text: "體息 tǐ xī · 體呼吸 tǐ hūxī", language: "kínai" },
     international: "Body Breathing · Skin Breathing",
@@ -395,7 +395,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "ibuki",
-    number: 39,
+    number: 36,
     name: "Ibuki légzés (feszítő harcművészeti légzés)",
     original: { text: "息吹 ibuki", language: "japán" },
     international: "Ibuki Breathing",
@@ -423,7 +423,7 @@ export const taoista: Breathwork[] = [
         "Mas Oyama: This Is Karate (1965)",
         "Morio Higaonna: Traditional Karate-do. Okinawa Goju Ryu (1985)",
       ],
-      body: "Az ibuki a dél-kínai harcművészetekből (fehérdaru, Fucsien) eredő szancsin („három harc”) kata légzéséből fejlődött ki; Higaonna Kanrjó hozta Okinavára, tanítványa, Mijagi Csódzsun a Gódzsú-rjú karate (a „kemény-lágy” stílus) alapjává tette. Ójama Maszutacu, a kjokusin karate alapítója emelte önálló légzéstechnikává, ellenpárjával, a nogaréval (37. tétel) együtt.",
+      body: "Az ibuki a dél-kínai harcművészetekből (fehérdaru, Fucsien) eredő szancsin („három harc”) kata légzéséből fejlődött ki; Higaonna Kanrjó hozta Okinavára, tanítványa, Mijagi Csódzsun a Gódzsú-rjú karate (a „kemény-lágy” stílus) alapjává tette. Ójama Maszutacu, a kjokusin karate alapítója emelte önálló légzéstechnikává, ellenpárjával, a nogaréval együtt.",
     },
     method: {
       body: "A gyakorló szancsin-állásban (befelé fordított térdek, megfeszített comb- és farizmok) mélyen belélegzik orron át, az alhasba (tanden). A kilégzés lassú és erőteljes, szájon át, a gégefő és a torok szűkítésével, ami jellegzetes, mély, súrlódó hangot ad; közben a hasfal, a hát, a vállöv és a karok megfeszülnek. A kilégzés végén egy rövid, erős lökés üríti a tüdőt.\n\nA tanár a szancsin kata során gyakran ütésekkel ellenőrzi a törzs feszességét („shime”). A hasfal megfeszítése és a szűkített kilégzés együtt Valsalva-szerű nyomásnövekedést okoz.",
@@ -470,7 +470,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "nogare",
-    number: 40,
+    number: 37,
     name: "Nogare légzés (ellazító harcművészeti légzés)",
     original: { text: "逃れ nogare", language: "japán" },
     international: "Nogare Breathing",
@@ -512,7 +512,7 @@ export const taoista: Breathwork[] = [
       cycle: "1-3 légzés harci helyzetben vagy gyakorlás után; önállóan 2-3 perc.",
     },
     science: {
-      body: "A nogaréra nincs célzott kutatás. A megnyújtott, lágy kilégzés a légzési szinusz-aritmia révén lassítja a szívet, az izomzat tudatos elernyesztése csökkenti a szimpatikus aktivitást. A gyors helyreállítás a megnyújtott kilégzéses légzés (48. tétel) mechanizmusán alapul.",
+      body: "A nogaréra nincs célzott kutatás. A megnyújtott, lágy kilégzés a légzési szinusz-aritmia révén lassítja a szívet, az izomzat tudatos elernyesztése csökkenti a szimpatikus aktivitást. A gyors helyreállítás a megnyújtott kilégzéses légzés mechanizmusán alapul.",
       mechanisms: [
         "Megnyújtott kilégzés: paraszimpatikus aktiváció",
         "Izomrelaxáció: csökkent szimpatikus tónus",
@@ -545,7 +545,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "tohei-ki-legzes",
-    number: 41,
+    number: 38,
     name: "Ki-légzés (Tóhei Kóicsi, ki-aikidó)",
     original: { text: "氣の呼吸法 ki no kokyū-hō", language: "japán" },
     international: "Ki Breathing (Koichi Tohei)",
@@ -624,7 +624,7 @@ export const taoista: Breathwork[] = [
   },
   {
     slug: "systema-legzes",
-    number: 42,
+    number: 39,
     name: "Systema légzés (orosz harcművészet)",
     original: { text: "Система · дыхание", language: "orosz" },
     international: "Systema Breathing",

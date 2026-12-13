@@ -31,7 +31,7 @@ A számok becslések: keresési mennyiséget innen nem tudok mérni. Az első 6�
 - Gyors, szerveroldalon renderelt Next.js oldal, canonical, oldaltérkép, robots.txt, megosztási adatok minden oldalon.
 - Strukturált adat: WebSite + Organization + Person (végzettségekkel), Event (Nyílt Estek), FAQ (főoldal),
   Article + BreadcrumbList (enciklopédia-adatlapok), BlogPosting + BreadcrumbList (blog), RSS (`/blog/rss.xml`).
-- Egyedülálló, mély tartalom a Tudástárban (2026. december 13-tól 485 adatlap: 164 ászana, 95 légzéstechnika, 136 meditáció, 90 mantra; mellette Fogalomtár, Kutatástár, Tévhitek, Mudrák és bandhák),
+- Egyedülálló, mély tartalom a Tudástárban (2026. december 13-tól 481 adatlap: 164 ászana, 92 légzéstechnika, 135 meditáció, 90 mantra; mellette Fogalomtár, Kutatástár, Tévhitek),
   ilyen magyarul nincs máshol. Mellette ingyenes, interaktív eszközök: légzésütemező, ászanatervező, Életmód-térkép.
 - Hiteles szerző: RYT-500 jógaoktató és életmódorvoslás-alapú életmód-tanácsadó. Az egészségtémában ez a döntő
   (Google: „Your Money or Your Life” téma, a szakértelem és a hitelesség kiemelten számít).

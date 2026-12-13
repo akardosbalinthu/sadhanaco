@@ -4,7 +4,7 @@ import type { Meditation } from "@/types/meditation";
 export const szekularis: Meditation[] = [
   {
     slug: "transzcendentalis-meditacio",
-    number: 99,
+    number: 98,
     name: "Transzcendentális Meditáció (TM)",
     original: { text: "Transcendental Meditation · भावातीत ध्यान bhāvātīta dhyāna", language: "angol · szanszkrit" },
     international: "Transcendental Meditation (TM)",
@@ -63,7 +63,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "mbsr",
-    number: 100,
+    number: 99,
     name: "Tudatos jelenléten alapuló stresszcsökkentés (MBSR)",
     original: { text: "Mindfulness-Based Stress Reduction", language: "angol" },
     international: "MBSR",
@@ -124,7 +124,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "mbct",
-    number: 101,
+    number: 100,
     name: "Tudatos jelenléten alapuló kognitív terápia (MBCT)",
     original: { text: "Mindfulness-Based Cognitive Therapy", language: "angol" },
     international: "MBCT",
@@ -184,7 +184,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "body-scan",
-    number: 102,
+    number: 101,
     name: "Testpásztázás (body scan)",
     original: { text: "Body Scan", language: "angol" },
     international: "Body Scan Meditation",
@@ -245,7 +245,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "nsdr",
-    number: 103,
+    number: 102,
     name: "Nem alvásos mély pihenés (NSDR)",
     original: { text: "Non-Sleep Deep Rest", language: "angol" },
     international: "NSDR · Non-Sleep Deep Rest",
@@ -304,7 +304,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "valasztas-nelkuli-tudatossag",
-    number: 104,
+    number: 103,
     name: "Választás nélküli tudatosság",
     original: { text: "Choiceless Awareness", language: "angol" },
     international: "Choiceless Awareness",
@@ -362,7 +362,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "msc",
-    number: 105,
+    number: 104,
     name: "Tudatos önegyüttérzés program (MSC)",
     original: { text: "Mindful Self-Compassion", language: "angol" },
     international: "MSC · Mindful Self-Compassion",
@@ -422,7 +422,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "open-focus",
-    number: 106,
+    number: 105,
     name: "Nyitott fókusz (Open Focus)",
     original: { text: "Open Focus", language: "angol" },
     international: "Open Focus Training",
@@ -480,7 +480,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "somatic-experiencing",
-    number: 107,
+    number: 106,
     name: "Szomatikus élményfeldolgozás (Somatic Experiencing, SE)",
     original: { text: "Somatic Experiencing®", language: "angol" },
     international: "Somatic Experiencing (SE)",
@@ -540,7 +540,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "rain",
-    number: 108,
+    number: 107,
     name: "RAIN (felismerés, megengedés, vizsgálat, gondoskodás)",
     original: { text: "RAIN: Recognize · Allow · Investigate · Nurture", language: "angol" },
     international: "RAIN Practice",
@@ -599,7 +599,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "koherens-legzes",
-    number: 109,
+    number: 108,
     name: "Koherens légzés és HRV-biofeedback",
     original: { text: "Coherent Breathing · Resonance Frequency Breathing", language: "angol" },
     international: "Coherent Breathing · HRV Biofeedback",
@@ -660,7 +660,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "sotet-elvonulas",
-    number: 110,
+    number: 109,
     name: "Sötét elvonulás és érzékszervi megvonás (flotáció)",
     original: { text: "mun mtshams (munccham) · Floatation-REST", language: "tibeti · angol" },
     international: "Dark Retreat · Floatation REST",
@@ -722,7 +722,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "autogen-trening",
-    number: 111,
+    number: 110,
     name: "Autogén tréning (Schultz)",
     original: { text: "Autogenes Training", language: "német" },
     international: "Autogenic Training",
@@ -793,7 +793,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "progressziv-izomrelaxacio",
-    number: 112,
+    number: 111,
     name: "Progresszív izomrelaxáció (Jacobson)",
     original: { text: "Progressive Muscle Relaxation", language: "angol" },
     international: "Progressive Muscle Relaxation (PMR)",
@@ -863,7 +863,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "relaxacios-valasz",
-    number: 113,
+    number: 112,
     name: "Relaxációs válasz (Benson)",
     original: { text: "The Relaxation Response", language: "angol" },
     international: "Relaxation Response (Herbert Benson)",
@@ -927,7 +927,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "focusing",
-    number: 114,
+    number: 113,
     name: "Focusing (Gendlin)",
     original: { text: "Focusing · felt sense", language: "angol" },
     international: "Focusing (Eugene Gendlin)",
@@ -997,7 +997,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "tudatos-eves",
-    number: 115,
+    number: 114,
     name: "Tudatos evés (MB-EAT)",
     original: { text: "Mindfulness-Based Eating Awareness Training", language: "angol" },
     international: "Mindful Eating · MB-EAT",
@@ -1060,7 +1060,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "erdofurdo",
-    number: 116,
+    number: 115,
     name: "Erdőfürdő (sinrin-joku)",
     original: { text: "森林浴 shinrin-yoku", language: "japán" },
     international: "Forest Bathing · Shinrin-yoku",
@@ -1123,7 +1123,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "shinzen-young-noting",
-    number: 117,
+    number: 116,
     name: "Látás, hallás, érzés jelölés (Shinzen Young)",
     original: { text: "See Hear Feel · Unified Mindfulness", language: "angol" },
     international: "See Hear Feel Noting (Shinzen Young)",
@@ -1186,7 +1186,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "fejnelkuliseg",
-    number: 118,
+    number: 117,
     name: "„Fejnélküliség” (Douglas Harding)",
     original: { text: "The Headless Way · On Having No Head", language: "angol" },
     international: "The Headless Way (Douglas Harding)",
@@ -1248,7 +1248,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "mbrp",
-    number: 122,
+    number: 121,
     name: "Tudatos jelenléten alapuló visszaesés-megelőzés (MBRP)",
     original: { text: "Mindfulness-Based Relapse Prevention", language: "angol" },
     international: "Mindfulness-Based Relapse Prevention (MBRP)",
@@ -1309,7 +1309,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "more-program",
-    number: 123,
+    number: 122,
     name: "Tudatos jelenléten alapuló felépülés (MORE)",
     original: { text: "Mindfulness-Oriented Recovery Enhancement", language: "angol" },
     international: "Mindfulness-Oriented Recovery Enhancement (MORE)",
@@ -1375,7 +1375,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "egyutterzo-en",
-    number: 124,
+    number: 123,
     name: "Az együttérző én gyakorlata (CFT)",
     original: { text: "Compassionate Self · Compassion-Focused Therapy", language: "angol" },
     international: "Compassionate Self Practice (Compassion-Focused Therapy, Paul Gilbert)",
@@ -1436,7 +1436,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "halameditacio",
-    number: 125,
+    number: 124,
     name: "Hálameditáció",
     original: { text: "Gratitude meditation", language: "angol" },
     international: "Gratitude Meditation",
@@ -1497,7 +1497,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "biztonsagos-hely",
-    number: 126,
+    number: 125,
     name: "Biztonságos hely (vezetett képzeleti gyakorlat)",
     original: { text: "Safe place imagery", language: "angol" },
     international: "Safe Place Imagery · Calm Place Exercise",
@@ -1558,7 +1558,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "haromperces-legzoter",
-    number: 130,
+    number: 129,
     name: "Háromperces légzőtér",
     original: { text: "Three-minute breathing space", language: "angol" },
     international: "Three-Minute Breathing Space · 3MBS",
@@ -1620,7 +1620,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "stop-gyakorlat",
-    number: 131,
+    number: 130,
     name: "STOP gyakorlat",
     original: { text: "STOP: Stop, Take a breath, Observe, Proceed", language: "angol" },
     international: "STOP Practice",
@@ -1678,7 +1678,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "levelek-a-patakon",
-    number: 132,
+    number: 131,
     name: "Levelek a patakon",
     original: { text: "Leaves on a stream", language: "angol" },
     international: "Leaves on a Stream · Cognitive Defusion Exercise",
@@ -1737,7 +1737,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "hangok-meditacioja",
-    number: 133,
+    number: 132,
     name: "Hangok meditációja",
     original: { text: "Mindfulness of sounds", language: "angol" },
     international: "Mindfulness of Sounds · Sound Meditation",
@@ -1798,7 +1798,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "talpak-a-foldon",
-    number: 134,
+    number: 133,
     name: "Talpak a földön",
     original: { text: "Meditation on the Soles of the Feet", language: "angol" },
     international: "Soles of the Feet · SoF",
@@ -1857,7 +1857,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "onegyutterzes-szunet",
-    number: 135,
+    number: 134,
     name: "Önegyüttérzés-szünet",
     original: { text: "Self-Compassion Break", language: "angol" },
     international: "Self-Compassion Break",
@@ -1918,7 +1918,7 @@ export const szekularis: Meditation[] = [
   },
   {
     slug: "ot-erzek-horgony",
-    number: 136,
+    number: 135,
     name: "Öt érzék horgonya (5-4-3-2-1)",
     original: { text: "5-4-3-2-1 grounding technique", language: "angol" },
     international: "5-4-3-2-1 Grounding · Five Senses Exercise",

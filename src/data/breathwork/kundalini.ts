@@ -9,7 +9,7 @@ const HISTORY_NOTE =
 export const kundalini: Breathwork[] = [
   {
     slug: "tuzlegzes",
-    number: 24,
+    number: 22,
     name: "Tűzlégzés (Agni pránájáma)",
     original: { text: "अग्नि प्राण agni prāṇa", language: "szanszkrit" },
     international: "Breath of Fire",
@@ -81,7 +81,7 @@ export const kundalini: Breathwork[] = [
   },
   {
     slug: "oroszlanlegzes",
-    number: 25,
+    number: 23,
     name: "Oroszlánlégzés (Szimhászana pránájáma)",
     original: { text: "सिंहासन siṃhāsana", language: "szanszkrit" },
     international: "Lion's Breath",
@@ -156,7 +156,7 @@ export const kundalini: Breathwork[] = [
   },
   {
     slug: "egyperces-legzes",
-    number: 26,
+    number: 24,
     name: "Egyperces légzés (20-20-20)",
     original: { text: "One-Minute Breath", language: "angol" },
     international: "One-Minute Breath",
@@ -234,7 +234,7 @@ export const kundalini: Breathwork[] = [
   },
   {
     slug: "agyu-legzes",
-    number: 27,
+    number: 25,
     name: "Ágyúlégzés (a tűzlégzés szájlégzéses változata)",
     original: { text: "Cannon Breath", language: "angol" },
     international: "Cannon Breath",
@@ -306,7 +306,7 @@ export const kundalini: Breathwork[] = [
   },
   {
     slug: "szegmentalt-legzes",
-    number: 28,
+    number: 26,
     name: "Szegmentált légzés (négyütemű belégzés)",
     original: { text: "Segmented Breath · 4-Stroke Breath", language: "angol" },
     international: "Segmented Breath (4 parts in, 1 part out)",
@@ -338,7 +338,7 @@ export const kundalini: Breathwork[] = [
       period: "1970-es évektől (Yogi Bhajan tanítása)",
       figures: [BHAJAN],
       texts: [AQT, "Kundalini Research Institute: Kriya. Yoga Sets, Meditations and Classic Kriyas (1995)"],
-      body: HISTORY_NOTE + "\n\nA szegmentált légzés sokféle aránnyal szerepel a tanítási anyagban (4:1, 4:4, 8:8, 8:1), gyakran egy-egy mantra szótagjaihoz rendelve (például „Sa-Ta-Na-Ma”). A tanítás szerint a több szakaszos belégzés élénkít, a több szakaszos kilégzés nyugtat. A hatha-jóga vilomája (18. tétel) lassabb, szünetekkel tagolt rokona.",
+      body: HISTORY_NOTE + "\n\nA szegmentált légzés sokféle aránnyal szerepel a tanítási anyagban (4:1, 4:4, 8:8, 8:1), gyakran egy-egy mantra szótagjaihoz rendelve (például „Sa-Ta-Na-Ma”). A tanítás szerint a több szakaszos belégzés élénkít, a több szakaszos kilégzés nyugtat. A hatha-jóga vilomája lassabb, szünetekkel tagolt rokona.",
     },
     method: {
       body: "A belégzés négy egymást követő, egyenlő, rövid szippantásból áll orron át, mintha a gyakorló egy illatot szippantana be lépcsőzetesen; minden szippantás után a tüdő egy kicsivel jobban telik. Ezután egyetlen, egyenletes kilégzés üríti a tüdőt. A köldöktájék minden szippantásnál enyhén mozdul.\n\nA ritmus egyenletes; a szippantások nem lehetnek túl erősek, mert akkor a légzés hiperventilációvá válik.",
@@ -384,7 +384,7 @@ export const kundalini: Breathwork[] = [
   },
   {
     slug: "futtyulo-legzes",
-    number: 29,
+    number: 27,
     name: "Fütyülő légzés",
     original: { text: "Whistle Breath", language: "angol" },
     international: "Whistle Breath",
@@ -455,80 +455,6 @@ export const kundalini: Breathwork[] = [
       advanced: "11 perc, a figyelemnek a hangra és a szemöldökközépre irányításával.",
       prerequisites: "Nincs.",
     },
-    related: ["szitali", "kaki-mudra", "ajakfekes-legzes"],
-  },
-  {
-    slug: "maha-bandha",
-    number: 30,
-    name: "Mahá bandha légzés (hármas zárral kombinált tartás)",
-    original: { text: "महा बन्ध mahā bandha", language: "szanszkrit" },
-    international: "Maha Bandha · Great Lock",
-    synonyms: ["Maha bandha", "Hármas zár", "Bandha traja", "Triple lock"],
-    school: "kundalini",
-    lineage: "Hatha-jóga (mudrák és bandhák), kundaliní-jóga",
-    effects: ["co2", "biomechanikai"],
-    difficulty: 4,
-    goals: ["fokusz", "energia"],
-    states: [],
-    rhythm: {
-      ratio: "változó",
-      route: "orr",
-      rate: "egyedi tartások, köztük nyugodt légzés",
-      pattern:
-        "Teljes kilégzés, majd kilégzés utáni tartásban a gátizom (mula), a has (uddijána) és az áll (dzsálandhara) zárása 5-30 mp-ig, a zárak oldása fordított sorrendben, végül lassú belégzés. A kundaliní-jógában gyakran a kriják végén.",
-      pacer: false,
-    },
-    summary:
-      "A három fő zár (mula bandha: gát, uddijána bandha: has, dzsálandhara bandha: torok) egyidejű alkalmazása, jellemzően kilégzés utáni légzésvisszatartásban. A hatha-jóga a „nagy zárnak” nevezi; erős hasűri és mellkasi nyomásváltozással járó, haladó technika.",
-    history: {
-      period: "Hatha-jóga (15-17. század); a kundaliní-jógában a kriják lezárásaként",
-      figures: ["Szvátmárámá", "Ghéranda", "Szvámí Szatjánanda Szaraszvatí", BHAJAN],
-      texts: ["Szvátmárámá: Hatha-jóga-pradípiká (15. század) 3.19-25", "Ghéranda-szamhitá (17. század) 3.17-19", "Szvámí Szatjánanda Szaraszvatí: Asana Pranayama Mudra Bandha (1969)", AQT],
-      body: "A Hatha-jóga-pradípiká a mahá bandhát a tíz fő mudrá között írja le, a mahá mudrával és a mahá védhával együtt: a három zár együttes alkalmazása a szöveg szerint a csatornákat összegyűjti és az életerőt a központi csatornába (szusumná) vezeti. A Bihari iskola a „bandha traja” (zárhármas) néven tanítja.\n\nA kundaliní-jógában a kriják végén, egy mély belégzés vagy teljes kilégzés után alkalmazzák „a gyakorlás energiájának lezárására”.",
-    },
-    method: {
-      body: "Teljes kilégzés után, kilégzés utáni tartásban (bahja kumbhaka) először a gátizom és a medencefenék húzódik fel (mula bandha), majd a mellkas hamis belégzéssel emelkedik, és a has a bordák alá szívódik (uddijána bandha), végül az áll a szegycsont felé ereszkedik (dzsálandhara bandha). A zárakat a kényelmes tartás végéig tartják.\n\nAz oldás fordított sorrendben történik: dzsálandhara, uddijána, mula, majd lassú, nyugodt belégzés. A kundaliní-jógában belégzés utáni tartásban is alkalmazzák (uddijána nélkül vagy enyhébb formában).",
-      mechanics: [
-        "Bahja kumbhaka zárt hangréssel",
-        "Mula bandha: a medencefenék és a gát izmainak felhúzása",
-        "Uddijána bandha: hamis belégzés, a rekeszizom és a hasfal felszívása",
-        "Dzsálandhara bandha: állzár, a nyak elülső részének zárása",
-      ],
-      cycle: "3-5 tartás, mindegyik 5-30 mp, köztük legalább 3-5 nyugodt légvétel.",
-    },
-    science: {
-      body: "A mahá bandhára nincs célzott kutatás. A kilégzés utáni tartás és az uddijána hamis belégzése a mellkasban erős negatív nyomást hoz létre, ami a vénás visszaáramlást és a szív töltését befolyásolja; a hasűri nyomás és a medencefenék izomtónusa változik. A dzsálandhara a nyaki baroreceptorokra is hathat, ami a szívfrekvencia reflexes lassulását okozhatja. A tartás alatt az oxigénszint gyorsabban csökken, mint belégzés utáni tartásnál.",
-      mechanisms: [
-        "Kilégzés utáni tartás: gyors oxigénszint-csökkenés, hiperkapnia",
-        "Uddijána: negatív mellkasi nyomás, a hasi szervek felfelé mozdulása",
-        "Dzsálandhara: nyaki baroreceptor-hatás, szívfrekvencia-lassulás",
-        "Medencefenék-izomzat aktiválása",
-      ],
-      evidence: "nincs",
-    },
-    indications: [
-      "Haladó hatha- és kundaliní-gyakorlók a gyakorlatsorok lezárásaként",
-      "A bandhák összehangolt alkalmazásának tanulása",
-      "A medencefenék és a hasfal tudatos irányítása",
-    ],
-    contraindications: {
-      level: "magas",
-      risks: ["visszatartas", "nyomas"],
-      items: [
-        "Magas vérnyomás, szívbetegség, szívritmuszavar: ellenjavallt.",
-        "Várandósság, menstruáció, friss hasi vagy kismedencei műtét, sérv, fekély: ellenjavallt.",
-        "Zöldhályog, ideghártya-leválás: ellenjavallt.",
-        "Nyaki gerincprobléma esetén a dzsálandhara csak módosítva.",
-        "Teli gyomorral soha.",
-      ],
-      safety: "A zárakat előbb külön-külön tanuld meg tanárral; a tartást ne nyújtsd a légszomj jelzésein túl, és a zárak oldása után lassan lélegezz be.",
-    },
-    practice: {
-      posture: "Egyenes ülés (szidhászana, padmászana), a tenyerek a térden.",
-      beginner: "Kezdőknek nem ajánlott; előbb a zárak külön gyakorlása.",
-      advanced: "3-5 tartás 5-30 mp-ig, tanári útmutatással.",
-      prerequisites: "Biztos mula, uddijána és dzsálandhara bandha; éhgyomor; egészséges szív.",
-    },
-    related: ["agniszara-krija", "nadi-sodhana", "murcsha", "vazalegzes"],
+    related: ["szitali", "ajakfekes-legzes"],
   },
 ];

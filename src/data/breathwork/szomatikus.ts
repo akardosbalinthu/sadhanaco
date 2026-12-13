@@ -4,7 +4,7 @@ import type { Breathwork } from "@/types/breathwork";
 export const szomatikus: Breathwork[] = [
   {
     slug: "voo-hanglegzes",
-    number: 59,
+    number: 56,
     name: "„Voo” hanglégzés (vagusstimuláló hangadás)",
     original: { text: "Voo Sound · Voo Breathing", language: "angol" },
     international: "Voo Breathing (Somatic Experiencing)",
@@ -86,7 +86,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "reich-legzes",
-    number: 60,
+    number: 57,
     name: "Reich-féle vegetoterápiás légzés",
     original: { text: "Vegetotherapie · Atemarbeit nach Reich", language: "német" },
     international: "Reichian Breathwork · Vegetotherapy Breathing",
@@ -163,7 +163,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "bioenergetikai-legzes",
-    number: 61,
+    number: 58,
     name: "Bioenergetikai légzés",
     original: { text: "Bioenergetic Breathing", language: "angol" },
     international: "Bioenergetic Breathing · Bioenergetic Analysis",
@@ -239,7 +239,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "lax-vox",
-    number: 62,
+    number: 59,
     name: "Lax Vox (félig elzárt hangcsatornás légzés)",
     original: { text: "Lax Vox · SOVT (Semi-Occluded Vocal Tract)", language: "latin és angol" },
     international: "Lax Vox · Semi-Occluded Vocal Tract Exercises (SOVT)",
@@ -320,7 +320,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "appoggio",
-    number: 63,
+    number: 60,
     name: "Appoggio légzéstechnika (bel canto énekléshez)",
     original: { text: "appoggio · appoggiare la voce", language: "olasz" },
     international: "Appoggio · Bel Canto Breath Support",
@@ -397,7 +397,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "middendorf-atelt-legzes",
-    number: 64,
+    number: 61,
     name: "Átélt légzés (Middendorf)",
     original: { text: "Der Erfahrbare Atem", language: "német" },
     international: "The Perceptible Breath (Ilse Middendorf)",
@@ -470,7 +470,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "alexander-suttogott-a",
-    number: 65,
+    number: 62,
     name: "„Suttogott á” (Alexander-technika)",
     original: { text: "Whispered Ah", language: "angol" },
     international: "Whispered Ah (Alexander Technique)",
@@ -550,7 +550,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "feldenkrais-legzes",
-    number: 66,
+    number: 63,
     name: "Feldenkrais légzőleckék (mozgással a tudatosságért)",
     original: { text: "Awareness Through Movement · breathing lessons", language: "angol" },
     international: "Feldenkrais Breathing Lessons",
@@ -624,7 +624,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "accentus-modszer",
-    number: 90,
+    number: 87,
     name: "Accentus-módszer (hangsúlyos légzés)",
     original: { text: "Accentmetoden", language: "dán" },
     international: "Accent Method of Breathing and Voice Therapy",
@@ -697,7 +697,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "korkoros-legzes",
-    number: 91,
+    number: 88,
     name: "Körkörös légzés (folyamatos fúvás)",
     original: { text: "Circular breathing", language: "angol" },
     international: "Circular Breathing",
@@ -771,7 +771,7 @@ export const szomatikus: Breathwork[] = [
   },
   {
     slug: "nevetojoga-legzes",
-    number: 92,
+    number: 89,
     name: "Nevetőjóga-légzés",
     original: { text: "Hasya yoga · Laughter yoga breathing", language: "hindi és angol" },
     international: "Laughter Yoga Breathing",

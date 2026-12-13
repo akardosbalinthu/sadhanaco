@@ -4,7 +4,7 @@ import type { Meditation } from "@/types/meditation";
 export const taoista: Meditation[] = [
   {
     slug: "zuowang",
-    number: 76,
+    number: 75,
     name: "Zuowang („ülés és felejtés”)",
     original: { text: "坐忘 zuòwàng", language: "kínai" },
     international: "Sitting and Forgetting",
@@ -62,7 +62,7 @@ export const taoista: Meditation[] = [
   },
   {
     slug: "belso-mosoly",
-    number: 77,
+    number: 76,
     name: "Belső Mosoly",
     original: { text: "內笑 nèixiào", language: "kínai" },
     international: "Inner Smile",
@@ -120,7 +120,7 @@ export const taoista: Meditation[] = [
   },
   {
     slug: "mikrokozmikus-palya",
-    number: 78,
+    number: 77,
     name: "Mikrokozmikus Pálya",
     original: { text: "小周天 xiǎo zhōutiān", language: "kínai" },
     international: "Microcosmic Orbit",
@@ -178,7 +178,7 @@ export const taoista: Meditation[] = [
   },
   {
     slug: "zhan-zhuang",
-    number: 79,
+    number: 78,
     name: "Zhan Zhuang („állás, mint egy fa”)",
     original: { text: "站樁 zhàn zhuāng", language: "kínai" },
     international: "Standing Like a Tree · Standing Post",
@@ -237,7 +237,7 @@ export const taoista: Meditation[] = [
   },
   {
     slug: "neidan",
-    number: 80,
+    number: 79,
     name: "Neidan (belső alkímia, alapozó csendmeditáció)",
     original: { text: "內丹 nèidān", language: "kínai" },
     international: "Neidan · Internal Alchemy",
@@ -295,7 +295,7 @@ export const taoista: Meditation[] = [
   },
   {
     slug: "hat-gyogyito-hang",
-    number: 81,
+    number: 80,
     name: "Hat Gyógyító Hang (Liu Zi Jue)",
     original: { text: "六字訣 liù zì jué", language: "kínai" },
     international: "Six Healing Sounds",
@@ -353,7 +353,7 @@ export const taoista: Meditation[] = [
   },
   {
     slug: "tajcsi",
-    number: 82,
+    number: 81,
     name: "Tajcsi (taiji quan) mint mozgó meditáció",
     original: { text: "太極拳 tàijí quán", language: "kínai" },
     international: "Tai Chi · Taiji Quan",
@@ -416,7 +416,7 @@ export const taoista: Meditation[] = [
   },
   {
     slug: "baduanjin",
-    number: 83,
+    number: 82,
     name: "Csikung: Nyolc brokát (Baduanjin)",
     original: { text: "八段錦 bāduànjǐn", language: "kínai" },
     international: "Qigong · Eight Pieces of Brocade (Baduanjin)",
@@ -479,7 +479,7 @@ export const taoista: Meditation[] = [
   },
   {
     slug: "souji",
-    number: 129,
+    number: 128,
     name: "Az Egy megőrzése (sou-ji)",
     original: { text: "守一 · shǒu yī", language: "kínai" },
     international: "Shouyi · Guarding the One",

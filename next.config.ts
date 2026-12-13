@@ -26,6 +26,10 @@ const nextConfig: NextConfig = {
       { source: "/nyilt-estek", destination: "/elo-esemenyek", permanent: true },
       { source: "/mudrak", destination: "/tudastar", permanent: true },
       { source: "/mudrak/:slug", destination: "/tudastar", permanent: true },
+      { source: "/legzestechnikak/kaki-mudra", destination: "/legzestechnikak", permanent: true },
+      { source: "/legzestechnikak/bhudzsangini-mudra", destination: "/legzestechnikak", permanent: true },
+      { source: "/legzestechnikak/maha-bandha", destination: "/legzestechnikak", permanent: true },
+      { source: "/meditaciok/sambhavi-mudra", destination: "/meditaciok", permanent: true },
       // A sitemap 2026. december 12-ig hibás címen (/elo-esemenyek/kepzes/...) adta meg a tréningeket.
       { source: "/elo-esemenyek/kepzes/:id", destination: "/elo-esemenyek/trening/:id", permanent: true },
     ];

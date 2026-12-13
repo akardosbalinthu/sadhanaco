@@ -19,7 +19,7 @@ const HYPERVENTILATION_RISKS = [
 export const osho: Meditation[] = [
   {
     slug: "osho-dinamikus",
-    number: 65,
+    number: 64,
     name: "Osho Dinamikus Meditáció",
     original: { text: "Osho Dynamic Meditation", language: "angol" },
     international: "Osho Dynamic Meditation",
@@ -88,7 +88,7 @@ export const osho: Meditation[] = [
   },
   {
     slug: "osho-kundalini",
-    number: 66,
+    number: 65,
     name: "Osho Kundalini Meditáció",
     original: { text: "Osho Kundalini Meditation", language: "angol" },
     international: "Osho Kundalini Meditation",
@@ -154,7 +154,7 @@ export const osho: Meditation[] = [
   },
   {
     slug: "osho-nadabrahma",
-    number: 67,
+    number: 66,
     name: "Osho Nadabrahma Meditáció",
     original: { text: "Osho Nadabrahma Meditation", language: "angol (szanszkrit: nāda-brahman)" },
     international: "Osho Nadabrahma Meditation",
@@ -217,7 +217,7 @@ export const osho: Meditation[] = [
   },
   {
     slug: "osho-nataraj",
-    number: 68,
+    number: 67,
     name: "Osho Nataraj Meditáció",
     original: { text: "Osho Nataraj Meditation", language: "angol (szanszkrit: naṭarāja)" },
     international: "Osho Nataraj Meditation",
@@ -282,7 +282,7 @@ export const osho: Meditation[] = [
   },
   {
     slug: "osho-csakra-legzes",
-    number: 69,
+    number: 68,
     name: "Osho Csakra Légzés",
     original: { text: "Osho Chakra Breathing Meditation", language: "angol" },
     international: "Osho Chakra Breathing Meditation",
@@ -346,7 +346,7 @@ export const osho: Meditation[] = [
   },
   {
     slug: "osho-csakra-hangok",
-    number: 70,
+    number: 69,
     name: "Osho Csakra Hangok",
     original: { text: "Osho Chakra Sounds Meditation", language: "angol" },
     international: "Osho Chakra Sounds Meditation",
@@ -408,7 +408,7 @@ export const osho: Meditation[] = [
   },
   {
     slug: "osho-no-mind",
-    number: 71,
+    number: 70,
     name: "Osho No-Mind (meditációs terápia)",
     original: { text: "Osho No-Mind Meditative Therapy", language: "angol" },
     international: "Osho No-Mind",
@@ -472,7 +472,7 @@ export const osho: Meditation[] = [
   },
   {
     slug: "osho-misztikus-rozsa",
-    number: 72,
+    number: 71,
     name: "Osho Misztikus Rózsa (Mystic Rose)",
     original: { text: "Osho Mystic Rose Meditative Therapy", language: "angol" },
     international: "Osho Mystic Rose",
@@ -537,7 +537,7 @@ export const osho: Meditation[] = [
   },
   {
     slug: "osho-devavani",
-    number: 73,
+    number: 72,
     name: "Osho Devavani Meditáció",
     original: { text: "Osho Devavani Meditation", language: "angol (szanszkrit: deva-vāṇī)" },
     international: "Osho Devavani Meditation",
@@ -601,7 +601,7 @@ export const osho: Meditation[] = [
   },
   {
     slug: "osho-gourishankar",
-    number: 74,
+    number: 73,
     name: "Osho Gourishankar Meditáció",
     original: { text: "Osho Gourishankar Meditation", language: "angol" },
     international: "Osho Gourishankar Meditation",
@@ -667,7 +667,7 @@ export const osho: Meditation[] = [
   },
   {
     slug: "osho-mandala",
-    number: 75,
+    number: 74,
     name: "Osho Mandala Meditáció",
     original: { text: "Osho Mandala Meditation", language: "angol (szanszkrit: maṇḍala)" },
     international: "Osho Mandala Meditation",
@@ -729,6 +729,6 @@ export const osho: Meditation[] = [
       equipment: "A technikához komponált zene, puha talaj.",
       prerequisites: "Alapszintű fizikai terhelhetőség.",
     },
-    related: ["osho-dinamikus", "osho-gourishankar", "sambhavi-mudra"],
+    related: ["osho-dinamikus", "osho-gourishankar"],
   },
 ];
