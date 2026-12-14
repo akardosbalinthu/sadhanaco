@@ -4,9 +4,9 @@ import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { INSTRUMENTS, INSTRUMENT_GROUPS, INSTRUMENT_GROUP_ORDER } from "@/data/instruments";
 
-/** Mérőeszközök kalauza (Tudástár, 2026. december 13.): a kutatásokban használt kérdőívek, pontozás nélkül. */
+/** Kérdőívek a kutatásokban (korábban Mérőeszközök kalauza; Tudástár, 2026. december 13.): a kutatásokban használt kérdőívek, pontozás nélkül. */
 export const metadata = pageMeta({
-  title: "Mérőeszközök kalauza: kérdőívek a kutatásokban",
+  title: "Kérdőívek a kutatásokban: mit mér a PSS, a PSQI vagy az FFMQ?",
   description: "Mit mér a PSS, a PSQI, a GAD-7 vagy az FFMQ? A meditációs, jóga- és alváskutatások gyakori kérdőívei röviden, pontozás nélkül.",
   path: "/tudastar/meroeszkozok",
 });
@@ -20,14 +20,14 @@ export default function InstrumentsPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Mérőeszközök kalauza",
+            name: "Kérdőívek a kutatásokban",
             url: absoluteUrl("/tudastar/meroeszkozok"),
             inLanguage: "hu-HU",
             isPartOf: { "@type": "CollectionPage", name: "Tudástár", url: absoluteUrl("/tudastar") },
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="Mérőeszközök kalauza">
+      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="Kérdőívek a kutatásokban">
         <p>
           Ha egy kutatás azt írja, hogy a résztvevők „stressze csökkent”, érdemes tudni, mivel mérték. A legtöbbször kérdőívvel: a
           résztvevők a program előtt és után ugyanazokra a kérdésekre válaszolnak. Itt a{" "}
@@ -143,7 +143,7 @@ export default function InstrumentsPage() {
         </Link>{" "}
         oldalon találod.
       </p>
-      <EncyclopediaFeedback collection="Mérőeszközök kalauza" />
+      <EncyclopediaFeedback collection="Kérdőívek a kutatásokban" />
     </main>
   );
 }

@@ -19,7 +19,7 @@ import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Az út: hogyan kapcsolódnak egymáshoz a lehetőségek",
   description:
-    "Ingyenes bevezető, Meditációs Est, egynapos élő Tréning és az Upāya Társaság: egy áttekintés arról, melyik mire való, és honnan hová léphetsz tovább.",
+    "Ingyenes alapozó, Meditációs Est, egynapos élő Tréning és az Upāya Társaság: egy áttekintés arról, melyik mire való, és honnan hová léphetsz tovább.",
   path: "/ut",
 });
 
@@ -118,7 +118,7 @@ export default async function UtPage() {
   return (
     <main className="py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
-      <PageHeader eyebrow="Áttekintés" title="Az út">
+      <PageHeader eyebrow="Áttekintés" title="Az út négy lépésben">
         <p>
           Négy lehetőség, egy irány: hogy a légzés és a meditáció a hétköznapjaid része legyen. A lépések egymásra épülnek, de
           mindegyik választható: bármelyiket kihagyhatod, és az Upāya Társaságba bármelyik lépésből, akár rögtön is átléphetsz.

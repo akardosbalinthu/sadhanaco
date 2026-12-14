@@ -184,6 +184,13 @@ p, li {
   align-items: center;
   min-height: 2.75rem;
 }
+/* Gépen a csoportosított lábléc listái sűrűbbek; telefonon marad a 44 px-es érintési terület. */
+@media (min-width: 1024px) {
+  .footer-links li a,
+  .footer-links li button {
+    min-height: 2rem;
+  }
+}
 
 /* Blogbejegyzés szövege (src/components/blog-body.tsx): nyugodt, jól olvasható hasábszöveg. */
 .blog-body {

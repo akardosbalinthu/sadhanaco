@@ -107,7 +107,7 @@ export function IntroSignupSection() {
       <div className="band py-14">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ingyenes bevezető</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ingyenes alapozó</p>
             <h2 id="bevezeto-cim" className="mt-3 text-balance font-serif text-3xl leading-snug text-forest">
               {INTRO.name}: {`${INTRO.days}\u00a0nap, ${INTRO.days}\u00a0rövid lecke.`}
             </h2>

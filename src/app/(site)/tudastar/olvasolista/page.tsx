@@ -6,7 +6,7 @@ import { READING_CATEGORIES, READING_CATEGORY_ORDER, READING_CHECKED, READING_LI
 
 /** Magyarul olvasható (Tudástár, 2026. december 13.): olvasólista magyarul megjelent könyvekből és ingyenes szövegekből. */
 export const metadata = pageMeta({
-  title: "Magyarul olvasható: könyvek a meditációról, a jógáról és a légzésről",
+  title: "Magyarul olvasható könyvek a meditációról, a jógáról és a légzésről",
   description: `${READING_LIST.length} magyarul megjelent könyv és ingyenes szöveg: klasszikusok, meditáció, alvás- és légzéskutatás, nyolchetes programok.`,
   path: "/tudastar/olvasolista",
 });
@@ -22,7 +22,7 @@ export default function ReadingListPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "Magyarul olvasható",
+            name: "Magyarul olvasható könyvek",
             url: absoluteUrl("/tudastar/olvasolista"),
             inLanguage: "hu-HU",
             itemListElement: READING_LIST.map((b, i) => ({
@@ -33,7 +33,7 @@ export default function ReadingListPage() {
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="Magyarul olvasható">
+      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="Magyarul olvasható könyvek">
         <p>
           Könyvek, amelyek magyarul is megjelentek, és amelyekből többet megtudhatsz a Tudástár témáiról. A klasszikus szövegek
           közül néhányat ingyen, jogtisztán olvashatsz a Magyar Elektronikus Könyvtárban.
@@ -98,7 +98,7 @@ export default function ReadingListPage() {
         A megjelenési adatokat könyvesbolti és könyvtári katalógusokban ellenőriztem ({checked}). Egy-egy kötet közben elfogyhat vagy
         új kiadásban jelenhet meg; ha hibát találsz, vagy ajánlanál egy magyarul megjelent könyvet, az oldal alján jelezheted.
       </p>
-      <EncyclopediaFeedback collection="Magyarul olvasható" />
+      <EncyclopediaFeedback collection="Magyarul olvasható könyvek" />
     </main>
   );
 }

@@ -19,7 +19,7 @@ export const metadata = pageMeta({
 export default function CategoriesPage() {
   return (
     <main className="py-16">
-      <PageHeader eyebrow={`Tudástár · ${ASANA_COLLECTION}`} eyebrowHref="/asanak" title="A testhelyzetek csoportjai">
+      <PageHeader eyebrow={`Tudástár · ${ASANA_COLLECTION}`} eyebrowHref="/asanak" title="Az ászanák csoportjai">
         <p>
           A jógagyakorlás hagyományosan álló helyzetekkel indul, ülő és hajló helyzetekkel folytatódik, és fekvő pihenéssel
           zárul. Itt csoportonként látod, mit dolgoztatnak a testhelyzetek, honnan erednek, és melyik milyen nehéz.

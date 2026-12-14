@@ -168,7 +168,7 @@ export default function MethodologyPage() {
 
         <section aria-labelledby="idovonal-elv">
           <h2 id="idovonal-elv" className={h2}>
-            Idővonal
+            A gyakorlatok története
           </h2>
           <p className={p}>
             Az idővonal eseményei a meglévő adatlapokból, a Klasszikus szövegekből és a Kutatástárból származnak, és mindegyik

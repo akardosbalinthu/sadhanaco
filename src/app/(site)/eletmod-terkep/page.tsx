@@ -46,7 +46,7 @@ export default async function CompassPage({ searchParams }: { searchParams: Prom
       <p className="mt-12 max-w-3xl text-sm leading-relaxed text-ink-soft">
         A pillérek mögötti számszerű ajánlásokat (mozgás, alvás, zöldség, só, koffein) forrásokkal a{" "}
         <Link href="/eletmodorvoslas/ajanlasok" className={linkClass}>
-          Hivatalos ajánlások
+          Hivatalos életmód-ajánlások
         </Link>{" "}
         oldalon gyűjtöttem össze.
       </p>

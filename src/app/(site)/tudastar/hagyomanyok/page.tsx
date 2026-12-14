@@ -168,7 +168,7 @@ export default function TraditionGuidePage() {
               {events > 0 && (
                 <li>
                   <Link href="/tudastar/idovonal" className={linkClass}>
-                    Idővonal ({events} állomás)
+                    A gyakorlatok története ({events} állomás)
                   </Link>
                 </li>
               )}

@@ -31,7 +31,7 @@ export default function GuidelinesPage() {
           }),
         }}
       />
-      <PageHeader eyebrow="Az életmódorvoslás hat pillére" eyebrowHref="/eletmodorvoslas" title="Hivatalos ajánlások">
+      <PageHeader eyebrow="Az életmódorvoslás hat pillére" eyebrowHref="/eletmodorvoslas" title="Hivatalos életmód-ajánlások">
         <p>
           Egy helyen a nemzetközi és a hazai szakmai szervezetek számszerű ajánlásai: mennyi mozgás, alvás, zöldség, só, cukor
           és koffein ajánlott, korosztályonként. Minden sor mellett ott a forrás és az évszám, hogy utánanézhess.

@@ -12,7 +12,7 @@ import { TimelineView, type TimelineRow } from "./timeline-view";
 
 /** Idővonal (Tudástár, 2026. december 13.). */
 export const metadata = pageMeta({
-  title: "Idővonal: a meditáció és a légzésgyakorlatok története",
+  title: "A gyakorlatok története: a meditáció és a légzés idővonala",
   description: `${TIMELINE.length} esemény a védikus kortól a mai kutatásig: jóga, buddhizmus, taoizmus, zsidó, keresztény és szúfi hagyomány, modern módszerek.`,
   path: "/tudastar/idovonal",
 });
@@ -57,14 +57,14 @@ export default function TimelinePage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            name: "Idővonal: a meditáció és a légzésgyakorlatok története",
+            name: "A gyakorlatok története: a meditáció és a légzés idővonala",
             url: absoluteUrl("/tudastar/idovonal"),
             inLanguage: "hu-HU",
             isPartOf: { "@type": "CollectionPage", name: "Tudástár", url: absoluteUrl("/tudastar") },
           }),
         }}
       />
-      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="Idővonal">
+      <PageHeader eyebrow="Tudástár" eyebrowHref="/tudastar" title="A gyakorlatok története">
         <p>
           A meditáció és a légzésgyakorlatok története {TIMELINE.length} eseményben, a védikus kortól a mai kutatásig. Minden
           esemény egy adatlapra, klasszikus szövegre vagy a Kutatástár egy forrására mutat, ahol a részleteket is megtalálod.
@@ -88,7 +88,7 @@ export default function TimelinePage() {
         </Link>{" "}
         oldalon olvashatsz.
       </p>
-      <EncyclopediaFeedback collection="Idővonal" />
+      <EncyclopediaFeedback collection="A gyakorlatok története" />
     </main>
   );
 }

@@ -32,6 +32,100 @@ import { formatPostDate } from "@/lib/blog";
 // A „Legfrissebb írásaim” blokk miatt: cikk közzétételekor frissül, egyébként óránként.
 export const revalidate = 3600;
 
+type Card = { href: string; title: string; text: string };
+
+/** A gyűjtemények alatti kártyaszakaszok; a darabszámok az adatból jönnek. */
+const CARD_SECTIONS: { id: string; title: string; intro: string; cards: Card[] }[] = [
+  {
+    id: "tovabbi-gyujtemenyek",
+    title: "További gyűjtemények",
+    intro: "A négy gyűjtemény mellett: jógastílusok, az életmód hat pillére és gyakori tévhitek.",
+    cards: [
+      { href: "/tudastar/jogastilusok", title: "Jógastílusok", text: `${YOGA_STYLES.length} ma tanított stílus: honnan erednek, milyen egy óra, kinek valók; tempó és cél szerinti szűrővel.` },
+      {
+        href: "/eletmodorvoslas",
+        title: "Az életmódorvoslás hat pillére",
+        text: `Táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok és a káros szerek kerülése: ajánlások, kutatások és ${LIFESTYLE_TOPICS.length} témalap apró lépésekkel.`,
+      },
+      {
+        href: "/eletmodorvoslas/ajanlasok",
+        title: "Hivatalos életmód-ajánlások",
+        text: "Mennyi mozgás, alvás, zöldség, só és koffein? A WHO, az MDOSZ és a szakmai társaságok ajánlásai egy táblázatban, forrással.",
+      },
+      { href: "/tevhitek", title: "Tévhitek: igaz-e, hogy…?", text: `${MYTHS.length} gyakori állítás a légzésről, a meditációról és a jógáról, ítélettel és forrásokkal.` },
+    ],
+  },
+  {
+    id: "eszkozok",
+    title: "Eszközök",
+    intro: "Ingyenes segítség a gyakorlás elindításához, regisztráció nélkül.",
+    cards: [
+      { href: "/tudastar/napi-osszeallitas", title: "Napi összeállítás", text: "Mozgás, légzés és meditáció mára, az állapotod és a napszak szerint, kezdőknek való adatlapokból." },
+      { href: "/asanak/tervezo", title: "Ászana-gyakorlástervező", text: "Nyolc kérdés alapján egyéni ászanasorozat, a panaszaidat is figyelembe véve." },
+      { href: "/eletmod-terkep", title: "Életmód-térkép", text: "Háromperces önfelmérés az életmódorvoslás hat pillére mentén, első lépésekkel." },
+    ],
+  },
+  {
+    id: "utmutatok",
+    title: "Útmutatók",
+    intro: "Gyakorlati kérdések a gyakorlás körül: ülés, mérés, oktatóválasztás, és ha nehéz.",
+    cards: [
+      { href: "/tudastar/ules", title: "Hogyan ülj meditációhoz?", text: `${SEATING_MODES.length} ülésmód és ${SEATING_PROPS.length} kellék ízületvédelmi szempontból, panasz szerinti választóval.` },
+      { href: "/tudastar/hrv-meres", title: "HRV-mérés okosórával és gyűrűvel", text: "Mit mér az óra és a gyűrű, mennyire pontos az EKG-hoz képest, és hogyan olvasd a reggeli számot." },
+      {
+        href: "/tudastar/oktatovalasztas",
+        title: "Oktatói képesítések és oktatóválasztás",
+        text: "Mit jelent az RYT-200 vagy az E-RYT, kell-e végzettség a jógaoktatáshoz, és mit kérdezz meg egy oktatótól.",
+      },
+      { href: "/tudastar/segitseg", title: "Mikor kérj segítséget?", text: "Segélyvonalak éjjel-nappal, a gyakorlás lehetséges nehézségei, és hogy kihez fordulhatsz." },
+    ],
+  },
+  {
+    id: "hagyomanyok-tortenet",
+    title: "Hagyományok és történet",
+    intro: "Honnan erednek a gyakorlatok, kik tanították őket, és mit olvashatsz róluk magyarul.",
+    cards: [
+      {
+        href: "/tudastar/hagyomanyok",
+        title: "A hagyományok kalauza",
+        text: "Jóga, buddhizmus, taoizmus és a többi: hagyománycsaládonként minden meditáció, légzéstechnika, mantra, szöveg és fogalom.",
+      },
+      {
+        href: "/klasszikus-szovegek",
+        title: "Klasszikus szövegek",
+        text: `${CLASSIC_TEXTS.length} alapszöveg kalauza a Jóga-szútráktól a Tao Te Kingig: keletkezés, fejezetek, a rájuk épülő gyakorlatok.`,
+      },
+      { href: "/tudastar/idovonal", title: "A gyakorlatok története", text: `A meditáció és a légzésgyakorlatok története ${TIMELINE.length} eseményben, hagyományonként szűrhetően.` },
+      { href: "/tudastar/ki-kicsoda", title: "Ki kicsoda", text: `${PEOPLE.length} tanító, szerző és kutató röviden: mikor élt, és melyik gyakorlathoz kötődik a neve.` },
+      {
+        href: "/tudastar/olvasolista",
+        title: "Magyarul olvasható könyvek",
+        text: `${READING_LIST.length} magyarul megjelent könyv és ingyenes klasszikus szöveg a meditációról, a jógáról és a légzésről.`,
+      },
+    ],
+  },
+  {
+    id: "hatter",
+    title: "Kutatás és fogalmak",
+    intro: "Szakkifejezések, kutatások, a bizonyítékok erőssége, és hogy hogyan készülnek az adatlapok.",
+    cards: [
+      { href: "/fogalomtar", title: "Fogalomtár", text: `${GLOSSARY.length} szakkifejezés röviden: élettan, idegtudomány, anatómia, életmódorvoslás és a meditációs hagyományok fogalmai.` },
+      { href: "/kutatastar", title: "Kutatástár", text: `${RESEARCH.length} idézett kutatás azonosítva: vizsgálattípus, létszám, fő eredmény és korlátok.` },
+      {
+        href: "/tudastar/bizonyitekterkep",
+        title: "Bizonyítéktérkép",
+        text: "Stressz, szorongás, alvás, vérnyomás, fájdalom: mennyire erős a bizonyíték a meditációra, a jógára és a légzésre.",
+      },
+      {
+        href: "/tudastar/meroeszkozok",
+        title: "Kérdőívek a kutatásokban",
+        text: `Mit mér a PSS, a PSQI vagy az FFMQ? A kutatásokban használt ${INSTRUMENTS.length} kérdőív röviden, pontozás nélkül.`,
+      },
+      { href: "/tudastar/modszertan", title: "Hogyan készülnek az adatlapok?", text: "Források, bizonyítékszintek, óvatossági jelölések és biztonsági elvek." },
+    ],
+  },
+];
+
 export const metadata = pageMeta({
   title: "Tudástár: ászanák, légzés, meditáció, kutatások, eszközök",
   description: `Ingyenes tudástár ${ASANAS.length + BREATHWORKS.length + MEDITATIONS.length + MANTRAS.length} adatlappal (ászanák, légzés, meditáció, mantrák), kutatásokkal, fogalomtárral és eszközökkel, hogy tudd, mit gyakorolsz.`,
@@ -196,195 +290,25 @@ export default async function KnowledgePage() {
         </div>
       </section>
 
-      <section className="mt-16" aria-labelledby="tovabbi-gyujtemenyek">
-        <h2 id="tovabbi-gyujtemenyek" className="font-serif text-3xl text-forest">
-          További gyűjtemények
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">A négy gyűjtemény mellett: jógastílusok, az életmód hat pillére, gyakori tévhitek és a hagyományok alapszövegei.</p>
-        <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <li className="min-w-0">
-            <Link href="/tudastar/jogastilusok" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Jógastílusok</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                {YOGA_STYLES.length} ma tanított stílus: honnan erednek, milyen egy óra, kinek valók; tempó és cél szerinti szűrővel.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/eletmodorvoslas" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Az életmódorvoslás hat pillére</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                Táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok és a káros szerek kerülése: ajánlások, kutatások és{" "}
-                {LIFESTYLE_TOPICS.length} témalap apró lépésekkel.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/eletmodorvoslas/ajanlasok" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Hivatalos ajánlások</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                Mennyi mozgás, alvás, zöldség, só és koffein? A WHO, az MDOSZ és a szakmai társaságok ajánlásai egy táblázatban, forrással.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tevhitek" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Tévhitek: igaz-e, hogy…?</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                {MYTHS.length} gyakori állítás a légzésről, a meditációról és a jógáról, ítélettel és forrásokkal.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/klasszikus-szovegek" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Klasszikus szövegek</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                {CLASSIC_TEXTS.length} alapszöveg kalauza a Jóga-szútráktól a Tao Te Kingig: keletkezés, fejezetek, a rájuk épülő gyakorlatok.
-              </span>
-            </Link>
-          </li>
-        </ul>
-      </section>
-
-      <section className="mt-16" aria-labelledby="eszkozok">
-        <h2 id="eszkozok" className="font-serif text-3xl text-forest">
-          Eszközök
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">Ingyenes segítség a gyakorlás elindításához; regisztráció nélkül.</p>
-        <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <li className="min-w-0">
-            <Link href="/tudastar/napi-osszeallitas" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Napi összeállítás</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                Mozgás, légzés és meditáció mára, az állapotod és a napszak szerint, kezdőknek való adatlapokból.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tudastar/ules" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Hogyan ülj meditációhoz?</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                {SEATING_MODES.length} ülésmód és {SEATING_PROPS.length} kellék ízületvédelmi szempontból, panasz szerinti választóval.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/asanak/tervezo" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Ászana-gyakorlástervező</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">Nyolc kérdés alapján egyéni ászanasorozat, a panaszaidat is figyelembe véve.</span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/eletmod-terkep" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Életmód-térkép</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">Háromperces önfelmérés az életmódorvoslás hat pillére mentén, első lépésekkel.</span>
-            </Link>
-          </li>
-        </ul>
-      </section>
-
-      <section className="mt-16" aria-labelledby="hatter">
-        <h2 id="hatter" className="font-serif text-3xl text-forest">
-          Háttér és források
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">Fogalmak, kutatások, történet, és hogy hogyan készülnek az adatlapok.</p>
-        <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <li className="min-w-0">
-            <Link href="/fogalomtar" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Fogalomtár</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                {GLOSSARY.length} szakkifejezés röviden: élettan, idegtudomány, kutatásmódszertan és a meditációs hagyományok fogalmai.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/kutatastar" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Kutatástár</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                {RESEARCH.length} idézett kutatás azonosítva: vizsgálattípus, létszám, fő eredmény és korlátok.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tudastar/bizonyitekterkep" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Bizonyítéktérkép</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                Stressz, szorongás, alvás, vérnyomás, fájdalom: mennyire erős a bizonyíték a meditációra, a jógára és a légzésre.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tudastar/hagyomanyok" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">A hagyományok kalauza</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                Jóga, buddhizmus, taoizmus és a többi: hagyománycsaládonként minden meditáció, légzéstechnika, mantra, szöveg és fogalom.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tudastar/ki-kicsoda" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Ki kicsoda</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                {PEOPLE.length} tanító, szerző és kutató röviden: mikor élt, és melyik gyakorlathoz kötődik a neve.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tudastar/olvasolista" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Magyarul olvasható</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                {READING_LIST.length} magyarul megjelent könyv és ingyenes klasszikus szöveg a meditációról, a jógáról és a légzésről.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tudastar/idovonal" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Idővonal</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                A meditáció és a légzésgyakorlatok története {TIMELINE.length} eseményben, hagyományonként szűrhetően.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tudastar/hrv-meres" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">HRV-mérés okosórával</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                Mit mér az óra és a gyűrű, mennyire pontos az EKG-hoz képest, és hogyan olvasd a reggeli számot.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tudastar/meroeszkozok" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Mérőeszközök kalauza</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                Mit mér a PSS, a PSQI vagy az FFMQ? A kutatásokban használt {INSTRUMENTS.length} kérdőív röviden, pontozás nélkül.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tudastar/oktatovalasztas" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Oktatói képesítések</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                Mit jelent az RYT-200 vagy az E-RYT, kell-e végzettség a jógaoktatáshoz, és mit kérdezz meg egy oktatótól.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tudastar/segitseg" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Mikor kérj segítséget?</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">
-                Segélyvonalak éjjel-nappal, a gyakorlás lehetséges nehézségei, és hogy kihez fordulhatsz.
-              </span>
-            </Link>
-          </li>
-          <li className="min-w-0">
-            <Link href="/tudastar/modszertan" className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
-              <span className="block font-serif text-xl text-forest">Hogyan készülnek az adatlapok?</span>
-              <span className="mt-2 block text-sm leading-relaxed text-ink-soft">Források, bizonyítékszintek, óvatossági jelölések és biztonsági elvek.</span>
-            </Link>
-          </li>
-        </ul>
-      </section>
+      {/* Szakaszok (2026. december 14., Bálint jóváhagyásával): a korábbi, 13 kártyás „Háttér és források” négy témára bontva. */}
+      {CARD_SECTIONS.map((section) => (
+        <section key={section.id} className="mt-16" aria-labelledby={section.id}>
+          <h2 id={section.id} className="font-serif text-3xl text-forest">
+            {section.title}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{section.intro}</p>
+          <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {section.cards.map((card) => (
+              <li key={card.href} className="min-w-0">
+                <Link href={card.href} className="block h-full rounded-lg border border-line p-5 transition-colors duration-500 hover:border-gold/60">
+                  <span className="block font-serif text-xl text-forest">{card.title}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-ink-soft">{card.text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       <section className="mt-16" aria-labelledby="hol-kezdj">
         <h2 id="hol-kezdj" className="font-serif text-3xl text-forest">

@@ -23,6 +23,51 @@ const nav = [
 
 const navLink = "transition-colors duration-300 hover:text-gold-ink";
 
+const FOOTER_GROUPS: { title: string; links: [string, string][] }[] = [
+  {
+    title: "Lehetőségek",
+    links: [
+      ["/ut", "Az út"],
+      ["/ingyenes", "Ingyenes alapozó"],
+      ["/elo-esemenyek", "Élő események"],
+      ["/upaya-tarsasag", "Rendszeres gyakorlás"],
+      ["/rolam", "Rólam"],
+      ["/blog", "Blog"],
+    ],
+  },
+  {
+    title: "Ingyenes eszközök",
+    links: [
+      ["/eletmod-terkep", "Életmód-térkép"],
+      ["/asanak/tervezo", "Ászana-gyakorlástervező"],
+      ["/tudastar/napi-osszeallitas", "Napi összeállítás"],
+      ["/tudastar/segitseg", "Mikor kérj segítséget?"],
+    ],
+  },
+  {
+    title: "Tudástár",
+    links: [
+      ["/tudastar", "Tudástár"],
+      ["/asanak", "Az Ászanák Gyűjteménye"],
+      ["/legzestechnikak", "A Légzéstechnikák Gyűjteménye"],
+      ["/meditaciok", "A Meditációk Gyűjteménye"],
+      ["/mantrak", "A Mantrák Gyűjteménye"],
+      ["/fogalomtar", "Fogalomtár"],
+      ["/kutatastar", "Kutatástár"],
+      ["/eletmodorvoslas", "Az életmódorvoslás hat pillére"],
+      ["/klasszikus-szovegek", "Klasszikus szövegek"],
+    ],
+  },
+  {
+    title: "Jogi és kapcsolat",
+    links: [
+      ["/aszf", "ÁSZF"],
+      ["/adatkezeles", "Adatkezelés"],
+      ["/impresszum", "Impresszum"],
+    ],
+  },
+];
+
 export function SiteHeader() {
   return (
     <header className="relative top-0 z-40 border-b border-gold/30 bg-paper/90 backdrop-blur-sm sm:sticky">
@@ -91,40 +136,41 @@ export function SiteFooter() {
             Az Upāya Társaság életmód- és stresszkezelési közösség; nem orvosi vagy pszichológiai kezelés, és nem is helyettesíti azt.
           </p>
         </div>
-        <div className="flex flex-wrap gap-x-5 gap-y-0">
-          <a href={COMMUNITY.skoolUrl ?? "/upaya-tarsasag#tagsag"} className={navLink} data-track="skool-lablec">
-            Upāya Társaság a Skoolon
-          </a>
-          <a href={`mailto:${SITE.email}`} className={navLink}>
-            {SITE.email}
-          </a>
-          {/* Abszolút címek: a tarsasag. aldomainről is a fő oldalra vigyenek. A tartalmi oldalak a belső linkelést is erősítik. */}
-          {[
-            ["/ut", "Az út"],
-            ["/upaya-tarsasag", "Az Upāya Társaság"],
-            ["/rolam", "Rólam"],
-            ["/elo-esemenyek", "Élő események"],
-            ["/ingyenes", "Ingyenes bevezető"],
-            ["/tudastar", "Tudástár"],
-            ["/blog", "Blog"],
-            ["/asanak", "Az Ászanák Gyűjteménye"],
-            ["/legzestechnikak", "A Légzéstechnikák Gyűjteménye"],
-            ["/meditaciok", "A Meditációk Gyűjteménye"],
-            ["/mantrak", "A Mantrák Gyűjteménye"],
-            ["/fogalomtar", "Fogalomtár"],
-            ["/kutatastar", "Kutatástár"],
-            ["/eletmodorvoslas", "Az életmódorvoslás hat pillére"],
-            ["/klasszikus-szovegek", "Klasszikus szövegek"],
-            ["/tudastar/segitseg", "Mikor kérj segítséget?"],
-            ["/aszf", "ÁSZF"],
-            ["/adatkezeles", "Adatkezelés"],
-            ["/impresszum", "Impresszum"],
-          ].map(([path, label]) => (
-            <a key={path} href={`${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}${path}`} className={navLink}>
-              {label}
-            </a>
+        {/* Csoportosított lábléc (2026. december 14.): lehetőségek, ingyenes eszközök, Tudástár, jogi. A címkék a menüvel egyeznek. Abszolút címek: a tarsasag. aldomainről is a fő oldalra vigyenek. */}
+        <div className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {FOOTER_GROUPS.map((group) => (
+            <div key={group.title}>
+              <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">{group.title}</p>
+              <ul className="mt-1">
+                {group.links.map(([path, label]) => (
+                  <li key={path}>
+                    <a href={`${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}${path}`} className={navLink}>
+                      {label}
+                    </a>
+                  </li>
+                ))}
+                {group.title === "Lehetőségek" && (
+                  <li>
+                    <a href={COMMUNITY.skoolUrl ?? "/upaya-tarsasag#tagsag"} className={navLink} data-track="skool-lablec">
+                      Upāya Társaság a Skoolon
+                    </a>
+                  </li>
+                )}
+                {group.title === "Jogi és kapcsolat" && (
+                  <>
+                    <li>
+                      <a href={`mailto:${SITE.email}`} className={navLink}>
+                        {SITE.email}
+                      </a>
+                    </li>
+                    <li>
+                      <ConsentSettingsButton className={navLink} />
+                    </li>
+                  </>
+                )}
+              </ul>
+            </div>
           ))}
-          <ConsentSettingsButton className={navLink} />
         </div>
         <div className="flex w-full flex-wrap items-center gap-x-5 gap-y-0">
           <span className="text-xs uppercase tracking-[0.16em] text-gold-ink">Kövess</span>

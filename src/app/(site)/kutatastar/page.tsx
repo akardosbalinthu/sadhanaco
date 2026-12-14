@@ -44,9 +44,9 @@ export default function ResearchPage() {
           </Link>{" "}
           látod őket, a vizsgálatokban használt kérdőíveket pedig a{" "}
           <Link href="/tudastar/meroeszkozok" className={linkClass}>
-            Mérőeszközök kalauza
+            Kérdőívek a kutatásokban
           </Link>{" "}
-          mutatja be.
+          oldal mutatja be.
         </p>
       </PageHeader>
 

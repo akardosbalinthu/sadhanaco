@@ -95,7 +95,7 @@ export default function AsanasPage() {
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Áttekintés</p>
             <h2 id="csoportok" className="mt-2 font-serif text-3xl text-forest">
-              A testhelyzetek csoportjai
+              Az ászanák csoportjai
             </h2>
           </div>
           <Link href="/asanak/csoportok" className={`${linkClass} inline-flex items-center gap-1.5`}>
