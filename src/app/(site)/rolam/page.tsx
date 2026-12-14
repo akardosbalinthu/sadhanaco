@@ -126,10 +126,13 @@ const STATIONS: Station[] = [
     ],
   },
   {
-    when: "2022",
-    title: "Az első légzéstechnikai műhelyfoglalkozás",
+    when: "2021-től 2023 elejéig",
+    title: "Álmatlan éjszakák és pánik",
     paras: [
-      "2022-ben végeztem el az első, kifejezetten légzéstechnikai műhelyfoglalkozásomat, abban a jógastúdióban, ahová akkoriban jártam.",
+      "2021 késő tavaszán, kora nyarán krónikus álmatlanság, inszomnia kezdődött nálam, és vele együtt pánikbetegség. Egészen 2022 tavaszáig velem maradt.",
+      "Hogy segítsek magamon, elmentem az első, kifejezetten légzéstechnikai műhelyfoglalkozásomra abban a jógastúdióban, ahová akkoriban jártam. Ezután egy időre el is múlt, de 2022 végén, 2023 elején visszatért.",
+      "2023 februárjában kezdtem el gyakorolni az Energy of Consciousness (ECO) technikáit, és ahogy elkezdtem, végleg elmúlt. Azóta sem tért vissza.",
+      "Ez az én utam, nem recept. Az alvászavar és a pánikbetegség mögött sokféle ok állhat, ezért ha te is ezzel küzdesz, orvostól vagy pszichológustól is kérj segítséget. Amit biztosan tudok: belülről ismerem, milyen, amikor a saját idegrendszered dolgozik ellened, és azt is, hogy ez változhat.",
     ],
   },
   {
@@ -137,7 +140,7 @@ const STATIONS: Station[] = [
     title: "Sok minden, és egyetlen dolog",
     paras: [
       "Voltam telefonos értékesítő, kis- és középvállalkozások marketing- és értékesítési vezetője, egy gyerekeket segítő alapítvány kuratóriumi elnöke, privát séf, sofőr és podcaster. Építettem vályogházat Marokkóban, és több országban vigyáztam macskákra, „hivatásszerűen”.",
-      "Ha van tankönyvi példája annak, akit mindig elcsábít a következő izgalmas dolog, az én vagyok. Egyetlen kivétellel: 2023 óta minden áldott nap, kihagyás nélkül gyakorlom egy dogma- és vallásmentes önismereti út, az Energy of Consciousness (ECO) módszereit. Ez az egyetlen, amely mellett valóban kitartottam.",
+      "Ha van tankönyvi példája annak, akit mindig elcsábít a következő izgalmas dolog, az én vagyok. Egyetlen kivétellel: 2023 februárja óta minden áldott nap, kihagyás nélkül gyakorlom egy dogma- és vallásmentes önismereti út, az Energy of Consciousness (ECO) módszereit. Ez az egyetlen, amely mellett valóban kitartottam.",
     ],
     note: {
       summary: "Mi az ECO?",
