@@ -216,7 +216,7 @@ export function ExitIntent() {
           </span>
         </p>
         <ul className="mt-4 hidden space-y-1.5 text-[15px] text-ink sm:block">
-          {["Naponta egy rövid levél, egy pár perces feladattal", "Nem kell hozzá előképzettség vagy eszköz", "Bármikor leiratkozhatsz"].map(
+          {["Naponta egy rövid levél, néhány perces feladattal", "Nem kell hozzá előképzettség vagy eszköz", "Bármikor leiratkozhatsz"].map(
             (t) => (
               <li key={t} className="flex items-start gap-2.5">
                 <Check className="mt-1 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden />

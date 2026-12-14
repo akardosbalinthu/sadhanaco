@@ -14,10 +14,10 @@ import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Légzés és meditáció kezdőknek: ingyenes 14 napos bevezető",
   description:
-    "Ingyenes, 14 napos e-mailes bevezető: mozgás, légzés, meditáció, életmódorvoslási háttérrel. Naponta egy rövid levél és egy pár perces feladat.",
+    "Ingyenes, 14 napos e-mailes bevezető: mozgás, légzés, meditáció, életmódorvoslási háttérrel. Naponta egy rövid levél és néhány perces feladat.",
   path: "/ingyenes",
   shareTitle: "A Jelenlét Alapjai: ingyenes, 14 napos e-mailes bevezető",
-  shareDescription: "Mozgás, légzés, meditáció: naponta egy rövid levél, egy pár perces feladattal. Előképzettség és eszköz nélkül.",
+  shareDescription: "Mozgás, légzés, meditáció: naponta egy rövid levél, néhány perces feladattal. Előképzettség és eszköz nélkül.",
 });
 
 const FOR_YOU = [
@@ -44,7 +44,7 @@ const FAQ = [
   },
   {
     q: "Mennyi időt igényel?",
-    a: "Naponta egy rövid levél és egy pár perces feladat. A legtöbb feladat 1 és 8 perc között van; a végére összeállítod a saját, nagyjából 15 perces napi gyakorlásodat.",
+    a: "Naponta egy rövid levél és néhány perces feladat. A legtöbb feladat 1 és 8 perc között van, az utolsó napokban 10, majd 15 percre nő: a végére összeállítod a saját, nagyjából 15 perces napi gyakorlásodat.",
   },
   {
     q: "Kell hozzá tapasztalat?",
@@ -102,7 +102,7 @@ export default function FreeIntroPage() {
           </h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink sm:font-serif sm:text-2xl sm:leading-snug">
             Ingyenes, kéthetes bevezető a légzéshez és a meditációhoz, e-mailben. Feliratkozás után {INTRO.days} napon át minden reggel
-            kapsz tőlem egy rövid levelet, benne egy pár perces feladattal.
+            kapsz tőlem egy rövid levelet, benne néhány perces feladattal.
           </p>
           <p className="mt-4 max-w-xl text-ink-soft sm:text-lg">
             A jóga sorrendjében haladunk: előbb átmozgatjuk a testet, aztán a légzés jön, végül a meditáció. Mindegyikhez elmondom,
@@ -182,8 +182,8 @@ export default function FreeIntroPage() {
             gyakorlatait az életmódorvoslás szemléletével tanítom: minden gyakorlatnál elmagyarázom, mi történik közben a testedben.
           </p>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-            Ezt a bevezetőt azoknak írtam, akik szeretnének elkezdeni, de még nem tudják, hol. Ugyanazokra az alapokra épít,
-            amelyekkel az Upāya Társaságban is mindenki kezd.
+            Ezt a bevezetőt azoknak írtam, akik szeretnének elkezdeni, de még nem tudják, hol. Azokat az alapokat adja, amelyekre minden
+            későbbi gyakorlás épülhet: a Tréningen, egy Meditációs Esten vagy otthon, egyedül is.
           </p>
         </div>
       </section>

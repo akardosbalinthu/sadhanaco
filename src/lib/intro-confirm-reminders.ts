@@ -19,7 +19,7 @@ const LETTERS: Record<1 | 2, { subject: string; preview: string; body: (name: st
     body: (name) => [
       `Kedves ${name}!`,
       `Tegnap feliratkoztál az ingyenes, ${INTRO.days} napos bevezetőre (${INTRO.name}), de az e-mail-címedet még nem erősítetted meg.`,
-      `Amíg ez nem történik meg, nem tudom elküldeni az első levelet. A ${INTRO.days} nap alatt naponta egy rövid levelet és egy pár perces feladatot kapsz: mozgás, légzés, meditáció. Előzetes tudás és felszerelés nem kell hozzá.`,
+      `Amíg ez nem történik meg, nem tudom elküldeni az első levelet. A ${INTRO.days} nap alatt naponta egy rövid levelet és néhány perces feladatot kapsz: mozgás, légzés, meditáció. Előzetes tudás és felszerelés nem kell hozzá.`,
       "Ha nem te iratkoztál fel, nem kell tenned semmit: ha a címet négy napon belül nem erősíted meg, törlöm a listámról.",
       "Bálint",
     ],

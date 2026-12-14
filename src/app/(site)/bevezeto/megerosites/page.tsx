@@ -53,8 +53,8 @@ export default async function IntroConfirmPage({ searchParams }: { searchParams:
       <main className="py-16">
         <PageHeader eyebrow={INTRO.name} title={`Még egy kattintás${s.firstName ? `, ${s.firstName}` : ""}.`}>
           <p>
-            Kattints a gombra, és rögtön küldöm az első levelet. Utána két héten át minden reggel 6 órakor (a te időd szerint)
-            érkezik egy rövid levél, egy pár perces feladattal.
+            Kattints a gombra, és rögtön küldöm az első levelet. Utána két héten át minden reggel 6 órakor (a te helyi időd szerint)
+            érkezik egy rövid levél, néhány perces feladattal.
           </p>
         </PageHeader>
         <GildedCard className="mt-10 max-w-xl p-8">
@@ -69,7 +69,7 @@ export default async function IntroConfirmPage({ searchParams }: { searchParams:
       <PageHeader eyebrow={INTRO.name} title={`Köszönöm${s.firstName ? `, ${s.firstName}` : ""}!`}>
         <p>
           {justConfirmed ? "A feliratkozásod megerősítve, az első levelet már el is küldtem." : "A feliratkozásodat már korábban megerősítetted."}{" "}
-          Utána két héten át minden reggel 6 órakor (a te időd szerint) érkezik egy rövid levél, egy pár perces feladattal, hogy már
+          Két héten át minden reggel 6 órakor (a te helyi időd szerint) érkezik egy rövid levél, néhány perces feladattal, hogy már
           a nap elején ott legyen.
         </p>
       </PageHeader>

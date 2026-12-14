@@ -51,7 +51,7 @@ const FREE_TOOLS: { href: string; event: string; tag: string; title: string; tex
     event: "fooldal-bevezeto",
     tag: "E-mailben · 14 nap",
     title: "A Jelenlét Alapjai",
-    text: "Naponta egy rövid levél, egy pár perces feladattal: mozgás, légzés, meditáció, a tudományos háttérrel.",
+    text: "Naponta egy rövid levél, néhány perces feladattal: mozgás, légzés, meditáció, a tudományos háttérrel.",
     cta: "Kérem az alapozót",
   },
   {

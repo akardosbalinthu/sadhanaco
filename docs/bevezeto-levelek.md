@@ -4,6 +4,8 @@ Felépítés (2026. december 12., Bálint kérése): üdvözlő levél a megerő
 
 > **Javítások a Resend-audit után (2026. december 14., `RESEND_COURSE_AUDIT.md`):** a levelek mérvadó szövege a `src/lib/intro-letters.ts`; az alábbi szövegek a 2026. december 12-i állapotot mutatják, és több ponton eltérnek tőle. Változások: kiküldés reggel 6:00-kor (helyi idő); a megerősítés a weboldalon egy gombbal történik (a link csak megnyitja az oldalt); a leckék alján nincs állandó, három lehetőséget kínáló ajánlósor, csak a 7. levélben (Meditációs Est) és a 11. levélben (Tréning) egy rövid utóirat; minden levél előre jelzi a következő napot; biztonsági kiegészítések (várandósság: fekvő és csavaró helyzetek, nyaki megállás, külső horgony és túlterhelés a meditációknál, lelki elsősegély 116-123, 112); a záró levél Skool-része tömörebb.
 
+> **Javítások az interdiszciplináris audit után (2026. december 14., `EMAIL_COURSE_AUDIT.md`):** rövidebb tárgysorok (a fejlécekben átvezetve, hogy mobilon a „(X. nap a 14-ből)” jelölés is látsszon); a 10. és a 11. levélben közös megállási szabály a túl mély légzés jeleivel (zsibbadás, bizsergés, levegőéhség) és mellkasi panasz esetén orvosi segítséggel; a biztonsági láblécben a zsibbadás is; a 6. levélben stabil szék, kézzel támaszkodó változat, térd- és csípőfájdalom, felállási szédülés; a 8. levélben reflux és lassú felülés; a 11. levélben a rezonanciaritmus egyéni (kb. 4,5–7 légzés percenként), és a lassú légzés nem helyettesíti a vérnyomás-kezelést; a 13. levélben a Goyal-összefoglaló pontosabban; a 14. levélben nincs Upāya-hivatkozás; az utóirat jele „Ui.”.
+
 Ütemezés: 1. levél a megerősítéskor, utána minden reggel 6:00-kor (1–15. nap). Forrás: `src/lib/intro-letters.ts`. Minden levél alján a leiratkozó link.
 
 ## 1. levél (azonnal): Kezdjük egy perccel
@@ -39,7 +41,7 @@ Bálint
 
 > A biztonsági lábléc (2026. december 13-tól) minden levél végén megjelenik (`SAFETY_NOTE`, `src/lib/intro-letters.ts`).
 
-## 2. levél (1. nap): Hol érzed a feszültséget a testedben?
+## 2. levél (1. nap): Hol érzed a feszültséget?
 
 *Előnézet: A tested hamarabb jelez, mint ahogy észreveszed.*
 
@@ -64,7 +66,7 @@ Ne javíts ki semmit, csak vedd észre. Ha valahol feszültséget találsz, az n
 
 Bálint
 
-## 3. levél (2. nap): Válassz helyet és időpontot a gyakorláshoz
+## 3. levél (2. nap): Hely és időpont a gyakorláshoz
 
 *Előnézet: A rendszeresség előbb jön, mint a gyakorlat.*
 
@@ -144,7 +146,7 @@ Ha csontritkulásod vagy friss porckorongsérved van, a kerekített hátú előr
 
 Bálint
 
-## 6. levél (5. nap): Erő és egyensúly két egyszerű gyakorlattal
+## 6. levél (5. nap): Erő és egyensúly két gyakorlattal
 
 *Előnézet: Két egyszerű gyakorlat, amely évtizedekre szól.*
 
@@ -166,7 +168,7 @@ Az egy lábon állás közben gyorsan kiderül, hová kalandozik a figyelmed: ha
 
 Bálint
 
-## 7. levél (6. nap): Hogyan ülj kényelmesen gyakorlás közben?
+## 7. levél (6. nap): Hogyan ülj kényelmesen?
 
 *Előnézet: Egy kényelmes ülés fél siker.*
 
@@ -192,7 +194,7 @@ Melyik ülés lett a tiéd? Írd meg válaszlevélben. Holnaptól ebben az ülé
 
 Bálint
 
-## 8. levél (7. nap): Hogyan mozdul a tested légzés közben?
+## 8. levél (7. nap): Hol mozdul a tested légzéskor?
 
 *Előnézet: Tedd a kezed a hasadra, és csak figyelj.*
 
@@ -218,7 +220,7 @@ Ha van kedved, a végén maradj még egy percig, a kezed nélkül, és figyeld a
 
 Bálint
 
-## 9. levél (8. nap): Miért érdemes orron át lélegezni?
+## 9. levél (8. nap): Miért lélegezz orron át?
 
 *Előnézet: Az orrod többet tesz a levegővel, mint gondolnád.*
 
@@ -239,7 +241,7 @@ Ha az orrod eldugult, vagy nehezen kapsz levegőt, ne erőltesd. Ilyenkor léleg
 
 Bálint
 
-## 10. levél (9. nap): A hosszabb kilégzés megnyugtat
+## 10. levél (9. nap): Mire jó a hosszabb kilégzés?
 
 *Előnézet: A kilégzés a tested saját fékje.*
 
@@ -263,7 +265,7 @@ Ezt bármikor használhatod a hétköznapokban is: egy nehéz beszélgetés elő
 
 Bálint
 
-## 11. levél (10. nap): Lassú légzés: percenként hat légvétel
+## 11. levél (10. nap): Percenként hat légvétel
 
 *Előnézet: Egy lassú ritmus, amelyet sok vizsgálat mért.*
 
@@ -287,7 +289,7 @@ Ez a ritmus este, lefekvés előtt is jól működik. Írd meg válaszlevélben,
 
 Bálint
 
-## 12. levél (11. nap): Figyelj egyszerre egyetlen dologra
+## 12. levél (11. nap): Figyelj egyetlen dologra
 
 *Előnézet: Egy pohár víz, ami többet tanít, mint gondolnád.*
 
@@ -311,7 +313,7 @@ A figyelmed el fog kalandozni, mindenkié elkalandozik. Nem az a cél, hogy ez n
 
 Bálint
 
-## 13. levél (12. nap): Hová kalandozik el a figyelmed?
+## 13. levél (12. nap): Hová kalandozik a figyelmed?
 
 *Előnézet: Az elme magától vándorol. A visszatérés tanulható.*
 
@@ -363,7 +365,7 @@ Ez a sorrend a jóga felépítése kicsiben: előbb a test, aztán a légzés, v
 
 Bálint
 
-## 15. levél (14. nap): Állítsd össze a saját napi gyakorlásodat
+## 15. levél (14. nap): A saját napi gyakorlásod
 
 *Előnézet: Egy 15 perces gyakorlás, amely a tiéd marad.*
 

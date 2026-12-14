@@ -32,6 +32,49 @@
 
 ---
 
+## Javítások állapota (2026. december 14.)
+
+Minden 🟠 és 🟡 tétel lezárva, a `tsc` és az `eslint` hibamentes. Élesítés nem történt: a javítások a fejlesztői ágon vannak, és Bálint jóváhagyására várnak.
+
+| Tétel | Állapot | Megoldás |
+|---|---|---|
+| 4.1.1 Légzéses megállási szabály | ✅ | Közös `STOP_BREATH` szöveg a 10. és a 11. levélben: zsibbadás, bizsergés, levegőéhség, „lélegezz kisebbeket”, mellkasi panasznál orvosi segítség. A `SAFETY_NOTE` első mondatában a zsibbadás is szerepel. |
+| 4.1.2 Felállás a székről | ✅ | Stabil, nem gurulós szék; kézzel támaszkodó változat; finom visszaülés; külön bekezdés a térd- és csípőfájdalomról és a felállási szédülésről. |
+| 4.1.3 Hanyatt fekvés | ✅ | Refluxnál párnával megemelt felsőtest vagy ülés; a végén lassú felülés az oldalon át. |
+| 4.1.4 Eldugult orr | ✅ már megvolt | Az auditban tévesen hiányként szerepelt: a 9. levél már tartalmazza („Ha az orrod eldugult, vagy nehezen kapsz levegőt, ne erőltesd…”). Nem változott. |
+| 4.2.1 HRV-állítás | ✅ | „a legtöbb embernél … megnő”, és a rezonanciaritmus egyéni, percenként nagyjából négy és fél és hét légzés. |
+| 4.2.2 Goyal-összefoglaló | ✅ | „kis, de kimutatható mértékben csökkentették” |
+| 4.2.3 Vérnyomás | ✅ | „Ez kiegészítés, nem kezelés: ha vérnyomásgyógyszert szedsz, ne változtass rajta orvosi egyeztetés nélkül.” |
+| 4.3.2 Két fókusz egy napon | ✅ | A feladatcím a fő feladatot nevezi meg, az átmozgatás előkészítésként áll: „3 × 2 perc ülés, előtte 2 perc átmozgatás”, „4 perc légzés, előtte…”, „5 perc légzés, előtte…”. |
+| 4.3.3 Időigény | ✅ | „…az utolsó napokban 10, majd 15 percre nő” |
+| 4.4.1 Skool-referencia a 14. napon | ✅ | Márkasemleges: „Az elmélyültebb meditációk gyakran 15 és 30 perc közöttiek…” |
+| 4.4.2 Tárgysorok | ✅ | Tíz tárgysor rövidült, a napjelöléssel együtt mind legfeljebb 51 karakter (korábban 63). A jelölés formája változatlan. Lásd a lenti listát. |
+| 4.4.3 Túra és találkozó | ✅ nem kell változtatni | Bálint megerősítette, hogy a havi túra és a negyedéves találkozó minden Skool-tagnak jár; a Premium a Standard minden tételét tartalmazza (`community.ts`). |
+| 4.4.4 Leiratkozó oldal | ✅ | Cím: „Leiratkozás a levelekről”. Szöveg: a bevezető leveleiről és a későbbi értesítésekről is leiratkozol. Visszaigazolás: „Kész, több levelet nem küldök.” |
+| 4.4.6 Feliratkozó oldal | ✅ | „Azokat az alapokat adja, amelyekre minden későbbi gyakorlás épülhet: a Tréningen, egy Meditációs Esten vagy otthon, egyedül is.” |
+| 4.5 Válaszcím | ⏸ | Változatlanul az előző audit 5.8 tétele: előbb az MX-rekordot kell rendezni. |
+| 5. Nyelvi tábla | ✅ | „Ui.” (HTML és szöveges változat); „néhány perces” mind a 13 helyen, ahol „egy pár perces” állt (levelek, emlékeztető, feliratkozó és megerősítő oldal, főoldal, Az út, kilépési ablak, tervező, Életmód-térkép); „a te helyi időd szerint”; az „Utána” a megerősítő oldal második ágából kikerült; a „Mi van már meg?” lista utolsó eleme „és” nélkül. |
+
+**Új tárgysorok:**
+
+| Levél | Régi | Új |
+|---|---|---|
+| 2 | Hol érzed a feszültséget a testedben? | Hol érzed a feszültséget? |
+| 3 | Válassz helyet és időpontot a gyakorláshoz | Hely és időpont a gyakorláshoz |
+| 6 | Erő és egyensúly két egyszerű gyakorlattal | Erő és egyensúly két gyakorlattal |
+| 7 | Hogyan ülj kényelmesen gyakorlás közben? | Hogyan ülj kényelmesen? |
+| 8 | Hogyan mozdul a tested légzés közben? | Hol mozdul a tested légzéskor? |
+| 9 | Miért érdemes orron át lélegezni? | Miért lélegezz orron át? |
+| 10 | Hogyan segít megnyugodni a hosszabb kilégzés? | Mire jó a hosszabb kilégzés? |
+| 11 | Lassú légzés: percenként hat légvétel | Percenként hat légvétel |
+| 12 | Figyelj egyszerre egyetlen dologra | Figyelj egyetlen dologra |
+| 13 | Hová kalandozik el a figyelmed? | Hová kalandozik a figyelmed? |
+| 15 | Állítsd össze a saját napi gyakorlásodat | A saját napi gyakorlásod |
+
+A sorszámok a riport többi részében a javítás előtti állapotra vonatkoznak.
+
+---
+
 ## 1. Vezetői összefoglaló
 
 A kurzus az előző audit után **érett, biztonságos és jól felépített**:

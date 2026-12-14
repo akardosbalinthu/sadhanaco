@@ -31,7 +31,7 @@ export type IntroLetter = { subject: string; preview: string; blocks: Block[] };
 
 /** Biztonsági lábléc: minden levél végén megjelenik, hogy a később bekapcsolódó vagy az első levelet kihagyó olvasó is lássa. */
 const SAFETY_NOTE =
-  "Ha bármelyik feladat közben fájdalmat érzel, szédülsz vagy kellemetlenül érzed magad, hagyd abba, és lélegezz természetesen. Ha a befelé figyelés erős félelmet, régi emlékeket vagy nehéz érzelmeket hoz, nyisd ki a szemed, érezd a talpad, és hagyd abba a mai gyakorlást. Ha várandós vagy, krónikus betegséggel élsz, vagy pszichés kezelés alatt állsz, a feladatok előtt kérdezd meg az orvosodat. Ha lelki krízisben vagy, hívd a 116-123-as lelki elsősegély-vonalat, vagy a 112-t. A levelek nem helyettesítik az orvosi vizsgálatot és kezelést.";
+  "Ha bármelyik feladat közben fájdalmat érzel, szédülsz, zsibbadást érzel, vagy kellemetlenül érzed magad, hagyd abba, és lélegezz természetesen. Ha a befelé figyelés erős félelmet, régi emlékeket vagy nehéz érzelmeket hoz, nyisd ki a szemed, érezd a talpad, és hagyd abba a mai gyakorlást. Ha várandós vagy, krónikus betegséggel élsz, vagy pszichés kezelés alatt állsz, a feladatok előtt kérdezd meg az orvosodat. Ha lelki krízisben vagy, hívd a 116-123-as lelki elsősegély-vonalat, vagy a 112-t. A levelek nem helyettesítik az orvosi vizsgálatot és kezelést.";
 
 /** „27 dollártól (kb. 9 000 Ft)”: a legolcsóbb havi tagság, a Skool-árazás szerint (`MEMBERSHIPS`). */
 const SKOOL_FROM_USD = Math.min(...MEMBERSHIPS.map((m) => m.monthlyUsd));
@@ -47,6 +47,10 @@ const eveningsUrl = "https://akardosbalint.hu/elo-esemenyek#nyilt-estek";
  * Telefonon a tárgysor eleje látszik, ezért a jelölés rövid, és a magyarban szokatlan „14/X.” alak helyett természetes.
  * Az 1. levél a megerősítéskor megy, ez a 0. nap, ezért annak a tárgyában nincs jelölés; a 2–15. levél az 1–14. nap.
  */
+/** A légzéses leckék megállási szabálya (a Tudástár légzés-adatlapjainak „Mikor hagyd abba azonnal?” részével összhangban). */
+const STOP_BREATH =
+  "Ha szédülsz, ha zsibbadást vagy bizsergést érzel az ujjaidban vagy a szád körül, vagy ha úgy érzed, nem kapsz elég levegőt, hagyd abba a számolást, és lélegezz természetesen. Ezek a túl mély légzés jelei: ilyenkor lélegezz kisebbeket, ne mélyebbeket. Ha jobban vagy, rövidebb számolással próbáld újra. Ha mellkasi fájdalmat vagy szorítást érzel, ne folytasd, és kérj orvosi segítséget.";
+
 export const introDayLabel = (step: number) =>
   step > 1 && step <= INTRO.days + 1 ? `${step - 1}. nap a ${INTRO.days}-ből` : null;
 
@@ -79,7 +83,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       { p: "Kedves {név}!" },
       { p: "Örülök, hogy itt vagy. A nevem Kardos Bálint. Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) vagyok." },
       {
-        p: "A következő 14 napban minden nap küldök egy rövid levelet, egy pár perces feladattal. Ugyanabban a sorrendben haladunk, ahogy a jóga is felépül: először a tested mozgatásával, utána a légzéssel, végül a figyelemmel, vagyis a meditáció alapjaival.",
+        p: "A következő 14 napban minden nap küldök egy rövid levelet, néhány perces feladattal. Ugyanabban a sorrendben haladunk, ahogy a jóga is felépül: először a tested mozgatásával, utána a légzéssel, végül a figyelemmel, vagyis a meditáció alapjaival.",
       },
       {
         p: "Mindegyik lépés mellé odaírom, mit mond róla a mai tudomány. Az életmódorvoslás hat pillérre épít: táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok és a káros szerek kerülése. Ebben a két hétben főleg a mozgással és a stresszkezeléssel foglalkozunk, és az alvásra is hatással lesz.",
@@ -108,7 +112,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 2.
   {
-    subject: "Hol érzed a feszültséget a testedben?",
+    subject: "Hol érzed a feszültséget?",
     preview: "A tested hamarabb jelez, mint ahogy észreveszed.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -136,7 +140,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 3.
   {
-    subject: "Válassz helyet és időpontot a gyakorláshoz",
+    subject: "Hely és időpont a gyakorláshoz",
     preview: "A rendszeresség előbb jön, mint a gyakorlat.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -227,7 +231,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 6. Mozgás 3
   {
-    subject: "Erő és egyensúly két egyszerű gyakorlattal",
+    subject: "Erő és egyensúly két gyakorlattal",
     preview: "Két egyszerű gyakorlat, amely évtizedekre szól.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -240,11 +244,12 @@ export const INTRO_LETTERS: IntroLetter[] = [
       { h: "Mai feladat (5 perc)" },
       {
         ol: [
-          "Felállás a székről: ülj a szék elejére, a karod keresztbe a mellkasodon. Állj fel kéz nélkül, lassan, majd ülj vissza, szinte csak megérintve a széket. Tízszer, nyugodt légzéssel: felálláskor fújd ki a levegőt.",
+          "Felállás a székről: ülj egy stabil, nem gurulós szék elejére, a karod keresztbe a mellkasodon. Állj fel lassan, majd ülj vissza, és a széket csak finoman érintsd meg. Ha kéz nélkül nehéz, told el magad a combodról vagy a karfáról: így is ugyanazt gyakorlod. Tízszer, nyugodt légzéssel: felálláskor fújd ki a levegőt.",
           "Egy lábon állás: állj egy fal vagy egy szék mellé, és ha kell, támaszkodj rá egy ujjal. Emeld fel kicsit az egyik lábad, és maradj így 20 másodpercig. Utána a másik lábbal. Kétszer mindkét oldalon.",
           "Végül állj meg egyenesen, két lábon, és figyeld egy percig, ahogy a súlyod finoman mozog a talpadon.",
         ],
       },
+      { p: "Ha a térdedben vagy a csípődben fájdalmat érzel, kevesebb ismétlés vagy kisebb mozdulat is elég. Ha felálláskor elsötétül előtted a világ, vagy szédülsz, ülj vissza, és pihenj." },
       { p: "Az egy lábon állás közben gyorsan kiderül, hová kalandozik a figyelmed: ha elgondolkodsz, megbillensz. Ez már a meditáció előszobája." },
       { p: "Írd meg válaszlevélben, melyik lábadon volt könnyebb állni." },
       { p: "Holnap megkeressük a neked kényelmes ülést, mert erre épül a légzés és a meditáció." },
@@ -253,7 +258,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 7. Átmenet: az ülés
   {
-    subject: "Hogyan ülj kényelmesen gyakorlás közben?",
+    subject: "Hogyan ülj kényelmesen?",
     preview: "Egy kényelmes ülés fél siker.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -271,7 +276,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
           "Párnán: a csípőd legyen magasabban, mint a térded. Ehhez gyakran két párna vagy egy összehajtott takaró kell.",
         ],
       },
-      { h: "Mai feladat (2 perc mozgás és 3 × 2 perc ülés)" },
+      { h: "Mai feladat (3 × 2 perc ülés, előtte 2 perc átmozgatás)" },
       {
         p: "Először végezd el a tegnapelőtti gerincmozgatást két percben. Utána a gyakorlóhelyeden próbálj ki háromféle ülést, mindegyiket 2 percig: széken, párnán, és a falnak támaszkodva. Figyeld, melyikben tudsz a legkevesebb mocorgással nyugodtan ülni. Az lesz a te ülésed.",
       },
@@ -281,7 +286,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 8. Légzés 1
   {
-    subject: "Hogyan mozdul a tested légzés közben?",
+    subject: "Hol mozdul a tested légzéskor?",
     preview: "Tedd a kezed a hasadra, és csak figyelj.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -305,7 +310,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { p: "Ha van kedved, a végén maradj még egy percig, a kezed nélkül, és figyeld az egész tested mozgását." },
       {
-        p: "Ha várandós vagy, a második felétől ne feküdj sokáig a hátadon: végezd a feladatot oldalt fekve vagy félig ülve, a hátad mögött párnákkal. Ha a hanyatt fekvés kényelmetlen, ugyanezt széken ülve is megfigyelheted.",
+        p: "Ha várandós vagy, a második felétől ne feküdj sokáig a hátadon: végezd a feladatot oldalt fekve vagy félig ülve, a hátad mögött párnákkal. Ha a hanyatt fekvés kényelmetlen, ugyanezt széken ülve is megfigyelheted. Ha refluxod van, egy párnával emeld meg a felsőtested, vagy gyakorolj ülve. A végén az oldaladon át, lassan ülj fel.",
       },
       { p: "Írd meg válaszlevélben, hol érezted a legtöbb mozgást, és hol a legkevesebbet." },
       { p: "Holnap megnézzük, miért érdemes orron át lélegezni." },
@@ -314,7 +319,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 9. Légzés 2
   {
-    subject: "Miért érdemes orron át lélegezni?",
+    subject: "Miért lélegezz orron át?",
     preview: "Az orrod többet tesz a levegővel, mint gondolnád.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -339,7 +344,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 10. Légzés 3
   {
-    subject: "Hogyan segít megnyugodni a hosszabb kilégzés?",
+    subject: "Mire jó a hosszabb kilégzés?",
     preview: "A kilégzés a tested saját fékje.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -349,7 +354,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       {
         p: "A jógikus légzőgyakorlatok egy része ezt a mechanizmust használja, az életmódorvoslásban pedig a stresszkezelés egyik alapeszköze. A lassú, nyugodt légzés vizsgálatokban növelte a szívfrekvencia-variabilitást, amely a szervezet alkalmazkodóképességének és a vagus működésének egyik mérhető jele.",
       },
-      { h: "Mai feladat (2 perc mozgás és 4 perc légzés)" },
+      { h: "Mai feladat (4 perc légzés, előtte 2 perc átmozgatás)" },
       {
         ol: [
           "Kezdd a gerinc hat irányával, két percben.",
@@ -359,7 +364,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
           "Végül engedd el a számolást, és lélegezz egy percig természetesen.",
         ],
       },
-      { p: "Ha szédülsz, vagy úgy érzed, nem kapsz elég levegőt, állj meg, és lélegezz természetesen. Rövidebb számolással próbáld újra." },
+      { p: STOP_BREATH },
       { p: "Ezt bármikor használhatod a hétköznapokban is: egy nehéz beszélgetés előtt, dugóban, vagy lefekvés előtt. Írd meg válaszlevélben, hogyan érezted magad utána." },
       { p: "Holnap egy még lassabb, kutatásokban sokat vizsgált ritmus jön." },
       { p: "Bálint" },
@@ -367,17 +372,17 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 11. Légzés 4
   {
-    subject: "Lassú légzés: percenként hat légvétel",
+    subject: "Percenként hat légvétel",
     preview: "Egy lassú ritmus, amelyet sok vizsgálat mért.",
     blocks: [
       { p: "Kedves {név}!" },
       {
-        p: "Nyugalomban egy felnőtt percenként nagyjából 12 és 20 közötti alkalommal lélegzik. A kutatások egyik legtöbbet vizsgált légzésritmusa ennél jóval lassabb: körülbelül percenként hat légzés, vagyis 5 másodperc belégzés és 5 másodperc kilégzés. Ennél a tempónál a szívritmus és a légzés ingadozása összehangolódik, és a szívfrekvencia-variabilitás jellemzően a legnagyobb.",
+        p: "Nyugalomban egy felnőtt percenként nagyjából 12 és 20 közötti alkalommal lélegzik. A kutatások egyik legtöbbet vizsgált légzésritmusa ennél jóval lassabb: körülbelül percenként hat légzés, vagyis 5 másodperc belégzés és 5 másodperc kilégzés. Ennél a tempónál a legtöbb embernél a szívritmus és a légzés ingadozása összehangolódik, és a szívfrekvencia-variabilitás megnő. A mindenkinek legjobb ritmus egyénenként kicsit eltér, percenként nagyjából négy és fél és hét légzés között.",
       },
       {
-        p: "Egyes vizsgálatokban a rendszeres, lassú légzés a vérnyomásra és az alvás minőségére is kedvezően hatott. A jóga légzőgyakorlatai évszázadok óta lassítják a légzést; ma már azt is értjük, mi történik közben a testben.",
+        p: "Egyes vizsgálatokban a rendszeres, lassú légzés a vérnyomásra és az alvás minőségére is kedvezően hatott. Ez kiegészítés, nem kezelés: ha vérnyomásgyógyszert szedsz, ne változtass rajta orvosi egyeztetés nélkül. A jóga légzőgyakorlatai évszázadok óta lassítják a légzést; ma már azt is értjük, mi történik közben a testben.",
       },
-      { h: "Mai feladat (2 perc mozgás és 5 perc légzés)" },
+      { h: "Mai feladat (5 perc légzés, előtte 2 perc átmozgatás)" },
       {
         ol: [
           "Kezdd a vállkörzéssel és a gerinc hat irányával, két percben.",
@@ -387,7 +392,8 @@ export const INTRO_LETTERS: IntroLetter[] = [
           "Folytasd 5 percig, aztán engedd el a ritmust.",
         ],
       },
-      { p: "Ha szédülsz vagy feszültnek érzed magad tőle, rövidíts a számoláson, vagy térj vissza a természetes légzéshez." },
+      { p: "Ha a hosszú fázisoktól feszültnek érzed magad, rövidíts a számoláson." },
+      { p: STOP_BREATH },
       { p: "Ez a ritmus este, lefekvés előtt is jól működik. Írd meg válaszlevélben, mikor próbáltad ki, és mit vettél észre." },
       { p: "Holnap a légzésről a figyelemre lépünk, egy pohár vízzel." },
       { p: "Bálint" },
@@ -395,7 +401,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 12. Meditáció 1
   {
-    subject: "Figyelj egyszerre egyetlen dologra",
+    subject: "Figyelj egyetlen dologra",
     preview: "Egy pohár víz, amelyből sokat tanulhatsz.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -424,7 +430,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 13. Meditáció 2
   {
-    subject: "Hová kalandozik el a figyelmed?",
+    subject: "Hová kalandozik a figyelmed?",
     preview: "Az elme magától vándorol. A visszatérés tanulható.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -432,7 +438,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         p: "Egy több mint kétezer ember bevonásával készült vizsgálatban a résztvevők figyelme az ébren töltött idő közel felében nem azon járt, amit éppen csináltak, és ezekben a pillanatokban általában kevésbé érezték jól magukat. Ilyenkor az agyban jellemzően az úgynevezett alapértelmezett hálózat aktívabb, amelynek működése a tervezéssel, az emlékekkel és a rágódással jár együtt.",
       },
       {
-        p: "A meditáció nem kikapcsolja a gondolatokat, hanem gyakoroltatja a visszatérést. Egy nagy, a JAMA Internal Medicine folyóiratban megjelent összefoglaló szerint a figyelemre épülő meditációs programok mérsékelten csökkentették a szorongás, a lehangoltság és a fájdalom tüneteit. Az életmódorvoslásban ez a stresszkezelés pillérének egyik eszköze.",
+        p: "A meditáció nem kikapcsolja a gondolatokat, hanem gyakoroltatja a visszatérést. Egy nagy, a JAMA Internal Medicine folyóiratban megjelent összefoglaló szerint a figyelemre épülő meditációs programok kis, de kimutatható mértékben csökkentették a szorongás, a lehangoltság és a fájdalom tüneteit. Az életmódorvoslásban ez a stresszkezelés pillérének egyik eszköze.",
       },
       { h: "Mai feladat (2 perc légzés és 5 perc ülés)" },
       {
@@ -459,7 +465,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
     blocks: [
       { p: "Kedves {név}!" },
       {
-        p: "Az Upāya Társaságban a vezetett meditációk 15 és 30 percesek. Ez elsőre soknak tűnhet, ezért most fokozatosan meghosszabbítjuk az ülésedet. Ha néhány percig nyugodtan el tudsz ülni, a hosszabb alkalmak is menni fognak.",
+        p: "Az elmélyültebb meditációk gyakran 15 és 30 perc közöttiek. Ez elsőre soknak tűnhet, ezért most fokozatosan, lépésenként hosszabbítjuk meg az ülésedet. Aki néhány percig nyugodtan el tud ülni, annak a hosszabb ülés is elérhető közelségbe kerül.",
       },
       { h: "Ami biztosan előjön" },
       {
@@ -486,7 +492,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
   // 15. A 14. nap leckéje: a saját napi gyakorlás
   {
-    subject: "Állítsd össze a saját napi gyakorlásodat",
+    subject: "A saját napi gyakorlásod",
     preview: "Egy 15 perces gyakorlás, amely a tiéd marad.",
     blocks: [
       { p: "Kedves {név}!" },
@@ -510,7 +516,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
           "megtaláltad a neked kényelmes ülést;",
           "tudsz orron át, lassan, hosszabb kilégzéssel lélegezni;",
           "tudod, milyen egyetlen dologra figyelni, és visszatérni, ha elkalandozol;",
-          "és el tudsz ülni néhány percig nyugodtan.",
+          "el tudsz ülni néhány percig nyugodtan.",
         ],
       },
       { p: "Ha nem sikerült minden nap, semmi baj. Ez minden kezdőnél így van. A helyed és az időpontod ott vár, ahol abbahagytad." },
@@ -649,9 +655,9 @@ export function renderIntroLetter(
   const ps = POSTSCRIPTS[step];
   if (ps) {
     html.push(
-      `<p style="margin:28px 0 0;padding-top:16px;border-top:1px solid #e4e0d6;font-size:15px">P.S. ${esc(ps.lead)} <a href="${esc(ps.href)}" style="color:#1c2520;font-weight:bold">${esc(ps.label)}</a></p>`,
+      `<p style="margin:28px 0 0;padding-top:16px;border-top:1px solid #e4e0d6;font-size:15px">Ui. ${esc(ps.lead)} <a href="${esc(ps.href)}" style="color:#1c2520;font-weight:bold">${esc(ps.label)}</a></p>`,
     );
-    text.push(`P.S. ${ps.lead}\n${ps.label}: ${ps.href}`);
+    text.push(`Ui. ${ps.lead}\n${ps.label}: ${ps.href}`);
   }
   const day = introDayLabel(step);
   const footerText = `Ezt a levelet azért kapod, mert feliratkoztál az ingyenes, ${INTRO.days} napos bevezetőre${day ? ` (${day})` : ""}.`;

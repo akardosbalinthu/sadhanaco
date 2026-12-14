@@ -11,7 +11,7 @@ export function IntroUnsubscribeForm({ token }: { token: string }) {
     return (
       <div role="status" className="flex items-start gap-3 text-forest">
         <Check className="mt-1 h-5 w-5 shrink-0 text-gold-ink" strokeWidth={1.5} aria-hidden />
-        <p className="leading-relaxed">Kész, a bevezetőből több levelet nem küldök. Köszönöm, hogy velem tartottál.</p>
+        <p className="leading-relaxed">Kész, több levelet nem küldök. Köszönöm, hogy velem tartottál.</p>
       </div>
     );
   }

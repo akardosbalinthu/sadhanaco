@@ -275,7 +275,7 @@ function PlanGate({ code, sessions }: { code: string; sessions: number }) {
                 <strong className="block font-serif text-base font-normal text-forest">
                   Ajándékba kérem {INTRO.name} című, {INTRO.days} napos ingyenes bevezetőt is
                 </strong>
-                Két héten át naponta egy rövid levél, egy pár perces gyakorlattal: előbb a test átmozgatása, aztán a nyugodt
+                Két héten át naponta egy rövid levél, néhány perces gyakorlattal: előbb a test átmozgatása, aztán a nyugodt
                 légzés, végül a meditáció alapjai. Bármikor leiratkozhatsz.
               </span>
             </label>
