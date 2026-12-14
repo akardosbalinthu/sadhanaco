@@ -27,7 +27,7 @@ export const klinikai: Breathwork[] = [
       rate: "kb. 6-7/perc",
       pattern: "Teljes orrbelégzés, rögtön utána egy rövid második szippantás a tüdő teljes feltöltésére, majd lassú, hosszú kilégzés szájon át. Akutan 1-3 sóhaj, gyakorlásként 5 perc.",
       pacer: true,
-      dose: { unit: "perc", options: [1, 3, 5], default: 3 },
+      dose: { unit: "perc", options: [1, 2, 3], default: 3 },
     },
     summary:
       "Két egymást követő orrbelégzés (egy mély, majd egy rövid ráhúzás) és egy hosszú, lassú kilégzés szájon át. A szervezet saját, spontán sóhajának tudatos változata: az összeesett léghólyagocskákat újra megnyitja, a hosszú kilégzés pedig gyorsan lassítja a szívet. Egy 2023-as randomizált vizsgálatban a napi 5 perc ciklikus sóhajtás javította a hangulatot és csökkentette a légzésszámot.",
@@ -100,17 +100,18 @@ export const klinikai: Breathwork[] = [
     goals: ["fokusz", "stressz", "szorongas"],
     states: ["ragodo", "teljesitmeny"],
     rhythm: {
-      ratio: "4:4:4:4",
+      ratio: "3:3:3:3",
       steps: [
-        { kind: "be", seconds: 4 },
-        { kind: "bent", seconds: 4 },
-        { kind: "ki", seconds: 4 },
-        { kind: "kint", seconds: 4 },
+        { kind: "be", seconds: 3 },
+        { kind: "bent", seconds: 3 },
+        { kind: "ki", seconds: 3 },
+        { kind: "kint", seconds: 3 },
       ],
       route: "orr",
-      rate: "kb. 3,75/perc",
-      pattern: "Négy egyenlő, 4 másodperces fázis: belégzés, tartás teli tüdővel, kilégzés, tartás üres tüdővel. Kezdőknek 3 másodperces fázisokkal is végezhető.",
+      rate: "5/perc",
+      pattern: "Négy egyenlő fázis: belégzés, tartás teli tüdővel, kilégzés, tartás üres tüdővel. Kezdőknek 3 másodperces fázisokkal (ezt vezeti az ütemező), gyakorlással 4, majd 5-6 másodperces fázisokkal.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 2, 3], default: 2 },
     },
     summary:
       "Négy egyenlő szakasz (belégzés, tartás, kilégzés, tartás), mindegyik 4 másodperc, mintha egy négyzet oldalain haladnánk körbe. Az egyenletes, kiszámítható ritmus egyszerre nyugtat és összpontosít; a katonai és sürgősségi szakmák stresszkezelésében terjedt el.",
@@ -191,6 +192,7 @@ export const klinikai: Breathwork[] = [
       rate: "kb. 5,5/perc (egyénileg 4,5-6,5/perc)",
       pattern: "Egyenletes, folyamatos, tartás nélküli légzés, a belégzés és a kilégzés egyaránt kb. 5,5 másodperc. Az egyéni rezonanciafrekvencia biofeedbackkel pontosítható.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 3, 5], default: 5 },
     },
     summary:
       "Egyenletes, lassú légzés percenként kb. 5-6 ciklussal, tartás nélkül. Ezen a tempón a szívritmus és a vérnyomás ingadozása rezonanciába kerül a légzéssel, a szívritmus-variabilitás (HRV) a legnagyobb. A HRV-biofeedback kutatásából ered, és a légzéstechnikák egyik legjobban vizsgált formája.",
@@ -596,6 +598,7 @@ export const klinikai: Breathwork[] = [
       rate: "kb. 6/perc",
       pattern: "Lassú orrlégzés, belégzéskor a has (a hasra tett kéz) emelkedik, a mellkas (a mellkasra tett kéz) alig mozdul; kilégzéskor a has visszatér.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 3, 5], default: 5 },
     },
     summary:
       "A légzés áthelyezése a felső mellkasból a rekeszizomra: belégzéskor a has emelkedik, a mellkasi segédizmok (nyak, váll) pihennek. A légzésfizioterápia és a stresszkezelés alaptechnikája, amely a lassú légzés nyugtató hatását a helyes légzési mechanikával kapcsolja össze; reflux esetén is vizsgálták.",
@@ -678,6 +681,7 @@ export const klinikai: Breathwork[] = [
       rate: "kb. 7-8/perc",
       pattern: "Belégzéskor a bordakosár minden irányban (oldalra, hátra, előre) egyenletesen tágul, mint egy kinyíló esernyő, a hasfal enyhe tónusa megmarad; kilégzéskor a bordák visszazárnak.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 3, 5], default: 5 },
     },
     summary:
       "A bordakosár oldalsó és hátsó tágítására épülő légzés, amelyben a törzs belégzéskor minden irányban, „esernyőszerűen” tágul, miközben a hasfal enyhe tónusa megmarad. A Pilates-módszer és a prágai Dinamikus Neuromuszkuláris Stabilizáció (DNS) alaplégzése; a légzés és a törzsstabilitás összehangolását szolgálja.",
@@ -749,16 +753,17 @@ export const klinikai: Breathwork[] = [
     goals: ["fokusz", "stressz", "szorongas"],
     states: ["ragodo", "teljesitmeny"],
     rhythm: {
-      ratio: "4:4:4:0",
+      ratio: "3:3:3:0",
       steps: [
-        { kind: "be", seconds: 4 },
-        { kind: "bent", seconds: 4 },
-        { kind: "ki", seconds: 4 },
+        { kind: "be", seconds: 3 },
+        { kind: "bent", seconds: 3 },
+        { kind: "ki", seconds: 3 },
       ],
       route: "orr",
-      rate: "5/perc",
-      pattern: "Három egyenlő fázis: 4 másodperc belégzés, 4 másodperc tartás, 4 másodperc kilégzés, külső tartás nélkül.",
+      rate: "kb. 6-7/perc",
+      pattern: "Három egyenlő fázis: belégzés, tartás, kilégzés, külső tartás nélkül. Kezdőknek 3 másodperces fázisokkal (ezt vezeti az ütemező), gyakorlással 4, majd 5-6 másodperccel.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 2, 3], default: 2 },
     },
     summary:
       "Három egyenlő, 4 másodperces fázis (belégzés, tartás, kilégzés) külső tartás nélkül, mintha egy háromszög oldalain haladnánk végig. A dobozlégzés kezdőbarát változata: az üres tüdős tartás elhagyása miatt könnyebb, és kevésbé kelt légszomjat.",
@@ -824,15 +829,16 @@ export const klinikai: Breathwork[] = [
     goals: ["szorongas", "stressz", "alvas", "hrv"],
     states: ["panik", "alvas", "ragodo", "teljesitmeny"],
     rhythm: {
-      ratio: "4:0:8:0",
+      ratio: "4:0:6:0",
       steps: [
         { kind: "be", seconds: 4 },
-        { kind: "ki", seconds: 8 },
+        { kind: "ki", seconds: 6 },
       ],
       route: "orr",
-      rate: "5/perc",
-      pattern: "4 másodperc belégzés, 8 másodperc lassú, egyenletes kilégzés, tartás nélkül. Kezdőknek 3:6 vagy 4:6 arány.",
+      rate: "6/perc",
+      pattern: "Kezdőknek 4 másodperc belégzés és 6 másodperc lassú, egyenletes kilégzés, tartás nélkül (ezt vezeti az ütemező); ha ez is feszít, 3:6 arány. Gyakorlással 4:8, akár 5:10 arány.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 3, 5], default: 3 },
     },
     summary:
       "A kilégzés kétszer olyan hosszú, mint a belégzés (pl. 4 másodperc be, 8 másodperc ki), tartás nélkül. A kilégzés alatt a vagus ideg a szívet lassítja, ezért a megnyújtott kilégzés a paraszimpatikus „fék” egyik legegyszerűbb, bárhol használható eszköze.",
@@ -883,7 +889,7 @@ export const klinikai: Breathwork[] = [
     },
     practice: {
       posture: "Bármilyen testhelyzet.",
-      beginner: "3:6 vagy 4:6 arány, 2-3 perc.",
+      beginner: "4:6 vagy 3:6 arány, 2-5 perc.",
       advanced: "4:8, akár 5:10 arány, 10 perc.",
       prerequisites: "Nincs.",
     },
@@ -991,6 +997,7 @@ export const klinikai: Breathwork[] = [
       rate: "6/perc",
       pattern: "Egyenletes, 5 másodperces belégzés és kilégzés, a figyelem a mellkas közepén, a szív területén; közben egy kellemes érzés (hála, törődés) felidézése.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 2, 3], default: 3 },
     },
     summary:
       "Egyenletes, kb. 5-5 másodperces légzés, miközben a figyelem a szív területén nyugszik, és a gyakorló egy pozitív érzést (hálát, törődést) idéz fel. A HeartMath Institute „gyors koherencia” technikája, amely a rezonancialégzés hatását érzelmi fókusszal egészíti ki.",

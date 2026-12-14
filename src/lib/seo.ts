@@ -128,7 +128,7 @@ export function openEveningLd(e: OpenEvening, path = `/nyilt-estek/${e.id}`) {
     name: e.title,
     // Tréningnél mindig a gondozott leírás áll: az adatbázis leírása ott gyakorlati tudnivaló („Mit hozz magaddal?”), nem bemutatás (audit, 3. kör).
     description: training
-      ? "Egynapos élő Tréning Budapesten: egy biztonságos légzés, egy kezdőbarát meditáció és egy vezetett mély pihenés, kis csoportban, előzetes tapasztalat nélkül."
+      ? "Egynapos élő Tréning Budapesten: egy kíméletes légzés, egy kezdőbarát meditáció és egy vezetett mély pihenés, kis csoportban, előzetes tapasztalat nélkül."
       : e.description?.slice(0, 500) ||
         "Vezetett légzés- és figyelemgyakorlás kis csoportban, előzetes tapasztalat nélkül. Meditáció kezdőknek is.",
     startDate: e.starts_at,

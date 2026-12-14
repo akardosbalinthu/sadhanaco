@@ -34,7 +34,7 @@ export const sport: Breathwork[] = [
         "Bohr, Hasselbalch, Krogh: Über einen in biologischer Beziehung wichtigen Einfluss, den die Kohlensäurespannung des Blutes auf dessen Sauerstoffbindung übt (1904)",
         "Dallam és mtsai: Effect of nasal versus oral breathing on VO2max and physiological economy in recreational runners (International Journal of Kinesiology and Sports Science, 2018)",
       ],
-      body: "Patrick McKeown ír légzésoktató Buteyko-oktatóként kezdte, majd a The Oxygen Advantage (2015) című könyvében sportolók számára fogalmazta újra a módszert. A BOLT (Body Oxygen Level Test) a Buteyko-féle kontrollszünet változata.\n\nA módszer elméleti alapja a Bohr-effektus, amelyet Christian Bohr dán fiziológus írt le 1904-ben: a magasabb CO2-szint és az alacsonyabb pH elősegíti, hogy a hemoglobin leadja az oxigént a szöveteknek.",
+      body: "Patrick McKeown ír légzésoktató Buteyko-oktatóként kezdte, majd a The Oxygen Advantage (2015) című könyvében sportolók számára fogalmazta újra a módszert. A BOLT (Body Oxygen Level Test) a Buteyko-féle kontrollszünet változata.\n\nA módszer elméleti alapja a Bohr-hatás, amelyet Christian Bohr dán fiziológus írt le 1904-ben: a magasabb CO2-szint és az alacsonyabb pH elősegíti, hogy a hemoglobin leadja az oxigént a szöveteknek.",
     },
     method: {
       body: "BOLT-mérés: nyugalomban, 10 perc pihenés után a gyakorló normálisan be- és kilélegzik orron át, majd a kilégzés után befogja az orrát, és méri, hány másodperc múlva érzi az első határozott légzési ingert (nem a maximumot). A tartás után a légzésnek nyugodtnak kell maradnia; ha kapkodni kell, a tartás túl hosszú volt. McKeown értelmezésében a 20 másodperc alatti érték gyenge, a 40 másodperc körüli jó.\n\nKönnyű légzés: ellazult testtartásban a gyakorló a belégzés térfogatát finoman csökkenti, a kilégzést lazán engedi, amíg enyhe, tűrhető levegőéhséget érez, és ezt 3-5 percig fenntartja. Edzés közben a cél a folyamatos orrlégzés, olyan intenzitáson, amelyen ez fenntartható. A módszer része a lélegzetvisszatartás séta közben is.",
@@ -47,10 +47,10 @@ export const sport: Breathwork[] = [
       cycle: "Napi BOLT-mérés reggel; könnyű légzés napi 2-3 alkalommal 10 percig; orrlégzés edzés közben.",
     },
     science: {
-      body: "A Bohr-effektus valós élettani jelenség, de egészséges embernél a nyugalmi CO2-szint szűk tartományban szabályozott; nincs bizonyíték arra, hogy a könnyű légzés tartósan javítaná a szövetek oxigénellátását. Dallam és munkatársai (2018) vizsgálatában a hat hónapig orrlégzéssel edző futóknál a VO2max változatlan maradt, de azonos teljesítményen kisebb légzési perctérfogattal futottak.\n\nA kilégzés utáni tartás ideje inkább a légszomj tűrését tükrözi: nem jelzi előre a kilégzett levegő szén-dioxid-szintjét (Courtney és Cohen, 2008), és a BOLT nem validált mérőeszköz. Az orrlégzés párásítja és szűri a levegőt, és az orrmelléküregekben termelt nitrogén-monoxidot is a légutakba juttatja (Lundberg, 2008).",
+      body: "A Bohr-hatás valós élettani jelenség, de egészséges embernél a nyugalmi CO2-szint szűk tartományban szabályozott; nincs bizonyíték arra, hogy a könnyű légzés tartósan javítaná a szövetek oxigénellátását. Dallam és munkatársai (2018) vizsgálatában a hat hónapig orrlégzéssel edző futóknál a VO2max változatlan maradt, de azonos teljesítményen kisebb légzési perctérfogattal futottak.\n\nA kilégzés utáni tartás ideje inkább a légszomj tűrését tükrözi: nem jelzi előre a kilégzett levegő szén-dioxid-szintjét (Courtney és Cohen, 2008), és a BOLT nem validált mérőeszköz. Az orrlégzés párásítja és szűri a levegőt, és az orrmelléküregekben termelt nitrogén-monoxidot is a légutakba juttatja (Lundberg, 2008).",
       mechanisms: [
         "Csökkent légzési perctérfogat: a CO2-érzékenység csökkenése",
-        "Bohr-effektus (elméleti alap)",
+        "Bohr-hatás (elméleti alap)",
         "Orrlégzés: párásítás, szűrés, nitrogén-monoxid",
         "Gazdaságosabb légzés edzés közben",
       ],
@@ -331,18 +331,19 @@ export const sport: Breathwork[] = [
     goals: ["fokusz", "stressz", "sport"],
     states: ["ragodo", "teljesitmeny"],
     rhythm: {
-      ratio: "4:4:4:4",
+      ratio: "3:3:3:3",
       steps: [
-        { kind: "be", seconds: 4, label: "Belégzés orron" },
-        { kind: "bent", seconds: 4 },
-        { kind: "ki", seconds: 4, label: "Kilégzés szájon vagy orron" },
-        { kind: "kint", seconds: 4 },
+        { kind: "be", seconds: 3, label: "Belégzés orron" },
+        { kind: "bent", seconds: 3 },
+        { kind: "ki", seconds: 3, label: "Kilégzés szájon vagy orron" },
+        { kind: "kint", seconds: 3 },
       ],
       route: "orr-szaj",
       routeNote: "orron be, szájon vagy orron ki",
-      rate: "kb. 3,75/perc",
-      pattern: "Négy egyenlő, 4 számolásos fázis, akut helyzetben 3-4 kör; a lényeg a gyors bevethetőség és a számolás okozta fókusz.",
+      rate: "5/perc",
+      pattern: "Négy egyenlő, 3-4 számolásos fázis (az ütemező kezdőknek 3 másodperccel vezeti), akut helyzetben 3-4 kör; a lényeg a gyors bevethetőség és a számolás okozta fókusz.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 2, 3], default: 2 },
     },
     summary:
       "Négy egyenlő, négy számolásos fázisból álló légzés (belégzés, tartás, kilégzés, tartás), amelyet katonák, rendőrök és mentők akut krízishelyzetben használnak a finommotorika és a tiszta gondolkodás megőrzésére. Ritmusa a dobozlégzésével azonos; a különbség az alkalmazás: gyors, néhány körös beavatkozás éles helyzetben vagy közvetlenül előtte.",

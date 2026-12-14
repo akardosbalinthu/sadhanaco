@@ -22,7 +22,7 @@ Ebben az írásban azt mutatom meg, mi történik a testedben elalvás előtt, m
 
 Az elalvást két folyamat együtt irányítja. Az alváskutatás ezt kétfolyamatos modellnek hívja (Borbély Sándor, 1982).
 
-**Az alvásnyomás.** Minél tovább vagy ébren, annál álmosabb leszel. Az agyban ébrenlét alatt adenozin halmozódik fel, és ez egyre erősebben húz az alvás felé. Alvás közben ez a nyomás leépül. A koffein éppen ezt a jelet tompítja, ezért egy délutáni kávé még éjjel is ébren tarthat: egy vizsgálatban a lefekvés előtt 6 órával elfogyasztott koffein is több mint egy órával rövidítette az alvást.
+**Az alvásnyomás.** Minél tovább vagy ébren, annál álmosabb leszel. Az agyban ébrenlét alatt adenozin halmozódik fel, és ez egyre erősebben húz az alvás felé. Alvás közben ez a nyomás leépül. A koffein éppen ezt a jelet tompítja, ezért a délutáni koffein még éjjel is ébren tarthat: egy vizsgálatban a lefekvés előtt 6 órával bevett nagy adag (400 mg, kb. 3-4 csésze kávényi) koffein is több mint egy órával rövidítette az alvást. Kisebb adag hatása kisebb, de érzékenyeknél egy délutáni kávé is számíthat.
 
 **A belső óra.** A testednek 24 órás ritmusa van, amelyet elsősorban a fény állít be. Este, amikor besötétedik, megindul a melatonin termelése, és a test az éjszakára hangol. A képernyő erős, kékes fénye ezt késleltetheti: egy vizsgálatban az esti tabletes olvasás után később szabadult fel a melatonin, és lassabban aludtak el a résztvevők, mint nyomtatott könyvvel.
 
@@ -48,7 +48,7 @@ Tompítsd a lámpákat, és tedd le a telefont. Ha a gondolataid a holnapi teend
 
 ### 2. 5 perc: lábak a falon
 
-Feküdj a hátadra, a feneked közel a falhoz, a lábad nyújtva a falon. A karod pihenjen a tested mellett. Ez a [lábak a falon](/asanak/viparita-karani) helyzet a jóga egyik legegyszerűbb levezető testhelyzete, nem kell hozzá rugalmasság. Ha kényelmetlen, tegyél egy összehajtott takarót a csípőd alá, vagy hajlítsd be a térded. Zöldhályognál vagy a recehártya betegségénél csak rövid ideig csináld, vagy hagyd ki; magas vérnyomásnál előbb kérdezd meg az orvosodat. Az adatlapon minden ellenjavallatot megtalálsz.
+Feküdj a hátadra, a feneked közel a falhoz, a lábad nyújtva a falon. A karod pihenjen a tested mellett. Ez a [lábak a falon](/asanak/viparita-karani) helyzet a jóga egyik legegyszerűbb levezető testhelyzete, nem kell hozzá rugalmasság. Ha kényelmetlen, tegyél egy összehajtott takarót a csípőd alá, vagy hajlítsd be a térded. Zöldhályognál vagy a recehártya betegségénél csak rövid ideig csináld, vagy hagyd ki; magas vérnyomásnál előbb kérdezd meg az orvosodat. Várandósság második felében ne feküdj hosszan a hátadon, inkább oldalt fekve pihenj; refluxnál este, közvetlenül vacsora után hagyd ki. Az adatlapon minden ellenjavallatot megtalálsz.
 
 Ha szeretnél ennél hosszabb esti mozgást, az [ászana-gyakorlástervező](/asanak/tervezo?cel=5&napszak=2) 8 kérdés alapján összeállít egy nyugodt, talajon végzett esti sorozatot. Este nincs benne napüdvözlet és élénkítő helyzet: a cél a lelassulás.
 
@@ -64,7 +64,7 @@ A közösségi médiában sokszor olvasni, hogy a [4-7-8 légzéssel](/legzestec
 
 ### 4. 10 perc: vezetett mély pihenés az ágyban
 
-Az utolsó lépés már az ágyban történik. A [jóga nidra](/meditaciok/joga-nidra) a jóga hagyományából eredő, fekve végzett, vezetett mélyrelaxáció: a figyelmet lassan végigvezetik a testen, a légzésen, a testérzeteken. Mai, világi változata az [NSDR](/meditaciok/nsdr) (nem alvásos mély pihenés). Hasonló a [testpásztázás](/meditaciok/body-scan), amelyet a mindfulness-programok használnak.
+Az utolsó lépés már az ágyban történik. A [jóga nidrá](/meditaciok/joga-nidra) a jóga hagyományából eredő, fekve végzett, vezetett mélyrelaxáció: a figyelmet lassan végigvezetik a testen, a légzésen, a testérzeteken. Mai, világi változata az [NSDR](/meditaciok/nsdr) (nem alvásos mély pihenés). Hasonló a [testpásztázás](/meditaciok/body-scan), amelyet a mindfulness-programok használnak.
 
 Ilyenkor nem az a cél, hogy elaludj. Csak az, hogy figyelj. Ha közben elalszol, az rendben van. A kutatások szerint a mindfulness-meditáció mérsékelten javítja az alvás minőségét, egy összefoglaló elemzés szerint pedig a jóga javította a nehezen alvó nők alvásminőségét.
 
@@ -72,11 +72,11 @@ Ilyenkor nem az a cél, hogy elaludj. Csak az, hogy figyelj. Ha közben elalszol
 
 **Ne nézd az órát.** A számolgatás („már csak 4 órám van”) feszültséget kelt, és ez tovább ébren tart. Fordítsd el az órát, a telefont tedd ki a hálószobából, vagy legalább képernyővel lefelé.
 
-**Ha kb. 20 perc után sem alszol el, kelj fel.** Ez furcsán hangzik, de az álmatlanság legjobban kutatott kezelésének egyik alapszabálya. A cél, hogy az ágy az alváshoz kapcsolódjon, ne a forgolódáshoz. Menj át egy másik, félhomályos helyiségbe, és csinálj valami nyugodtat, unalmasat: olvass papírról, hallgass csendes zenét, vagy ismételd meg a megnyújtott kilégzést ülve. Csak akkor feküdj vissza, amikor álmos vagy.
+**Ha úgy érzed, hogy már kb. 20 perce nem jön az álom, kelj fel.** Nem kell hozzá órát nézned: elég a saját becslésed. Ez furcsán hangzik, de az álmatlanság legjobban kutatott kezelésének egyik alapszabálya. A cél, hogy az ágy az alváshoz kapcsolódjon, ne a forgolódáshoz. Menj át egy másik, félhomályos helyiségbe, és csinálj valami nyugodtat, unalmasat: olvass papírról, hallgass csendes zenét, vagy ismételd meg a megnyújtott kilégzést ülve. Csak akkor feküdj vissza, amikor álmos vagy.
 
 **Kelj minden nap ugyanakkor.** Hétvégén is, akkor is, ha rosszul aludtál. Ez állítja be a belső órát, és ez építi fel a következő estére az alvásnyomást. A délutáni hosszú szundikálás és a hétvégi „bepótlás” éppen ezt a nyomást csökkenti.
 
-**Ha pánikkal ébredsz.** Az éjszakai pánikroham ijesztő, de nem veszélyes, és néhány perc alatt lecseng. Ilyenkor sokan túllélegeznek, ezért a hosszú, lassú kilégzés segíthet. Ha pánikbetegséggel élsz, a légzésre irányuló figyelem eleinte felerősítheti a szorongást. Ilyenkor kezdj inkább külső kapaszkodóval: figyeld a [talpad érzését](/meditaciok/talpak-a-foldon) vagy a [környező hangokat](/meditaciok/hangok-meditacioja), és csak később térj át a légzésre. A pánikbetegség jól kezelhető, de szakember segítségével.
+**Ha pánikkal ébredsz.** Ha már tudod, hogy pánikrohamaid vannak, és az orvosod kizárta a testi okokat, a roham ijesztő, de nem veszélyes, és többnyire negyedórán belül enyhül. Ha először ébredsz így, vagy a panasz más, mint szokott (mellkasi fájdalom, a karba vagy az állkapocsba sugárzó szorítás, ájulásérzés), ne várj: hívd a 112-t. Ha egyébként visszatérően fordul elő, mondd el a háziorvosodnak, mert az éjszakai szívdobogás mögött szívritmuszavar vagy alvási apnoé is állhat. Ilyenkor sokan túllélegeznek, ezért a hosszú, lassú kilégzés segíthet. Ha pánikbetegséggel élsz, a légzésre irányuló figyelem eleinte felerősítheti a szorongást. Ilyenkor kezdj inkább külső kapaszkodóval: figyeld a [talpad érzését](/meditaciok/talpak-a-foldon) vagy a [környező hangokat](/meditaciok/hangok-meditacioja), és csak később térj át a légzésre. A pánikbetegség jól kezelhető, de szakember segítségével.
 
 [SAJÁT TAPASZTALAT (nem kötelező): ha van valami, ami a pánikos éjszakákon neked segített, egy-két mondatban ide illik.]
 
@@ -87,7 +87,7 @@ Az esti rutin hatása azon is múlik, mi történik napközben.
 | Mikor | Mit | Miért |
 |---|---|---|
 | Reggel | 10-20 perc természetes fény, ha lehet, a szabadban | beállítja a belső órát |
-| Délután 2 után | nincs kávé, energiaital, erős tea | a koffein órákig hat |
+| Lefekvés előtt 6 órával | nincs kávé, energiaital, erős tea (este 10-es fekvésnél délután 4-ig) | a koffein órákig hat |
 | Napközben | mozgás, akár egy 20-30 perces séta | az alvásnyomást és a stressz levezetését is segíti |
 | Este | könnyű vacsora, alkohol nélkül | az alkohol elaltat, de töredezetté teszi az éjszaka második felét |
 | Lefekvés előtt | a 20 perces esti sorrend | jelzés a testnek: biztonságban vagy |
@@ -104,6 +104,7 @@ Fordulj orvoshoz, ha:
 - az alvásod hetek óta rossz, és az esti rutin sem javít rajta
 - hangosan horkolsz, vagy valaki látta, hogy alvás közben kimarad a légzésed
 - nappal elalszol vezetés vagy munka közben
+- esténként, nyugalomban kellemetlen, mozgáskényszert keltő érzés jelentkezik a lábadban, amely mozgásra enyhül
 - erős szorongás, pánikrohamok vagy lehangoltság kíséri az álmatlanságot
 - önsértő gondolataid vannak (ilyenkor azonnal hívd a 116-123-as lelki elsősegély-vonalat, vagy a 112-t)
 
@@ -129,7 +130,7 @@ Igen. Esti meditációnál nem baj, ha elalszol. Ha viszont nappal is ágyban me
 
 ### Mit csináljak, ha hajnalban ébredek fel, és nem tudok visszaaludni?
 
-Ugyanaz a szabály érvényes: ne nézd az órát, és ha kb. 20 perc után sem jön az álom, kelj fel egy kis időre. A hajnali felébredés gyakran a stresszhez kötődik. Erről bővebben: [Krónikus stressz: tünetek és út vissza a nyugalomhoz](/blog/kronikus-stressz-tunetei).
+Ugyanaz a szabály érvényes: ne nézd az órát, és ha úgy érzed, hogy már kb. 20 perce nem jön az álom, kelj fel egy kis időre. Nem kell hozzá órát nézned: elég a saját becslésed. A hajnali felébredés gyakran a stresszhez kötődik. Erről bővebben: [Krónikus stressz: tünetek és út vissza a nyugalomhoz](/blog/kronikus-stressz-tunetei).
 
 ## Kezdd el ma este
 

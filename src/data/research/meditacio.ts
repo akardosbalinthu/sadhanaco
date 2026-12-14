@@ -585,7 +585,7 @@ export const RESEARCH_MEDITACIO: ResearchEntry[] = [
     n: "8 fő",
     topic: "meditacio",
     finding:
-      "Jóga nidra közben PET-vizsgálattal fokozott dopamin-felszabadulást mértek az agy striátumában, a csökkent cselekvési késztetés élményével párhuzamosan.",
+      "Jóga nidrá közben PET-vizsgálattal fokozott dopamin-felszabadulást mértek az agy striátumában, a csökkent cselekvési késztetés élményével párhuzamosan.",
     limits:
       "Nyolc tapasztalt gyakorló; egyetlen mérés.",
     cite: ["Kjaer"],
@@ -1042,7 +1042,7 @@ export const RESEARCH_MEDITACIO: ResearchEntry[] = [
     n: "11 fő",
     topic: "meditacio",
     finding:
-      "Poszttraumás stresszel élő veteránok egy jóga nidra-alapú (iRest) program után kevesebb dühről, szorongásról és érzelmi reaktivitásról, és több nyugalomról számoltak be.",
+      "Poszttraumás stresszel élő veteránok egy jóga nidrá-alapú (iRest) program után kevesebb dühről, szorongásról és érzelmi reaktivitásról, és több nyugalomról számoltak be.",
     limits:
       "Kis minta, kvalitatív megvalósíthatósági vizsgálat kontrollcsoport nélkül.",
     cite: ["Stankovic"],

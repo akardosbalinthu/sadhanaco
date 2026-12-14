@@ -272,7 +272,7 @@ export const STATES: Record<
     label: "Kimerült, kiégés felé",
     feeling: "Fáradtság, amit az alvás sem old, ingerlékenység, üresség.",
     direction: "Mély, fekvő pihenés, vezetett relaxáció, erőfeszítés nélküli gyakorlatok.",
-    why: "A fekvő, vezetett relaxáció (jóga nidra, NSDR, testpásztázás) csökkenti az izomtónust és a szimpatikus aktivációt; kis vizsgálatokban javította az alvásminőséget és a regenerációt. Itt a cél nem a teljesítmény, hanem a pihenés.",
+    why: "A fekvő, vezetett relaxáció (jóga nidrá, NSDR, testpásztázás) csökkenti az izomtónust és a szimpatikus aktivációt; kis vizsgálatokban javította az alvásminőséget és a regenerációt. Itt a cél nem a teljesítmény, hanem a pihenés.",
   },
   onkritikus: {
     label: "Önkritikus, magányos, sebzett",

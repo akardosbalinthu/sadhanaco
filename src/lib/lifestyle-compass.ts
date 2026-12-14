@@ -244,7 +244,7 @@ export const PILLARS: PillarText[] = [
         verdict: "Jó alapra építhetsz.",
         start: "Figyeld meg, mi rontja el a rosszabb éjszakákat: a késői képernyő, a késő esti étkezés, a koffein vagy a fejben pörgő gondolatok.",
         steps: [
-          "Délután kettő után kerüld a koffeint.",
+          "Az utolsó koffeines italt legalább 6 órával lefekvés előtt idd meg (este 10-es lefekvésnél délután 4-ig).",
           "A hálószoba legyen sötét, csendes és inkább hűvös.",
           "Ha a gondolataid nem hagynak elaludni, lefekvés előtt írd le egy papírra, mi maradt nyitva.",
         ],
@@ -263,7 +263,7 @@ export const PILLARS: PillarText[] = [
       "Ma csak figyeld meg, mikor fekszel le és mikor kelsz.",
       "Válassz egy ébredési időt, és holnap tartsd.",
       "Lefekvés előtt fél órával tedd le a telefont.",
-      "Délután kettő után ne igyál koffeint.",
+      "Számold ki, mikor ihatod meg az utolsó koffeines italt: legalább 6 órával lefekvés előtt, és ma tartsd is magad hozzá.",
       "Este írd le egy papírra, mi maradt nyitva, és mi az első lépés holnap.",
       "Lefekvés előtt öt perc lassú légzés, hosszabb kilégzéssel.",
       "Nézz vissza: melyik változtatás után ébredtél a legjobban? Azt tartsd meg.",

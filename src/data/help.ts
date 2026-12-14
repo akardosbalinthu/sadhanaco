@@ -17,6 +17,13 @@ export const HELPLINES: Helpline[] = [
     for: "Ha életveszély van: önsértés, öngyilkossági szándék, súlyos rosszullét, baleset.",
   },
   {
+    name: "Központi orvosi ügyelet",
+    number: "1830",
+    tel: "1830",
+    when: "Rendelési időn kívül (hétköznap 16 és 8 óra között, hétvégén és ünnepnap egész nap), ingyenes",
+    for: "Ha sürgős, de nem életveszélyes testi panaszod van, és nem érsz el háziorvost, például el nem múló szívdobogás vagy zsibbadás gyakorlás után. Életveszélyben a 112-t hívd.",
+  },
+  {
     name: "Lelki elsősegély-telefonszolgálat",
     number: "116-123",
     tel: "116123",

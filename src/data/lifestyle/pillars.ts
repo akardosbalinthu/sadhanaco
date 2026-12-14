@@ -68,7 +68,7 @@ export const LIFESTYLE_PILLARS: LifestylePillar[] = [
       { claim: "Aki keveset alszik, az hozzászokik.", answer: "A szubjektív álmosság csökkenhet, de a laboratóriumi mérésekben a figyelem és a reakcióidő tartós alvásmegvonás alatt is romlik." },
     ],
     yoga:
-      "Lefekvés előtt a lassú, megnyújtott kilégzésű légzés és a fekve végzett, vezetett relaxáció (például a jóga nidra) segíthet lecsendesedni. Ezek az alvás feltételeit javíthatják, de tartós álmatlanságban nem helyettesítik a szakember által vezetett kezelést.",
+      "Lefekvés előtt a lassú, megnyújtott kilégzésű légzés és a fekve végzett, vezetett relaxáció (például a jóga nidrá) segíthet lecsendesedni. Ezek az alvás feltételeit javíthatják, de tartós álmatlanságban nem helyettesítik a szakember által vezetett kezelést.",
   },
   {
     id: "stressz",

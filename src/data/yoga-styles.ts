@@ -152,14 +152,14 @@ export const YOGA_STYLES: YogaStyle[] = [
     aka: "Bihari jógaiskola",
     origin: "Swami Satyananda Saraswati (1923-2009), Swami Sivánanda tanítványa alapította a Bihari Jógaiskolát (Munger, India) 1964-ben.",
     character:
-      "A testhelyzetek mellett nagy hangsúlyt kap a légzés, a koncentráció és a relaxáció. A jóga nidra mai, elterjedt formája ebből az iskolából származik.",
+      "A testhelyzetek mellett nagy hangsúlyt kap a légzés, a koncentráció és a relaxáció. A jóga nidrá mai, elterjedt formája ebből az iskolából származik.",
     classes: "Ászanák, légzőgyakorlat, koncentrációs gyakorlat és vezetett relaxáció.",
     tempo: "lassu",
     intensity: 1,
     goals: ["nyugalom", "legzes-meditacio"],
     suits: "Annak, aki a mozgás mellett a relaxációra és a figyelem gyakorlására is vágyik.",
     caution: "Az iskola kiadványai haladó tisztító- és légzőgyakorlatokat is leírnak; ezeket csak tapasztalt oktató mellett érdemes kipróbálni.",
-    links: [{ label: "Jóga nidra a Meditációk Gyűjteményében", href: "/meditaciok/joga-nidra" }],
+    links: [{ label: "Jóga nidrá a Meditációk Gyűjteményében", href: "/meditaciok/joga-nidra" }],
   },
   {
     slug: "kundalini",
@@ -223,7 +223,7 @@ export const YOGA_STYLES: YogaStyle[] = [
     goals: ["ero", "hajlekonysag"],
     suits: "Egészséges, edzett felnőtteknek, akik bírják a meleget.",
     caution:
-      "A hőség megterheli a keringést: kiszáradás, szédülés, ájulás előfordulhat. Várandósság, szív- és érrendszeri betegség, alacsony vagy magas vérnyomás esetén előbb kérdezd meg az orvosodat; igyál előtte és utána.",
+      "A hőség megterheli a keringést: kiszáradás, szédülés, ájulás előfordulhat. Várandósság alatt ne gyakorolj fűtött teremben, mert a test túlmelegedése a magzatra is kockázatos. Szív- és érrendszeri betegség, alacsony vagy magas vérnyomás, illetve hőérzékenységet okozó gyógyszer szedése esetén előbb kérdezd meg az orvosodat. Igyál előtte és utána, és ha fejfájást, hányingert, zavartságot érzel, vagy megszűnik a verejtékezésed, azonnal hagyd el a termet, és hűtsd le magad.",
   },
   {
     slug: "power",

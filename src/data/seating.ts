@@ -352,7 +352,7 @@ export const SEATING_SITUATIONS: SeatingSituation[] = [
   {
     slug: "zsibbado-lab",
     title: "Hamar elzsibbad a lábad",
-    text: "A zsibbadást többnyire az ideg vagy az erek összenyomódása okozza a térdhajlatban vagy a lábszár külső oldalán. Emeld az ülést, válts gyakrabban helyzetet, és zsibbadó lábra ne állj rá hirtelen: előbb mozgasd át, várd meg, hogy visszatérjen az érzés.",
+    text: "A zsibbadást többnyire az ideg vagy az erek összenyomódása okozza a térdhajlatban vagy a lábszár külső oldalán. Emeld az ülést, válts gyakrabban helyzetet, és zsibbadó lábra ne állj rá hirtelen: előbb mozgasd át, várd meg, hogy visszatérjen az érzés. Ha felállás után néhány perccel is zsibbad a lábad, vagy nem tudod a lábfejed felemelni (járás közben a lábujjaid leérnek), ne ülj többet így, és fordulj orvoshoz: ez a térd alatt futó ideg nyomási sérülésének jele lehet.",
     recommended: ["szek", "terdelo-pad", "burmai-ules"],
     avoid: ["sarkon-ules", "lotusz"],
   },

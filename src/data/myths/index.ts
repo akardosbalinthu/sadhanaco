@@ -748,9 +748,9 @@ export const MYTHS: Myth[] = [
     claim: "A délutáni koffein nem zavarja az éjszakai alvást",
     verdict: "nem",
     short:
-      "Egy vizsgálatban a lefekvés előtt hat órával bevett közepes adag koffein is kb. egy órával rövidítette az alvást.",
+      "Egy vizsgálatban a lefekvés előtt hat órával bevett nagy adag (400 mg) koffein is kb. egy órával rövidítette az alvást.",
     body:
-      "Egy kontrollált vizsgálatban a közepes adag koffein lefekvéskor, valamint három vagy hat órával előtte bevéve is mérhetően rontotta az alvást; hat órával előtte bevéve is kb. egy órával rövidebb lett az alvásidő (Drake és mtsai, 2013).\n\nA résztvevők a zavart nem mindig érzékelték, az alvásmérés viszont kimutatta. Aki rosszul alszik, annak érdemes a koffeint a nap korábbi részére tenni, vagy elhagyni.",
+      "Egy kontrollált vizsgálatban a nagy adag (400 mg, kb. 3-4 csésze kávényi) koffein lefekvéskor, valamint három vagy hat órával előtte bevéve is mérhetően rontotta az alvást; hat órával előtte bevéve is kb. egy órával rövidebb lett az alvásidő (Drake és mtsai, 2013).\n\nA résztvevők a zavart nem mindig érzékelték, az alvásmérés viszont kimutatta. Kisebb adag hatása kisebb, de érzékenyeknél egy délutáni kávé is számíthat. Aki rosszul alszik, annak érdemes az utolsó koffeines italt legalább hat órával lefekvés előtt meginni, vagy a koffeint elhagyni.",
     research: ["drake-2013"],
     links: [{ kind: "fogalom", slug: "cirkadian-ritmus" }],
   },

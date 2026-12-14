@@ -55,7 +55,7 @@ const EVENTS: TimelineEvent[] = [
   { year: 1919, tradition: "indiai", title: "A csakrák nyugaton", body: "Arthur Avalon (John Woodroffe) angol fordításban kiadja a csakrákról szóló tantrikus szövegeket.", ref: { kind: "meditacio", slug: "csakra-kundalini" } },
   { year: 1910, label: "20. század eleje", tradition: "indiai", title: "Rámana Mahársi önvizsgálata", body: "Tiruvannámalaiban a „Ki vagyok én?” kérdésre épülő önvizsgálat (átma-vicsára) tanítása.", ref: { kind: "meditacio", slug: "atma-vicsara" } },
   { year: 1955, tradition: "indiai", title: "A transzcendentális meditáció", body: "Mahárisi Mahes Jógi 1955-től Indiában, 1959-től nemzetközileg tanítja a mantraalapú módszert.", ref: { kind: "meditacio", slug: "transzcendentalis-meditacio" } },
-  { year: 1965, label: "1960-70-es évek", tradition: "indiai", title: "A jóga nidra mai formája", body: "Szvámí Szatjánanda a Bihari Jógaiskolában kidolgozza a vezetett mélyrelaxáció máig használt szerkezetét.", ref: { kind: "meditacio", slug: "joga-nidra" } },
+  { year: 1965, label: "1960-70-es évek", tradition: "indiai", title: "A jóga nidrá mai formája", body: "Szvámí Szatjánanda a Bihari Jógaiskolában kidolgozza a vezetett mélyrelaxáció máig használt szerkezetét.", ref: { kind: "meditacio", slug: "joga-nidra" } },
   { year: 1969, tradition: "indiai", title: "A kundaliní-jóga nyugaton", body: "Yogi Bhajan 1969-től tanítja az Egyesült Államokban a gyors ritmusú légzést is használó kundaliní-jógát.", ref: { kind: "legzes", slug: "tuzlegzes" } },
 
   // Buddhizmus

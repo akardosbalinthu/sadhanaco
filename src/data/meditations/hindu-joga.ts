@@ -79,7 +79,7 @@ export const hinduJoga: Meditation[] = [
       period: "Hatha-jóga, 15. század (Hatha-jóga-pradípiká) · Bihar School of Yoga (20. század)",
       figures: ["Szvátmárama", "Gheranda", "Szvámí Szatjánanda Szaraszvatí"],
       texts: ["Hatha-jóga-pradípiká II. 31-32.", "Gheranda-szanhitá I. 53-54.", "Szvámí Szatjánanda: Ászana, pránájáma, mudrá, bandha"],
-      body: "A Hatha-jóga-pradípiká szerint a trátaka „a szem betegségeit gyógyítja”, és a szöveg titokként kezeli. A gyakorlat a test megtisztítására szolgáló satkarmák egyike, egyben a meditáció előkészítése.\n\nA 20. században a Bihar School of Yoga (Munger) dolgozta ki mai, széles körben tanított formáját külső (bahiranga) és belső (antaranga) változattal.",
+      body: "A Hatha-jóga-pradípiká szerint a trátaka „a szem betegségeit gyógyítja”, és a szöveg titokként kezeli. Ez a kor hagyományos, nem igazolt állítása; a trátaka szembetegséget nem kezel. A gyakorlat a test megtisztítására szolgáló satkarmák egyike, egyben a meditáció előkészítése.\n\nA 20. században a Bihar School of Yoga (Munger) dolgozta ki mai, széles körben tanított formáját külső (bahiranga) és belső (antaranga) változattal.",
     },
     method: {
       anchor: "Külső trátakában gyertyaláng, fekete pont, szimbólum vagy a hold; belső trátakában a tárgy utóképe vagy vizualizált képe.",
@@ -296,7 +296,7 @@ export const hinduJoga: Meditation[] = [
   {
     slug: "joga-nidra",
     number: 51,
-    name: "Jóga nidra (jógikus alvás)",
+    name: "Jóga nidrá (jógikus alvás)",
     original: { text: "Yoga nidrā", language: "szanszkrit" },
     international: "Yoga Nidra",
     tradition: "hindu-joga",
@@ -311,8 +311,8 @@ export const hinduJoga: Meditation[] = [
     history: {
       period: "Tantrikus gyökerek · mai formájában Szvámí Szatjánanda, 1960-70-es évek",
       figures: ["Szvámí Szatjánanda Szaraszvatí (1923-2009)", "Szvámí Sivánanda", "Richard Miller (iRest)"],
-      texts: ["Szvámí Szatjánanda: Jóga nidra (1976)", "Mándúkja-upanisad (a tudat négy állapota)", "Richard Miller: iRest jóga nidra"],
-      body: "A „jóga nidra” kifejezés régi szövegekben is szerepel, de a mai, szisztematikus módszert Szvámí Szatjánanda dolgozta ki a Bihar School of Yoga-ban, a tantrikus nyásza (a test részeibe helyezett mantra) gyakorlatból és a nyugati relaxációs módszerekből merítve.\n\nRichard Miller iRest nevű változatát az amerikai hadsereg és veteránügyi kórházak is alkalmazzák poszttraumás stressz kiegészítő kezelésére.",
+      texts: ["Szvámí Szatjánanda: Jóga nidrá (1976)", "Mándúkja-upanisad (a tudat négy állapota)", "Richard Miller: iRest jóga nidrá"],
+      body: "A „jóga nidrá” kifejezés régi szövegekben is szerepel, de a mai, szisztematikus módszert Szvámí Szatjánanda dolgozta ki a Bihar School of Yoga-ban, a tantrikus nyásza (a test részeibe helyezett mantra) gyakorlatból és a nyugati relaxációs módszerekből merítve.\n\nRichard Miller iRest nevű változatát az amerikai hadsereg és veteránügyi kórházak is alkalmazzák poszttraumás stressz kiegészítő kezelésére.",
     },
     method: {
       anchor: "A vezető hangja által irányított figyelem: a testrészek sorrendje, a légzés, az érzetek és a képek.",
@@ -321,7 +321,7 @@ export const hinduJoga: Meditation[] = [
         "Ha a gyakorló elalszik, ez nem kudarc; a hagyomány szerint a tudatosság idővel stabilabbá válik. A felmerülő gondolatokat a vezetés ritmusa szorítja ki.",
     },
     science: {
-      body: "Kjaer és munkatársai (2002, Cognitive Brain Research) 8 résztvevős PET-vizsgálata szerint jóga nidra közben a ventrális striátumban a dopamin-felszabadulás nőtt (a kötődési adatokból becsült érték kb. 65 százalék), és ehhez a tudatosság megmaradása és a csökkent cselekvési késztetés társult. Kisebb vizsgálatok javult alvásminőséget, csökkent szorongást és stresszt írtak le, és pilotvizsgálatok poszttraumás stresszben is ígéretesek (Stankovic, 2011).\n\nA fekvő, vezetett relaxáció csökkenti a szimpatikus aktivációt és az izomtónust.",
+      body: "Kjaer és munkatársai (2002, Cognitive Brain Research) 8 résztvevős PET-vizsgálata szerint jóga nidrá közben a ventrális striátumban a dopamin-felszabadulás nőtt (a kötődési adatokból becsült érték kb. 65 százalék), és ehhez a tudatosság megmaradása és a csökkent cselekvési késztetés társult. Kisebb vizsgálatok javult alvásminőséget, csökkent szorongást és stresszt írtak le, és pilotvizsgálatok poszttraumás stresszben is ígéretesek (Stankovic, 2011).\n\nA fekvő, vezetett relaxáció csökkenti a szimpatikus aktivációt és az izomtónust.",
       mechanisms: [
         "Dopamin-felszabadulás a ventrális striátumban (Kjaer, 2002)",
         "Mély izomrelaxáció, paraszimpatikus túlsúly",
@@ -786,7 +786,7 @@ export const hinduJoga: Meditation[] = [
     },
     method: {
       anchor: "A gerinc, a csakrák és a légzés összekapcsolása; a szemöldökköz.",
-      body: "A rendszer előkészítő gyakorlatokkal kezdődik (az SRF hagyományában pl. energetizáló gyakorlatok, a „Hong-Szau” koncentrációs technika és az „OM” technika). A beavatás után a gyakorló a krija-pránájámát végzi: a légzéssel együtt a figyelmet a gerinc mentén mozgatja fel és le, a hagyomány szerint a pránát a csakrák között keringetve.\n\nA technika részleteit a hagyomány csak beavatottaknak adja át, és ehhez fogadalmat is kapcsol. A gyakorlás a ciklusok számának fokozatos növelésével, magasabb krija-fokozatokkal folytatódik.",
+      body: "A rendszer előkészítő gyakorlatokkal kezdődik (az SRF hagyományában pl. energizáló gyakorlatok (Energization Exercises), a „Hong-Szau” koncentrációs technika és az „OM” technika). A beavatás után a gyakorló a krija-pránájámát végzi: a légzéssel együtt a figyelmet a gerinc mentén mozgatja fel és le, a hagyomány szerint a pránát a csakrák között keringetve.\n\nA technika részleteit a hagyomány csak beavatottaknak adja át, és ehhez fogadalmat is kapcsol. A gyakorlás a ciklusok számának fokozatos növelésével, magasabb krija-fokozatokkal folytatódik.",
       handling:
         "A gondolatokat a légzés ritmusa és a gerincre irányuló figyelem csendesíti; a gyakorlás végén a gyakorló csendben, a szemöldökközre figyelve pihen meg.",
     },
@@ -901,7 +901,7 @@ export const hinduJoga: Meditation[] = [
       period: "20. század második fele, Munger (Bihar, India)",
       figures: ["Szvámí Szatjánanda Szaraszvatí (1923-2009)", "Szvámí Nirandzsanánanda Szaraszvatí"],
       texts: ["Szvámí Szatjánanda: Meditations from the Tantras (1974)"],
-      body: "Szvámí Szatjánanda a hagyományos tantrikus és jógagyakorlatokat rövid, lépésekre bontott technikákká rendezte. A kája szthairjam a test stabilitását (szthira) helyezi előtérbe, amelyet Patandzsali az ászana fő ismérveként említ.\n\nA bihari iskola tanításában a meditációs ülések gyakori bevezetője, az antar mauna és a jóga nidra mellett.",
+      body: "Szvámí Szatjánanda a hagyományos tantrikus és jógagyakorlatokat rövid, lépésekre bontott technikákká rendezte. A kája szthairjam a test stabilitását (szthira) helyezi előtérbe, amelyet Patandzsali az ászana fő ismérveként említ.\n\nA bihari iskola tanításában a meditációs ülések gyakori bevezetője, az antar mauna és a jóga nidrá mellett.",
     },
     method: {
       anchor: "A mozdulatlan test egésze, a talajjal érintkező pontok és a test körvonalai.",

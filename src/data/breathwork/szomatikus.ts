@@ -261,6 +261,7 @@ export const szomatikus: Breathwork[] = [
       rate: "kb. 6/perc",
       pattern: "Nyugodt orrbelégzés, majd egyenletes hangadás (zümmögés) egy vízbe merített szilikoncsövön át, amíg a víz egyenletesen bugyog; később csúszó hangok, dallamok.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 2, 3], default: 2 },
     },
     summary:
       "Hangadás egy vízbe merített szilikoncsövön keresztül: a cső és a víz ellenállása félig elzárja a hangcsatornát, ami csökkenti a hangszalagok terhelését és javítja a légzés és a hang összehangolását. Finn eredetű hangterápiás módszer, amelyet logopédusok és énektanárok egyaránt használnak.",

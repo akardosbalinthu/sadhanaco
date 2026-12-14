@@ -263,8 +263,8 @@ export function BreathPacer({ steps, dose = DEFAULT_DOSE, advanced = false }: { 
               <label className="flex gap-3 text-sm leading-relaxed text-ink">
                 <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-forest" />
                 <span>
-                  Elolvastam az adatlap kontraindikációit, egyik kizáró ok sem vonatkozik rám, és nem vízben, nem járművezetés
-                  közben, hanem ülve vagy fekve gyakorlok. Ha szédülést, zsibbadást, légszomjat, mellkasi panaszt vagy rossz
+                  Elolvastam az adatlap kontraindikációit, egyik kizáró ok sem vonatkozik rám, és az ütemezőt nem vízben és nem
+                  járművezetés közben használom (vezetés közben a képernyőt figyelni is veszélyes), hanem ülve vagy fekve gyakorlok. Ha szédülést, zsibbadást, légszomjat, mellkasi panaszt vagy rossz
                   közérzetet érzek, azonnal abbahagyom, és visszatérek a természetes légzéshez.
                   {advanced
                     ? " Tudom, hogy ez haladó technika: csak akkor gyakorlom egyedül, ha az alaplégzések már biztosan mennek, és a tartás közben sem kapkodok levegő után."

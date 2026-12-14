@@ -249,9 +249,9 @@ export const osho: Meditation[] = [
         "A gondolatok és ítéletek (hogy nézek ki?) elengedése a gyakorlat része; az érzelmek a mozgásban fejeződnek ki.",
     },
     science: {
-      body: "A Natarajra nincs célzott kutatás. A táncterápia és a táncos mozgás metaanalízisei (Koch és mtsai, 2019, Frontiers in Psychology) a depresszió és a szorongás csökkenését, valamint az életminőség javulását mutatták ki. A ritmikus, intenzív mozgás endorfin- és endokannabinoid-felszabadulással jár, majd a fekvés a paraszimpatikus visszarendeződést segíti.",
+      body: "A Natarajra nincs célzott kutatás. A táncterápia és a táncos mozgás metaanalízisei (Koch és mtsai, 2019, Frontiers in Psychology) a depresszió és a szorongás csökkenését, valamint az életminőség javulását mutatták ki. A ritmikus, intenzív mozgás kis vizsgálatok szerint az endokannabinoid- és az endorfinrendszer aktiválódásával járhat, majd a fekvés a paraszimpatikus visszarendeződést segíti.",
       mechanisms: [
-        "Aerob mozgás: endorfin- és endokannabinoid-felszabadulás",
+        "Aerob mozgás: feltételezett endokannabinoid- és endorfinhatás (kis vizsgálatok)",
         "Az önmegfigyelő, kritikus gondolkodás csökkenése flow-élményben",
         "Mozgás utáni paraszimpatikus visszarendeződés",
       ],
@@ -506,7 +506,7 @@ export const osho: Meditation[] = [
     science: {
       body: "Erre a technikára nincs célzott kutatás. A nevetés-jóga és a nevetésterápia vizsgálatai a stressz és a depressziós tünetek csökkenését írták le (pl. van der Wal és Kok, 2019, Social Science & Medicine metaanalízis), bár a bizonyíték mérsékelt. A sírás kutatásai szerint a sírás egyes helyzetekben önmegnyugtató, paraszimpatikus hatású lehet (Gračanin és mtsai, 2014, Frontiers in Psychology).\n\nA háromhetes intenzív érzelmi munka kockázatait (elárasztás, destabilizáció) a kutatások nem vizsgálták.",
       mechanisms: [
-        "Nevetés: endorfin-felszabadulás, stresszcsökkenés",
+        "Nevetés: stresszcsökkenés; egy kis, 2017-es PET-vizsgálat a közös nevetés után a szervezet saját opioidjainak felszabadulására utaló jelet írt le",
         "Sírás: lehetséges önmegnyugtató, paraszimpatikus hatás",
         "Érzelmi kifejezés, majd nyitott monitorozás",
       ],
@@ -702,7 +702,7 @@ export const osho: Meditation[] = [
     science: {
       body: "Erre a technikára nincs célzott kutatás. A helyben futás aerob terhelés, amely hangulatjavító hatású; a szemmozgásokkal kapcsolatban az EMDR-kutatások szerint a kétoldali szemmozgás csökkentheti az érzelmi emlékek intenzitását, de ez a mechanizmus itt nem vizsgált.\n\nA mozgás utáni csend a paraszimpatikus visszarendeződést segítheti.",
       mechanisms: [
-        "Aerob mozgás: endorfin-felszabadulás, hangulatjavulás",
+        "Aerob mozgás: hangulatjavulás (feltételezett endokannabinoid- és endorfinhatás)",
         "Ritmikus, körkörös mozgás: vesztibuláris stimuláció",
         "Szűkülő figyelmi fókusz, majd csend",
       ],

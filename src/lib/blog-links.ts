@@ -67,6 +67,7 @@ const CURATED: Record<string, string> = {
   "body scan": "/meditaciok/body-scan",
   "MBSR": "/meditaciok/mbsr",
   "tudatos jelenlét alapú stresszcsökkentés": "/meditaciok/mbsr",
+  "jóga nidrá": "/meditaciok/joga-nidra",
   "jóga nidra": "/meditaciok/joga-nidra",
   "jóganidra": "/meditaciok/joga-nidra",
   "szerető kedvesség meditáció": "/meditaciok/metta",

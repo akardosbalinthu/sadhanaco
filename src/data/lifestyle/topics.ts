@@ -252,15 +252,15 @@ export const LIFESTYLE_TOPICS: LifestyleTopic[] = [
     pillar: "alvas",
     title: "Koffein és alvás",
     short:
-      "A koffein hatása órákig tart: egy kísérletben a lefekvés előtt 6 órával bevett koffein is kb. egy órával rövidítette az alvást. Az alvásorvosi ajánlás legalább 6 óra szünetet javasol lefekvés előtt.",
+      "A koffein hatása órákig tart: egy kísérletben a lefekvés előtt 6 órával bevett nagy adag (400 mg) koffein is kb. egy órával rövidítette az alvást. Az alvásorvosi ajánlás legalább 6 óra szünetet javasol lefekvés előtt.",
     body:
-      "A koffein a fáradtságérzetet jelző adenozin hatását gátolja, és a felezési ideje felnőtteknél többnyire 3-7 óra. Egy kísérletben közepes adag (400 mg) koffein lefekvéskor, 3 vagy 6 órával előtte is mérhetően rontotta az alvást; 6 órával előtte bevéve is kb. egy órával rövidebb lett az alvásidő (Drake és mtsai, 2013).\n\nKoffein a kávé mellett a fekete és a zöld teában, a kólában, az energiaitalokban és a csokoládéban is van. Az érzékenység egyénenként nagyon eltérő, és a rendszeres fogyasztó nem mindig érzi, hogy a délutáni koffein rontja az alvását.",
+      "A koffein a fáradtságérzetet jelző adenozin hatását gátolja, és a felezési ideje felnőtteknél többnyire 3-7 óra. Egy kísérletben nagy adag (400 mg, kb. 3-4 csésze kávényi) koffein lefekvéskor, 3 vagy 6 órával előtte is mérhetően rontotta az alvást; 6 órával előtte bevéve is kb. egy órával rövidebb lett az alvásidő (Drake és mtsai, 2013).\n\nKoffein a kávé mellett a fekete és a zöld teában, a kólában, az energiaitalokban és a csokoládéban is van. Az érzékenység egyénenként nagyon eltérő, és a rendszeres fogyasztó nem mindig érzi, hogy a délutáni koffein rontja az alvását.",
     steps: [
       "Az utolsó koffeintartalmú italt legkésőbb 6 órával lefekvés előtt fogyaszd.",
       "Délután válassz koffeinmentes italt, például gyógyteát vagy vizet.",
       "Ha rosszul alszol, próbáld ki két hétig koffein nélkül a délutánokat, és figyeld meg a különbséget.",
     ],
-    help: "Várandósság alatt a WHO napi legfeljebb 300 mg koffeint javasol; szívritmuszavarban beszélj orvosoddal a koffeinről.",
+    help: "Várandósság és szoptatás alatt az Európai Élelmiszerbiztonsági Hatóság (EFSA) napi legfeljebb 200 mg koffeint tart biztonságosnak, ez nagyjából két csésze kávé. Szívritmuszavarban beszélj orvosoddal a koffeinről.",
     research: ["drake-2013"],
     evidence: "elozetes",
   },

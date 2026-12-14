@@ -63,7 +63,7 @@ export const JOGA: GlossaryEntry[] = [
     short:
       "A jóga nyolc ágának ötödike: az érzékek visszavonása a külső tárgyakról, ahogy a teknős behúzza a végtagjait. A külső figyelemtől a belső felé fordulás átmenete.",
     body:
-      "A gyakorlatban nem az érzékelés kikapcsolását jelenti, hanem azt, hogy a hangok, a látvány és a testi ingerek nem rántják el a figyelmet. A jóga nidra és sok relaxációs gyakorlat ezt a lépést gyakoroltatja.",
+      "A gyakorlatban nem az érzékelés kikapcsolását jelenti, hanem azt, hogy a hangok, a látvány és a testi ingerek nem rántják el a figyelmet. A jóga nidrá és sok relaxációs gyakorlat ezt a lépést gyakoroltatja.",
     related: ["dharana", "a-joga-nyolc-aga"],
     match: ["pratjáhár*"],
   },
@@ -83,10 +83,10 @@ export const JOGA: GlossaryEntry[] = [
     slug: "dhjana",
     term: "Dhjána",
     original: "dhyāna",
-    synonyms: ["meditáció", "csan", "zen"],
+    synonyms: ["meditáció", "elmélyedés"],
     category: "joga",
     short:
-      "A jóga nyolc ágának hetedike: a figyelem töretlen áramlása a tárgy felé. A szó a meditáció klasszikus neve; kínai alakja a csan, japán alakja a zen.",
+      "A jóga nyolc ágának hetedike: a figyelem töretlen áramlása a tárgy felé. A szó a meditáció klasszikus neve; belőle ered a kínai csan és a japán zen iskola neve.",
     body:
       "Patandzsalinál a dhjána a dháraná folytatása: a figyelem már nem szakadozik. A buddhista hagyományban a rokon páli dzshána szó az elmélyedés meghatározott fokozatait jelöli.",
     related: ["dharana", "szamadhi", "dzshana"],
@@ -283,10 +283,10 @@ export const JOGA: GlossaryEntry[] = [
     slug: "kumbhaka",
     term: "Kumbhaka",
     original: "kumbhaka",
-    synonyms: ["légzésvisszatartás", "antara kumbhaka", "báhja kumbhaka"],
+    synonyms: ["légzésvisszatartás", "antar kumbhaka", "báhja kumbhaka"],
     category: "joga",
     short:
-      "Légzésvisszatartás a pránájámában. Belégzés utáni (teltségi, antara) és kilégzés utáni (ürességi, báhja) formája van; a hagyomány szerint a pránájáma lényege.",
+      "Légzésvisszatartás a pránájámában. Belégzés utáni (teltségi, antar) és kilégzés utáni (ürességi, báhja) formája van; a hagyomány szerint a pránájáma lényege.",
     body:
       "Rövid, könnyed visszatartás a legtöbb ember számára biztonságos. A hosszú, préseléssel vagy zárakkal végzett visszatartás viszont emeli a mellkasi nyomást és a vérnyomást, a túllégzés utáni visszatartás pedig hirtelen tudatvesztéshez vezethet.\n\nAz adatlapok a 4 másodperces vagy hosszabb tartásokat külön kockázati jelöléssel látják el.",
     related: ["pranajama", "bandha", "hiperkapnia", "valsalva-manover"],

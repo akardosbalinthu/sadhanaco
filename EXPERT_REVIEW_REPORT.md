@@ -28,6 +28,37 @@ Ez a kör elsősorban a 3. kör (2026. december 13., 14:22 UTC) után született
 
 ---
 
+## Javítások állapota (2026. december 14.)
+
+A jelentés összes 🟠 és 🟡 tétele, és a 3. kör nyitott tételei javítva (a fejléc „csak olvasás” megjegyzése a vizsgálatra vonatkozik). Ellenőrzés a javítás után: `tsc`, és mind a 18 ellenőrző szkript hiba és figyelmeztetés nélkül.
+
+| Tétel | Javítás |
+|---|---|
+| 3.1 Éjszakai pánikroham | A blogpiszkozatban a javasolt szöveg: testi ok kizárása, első alkalomnál vagy szokatlan panasznál 112, visszatérő esetben háziorvos |
+| 3.2 Koffein várandósság alatt | `lifestyle/topics.ts`: EFSA, napi 200 mg (kb. két csésze kávé), várandósság és szoptatás alatt |
+| 3.3 Forró jóga | `yoga-styles.ts`: várandósság alatt kerülendő; szívbetegség, vérnyomásprobléma, hőérzékenyítő gyógyszer esetén orvosi egyeztetés; a hőártalom megállási jelei |
+| 3.4 Ütemező kezdő ritmusa | Megnyújtott kilégzés 4:6, doboz- és taktikai légzés 3-3-3-3, háromszöglégzés 3-3-3, anuloma viloma 4:4 (a haladó ritmus a leírásban marad); saját adagolás 16 adatlapon (1-2-3 vagy 1-3-5 perc), a 10 perc sehol nem lépi túl a kezdő ajánlást; fordított hasi légzés 3 vagy 5 perc |
+| 3.5 PHQ-9 | A jegyzet a 116-123-as vonalra és a 112-re utal |
+| 3.6 Drake-vizsgálat | Blog, tévhit, életmód-témalap: „nagy adag (400 mg, kb. 3-4 csésze kávényi)” |
+| 3.7 Koffein-időzítés | Blog és Életmód-térkép: „legalább 6 órával lefekvés előtt (este 10-es lefekvésnél délután 4-ig)” |
+| 3.8 Óra és 20 perc | „Ha úgy érzed, hogy már kb. 20 perce nem jön az álom … elég a saját becslésed” (két helyen) |
+| 3.9 Lábak a falon | Várandóssági és reflux-szabály a cikkben |
+| 3.10 Nyugtalan láb | Új sor a „Fordulj orvoshoz” listában |
+| 3.11 Orvosi ügyelet | `help.ts`: Központi orvosi ügyelet, 1830 (OMSZ, országos, ingyenes; rendelési időn kívül) |
+| 3.12 HRV | Béta-blokkoló, pacemaker, pitvarfibrilláció mondata |
+| 3.13 Zsibbadó láb | Lábfejejtés (a peroneális ideg nyomása) megállási jelként |
+| 3.14 PSQI | Hét összetevő, a szubjektív alvásminőséggel |
+| 3.15 „Biztonságos légzés” | „Kíméletes légzés” a Tréning oldalán, a SEO-leírásban, a bevezető levelekben és a `training-path.ts`-ben |
+| 3. kör, endorfin | `osho.ts`: feltételes mód, a nevetésnél a 2017-es PET-vizsgálat pontos eredménye |
+| 3. kör, kemoreceptorok | `hatha.ts`, `kundalini.ts`: „kis vizsgálatok szerint … csökkenhet” |
+| 3. kör, terminológia | légzési alkalózis, Bohr-hatás, állzár, antar kumbhaka, energizáló gyakorlatok, dhjána szinonimái, jóga nidrá (egységesen); hiperventiláció a blogpiszkozatban |
+| 3. kör, trátaka | A gyógyító állítás mellé: „a kor hagyományos, nem igazolt állítása; a trátaka szembetegséget nem kezel” |
+| 3. kör, vezetés | Az ütemező nyilatkozata: nem vízben és nem járművezetés közben |
+| Közzétett blogcikkek | Migráció: `supabase/migrations/20261214100000_blog_terminology.sql` (hiperventiláció, jóga nidrá); élesen még nincs alkalmazva |
+| Lektori lista (`docs/lektori-lista-2026-12-13.md`) | Emberi lektorálást igényel, kóddal nem zárható le |
+
+---
+
 ## 1. Bizottsági összefoglaló és pontszámok
 
 | Terület | Pontszám | Indoklás |

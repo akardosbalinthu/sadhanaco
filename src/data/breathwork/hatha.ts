@@ -101,18 +101,19 @@ export const hatha: Breathwork[] = [
     goals: ["stressz", "fokusz", "alvas", "hrv"],
     states: ["ragodo", "alvas", "teljesitmeny"],
     rhythm: {
-      ratio: "4:0:6:0",
+      ratio: "4:0:4:0",
       steps: [
         { kind: "be", seconds: 4, label: "Bal orrlyukon be" },
-        { kind: "ki", seconds: 6, label: "Jobb orrlyukon ki" },
+        { kind: "ki", seconds: 4, label: "Jobb orrlyukon ki" },
         { kind: "be", seconds: 4, label: "Jobb orrlyukon be" },
-        { kind: "ki", seconds: 6, label: "Bal orrlyukon ki" },
+        { kind: "ki", seconds: 4, label: "Bal orrlyukon ki" },
       ],
       route: "valtott",
       routeNote: "be a balon, ki a jobbon, be a jobbon, ki a balon (egy teljes kör)",
-      rate: "kb. 5-7/perc",
-      pattern: "Egy kör két légvétel: bal be, jobb ki, jobb be, bal ki. Kezdetben egyenlő (1:1), később megnyújtott kilégzéssel (1:2).",
+      rate: "kb. 7-8/perc",
+      pattern: "Egy kör két légvétel: bal be, jobb ki, jobb be, bal ki. Kezdetben egyenlő (1:1, ezt vezeti az ütemező), később megnyújtott kilégzéssel (1:2).",
       pacer: true,
+      dose: { unit: "perc", options: [1, 3, 5], default: 3 },
     },
     summary:
       "Lassú, egyenletes légzés felváltva a bal és a jobb orrlyukon, az ujjakkal váltva a zárást, légzésvisszatartás nélkül. A nádí sódhana kezdő formája, amely a figyelmet összegyűjti, és a légzést lassú, egyenletes ritmusba rendezi.",
@@ -216,7 +217,7 @@ export const hatha: Breathwork[] = [
       cycle: "Egy kör: bal be, tartás, jobb ki, jobb be, tartás, bal ki. Kezdőknek 5-10 kör 1:1:2 arányban; az arányt hetek alatt 1:2:2, majd 1:3:2, végül 1:4:2 felé nyújtják.",
     },
     science: {
-      body: "A rövid légzésvisszatartások és a lassú ritmus együtt a légzésszámot percenként 2-4 légvételre csökkentik, ami enyhe CO2-emelkedéssel (hiperkapnia) és a kemoreceptorok fokozatos deszenzitizálásával jár. A váltott orrlyukas légzés vizsgálatai (pl. Telles és mtsai, 2014) a vérnyomás és a szívfrekvencia csökkenését írták le; a hosszú kumbhakás formák élettani hatásait kevesen vizsgálták.\n\nA belső tartás alatt a mellkasi nyomás nő, a vénás visszaáramlás és a szív töltése átmenetileg csökken; a tartás végén a vérnyomás emelkedhet. Ezért a hosszú visszatartás szívbetegségben nem ajánlott.",
+      body: "A rövid légzésvisszatartások és a lassú ritmus együtt a légzésszámot percenként 2-4 légvételre csökkentik, ami enyhe CO2-emelkedéssel (hiperkapnia) jár, és rendszeres gyakorlással kis vizsgálatok szerint a kemoreceptorok CO2-érzékenysége csökkenhet. A váltott orrlyukas légzés vizsgálatai (pl. Telles és mtsai, 2014) a vérnyomás és a szívfrekvencia csökkenését írták le; a hosszú kumbhakás formák élettani hatásait kevesen vizsgálták.\n\nA belső tartás alatt a mellkasi nyomás nő, a vénás visszaáramlás és a szív töltése átmenetileg csökken; a tartás végén a vérnyomás emelkedhet. Ezért a hosszú visszatartás szívbetegségben nem ajánlott.",
       mechanisms: [
         "Nagyon lassú légzés: nagyobb HRV, baroreflex-aktiváció",
         "Enyhe hiperkapnia: CO2-tolerancia, értágulat",
@@ -276,6 +277,7 @@ export const hatha: Breathwork[] = [
       rate: "kb. 4-6/perc",
       pattern: "Lassú, egyenletes be- és kilégzés folyamatos, halk „tengerzúgás” hanggal. A klasszikus formában belső tartás és dzsálandhara bandha követi a belégzést, és a kilégzés a bal orrlyukon történik.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 3, 5], default: 3 },
     },
     summary:
       "Lassú légzés a hangrés (glottisz) enyhe szűkítésével, amely halk, súrlódó, tengerzúgásra emlékeztető hangot ad. A légúti ellenállás lassítja és hallhatóvá teszi a légzést, így a figyelem könnyen rajta marad; a jógaórák egyik leggyakoribb technikája.",
@@ -445,7 +447,7 @@ export const hatha: Breathwork[] = [
     science: {
       body: "A gyors bhasztriká jelentős hiperventilációt okoz: a vér CO2-szintje csökken, a pH emelkedik, a szimpatikus aktivitás és a szívfrekvencia nő, ezt bizsergés, melegség, élénkség kíséri. A rövid távú hatás az éberség és a reakcióidő javulása lehet.\n\nA lassú, percenként 6 légvételes bhasztriká viszont Pramanik és munkatársai (2009, Journal of Alternative and Complementary Medicine) vizsgálatában csökkentette a vérnyomást és a szívfrekvenciát, vagyis a ritmus a hatás irányát is megfordítja.",
       mechanisms: [
-        "Gyors formában: hipokapnia, respiratorikus alkalózis, szimpatikus aktiváció",
+        "Gyors formában: hipokapnia, légzési alkalózis, szimpatikus aktiváció",
         "Agyi érszűkület a hipokapnia miatt: szédülés, bizsergés",
         "Lassú formában: paraszimpatikus, vérnyomáscsökkentő hatás",
         "Kumbhaka: mellkasi nyomásemelkedés, vérnyomásingadozás",
@@ -1102,6 +1104,7 @@ export const hatha: Breathwork[] = [
       pattern:
         "Kezdő szinten egyenlő be- és kilégzés (4:0:4:0), később belső tartással (4:4:4:0), haladó szinten mind a négy fázis egyenlő (4:4:4:4), és a fázisok fokozatosan nyúlnak (5, 6, 8 mp).",
       pacer: true,
+      dose: { unit: "perc", options: [1, 3, 5], default: 5 },
     },
     summary:
       "A légzés fázisai (belégzés, kilégzés, haladó szinten a tartások is) egyenlő hosszúságúak, számolással mérve. Egyszerű, kiegyensúlyozó figyelemgyakorlat; mind a négy fázis egyenlővé tételével a modern dobozlégzés jógikus előképe.",
@@ -1177,6 +1180,7 @@ export const hatha: Breathwork[] = [
       rate: "kb. 5/perc",
       pattern: "Kezdő szinten 1:2 arányú be- és kilégzés (pl. 4:8). Haladó szinten belső tartással 1:4:2 (pl. 4:16:8), végül külső tartással 1:4:2:1.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 3, 5], default: 5 },
     },
     summary:
       "A légzési fázisok tudatosan eltérő hosszúságúak, jellemzően a kilégzés kétszer olyan hosszú, mint a belégzés, haladó szinten tartásokkal kiegészítve. A megnyújtott kilégzés miatt nyugtató hatású; a 4-7-8 légzés és a modern megnyújtott kilégzéses technikák jógikus előképe.",
@@ -1570,10 +1574,10 @@ export const hatha: Breathwork[] = [
       body: "Patandzsali a légzésszabályozás három mozzanatát írja le: a kifelé (báhja), a befelé (ábhjantara) és a megállított (sztambha) légzést. A külső visszatartás a hatha-jógában báhja kumbhaka néven ismert, és a három zár (bandha) kíséri.\n\nA „báhja pránájáma” mint önálló gyakorlat Bábá Rámdév indiai pránájáma-sorából terjedt el, ahol a hét alapgyakorlat egyike.",
     },
     method: {
-      body: "A gyakorló egyenes gerinccel ül, mélyen belélegzik, majd teljesen kilélegzik. Üres tüdővel az állát a mellkasához közelíti (torokzár), a hasfalat befelé és felfelé húzza a bordák alá (haszár), és a medencefeneket enyhén megemeli (gátzár). Kényelmes ideig így marad, majd a zárakat a gátzártól kezdve oldja, a fejét felemeli, és lassan belélegzik. Néhány természetes lélegzet után ismétel.\n\nAz gyűjtemény a technikát ismerteti; tanár nélkül, különösen a hasi zár miatt, nem ajánlott.",
+      body: "A gyakorló egyenes gerinccel ül, mélyen belélegzik, majd teljesen kilélegzik. Üres tüdővel az állát a mellkasához közelíti (állzár), a hasfalat befelé és felfelé húzza a bordák alá (haszár), és a medencefeneket enyhén megemeli (gátzár). Kényelmes ideig így marad, majd a zárakat a gátzártól kezdve oldja, a fejét felemeli, és lassan belélegzik. Néhány természetes lélegzet után ismétel.\n\nAz gyűjtemény a technikát ismerteti; tanár nélkül, különösen a hasi zár miatt, nem ajánlott.",
       mechanics: [
         "Teljes kilégzés, majd üres tüdővel végzett tartás",
-        "Dzsálandhara bandha (torokzár), uddijána bandha (haszár), múla bandha (gátzár)",
+        "Dzsálandhara bandha (állzár), uddijána bandha (haszár), múla bandha (gátzár)",
         "A hasi zár alatt negatív nyomás a mellkasban, a rekeszizom felemelkedése",
         "A zárak fordított sorrendű oldása a belégzés előtt",
       ],

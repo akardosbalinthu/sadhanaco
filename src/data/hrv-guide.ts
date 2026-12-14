@@ -28,7 +28,7 @@ export const HRV_GUIDE: HrvSection[] = [
     id: "mit-jelent",
     title: "Mit jelent a szám?",
     body:
-      "A HRV erősen egyéni: függ az életkortól, a nemtől, az edzettségtől és örökletes tényezőktől is. Két ember számát összehasonlítani ezért nem sokat mond. A saját értékeid hosszabb távú alakulása többet árul el, mint egyetlen reggel adata.\n\nRövid távon sok minden lenyomja: az esti alkohol, a késői, bőséges vacsora, a kevés alvás, a lappangó fertőzés, a megterhelő edzés és a stressz. Ha egy reggel alacsonyabb a szám, az többnyire ezek valamelyikét tükrözi, nem betegséget. A magasabb érték sem mindig jobb: bizonyos szívritmuszavarok is mérhető ingadozást okoznak.",
+      "A HRV erősen egyéni: függ az életkortól, a nemtől, az edzettségtől és örökletes tényezőktől is. Két ember számát összehasonlítani ezért nem sokat mond. A saját értékeid hosszabb távú alakulása többet árul el, mint egyetlen reggel adata.\n\nRövid távon sok minden lenyomja: az esti alkohol, a késői, bőséges vacsora, a kevés alvás, a lappangó fertőzés, a megterhelő edzés és a stressz. Ha egy reggel alacsonyabb a szám, az többnyire ezek valamelyikét tükrözi, nem betegséget. A magasabb érték sem mindig jobb: bizonyos szívritmuszavarok is mérhető ingadozást okoznak. Szívritmust befolyásoló gyógyszer (például béta-blokkoló), pacemaker vagy pitvarfibrilláció mellett a szám nem a szokásos módon értelmezhető; erről a kezelőorvosodat kérdezd.",
   },
   {
     id: "legzes",

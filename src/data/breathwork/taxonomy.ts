@@ -126,7 +126,7 @@ export const EFFECTS: Record<BreathEffectId, { label: string; short: string; des
   hiperventillacios: {
     label: "Hiperventilációs, hipokapniás-alkalizáló",
     short: "Hiperventilációs",
-    description: "A szükségletnél nagyobb légzésperctérfogat: a vér CO2-szintje csökken, a pH emelkedik (respiratorikus alkalózis), az agyi erek szűkülnek.",
+    description: "A szükségletnél nagyobb légzésperctérfogat: a vér CO2-szintje csökken, a pH emelkedik (légzési alkalózis), az agyi erek szűkülnek.",
   },
   huto: {
     label: "Hűtő, hőszabályozó",

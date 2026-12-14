@@ -47,9 +47,9 @@ export const kundalini: Breathwork[] = [
       cycle: "Kezdőknek 30-60 mp, 1-3 alkalommal, köztük nyugodt légzés; a krijákban 1-3 perc, haladó gyakorlásban akár 11 perc.",
     },
     science: {
-      body: "A tűzlégzésre kevés célzott vizsgálat van; élettanilag a gyors, pumpáló légzés a percenkénti légzéstérfogatot növeli, ami hipokapniához, enyhe respiratorikus alkalózishoz, szimpatikus aktivációhoz és melegségérzethez vezet. Peng és munkatársai (1999, International Journal of Cardiology) kundaliní-meditáció alatt a szívfrekvencia kifejezett ingadozását mérték.\n\nA kapálabhátinál leírt kockázatok (légmell kockázata tüdőbetegeknél, vérnyomás-emelkedés) itt is érvényesek; ha a légvételek valóban kicsik, a hiperventiláció mérsékeltebb.",
+      body: "A tűzlégzésre kevés célzott vizsgálat van; élettanilag a gyors, pumpáló légzés a percenkénti légzéstérfogatot növeli, ami hipokapniához, enyhe légzési alkalózishoz, szimpatikus aktivációhoz és melegségérzethez vezet. Peng és munkatársai (1999, International Journal of Cardiology) kundaliní-meditáció alatt a szívfrekvencia kifejezett ingadozását mérték.\n\nA kapálabhátinál leírt kockázatok (légmell kockázata tüdőbetegeknél, vérnyomás-emelkedés) itt is érvényesek; ha a légvételek valóban kicsik, a hiperventiláció mérsékeltebb.",
       mechanisms: [
-        "Fokozott ventiláció: hipokapnia, respiratorikus alkalózis",
+        "Fokozott ventiláció: hipokapnia, légzési alkalózis",
         "Szimpatikus aktiváció: magasabb szívfrekvencia, éberség",
         "Hasizom- és rekeszizom-munka",
       ],
@@ -200,7 +200,7 @@ export const kundalini: Breathwork[] = [
       cycle: "Folyamatos légzés 3-11 percig (haladóknak 31 percig); a fázisok hossza hetek, hónapok alatt nő.",
     },
     science: {
-      body: "Percenként egy légvételnél a percenkénti légzéstérfogat jóval kisebb, mint nyugalomban, ezért a vér CO2-szintje emelkedik (hiperkapnia), az oxigénszint enyhén csökkenhet. Ez légszomjat okoz, amelynek tűrése a kemoreceptorok fokozatos deszenzitizálását jelenti. A rendkívül lassú légzésnél a szívritmus és a vérnyomás hosszú periódusú ingadozása is megváltozik.\n\nAz egyperces légzésre nincs célzott vizsgálat; a 4-6/perces légzés kutatásai nem vihetők át közvetlenül erre a szélsőségesen lassú ritmusra.",
+      body: "Percenként egy légvételnél a percenkénti légzéstérfogat jóval kisebb, mint nyugalomban, ezért a vér CO2-szintje emelkedik (hiperkapnia), az oxigénszint enyhén csökkenhet. Ez légszomjat okoz; rendszeres gyakorlással kis vizsgálatok szerint a kemoreceptorok CO2-érzékenysége csökkenhet, és a légszomj tűrése javulhat. A rendkívül lassú légzésnél a szívritmus és a vérnyomás hosszú periódusú ingadozása is megváltozik.\n\nAz egyperces légzésre nincs célzott vizsgálat; a 4-6/perces légzés kutatásai nem vihetők át közvetlenül erre a szélsőségesen lassú ritmusra.",
       mechanisms: [
         "Hiperkapnia: CO2-tolerancia, értágulat",
         "Erős akaratlagos légzésszabályozás, figyelmi terhelés",
@@ -274,7 +274,7 @@ export const kundalini: Breathwork[] = [
     science: {
       body: "Az ágyúlégzésre nincs célzott vizsgálat. A gyors szájlégzés a tűzlégzésnél nagyobb percenkénti légzéstérfogatot eredményezhet, ezért erősebb hipokapniát, szédülést, bizsergést okozhat. Az ajaknyílás ellenállása a kilégzést kissé lassítja, de a gyors ritmus miatt ez nem nyugtató hatású.",
       mechanisms: [
-        "Fokozott ventiláció: hipokapnia, respiratorikus alkalózis",
+        "Fokozott ventiláció: hipokapnia, légzési alkalózis",
         "Szimpatikus aktiváció",
         "Szájlégzés: kiszáradt nyálkahártya, kevesebb NO",
       ],
@@ -331,6 +331,7 @@ export const kundalini: Breathwork[] = [
       pattern:
         "A belégzés 4 egyenlő, rövid szippantásból áll, a kilégzés egyetlen, hosszabb szakasz (4:1). Változatok: 4 szippantás be, 4 ki; 8 be, 1 ki; 8 be, 8 ki. A nyugtató változatban a kilégzés is szakaszos és lassú.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 2, 3], default: 3 },
     },
     summary:
       "A belégzés több rövid, egyenlő szippantásra bomlik (jellemzően négyre), a kilégzés egyetlen, hosszabb áramlás. Ritmikus, figyelmet összegyűjtő, a szakaszos belégzés hangsúlya miatt élénkítő hatású technika; a kundaliní-jóga gyakran mantrával kíséri.",
@@ -406,6 +407,7 @@ export const kundalini: Breathwork[] = [
       rate: "kb. 7-8/perc",
       pattern: "Belégzés szűk, csücsörített ajaknyíláson át, magas, halk füttyhanggal, kilégzés orron. Egyes gyakorlatsorokban a kilégzés fütyülő, a belégzés orron át történik.",
       pacer: true,
+      dose: { unit: "perc", options: [1, 2, 3], default: 3 },
     },
     summary:
       "A belégzés (vagy egyes változatokban a kilégzés) szűkre csücsörített ajkakon át, magas, halk füttyhanggal történik. A hang erős figyelmi horgony, a szűk nyílás lassítja és hűti a légáramlást; a tanítási anyag a torok és a pajzsmirigy területével kapcsolja össze.",

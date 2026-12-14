@@ -107,6 +107,7 @@ export const taoista: Breathwork[] = [
       rate: "kb. 6-8/perc",
       pattern: "Belégzéskor az alhas enyhén befelé húzódik és a gát felemelkedik, kilégzéskor mindkettő elenged; a mozgáshoz kötve az erőkifejtés a kilégzésre esik.",
       pacer: true,
+      dose: { unit: "perc", options: [3, 5], default: 3 },
     },
     summary:
       "A természetes hasi légzés ellentéte: belégzéskor az alhas enyhén befelé húzódik és a gát felemelkedik, kilégzéskor elenged. A belső harcművészetek és a taoista alkímia légzése, amely a hasűri nyomást tudatosan szabályozza, és a törzs stabilitását segíti az erőkifejtés közben.",
