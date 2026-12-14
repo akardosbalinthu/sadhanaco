@@ -1,8 +1,10 @@
 # A Jelenlét Alapjai: az ingyenes bevezető 16 levele (14 nap, 14 lecke)
 
-Felépítés (2026. december 12., Bálint kérése): üdvözlő levél a megerősítéskor (0. nap, nem lecke), 14 napig naponta egy lecke, a 15. napon a továbblépő, értékesítő levél (három út: aki most kezdte, annak az egynapos Tréning, Bevezetés a Jelenlétbe; aki előbb személyesen megismerne, annak a Meditációs Est; aki évek óta meditál, annak a Skool). A leckék tárgysorának végén: „(Jelenlét Alapozó 14/X. nap)”; az üdvözlő és a továbblépő levélben nincs jelölés. A levelek alján (a záró levél kivételével) a három lehetőség: elsősorban a Meditációs Est (bármelyik alkalomra be lehet kapcsolódni), utána az egynapos Tréning, végül a Skool.
+Felépítés (2026. december 12., Bálint kérése): üdvözlő levél a megerősítéskor (0. nap, nem lecke), 14 napig naponta egy lecke, a 15. napon a továbblépő, értékesítő levél (három út: aki most kezdte, annak az egynapos Tréning, Bevezetés a Jelenlétbe; aki előbb személyesen megismerne, annak a Meditációs Est; aki évek óta meditál, annak a Skool). A leckék tárgysorának végén: „(X. nap a 14-ből)”; az üdvözlő és a továbblépő levélben nincs jelölés.
 
-Ütemezés: 1. levél a megerősítéskor, utána minden reggel 4:30-kor (1–15. nap). Forrás: `src/lib/intro-letters.ts`. Minden levél alján a leiratkozó link.
+> **Javítások a Resend-audit után (2026. december 14., `RESEND_COURSE_AUDIT.md`):** a levelek mérvadó szövege a `src/lib/intro-letters.ts`; az alábbi szövegek a 2026. december 12-i állapotot mutatják, és több ponton eltérnek tőle. Változások: kiküldés reggel 6:00-kor (helyi idő); a megerősítés a weboldalon egy gombbal történik (a link csak megnyitja az oldalt); a leckék alján nincs állandó, három lehetőséget kínáló ajánlósor, csak a 7. levélben (Meditációs Est) és a 11. levélben (Tréning) egy rövid utóirat; minden levél előre jelzi a következő napot; biztonsági kiegészítések (várandósság: fekvő és csavaró helyzetek, nyaki megállás, külső horgony és túlterhelés a meditációknál, lelki elsősegély 116-123, 112); a záró levél Skool-része tömörebb.
+
+Ütemezés: 1. levél a megerősítéskor, utána minden reggel 6:00-kor (1–15. nap). Forrás: `src/lib/intro-letters.ts`. Minden levél alján a leiratkozó link.
 
 ## 1. levél (azonnal): Kezdjük egy perccel
 

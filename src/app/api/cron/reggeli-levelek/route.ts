@@ -8,7 +8,7 @@ export const maxDuration = 60;
 
 /**
  * Negyedóránkénti futás (2026. december 10.): az ingyenes bevezető esedékes levelei, minden feliratkozónak a saját helyi
- * ideje szerinti reggel 4:30-kor (az időpontot az adatbázis számolja: _intro_next_morning). Előretekintés nincs, csak a már
+ * ideje szerinti reggel 6:00-kor (az időpontot az adatbázis számolja: _intro_next_morning). Előretekintés nincs, csak a már
  * esedékes levelek mennek. Az adatbázis ütemezője hívja (pg_cron + pg_net) a Vaultban tárolt kulccsal; a CRON_SECRET is jó.
  */
 export async function GET(req: NextRequest) {

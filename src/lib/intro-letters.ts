@@ -1,6 +1,7 @@
 import "server-only";
 import { approxHuf, COMMUNITY, MEMBERSHIPS } from "@/lib/community";
 import { INTRO } from "@/lib/intro";
+import { emailButton, emailShell, escapeHtml as esc } from "@/lib/email";
 import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
 import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
 import { TRAINING_GUARANTEE, TRAINING_INCLUDES, TRAINING_PRICE_HUF, trainingPath } from "@/lib/training-path";
@@ -30,7 +31,7 @@ export type IntroLetter = { subject: string; preview: string; blocks: Block[] };
 
 /** Biztonsági lábléc: minden levél végén megjelenik, hogy a később bekapcsolódó vagy az első levelet kihagyó olvasó is lássa. */
 const SAFETY_NOTE =
-  "Ha bármelyik feladat közben fájdalmat érzel, szédülsz vagy kellemetlenül érzed magad, hagyd abba, és lélegezz természetesen. Ha mozgásszervi, szív- vagy légzőszervi betegséged van, vagy várandós vagy, a mozgásos feladatok előtt kérdezd meg az orvosodat. A levelek nem helyettesítik az orvosi vizsgálatot és kezelést.";
+  "Ha bármelyik feladat közben fájdalmat érzel, szédülsz vagy kellemetlenül érzed magad, hagyd abba, és lélegezz természetesen. Ha a befelé figyelés erős félelmet, régi emlékeket vagy nehéz érzelmeket hoz, nyisd ki a szemed, érezd a talpad, és hagyd abba a mai gyakorlást. Ha várandós vagy, krónikus betegséggel élsz, vagy pszichés kezelés alatt állsz, a feladatok előtt kérdezd meg az orvosodat. Ha lelki krízisben vagy, hívd a 116-123-as lelki elsősegély-vonalat, vagy a 112-t. A levelek nem helyettesítik az orvosi vizsgálatot és kezelést.";
 
 /** „27 dollártól (kb. 9 000 Ft)”: a legolcsóbb havi tagság, a Skool-árazás szerint (`MEMBERSHIPS`). */
 const SKOOL_FROM_USD = Math.min(...MEMBERSHIPS.map((m) => m.monthlyUsd));
@@ -42,11 +43,12 @@ const training = "https://akardosbalint.hu/elo-esemenyek";
 const eveningsUrl = "https://akardosbalint.hu/elo-esemenyek#nyilt-estek";
 
 /**
- * A tárgysor vége (2026. december 12., Bálint kérése): „(Jelenlét Alapozó 14/X. nap)”. Az 1. levél a megerősítéskor megy,
- * ez a 0. nap, ezért annak a tárgyában nincs jelölés; a 2–15. levél az 1–14. nap.
+ * A tárgysor vége (2026. december 12., Bálint kérése; 2026. december 14-től rövidebb, Resend-audit 3.7): „(X. nap a 14-ből)”.
+ * Telefonon a tárgysor eleje látszik, ezért a jelölés rövid, és a magyarban szokatlan „14/X.” alak helyett természetes.
+ * Az 1. levél a megerősítéskor megy, ez a 0. nap, ezért annak a tárgyában nincs jelölés; a 2–15. levél az 1–14. nap.
  */
 export const introDayLabel = (step: number) =>
-  step > 1 && step <= INTRO.days + 1 ? `Jelenlét Alapozó ${INTRO.days}/${step - 1}. nap` : null;
+  step > 1 && step <= INTRO.days + 1 ? `${step - 1}. nap a ${INTRO.days}-ből` : null;
 
 const SITE_BASE = "https://akardosbalint.hu";
 
@@ -85,6 +87,10 @@ export const INTRO_LETTERS: IntroLetter[] = [
       {
         p: "Sokan ott akadnak el, hogy rögtön egy húszperces meditációval kezdenek, és a harmadik napon feladják. Ha a tested átmozgatott, a légzésed nyugodt, és tudod, hogyan ülj, a meditáció sokkal könnyebben megy.",
       },
+      { h: "Mielőtt elkezded" },
+      {
+        p: "A feladatok kíméletesek, de nem helyettesítik az orvosi vagy pszichológiai ellátást. Ha bármelyik közben fájdalmat érzel, szédülsz, vagy túl sok lesz, hagyd abba, és lélegezz természetesen. Ha várandós vagy, krónikus betegséggel élsz, vagy pszichés kezelés alatt állsz, a mozgásos és a légzéses feladatok előtt kérdezd meg az orvosodat.",
+      },
       { h: "Mai feladat (1 perc)" },
       { p: "Ülj le kényelmesen, és állíts be egy egyperces időzítőt. Ne csinálj semmit, csak figyeld meg:" },
       {
@@ -110,7 +116,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         p: "Amikor sok minden nyom egyszerre, a tested reagál, gyakran már azelőtt, hogy tudatosan észrevennéd. Összeszorul az állkapocs, felhúzódik a váll, megfeszül a has, vagy egy pillanatra visszatartod a levegőt.",
       },
       {
-        p: "Az Upāya Társaságban az első leckében megnézzük, mi történik ilyenkor benned. Ahhoz, hogy ez a tudás a hétköznapokban is használható legyen, előbb meg kell tanulnod észrevenni a saját jelzéseidet. A következő napok mozgásos, légzési és figyelemfejlesztő feladatai is erre a képességre épülnek.",
+        p: "Hogy ezt a hétköznapokban is használni tudd, előbb meg kell tanulnod észrevenni a saját jelzéseidet. A következő napok mozgásos, légzési és figyelemfejlesztő feladatai is erre a képességre épülnek.",
       },
       { h: "Mai feladat (3 × 30 másodperc)" },
       { p: "Ma háromszor állj meg egy pillanatra: reggel, napközben és este. Mindegyik alkalommal nézz végig a testeden:" },
@@ -124,6 +130,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { p: "Ne javíts ki semmit, csak vedd észre. Ha valahol feszültséget találsz, az nem hiba. Egy jelzés, amelyet most már látsz." },
       { p: "Írd meg válaszlevélben, hol találtad a legtöbb feszültséget. Minden levelet elolvasok." },
+      { p: "Holnap kijelöljük a helyet és az időpontot, ahol a következő két hét gyakorlása történik." },
       { p: "Bálint" },
     ],
   },
@@ -142,7 +149,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { h: "A hely" },
       {
-        p: "Nem kell hozzá külön szoba. Elég egy sarok, ahol kinyújthatod a karod, és lefekhetsz egy takaróra, mellette egy szék vagy egy párna, ahol néhány percig nem zavarnak. Ha mindig ugyanott gyakorolsz, a tested idővel magától ráhangolódik.",
+        p: "Nem kell hozzá külön szoba. Elég egy sarok, ahol kinyújthatod a karod, és lefekhetsz egy takaróra. Mellé egy szék vagy egy párna, és néhány perc, amikor nem zavarnak. Ha mindig ugyanott gyakorolsz, a tested idővel magától ráhangolódik.",
       },
       { h: "Mai feladat (5 perc)" },
       {
@@ -153,6 +160,9 @@ export const INTRO_LETTERS: IntroLetter[] = [
         ],
       },
       { p: "Ennyi. Most csak a helyet és az időt építjük fel, a tartalom holnap kezdődik, a mozgással." },
+      {
+        p: "Ha egy nap kimarad, nem kell pótolnod. Csak folytasd a következő levéllel, ott, ahol épp tartasz. A levelek a postafiókodban maradnak, bármikor visszatérhetsz hozzájuk.",
+      },
       { p: "Írd meg válaszlevélben, mikor és hol fogsz gyakorolni. Ami le van írva, az nagyobb eséllyel meg is valósul." },
       { p: "Bálint" },
     ],
@@ -174,13 +184,14 @@ export const INTRO_LETTERS: IntroLetter[] = [
       {
         ol: [
           "Vállkörzés: emeld a vállad a füled felé, húzd hátra, engedd le. Ötször hátrafelé, ötször előre.",
-          "Nyak: lassan döntsd a fejed jobbra, a fület a váll felé, majd balra. Mindkét oldalon három nyugodt légzésnyi ideig maradj.",
+          "Nyak: lassan döntsd a fejed jobbra, a fület a váll felé, majd balra. Mindkét oldalon három nyugodt légzésnyi ideig maradj. Ha a karodba zsibbadás vagy fájdalom sugárzik, állj meg.",
           "Törzscsavarás: ülve vagy állva fordulj lassan jobbra, majd balra, a csípőd maradjon előre. Mindkét irányba ötször.",
           "Nyújtózás: kulcsold össze az ujjaidat, és nyújtsd a karod a fejed fölé, mintha reggel ébredés után nyújtóznál. Három légzésnyi ideig.",
         ],
       },
       { p: "Lassan dolgozz, rándítás nélkül. A mozdulat ott álljon meg, ahol még kellemes. Nem az a cél, hogy messzire juss, hanem hogy érezd, mi mozdul." },
       { p: "Ha egész nap ülsz, a nap folyamán még egyszer-kétszer ismételd meg. Írd meg válaszlevélben, melyik mozdulat esett a legjobban." },
+      { p: "Holnap a gerinced hat mozgásirányát nézzük meg, széken ülve." },
       { p: "Bálint" },
     ],
   },
@@ -208,7 +219,9 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { p: "Ha a földön kényelmesebb, négykézláb is végezheted ugyanezeket a mozdulatokat. A lényeg a lassúság és az, hogy a mozdulat kövesse a légzést." },
       { p: "Ha csontritkulásod vagy friss porckorongsérved van, a kerekített hátú előrehajlást és a csavarást csak kis mozdulattal végezd, vagy hagyd ki. Ha a hátadban vagy a lábadban éles, szúró vagy kisugárzó fájdalmat érzel, állj meg." },
+      { p: "Várandósság alatt a csavarást nyitott irányba végezd: jobbra fordulva a jobb kezed kerüljön a szék háttámlájára, így a hasad szabad marad." },
       { p: "Írd meg válaszlevélben, melyik irány volt a legmerevebb." },
+      { p: "Holnap két egyszerű gyakorlat jön az erőért és az egyensúlyért." },
       { p: "Bálint" },
     ],
   },
@@ -234,6 +247,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { p: "Az egy lábon állás közben gyorsan kiderül, hová kalandozik a figyelmed: ha elgondolkodsz, megbillensz. Ez már a meditáció előszobája." },
       { p: "Írd meg válaszlevélben, melyik lábadon volt könnyebb állni." },
+      { p: "Holnap megkeressük a neked kényelmes ülést, mert erre épül a légzés és a meditáció." },
       { p: "Bálint" },
     ],
   },
@@ -259,7 +273,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { h: "Mai feladat (2 perc mozgás és 3 × 2 perc ülés)" },
       {
-        p: "Először végezd el a tegnapelőtti gerincmozgatást két percben. Utána a gyakorlóhelyeden próbálj ki háromféle ülést, mindegyiket 2 percig: széken, párnán, és a falnak támaszkodva. Figyeld, melyikben tudsz a legkevesebb mocorgással, nyugodtan ülni. Az lesz a te ülésed.",
+        p: "Először végezd el a tegnapelőtti gerincmozgatást két percben. Utána a gyakorlóhelyeden próbálj ki háromféle ülést, mindegyiket 2 percig: széken, párnán, és a falnak támaszkodva. Figyeld, melyikben tudsz a legkevesebb mocorgással nyugodtan ülni. Az lesz a te ülésed.",
       },
       { p: "Melyik ülés lett a tiéd? Írd meg válaszlevélben. Holnaptól ebben az ülésben folytatjuk, a légzéssel." },
       { p: "Bálint" },
@@ -272,7 +286,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
     blocks: [
       { p: "Kedves {név}!" },
       {
-        p: "A mozgás után a jógában a légzés, a pránájáma következik. Az Upāya Társaságban a légzőgyakorlatok azzal indulnak, hogy tudatosan irányítod, hová érkezzen a levegő. Ehhez előbb érezned kell, hogyan mozdul most a tested, amikor lélegzel.",
+        p: "A mozgás után a jógában a légzés, a pránájáma következik. Ha az elmúlt napokban nem jutott időd a mozgásra, semmi baj: a mai feladat anélkül is működik. A légzőgyakorlatok azzal indulnak, hogy tudatosan irányítod, hová érkezzen a levegő. Ehhez előbb érezned kell, hogyan mozdul most a tested, amikor lélegzel.",
       },
       {
         p: "A légzés fő izma a rekeszizom, egy kupola alakú izom a tüdő alatt. Belégzéskor lesüllyed, ezért nyugodt légzésnél a has és az alsó bordák mozdulnak a legtöbbet. Stresszben sokan inkább a mellkas felső részével, a nyak és a váll izmait is használva lélegeznek. Ma ezt térképezzük fel, változtatás nélkül.",
@@ -290,7 +304,11 @@ export const INTRO_LETTERS: IntroLetter[] = [
         p: "Ne akarj semmit elérni. Lehet, hogy az egyik helyen sokat érzel, a másikon szinte semmit. Éppen erre vagyunk kíváncsiak.",
       },
       { p: "Ha van kedved, a végén maradj még egy percig, a kezed nélkül, és figyeld az egész tested mozgását." },
+      {
+        p: "Ha várandós vagy, a második felétől ne feküdj sokáig a hátadon: végezd a feladatot oldalt fekve vagy félig ülve, a hátad mögött párnákkal. Ha a hanyatt fekvés kényelmetlen, ugyanezt széken ülve is megfigyelheted.",
+      },
       { p: "Írd meg válaszlevélben, hol érezted a legtöbb mozgást, és hol a legkevesebbet." },
+      { p: "Holnap megnézzük, miért érdemes orron át lélegezni." },
       { p: "Bálint" },
     ],
   },
@@ -301,12 +319,12 @@ export const INTRO_LETTERS: IntroLetter[] = [
     blocks: [
       { p: "Kedves {név}!" },
       {
-        p: "A jógikus légzőgyakorlatok szinte mindig orron át történnek. Ennek élettani oka van. Az orrüreg megszűri, felmelegíti és párásítja a levegőt, mielőtt a tüdődbe érne. Az orrmelléküregek ráadásul nitrogén-monoxidot termelnek, amely orrlégzéskor a tüdőbe jut, és ott a vérerek tágulását segíti. Szájlégzésnél ez elmarad.",
+        p: "A jógikus légzőgyakorlatok szinte mindig orron át történnek. Ennek élettani oka van. Az orrüreg megszűri, felmelegíti és párásítja a levegőt, mielőtt a tüdődbe érne. Az orrmelléküregek ráadásul nitrogén-monoxidot termelnek, amely orrlégzéskor a tüdőbe jut, és ott a jól szellőző részek vérereinek tágulását segíti. Szájlégzésnél ennek nagy része elmarad.",
       },
       {
         p: "Az orrlégzés természetesen lassabb is, mert az orr nagyobb ellenállást jelent a levegőnek. Aki stresszben van, gyakran észrevétlenül szájon át, gyorsabban és felületesebben lélegzik. Az életmódorvoslás szemével ez a stresszkezelés egyik legegyszerűbb kiindulópontja.",
       },
-      { h: "Mai feladat (3 perc ülve, és figyelem napközben)" },
+      { h: "Mai feladat (3 perc ülve és figyelem napközben)" },
       {
         ul: [
           "Ülj le a saját ülésedben, csukd be a szád, és lélegezz 3 percig csak orron át, a saját tempódban. Figyeld, hol érzed a levegőt: az orrlyukaidban, a torkodban, a hasadban.",
@@ -315,17 +333,18 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { p: "Ha az orrod eldugult, vagy nehezen kapsz levegőt, ne erőltesd. Ilyenkor lélegezz úgy, ahogy kényelmes." },
       { p: "Írd meg válaszlevélben, mikor vetted észre, hogy szájon át lélegzel." },
+      { p: "Holnap egy egyszerű ritmust tanulsz, amellyel lassíthatod a légzésed." },
       { p: "Bálint" },
     ],
   },
   // 10. Légzés 3
   {
-    subject: "A hosszabb kilégzés megnyugtat",
+    subject: "Hogyan segít megnyugodni a hosszabb kilégzés?",
     preview: "A kilégzés a tested saját fékje.",
     blocks: [
       { p: "Kedves {név}!" },
       {
-        p: "Figyeld meg egyszer a pulzusodat lassú légzés közben: belégzéskor kicsit gyorsul, kilégzéskor kicsit lassul. Ezt a természetes ingadozást a bolygóideg, a nervus vagus szabályozza, amely a szervezet nyugalmi, regeneráló üzemmódjáért felel. Ha a kilégzésed hosszabb, mint a belégzésed, többet időzöl ebben a lassító szakaszban.",
+        p: "Figyeld meg egyszer a pulzusodat lassú légzés közben: belégzéskor kicsit gyorsul, kilégzéskor kicsit lassul. Ezt a természetes ingadozást főként a bolygóideg, a nervus vagus közvetíti, amely a szervezet nyugalmi, regeneráló működésének egyik fő idege. Ha a kilégzésed kicsit hosszabb, mint a belégzésed, és közben lassan lélegzel, a tested könnyebben vált ebbe a nyugalmi működésbe.",
       },
       {
         p: "A jógikus légzőgyakorlatok egy része ezt a mechanizmust használja, az életmódorvoslásban pedig a stresszkezelés egyik alapeszköze. A lassú, nyugodt légzés vizsgálatokban növelte a szívfrekvencia-variabilitást, amely a szervezet alkalmazkodóképességének és a vagus működésének egyik mérhető jele.",
@@ -342,6 +361,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { p: "Ha szédülsz, vagy úgy érzed, nem kapsz elég levegőt, állj meg, és lélegezz természetesen. Rövidebb számolással próbáld újra." },
       { p: "Ezt bármikor használhatod a hétköznapokban is: egy nehéz beszélgetés előtt, dugóban, vagy lefekvés előtt. Írd meg válaszlevélben, hogyan érezted magad utána." },
+      { p: "Holnap egy még lassabb, kutatásokban sokat vizsgált ritmus jön." },
       { p: "Bálint" },
     ],
   },
@@ -361,7 +381,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       {
         ol: [
           "Kezdd a vállkörzéssel és a gerinc hat irányával, két percben.",
-          "Ülj le a saját ülésedben, és lélegezz orron át, hasba.",
+          "Ülj le a saját ülésedben, és lélegezz orron át, úgy, hogy belégzéskor a hasad és az alsó bordáid mozduljanak.",
           "Belégzés 5 másodpercig, kilégzés 5 másodpercig. Számolhatsz magadban, vagy használhatsz egy időzítőt.",
           "Ha az 5 másodperc sok, kezdd 4-gyel. A légzés legyen puha és csendes, ne mély és erőltetett.",
           "Folytasd 5 percig, aztán engedd el a ritmust.",
@@ -369,6 +389,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
       },
       { p: "Ha szédülsz vagy feszültnek érzed magad tőle, rövidíts a számoláson, vagy térj vissza a természetes légzéshez." },
       { p: "Ez a ritmus este, lefekvés előtt is jól működik. Írd meg válaszlevélben, mikor próbáltad ki, és mit vettél észre." },
+      { p: "Holnap a légzésről a figyelemre lépünk, egy pohár vízzel." },
       { p: "Bálint" },
     ],
   },
@@ -397,6 +418,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         p: "A figyelmed el fog kalandozni, mindenkié elkalandozik. Nem az a cél, hogy ez ne történjen meg. A gyakorlás az a pillanat, amikor észreveszed, és visszatérsz.",
       },
       { p: "Írd meg válaszlevélben, melyik tevékenységet választottad, és mit vettél észre közben." },
+      { p: "Holnap először figyeled csendben, ülve a légzésed, öt percig." },
       { p: "Bálint" },
     ],
   },
@@ -407,7 +429,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
     blocks: [
       { p: "Kedves {név}!" },
       {
-        p: "Egy több mint kétezer ember bevonásával készült vizsgálatban a résztvevők figyelme az ébren töltött idő közel felében nem azon járt, amit éppen csináltak, és ezekben a pillanatokban általában kevésbé érezték jól magukat. Az agyban ilyenkor egy jellemző agyi hálózat, az úgynevezett alapértelmezett hálózat aktív: ez tervez, emlékezik, és sokszor rágódik.",
+        p: "Egy több mint kétezer ember bevonásával készült vizsgálatban a résztvevők figyelme az ébren töltött idő közel felében nem azon járt, amit éppen csináltak, és ezekben a pillanatokban általában kevésbé érezték jól magukat. Ilyenkor az agyban jellemzően az úgynevezett alapértelmezett hálózat aktívabb, amelynek működése a tervezéssel, az emlékekkel és a rágódással jár együtt.",
       },
       {
         p: "A meditáció nem kikapcsolja a gondolatokat, hanem gyakoroltatja a visszatérést. Egy nagy, a JAMA Internal Medicine folyóiratban megjelent összefoglaló szerint a figyelemre épülő meditációs programok mérsékelten csökkentették a szorongás, a lehangoltság és a fájdalom tüneteit. Az életmódorvoslásban ez a stresszkezelés pillérének egyik eszköze.",
@@ -421,8 +443,12 @@ export const INTRO_LETTERS: IntroLetter[] = [
           "Folytasd 5 percig, egy halk időzítővel.",
         ],
       },
+      {
+        p: "Ha a légzésre figyelve szorongani kezdesz, vagy pánikrohamaid szoktak lenni, válassz külső kapaszkodót: a talpad érintkezését a földdel, vagy a hangokat körülötted. Nyitott szemmel is gyakorolhatsz. Ha erős félelem, régi emlék vagy nehéz érzelem jön elő, nyisd ki a szemed, nézz körül, és hagyd abba a mai gyakorlást. Ez nem kudarc, hanem jó önszabályozás.",
+      },
       { p: "Lehet, hogy ötször, lehet, hogy ötvenszer kalandozol el. Mindegyik visszatérés egy ismétlés, mint az edzésben egy-egy guggolás." },
       { p: "Írd meg válaszlevélben, hová kalandozott a legtöbbször a figyelmed: tervezésbe, emlékekbe vagy valami másba." },
+      { p: "Holnap kicsit tovább ülünk, és megnézzük, mit kezdj a nyugtalansággal és az álmossággal." },
       { p: "Bálint" },
     ],
   },
@@ -440,7 +466,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
         ul: [
           "Viszketés, zsibbadás: először csak figyeld meg. Ha nem múlik, lassan, tudatosan mozdulj, aztán ülj vissza.",
           "Nyugtalanság, unalom: teljesen természetes. Vedd észre, nevezd meg magadban („nyugtalanság”), és maradj.",
-          "Erős érzelem, félelem, régi emlékek: nyisd ki a szemed, érezd a talpad és az ülésed, nézz körül. Ha nem csillapodik, hagyd abba a mai gyakorlást, és mozogj egy kicsit. Ez nem kudarc, hanem jó önszabályozás.",
+          "Erős érzelem, félelem, régi emlékek: nyisd ki a szemed, érezd a talpad és az ülésed, nézz körül. Ha nem csillapodik, hagyd abba a mai gyakorlást, és mozogj egy kicsit. Ez nem kudarc, hanem jó önszabályozás. Ha a nehéz érzés napokig veled marad, vagy krízisben vagy, kérj segítséget: a 116-123-as lelki elsősegély-vonal éjjel-nappal hívható.",
           "Álmosság: egyenesítsd ki a hátad, nyisd ki kicsit a szemed, és nézz a földre magad elé. Ha rendszeresen elálmosodsz, az arra is jelzés lehet, hogy kevés az alvásod. A felnőtteknek éjszakánként hét és kilenc óra közötti alvás ajánlott.",
         ],
       },
@@ -543,19 +569,11 @@ export const INTRO_LETTERS: IntroLetter[] = [
       {
         p: "Ha évek óta meditálsz, és csak kíváncsi voltál a bevezetőre, vagy fel akartad frissíteni az alapokat: gyere az Upāya Társaságba, az online közösségembe a Skoolon. Itt végigjárhatod a fő programomat, az Út a Belső Szabadságig három modulját: Jelenlét, Tudatosság, Szabadság. Mindegyik modulban egy tréning és egy 8+1 hetes integrációs program vár, hogy amit megértettél, a hétköznapjaidban is működjön.",
       },
-      { p: "A közösségben ezen felül:" },
       {
-        ul: [
-          "hetente élő közös meditáció, amelyet felvételről is meghallgathatsz,",
-          "havonta kérdezz-felelek a gyakorlás közben felmerült kérdésekről,",
-          "lótuszülés mesterkurzus, a térd és a csípő védelmével,",
-          "ászana-videótár: a saját reggeli és esti rutinom, valamint 10, 15 és 30 perces átmozgató gyakorlások,",
-          "egészséges recepttár a hétköznapokra,",
-          "havi közös túra Magyarországon, és negyedévente személyes társasági találkozó Budapesten.",
-        ],
+        p: "A közösségben hetente élő közös meditáció, havonta kérdezz-felelek, ászana-videótár és egészséges recepttár vár, valamint havi közös túra és negyedévente személyes társasági találkozó Budapesten.",
       },
       {
-        p: `A tagság havonta ${SKOOL_FROM}, és bármikor lemondható. Éves előfizetéssel 2 hónap ingyen jár, és ajándékba 4×60 perc egyéni konzultáció (csatlakozáskor, majd negyedévente).`,
+        p: `A tagság havonta ${SKOOL_FROM}, és bármikor lemondható. Éves előfizetéssel 2 hónap ingyen jár, és ajándékba 4 × 60 perc egyéni konzultáció (csatlakozáskor, majd negyedévente).`,
       },
       { button: { label: "Csatlakozom az Upāya Társasághoz", href: skool, secondary: true } },
       {
@@ -566,7 +584,19 @@ export const INTRO_LETTERS: IntroLetter[] = [
   },
 ];
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/** Az utóirat a 7. levélben (6. nap) a Meditációs Estről, a 11. levélben (10. nap) az egynapos Tréningről. */
+const POSTSCRIPTS: Record<number, { lead: string; label: string; href: string }> = {
+  7: {
+    lead: "Ha élőben is gyakorolnál velem: havonta egy estére összegyűlünk Budapesten egy kis csoporttal, és együtt meditálunk, minden hónapban más témával. Tapasztalat nem kell, bármelyik alkalomhoz csatlakozhatsz.",
+    label: "Megnézem a következő Meditációs Estet",
+    href: eveningsUrl,
+  },
+  11: {
+    lead: "Ha egy nap alatt biztos alapokra tennéd a gyakorlásod, gyere el a Bevezetés a Jelenlétbe Tréningre. Megtanulsz egy kíméletes, stresszes pillanatokban is jól használható légzést és egy könnyű meditációt reggelre és estére, a napot pedig egy vezetett mély pihenéssel zárjuk.",
+    label: "Megnézem a Bevezető Tréninget",
+    href: training,
+  },
+};
 
 /** Egy levél HTML- és szövegváltozata, a leiratkozó linkkel a láblécben. */
 export function renderIntroLetter(
@@ -578,7 +608,6 @@ export function renderIntroLetter(
   const letter = INTRO_LETTERS[step - 1];
   if (!letter) throw new Error(`Nincs ${step}. levél.`);
   const fill = (s: string) => s.replace(/\{név\}/g, firstName);
-  const font = "font-family:Georgia,serif;font-size:17px;line-height:1.65;color:#1f2421";
   const html: string[] = [];
   const text: string[] = [];
   const blocks: Block[] = letter.blocks.some((b) => "small" in b && b.small === SAFETY_NOTE) ? letter.blocks : [...letter.blocks, { small: SAFETY_NOTE }];
@@ -600,66 +629,38 @@ export function renderIntroLetter(
     } else if ("training" in b) {
       const t = trainingLines(ctx?.training);
       html.push(
-        `<div style="margin:8px 0 16px;padding:16px 18px;background:#f1eee6;border-radius:8px">${t.lines
+        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 16px"><tr><td bgcolor="#f1eee6" style="padding:16px 18px;background:#f1eee6;border-radius:8px">${t.lines
           .map((l) => `<p style="margin:0 0 6px">${esc(l)}</p>`)
-          .join("")}<p style="margin:16px 0 4px"><a href="${esc(t.button.href)}" style="background:#1c2520;color:#faf9f6;padding:12px 20px;border-radius:6px;text-decoration:none;font-family:Arial,sans-serif;font-size:15px">${esc(t.button.label)}</a></p></div>`,
+          .join("")}${emailButton(t.button.href, t.button.label)}</td></tr></table>`,
       );
       text.push(`${t.lines.join("\n")}\n${t.button.label}: ${t.button.href}`);
     } else if ("trainingButton" in b) {
       const t = trainingLines(ctx?.training);
-      html.push(
-        `<p style="margin:24px 0"><a href="${esc(t.button.href)}" style="background:#1c2520;color:#faf9f6;padding:12px 20px;border-radius:6px;text-decoration:none;font-family:Arial,sans-serif;font-size:15px">${esc(t.button.label)}</a></p>`,
-      );
+      html.push(emailButton(t.button.href, t.button.label));
       text.push(`${t.button.label}: ${t.button.href}`);
     } else if ("button" in b) {
-      const look = b.button.secondary
-        ? "background:#faf9f6;color:#1c2520;border:1px solid #1c2520"
-        : "background:#1c2520;color:#faf9f6";
-      html.push(
-        `<p style="margin:24px 0"><a href="${esc(b.button.href)}" style="${look};padding:12px 20px;border-radius:6px;text-decoration:none;font-family:Arial,sans-serif;font-size:15px">${esc(b.button.label)}</a></p>`,
-      );
+      html.push(emailButton(b.button.href, b.button.label, b.button.secondary ? "secondary" : "primary"));
       text.push(`${b.button.label}: ${b.button.href}`);
     }
   }
-  // Minden levél alján (az utolsó kivételével, mert az maga a továbblépésről szól) a három lehetőség, ebben a
-  // sorrendben: elsősorban a Meditációs Est (bármikor be lehet kapcsolódni), utána az egynapos tréning, végül a Skool.
-  const offers = [
-    {
-      title: "Gyakorolj velem személyesen.",
-      lead: "Havonta egy estére összegyűlünk Budapesten egy kis csoporttal, és együtt meditálunk, minden hónapban más témával és más meditációval. Tapasztalat nem kell, bármelyik alkalomhoz csatlakozhatsz, és amit ezekben a levelekben tanulsz, ott élőben, a segítségemmel gyakorolhatod.",
-      label: "Megnézem a következő Meditációs Estet",
-      href: eveningsUrl,
-    },
-    {
-      title: "Egyetlen nap, és biztos alapokon állsz.",
-      lead: "A Bevezetés a Jelenlétbe Tréningen megtanulsz egy kíméletes, a legtöbb ember számára biztonságos légzést, amely a stresszes pillanatokban is jól használható, és egy könnyű meditációt reggelre és estére. A napot egy vezetett mély pihenéssel zárjuk. Egész nap melletted vagyok, és kész tervvel mész haza.",
-      label: "Megnézem a Bevezető Tréninget",
-      href: training,
-    },
-    {
-      title: "Évek óta meditálsz? Itt a következő lépésed.",
-      lead: `Az Upāya Társaságban az Út a Belső Szabadságig programmal haladsz tovább: három modul, Jelenlét, Tudatosság és Szabadság, egy közösséggel, amely veled gyakorol. A tagság havonta ${SKOOL_FROM}.`,
-      label: "Csatlakozom a Skoolon",
-      href: skool,
-    },
-  ];
-  if (step < INTRO_LETTERS.length) {
-    offers.forEach((o, i) => {
-      const box = i === 0 ? "margin:28px 0 0;padding-top:16px;border-top:1px solid #e4e0d6" : "margin:14px 0 0";
-      html.push(
-        `<p style="${box};font-size:15px"><strong style="color:#1c2520">${esc(o.title)}</strong> ${esc(o.lead)} <a href="${esc(o.href)}" style="color:#1c2520;font-weight:bold">${esc(o.label)}</a></p>`,
-      );
-      text.push(`${o.title} ${o.lead}\n${o.label}: ${o.href}`);
-    });
+  // Ajánlás a leckékben (2026. december 14., Resend-audit 3.1): a leckék alján nincs állandó ajánlósor, csak két levélben egy
+  // rövid utóirat, a ház sorrendjében: először a Meditációs Est (bármikor be lehet kapcsolódni), később az egynapos Tréning.
+  // A teljes továbblépést az utolsó levél mutatja be (Tréning, Meditációs Est, Upāya Társaság).
+  const ps = POSTSCRIPTS[step];
+  if (ps) {
+    html.push(
+      `<p style="margin:28px 0 0;padding-top:16px;border-top:1px solid #e4e0d6;font-size:15px">P.S. ${esc(ps.lead)} <a href="${esc(ps.href)}" style="color:#1c2520;font-weight:bold">${esc(ps.label)}</a></p>`,
+    );
+    text.push(`P.S. ${ps.lead}\n${ps.label}: ${ps.href}`);
   }
   const day = introDayLabel(step);
   const footerText = `Ezt a levelet azért kapod, mert feliratkoztál az ingyenes, ${INTRO.days} napos bevezetőre${day ? ` (${day})` : ""}.`;
-  const body = `<div style="display:none;max-height:0;overflow:hidden">${esc(letter.preview)}</div>
-<div style="background:#faf9f6;padding:32px 20px"><div style="max-width:600px;margin:0 auto;${font}">
-${html.join("\n")}
+  const body = emailShell(
+    `${html.join("\n")}
 <p style="margin:32px 0 0;color:#4d544f;font-size:13px">Kardos Bálint · akardosbalint.hu</p>
-<p style="margin:12px 0 0;color:#4d544f;font-size:12px">${esc(footerText)} <a href="${esc(unsubscribeUrl)}" style="color:#4d544f">Leiratkozás</a></p>
-</div></div>`;
+<p style="margin:12px 0 0;color:#4d544f;font-size:12px">${esc(footerText)} <a href="${esc(unsubscribeUrl)}" style="color:#4d544f">Leiratkozás</a></p>`,
+    letter.preview,
+  );
   const plain = [...text, "", "Kardos Bálint · akardosbalint.hu", `${footerText} Leiratkozás: ${unsubscribeUrl}`].join("\n\n");
   return { subject: day ? `${letter.subject} (${day})` : letter.subject, html: body, text: plain };
 }

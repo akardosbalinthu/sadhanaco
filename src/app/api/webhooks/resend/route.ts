@@ -11,8 +11,20 @@ export const dynamic = "force-dynamic";
  * letiltása és hibája az admin statisztikához. 2026. december 10.: a bevezető levelei (intro_sends);
  * 2026. december 11.: minden levél a közös levélnaplóba (email_log, email_log_events).
  * Aláírás: Svix (svix-id, svix-timestamp, svix-signature), titok: RESEND_WEBHOOK_SECRET (whsec_…).
+ * 2026. december 14. (Resend-audit 5.2): spamjelentés, a Resend letiltása (suppressed) és tartós visszapattanás után a
+ * bevezető feliratkozója leiratkozottnak számít, így a bevezető és a bevezető utáni levelek is leállnak (p_stop).
  */
-const INTRO_EVENTS = new Set(["email.delivered", "email.opened", "email.clicked", "email.bounced", "email.complained"]);
+const INTRO_EVENTS = new Set(["email.delivered", "email.opened", "email.clicked", "email.bounced", "email.complained", "email.suppressed"]);
+
+/**
+ * Leállítás: spamjelentés és letiltás mindig; visszapattanás csak tartós (Permanent) hibánál, vagy ha a típus nem ismert.
+ * Az átmeneti visszapattanás (teli postafiók, átmeneti hiba) nem állítja le a sorozatot.
+ */
+function stopsSequence(type: string, bounceType?: string) {
+  if (type === "email.complained" || type === "email.suppressed") return true;
+  if (type === "email.bounced") return !bounceType || bounceType.toLowerCase() === "permanent";
+  return false;
+}
 const EVENTS = new Set([
   ...INTRO_EVENTS,
   "email.sent",
@@ -48,7 +60,7 @@ export async function POST(req: NextRequest) {
   let event: {
     type?: string;
     created_at?: string;
-    data?: { email_id?: string; to?: string[] | string; subject?: string; click?: { link?: string } };
+    data?: { email_id?: string; to?: string[] | string; subject?: string; click?: { link?: string }; bounce?: { type?: string } };
   };
   try {
     event = JSON.parse(body);
@@ -67,7 +79,13 @@ export async function POST(req: NextRequest) {
   const subject = event.data?.subject ?? "";
   const [intro, log] = await Promise.all([
     INTRO_EVENTS.has(type)
-      ? db.rpc("record_intro_email_event", { p_resend_id: emailId, p_type: type, p_at: at, p_link: link })
+      ? db.rpc("record_intro_email_event", {
+          p_resend_id: emailId,
+          p_type: type,
+          p_at: at,
+          p_link: link,
+          p_stop: stopsSequence(type, event.data?.bounce?.type),
+        })
       : Promise.resolve({ error: null }),
     db.rpc("record_email_event", {
       p_resend_id: emailId,

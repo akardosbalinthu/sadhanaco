@@ -1,4 +1,5 @@
 import { fmtDate, fmtDateTime, requireAdmin } from "@/lib/admin";
+import { EMAIL_ENGAGEMENT_TRACKED as TRACKED, NOT_TRACKED } from "@/lib/email-categories";
 import { INTRO } from "@/lib/intro";
 import { INTRO_LETTERS } from "@/lib/intro-letters";
 import { Empty, H2 } from "../ui";
@@ -105,8 +106,8 @@ export default async function AdminIntro() {
     ["Befejezte", done.length],
     ["Leiratkozott", unsub.length],
     ["Megerősítésre vár", pending.length],
-    ["Megnyitási arány", pct(totalOpened, totalSent)],
-    ["Kattintott a Skoolra", skoolClickers.size],
+    ["Megnyitási arány", TRACKED ? pct(totalOpened, totalSent) : NOT_TRACKED],
+    ["Kattintott a Skoolra", TRACKED ? skoolClickers.size : NOT_TRACKED],
   ];
 
   return (
@@ -116,7 +117,7 @@ export default async function AdminIntro() {
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">
           {INTRO.letters} levél: üdvözlő levél a megerősítéskor, {INTRO.days} napig naponta egy lecke, a {INTRO.days + 1}. napon a továbblépő levél. A megnyitás és a kattintás a levélküldő (Resend) jelzéseiből
           jön, 2026. december 10. óta. A megnyitás tájékoztató jellegű: egyes levelezők (például az Apple Mail) minden levelet
-          automatikusan „megnyitnak”, mások a képek letiltásával elrejtik a megnyitást.
+          automatikusan „megnyitnak”, mások a képek letiltásával elrejtik a megnyitást.{TRACKED ? "" : " A megnyitás- és kattintáskövetés 2026. december 14. óta ki van kapcsolva (adatvédelmi okból, és mert a megnyitás amúgy is megbízhatatlan jel); ezért ezek az oszlopok „nincs mérve” feliratot mutatnak. A visszapattanás és a levélszemétnek jelölés továbbra is látszik, és leállítja a további leveleket."}
         </p>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {cards.map(([k, v]) => (
@@ -154,8 +155,8 @@ export default async function AdminIntro() {
                     <td className="py-2 pr-3 text-forest">{r.subject}</td>
                     <td className="py-2 pr-3 text-right">{r.sent || "–"}</td>
                     <td className="py-2 pr-3 text-right">{r.sent ? pct(r.delivered, r.sent) : "–"}</td>
-                    <td className="py-2 pr-3 text-right">{r.sent ? `${r.opened} (${pct(r.opened, r.sent)})` : "–"}</td>
-                    <td className="py-2 pr-3 text-right">{r.sent ? `${r.clicked} (${pct(r.clicked, r.sent)})` : "–"}</td>
+                    <td className="py-2 pr-3 text-right">{!TRACKED ? NOT_TRACKED : r.sent ? `${r.opened} (${pct(r.opened, r.sent)})` : "–"}</td>
+                    <td className="py-2 pr-3 text-right">{!TRACKED ? NOT_TRACKED : r.sent ? `${r.clicked} (${pct(r.clicked, r.sent)})` : "–"}</td>
                     <td className="py-2 pr-3 text-right">{r.skool || "–"}</td>
                     <td className={`py-2 text-right ${r.bounced ? "text-alert" : ""}`}>{r.bounced || "–"}</td>
                   </tr>
@@ -227,7 +228,7 @@ export default async function AdminIntro() {
                         )}
                       </td>
                       <td className="py-2 text-ink-soft">
-                        {mine.length ? `${opened}/${mine.length}` : "–"}
+                        {!TRACKED ? NOT_TRACKED : mine.length ? `${opened}/${mine.length}` : "–"}
                         {lastOpen && <span className="block text-xs">utoljára {fmtDate(lastOpen)}</span>}
                       </td>
                     </tr>

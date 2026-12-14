@@ -35,13 +35,13 @@ export async function requestIntroSubscription(d: {
     [
       `Kedves ${r.first_name ?? d.firstName}!`,
       `Köszönöm, hogy feliratkoztál az ingyenes, ${INTRO.days} napos bevezetőre (${INTRO.name}).`,
-      "Egy kattintás még hiányzik: erősítsd meg, hogy ez a te e-mail-címed. Utána rögtön indul az első levél.",
+      "Már csak a megerősítés hiányzik. Az alábbi gomb a weboldalamra visz, ott egy kattintással megerősítheted, hogy ez a te e-mail-címed, és rögtön indul az első levél.",
       "Ha nem te iratkoztál fel, nyugodtan hagyd figyelmen kívül ezt a levelet, és nem kapsz tőlem többet.",
       "Bálint",
     ],
     { href: link, label: "Megerősítem a feliratkozást" },
     undefined,
-    { category: "bevezeto_megerosites" },
+    { category: "bevezeto_megerosites", preview: "Erősítsd meg a címed, és indul az első levél." },
   );
   if (!sent.ok) {
     return { ok: false, message: "Most nem sikerült elküldeni a megerősítő levelet. Kérlek, próbáld újra pár perc múlva." };

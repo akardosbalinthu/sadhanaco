@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EMAIL_ENGAGEMENT_TRACKED as TRACKED, NOT_TRACKED } from "@/lib/email-categories";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { fmtDateTime, requireAdmin } from "@/lib/admin";
@@ -84,8 +85,8 @@ export default async function AdminLetterPage({ params, searchParams }: { params
             [
               ["Elküldve", stats.sent, ""],
               ["Kézbesítve", stats.delivered, pct(stats.delivered, stats.sent)],
-              ["Megnyitotta", stats.opened, pct(stats.opened, stats.delivered || stats.sent)],
-              ["Kattintott", stats.clicked, pct(stats.clicked, stats.delivered || stats.sent)],
+              ["Megnyitotta", TRACKED ? stats.opened : NOT_TRACKED, TRACKED ? pct(stats.opened, stats.delivered || stats.sent) : ""],
+              ["Kattintott", TRACKED ? stats.clicked : NOT_TRACKED, TRACKED ? pct(stats.clicked, stats.delivered || stats.sent) : ""],
               ["Visszapattant", stats.bounced, ""],
               ["Spamnek jelölte", stats.complained, ""],
               ["Leiratkozott azóta", stats.unsubscribed, ""],
@@ -99,7 +100,7 @@ export default async function AdminLetterPage({ params, searchParams }: { params
             </div>
           ))}
           <p className="col-span-full text-xs text-ink-soft">
-            A megnyitást sok levelezőprogram nem jelzi, ezért a valós szám ennél magasabb lehet.
+            {TRACKED ? "A megnyitást sok levelezőprogram nem jelzi, ezért a valós szám ennél magasabb lehet." : "A megnyitás- és kattintáskövetés ki van kapcsolva, ezért ezt nem mérjük."}
           </p>
         </div>
       )}

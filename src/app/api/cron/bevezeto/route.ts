@@ -9,7 +9,7 @@ export const maxDuration = 60;
 
 /**
  * Napi ütemezett feladat (Vercel Cron, vercel.json). A bevezető leveleit 2026. december 10-től a negyedóránkénti
- * /api/cron/reggeli-levelek küldi reggel 4:30-kor (helyi idő); itt csak a lemaradt, már esedékes levelek mennek ki
+ * /api/cron/reggeli-levelek küldi reggel 6:00-kor (helyi idő); itt csak a lemaradt, már esedékes levelek mennek ki
  * (előretekintés nélkül, hogy egy levél se menjen a reggeli időpont előtt).
  * Ugyanez a futás küldi ki az Életmód-térkép esedékes négyhetes emlékeztetőit is (így nem kell újabb ütemezett feladat).
  */

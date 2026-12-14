@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendBulk, type BulkMessage } from "@/lib/email";
 import { renderIntroLetter } from "@/lib/intro-letters";
@@ -10,7 +11,14 @@ export type IntroDue = { id: string; email: string; first_name: string; step: nu
 
 const site = () => resolvedSiteUrl().replace(/\/$/, "");
 
-/** A bevezető leveleinek kiküldése; a sikertelen csomag lépései visszaállnak, és a következő futáskor újra mennek. */
+/**
+ * A bevezető leveleinek kiküldése (2026. december 14., Resend-audit 5.4):
+ * - csomagonkénti idempotenciakulcs: ha a Resend elfogadta a csomagot, de a válasz elveszett, az azonnali újrapróbálás
+ *   nem küldi ki kétszer;
+ * - engedékeny ellenőrzés: egy hibás cím nem buktatja el a többi levelet;
+ * - csak a ki nem ment levelek kerülnek vissza (`intro_retry`: 15, 30, 60, 120 perc várakozás, az 5. hiba után leáll);
+ * - sikeres küldéskor a hibaszámláló nullázódik.
+ */
 export async function sendIntroLetters(items: IntroDue[]) {
   const admin = createAdminClient();
   let sent = 0;
@@ -35,17 +43,27 @@ export async function sendIntroLetters(items: IntroDue[]) {
         headers: { "List-Unsubscribe": `<${oneClick}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
       };
     });
-    const r = await sendBulk(messages);
-    if (r.failed > 0) {
-      failed += chunk.length;
-      await Promise.all(chunk.map((it) => admin.rpc("intro_retry", { p_id: it.id, p_step: it.step })));
-    } else {
-      sent += chunk.length;
-      // Kiküldési napló a statisztikához (megnyitás, kattintás a Resend webhookjából); hiba esetén a küldés így is rendben van.
+    const idempotencyKey = `intro-${createHash("sha256")
+      .update(chunk.map((it) => `${it.id}:${it.step}`).join(","))
+      .digest("hex")
+      .slice(0, 40)}`;
+    const r = await sendBulk(messages, { idempotencyKey, permissive: true });
+    const failedSet = new Set(r.failedIdx);
+    const ok = chunk.filter((_, n) => !failedSet.has(n));
+    const bad = chunk.filter((_, n) => failedSet.has(n));
+    sent += ok.length;
+    failed += bad.length;
+    if (bad.length) {
+      await Promise.all(bad.map((it) => admin.rpc("intro_retry", { p_id: it.id, p_step: it.step })));
+    }
+    if (ok.length) {
+      // Kiküldési napló a statisztikához és a leállításhoz (spamjelentés, visszapattanás a Resend webhookjából).
       const { error } = await admin
         .from("intro_sends")
-        .insert(chunk.map((it, n) => ({ subscriber_id: it.id, step: it.step, resend_id: r.ids[n] ?? null })));
+        .insert(ok.map((it) => ({ subscriber_id: it.id, step: it.step, resend_id: r.ids[chunk.indexOf(it)] ?? null })));
       if (error) console.error("Bevezető kiküldési napló hiba", error.message);
+      const reset = await admin.from("intro_subscribers").update({ send_failures: 0 }).in("id", ok.map((it) => it.id)).gt("send_failures", 0);
+      if (reset.error) console.error("Bevezető hibaszámláló nullázása", reset.error.message);
     }
   }
   return { sent, failed };

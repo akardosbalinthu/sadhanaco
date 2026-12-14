@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EMAIL_ENGAGEMENT_TRACKED as TRACKED, NOT_TRACKED } from "@/lib/email-categories";
 import { daysOf, fmtNum, parsePeriod } from "@/lib/admin-stats";
 import { fmtDateTime, requireAdmin } from "@/lib/admin";
 import { EMAIL_CATEGORIES, categoryLabel } from "@/lib/email-categories";
@@ -155,7 +156,7 @@ export default async function EmailStats({ searchParams }: { searchParams: SP })
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">
         Minden levél, amit a weboldal küld: bevezető, visszaigazolások, tervek, értesítések. A kézbesítést, a megnyitást és a kattintást a
         levélküldő (Resend) jelzi vissza. A megnyitás tájékoztató jellegű: egyes levelezők (például az Apple Mail) automatikusan megnyitják a
-        leveleket, mások a képeket tiltják, ezért a valós arány ettől eltérhet. A naplót 13 hónapig őrizzük.
+        leveleket, mások a képeket tiltják, ezért a valós arány ettől eltérhet. A naplót 13 hónapig őrizzük.{TRACKED ? "" : " A megnyitás- és kattintáskövetés 2026. december 14. óta ki van kapcsolva (adatvédelmi okból, és mert a megnyitás amúgy is megbízhatatlan jel); ezért ezek az oszlopok „nincs mérve” feliratot mutatnak. A visszapattanás és a levélszemétnek jelölés továbbra is látszik, és leállítja a további leveleket."}
       </p>
       <div className="mt-8">
         <StatsNav current="/levelek" period={period} />
@@ -167,12 +168,12 @@ export default async function EmailStats({ searchParams }: { searchParams: SP })
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatTile label="Kiküldött levél" value={fmtNum(s.total)} now={s.total} prev={ps.total} />
         <StatTile label="Kézbesítve" value={pct(s.delivered, s.sent)} hint={`${fmtNum(s.delivered)} levél`} />
-        <StatTile label="Megnyitási arány" value={pct(s.opened, s.delivered)} hint={`${fmtNum(s.opened)} megnyitott levél`} />
-        <StatTile label="Kattintási arány" value={pct(s.clicked, s.delivered)} hint={`${fmtNum(s.clicked)} levélben kattintottak`} />
+        <StatTile label="Megnyitási arány" value={TRACKED ? pct(s.opened, s.delivered) : NOT_TRACKED} hint={TRACKED ? `${fmtNum(s.opened)} megnyitott levél` : "a követés ki van kapcsolva"} />
+        <StatTile label="Kattintási arány" value={TRACKED ? pct(s.clicked, s.delivered) : NOT_TRACKED} hint={TRACKED ? `${fmtNum(s.clicked)} levélben kattintottak` : "a követés ki van kapcsolva"} />
         <StatTile label="Visszapattant vagy letiltva" value={fmtNum(s.bounced)} now={s.bounced} prev={ps.bounced} upGood={false} />
         <StatTile label="Spamnek jelölte" value={fmtNum(s.complained)} now={s.complained} prev={ps.complained} upGood={false} />
         <StatTile label="Nem ment ki (hiba)" value={fmtNum(s.failed)} now={s.failed} prev={ps.failed} upGood={false} />
-        <StatTile label="Kattintás a megnyitottakban" value={pct(s.clicked, s.opened)} hint="kattintott / megnyitott" />
+        <StatTile label="Kattintás a megnyitottakban" value={TRACKED ? pct(s.clicked, s.opened) : NOT_TRACKED} hint="kattintott / megnyitott" />
       </div>
 
       <Panel title="Napról napra" className="mt-6">
@@ -209,8 +210,8 @@ export default async function EmailStats({ searchParams }: { searchParams: SP })
                     </td>
                     <td className="py-2 pr-3 text-right">{fmtNum(c.total)}</td>
                     <td className="py-2 pr-3 text-right">{pct(c.delivered, c.sent)}</td>
-                    <td className="py-2 pr-3 text-right">{pct(c.opened, c.delivered)}</td>
-                    <td className="py-2 pr-3 text-right">{pct(c.clicked, c.delivered)}</td>
+                    <td className="py-2 pr-3 text-right">{TRACKED ? pct(c.opened, c.delivered) : NOT_TRACKED}</td>
+                    <td className="py-2 pr-3 text-right">{TRACKED ? pct(c.clicked, c.delivered) : NOT_TRACKED}</td>
                     <td className="py-2 text-right">
                       {fmtNum(c.failed)} / {fmtNum(c.bounced)} / {fmtNum(c.complained)}
                     </td>

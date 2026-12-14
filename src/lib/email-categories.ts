@@ -38,3 +38,11 @@ export function categoryFromSubject(subject: string, toAdmin = false): EmailCate
   if (s.includes("fizetés") || s.includes("terhelése") || s.includes("társaságban")) return "fizetes";
   return "egyeb";
 }
+
+/**
+ * Mérjük-e a levelek megnyitását és a linkekre kattintást (2026. december 14., Resend-audit 4.1): a Resend domainjén a
+ * megnyitás- és kattintáskövetés ki van kapcsolva, és az adatkezelési tájékoztató is így írja. Amíg ez `false`, az admin
+ * felület a megnyitási és kattintási számok helyett „nincs mérve” feliratot mutat, hogy a 0% ne tűnjön valós eredménynek.
+ */
+export const EMAIL_ENGAGEMENT_TRACKED = false;
+export const NOT_TRACKED = "nincs mérve";

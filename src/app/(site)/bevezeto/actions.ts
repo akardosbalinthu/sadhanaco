@@ -1,8 +1,11 @@
 "use server";
 
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requestIntroSubscription } from "@/lib/intro-subscribe";
+import { sendIntroLetters } from "@/lib/intro-send";
 
 export type IntroState =
   | { status: "idle" }
@@ -54,4 +57,39 @@ export async function unsubscribeIntro(_prev: IntroUnsubState, fd: FormData): Pr
   if (!token.success) return { status: "error" };
   const { data, error } = await createAdminClient().rpc("unsubscribe_intro", { p_token: token.data });
   return { status: !error && data === true ? "ok" : "error" };
+}
+
+export type IntroConfirmState = { status: "idle" | "error" };
+
+/** A látogató időzónája az IP-címe alapján (Vercel); ha nem ismert vagy érvénytelen, null (ilyenkor Budapest szerint megy). */
+async function visitorTimeZone(): Promise<string | null> {
+  const tz = (await headers()).get("x-vercel-ip-timezone");
+  if (!tz || tz.length > 64) return null;
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: tz });
+    return tz;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A feliratkozás megerősítése gombnyomásra (2026. december 14., Resend-audit 5.1). A megerősítő levél linkje csak az oldalt
+ * nyitja meg; a levelezők biztonsági szkennerei, amelyek a linkeket előre megnyitják, így nem tudnak megerősíteni. Az első
+ * megerősítéskor az 1. levél azonnal kimegy (hiba esetén a kiküldő pótolja), a többi minden reggel 6:00-kor, helyi idő szerint.
+ */
+export async function confirmIntro(_prev: IntroConfirmState, fd: FormData): Promise<IntroConfirmState> {
+  const token = z.string().uuid().safeParse(fd.get("t"));
+  if (!token.success) return { status: "error" };
+  const { data, error } = await createAdminClient().rpc("confirm_intro", {
+    p_token: token.data,
+    p_time_zone: (await visitorTimeZone()) ?? undefined,
+  });
+  if (error || !data) return { status: "error" };
+  const r = data as { status: "confirmed" | "already" | "invalid"; id?: string; email?: string; first_name?: string; unsubscribe_token?: string };
+  if (r.status === "invalid") return { status: "error" };
+  if (r.status === "confirmed" && r.id && r.email && r.first_name && r.unsubscribe_token) {
+    await sendIntroLetters([{ id: r.id, email: r.email, first_name: r.first_name, step: 1, unsubscribe_token: r.unsubscribe_token }]);
+  }
+  redirect(`/bevezeto/megerosites?t=${token.data}&kesz=${r.status === "confirmed" ? "1" : "0"}`);
 }

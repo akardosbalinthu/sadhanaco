@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EMAIL_ENGAGEMENT_TRACKED as TRACKED, NOT_TRACKED } from "@/lib/email-categories";
 import { notFound } from "next/navigation";
 import { fmtDateTime, requireAdmin } from "@/lib/admin";
 import { categoryLabel } from "@/lib/email-categories";
@@ -41,8 +42,8 @@ export default async function EmailDetail({ params }: { params: Promise<{ id: st
     ["Kategória", categoryLabel(mail.category)],
     ["Kiküldve", fmtDateTime(mail.sent_at)],
     ["Kézbesítve", fmtDateTime(mail.delivered_at)],
-    ["Első megnyitás", mail.opened_at ? `${fmtDateTime(mail.opened_at)} (összesen ${mail.open_count}×)` : "–"],
-    ["Első kattintás", mail.clicked_at ? `${fmtDateTime(mail.clicked_at)} (összesen ${mail.click_count}×)` : "–"],
+    ["Első megnyitás", !TRACKED ? NOT_TRACKED : mail.opened_at ? `${fmtDateTime(mail.opened_at)} (összesen ${mail.open_count}×)` : "–"],
+    ["Első kattintás", !TRACKED ? NOT_TRACKED : mail.clicked_at ? `${fmtDateTime(mail.clicked_at)} (összesen ${mail.click_count}×)` : "–"],
     ["Visszapattant", fmtDateTime(mail.bounced_at)],
     ["Spamnek jelölte", fmtDateTime(mail.complained_at)],
     ["Hiba", mail.failed ? mail.error || "igen" : "–"],

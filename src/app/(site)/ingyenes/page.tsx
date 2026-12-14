@@ -36,15 +36,15 @@ const HOW = [
 const FAQ = [
   {
     q: "Tényleg ingyenes?",
-    a: "Igen, teljesen díjmentes, és nem kérek hozzá bankkártyát. Az utolsó levélben elmondom, hogyan léphetsz tovább: online az Upāya Társaságban, vagy személyesen a Bevezetés a Jelenlétbe egynapos Tréningen. Ezek csak lehetőségek, semmire nem köteleznek.",
+    a: "Igen, teljesen díjmentes, és nem kérek hozzá bankkártyát. A leckékben a tanulás áll a középpontban; két levél végén egy rövid utóiratban jelzem, hol gyakorolhatsz velem élőben. Az utolsó levélben elmondom, hogyan léphetsz tovább: személyesen a Bevezetés a Jelenlétbe egynapos Tréningen vagy egy Meditációs Esten, online az Upāya Társaságban. Ezek csak lehetőségek, semmire nem köteleznek.",
   },
   {
     q: "Mikor érkeznek a levelek?",
-    a: "Az első levél azonnal megérkezik, amint megerősítetted a feliratkozást. A többi két héten át minden reggel fél ötkor jön, a te helyi időd szerint, így reggel már ott vár a postafiókodban.",
+    a: "Az első levél azonnal megérkezik, amint megerősítetted a feliratkozást. A többi két héten át minden reggel 6 órakor jön, a te helyi időd szerint, így reggel már ott vár a postafiókodban.",
   },
   {
     q: "Mennyi időt igényel?",
-    a: "Naponta egy rövid levél és egy pár perces feladat. A legtöbb feladat 2 és 7 perc között van, a végén 10 percig tart.",
+    a: "Naponta egy rövid levél és egy pár perces feladat. A legtöbb feladat 1 és 8 perc között van; a végére összeállítod a saját, nagyjából 15 perces napi gyakorlásodat.",
   },
   {
     q: "Kell hozzá tapasztalat?",
@@ -60,7 +60,7 @@ const FAQ = [
   },
   {
     q: "Le tudok iratkozni?",
-    a: "Igen, minden levél alján van egy leiratkozó link, egy kattintással működik. Az e-mail-címedet csak a bevezető leveleihez használom.",
+    a: "Igen, minden levél alján van egy leiratkozó link, egy kattintással működik. Az e-mail-címedet csak a bevezető leveleihez használom, kivéve, ha a feliratkozáskor külön kéred a későbbi leveleket is.",
   },
   {
     q: "Ez terápia?",
@@ -68,7 +68,7 @@ const FAQ = [
   },
 ];
 
-/** Melyik napon érkezik a levél (az első a megerősítéskor, utána minden reggel 4:30-kor, helyi idő szerint). */
+/** Melyik napon érkezik a levél (az első a megerősítéskor, utána minden reggel 6:00-kor, helyi idő szerint). */
 function dayLabel(i: number) {
   return i === 0 ? "Azonnal" : `${i}. nap`;
 }
@@ -109,7 +109,7 @@ export default function FreeIntroPage() {
             mit mond róla az életmódorvoslás. Két hét múlva lesz egy saját, rövid napi gyakorlásod.
           </p>
           <ul className="mt-6 max-w-xl space-y-2.5 text-ink">
-            {["Nem kell hozzá előképzettség vagy eszköz", "Naponta legfeljebb néhány perc", "Minden levélre válaszolhatsz, és a válaszodat én magam olvasom el"].map((t) => (
+            {["Nem kell hozzá előképzettség vagy eszköz", "Naponta 1 és 15 perc között, fokozatosan növelve", "Minden levélre válaszolhatsz, és a válaszodat én magam olvasom el"].map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <Check className="mt-1.5 h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.75} aria-hidden />
                 <span>{t}</span>

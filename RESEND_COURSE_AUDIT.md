@@ -4,6 +4,42 @@
 **Mód:** csak olvasás. Egyetlen forrásfájl sem változott; ez az egyetlen létrehozott fájl.
 **Bizottság:** idegrendszer-specialista orvos, életmódorvos, légzés- és meditációs mester, jógaoktató, valamint full-stack és e-mail-marketing mérnök.
 
+## Javítások állapota (2026. december 14.)
+
+Minden 🟠 és 🟡 tétel javítva, egy kivétellel (5.8, indoklással). Az éles migráció és az élesítés Bálint jóváhagyására vár. A migrációt az élesítés **előtt** kell alkalmazni, mert a webhook már az új paraméterrel hívja a függvényt.
+
+| Tétel | Állapot | Megoldás |
+|---|---|---|
+| 1.1 Hanyatt fekvés várandósság alatt | ✅ | 8. levél: a második félidőtől oldalt fekve vagy félig ülve; a biztonsági lábléc is említi a várandósságot |
+| 1.2 Érzelmi elárasztás, külső horgony | ✅ | A szabály minden levél biztonsági láblécében; a 13. levélben külső kapaszkodó (a talp érintkezése a földdel, a hangok, nyitott szemmel gyakorlás) |
+| 1.3 Biztonsági keret az üdvözlő levélben | ✅ | „Mielőtt elkezded” rész az 1. levélben, és a lábléc minden levélben, krízisvonallal (116-123, 112) |
+| 1.4 Nyaki megállási jel | ✅ | 4. levél: ha a karba zsibbadás vagy fájdalom sugárzik, megállás |
+| 1.5 Zárt csavarás várandósság alatt | ✅ | 5. levél: nyitott irányú csavarás, a kéz a szék háttámláján, a has szabad marad |
+| 2.1 Szinusaritmia és vagus | ✅ | 10. levél: mértéktartó megfogalmazás |
+| 2.2 Nitrogén-monoxid | ✅ | 9. levél: az orrmelléküregek termelik, a jól szellőző részek ereit tágítja |
+| 2.3 Az alapértelmezett hálózat | ✅ | 13. levél: „aktívabb”, megszemélyesítés nélkül |
+| 2.4 „hasba” | ✅ | 11. levél: „úgy, hogy belégzéskor a hasad mozduljon” |
+| 2.5 Ígéret a tárgysorban | ✅ | „Hogyan segít megnyugodni a hosszabb kilégzés?” |
+| 3.1 Három ajánlat minden levél alján | ✅ | Az állandó ajánlósor megszűnt. Utóirat csak a 7. levélben (Meditációs Est) és a 11. levélben (Tréning). A javasolt 15. levélbeli utóirat elmaradt: a 15. lecke a saját napi gyakorlást rakja össze, és másnap jön a részletes továbblépő levél, így ott az ajánlat ismétlés lenne. A landing GYIK pontosítva |
+| 3.2 Bűntudat-mentesítés | ✅ | 3. levél: „Ha egy nap kimarad, nem kell pótolnod…” |
+| 3.3 Előreutalás | ✅ | Minden lecke jelzi a következő napot |
+| 3.4 Időigény | ✅ | Landing: „1 és 8 perc között”, a végén kb. 15 perces saját gyakorlás; „Naponta 1 és 15 perc között, fokozatosan növelve” |
+| 3.5 Termékreferencia az 1. leckében | ✅ | Az Upāya-hivatkozás kikerült (2. és 8. levél) |
+| 3.6 A záró levél döntési terhe | ✅ | A Skool-lista egy bekezdésbe tömörítve, „4 × 60 perc” |
+| 3.7 Tárgysor | ✅ | „(X. nap a 14-ből)” |
+| 3.8 4:30-as kiküldés | ✅ | 6:00 helyi idő; a már ütemezett 4:30-as időpontokat a migráció 6:00-ra tolja |
+| 4.4 Nyelvhelyességi tábla | ✅ | Minden sor átvezetve |
+| 5.1 Megerősítés GET-re | ✅ | A link csak az oldalt nyitja meg; megerősítés gombbal (Server Action), utána az 1. levél azonnal megy |
+| 5.2 Spamjelentés, visszapattanás | ✅ | `email.complained`, `email.suppressed` és végleges visszapattanás: leiratkozás, a sorozat leáll (bevezető és utólevél is) |
+| 5.3 Követés, tájékoztató, régió | ✅ | A követés kikapcsolva marad (adatvédelem, megbízhatatlan megnyitási jel); a tájékoztató ezt írja, az admin „nincs mérve” feliratot mutat; régió: USA-székhely, tokiói küldés, megfelelőségi határozat |
+| 5.4 Idempotencia, újrapróbálás | ✅ | Idempotenciakulcs csomagonként, `permissive` kötegelés (csak a hibás levél ismétlődik), 15/30/60/120 perces visszalépés, az 5. hiba után leállás |
+| 5.5 HTML-szerkezet | ✅ | Táblázatos keret, `lang="hu"`, `color-scheme: light`, rejtett előnézet kitöltővel, táblázatos gombok |
+| 5.6 Megerősítési emlékeztetők | ✅ | Kettő (24 és 72 óra), törlés 24 órával a második után; leiratkozó link, `List-Unsubscribe` fejléc, pontos határidő a szövegben |
+| 5.7 Megerősítő oldal útmutatása | ✅ | Érvénytelen linknél az ingyenes alapozó oldalára mutató link |
+| 5.8 Gmail válaszcím | ⏸ nem változott | Az `akardosbalint.hu` gyökérdomain MX-rekordja a Resend levélfogadására mutat (`receive-apne1.forge.rmta.net`), ezért a `balint@akardosbalint.hu` címre küldött válaszok nem a Zoho-postafiókba érkeznének. Előbb az MX-rekordot kell rendezni (vagy a Resend fogadását aldomainre tenni), utána cserélhető a válaszcím |
+
+Ellenőrzés: `tsc` és `eslint` hibamentes; a migráció helyi PostgreSQL 16-on tesztelve (időpontszámítás időzónákkal és óraátállítással, eltolás, visszalépés és leállás, leiratkozás a bevezető és az utólevél azonosítójával, emlékeztetők és törlés, jogosultság); mind a 16 levél legenerálva (nincs gondolatjel, a táblázatok zártak, utóirat csak a 7. és 11. levélben), telefonos nézetben ellenőrizve.
+
 ## Vizsgált anyag
 
 **Levelek és megjelenítés:**
