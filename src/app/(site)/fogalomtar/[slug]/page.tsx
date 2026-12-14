@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import type { GlossaryCategory } from "@/types/glossary";
 import { ArrowLeft } from "lucide-react";
 import { GLOSSARY, GLOSSARY_CATEGORIES, getGlossaryEntry } from "@/data/glossary";
 import { EVIDENCE } from "@/data/breathwork/taxonomy";
@@ -12,6 +13,19 @@ import { absoluteUrl, fitTitle, jsonLd, pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
 
+/** A böngészőcím témakör-kiegészítése fogalomkategóriánként. */
+const TITLE_CONTEXT: Record<GlossaryCategory, string> = {
+  elettan: "az élettanban",
+  idegtudomany: "az idegtudományban",
+  pszichologia: "a pszichológiában",
+  kutatas: "a kutatásmódszertanban",
+  anatomia: "az anatómiában",
+  eletmod: "az életmódorvoslásban",
+  joga: "a jóga hagyományában",
+  buddhista: "a buddhista hagyományban",
+  "egyeb-hagyomany": "a meditációs hagyományokban",
+};
+
 export function generateStaticParams() {
   return GLOSSARY.map((g) => ({ slug: g.slug }));
 }
@@ -20,7 +34,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = getGlossaryEntry((await params).slug);
   if (!g) return {};
   return pageMeta({
-    title: fitTitle([`${g.term}: jelentése és háttere`, `${g.term}: jelentése`, g.term]),
+    // A témakör a címben is (audit, 2026. december 14.): a rövid fogalomcím mellé kontextus kerül, 60 karakterig.
+    title: fitTitle([
+      `${g.term}: jelentése és háttere ${TITLE_CONTEXT[g.category]}`,
+      `${g.term}: jelentése ${TITLE_CONTEXT[g.category]}`,
+      `${g.term}: jelentése és háttere`,
+      g.term,
+    ]),
     description: g.short.length > 155 ? `${g.short.slice(0, 152).replace(/\s+\S*$/, "")}…` : g.short,
     path: `/fogalomtar/${g.slug}`,
     shareTitle: `${g.term} · Fogalomtár`,

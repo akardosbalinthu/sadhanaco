@@ -11,12 +11,14 @@ export default function robots(): MetadataRoute.Robots {
   if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
+  const disallow = ["/api/", "/tarsasag", "/fizetes", "/jelentkezes/", "/leiratkozas", "/egy-kedves-uzenet/megerosites"];
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/", "/tarsasag", "/fizetes", "/jelentkezes/", "/leiratkozas", "/egy-kedves-uzenet/megerosites"],
-    },
+    rules: [
+      { userAgent: "*", allow: "/", disallow },
+      // Az AI-keresők és -asszisztensek kifejezett engedélyt kapnak (audit, 2026. december 14.): a Tudástár forrásolt
+      // tartalma így hivatkozható marad akkor is, ha a „*” szabály később szigorodik. Rövid leírás: /llms.txt.
+      { userAgent: ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended"], allow: "/", disallow },
+    ],
     sitemap: `${base}/sitemap.xml`,
   };
 }

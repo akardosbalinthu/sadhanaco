@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+import { articleDates } from "@/data/revisions";
 
 /**
  * Oktatói képesítések és oktatóválasztás (Tudástár, 2026. december 13.): mit jelentenek a jóga- és meditációoktatói
@@ -60,6 +61,7 @@ export default function TeacherGuidePage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "Article",
+            ...articleDates("/tudastar/oktatovalasztas"),
             headline: "Jógaoktatói képesítések és oktatóválasztás",
             url: absoluteUrl("/tudastar/oktatovalasztas"),
             inLanguage: "hu-HU",

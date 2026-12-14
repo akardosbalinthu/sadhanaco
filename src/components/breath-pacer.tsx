@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Moon, Pause, Play, Square } from "lucide-react";
 import type { PacerDose, RhythmStep } from "@/types/breathwork";
+import { useModalFocus } from "@/lib/use-modal-focus";
 
 const PHASE_LABEL = { be: "Belégzés", bent: "Tartás", ki: "Kilégzés", kint: "Tartás" } as const;
 /** A kör mérete fázisonként: belégzésre kitágul, kilégzésre összehúzódik, tartásnál marad. */
@@ -41,6 +42,9 @@ export function BreathPacer({ steps, dose = DEFAULT_DOSE, advanced = false }: { 
   const [dim, setDim] = useState(false);
   const pauseLeft = useRef<{ step: number; session: number } | null>(null);
   const audio = useRef<AudioContext | null>(null);
+  const nightPanel = useRef<HTMLDivElement>(null);
+  // Esti módban a teljes képernyős nézet modális: a fókusz benne marad, kilépéskor visszatér (audit, 2026. december 14.).
+  useModalFocus(dim && run !== null, nightPanel);
   const wake = useRef<WakeLock | null>(null);
 
   useEffect(() => setCanVibrate(typeof navigator !== "undefined" && "vibrate" in navigator), []);
@@ -245,23 +249,23 @@ export function BreathPacer({ steps, dose = DEFAULT_DOSE, advanced = false }: { 
                 <legend className="mb-1.5">Kiegészítők</legend>
                 <div className="flex flex-wrap gap-x-5 gap-y-2">
                   <label className="inline-flex min-h-10 cursor-pointer items-center gap-2">
-                    <input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} className="h-4 w-4 accent-forest" />
+                    <input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} className="h-5 w-5 accent-forest" />
                     Halk hangjelzés
                   </label>
                   {canVibrate && (
                     <label className="inline-flex min-h-10 cursor-pointer items-center gap-2">
-                      <input type="checkbox" checked={vibrate} onChange={(e) => setVibrate(e.target.checked)} className="h-4 w-4 accent-forest" />
+                      <input type="checkbox" checked={vibrate} onChange={(e) => setVibrate(e.target.checked)} className="h-5 w-5 accent-forest" />
                       Rezgés
                     </label>
                   )}
                   <label className="inline-flex min-h-10 cursor-pointer items-center gap-2">
-                    <input type="checkbox" checked={dim} onChange={(e) => setDim(e.target.checked)} className="h-4 w-4 accent-forest" />
+                    <input type="checkbox" checked={dim} onChange={(e) => setDim(e.target.checked)} className="h-5 w-5 accent-forest" />
                     Esti mód (sötét, teljes képernyő)
                   </label>
                 </div>
               </fieldset>
               <label className="flex gap-3 text-sm leading-relaxed text-ink">
-                <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+                <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />
                 <span>
                   Elolvastam az adatlap kontraindikációit, egyik kizáró ok sem vonatkozik rám, és az ütemezőt nem vízben és nem
                   járművezetés közben használom (vezetés közben a képernyőt figyelni is veszélyes), hanem ülve vagy fekve gyakorlok. Ha szédülést, zsibbadást, légszomjat, mellkasi panaszt vagy rossz
@@ -315,6 +319,7 @@ export function BreathPacer({ steps, dose = DEFAULT_DOSE, advanced = false }: { 
 
       {dim && run && step && (
         <div
+          ref={nightPanel}
           role="dialog"
           aria-modal="true"
           aria-label="Légzésütemező, esti mód"

@@ -1174,7 +1174,7 @@ export const klinikai: Breathwork[] = [
       cycle: "Napi 15 perc, legalább 10 perc percenként 10 alatti légzéssel.",
     },
     science: {
-      body: "A gyártó által finanszírozott korai vizsgálatok 7-15 Hgmm szisztolés vérnyomáscsökkenést írtak le. A független metaanalízisek (Mahtani és mtsai, 2012; Landman és mtsai, 2014) szerint a hatás kisebb, kb. 3-4 Hgmm, és a szponzortól független vizsgálatokban gyakran nem szignifikáns. A lassú légzés akut hatása a baroreflex-érzékenység növekedése és a szimpatikus aktivitás csökkenése.\n\nA módszer biztonságos, de a gyógyszeres kezelést nem helyettesíti.",
+      body: "A gyártó finanszírozta korai vizsgálatok 7-15 Hgmm szisztolés vérnyomáscsökkenést írtak le. A független metaanalízisek (Mahtani és mtsai, 2012; Landman és mtsai, 2014) szerint a hatás kisebb, kb. 3-4 Hgmm, és a szponzortól független vizsgálatokban gyakran nem szignifikáns. A lassú légzés akut hatása a baroreflex-érzékenység növekedése és a szimpatikus aktivitás csökkenése.\n\nA módszer biztonságos, de a gyógyszeres kezelést nem helyettesíti.",
       mechanisms: [
         "A baroreflex-érzékenység növekedése lassú légzés alatt",
         "A szimpatikus idegi aktivitás csökkenése",

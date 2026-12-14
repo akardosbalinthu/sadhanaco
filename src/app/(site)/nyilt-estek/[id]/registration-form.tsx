@@ -80,7 +80,7 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
                 required
                 checked={headcount === o}
                 onChange={() => setHeadcount(o)}
-                className="h-4 w-4 accent-forest"
+                className="h-5 w-5 accent-forest"
               />
               {o}
             </label>
@@ -116,7 +116,7 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
                 required
                 checked={healthStatus === v}
                 onChange={() => setHealthStatus(v)}
-                className="h-4 w-4 accent-forest"
+                className="h-5 w-5 accent-forest"
               />
               {text}
             </label>
@@ -136,7 +136,7 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
       {/* Az egészségi adat kezeléséhez külön, kifejezett hozzájárulás kell (GDPR 9. cikk (2) a)); csak akkor, ha leírja (audit, 3. kör). */}
       {healthStatus === "van" && (
         <label className="flex items-start gap-3 text-sm text-ink-soft">
-          <input type="checkbox" name="healthConsent" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+          <input type="checkbox" name="healthConsent" required className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />
           <span>
             Kifejezetten hozzájárulok, hogy az egészségi állapotomra vonatkozó válaszomat a gyakorlás biztonságos vezetése
             érdekében kezeld.
@@ -145,7 +145,7 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
       )}
 
       <label className="flex items-start gap-3 text-sm text-ink-soft">
-        <input type="checkbox" name="privacy" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+        <input type="checkbox" name="privacy" required className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />
         <span>
           Elolvastam az{" "}
           <a href={training ? "/adatkezeles#kepzes" : "/adatkezeles#nyilt-est"} target="_blank" className="text-forest underline decoration-gold/60 underline-offset-4">
@@ -156,7 +156,7 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
       </label>
 
       <label className="flex items-start gap-3 text-sm text-ink-soft">
-        <input type="checkbox" name="terms" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+        <input type="checkbox" name="terms" required className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />
         <span>
           Elfogadom az{" "}
           <a href={training ? "/aszf#kepzes" : "/aszf#nyilt-est"} target="_blank" className="text-forest underline decoration-gold/60 underline-offset-4">

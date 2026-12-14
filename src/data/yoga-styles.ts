@@ -230,7 +230,7 @@ export const YOGA_STYLES: YogaStyle[] = [
     name: "Power jóga",
     origin:
       "Az 1990-es években alakult ki az Egyesült Államokban, az astangára építve; Beryl Bender Birch Power Yoga című könyve 1995-ben jelent meg, Bryan Kest is ezzel a névvel tanított.",
-    character: "Erőteljes, edzésszerű vinjásza-gyakorlás, rögzített sorrend nélkül, az erőre és az állóképességre fókuszálva.",
+    character: "Erőteljes, edzésszerű vinjásza-gyakorlás, rögzített sorrend nélkül, az erő és az állóképesség fejlesztésére összpontosítva.",
     classes: "Bemelegítés, gyors napüdvözletek, erőt igénylő álló és kartámaszos helyzetek, levezetés.",
     tempo: "dinamikus",
     intensity: 3,

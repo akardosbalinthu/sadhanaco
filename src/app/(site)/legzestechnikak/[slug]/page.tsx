@@ -14,10 +14,11 @@ import { DifficultyMeter } from "@/components/difficulty-meter";
 import { RhythmBar } from "@/components/breath-rhythm";
 import { BreathPacer } from "@/components/breath-pacer";
 import { linkClass } from "@/components/ornaments";
-import { absoluteUrl, fitTitle, jsonLd, nameParts, pageMeta } from "@/lib/seo";
+import { absoluteUrl, extraNames, fitTitle, jsonLd, nameParts, pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { SeatingNote } from "@/components/seating-note";
 import { needsSeatingNote } from "@/data/seating";
+import { articleDates } from "@/data/revisions";
 
 /** Igaz, ha a nemzetközi név már szerepel az eredeti megnevezésben (pl. angol nyelvű technikáknál). */
 function sameName(original: string, international: string): boolean {
@@ -177,6 +178,7 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
             {
               "@context": "https://schema.org",
               "@type": "Article",
+              ...articleDates("/legzestechnikak"),
               headline: `${b.name} (${b.international})`,
               description: b.summary,
               url,
@@ -231,10 +233,10 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
           <h1 className="mt-3 text-balance break-words hyphens-auto font-serif text-4xl leading-tight text-forest sm:text-5xl">{b.name}</h1>
           <p className="mt-3 text-lg text-ink-soft">
             <span className="italic">{b.original.text}</span> <span className="text-sm">({b.original.language})</span>
-            {!sameName(b.original.text, b.international) && (
+            {extraNames(b.original.text, b.international) && (
               <>
                 <span aria-hidden> · </span>
-                <span>{b.international}</span>
+                <span>{extraNames(b.original.text, b.international)}</span>
               </>
             )}
           </p>

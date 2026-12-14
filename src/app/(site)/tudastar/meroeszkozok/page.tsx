@@ -6,7 +6,7 @@ import { INSTRUMENTS, INSTRUMENT_GROUPS, INSTRUMENT_GROUP_ORDER } from "@/data/i
 
 /** Kérdőívek a kutatásokban (korábban Mérőeszközök kalauza; Tudástár, 2026. december 13.): a kutatásokban használt kérdőívek, pontozás nélkül. */
 export const metadata = pageMeta({
-  title: "Kérdőívek a kutatásokban: mit mér a PSS, a PSQI vagy az FFMQ?",
+  title: "Kérdőívek a kutatásokban: mit mér a PSS, a PSQI, az FFMQ?",
   description: "Mit mér a PSS, a PSQI, a GAD-7 vagy az FFMQ? A meditációs, jóga- és alváskutatások gyakori kérdőívei röviden, pontozás nélkül.",
   path: "/tudastar/meroeszkozok",
 });

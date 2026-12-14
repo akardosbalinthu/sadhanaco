@@ -2,7 +2,7 @@ import type { Mantra } from "@/types/mantra";
 import { CAUTION, MECH, SAFETY, SCI, p } from "./common";
 
 const NAMA_OPEN =
-  "Bídzsaszótag nélküli, „Om srí ... namah” szerkezetű námamantra (hódoló névformula), amelyet a hindu hagyomány a mindenki számára elérhető, beavatás nélkül mondható formák közé sorol. Templomokban, otthonokban, iskolákban nyilvánosan recitálják, és nyomtatott imakönyvekben is szerepel.";
+  "Bídzsaszótag nélküli, „Om srí … namah” szerkezetű námamantra (hódoló névformula), amelyet a hindu hagyomány a mindenki számára elérhető, beavatás nélkül mondható formák közé sorol. Templomokban, otthonokban, iskolákban nyilvánosan recitálják, és nyomtatott imakönyvekben is szerepel.";
 
 const NAMA_RESPECT =
   "Istenség nevével mondott formula: a hindu vallásgyakorlat része. A hagyomány szerint tisztelettel, a jelentés ismeretében mondják; nem kabala és nem dekoráció.";

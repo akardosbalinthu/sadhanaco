@@ -287,14 +287,14 @@ export const SEATING_PROPS: SeatingProp[] = [
     slug: "joga-tegla",
     name: "Jógatégla",
     synonyms: ["jógablokk", "téglák"],
-    purpose: "Magas alátámasztás a hős üléshez, illetve a levegőben maradó térd alá.",
+    purpose: "Magas alátámasztás a hős üléshez vagy a levegőben maradó térd alá.",
     choose: "Parafa vagy sűrű hab; két tégla együtt is használható.",
   },
   {
     slug: "henger",
     name: "Henger (bolster)",
     synonyms: ["bolster", "jógahenger"],
-    purpose: "Fekvő gyakorláshoz a térd alá, illetve ülésnél a párna helyett.",
+    purpose: "Fekvő gyakorláshoz a térd alá, ülésnél pedig a párna helyett.",
     choose: "Szilárd, nem összenyomódó henger; feltekert takaróval helyettesíthető.",
   },
   {

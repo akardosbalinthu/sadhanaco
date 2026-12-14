@@ -241,7 +241,7 @@ function ResultGate({ code, weakName, previous }: { code: string; weakName: stri
               </label>
             </div>
             <label className="flex items-start gap-3 rounded-lg border border-gold/40 bg-paper p-4 text-sm leading-relaxed text-ink-soft">
-              <input name="intro" type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+              <input name="intro" type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />
               <span>
                 <strong className="block font-serif text-base font-normal text-forest">
                   Ajándékba kérem {INTRO.name} című, {INTRO.days} napos ingyenes bevezetőt is
@@ -251,14 +251,14 @@ function ResultGate({ code, weakName, previous }: { code: string; weakName: stri
               </span>
             </label>
             <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
-              <input name="remind" type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+              <input name="remind" type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />
               <span>
                 Négy hét múlva emlékeztess egyetlen levélben, hogy töltsem ki újra, és vessem össze az eredményt. Ehhez a válaszaim
                 kódját az emlékeztető elküldéséig megőrizheted; utána törlöd.
               </span>
             </label>
             <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
-              <input name="privacy" type="checkbox" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+              <input name="privacy" type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />
               <span>
                 Elolvastam az{" "}
                 <a href="/adatkezeles" className={linkClass} target="_blank" rel="noopener">

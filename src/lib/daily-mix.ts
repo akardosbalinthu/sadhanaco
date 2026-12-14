@@ -51,7 +51,7 @@ export const DAILY_STATES: Record<DailyStateId, DailyState> = {
     asanaGoal: { reggel: 4, este: 5 },
   },
   szetszort: {
-    label: "Szétszórt, nehezen fókuszálsz",
+    label: "Szétszórt vagy, nehezen összpontosítasz",
     direction: "Egy egyszerű figyelmi horgony: számolt légzés, egy tárgy, egy hang.",
     breathStates: ["teljesitmeny"],
     breathGoals: ["fokusz"],

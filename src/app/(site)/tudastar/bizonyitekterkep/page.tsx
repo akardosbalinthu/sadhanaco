@@ -13,7 +13,7 @@ import {
 } from "@/data/evidence-map";
 import { STUDY_TYPES, citationLabel, getResearch } from "@/data/research";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
-import { REVISIONS } from "@/data/revisions";
+import { REVISIONS, articleDates } from "@/data/revisions";
 
 /** Bizonyítéktérkép (2026. december 13.): panaszonként és gyakorlattípusonként, a Kutatástár összefoglaló elemzéseiből. */
 export const metadata = pageMeta({
@@ -55,6 +55,7 @@ export default function EvidenceMapPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "Article",
+            ...articleDates("/tudastar/bizonyitekterkep"),
             headline: "Bizonyítéktérkép: mire hat a meditáció, a jóga és a légzés?",
             url: absoluteUrl("/tudastar/bizonyitekterkep"),
             inLanguage: "hu-HU",
@@ -102,7 +103,12 @@ export default function EvidenceMapPage() {
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
           Kattints egy cellára a részletekért és a forrásokért.
         </p>
-        <div className="mt-6 overflow-x-auto rounded-lg border border-line">
+        <div
+          className="relative mt-6 overflow-x-auto rounded-lg border border-line"
+          tabIndex={0}
+          role="region"
+          aria-label="Bizonyítéktérkép táblázat, oldalra görgethető"
+        >
           <table className="w-full min-w-[56rem] border-collapse text-sm">
             <caption className="sr-only">A bizonyítékok erőssége panaszonként és gyakorlattípusonként</caption>
             <thead>
@@ -121,7 +127,7 @@ export default function EvidenceMapPage() {
               {EVIDENCE_OUTCOMES.map((o) => (
                 <tr key={o.id} className="border-t border-line">
                   <th scope="row" className="sticky left-0 z-10 bg-paper p-3 text-left font-medium text-forest">
-                    <a href={`#${o.id}`} className={linkClass}>
+                    <a href={`#${o.id}`} className={`${linkClass} inline-flex min-h-6 items-center`}>
                       {o.label}
                     </a>
                   </th>

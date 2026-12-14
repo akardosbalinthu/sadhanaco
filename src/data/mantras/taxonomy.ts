@@ -30,7 +30,7 @@ export const TRADITIONS: Record<
     region: "Indiai szubkontinens",
     era: "a puránák korától (Kr. u. 4. század) napjainkig",
     description:
-      "Istenségek nevével mondott hódoló formulák (námamantrák) a saiva, a sákta és a szmárta hagyományból. Csak a bídzsaszótag nélküli, „Om ... namah” szerkezetű vagy refrénszerű formák kerültek be, amelyeket a hagyomány szerint bárki mondhat; a bídzsamantrák (például Hrím, Klím, Gam) beavatáshoz kötöttek, ezért kimaradtak.",
+      "Istenségek nevével mondott hódoló formulák (námamantrák) a saiva, a sákta és a szmárta hagyományból. Csak a bídzsaszótag nélküli, „Om … namah” szerkezetű vagy refrénszerű formák kerültek be, amelyeket a hagyomány szerint bárki mondhat; a bídzsamantrák (például Hrím, Klím, Gam) beavatáshoz kötöttek, ezért kimaradtak.",
   },
   vaisnava: {
     letter: "D",

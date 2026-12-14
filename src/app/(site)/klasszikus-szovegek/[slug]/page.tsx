@@ -8,6 +8,7 @@ import { createGlossaryLinker } from "@/components/glossary-text";
 import { absoluteUrl, fitTitle, jsonLd, pageMeta } from "@/lib/seo";
 import { CLASSIC_TEXTS, TEXT_TRADITIONS, getClassicText } from "@/data/texts";
 import { resolveTextRef } from "@/lib/text-links";
+import { articleDates } from "@/data/revisions";
 
 export const dynamicParams = false;
 
@@ -46,6 +47,7 @@ export default async function ClassicTextPage({ params }: { params: Promise<{ sl
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "Article",
+            ...articleDates("/klasszikus-szovegek"),
             headline: t.title,
             alternativeHeadline: t.international,
             description: t.summary,

@@ -628,7 +628,7 @@ export const RESEARCH_LEGZES: ResearchEntry[] = [
     slug: "muzik-2018",
     authors: "Muzik és mtsai",
     year: 2018,
-    title: "\"Brain over body\": A study on the willful regulation of autonomic function during cold exposure",
+    title: "„Brain over body”: A study on the willful regulation of autonomic function during cold exposure",
     journal: "NeuroImage",
     doi: "10.1016/j.neuroimage.2018.01.067",
     pmid: "29438845",

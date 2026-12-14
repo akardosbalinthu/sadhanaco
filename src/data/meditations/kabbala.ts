@@ -53,7 +53,7 @@ export const kabbala: Meditation[] = [
       safety: "Biztonságos helyet válassz, és ha a gyakorlás után rosszabbul érzed magad, válts hálával kezdődő vagy rövidebb formára.",
     },
     practice: {
-      posture: "Séta vagy ülés a természetben, illetve egy csendes szobában.",
+      posture: "Séta vagy ülés a természetben vagy egy csendes szobában.",
       duration: "A hagyomány szerint naponta egy óra; kezdetben 10-20 perc.",
       equipment: "Nem szükséges.",
       prerequisites: "Nincs.",

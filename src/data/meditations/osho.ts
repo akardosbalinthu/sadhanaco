@@ -20,7 +20,7 @@ export const osho: Meditation[] = [
   {
     slug: "osho-dinamikus",
     number: 64,
-    name: "Osho Dinamikus Meditáció",
+    name: "Osho dinamikus meditáció",
     original: { text: "Osho Dynamic Meditation", language: "angol" },
     international: "Osho Dynamic Meditation",
     tradition: "osho",
@@ -89,7 +89,7 @@ export const osho: Meditation[] = [
   {
     slug: "osho-kundalini",
     number: 65,
-    name: "Osho Kundalini Meditáció",
+    name: "Osho kundalini meditáció",
     original: { text: "Osho Kundalini Meditation", language: "angol" },
     international: "Osho Kundalini Meditation",
     tradition: "osho",
@@ -155,7 +155,7 @@ export const osho: Meditation[] = [
   {
     slug: "osho-nadabrahma",
     number: 66,
-    name: "Osho Nadabrahma Meditáció",
+    name: "Osho nadabrahma meditáció",
     original: { text: "Osho Nadabrahma Meditation", language: "angol (szanszkrit: nāda-brahman)" },
     international: "Osho Nadabrahma Meditation",
     tradition: "osho",
@@ -218,7 +218,7 @@ export const osho: Meditation[] = [
   {
     slug: "osho-nataraj",
     number: 67,
-    name: "Osho Nataraj Meditáció",
+    name: "Osho nataraj meditáció",
     original: { text: "Osho Nataraj Meditation", language: "angol (szanszkrit: naṭarāja)" },
     international: "Osho Nataraj Meditation",
     tradition: "osho",
@@ -283,7 +283,7 @@ export const osho: Meditation[] = [
   {
     slug: "osho-csakra-legzes",
     number: 68,
-    name: "Osho Csakra Légzés",
+    name: "Osho csakralégzés",
     original: { text: "Osho Chakra Breathing Meditation", language: "angol" },
     international: "Osho Chakra Breathing Meditation",
     tradition: "osho",
@@ -347,7 +347,7 @@ export const osho: Meditation[] = [
   {
     slug: "osho-csakra-hangok",
     number: 69,
-    name: "Osho Csakra Hangok",
+    name: "Osho csakrahangok",
     original: { text: "Osho Chakra Sounds Meditation", language: "angol" },
     international: "Osho Chakra Sounds Meditation",
     tradition: "osho",
@@ -473,7 +473,7 @@ export const osho: Meditation[] = [
   {
     slug: "osho-misztikus-rozsa",
     number: 71,
-    name: "Osho Misztikus Rózsa (Mystic Rose)",
+    name: "Osho misztikus rózsa (Mystic Rose)",
     original: { text: "Osho Mystic Rose Meditative Therapy", language: "angol" },
     international: "Osho Mystic Rose",
     tradition: "osho",
@@ -538,7 +538,7 @@ export const osho: Meditation[] = [
   {
     slug: "osho-devavani",
     number: 72,
-    name: "Osho Devavani Meditáció",
+    name: "Osho devavani meditáció",
     original: { text: "Osho Devavani Meditation", language: "angol (szanszkrit: deva-vāṇī)" },
     international: "Osho Devavani Meditation",
     tradition: "osho",
@@ -602,7 +602,7 @@ export const osho: Meditation[] = [
   {
     slug: "osho-gourishankar",
     number: 73,
-    name: "Osho Gourishankar Meditáció",
+    name: "Osho gourishankar meditáció",
     original: { text: "Osho Gourishankar Meditation", language: "angol" },
     international: "Osho Gourishankar Meditation",
     tradition: "osho",
@@ -668,7 +668,7 @@ export const osho: Meditation[] = [
   {
     slug: "osho-mandala",
     number: 74,
-    name: "Osho Mandala Meditáció",
+    name: "Osho mandalameditáció",
     original: { text: "Osho Mandala Meditation", language: "angol (szanszkrit: maṇḍala)" },
     international: "Osho Mandala Meditation",
     tradition: "osho",

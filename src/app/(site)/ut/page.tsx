@@ -178,7 +178,7 @@ export default async function UtPage() {
                     {s.title}
                   </h2>
                   <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{s.text}</p>
-                  <p className="mt-4 text-xs text-ink-soft/80">{s.facts.join(" · ")}</p>
+                  <p className="mt-4 text-xs text-ink-soft">{s.facts.join(" · ")}</p>
                 </section>
 
                 <div className={`mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 ${left ? "md:justify-end" : ""}`}>

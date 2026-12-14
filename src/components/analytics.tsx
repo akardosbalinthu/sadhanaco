@@ -9,7 +9,7 @@ import { SiteTracker } from "@/components/site-tracker";
 
 /** A két hozzájárulási gomb egyenrangú méretű; a színük a weboldal elsődleges és másodlagos gombjáét követi. */
 function consentButton(primary: boolean) {
-  const base = "inline-flex min-h-10 items-center justify-center rounded-lg border px-4 text-sm transition-colors duration-500";
+  const base = "inline-flex min-h-11 items-center justify-center rounded-lg border px-4 text-sm transition-colors duration-500";
   return primary
     ? `${base} border-forest bg-forest font-medium text-paper hover:bg-forest/85`
     : `${base} border-forest/40 text-forest hover:border-forest hover:bg-paper-deep`;

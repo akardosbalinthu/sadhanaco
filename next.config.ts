@@ -3,7 +3,8 @@ import type { NextConfig } from "next";
 /**
  * Biztonsági fejlécek minden válaszra (2026. december 12., audit). A keretezés csak saját oldalon belül engedett
  * (az admin levélelőnézete srcdoc-os iframe), így más oldal nem ágyazhatja be a jelentkezési és a fizetési felületet.
- * A HSTS-t a Vercel adja. Teljes script-CSP a mérőkódok (GTM, Clarity, Meta Pixel) miatt külön lépésben jöhet.
+ * A HSTS-t a Vercel adja. A script-CSP egyelőre csak jelentő módban fut (Content-Security-Policy-Report-Only, 2026. december 14.,
+ * audit): a böngésző nem tilt le semmit, csak a konzolban jelez; ha a mérőkódok (GTM, Clarity, Meta Pixel) mellett sem jelez, élesíthető.
  */
 const SECURITY_HEADERS = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -11,6 +12,17 @@ const SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(self)" },
+  // Szkript-engedélyezőlista egyelőre csak jelentő módban (audit, 2026. december 14.): a böngésző nem tilt le semmit,
+  // csak a konzolban jelzi az eltérést. Ha hetekig nincs váratlan jelzés, a „-Report-Only” utótag elhagyható.
+  // Az 'unsafe-inline' a Next.js beágyazott adatszkriptjei és a témaváltó miatt kell (hosszabb távon nonce-szal váltható ki).
+  {
+    key: "Content-Security-Policy-Report-Only",
+    value: [
+      "script-src 'self' 'unsafe-inline'",
+      "https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com",
+      "https://www.clarity.ms https://*.clarity.ms https://connect.facebook.net https://va.vercel-scripts.com",
+    ].join(" "),
+  },
 ];
 
 const nextConfig: NextConfig = {

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!m) return {};
   const desc = `${MYTH_VERDICTS[m.verdict].label}. ${m.short}`;
   return pageMeta({
-    title: fitTitle([question(m.claim), `${question(m.claim).slice(0, 62).replace(/\s+\S*$/, "")}…?`]),
+    title: fitTitle([question(m.claim), `${question(m.claim).slice(0, 57).replace(/\s+\S*$/, "")}…?`]),
     description: desc.length > 158 ? `${desc.slice(0, 155).replace(/\s+\S*$/, "")}…` : desc,
     path: `/tevhitek/${m.slug}`,
     shareTitle: `${question(m.claim)} · Tévhitek`,

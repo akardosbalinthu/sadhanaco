@@ -67,7 +67,7 @@ export function IntroSignupForm({ source, onDone }: { source: string; onDone?: (
         </label>
       </div>
       <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
-        <input name="privacy" type="checkbox" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+        <input name="privacy" type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />
         <span>
           Elolvastam az{" "}
           <a href="/adatkezeles" className={linkClass} target="_blank" rel="noopener">
@@ -77,7 +77,7 @@ export function IntroSignupForm({ source, onDone }: { source: string; onDone?: (
         </span>
       </label>
       <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
-        <input name="marketing" type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+        <input name="marketing" type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />
         <span>
           A bevezető után is kérek leveleket az új Meditációs Estekről, Tréningekről, szakmai cikkekről, egyéb ingyenes
           anyagokról és az Upāya Társaságról.

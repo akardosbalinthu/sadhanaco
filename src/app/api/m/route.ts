@@ -18,6 +18,25 @@ type Payload =
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EVENT_NAME = /^[a-z0-9][a-z0-9:_-]{0,59}$/i;
 
+/**
+ * Gyors előszűrés kiszolgálópéldányonként (audit, 2026. december 14.): egy látogatótól percenként legfeljebb 120 kérés
+ * jut tovább az adatbázisig. A tartós, minden példányra érvényes korlát az adatbázisban van
+ * (`record_page_view`, `record_site_event`: óránként 300 megtekintés és 600 esemény).
+ */
+const PER_MINUTE = 120;
+const recent = new Map<string, { minute: number; count: number }>();
+function overLimit(visitor: string): boolean {
+  const minute = Math.floor(Date.now() / 60000);
+  if (recent.size > 5000) for (const [k, v] of recent) if (v.minute !== minute) recent.delete(k);
+  const hit = recent.get(visitor);
+  if (!hit || hit.minute !== minute) {
+    recent.set(visitor, { minute, count: 1 });
+    return false;
+  }
+  hit.count += 1;
+  return hit.count > PER_MINUTE;
+}
+
 function visitorId(req: NextRequest, ua: string) {
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "";
   const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Budapest" }).format(new Date());
@@ -40,6 +59,7 @@ export async function POST(req: NextRequest) {
   }
 
   const visitor = visitorId(req, ua);
+  if (overLimit(visitor)) return ok;
   const db = createAdminClient();
   try {
     if (body.t === "v" && UUID.test(body.id)) {

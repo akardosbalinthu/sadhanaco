@@ -76,7 +76,12 @@ export async function sendBulk(messages: BulkMessage[]) {
     const chunk = messages.slice(i, i + 100);
     try {
       const { data, error } = await resend.batch.send(
-        chunk.map(({ category: _c, ...m }) => ({ from: FROM, replyTo: REPLY_TO, ...m })),
+        // A category csak a naplóhoz kell, a Resendnek nem küldjük el.
+        chunk.map((msg) => {
+          const m = { ...msg };
+          delete m.category;
+          return { from: FROM, replyTo: REPLY_TO, ...m };
+        }),
       );
       if (error) {
         failed += chunk.length;

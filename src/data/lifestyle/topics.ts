@@ -469,7 +469,7 @@ export const LIFESTYLE_TOPICS: LifestyleTopic[] = [
     pillar: "kapcsolatok",
     title: "Hála és az örömök megosztása",
     short:
-      "A hála rendszeres feljegyzése a kísérletekben javította a hangulatot, és a jó hírek megosztása, illetve a másik lelkes válasza erősebb kapcsolatokkal járt együtt.",
+      "A hála rendszeres feljegyzése a kísérletekben javította a hangulatot, és a jó hírek megosztása és a másik lelkes válasza erősebb kapcsolatokkal járt együtt.",
     body:
       "Három kísérletben azok, akik rendszeresen feljegyezték, amiért hálásak voltak, több mutatóban jobb jóllétről számoltak be, leginkább a pozitív hangulatban, a kontrollcsoportokhoz képest (Emmons és McCullough, 2003). A hatások mérsékeltek voltak, és nem minden mutatóban jelentkeztek.\n\nA kapcsolatokban a nehéz pillanatok mellett az örömök kezelése is számít. A kérdőíves és naplós vizsgálatokban a jó hírek megosztása és a partner lelkes, érdeklődő válasza magasabb jólléttel és jobb párkapcsolati elégedettséggel járt (Gable és mtsai, 2004).\n\nA hála nem a nehézségek tagadása, és nem kötelező jókedv: inkább a figyelem szándékos odafordítása arra, ami jól működik.",
     steps: [

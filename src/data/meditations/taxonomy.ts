@@ -155,7 +155,7 @@ export const CATEGORIES: Record<CategoryId, { label: string; description: string
   },
   mantra: {
     label: "Mantra és hangalapú",
-    description: "Szó, szótag, név vagy hang ismétlése, kimondva vagy belül, illetve belső hangok hallgatása.",
+    description: "Szó, szótag, név vagy hang ismétlése, kimondva vagy belül, vagy belső hangok hallgatása.",
   },
   szomatikus: {
     label: "Szomatikus, mozgásos, katarzis-alapú",
@@ -263,7 +263,7 @@ export const STATES: Record<
     caution: "Súlyos depressziós epizódban a csendes, befelé forduló gyakorlás felerősítheti a rágódást: ilyenkor szakember kísérete javasolt.",
   },
   szetszort: {
-    label: "Szétszórt, nehezen fókuszál",
+    label: "Szétszórt, nehezen összpontosít",
     feeling: "Ugráló figyelem, gyakori elkalandozás, sok félbehagyott dolog.",
     direction: "Fókuszált figyelem egyetlen, egyszerű tárgyon: légzésszámlálás, vizuális pont, mantra.",
     why: "A fókuszált figyelem gyakorlása a figyelmi hálózatokat (dorzolaterális prefrontális kéreg, elülső cinguláris kéreg) edzi: az elkalandozás észrevétele és a visszatérés maga az ismétlés, amely erősít.",

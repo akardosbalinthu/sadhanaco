@@ -371,7 +371,7 @@ export const RESEARCH_ELETMOD: ResearchEntry[] = [
     slug: "stockwell-2016",
     authors: "Stockwell és mtsai",
     year: 2016,
-    title: "Do \"Moderate\" Drinkers Have Reduced Mortality Risk? A Systematic Review and Meta-Analysis of Alcohol Consumption and All-Cause Mortality",
+    title: "Do „Moderate” Drinkers Have Reduced Mortality Risk? A Systematic Review and Meta-Analysis of Alcohol Consumption and All-Cause Mortality",
     journal: "Journal of Studies on Alcohol and Drugs",
     doi: "10.15288/jsad.2016.77.185",
     pmid: "26997174",

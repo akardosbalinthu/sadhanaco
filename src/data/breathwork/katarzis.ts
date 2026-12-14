@@ -25,7 +25,7 @@ export const katarzis: Breathwork[] = [
       pacer: false,
     },
     summary:
-      "Tudatosan mély és felgyorsított légzés 30-40 légvételes körökben, gyakran a kör végi légzésvisszatartással. A kilélegzett szén-dioxid miatt a vér CO2-szintje csökken (hipokapnia), a vér pH-ja átmenetileg emelkedik (légzési alkalózis), adrenalin szabadul fel, és megváltozott tudatállapot alakulhat ki. Energetizál és felgyűlt feszültséget old, de vízben és felügyelet nélkül életveszélyes.",
+      "Tudatosan mély és felgyorsított légzés 30-40 légvételes körökben, gyakran a kör végi légzésvisszatartással. A kilélegzett szén-dioxid miatt a vér CO2-szintje csökken (hipokapnia), a vér pH-ja átmenetileg emelkedik (légzési alkalózis), adrenalin szabadul fel, és megváltozott tudatállapot alakulhat ki. Élénkít, és oldja a felgyűlt feszültséget, de vízben és felügyelet nélkül életveszélyes.",
     history: {
       period: "Gyökerei a jógikus bhasztrikában és a tibeti tummóban; a modern formák a 2000-es évektől",
       figures: ["Wim Hof", "Niraj Naik", "Matthijs Kox (Radboud Egyetem)", "Melis Yilmaz Balban (Stanford)"],

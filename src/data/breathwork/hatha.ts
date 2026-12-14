@@ -326,7 +326,7 @@ export const hatha: Breathwork[] = [
     practice: {
       posture: "Ülés, fekvés, állás, mozgás (ászanák) közben is.",
       beginner: "3-5 perc ülve, először csak a kilégzésnél, majd mindkét fázisban.",
-      advanced: "Teljes jógaóra alatt, illetve kumbhakával és bandhákkal 10-15 perc.",
+      advanced: "Teljes jógaóra alatt vagy kumbhakával és bandhákkal 10-15 perc.",
       prerequisites: "Nincs; a kumbhakás változathoz biztos alaplégzés.",
     },
     related: ["dirgha", "ajakfekes-legzes", "bhramari", "lax-vox"],

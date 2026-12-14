@@ -45,7 +45,7 @@ export const metadata = pageMeta({
  * Főoldal mint elosztóoldal (2026. december 10., Bálint kérése): rövid nyitás, „Hol kezdjem?”, az ingyenes eszközök,
  * rövid bemutatkozás és egyetlen blokkban a fizetős lehetőség. A Skool-tagság minden részlete az /upaya-tarsasag oldalon.
  */
-const FREE_TOOLS = [
+const FREE_TOOLS: { href: string; event: string; tag: string; title: string; text: string; facts?: string[]; cta: string }[] = [
   {
     href: "/ingyenes",
     event: "fooldal-bevezeto",
@@ -67,8 +67,21 @@ const FREE_TOOLS = [
     event: "fooldal-tudastar",
     tag: `Tudástár · ${ENTRY_COUNT} adatlap`,
     title: "Gyűjtemények, eszközök, háttértudás",
-    // A számok az adatból jönnek (2026. december 13., Bálint kérése: minden darabszám látszódjon; 2026. december 14.: az új Tudástár-oldalakkal).
-    text: `${ASANAS.length} ászana rajzzal, ${BREATHWORKS.length} légzéstechnika ütemezővel, ${MEDITATIONS.length} meditáció és ${MANTRAS.length} mantra. Háttértudás: ${RESEARCH.length} kutatás bizonyítéktérképpel, ${GLOSSARY.length} fogalom, ${MYTHS.length} tévhit, ${CLASSIC_TEXTS.length} klasszikus szöveg, ${YOGA_STYLES.length} jógastílus, ${PEOPLE.length} tanító és kutató, ${READING_LIST.length} magyarul olvasható könyv, a hagyományok kalauza és története ${TIMELINE.length} állomásban. Az életmódorvoslás hat pillére ${LIFESTYLE_TOPICS.length} témával, ${RECIPES.length} recepttel és a hivatalos ajánlásokkal. Gyakorlati segítség: napi összeállítás, ászana-gyakorlástervező, útmutató az üléshez, a HRV-méréshez, a kutatási kérdőívekhez és az oktatóválasztáshoz, és hogy mikor kérj segítséget.`,
+    // A számok az adatból jönnek (2026. december 13., Bálint kérése: minden darabszám látszódjon). Audit, 2026. december 14.:
+    // a szövegben csak a négy gyűjtemény, a többi darabszám tömör, átfutható listában a kártya alján (nem rejtve).
+    text: `${ASANAS.length} ászana rajzzal, ${BREATHWORKS.length} légzéstechnika ütemezővel, ${MEDITATIONS.length} meditáció és ${MANTRAS.length} mantra, mellettük háttértudás és gyakorlati útmutatók.`,
+    facts: [
+      `${RESEARCH.length} kutatás`,
+      `${GLOSSARY.length} fogalom`,
+      `${MYTHS.length} tévhit`,
+      `${CLASSIC_TEXTS.length} klasszikus szöveg`,
+      `${YOGA_STYLES.length} jógastílus`,
+      `${PEOPLE.length} tanító és kutató`,
+      `${READING_LIST.length} magyar könyv`,
+      `${TIMELINE.length} történeti állomás`,
+      `${LIFESTYLE_TOPICS.length} életmódtéma`,
+      `${RECIPES.length} recept`,
+    ],
     cta: "Megnyitom a Tudástárat",
   },
   {
@@ -129,43 +142,65 @@ export default async function HomePage() {
   return (
     <main>
       {/* Nyitás: az ígéret és az élő alkalmak (tréning, Meditációs Est), harmadikként az Upāya Társaság */}
-      <section className="pb-12 pt-6 sm:pt-10">
-        <h1 className="max-w-3xl text-balance font-serif text-[2rem] leading-tight text-forest sm:text-5xl">
-          Ősi jógikus gyakorlatok modern tudományos alapon.
-        </h1>
-        <p className="mt-4 max-w-2xl font-serif text-xl leading-snug text-ink sm:text-2xl">
-          Azonnal használható légzéstechnikák és meditációs eszközök a túlterhelt hétköznapokra.
-        </p>
-        {/* Bizalmi sor (2026. december 12., audit): már az első képernyőn látszik, ki vezeti az alkalmakat, milyen végzettséggel.
-            A végzettség után egy rövid mondat a haszonról és annak hasznáról (Bálint kérése, 2026. december 12.).
-            A Tréning, a Meditációs Est és a többi személyes alkalom gyűjtőneve: „élő események”. */}
-        <Link href="/rolam" className="group mt-6 flex max-w-2xl items-center gap-4" data-track="fooldal-nyito-rolam">
+      {/* Gépen (lg) kétoszlopos nyitás: jobbra Bálint fotója és a Meditációs Estek átlagpontszáma (audit, 2026. december 14.);
+          mobilon a korábbi, egyoszlopos elrendezés marad. */}
+      <section className="pb-12 pt-6 sm:pt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-center lg:gap-14 xl:grid-cols-[minmax(0,1fr)_20rem]">
+        <div>
+          <h1 className="max-w-3xl text-balance font-serif text-[2rem] leading-tight text-forest sm:text-5xl">
+            Ősi jógikus gyakorlatok modern tudományos alapon.
+          </h1>
+          <p className="mt-4 max-w-2xl font-serif text-xl leading-snug text-ink sm:text-2xl">
+            Azonnal használható légzéstechnikák és meditációs eszközök a túlterhelt hétköznapokra.
+          </p>
+          {/* Bizalmi sor (2026. december 12., audit): már az első képernyőn látszik, ki vezeti az alkalmakat, milyen végzettséggel.
+              A végzettség után egy rövid mondat a haszonról és annak hasznáról (Bálint kérése, 2026. december 12.).
+              A Tréning, a Meditációs Est és a többi személyes alkalom gyűjtőneve: „élő események”. */}
+          <Link href="/rolam" className="group mt-6 flex max-w-2xl items-center gap-4" data-track="fooldal-nyito-rolam">
+            <Image
+              src="/images/rolam/portre-feher-ing.webp"
+              alt=""
+              width={112}
+              height={112}
+              sizes="56px"
+              priority
+              className="h-14 w-14 shrink-0 rounded-full border border-gold/50 object-cover object-[50%_18%] lg:hidden"
+            />
+            <span className="text-[15px] leading-snug text-ink-soft">
+              A nevem{" "}
+              <span className="font-medium text-forest underline decoration-gold/40 underline-offset-4 transition-colors duration-300 group-hover:decoration-gold">
+                Kardos Bálint
+              </span>
+              . Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. Megtanítalak meditálni, hogy a
+              stressz kevésbé sodorjon el, és jobban jelen legyél a saját életedben.
+            </span>
+          </Link>
+          <PathCtaView
+            className="mt-7"
+            event="fooldal-nyito"
+            trainingHref={trainingHref}
+            trainingLabel={trainingCtaLabel(nextTraining?.starts_at)}
+            eveningHref={nextEvening ? `/nyilt-estek/${nextEvening.id}` : "/elo-esemenyek#nyilt-estek"}
+            eveningLabel={eveningCtaLabel(nextEvening?.starts_at)}
+          />
+        </div>
+        <figure className="hidden lg:block">
           <Image
             src="/images/rolam/portre-feher-ing.webp"
-            alt=""
-            width={112}
-            height={112}
-            sizes="56px"
-            priority
-            className="h-14 w-14 shrink-0 rounded-full border border-gold/50 object-cover object-[50%_18%]"
+            alt="Kardos Bálint fehér ingben, a szabadban"
+            width={1200}
+            height={1500}
+            sizes="(min-width: 1280px) 320px, 288px"
+            loading="eager"
+            className="aspect-[4/5] w-full rounded-2xl border border-line object-cover object-[50%_20%]"
           />
-          <span className="text-[15px] leading-snug text-ink-soft">
-            A nevem{" "}
-            <span className="font-medium text-forest underline decoration-gold/40 underline-offset-4 transition-colors duration-300 group-hover:decoration-gold">
-              Kardos Bálint
+          <figcaption className="mt-4 flex items-baseline gap-2 text-[15px] leading-snug text-ink-soft">
+            <Star className="h-4 w-4 shrink-0 self-center text-gold-ink" strokeWidth={1.25} aria-hidden />
+            <span>
+              Meditációs Estek: <span className="score-green font-medium">{fmtScore(FEEDBACK_SUMMARY.average)}</span> / 10 a
+              résztvevők értékelése szerint
             </span>
-            . Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. Megtanítalak meditálni, hogy a
-            stressz kevésbé sodorjon el, és jobban jelen legyél a saját életedben.
-          </span>
-        </Link>
-        <PathCtaView
-          className="mt-7"
-          event="fooldal-nyito"
-          trainingHref={trainingHref}
-          trainingLabel={trainingCtaLabel(nextTraining?.starts_at)}
-          eveningHref={nextEvening ? `/nyilt-estek/${nextEvening.id}` : "/elo-esemenyek#nyilt-estek"}
-          eveningLabel={eveningCtaLabel(nextEvening?.starts_at)}
-        />
+          </figcaption>
+        </figure>
       </section>
 
       {/* Az út négy lépésben (0–3, 2026. december 12.): részletesen az /ut oldalon */}
@@ -229,7 +264,20 @@ export default async function HomePage() {
               >
                 <span className="text-xs uppercase tracking-[0.16em] text-gold-ink">{t.tag}</span>
                 <span className="mt-2 font-serif text-2xl text-forest">{t.title}</span>
-                <span className="mt-2 flex-1 leading-relaxed text-ink-soft">{t.text}</span>
+                <span className="mt-2 flex-1 leading-relaxed text-ink-soft">
+                  {t.text}
+                  {t.facts && (
+                    <span className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm text-ink-soft">
+                      {t.facts.map((f, i) => (
+                        <span key={f} className="whitespace-nowrap">
+                          <span aria-hidden className="mr-1.5 text-gold-ink">·</span>
+                          {f}
+                          {i < t.facts!.length - 1 && <span className="sr-only">,</span>}
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                </span>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-forest">
                   {t.cta} <ArrowRight className="h-4 w-4" aria-hidden />
                 </span>

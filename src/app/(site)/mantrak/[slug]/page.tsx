@@ -14,6 +14,7 @@ import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
 import { absoluteUrl, fitTitle, jsonLd, pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
+import { articleDates } from "@/data/revisions";
 
 export const dynamicParams = false;
 // Az „Erről a blogon írtam” blokk miatt: cikk közzétételekor a blog címkéje frissíti, egyébként óránként.
@@ -131,6 +132,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
             {
               "@context": "https://schema.org",
               "@type": "Article",
+              ...articleDates("/mantrak"),
               headline: m.name,
               description: m.summary,
               url,

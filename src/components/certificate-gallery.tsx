@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import { useModalFocus } from "@/lib/use-modal-focus";
 
 export type Certificate = { src: string; alt: string; label: string; w: number; h: number };
 
@@ -13,6 +14,8 @@ export type Certificate = { src: string; alt: string; label: string; w: number; 
 export function CertificateGallery({ items }: { items: Certificate[] }) {
   const [open, setOpen] = useState<Certificate | null>(null);
   const close = useCallback(() => setOpen(null), []);
+  const panel = useRef<HTMLDivElement>(null);
+  useModalFocus(open !== null, panel);
 
   useEffect(() => {
     if (!open) return;
@@ -52,6 +55,7 @@ export function CertificateGallery({ items }: { items: Certificate[] }) {
 
       {open && (
         <div
+          ref={panel}
           role="dialog"
           aria-modal="true"
           aria-label={open.label}
@@ -61,9 +65,8 @@ export function CertificateGallery({ items }: { items: Certificate[] }) {
           <button
             type="button"
             onClick={close}
-            autoFocus
             aria-label="Bezárás"
-            className="absolute right-4 top-4 rounded-full border border-paper/30 p-2 text-paper transition-colors duration-300 hover:border-paper/70"
+            className="absolute right-4 top-4 rounded-full border border-paper/30 p-3 text-paper transition-colors duration-300 hover:border-paper/70"
           >
             <X className="h-5 w-5" strokeWidth={1.5} aria-hidden />
           </button>

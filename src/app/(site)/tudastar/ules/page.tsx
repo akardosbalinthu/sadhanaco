@@ -6,7 +6,7 @@ import { getAsana } from "@/data/asanas";
 
 import { SEATING_MODES, SEATING_PAGE_INTRO, SEATING_PRINCIPLES, SEATING_PROPS, SEATING_SITUATIONS } from "@/data/seating";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
-import { REVISIONS } from "@/data/revisions";
+import { REVISIONS, articleDates } from "@/data/revisions";
 import type { CautionLevel } from "@/types/seating";
 
 /** Ülés és kellékek (2026. december 13.): ülésmódok, kellékek és helyzet szerinti választó, ízületvédelmi szempontból. */
@@ -50,6 +50,7 @@ export default function SeatingPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "Article",
+            ...articleDates("/tudastar/ules"),
             headline: "Hogyan ülj meditációhoz? Ülésmódok és kellékek",
             url: absoluteUrl("/tudastar/ules"),
             inLanguage: "hu-HU",

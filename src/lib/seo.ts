@@ -164,9 +164,9 @@ export function faqLd(items: readonly { q: string; a: string }[]) {
 
 /**
  * Keresőbarát böngészőcím: az első jelölt, amely belefér a keresőtalálatok
- * megjelenítési hosszába (kb. 65 karakter); ha egyik sem fér bele, a legrövidebb (audit, 2026. december 12.).
+ * megjelenítési hosszába (kb. 60 karakter, kb. 580 px); ha egyik sem fér bele, a legrövidebb (audit, 2026. december 12.; 60 karakter: 2026. december 14.).
  */
-export function fitTitle(candidates: string[], max = 65): string {
+export function fitTitle(candidates: string[], max = 60): string {
   const list = candidates.filter(Boolean);
   return list.find((c) => c.length <= max) ?? list.reduce((a, b) => (b.length < a.length ? b : a));
 }
@@ -178,4 +178,19 @@ export function fitTitle(candidates: string[], max = 65): string {
 export function nameParts(name: string): { base: string; paren: string | null } {
   const m = name.match(/^(.*?)\s*\(([^()]+)\)$/);
   return m ? { base: m[1], paren: m[2] } : { base: name, paren: null };
+}
+
+/**
+ * A nemzetközi név azon részei („ · ”-tal elválasztva), amelyek az eredeti megnevezésben még nem szerepelnek, ugyanígy elválasztva.
+ * Az adatlapok cím alatti sorában így egy név sem jelenik meg kétszer (audit, 2026. december 14.); üres, ha minden rész ismétlés.
+ */
+export function extraNames(original: string, international: string): string {
+  // Az ékezet számít: az IAST-alak (kapālabhāti) mellett az ékezet nélküli nemzetközi írásmód (Kapalabhati) megmarad.
+  const norm = (t: string) => t.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const o = ` ${norm(original)} `;
+  return international
+    .split("·")
+    .map((p) => p.trim())
+    .filter((p) => p && !o.includes(` ${norm(p)} `))
+    .join(" · ");
 }

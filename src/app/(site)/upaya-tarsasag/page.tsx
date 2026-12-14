@@ -5,7 +5,7 @@ import { DawnLandscape, Sprout, WindingPath } from "@/components/illustrations";
 import { approxHuf, COMMUNITY, formatUsd, LIBRARY, MEMBERSHIPS, STAGES } from "@/lib/community";
 import { SkoolCta } from "@/components/skool-cta";
 import { formatHuf } from "@/lib/site";
-import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
+import { absoluteUrl, faqLd, jsonLd, pageMeta } from "@/lib/seo";
 
 // Az Upāya Társaság oldala. 2026. december 13-án teljesen átírva (Bálint kérése): a középpontban az egyedi módszer (Upāya-módszer)
 // és a cél, a szabadság (első lépés a jelenlét, második a tudatosság, harmadik a szabadság); modulonként a haszon és az, ami a hétköznapokban
@@ -102,15 +102,52 @@ const FAQ = [
 
 const usd = formatUsd;
 
+/**
+ * A program gépileg olvasható leírása (audit, 2026. december 14.): `Course` a tagsági szintek havi és éves ajánlatával.
+ * Az árak és a nevek a `MEMBERSHIPS`-ből jönnek; a díjat a Skool kezeli, ezért az ajánlat oda mutat.
+ */
+const COURSE_LD = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "@id": `${absoluteUrl("/upaya-tarsasag")}#course`,
+  name: COMMUNITY.program,
+  description: `Online légzés- és meditációs program három modulban (${STAGES.map((s) => s.title).join(", ")}), heti élő közös meditációval, az ${COMMUNITY.name}ban.`,
+  url: absoluteUrl("/upaya-tarsasag"),
+  inLanguage: "hu",
+  provider: { "@id": absoluteUrl("/#organization") },
+  instructor: { "@id": absoluteUrl("/#balint") },
+  hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", inLanguage: "hu", instructor: { "@id": absoluteUrl("/#balint") } },
+  offers: MEMBERSHIPS.flatMap((m) => [
+    { months: 1, price: m.monthlyUsd, label: "havi" },
+    { months: 12, price: m.yearlyUsd, label: "éves" },
+  ].map((o) => ({
+    "@type": "Offer",
+    name: `${m.name} tagság (${o.label} díj)`,
+    category: "Subscription",
+    price: o.price,
+    priceCurrency: "USD",
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: o.price,
+      priceCurrency: "USD",
+      billingDuration: o.months === 1 ? "P1M" : "P1Y",
+    },
+    availability: "https://schema.org/InStock",
+    url: COMMUNITY.skoolUrl,
+  }))),
+};
 
 export default function UpayaTarsasagPage() {
   return (
     <main className="py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(COURSE_LD) }} />
       <PageHeader eyebrow="Az út 3. lépése · Rendszeres gyakorlás" eyebrowHref="/ut" title={COMMUNITY.program}>
         <p>
-          Ez a fő programom és a saját módszerem. Az Upāya Társaságban tanítom, a Skoolon, lépésről lépésre. Az első lépés a jelenlét, a második a tudatosság, a harmadik a
-          szabadság: hogy a stressz, a gondolataid és a régi reakcióid ne irányítsák a napjaidat.
+          {/* A menüpont („Rendszeres gyakorlás”) és a cím (a program neve) összekötése (audit, 2026. december 14.). */}
+          Rendszeres gyakorlás az Upāya Társaságban: ez a fő programom és a saját módszerem, amelyet a Skoolon tanítok,
+          lépésről lépésre. Az első lépés a jelenlét, a második a tudatosság, a harmadik a szabadság: hogy a stressz, a
+          gondolataid és a régi reakcióid ne irányítsák a napjaidat.
         </p>
         <p>
           Az ősi jógikus légző- és meditációs gyakorlatokat az életmódorvoslás szemléletével rendeztem egymásra épülő

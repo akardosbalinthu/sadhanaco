@@ -379,7 +379,7 @@ export const sport: Breathwork[] = [
     },
     indications: [
       "Katonák, rendőrök, mentők, tűzoltók akut stresszkezelése",
-      "Sportolók verseny előtti és közbeni fókuszálása",
+      "Sportolók összpontosítása verseny előtt és közben",
       "Vizsga, előadás, nehéz beszélgetés előtti lecsendesedés",
     ],
     contraindications: {

@@ -280,7 +280,7 @@ export const keletazsiai: Mantra[] = [
   {
     slug: "nagy-egyutterzes-dharani",
     number: 71,
-    name: "A Nagy Együttérzés Dháraníja (Nílakantha)",
+    name: "A nagy együttérzés dháraníja (Nílakantha)",
     original: { text: "大悲咒 · nīlakaṇṭha dhāraṇī", language: "szanszkrit (kínai, japán, koreai átírásban)" },
     script: "大悲咒",
     international: "Great Compassion Dharani · Daihishin Darani",
@@ -408,7 +408,7 @@ export const keletazsiai: Mantra[] = [
   {
     slug: "feny-mantra",
     number: 73,
-    name: "A Fény Mantrája (Kómjó singon)",
+    name: "A fény mantrája (Kómjó singon)",
     original: { text: "oṃ amogha vairocana mahāmudrā maṇi padma jvāla pravartaya hūṃ", language: "szanszkrit (japán átírásban)" },
     script: "光明真言",
     international: "Mantra of Light · Komyo Shingon",
@@ -421,7 +421,7 @@ export const keletazsiai: Mantra[] = [
     states: ["kimerult", "keresgelo"],
     difficulty: 2,
     openness:
-      "A singon buddhizmus a legtöbb mantráját beavatáshoz köti, a Fény Mantrája azonban kivétel: Mjóe Sónin a 13. században kifejezetten a laikusoknak terjesztette, és a singon templomok ma is laikusoknak szóló recitációs könyveikben, nyilvános szertartásokon és temetéseken, beavatás nélkül recitáltatják. Ez a gyűjteményben a határesetek közé tartozik, ezért csak a nyilvános recitációt írja le.",
+      "A singon buddhizmus a legtöbb mantráját beavatáshoz köti, a fény mantrája azonban kivétel: Mjóe Sónin a 13. században kifejezetten a laikusoknak terjesztette, és a singon templomok ma is laikusoknak szóló recitációs könyveikben, nyilvános szertartásokon és temetéseken, beavatás nélkül recitáltatják. Ez a gyűjteményben a határesetek közé tartozik, ezért csak a nyilvános recitációt írja le.",
     text: {
       lines: ["oṃ amogha vairocana mahāmudrā", "maṇi padma jvāla pravartaya hūṃ"],
       pronunciation: ["óm amógha vairócsana mahámudrá (japánul: on abokja beirosano makabodara)", "mani padma dzsvála pravartaja hum (japánul: mani handoma dzsinbara harabaritaja un)"],

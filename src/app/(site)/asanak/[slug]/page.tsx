@@ -18,6 +18,7 @@ import { linkClass } from "@/components/ornaments";
 import { absoluteUrl, fitTitle, jsonLd, nameParts, pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { BREATH_REASON, DRISHTI } from "@/data/asanas/breath-gaze";
+import { articleDates } from "@/data/revisions";
 
 export const dynamicParams = false;
 // Az „Erről a blogon írtam” blokk miatt: cikk közzétételekor a blog címkéje frissíti, egyébként óránként.
@@ -165,6 +166,7 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
             {
               "@context": "https://schema.org",
               "@type": "Article",
+              ...articleDates("/asanak"),
               headline: `${a.name} (${a.international})`,
               description: a.summary,
               url,

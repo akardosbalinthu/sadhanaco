@@ -4,7 +4,7 @@ import { PageHeader, linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { YOGA_STYLES } from "@/data/yoga-styles";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
-import { REVISIONS } from "@/data/revisions";
+import { REVISIONS, articleDates } from "@/data/revisions";
 import { StyleList } from "./style-list";
 
 /** A jógastílusok gyűjteménye (2026. december 13.): a ma tanított fő stílusok tényszerűen, tempó és cél szerinti szűrővel. */
@@ -24,6 +24,7 @@ export default function YogaStylesPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "Article",
+            ...articleDates("/tudastar/jogastilusok"),
             headline: "Jógastílusok: melyik jóga való neked?",
             url: absoluteUrl("/tudastar/jogastilusok"),
             inLanguage: "hu-HU",

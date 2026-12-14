@@ -5,11 +5,11 @@ import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { HELPLINES, HELP_ASK_FIRST, HELP_CHECKED, HELP_DIFFICULTIES, HELP_PROFESSIONALS } from "@/data/help";
 import { createGlossaryLinker } from "@/components/glossary-text";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
-import { REVISIONS, huDate } from "@/data/revisions";
+import { REVISIONS, huDate, articleDates } from "@/data/revisions";
 
 /** „Mikor kérj segítséget?” (2026. december 13.): segélyvonalak, a gyakorlás lehetséges nehézségei, kihez fordulj. */
 export const metadata = pageMeta({
-  title: "Mikor kérj segítséget? Lelki elsősegély és a meditáció nehézségei",
+  title: "Mikor kérj segítséget? Elsősegély a meditáció nehézségeihez",
   description: "Segélyvonalak éjjel-nappal (112, 116-123, 116-111), a meditáció és a légzőgyakorlatok lehetséges nehézségei, és hogy kihez fordulj, ha baj van.",
   path: "/tudastar/segitseg",
 });
@@ -27,6 +27,7 @@ export default function HelpPage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "Article",
+            ...articleDates("/tudastar/segitseg"),
             headline: "Mikor kérj segítséget?",
             url: absoluteUrl("/tudastar/segitseg"),
             inLanguage: "hu-HU",

@@ -108,8 +108,10 @@ export function BlogBody({ text }: { text: string }) {
         flush();
         out.push(
           <figure key={`${i}f${out.length}`}>
+            {/* A képaláírás adja a kép nevét, ezért az alt üres: a felolvasó így nem mondja el kétszer (audit, 2026. december 14.).
+                A width/height a betöltés előtti helyfoglaláshoz kell (CLS); a valódi arányt a h-auto megtartja. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={m[2]} alt={m[1]} loading="lazy" decoding="async" />
+            <img src={m[2]} alt="" width={1600} height={900} loading="lazy" decoding="async" className="h-auto w-full" />
             {m[1] && <figcaption>{m[1]}</figcaption>}
           </figure>,
         );

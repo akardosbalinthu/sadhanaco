@@ -57,7 +57,7 @@ export const CATEGORIES: Record<AsanaCategoryId, { label: string; short: string;
     label: "Fekvő és pihenő helyzetek",
     short: "Fekvő",
     description:
-      "Háton vagy hason fekve, illetve térdelve végzett, többnyire passzív helyzetek a lecsendesedéshez, a csípő és a derék tehermentesítéséhez és a gyakorlás lezárásához.",
+      "Háton, hason fekve vagy térdelve végzett, többnyire passzív helyzetek a lecsendesedéshez, a csípő és a derék tehermentesítéséhez és a gyakorlás lezárásához.",
   },
 };
 

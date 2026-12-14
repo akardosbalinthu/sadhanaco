@@ -969,7 +969,7 @@ export const RESEARCH_MEDITACIO: ResearchEntry[] = [
     slug: "pagnoni-2008",
     authors: "Pagnoni és mtsai",
     year: 2008,
-    title: "\"Thinking about not-thinking\": neural correlates of conceptual processing during Zen meditation",
+    title: "„Thinking about not-thinking”: neural correlates of conceptual processing during Zen meditation",
     journal: "PLoS ONE",
     doi: "10.1371/journal.pone.0003083",
     pmid: "18769538",

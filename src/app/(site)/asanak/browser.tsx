@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Search, TriangleAlert, X } from "lucide-react";
 import type { AsanaCard, AsanaCategoryId, AsanaGoalId, AsanaLevelId, AsanaStyleId, BodyAreaId, SequenceId } from "@/types/asana";
 import { DifficultyMeter } from "@/components/difficulty-meter";
-import { AsanaFigure } from "@/components/asana-figure";
+import { LazyAsanaFigure } from "@/components/lazy-asana-figure";
 import { AREAS, CATEGORIES, CATEGORY_ORDER, GOALS, LEVELS } from "@/data/asanas/taxonomy";
 import { SEQUENCES, SEQUENCE_GROUPS, SEQUENCE_GROUP_ORDER, STYLES, STYLE_ORDER, isSequenceId } from "@/data/asanas/styles";
 
@@ -217,7 +217,7 @@ export function AsanaBrowser({ cards }: { cards: AsanaCard[] }) {
             {results.map((c, i) => (
               <li key={c.slug}>
                 <article className="group relative flex h-full flex-col rounded-lg border border-line bg-paper p-5 transition-colors duration-500 hover:border-gold/60">
-                  <AsanaFigure pose={c.pose} title={c.name} size="sm" className="-mx-1 -mt-1 mb-3 h-36 w-full" />
+                  <LazyAsanaFigure pose={c.pose} title={c.name} className="-mx-1 -mt-1 mb-3 h-36 w-full" />
                   <p className="text-xs uppercase tracking-[0.14em] text-gold-ink">
                     {f.sorozat ? `${i + 1}. a sorozatban` : c.number} · {CATEGORIES[c.category].short}
                   </p>

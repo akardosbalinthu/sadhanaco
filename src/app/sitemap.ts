@@ -11,22 +11,27 @@ import { MYTHS } from "@/data/myths";
 import { CLASSIC_TEXTS } from "@/data/texts";
 import { RESEARCH } from "@/data/research";
 import { trainingPath } from "@/lib/training-path";
+import { REVISIONS } from "@/data/revisions";
 
-/** A nyilvános, keresőben megjelenő oldalak. A lastModified az oldal utolsó lényeges tartalmi változása. */
+/**
+ * A nyilvános, keresőben megjelenő oldalak. A lastModified az oldal utolsó lényeges tartalmi változása.
+ * A Tudástár gyűjteményeinél és segédoldalainál a dátum a `REVISIONS` listából jön (`revisedOn`), így egy helyen kell
+ * frissíteni (audit, 2026. december 14.); az itt álló dátum csak a többi oldalra vonatkozik, és a módosítással együtt írandó át.
+ */
 const PAGES: {
   path: string;
   priority: number;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   lastModified: string;
 }[] = [
-  { path: "/", priority: 1, changeFrequency: "weekly", lastModified: "2026-12-13" },
+  { path: "/", priority: 1, changeFrequency: "weekly", lastModified: "2026-12-14" },
   { path: "/ingyenes", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-12" },
-  { path: "/elo-esemenyek", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-12-12" },
-  { path: "/upaya-tarsasag", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-12" },
-  { path: "/ut", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-12" },
-  { path: "/rolam", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-12" },
+  { path: "/elo-esemenyek", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-12-14" },
+  { path: "/upaya-tarsasag", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-14" },
+  { path: "/ut", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-14" },
+  { path: "/rolam", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-14" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly", lastModified: "2026-12-08" },
-  { path: "/tudastar", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/tudastar", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-14" },
   { path: "/tudastar/modszertan", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tudastar/ules", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/tudastar/napi-osszeallitas", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
@@ -58,17 +63,27 @@ const PAGES: {
   { path: "/mantrak/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/aszf", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-12" },
   { path: "/adatkezeles", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-12" },
-  { path: "/impresszum", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-11-25" },
+  { path: "/impresszum", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-14" },
 ];
 
 // Óránként frissül, hogy az új Meditációs Estek is bekerüljenek.
 export const revalidate = 3600;
 
+/** A gyűjtemény vagy Tudástár-oldal utolsó tartalmi átdolgozása: a leghosszabb illeszkedő `REVISIONS`-útvonal dátuma. */
+function revisedOn(path: string): string | undefined {
+  return REVISIONS.filter((r) => path === r.href || path.startsWith(`${r.href}/`)).sort((a, b) => b.href.length - a.href.length)[0]?.date;
+}
+
+/** A rögzített és a `REVISIONS` szerinti dátum közül a későbbi. */
+function latest(...dates: (string | undefined)[]): string {
+  return dates.filter((d): d is string => Boolean(d)).sort().at(-1)!;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = resolvedSiteUrl().replace(/\/$/, "");
   const pages: MetadataRoute.Sitemap = PAGES.map((p) => ({
     url: p.path === "/" ? `${base}/` : `${base}${p.path}`,
-    lastModified: p.lastModified,
+    lastModified: latest(p.lastModified, revisedOn(p.path)),
     changeFrequency: p.changeFrequency,
     priority: p.priority,
   }));
@@ -99,37 +114,37 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // A Meditációk Gyűjteménye adatlapjai (statikusak).
   const meditations: MetadataRoute.Sitemap = MEDITATIONS.map((m) => ({
     url: `${base}/meditaciok/${m.slug}`,
-    lastModified: "2026-12-13",
+    lastModified: revisedOn("/meditaciok"),
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
   const asanas: MetadataRoute.Sitemap = ASANAS.map((a) => ({
     url: `${base}/asanak/${a.slug}`,
-    lastModified: "2026-12-13",
+    lastModified: revisedOn("/asanak"),
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
   const breathworks: MetadataRoute.Sitemap = BREATHWORKS.map((b) => ({
     url: `${base}/legzestechnikak/${b.slug}`,
-    lastModified: "2026-12-13",
+    lastModified: revisedOn("/legzestechnikak"),
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
   const mantras: MetadataRoute.Sitemap = MANTRAS.map((m) => ({
     url: `${base}/mantrak/${m.slug}`,
-    lastModified: "2026-12-13",
+    lastModified: revisedOn("/mantrak"),
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
   const glossary: MetadataRoute.Sitemap = GLOSSARY.map((g) => ({
     url: `${base}/fogalomtar/${g.slug}`,
-    lastModified: "2026-12-13",
+    lastModified: revisedOn("/fogalomtar"),
     changeFrequency: "yearly" as const,
     priority: 0.4,
   }));
   const research: MetadataRoute.Sitemap = RESEARCH.map((r) => ({
     url: `${base}/kutatastar/${r.slug}`,
-    lastModified: "2026-12-13",
+    lastModified: revisedOn("/kutatastar"),
     changeFrequency: "yearly" as const,
     priority: 0.4,
   }));
@@ -138,6 +153,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...LIFESTYLE_TOPICS.map((t) => `/eletmodorvoslas/${pillarById(t.pillar).slug}/${t.slug}`),
     ...MYTHS.map((m) => `/tevhitek/${m.slug}`),
     ...CLASSIC_TEXTS.map((t) => `/klasszikus-szovegek/${t.slug}`),
-  ].map((path) => ({ url: `${base}${path}`, lastModified: "2026-12-13", changeFrequency: "yearly" as const, priority: 0.5 }));
+  ].map((path) => ({ url: `${base}${path}`, lastModified: revisedOn(path) ?? "2026-12-13", changeFrequency: "yearly" as const, priority: 0.5 }));
   return [...pages, ...posts, ...asanas, ...breathworks, ...meditations, ...mantras, ...glossary, ...research, ...lifestyle, ...events];
 }

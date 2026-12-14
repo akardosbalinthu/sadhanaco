@@ -279,7 +279,7 @@ export const hinduJoga: Meditation[] = [
     contraindications: {
       level: "fokozott",
       items: [
-        "Tinnitusban a belső hangra fókuszálás felerősítheti a zavaró érzést és a szorongást, ha nem elfogadásközpontú keretben történik.",
+        "Tinnitusban a belső hangra irányuló figyelem felerősítheti a zavaró érzést és a szorongást, ha nem elfogadásközpontú keretben történik.",
         "Pszichózis, hallási hallucinációkra való hajlam esetén ellenjavallt.",
         "A fülek erős nyomása fájdalmat okozhat; finoman zárd.",
       ],
@@ -522,7 +522,7 @@ export const hinduJoga: Meditation[] = [
       safety: "Stabil lelkiállapotban, rövid szakaszokban gyakorold. Ha elidegenedés jelentkezik, fordulj a test, a kapcsolatok és a hétköznapi tevékenységek felé.",
     },
     practice: {
-      posture: "Ülés, illetve bármely tevékenység közben.",
+      posture: "Ülve vagy bármely tevékenység közben.",
       duration: "Rövid kérdezések a nap folyamán; csendes ülés 20-60 perc.",
       equipment: "Nem szükséges.",
       prerequisites: "Nincs; tanár vagy közösség hasznos.",
@@ -580,7 +580,7 @@ export const hinduJoga: Meditation[] = [
       safety: "Rövid szakaszokban, stabil lelkiállapotban gyakorold, és tartsd meg a kapcsolódást a hétköznapi élethez.",
     },
     practice: {
-      posture: "Ülés, illetve bármely tevékenység közben.",
+      posture: "Ülve vagy bármely tevékenység közben.",
       duration: "Rövid, gyakori visszatérések a nap folyamán; csendes ülés 20-40 perc.",
       equipment: "Nem szükséges.",
       prerequisites: "Nincs.",

@@ -30,7 +30,7 @@ export const theravada: Meditation[] = [
         "Az elkalandozást a gyakorló észreveszi, harag és önvád nélkül, majd szelíden visszavezeti a figyelmet a légzésre. A testi feszültséget a harmadik és negyedik lépés kifejezetten a légzés lecsendesítésével oldja.",
     },
     science: {
-      body: "A légzésre fókuszáló figyelem a meditációkutatás egyik legjobban vizsgált formája, mert a legtöbb mindfulness-program erre épül. Tang, Hölzel és Posner 2015-ös áttekintése (Nature Reviews Neuroscience) szerint a rendszeres gyakorlás a figyelemszabályozást, az érzelemszabályozást és a testtudatot javítja. A légzés lassulásával a szívritmus-variabilitás nő, és a paraszimpatikus túlsúly erősödik.\n\nTapasztalt gyakorlóknál meditáció közben az alapértelmezett hálózat (DMN) csökkent aktivitását írták le (Brewer és mtsai, 2011, PNAS), ami a csökkent elkalandozással és rágódással függ össze.",
+      body: "A légzésre irányuló figyelem a meditációkutatás egyik legjobban vizsgált formája, mert a legtöbb mindfulness-program erre épül. Tang, Hölzel és Posner 2015-ös áttekintése (Nature Reviews Neuroscience) szerint a rendszeres gyakorlás a figyelemszabályozást, az érzelemszabályozást és a testtudatot javítja. A légzés lassulásával a szívritmus-variabilitás nő, és a paraszimpatikus túlsúly erősödik.\n\nTapasztalt gyakorlóknál meditáció közben az alapértelmezett hálózat (DMN) csökkent aktivitását írták le (Brewer és mtsai, 2011, PNAS), ami a csökkent elkalandozással és rágódással függ össze.",
       mechanisms: [
         "Figyelmi hálózatok erősödése (elülső cinguláris kéreg, dorzolaterális prefrontális kéreg)",
         "A DMN aktivitásának csökkenése, kevesebb elkalandozás",
@@ -110,7 +110,7 @@ export const theravada: Meditation[] = [
       items: [
         "Intenzív, többnapos elvonuláson a vipasszaná nehéz élményeket hozhat: szorongást, deperszonalizációt, felszínre törő emlékeket (Lindahl és mtsai, 2017, PLoS One).",
         "Kezeletlen poszttraumás stressz zavarban (PTSD) a test és az érzelmek tartós figyelése retraumatizáló lehet.",
-        "Akut pszichotikus vagy mániás állapotban, illetve kórtörténetben szereplő pszichózis esetén intenzív gyakorlás nem ajánlott.",
+        "Akut pszichotikus vagy mániás állapotban vagy kórtörténetben szereplő pszichózis esetén intenzív gyakorlás nem ajánlott.",
         "Súlyos depresszióban a befelé fordulás felerősítheti a rágódást.",
       ],
       safety: "A mindennapi, rövid gyakorlás a legtöbb ember számára biztonságos. Elvonulás előtt beszéld meg a tanárral az egészségi és pszichés előzményeidet; nehéz élmények esetén a horgonyhoz (légzés, talp) való visszatérés és a gyakorlás csökkentése az első lépés.",

@@ -1,19 +1,9 @@
-import { GildedCard, PageHeader } from "@/components/ornaments";
-import { ConfirmForm } from "./confirm-form";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata = { title: "Az üzenet megerősítése · Kardos Bálint", robots: { index: false, follow: false } };
-
-export default async function ConfirmPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const sp = await searchParams;
-  const token = typeof sp.t === "string" ? sp.t : "";
-  return (
-    <main className="py-16">
-      <PageHeader eyebrow="Egy Kedves Üzenet" title="Még egy kattintás">
-        <p>Erősítsd meg, hogy te küldted az üzenetet, és bekerül a kézbesítési sorba.</p>
-      </PageHeader>
-      <GildedCard className="mt-10 max-w-xl p-8">
-        {token ? <ConfirmForm token={token} /> : <p className="text-sm text-ink-soft">Ez a link nem érvényes.</p>}
-      </GildedCard>
-    </main>
-  );
+/**
+ * Az Egy Kedves Üzenet 2026. november 29-én megszűnt, megerősítésre váró üzenet nincs.
+ * A régi megerősítő linkek a kezdőlapra vezetnek (audit, 2026. december 14.).
+ */
+export default function Removed() {
+  permanentRedirect("/");
 }

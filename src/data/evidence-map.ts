@@ -238,7 +238,7 @@ export const EVIDENCE_CELLS: EvidenceCell[] = [
     practice: "legzes",
     level: "vegyes",
     summary:
-      "Az eszközzel vezetett lassú légzés a gyártó által támogatott vizsgálatokban csökkentette a vérnyomást, a független és vakított vizsgálatokban nem. Az Amerikai Szívtársaság kiegészítő lehetőségként tartja megfontolhatónak.",
+      "Az eszközzel vezetett lassú légzés a gyártó támogatta vizsgálatokban csökkentette a vérnyomást, a független és vakított vizsgálatokban nem. Az Amerikai Szívtársaság kiegészítő lehetőségként tartja megfontolhatónak.",
     sources: ["mahtani-2012", "landman-2014", "brook-2013"],
   },
   {

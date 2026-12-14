@@ -65,7 +65,7 @@ export function EncyclopediaFeedback({ collection }: { collection: string }) {
           </div>
           {email.trim() !== "" && (
             <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
-              <input name="privacy" type="checkbox" required className="mt-1 h-4 w-4 shrink-0 accent-forest" />
+              <input name="privacy" type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />
               <span>
                 Elolvastam az{" "}
                 <a href="/adatkezeles" className={linkClass} target="_blank" rel="noopener">

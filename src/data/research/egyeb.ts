@@ -22,7 +22,7 @@ export const RESEARCH_EGYEB: ResearchEntry[] = [
     slug: "berkovich-ohana-2015",
     authors: "Berkovich-Ohana és mtsai",
     year: 2015,
-    title: "Repetitive speech elicits widespread deactivation in the human cortex: the \"Mantra\" effect?",
+    title: "Repetitive speech elicits widespread deactivation in the human cortex: the „Mantra” effect?",
     journal: "Brain and Behavior",
     doi: "10.1002/brb3.346",
     pmid: "26221571",

@@ -4,6 +4,7 @@ import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { createGlossaryLinker } from "@/components/glossary-text";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { HRV_GUIDE } from "@/data/hrv-guide";
+import { articleDates } from "@/data/revisions";
 
 /** HRV-mérés útmutató (Tudástár, 2026. december 13.): okosóra, okosgyűrű, pontosság, értelmezés. */
 export const metadata = pageMeta({
@@ -23,6 +24,7 @@ export default function HrvGuidePage() {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "Article",
+            ...articleDates("/tudastar/hrv-meres"),
             headline: "HRV-mérés okosórával és gyűrűvel",
             url: absoluteUrl("/tudastar/hrv-meres"),
             inLanguage: "hu-HU",

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PathCta } from "@/components/path-cta-server";
+import { eveningCtaLabel, PathCtaView, trainingCtaLabel } from "@/components/path-cta";
 import { ArrowRight, CalendarDays, HeartHandshake, Lightbulb, Mail, MapPin, Shirt, Sprout as SproutIcon, Sunrise, Ticket, Users, Waves } from "lucide-react";
 import { createPublicClient } from "@/lib/supabase/public";
 import { formatEventDate, formatHuf, formatTime, SITE } from "@/lib/site";
@@ -68,7 +69,16 @@ export default async function LiveEventsPage() {
             <a href="#nyilt-estek" className="text-forest underline decoration-gold/50 underline-offset-4">Meditációs Esten</a> egy estére
             leteszed a hetet, és megtapasztalod, milyen, amikor a tested a készenlétből visszavált nyugalomba.
           </p>
-          <p>Egyikhez sem kell előzetes tapasztalat.</p>
+          {/* Az első képernyőn két gomb a következő alkalmakhoz (audit, 2026. december 14.), a főoldalhoz hasonlóan. */}
+          <PathCtaView
+            className="pt-2"
+            event="esemenyek-nyito"
+            trainingHref={trainings[0]?.id ? trainingPath(trainings[0].id) : "#trening"}
+            trainingLabel={trainingCtaLabel(trainings[0]?.starts_at)}
+            eveningHref={events?.[0] ? `/nyilt-estek/${events[0].id}` : "#nyilt-estek"}
+            eveningLabel={eveningCtaLabel(events?.[0]?.starts_at)}
+            skoolNote="Egyikhez sem kell előzetes tapasztalat."
+          />
         </PageHeader>
         <EveningLamp className="mx-auto hidden h-44 w-44 lg:block" />
       </div>

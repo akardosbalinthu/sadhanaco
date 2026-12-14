@@ -8,13 +8,14 @@ import { CATEGORIES, CAUTION, DIFFICULTY, EVIDENCE, GOALS, LEVELS, TRADITIONS } 
 import type { Meditation } from "@/types/meditation";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
-import { absoluteUrl, fitTitle, jsonLd, nameParts, pageMeta } from "@/lib/seo";
+import { absoluteUrl, extraNames, fitTitle, jsonLd, nameParts, pageMeta } from "@/lib/seo";
 import { Crosslinks } from "@/components/crosslinks";
 import { PracticeCta } from "@/components/practice-cta";
 import { FromTheBlog } from "@/components/blog-links";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { SeatingNote } from "@/components/seating-note";
 import { needsSeatingNote } from "@/data/seating";
+import { articleDates } from "@/data/revisions";
 
 export const dynamicParams = false;
 // Az „Erről a blogon írtam” blokk miatt: cikk közzétételekor a blog címkéje frissíti, egyébként óránként.
@@ -162,6 +163,7 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
             {
               "@context": "https://schema.org",
               "@type": "Article",
+              ...articleDates("/meditaciok"),
               headline: `${m.name} (${m.international})`,
               description: m.summary,
               url,
@@ -216,8 +218,12 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
           <h1 className="mt-3 text-balance break-words hyphens-auto font-serif text-4xl leading-tight text-forest sm:text-5xl">{m.name}</h1>
           <p className="mt-3 text-lg text-ink-soft">
             <span className="italic">{m.original.text}</span> <span className="text-sm">({m.original.language})</span>
-            <span aria-hidden> · </span>
-            <span>{m.international}</span>
+            {extraNames(m.original.text, m.international) && (
+              <>
+                <span aria-hidden> · </span>
+                <span>{extraNames(m.original.text, m.international)}</span>
+              </>
+            )}
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-lg border border-line p-4">

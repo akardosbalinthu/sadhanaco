@@ -6,7 +6,7 @@ import { CLASSIC_TEXTS, TEXT_TRADITIONS, TEXT_TRADITION_ORDER } from "@/data/tex
 
 /** Klasszikus szövegek kalauza (Tudástár, 2026. december 13.). */
 export const metadata = pageMeta({
-  title: "Klasszikus szövegek: a jóga, a buddhizmus és a taoizmus forrásai",
+  title: "Klasszikus szövegek: a jóga, a buddhizmus és a taoizmus",
   description: `${CLASSIC_TEXTS.length} alapszöveg kalauza: keletkezés, szerkezet, fejezetenkénti összefoglaló, a rájuk épülő gyakorlatok és ajánlott kiadások.`,
   path: "/klasszikus-szovegek",
 });

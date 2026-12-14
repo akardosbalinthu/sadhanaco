@@ -61,7 +61,6 @@ export function SiteTracker() {
       sendMetric({ t: "v", id, p: window.location.pathname, ti: document.title, r: referrer, q: search });
     }, 50);
     return () => window.clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   // Látható idő, görgetés, oldal elhagyása.
@@ -102,7 +101,6 @@ export function SiteTracker() {
       window.removeEventListener("pagehide", onHide);
       window.clearInterval(tick);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Kattintások: kimenő link, levél/telefon, letöltés, megjelölt gomb.

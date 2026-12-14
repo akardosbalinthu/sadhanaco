@@ -296,7 +296,7 @@ export const taoista: Meditation[] = [
   {
     slug: "hat-gyogyito-hang",
     number: 80,
-    name: "Hat Gyógyító Hang (Liu Zi Jue)",
+    name: "A hat gyógyító hang (Liu Zi Jue)",
     original: { text: "六字訣 liù zì jué", language: "kínai" },
     international: "Six Healing Sounds",
     tradition: "taoista",

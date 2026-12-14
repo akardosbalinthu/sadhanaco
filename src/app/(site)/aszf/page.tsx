@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Általános Szerződési Feltételek · Kardos Bálint",
-  description: "Az Upāya Társaság (havi vagy éves díjas online közösség) és a Meditációs Estek szerződési feltételei.",
+  description: "Szerződési feltételek: egynapos élő Tréning, Meditációs Estek és az Upāya Társaság. Részvételi díj, elégedettségi garancia, lemondás és panaszkezelés.",
   path: "/aszf",
 });
 

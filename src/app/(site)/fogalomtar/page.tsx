@@ -96,7 +96,7 @@ export default function GlossaryPage() {
                   {entries.map((g) => (
                     <div key={g.slug}>
                       <dt>
-                        <Link href={`/fogalomtar/${g.slug}`} className={`${linkClass} font-medium`}>
+                        <Link href={`/fogalomtar/${g.slug}`} className={`${linkClass} inline-flex min-h-6 items-center font-medium`}>
                           {g.term}
                         </Link>
                         {g.original && <span className="ml-2 text-sm italic text-ink-soft">{g.original}</span>}

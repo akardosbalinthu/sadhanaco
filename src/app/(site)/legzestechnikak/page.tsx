@@ -64,7 +64,7 @@ export default function BreathworkPage() {
           A gyűjtemény ismeretterjesztő célú, nem orvosi tanács, és nem helyettesíti a képzett oktatót. A
           légzésvisszatartásos, hiperventilációs és szabadtüdős technikák eszméletvesztést okozhatnak: soha ne gyakorold
           őket vízben, víz közelében vagy járművezetés közben. Szív- és érrendszeri, légúti, neurológiai vagy pszichiátriai
-          betegség, illetve várandósság esetén előbb egyeztess orvosoddal.
+          betegségnél és várandósság alatt előbb egyeztess orvosoddal.
         </p>
       </aside>
 

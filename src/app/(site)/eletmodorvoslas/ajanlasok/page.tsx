@@ -62,7 +62,7 @@ export default function GuidelinesPage() {
             <h2 id={`cim-${p.slug}`} className="font-serif text-2xl text-forest">
               {p.name}
             </h2>
-            <div className="mt-4 overflow-x-auto">
+            <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Ajánlások táblázat, oldalra görgethető">
               <table className="w-full min-w-[40rem] text-left text-sm">
                 <caption className="sr-only">Hivatalos ajánlások: {p.name}</caption>
                 <thead>

@@ -6,7 +6,7 @@ import { READING_CATEGORIES, READING_CATEGORY_ORDER, READING_CHECKED, READING_LI
 
 /** Magyarul olvasható (Tudástár, 2026. december 13.): olvasólista magyarul megjelent könyvekből és ingyenes szövegekből. */
 export const metadata = pageMeta({
-  title: "Magyarul olvasható könyvek a meditációról, a jógáról és a légzésről",
+  title: "Magyarul olvasható könyvek a meditációról és a jógáról",
   description: `${READING_LIST.length} magyarul megjelent könyv és ingyenes szöveg: klasszikusok, meditáció, alvás- és légzéskutatás, nyolchetes programok.`,
   path: "/tudastar/olvasolista",
 });

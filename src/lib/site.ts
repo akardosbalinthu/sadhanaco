@@ -57,7 +57,8 @@ export const LEGAL = {
   registrationNumber: "61623820",
   taxNumber: "91637778-1-41",
   effectiveFrom: "2026. november 25.",
-  host: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA",
+  // Ekertv. 4. § f): a tárhelyszolgáltató neve, címe és e-mail-címe (a Vercel adatvédelmi tájékoztatója szerint, 2026. december 14.).
+  host: "Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA, privacy@vercel.com",
 } as const;
 
 // useGrouping "always": a négyjegyű összegek is tagolva (9 940 Ft), ahogy a nyomtatott árakban.
