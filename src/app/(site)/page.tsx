@@ -25,6 +25,9 @@ import { MYTHS } from "@/data/myths";
 import { CLASSIC_TEXTS } from "@/data/texts";
 import { TIMELINE } from "@/data/timeline";
 import { LIFESTYLE_TOPICS, RECIPES } from "@/data/lifestyle";
+import { YOGA_STYLES } from "@/data/yoga-styles";
+import { PEOPLE } from "@/data/people";
+import { READING_LIST } from "@/data/reading-list";
 
 const ENTRY_COUNT = ASANAS.length + BREATHWORKS.length + MEDITATIONS.length + MANTRAS.length;
 
@@ -64,8 +67,8 @@ const FREE_TOOLS = [
     event: "fooldal-tudastar",
     tag: `Tudástár · ${ENTRY_COUNT} adatlap`,
     title: "Gyűjtemények, eszközök, háttértudás",
-    // A számok az adatból jönnek (2026. december 13., Bálint kérése: minden darabszám látszódjon).
-    text: `${ASANAS.length} ászana rajzzal, ${BREATHWORKS.length} légzéstechnika ütemezővel, ${MEDITATIONS.length} meditáció és ${MANTRAS.length} mantra. Mellettük ${RESEARCH.length} kutatás a Kutatástárban, ${GLOSSARY.length} fogalom a Fogalomtárban, ${MYTHS.length} tévhit, ${CLASSIC_TEXTS.length} klasszikus szöveg, a hagyományok története ${TIMELINE.length} állomásban, az életmódorvoslás hat pillére ${LIFESTYLE_TOPICS.length} témával és ${RECIPES.length} recepttel, napi összeállítás, személyre szabott ászana-gyakorlástervező és útmutató a meditációs üléshez.`,
+    // A számok az adatból jönnek (2026. december 13., Bálint kérése: minden darabszám látszódjon; 2026. december 14.: az új Tudástár-oldalakkal).
+    text: `${ASANAS.length} ászana rajzzal, ${BREATHWORKS.length} légzéstechnika ütemezővel, ${MEDITATIONS.length} meditáció és ${MANTRAS.length} mantra. Háttértudás: ${RESEARCH.length} kutatás bizonyítéktérképpel, ${GLOSSARY.length} fogalom, ${MYTHS.length} tévhit, ${CLASSIC_TEXTS.length} klasszikus szöveg, ${YOGA_STYLES.length} jógastílus, ${PEOPLE.length} tanító és kutató, ${READING_LIST.length} magyarul olvasható könyv, a hagyományok kalauza és története ${TIMELINE.length} állomásban. Az életmódorvoslás hat pillére ${LIFESTYLE_TOPICS.length} témával, ${RECIPES.length} recepttel és a hivatalos ajánlásokkal. Gyakorlati segítség: napi összeállítás, ászana-gyakorlástervező, útmutató az üléshez, a HRV-méréshez, a kutatási kérdőívekhez és az oktatóválasztáshoz, és hogy mikor kérj segítséget.`,
     cta: "Megnyitom a Tudástárat",
   },
   {
