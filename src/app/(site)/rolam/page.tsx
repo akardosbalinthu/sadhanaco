@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { PathCta } from "@/components/path-cta-server";
 import { CertificateGallery } from "@/components/certificate-gallery";
@@ -132,7 +133,7 @@ const STATIONS: Station[] = [
       "2021 késő tavaszán, kora nyarán krónikus álmatlanság, inszomnia kezdődött nálam, és vele együtt pánikbetegség. Egészen 2022 tavaszáig velem maradt.",
       "Hogy segítsek magamon, elmentem az első, kifejezetten légzéstechnikai műhelyfoglalkozásomra abban a jógastúdióban, ahová akkoriban jártam. Ezután egy időre el is múlt, de 2022 végén, 2023 elején visszatért.",
       "2023 februárjában kezdtem el gyakorolni az Energy of Consciousness (ECO) technikáit, és ahogy elkezdtem, végleg elmúlt. Azóta sem tért vissza.",
-      "Ez az én utam, nem recept. Az alvászavar és a pánikbetegség mögött sokféle ok állhat, ezért ha te is ezzel küzdesz, orvostól vagy pszichológustól is kérj segítséget. Amit biztosan tudok: belülről ismerem, milyen, amikor a saját idegrendszered dolgozik ellened, és azt is, hogy ez változhat.",
+      "Ez az én utam, nem recept. Az alvászavar és a pánikbetegség mögött sokféle ok állhat, ezért ha te is ezzel küzdesz, orvostól vagy pszichológustól is kérj segítséget. Biztosan tudom, milyen, amikor a saját idegrendszered ellened dolgozik.",
     ],
   },
   {
@@ -174,11 +175,43 @@ const STATIONS: Station[] = [
 
 ];
 
+/** Amivel ma dolgozom, a ház ajánlási sorrendjében: Tréning, Meditációs Est, Upāya Társaság, és mellettük az ingyenes anyagok. */
+const OFFERS: { eyebrow: string; title: string; text: string; href: string; link: string }[] = [
+  {
+    eyebrow: "Egy teljes nap, Budapesten",
+    title: "Bevezető Tréning",
+    text: "Bevezetés a Jelenlétbe: egy nap kis csoportban, amelyen megkapod az alapokat egy kíméletes légzéshez, egy kezdőbarát meditációhoz és a mély ellazuláshoz, hogy utána otthon is biztonságosan gyakorolhass.",
+    href: "/elo-esemenyek#trening",
+    link: "Megnézem a Bevezető Tréninget",
+  },
+  {
+    eyebrow: "Havonta, Budapesten",
+    title: "Meditációs Estek",
+    text: "Minden hónapban más témával és más meditációval. Jó első lépés, ha előbb személyesen megismernél, és bármikor visszatérhetsz.",
+    href: "/elo-esemenyek#nyilt-estek",
+    link: "Megnézem a Meditációs Esteket",
+  },
+  {
+    eyebrow: "Rendszeres gyakorlás, online",
+    title: "Upāya Társaság",
+    text: "Közösség a Skoolon, ahol az Út a Belső Szabadságig programmal lépésről lépésre építjük be a gyakorlást a hétköznapokba.",
+    href: "/upaya-tarsasag",
+    link: "Megnézem az Upāya Társaságot",
+  },
+  {
+    eyebrow: "Ingyenes",
+    title: "Ingyenes anyagok",
+    text: "A Jelenlét Alapjai 14 napos levélsorozat, az Életmód-térkép, az ászanatervező és a Tudástár: bármikor elkezdheted, otthon, a saját tempódban.",
+    href: "/ingyenes",
+    link: "Megnézem az ingyenes anyagokat",
+  },
+];
+
 const CONVERGE = [
-  { from: "A százig számolás tizennégy évesen", to: "a meditáció, amely a Társaság gerince" },
+  { from: "A százig számolás tizennégy évesen", to: "a meditáció, amely mindennek a gerince, amit tanítok" },
   { from: "A rishikeshi jógaoktató-képzés", to: "a módszer belső oldala: a jóga nyolc ága, az értékektől a meditációig" },
   { from: "Az életmódorvoslás és az idegtudomány", to: "a módszer külső oldala: az életmódorvoslás hat pillére (táplálkozás, mozgás, alvás, stresszkezelés, kapcsolatok és a káros szerek kerülése), mindig a magyarázattal, hogy tudd, mit miért csinálsz" },
-  { from: "A közösségszervezés", to: "a Meditációs Estek, ahol személyesen is találkozunk" },
+  { from: "A vacsoraestek és a közösségszervezés", to: "a Meditációs Estek és a Tréningek, ahol személyesen is találkozunk, és az Upāya Társaság közössége" },
 ];
 
 /** Az oklevelek képei (kattintásra nagyban nyílnak). A jógaoktatói oklevél a megérkezése után kerül ide. */
@@ -328,12 +361,26 @@ export default function AboutPage() {
       <CompassDivider className="my-20" />
 
       <section data-reveal>
-        <SectionTitle eyebrow="Ahol minden összeér" title="Az Upāya Társaság összeköti a múltamat a jelenemmel." />
+        <SectionTitle eyebrow="Ahol minden összeér" title="Amit ma tanítok, abban összeér a múltam és a jelenem." />
         <p className="mt-4 max-w-2xl text-ink-soft">
-          Komoly téma, tudományos alapokon, mégis könnyed hangon. Nem orvosi kezelés és nem vallás: egy közös út,
-          amelyben összeér minden, ami fontos nekem:
+          Komoly téma, tudományos alapokon, mégis könnyed hangon. Nem orvosi kezelés és nem vallás. Négyféleképpen
+          gyakorolhatsz velem, és mindegyikben benne van az, ami az utamon fontos lett nekem.
         </p>
-        <ul className="mt-10 grid gap-x-10 gap-y-6 md:grid-cols-2">
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2">
+          {OFFERS.map((o) => (
+            <li key={o.href} className="flex flex-col rounded-xl border border-line p-5">
+              <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">{o.eyebrow}</p>
+              <h3 className="mt-2 font-serif text-xl text-forest">{o.title}</h3>
+              <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-soft">{o.text}</p>
+              <Link href={o.href} className={`${linkClass} mt-3 inline-flex min-h-11 items-center gap-2 self-start`} data-track="rolam-lehetoseg">
+                {o.link}
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-12 max-w-2xl text-ink-soft">Ezekből az állomásokból lett az, ahogyan tanítok:</p>
+        <ul className="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-2">
           {CONVERGE.map(({ from, to }) => (
             <li key={from} className="border-t border-gold/30 pt-4">
               <p className="font-serif text-lg text-forest">{from}</p>
@@ -369,7 +416,7 @@ export default function AboutPage() {
           </p>
           <p>
             A jó hír az, hogy az idegrendszer alkalmazkodik, és tanul is. A megnyugvás képessége gyakorlással
-            fejleszthető. Erre épül az Upāya Társaság, két irányból.
+            fejleszthető. Erre épül minden, amit tanítok, két irányból.
           </p>
           <p>
             <strong className="font-normal text-forest">Befelé</strong> a testünkkel, a légzésünkkel és a figyelmünkkel
@@ -381,7 +428,7 @@ export default function AboutPage() {
             meg tartósan, ahol a hétköznapjaid is támogatják.
           </p>
           <p className="rounded-lg border border-line bg-paper-deep/50 px-4 py-3 text-sm">
-            Fontos: a Társaság nem orvosi kezelés, és nem helyettesíti azt. Ha diagnosztizált betegséggel élsz vagy
+            Fontos: amit tanítok, nem orvosi kezelés, és nem helyettesíti azt. Ha diagnosztizált betegséggel élsz vagy
             gyógyszert szedsz, a gyakorlást az orvosi kezelés mellett, azt kiegészítve érdemes végezni.
           </p>
         </div>
@@ -392,8 +439,8 @@ export default function AboutPage() {
       <section data-reveal>
         <SectionTitle eyebrow="A munkám alappillérei" title="Tanulságok Indiából" />
         <p className="mt-4 max-w-2xl text-ink-soft">
-          Ezek a gondolatok az én utamat is formálták. Ezek a munkám alappillérei, és ezek mentén vezetem a
-          Társaságot is.
+          Ezek a gondolatok az én utamat is formálták. Ezek a munkám alappillérei, és ezek mentén tanítok,
+          bárhol is találkozunk.
         </p>
         <ol className="mt-10 grid gap-x-10 gap-y-4 md:grid-cols-2">
           {LESSONS.slice(0, 6).map((l, i) => (
