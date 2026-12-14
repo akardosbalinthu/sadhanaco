@@ -6,6 +6,8 @@
 
 ## Javítások állapota (2026. december 14., Bálint kérésére)
 
+**Élesítve:** 2026. december 14., Bálint jóváhagyásával (Vercel production, `54db051`). Az éles oldalon ellenőrizve: Impresszum (nyilvántartó hatóság), „Ugrás a tartalomra” link, a Kutatástár témás böngészőcíme; futásidejű hiba nincs.
+
 Az összes P1 és P2 tétel javítva, egy kivétellel (6.4, indoklással lent). Az alábbi pontszámok a javítás utáni, újramért állapotot mutatják. A lenti részletes lista az eredeti (javítás előtti) megállapításokat őrzi.
 
 | Pillér | Előtte | Utána | Mi változott |
