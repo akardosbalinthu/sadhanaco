@@ -6,7 +6,7 @@
 
 ## Javítások állapota (2026. december 14.)
 
-Minden 🟠 és 🟡 tétel javítva, egy kivétellel (5.8, indoklással). Az éles migráció és az élesítés Bálint jóváhagyására vár. A migrációt az élesítés **előtt** kell alkalmazni, mert a webhook már az új paraméterrel hívja a függvényt.
+Minden 🟠 és 🟡 tétel javítva, egy kivétellel (5.8, indoklással). Élesítve 2026. december 14-én, Bálint jóváhagyásával: előbb a migráció (a 21 aktív feliratkozó következő levele 4:30 helyett 6:00-kor megy), utána a Vercel production.
 
 | Tétel | Állapot | Megoldás |
 |---|---|---|
