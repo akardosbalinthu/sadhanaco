@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { EmailInput } from "@/components/email-input";
 import { track } from "@/components/analytics";
 import { buttonPrimary, inputClass, linkClass } from "@/components/ornaments";
@@ -10,12 +10,21 @@ import { CONTACT_TOPICS } from "./topics";
 
 const label = "mb-1.5 block text-sm text-ink";
 
+/** Az URL ?tema= értékei és a hozzájuk tartozó téma. */
+const TOPIC_PRESETS: Record<string, (typeof CONTACT_TOPICS)[number]> = { sajto: "Együttműködés, sajtó" };
+
 /** A kapcsolatfelvételi űrlap: név, e-mail-cím, téma, üzenet, adatkezelési hozzájárulás. */
 export function ContactForm() {
   const [state, action, pending] = useActionState(sendContactMessage, { status: "idle" } as ContactState);
   useEffect(() => {
     if (state.status === "done" && state.email) track("kapcsolat-uzenet");
   }, [state]);
+  // A ?tema=sajto link (Sajtó oldal) előre kiválasztja a témát; a kiválasztás után a látogató szabadon módosíthatja.
+  const topicRef = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    const preset = TOPIC_PRESETS[new URLSearchParams(window.location.search).get("tema") ?? ""];
+    if (preset && topicRef.current && !topicRef.current.value) topicRef.current.value = preset;
+  }, []);
 
   if (state.status === "done") {
     return (
@@ -49,7 +58,7 @@ export function ContactForm() {
       </div>
       <label className="block">
         <span className={label}>Miről szeretnél írni?</span>
-        <select name="topic" required defaultValue="" className={inputClass}>
+        <select ref={topicRef} name="topic" required defaultValue="" className={inputClass}>
           <option value="" disabled>
             Válassz témát
           </option>

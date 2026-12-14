@@ -63,6 +63,7 @@ const FOOTER_GROUPS: { title: string; links: [string, string][] }[] = [
     title: "Jogi és kapcsolat",
     links: [
       ["/kapcsolat", "Kapcsolatfelvétel"],
+      ["/sajto", "Sajtó és együttműködés"],
       ["/aszf", "ÁSZF"],
       ["/adatkezeles", "Adatkezelés"],
       ["/impresszum", "Impresszum"],

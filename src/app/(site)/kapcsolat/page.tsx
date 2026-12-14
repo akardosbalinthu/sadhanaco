@@ -73,6 +73,18 @@ export default function ContactPage() {
               </li>
             </ul>
           </section>
+          <section aria-labelledby="sajto">
+            <h2 id="sajto" className="text-xs uppercase tracking-[0.18em] text-gold-ink">
+              Sajtó és együttműködés
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed">
+              Újságíróként, szerkesztőként vagy jógaiskolaként bemutatkozást, fotókat, témákat és a Tudástár hivatkozási módját
+              itt találod:
+            </p>
+            <Link href="/sajto" className={`${linkClass} mt-1 inline-flex min-h-11 items-center`} data-track="kapcsolat-sajto">
+              Sajtó és együttműködés
+            </Link>
+          </section>
           <section aria-labelledby="gyors">
             <h2 id="gyors" className="text-xs uppercase tracking-[0.18em] text-gold-ink">
               Lehet, hogy itt már megvan a válasz

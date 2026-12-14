@@ -27,7 +27,7 @@ Ezek kellenek, mielőtt az első levél kimegy. Az újságíró 5 perc alatt dö
 4. **Témalista:** az alábbi 1. pont szögei, egy oldalon.
 5. **Elérhetőség:** a válaszcím a Gmail. A levél aláírásában legyen ott a weboldal és a Kapcsolatfelvétel oldal is.
 
-> **Ajánlás:** érdemes a weboldalon egy egyszerű „Sajtó” oldal (`/sajto`), rajta a bemutatkozás, a letölthető fotók, a témák és egy elérhetőség. Így a levélben csak egy linket küldesz. Ha kéred, elkészítem.
+> **Elkészült (2026. december 14.):** a `/sajto` oldal (Sajtó és együttműködés): rövid és hosszabb bemutatkozás másolás gombbal, ellenőrzött adatok, két letölthető portré, témák a blogcikkekhez kötve, „Amiről nem nyilatkozom”, a Tudástár mint forrás javasolt hivatkozással. A levelekben elég erre az egy linkre hivatkozni: https://akardosbalint.hu/sajto
 
 ---
 
@@ -92,7 +92,7 @@ A [szögletes zárójelben] lévő részeket minden levélben személyre kell sz
 >
 > Rövid határidővel is tudok válaszolni írásban vagy telefonon. A háttérhez: a weboldalamon egy ingyenes, magyar nyelvű Tudástár áll 164 ászana, 92 légzéstechnika és 135 meditáció leírásával, kutatási háttérrel és ellenjavallatokkal: https://akardosbalint.hu/tudastar
 >
-> Bemutatkozás és fotók: [link a Sajtó oldalra vagy a Drive-mappára]
+> Bemutatkozás, fotók és témák: https://akardosbalint.hu/sajto
 >
 > Köszönöm, hogy elolvastad.
 >

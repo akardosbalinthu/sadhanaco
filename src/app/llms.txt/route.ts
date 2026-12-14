@@ -53,6 +53,7 @@ A Tudástár ismeretterjesztő: nem orvosi tanács, gyógyulást nem ígér, és
 - [Blog](${u("/blog")}): cikkek a légzésről, a meditációról és a stresszről
 - [Rólam](${u("/rolam")}): Kardos Bálint végzettségei és szakmai háttere
 - [Kapcsolatfelvétel](${u("/kapcsolat")}): üzenet Kardos Bálintnak űrlapon vagy e-mailben
+- [Sajtó és együttműködés](${u("/sajto")}): bemutatkozás, fotók, témák újságíróknak, a Tudástár hivatkozási módja
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400" } });
 }
