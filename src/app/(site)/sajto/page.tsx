@@ -22,12 +22,12 @@ export const metadata = pageMeta({
 const ENTRIES = ASANAS.length + BREATHWORKS.length + MEDITATIONS.length + MANTRAS.length;
 
 const SHORT_BIO =
-  "Kardos Bálint jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó (LifestylePro Academy). Tizennégy éves kora óta meditál, Budapesten Meditációs Esteket és egynapos Tréningeket tart, és a légzés- és meditációs gyakorlatokat az életmódorvoslás szemével tanítja.";
+  "Kardos Bálint jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó (LifestylePro Academy). 2009 óta meditál, Budapesten Meditációs Esteket és egynapos Tréningeket tart, és a légzés- és meditációs gyakorlatokat az életmódorvoslás szemével tanítja.";
 
 const LONG_BIO = [
-  "Kardos Bálint jógaoktató és életmódorvoslás-alapú életmód-tanácsadó. Tizennégy évesen magától kezdett el meditálni: ha nyugalomra volt szüksége, becsukta a szemét, és a légzésére figyelve elszámolt százig.",
-  "Évekig online marketingben és projektmenedzsmentben dolgozott, majd szakácsként, mielőtt a hivatása felé fordult. 2026-ban elvégezte a LifestylePro Academy életmódorvoslás-alapú életmód-tanácsadói képzését, majd Indiában, a rishikeshi Rudra YogPeeth Yoga Ashramban egy 500 órás jógaoktatói képzést (RYT-500).",
-  `Budapesten Meditációs Esteket és egynapos Tréningeket tart, online pedig az Upāya Társaságban tanít. Ingyenes, magyar nyelvű Tudástárat ír és gondoz ${ENTRIES} ászana-, légzés-, meditáció- és mantra-adatlappal, kutatási háttérrel és ellenjavallatokkal.`,
+  "Kardos Bálint jógaoktató és életmódorvoslás-alapú életmód-tanácsadó. 2009 óta meditál: tizennégy évesen magától kezdte, ha nyugalomra volt szüksége, becsukta a szemét, és a légzésére figyelve elszámolt százig. 2011-ben kezdett el tanulni a buddhizmusról és a keleti hagyományokról, és ekkor kezdte olvasni a szent könyveket is, köztük a Bibliát, a Koránt és a Bhagavad-gítát.",
+  "Az első jógaóráján 2016-ban vett részt, az első kifejezetten légzéstechnikai műhelyfoglalkozást 2022-ben végezte el. 2020 óta foglalkozik egészséges életmóddal, elsősorban táplálkozással: néhány évig séfként dolgozott, öt országban, több mint hatvan eseményen, részben jótékonysági vacsorákon főzött több mint ezer embernek. 2023 óta gyakorolja az Energy of Consciousness (ECO) önismereti módszereit.",
+  `2026-ban elvégezte a LifestylePro Academy életmódorvoslás-alapú életmód-tanácsadói képzését, majd Indiában, a rishikeshi Rudra YogPeeth Yoga Ashramban egy 500 órás jógaoktatói képzést (RYT-500). Budapesten Meditációs Esteket és egynapos Tréningeket tart, online pedig az Upāya Társaságban tanít. Ingyenes, magyar nyelvű Tudástárat ír és gondoz ${ENTRIES} ászana-, légzés-, meditáció- és mantra-adatlappal, kutatási háttérrel és ellenjavallatokkal.`,
 ];
 
 const PHOTOS = [
@@ -89,7 +89,7 @@ const TOPICS: { title: string; text: string; href: string; link: string }[] = [
   },
 ];
 
-const FACTS: [string, string | string[]][] = [
+const FACTS: [string, React.ReactNode | React.ReactNode[]][] = [
   [
     "Végzettség",
     [
@@ -97,7 +97,22 @@ const FACTS: [string, string | string[]][] = [
       "Életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant), LifestylePro Academy, 2026",
     ],
   ],
-  ["Gyakorlás", "Tizennégy éves kora óta meditál"],
+  [
+    "Gyakorlás",
+    [
+      "2009 óta meditál",
+      "2011 óta tanul a buddhizmusról és a keleti hagyományokról, ekkor kezdte olvasni a szent könyveket (Biblia, Korán, Bhagavad-gítá)",
+      "Első jógaóra: 2016; első légzéstechnikai műhelyfoglalkozás: 2022",
+      <>
+        2023 óta gyakorolja az Energy of Consciousness (ECO) módszereit (
+        <a href="https://ecokozosseg.hu" target="_blank" rel="noopener" className={linkClass}>
+          ecokozosseg.hu
+        </a>
+        )
+      </>,
+    ],
+  ],
+  ["Életmód", "2020 óta foglalkozik egészséges életmóddal, elsősorban táplálkozással; séfként öt országban, több mint hatvan eseményen (részben jótékonysági vacsorákon) több mint ezer embernek főzött"],
   ["Élő alkalmak", "Meditációs Estek és egynapos Tréningek Budapesten"],
   ["Online", "Upāya Társaság, rendszeres gyakorlás közösségben"],
   ["Tudástár", `${ASANAS.length} ászana, ${BREATHWORKS.length} légzéstechnika, ${MEDITATIONS.length} meditáció, ${MANTRAS.length} mantra, ${RESEARCH.length} kutatás, ${GLOSSARY.length} fogalom`],
@@ -166,7 +181,7 @@ export default function PressPage() {
           {FACTS.map(([k, v]) => (
             <div key={k} className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr] sm:gap-6">
               <dt className="text-sm text-gold-ink">{k}</dt>
-              <dd className="space-y-1 text-ink">{Array.isArray(v) ? v.map((line) => <p key={line}>{line}</p>) : v}</dd>
+              <dd className="space-y-1 text-ink">{Array.isArray(v) ? v.map((line, i) => <p key={i}>{line}</p>) : v}</dd>
             </div>
           ))}
         </dl>

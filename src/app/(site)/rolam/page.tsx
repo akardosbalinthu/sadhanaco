@@ -2,9 +2,10 @@ import Image from "next/image";
 import { PathCta } from "@/components/path-cta-server";
 import { CertificateGallery } from "@/components/certificate-gallery";
 import { ArrowRight } from "lucide-react";
-import { CompassDivider, CrestMagusok, GildedCard, PageHeader, SectionTitle } from "@/components/ornaments";
+import { CompassDivider, CrestMagusok, GildedCard, PageHeader, SectionTitle, linkClass } from "@/components/ornaments";
 import { Sprout, WindingPath } from "@/components/illustrations";
 import { Portrait } from "@/components/portrait";
+import { VideoEmbed, type Video } from "@/components/video-embed";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -22,7 +23,8 @@ type Station = {
   paras: string[];
   Art?: (p: { className?: string }) => React.ReactElement;
   photos?: Photo[];
-  note?: { summary: string; paras: string[] };
+  videos?: Video[];
+  note?: { summary: string; paras: string[]; link?: { href: string; label: string } };
 };
 
 const STATIONS: Station[] = [
@@ -50,6 +52,7 @@ const STATIONS: Station[] = [
     paras: [
       "Két kisebbik testvérem tíz és tizenegy évvel fiatalabb nálam, és a korkülönbség miatt sokszor az őrületbe kergettek. Tizennégy évesen rájöttem valamire: ha ilyenkor bemegyek a szobámba, leülök az ágyra, becsukom a szemem, és csak a légzésemre figyelve elszámolok százig, utána megnyugszom, és sokkal kedvesebb tudok lenni velük.",
       "Néhány évvel később kaptam a születésnapomra egy könyvet a buddhizmusról, és meglepve olvastam, hogy amit évek óta csinálok, annak neve van: meditáció. Legalábbis a legegyszerűbb, kezdő változata.",
+      "2011-ben kezdtem el tanulni a buddhizmusról és a keleti hagyományokról, és ekkor kezdtem el olvasni a szent könyveket is: a Bibliát, a Koránt, a Bhagavad-gítát és még sok mást.",
     ],
   },
   {
@@ -72,7 +75,7 @@ const STATIONS: Station[] = [
     when: "2016-tól 2018-ig · 21 és 23 éves korom között",
     title: "„Ez az élet?”",
     paras: [
-      "A huszonegyedik születésnapom körül megfogalmazódott bennem egy kérdés: most akkor még kétszer annyi ideig, ahány éves vagyok, ezt kell csinálnom? Évente kétszer elmehetek egy rövid pihenésre, és ennyi? Szerettem volna azt hinni, hogy az élet ennél több.",
+      "A huszonegyedik születésnapom körül megfogalmazódott bennem egy kérdés: most akkor még kétszer annyi ideig, ahány éves vagyok, ezt kell csinálnom? Évente kétszer elmehetek egy rövid pihenésre, és ennyi? Szerettem volna azt hinni, hogy az élet ennél több. 2016-ban, ebben az időszakban voltam az első jógaórámon is.",
       "Tanulni kezdtem: webfejlesztést, keresőoptimalizálást, közösségimédia-marketinget és projektmenedzsmentet. Pár év múlva pedig kiléptem, és szabadúszó online marketing- és projektmenedzserként dolgoztam tovább. Csapatokat vezettem izgalmas projekteken, és szinte bárhonnan dolgozhattam. Elértem az akkori álmomat.",
     ],
     photos: [{ src: "/images/rolam/eloadas.webp", alt: "Kardos Bálint előadást tart egy teremnyi hallgatóságnak", caption: "Előadás közben, a marketinges évek alatt", width: 1000, height: 1244 }],
@@ -99,7 +102,23 @@ const STATIONS: Station[] = [
     title: "Vacsoraestek egy tetőteraszon, aztán a nagykonyha",
     paras: [
       "Egy barátommal kibéreltünk egy belvárosi penthouse-t, saját tetőterasszal. Itt kezdődtek a vacsoraestek, amelyekből később jótékonysági vacsorák lettek: egy kórházban fekvő gyerekeket támogató kampány nagyköveteként, majd az azt követő hónapokban összesen közel másfél millió forintot gyűjtöttünk velük. Ez megnyugtatta a lelkemet, de tartós választ nem adott.",
-      "Ezután otthagytam a jól fizető marketingprojekteket, és elmentem szakácsnak. Kevesebb pénz, több és keményebb munka, alig szabadidő, mégis boldogabb voltam, mint addig bármikor. Végigjártam a konyhai ranglétrát a mosogatótól a konyhafőnökig. Néhány év után viszont azt éreztem: többre vagyok képes.",
+      "2020 óta foglalkozom egészséges életmóddal, elsősorban táplálkozással. Otthagytam a jól fizető marketingprojekteket, és elmentem szakácsnak. Kevesebb pénz, több és keményebb munka, alig szabadidő, mégis boldogabb voltam, mint addig bármikor. Végigjártam a konyhai ranglétrát a mosogatótól a konyhafőnökig. Néhány évig séfként dolgoztam: öt országban, több mint hatvan eseményen, részben jótékonysági vacsorákon, eddig több mint ezer embernek főztem. Egy idő után viszont azt éreztem: többre vagyok képes.",
+    ],
+    videos: [
+      {
+        kind: "instagram",
+        id: "Cbrfu9bIG9o",
+        title: "Jótékonysági gálavacsora",
+        caption: "Jótékonysági gálavacsora a Table Budapestben: az Amigos a Gyerekekért Alapítványnak gyűjtöttünk.",
+        url: "https://www.instagram.com/tv/Cbrfu9bIG9o/",
+      },
+      {
+        kind: "youtube",
+        id: "yYsfMgttTxo",
+        title: "Vacsoraest idegenekkel Milánóban",
+        caption: "Milánói vacsoraest idegenekkel: reggel még senkit sem ismertünk, estére tizenhat fős vacsorapartink lett.",
+        url: "https://youtu.be/yYsfMgttTxo",
+      },
     ],
     photos: [
       { src: "/images/rolam/jotekonysag.webp", alt: "Kardos Bálint az adománygyűjtő kampány nagyköveti oklevelével", caption: "Nagyköveti oklevél: a teljes kampány több mint 11,5 millió forintot gyűjtött a gyerekeknek", width: 1000, height: 1333 },
@@ -107,17 +126,25 @@ const STATIONS: Station[] = [
     ],
   },
   {
+    when: "2022",
+    title: "Az első légzéstechnikai műhelyfoglalkozás",
+    paras: [
+      "2022-ben végeztem el az első, kifejezetten légzéstechnikai műhelyfoglalkozásomat, abban a jógastúdióban, ahová akkoriban jártam.",
+    ],
+  },
+  {
     when: "2010-től 2026-ig",
     title: "Sok minden, és egyetlen dolog",
     paras: [
       "Voltam telefonos értékesítő, kis- és középvállalkozások marketing- és értékesítési vezetője, egy gyerekeket segítő alapítvány kuratóriumi elnöke, privát séf, sofőr és podcaster. Építettem vályogházat Marokkóban, és több országban vigyáztam macskákra, „hivatásszerűen”.",
-      "Ha van tankönyvi példája annak, akit mindig elcsábít a következő izgalmas dolog, az én vagyok. Egyetlen kivétellel: három és fél éve minden áldott nap, kihagyás nélkül gyakorlok egy dogma- és vallásmentes önismereti technikát, az ECO-t. Ez az egyetlen, amely mellett valóban kitartottam.",
+      "Ha van tankönyvi példája annak, akit mindig elcsábít a következő izgalmas dolog, az én vagyok. Egyetlen kivétellel: 2023 óta minden áldott nap, kihagyás nélkül gyakorlom egy dogma- és vallásmentes önismereti út, az Energy of Consciousness (ECO) módszereit. Ez az egyetlen, amely mellett valóban kitartottam.",
     ],
     note: {
       summary: "Mi az ECO?",
       paras: [
         "Az ECO (Energy of Consciousness) vallás- és dogmamentes önismereti út: gyakorlatok és módszerek sora, amelyekkel a gyakorló a saját tapasztalatán keresztül ismerheti meg jobban önmagát, és tehet rendet az életében és a kapcsolataiban.",
       ],
+      link: { href: "https://ecokozosseg.hu", label: "Bővebben: ecokozosseg.hu" },
     },
   },
   {
@@ -133,7 +160,7 @@ const STATIONS: Station[] = [
     title: "Rishikesh: két hónap a forrásnál",
     Art: WindingPath,
     paras: [
-      "Ezért minden racionalitást félretéve, szinte teljes anyagi és lelki csődben úgy döntöttem, hogy két hónapra Indiába utazom, egy 500 órás jógaoktatói képzésre. A jóga elvei közeli rokonai annak, amit addig is naponta gyakoroltam; korábban elvégeztem egy életmódorvoslás-alapú életmód-tanácsadói képzést, és tizennégy éves korom óta meditálok. Minden a helyére került.",
+      "Ezért minden racionalitást félretéve, szinte teljes anyagi és lelki csődben úgy döntöttem, hogy két hónapra Indiába utazom, egy 500 órás jógaoktatói képzésre. A jóga elvei közeli rokonai annak, amit addig is naponta gyakoroltam; korábban elvégeztem egy életmódorvoslás-alapú életmód-tanácsadói képzést, és 2009 óta meditálok. Minden a helyére került.",
       "Közvetlenül a forrásnál akartam tanulni, és közben megtalálni, ki is vagyok valójában.",
     ],
     photos: [
@@ -217,7 +244,7 @@ export default function AboutPage() {
       <section data-reveal>
         <SectionTitle eyebrow="Az utam" title="Állomások, amelyek ide vezettek" />
         <ol className="relative mt-12 max-w-3xl border-l border-gold/35 pl-8 sm:pl-10">
-          {STATIONS.map(({ when, title, paras, Art, photos, note }) => (
+          {STATIONS.map(({ when, title, paras, Art, photos, videos, note }) => (
             <li key={title} data-reveal className="relative pb-14 last:pb-0">
               <span className="absolute -left-[37px] top-1.5 h-2.5 w-2.5 rotate-45 border border-gold bg-paper sm:-left-[45px]" aria-hidden />
               <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">{when}</p>
@@ -242,8 +269,22 @@ export default function AboutPage() {
                     {note.paras.map((p) => (
                       <p key={p.slice(0, 24)}>{p}</p>
                     ))}
+                    {note.link && (
+                      <p>
+                        <a href={note.link.href} target="_blank" rel="noopener" className={linkClass}>
+                          {note.link.label}
+                        </a>
+                      </p>
+                    )}
                   </div>
                 </details>
+              )}
+              {videos && (
+                <div className="mt-6 grid items-start gap-4 sm:grid-cols-2">
+                  {videos.map((v) => (
+                    <VideoEmbed key={v.id} video={v} />
+                  ))}
+                </div>
               )}
               {photos && (
                 <div className={`mt-6 grid gap-4 ${photos.length > 1 ? "grid-cols-2" : "max-w-sm"}`}>
@@ -394,7 +435,7 @@ export default function AboutPage() {
           <ul className="mt-3 space-y-1.5 text-[15px] text-ink-soft">
             <li>Életmódorvoslás-alapú életmód-tanácsadó (LifestylePro Academy, Lifestyle Medicine Consultant)</li>
             <li>Jógaoktató (RYT-500, Rudra YogPeeth Yoga Ashram, Rishikesh)</li>
-            <li>14 éves korom óta meditálok, és 3,5 éve minden nap gyakorlom az ECO önismereti technikát</li>
+            <li>2009 óta meditálok, és 2023 óta minden nap gyakorlom az Energy of Consciousness (ECO) módszereit</li>
           </ul>
           <CertificateGallery items={CERTIFICATES} />
         </GildedCard>
