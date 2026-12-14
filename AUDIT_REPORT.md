@@ -524,7 +524,7 @@ Bálint kérésére („Javítsd az összes piros, narancs és citromsárga tét
 | 1 | 6.1 Impresszum | `src/lib/site.ts`: a tárhelyszolgáltató neve, címe és e-mail-címe (Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA, privacy@vercel.com). A címet és az e-mailt másodlagos forrásból vettem (a vercel.com innen nem érhető el), a Vercel adatvédelmi tájékoztatójában érdemes megerősíteni. |
 | 2 | 3.1 Bizonyítéktérkép görgetése | a táblázat saját görgethető régióban; 360-1280 px-en 0 vízszintes túlcsordulás |
 | 3 | 5.2 `/ut` kontraszt | `text-ink-soft/80` helyett `text-ink-soft` (kb. 6,8:1); axe: 0 hiba |
-| 4 | 5.1 Túlméretes listaoldalak | az ászanarajz csak a képernyő közelében készül el (`LazyAsanaFigure`, IntersectionObserver), azonos méretű helyőrzővel, a téma színeivel. `/asanak`: 2,41 MB → 832 kB; ugyanez az `/asanak/csoportok` oldalon (8,48 MB volt). A statikus SVG-fájl helyett ezt választottam, mert a rajzok a téma CSS-változóiból kapják a színt (sötét mód), amit egy `<img>` nem örökölne. |
+| 4 | 5.1 Túlméretes listaoldalak | az ászanarajz csak a képernyő közelében készül el (`LazyAsanaFigure`, IntersectionObserver), azonos méretű helyőrzővel, a téma színeivel. `/asanak`: 2,41 MB → 832 kB; ugyanez az `/asanak/csoportok` oldalon: 8,48 MB → 898 kB. A statikus SVG-fájl helyett ezt választottam, mert a rajzok a téma CSS-változóiból kapják a színt (sötét mód), amit egy `<img>` nem örökölne. |
 | 5 | 5.3 Modális ablakok | `src/lib/use-modal-focus.ts`: fókusz az első elemre, Tab-csapda, fókusz vissza a nyitó gombra; az oklevélgaléria és a légzésütemező esti módja használja |
 | 6 | 1.4 `llms.txt` | `src/app/llms.txt/route.ts` (statikus, az adatból számolt darabszámokkal); `robots.ts`: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Google-Extended kifejezetten engedélyezve |
 | 7 | 1.5 `Course` séma | `upaya-tarsasag/page.tsx`: `Course` + 4 `Offer` (Standard/Premium, havi és éves díj, `UnitPriceSpecification`), a `MEMBERSHIPS`-ből |
@@ -553,6 +553,7 @@ Bálint kérésére („Javítsd az összes piros, narancs és citromsárga tét
 - Mind a 18 ellenőrző szkript: 0 hiba.
 - Helyi production szerver, 32 kulcsoldal, 360-1280 px és sötét mód: 0 vízszintes túlcsordulás. Az axe csak a beúszó szakaszok animáció közbeni állapotát jelzi (az előző körben is hamis riasztásnak minősítve).
 - `/llms.txt` 200, `/fizetes` és `/egy-kedves-uzenet/megerosites` 308.
+- A sitemap mind a 991 URL-je: 200-as válasz, 0 hibás belső link, 0 cím 60 karakter fölött, minden oldalon egy `h1`, címsorszint-ugrás nincs, a JSON-LD érvényes (az `/upaya-tarsasag` oldalon `Course`, az adatlapokon `Article` dátumokkal).
 
 ---
 
