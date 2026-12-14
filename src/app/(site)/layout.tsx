@@ -7,7 +7,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <SiteHeader />
-      <div className="mx-auto max-w-5xl px-6">{children}</div>
+      {/* Az „Ugrás a tartalomra” link célja; a tabIndex miatt a fókusz is ide kerül, így a következő Tab már a tartalomban folytatódik. */}
+      <div id="tartalom" tabIndex={-1} className="mx-auto max-w-5xl px-6 focus:outline-none">
+        {children}
+      </div>
       <IntroSignupSection />
       <SiteFooter />
       <Ambient />

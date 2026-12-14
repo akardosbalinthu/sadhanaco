@@ -160,7 +160,7 @@ export default function TraditionGuidePage() {
             <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
               {f.asanas && (
                 <li>
-                  <Link href="/asanak" className={linkClass}>
+                  <Link prefetch={false} href="/asanak" className={linkClass}>
                     Az Ászanák Gyűjteménye ({ASANAS.length} testhelyzet)
                   </Link>
                 </li>

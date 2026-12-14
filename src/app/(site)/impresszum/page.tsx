@@ -3,8 +3,8 @@ import { CompassDivider, GildedCard, PageHeader } from "@/components/ornaments";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Impresszum · Kardos Bálint",
-  description: "A weboldal üzemeltetőjének adatai: Kardos Bálint egyéni vállalkozó, elérhetőség, nyilvántartási szám, adószám és tárhelyszolgáltató.",
+  title: "Impresszum · Kardos Bálint egyéni vállalkozó",
+  description: "A weboldal üzemeltetője: Kardos Bálint egyéni vállalkozó. Székhely, elérhetőség, nyilvántartási szám és hatóság, adószám, tárhelyszolgáltató.",
   path: "/impresszum",
 });
 
@@ -15,6 +15,7 @@ export default function ImprintPage() {
     ["Adózás", "KATA, alanyi adómentes (AAM)"],
     ["Székhely", LEGAL.address],
     ["Nyilvántartási szám", LEGAL.registrationNumber],
+    ["Nyilvántartó hatóság", LEGAL.registry],
     ["Adószám", LEGAL.taxNumber],
     ["E-mail", SITE.email],
     ["Tárhelyszolgáltató", LEGAL.host],

@@ -30,7 +30,7 @@ export default async function BookingPage({ searchParams }: { searchParams: SP }
           <p>Lehet, hogy elírás történt, vagy a jelentkezés már nem érhető el.</p>
         </PageHeader>
         <Link href="/" className={`${buttonPrimary} mt-8`}>
-          A kezdőlapra
+          A főoldalra
         </Link>
       </main>
     );

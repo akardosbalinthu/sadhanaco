@@ -59,7 +59,7 @@ export default async function ClassicTextPage({ params }: { params: Promise<{ sl
         }}
       />
       <article className="max-w-3xl">
-        <Link href="/klasszikus-szovegek" className={`${linkClass} inline-flex min-h-11 items-center gap-2 text-sm`}>
+        <Link prefetch={false} href="/klasszikus-szovegek" className={`${linkClass} inline-flex min-h-11 items-center gap-2 text-sm`}>
           <ArrowLeft className="size-4" aria-hidden /> Klasszikus szövegek
         </Link>
         <p className="mt-6 text-xs uppercase tracking-[0.2em] text-gold-ink">{TEXT_TRADITIONS[t.tradition].label}</p>

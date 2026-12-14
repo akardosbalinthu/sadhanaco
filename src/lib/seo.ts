@@ -70,6 +70,23 @@ export function pageMeta({
   };
 }
 
+/**
+ * Keresőleírás egy adatmezőből (audit, 5. kör): 155 karakter fölött szóhatáron vágva, 110 karakter alatt egy rövid,
+ * az oldal tartalmát jelző kiegészítéssel, ha az belefér a 160 karakterbe. Így a kivonat a találati listában is teljes.
+ */
+export function metaDescription(text: string, extra: string | string[]): string {
+  const t = text.trim();
+  if (t.length > 155) return `${t.slice(0, 152).replace(/\s+\S*$/, "")}…`;
+  if (t.length < 110) {
+    // A kiegészítések a hosszabbtól a rövidebb felé: az első, amely belefér a 160 karakterbe.
+    for (const e of Array.isArray(extra) ? extra : [extra]) {
+      const joined = `${t} ${e}`;
+      if (joined.length <= 160) return joined;
+    }
+  }
+  return t;
+}
+
 /** Teljes cím az élő webhelyen (canonical, strukturált adat). */
 export function absoluteUrl(path: string): string {
   const base = resolvedSiteUrl().replace(/\/$/, "");

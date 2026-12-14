@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
 import { sendEmail } from "@/lib/email";
 import { SITE } from "@/lib/site";
@@ -23,14 +24,38 @@ const MESSAGES: Record<string, string> = {
   privacy: "Kérlek, fogadd el az adatkezelési tájékoztatót.",
 };
 
+// Kéréskorlát (audit, 5. kör): egy címről óránként legfeljebb 5 üzenet, példányonként összesen óránként legfeljebb 40.
+// Így egy robot nem merítheti ki a levélküldő keretét, amelyen a bevezető kurzus levelei is mennek.
+const HOUR = 3_600_000;
+const PER_IP = 5;
+const PER_INSTANCE = 40;
+const recent = new Map<string, number[]>();
+let all: number[] = [];
+function allow(ip: string): boolean {
+  const now = Date.now();
+  all = all.filter((t) => now - t < HOUR);
+  const list = (recent.get(ip) ?? []).filter((t) => now - t < HOUR);
+  if (list.length >= PER_IP || all.length >= PER_INSTANCE) return false;
+  list.push(now);
+  all.push(now);
+  recent.set(ip, list);
+  if (recent.size > 5000) recent.clear();
+  return true;
+}
+
+/** Az ennél gyorsabban (a betöltéstől számítva) beküldött űrlapot robotnak tekintjük. */
+const MIN_FILL_MS = 3000;
+
 /**
  * Kapcsolatfelvétel (2026. december 14., Bálint kérése): az üzenet levélként érkezik Bálinthoz, a válaszcím a feladó címe.
  * Adatbázisban nem tároljuk, és a feladónak nem küldünk automatikus levelet (így az űrlap nem használható idegen
- * címekre küldött levelekhez). Robotcsapda: a rejtett `website` mező.
+ * címekre küldött levelekhez). Robotszűrés: a rejtett `website` mező, a kitöltési idő (`started`) és a kéréskorlát.
  */
 export async function sendContactMessage(_prev: ContactState, fd: FormData): Promise<ContactState> {
   const trap = fd.get("website");
   if (typeof trap === "string" && trap.length > 0) return { status: "done", email: "" };
+  const started = Number(fd.get("started"));
+  if (Number.isFinite(started) && started > 0 && Date.now() - started < MIN_FILL_MS) return { status: "done", email: "" };
 
   const str = (k: string) => {
     const v = fd.get(k);
@@ -42,6 +67,12 @@ export async function sendContactMessage(_prev: ContactState, fd: FormData): Pro
     return { status: "error", message: MESSAGES[k] ?? "Kérlek, ellenőrizd a megadott adatokat." };
   }
   const d = parsed.data;
+
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "ismeretlen";
+  if (!allow(ip)) {
+    return { status: "error", message: `Most túl sok üzenet érkezett. Kérlek, próbáld újra egy óra múlva, vagy írj közvetlenül ide: ${SITE.email}` };
+  }
 
   const res = await sendEmail(
     SITE.adminEmail,

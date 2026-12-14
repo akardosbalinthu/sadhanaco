@@ -9,7 +9,7 @@ import { createGlossaryLinker } from "@/components/glossary-text";
 import { linkClass } from "@/components/ornaments";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { glossaryUsage } from "@/lib/glossary-usage";
-import { absoluteUrl, fitTitle, jsonLd, pageMeta } from "@/lib/seo";
+import { absoluteUrl, fitTitle, jsonLd, metaDescription, pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       `${g.term}: jelentése és háttere`,
       g.term,
     ]),
-    description: g.short.length > 155 ? `${g.short.slice(0, 152).replace(/\s+\S*$/, "")}…` : g.short,
+    description: metaDescription(g.short, ["Jelentése, háttere és kapcsolódó adatlapjai a Tudástár Fogalomtárában.", "Jelentése és háttere a Tudástár Fogalomtárában.", "A Tudástár Fogalomtárából."]),
     path: `/fogalomtar/${g.slug}`,
     shareTitle: `${g.term} · Fogalomtár`,
   });
@@ -76,7 +76,7 @@ export default async function GlossaryEntryPage({ params }: { params: Promise<{ 
         }}
       />
       <article className="max-w-3xl">
-        <Link href="/fogalomtar" className={`${linkClass} inline-flex min-h-11 items-center gap-2 text-sm`}>
+        <Link prefetch={false} href="/fogalomtar" className={`${linkClass} inline-flex min-h-11 items-center gap-2 text-sm`}>
           <ArrowLeft className="size-4" aria-hidden /> Fogalomtár
         </Link>
         <p className="mt-6 text-xs uppercase tracking-[0.2em] text-gold-ink">{category.label}</p>

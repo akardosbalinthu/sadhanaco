@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { CompassDivider, GildedCard, PageHeader, linkClass } from "@/components/ornaments";
-import { pageMeta } from "@/lib/seo";
+import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { ContactForm } from "./contact-form";
 
@@ -20,10 +20,22 @@ const SHORTCUTS: [string, string][] = [
   ["/ingyenes", "Az ingyenes bevezető levelek: Ingyenes alapozó"],
 ];
 
+/** Kapcsolati oldal (audit, 5. kör). */
+const CONTACT_LD = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  url: absoluteUrl("/kapcsolat"),
+  name: "Kapcsolatfelvétel",
+  inLanguage: "hu-HU",
+  isPartOf: { "@id": `${absoluteUrl("/")}#website` },
+  about: { "@id": `${absoluteUrl("/")}#organization` },
+};
+
 /** Kapcsolatfelvétel (2026. december 14., Bálint kérése): űrlap, közvetlen e-mail, közösségi oldalak, biztonsági megjegyzés. */
 export default function ContactPage() {
   return (
     <main className="py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(CONTACT_LD) }} />
       <PageHeader eyebrow="Kapcsolat" title="Kapcsolatfelvétel">
         <p>
           Kérdésed van a Bevezető Tréningről, a Meditációs Estekről vagy az Upāya Társaságról? Elakadtál a gyakorlásban, vagy

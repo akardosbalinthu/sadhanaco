@@ -525,7 +525,7 @@ export const hatha: Breathwork[] = [
       cycle: "5-10 kör, köztük néhány természetes légvétel; később 5-10 perc folyamatosan.",
     },
     science: {
-      body: "Weitzberg és Lundberg (2002, American Journal of Respiratory and Critical Care Medicine) kimutatta, hogy zümmögéskor a kilégzett levegő nitrogén-monoxid- (NO) tartalma kb. 15-szörösére nő a csendes kilégzéshez képest, mert a rezgő légoszlop felgyorsítja a levegőcserét az orrmelléküregekben. Az NO értágító és kórokozó-ellenes hatású; a melléküregek szellőzését is javíthatja.\n\nKis vizsgálatok a bhrámarí után csökkent szívfrekvenciát és vérnyomást, nagyobb HRV-t és csökkent szorongást írtak le (Kuppusamy és mtsai, 2018, áttekintés). A megnyújtott kilégzés és a hang mint figyelmi horgony a nyugtató hatás fő magyarázata.",
+      body: "Weitzberg és Lundberg (2002, American Journal of Respiratory and Critical Care Medicine) kimutatta, hogy zümmögéskor a kilégzett levegő nitrogén-monoxid-tartalma (NO) kb. 15-szörösére nő a csendes kilégzéshez képest, mert a rezgő légoszlop felgyorsítja a levegőcserét az orrmelléküregekben. Az NO értágító és kórokozó-ellenes hatású; a melléküregek szellőzését is javíthatja.\n\nKis vizsgálatok a bhrámarí után csökkent szívfrekvenciát és vérnyomást, nagyobb HRV-t és csökkent szorongást írtak le (Kuppusamy és mtsai, 2018, áttekintés). A megnyújtott kilégzés és a hang mint figyelmi horgony a nyugtató hatás fő magyarázata.",
       mechanisms: [
         "Orrmelléküregi NO-kibocsátás többszörösére növekedése",
         "Megnyújtott kilégzés: paraszimpatikus aktiváció",

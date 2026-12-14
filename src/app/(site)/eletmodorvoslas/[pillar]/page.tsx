@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { linkClass } from "@/components/ornaments";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { createGlossaryLinker } from "@/components/glossary-text";
-import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+import { absoluteUrl, jsonLd, metaDescription, pageMeta } from "@/lib/seo";
 import { compassLinks } from "@/data/compass-links";
 import { STUDY_TYPES, citationLabel, getResearch } from "@/data/research";
 import { ALLERGEN_LABEL, LIFESTYLE_DISCLAIMER, LIFESTYLE_PILLARS, RECIPES, getLifestylePillar, topicsOf } from "@/data/lifestyle";
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ pillar: s
   if (!p) return {};
   return pageMeta({
     title: `${p.name}: az életmódorvoslás pillére`,
-    description: p.tagline.length > 158 ? `${p.tagline.slice(0, 155).replace(/\s+\S*$/, "")}…` : p.tagline,
+    description: metaDescription(p.tagline, ["Mit mond a kutatás, és hogyan kezdj hozzá kis lépésekkel?", "Mit mond a kutatás, és hol kezdd?"]),
     path: `/eletmodorvoslas/${p.slug}`,
     shareTitle: `${p.name} · Életmódorvoslás`,
   });
@@ -70,7 +70,7 @@ export default async function PillarPage({ params }: { params: Promise<{ pillar:
         }}
       />
       <article className="max-w-3xl">
-        <Link href="/eletmodorvoslas" className={`${linkClass} inline-flex min-h-11 items-center gap-2 text-sm`}>
+        <Link prefetch={false} href="/eletmodorvoslas" className={`${linkClass} inline-flex min-h-11 items-center gap-2 text-sm`}>
           <ArrowLeft className="size-4" aria-hidden /> Az életmódorvoslás hat pillére
         </Link>
         <p className="mt-6 text-xs uppercase tracking-[0.2em] text-gold-ink">{idx + 1}. pillér</p>

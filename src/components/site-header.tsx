@@ -74,6 +74,13 @@ const FOOTER_GROUPS: { title: string; links: [string, string][] }[] = [
 export function SiteHeader() {
   return (
     <header className="relative top-0 z-40 border-b border-gold/30 bg-paper/90 backdrop-blur-sm sm:sticky">
+      {/* Ugrás a tartalomra (WCAG 2.4.1, audit, 5. kör): csak billentyűzetes fókuszra látszik, a menüt átugorva a tartalomra visz. */}
+      <a
+        href="#tartalom"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-lg focus:bg-forest focus:px-4 focus:text-sm focus:text-paper focus:shadow-lg"
+      >
+        Ugrás a tartalomra
+      </a>
       {/* Telefonon egy sor: név, kereső, témaváltó és hamburgermenü; gépen a menü is a sorban. */}
       <div className="site-header-inner mx-auto flex max-w-5xl xl:max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-5 py-3 min-[380px]:px-6 sm:gap-x-6 sm:py-4">
         {/* Keskeny (320 px-es) kijelzőn kisebb név, hogy a felső sor ne törjön meg. */}
@@ -97,7 +104,8 @@ export function SiteHeader() {
           className="hidden items-center gap-x-0 text-[12.5px] text-ink-soft lg:order-2 lg:ml-auto lg:flex xl:text-sm"
         >
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} className={`${navLink} inline-flex min-h-11 items-center whitespace-nowrap px-[3px] xl:px-1.5`}>
+            // Előtöltés csak a főoldalra: a nagy listaoldalak (Tudástár, blog) előtöltése oldalanként több száz KB-ot töltene le feleslegesen (audit, 5. kör).
+            <Link key={item.href} href={item.href} prefetch={item.href === "/" ? undefined : false} className={`${navLink} inline-flex min-h-11 items-center whitespace-nowrap px-[3px] xl:px-1.5`}>
               {item.label}
             </Link>
           ))}

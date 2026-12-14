@@ -206,19 +206,19 @@ export default async function BreathworkDetail({ params }: { params: Promise<{ s
       <nav aria-label="Morzsamenü" className="text-sm text-ink-soft">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <li>
-            <Link href="/tudastar" className={linkClass}>
+            <Link prefetch={false} href="/tudastar" className={linkClass}>
               Tudástár
             </Link>
           </li>
           <li aria-hidden>·</li>
           <li>
-            <Link href="/legzestechnikak" className={linkClass}>
+            <Link prefetch={false} href="/legzestechnikak" className={linkClass}>
               A Légzéstechnikák Gyűjteménye
             </Link>
           </li>
           <li aria-hidden>·</li>
           <li>
-            <Link href={`/legzestechnikak/iranyzatok#${b.school}`} className={linkClass}>
+            <Link prefetch={false} href={`/legzestechnikak/iranyzatok#${b.school}`} className={linkClass}>
               {s.short}
             </Link>
           </li>

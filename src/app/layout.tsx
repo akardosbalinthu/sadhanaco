@@ -65,6 +65,15 @@ const STRUCTURED_DATA = {
       logo: `${SITE_URL}/icons/upaya-icon-512.png`,
       sameAs: [SITE.social.facebook, SITE.social.instagram, COMMUNITY.skoolUrl],
       founder: { "@id": `${SITE_URL}/#balint` },
+      email: SITE.email,
+      // Elérhetőség (audit, 5. kör): a keresők és az AI-asszisztensek innen tudják, hol lehet kapcsolatba lépni.
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: SITE.email,
+        url: `${SITE_URL}/kapcsolat`,
+        availableLanguage: ["hu"],
+      },
     },
     {
       "@type": "Person",

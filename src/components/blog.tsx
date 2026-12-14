@@ -35,7 +35,7 @@ export function BlogArticle({ post }: { post: Pick<BlogPost, "title" | "body" | 
   return (
     <article className="mx-auto max-w-2xl">
       <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">
-        <Link href="/blog" className="underline decoration-gold/40 underline-offset-4 transition-colors duration-300 hover:text-forest">
+        <Link prefetch={false} href="/blog" className="underline decoration-gold/40 underline-offset-4 transition-colors duration-300 hover:text-forest">
           Blog
         </Link>
       </p>

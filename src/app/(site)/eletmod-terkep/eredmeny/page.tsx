@@ -127,7 +127,7 @@ export default async function CompassResultPage({ searchParams }: { searchParams
             }
           />
           <p className="mt-6 text-sm text-ink-soft">
-            Vagy nézz körül a <Link href="/tudastar" className={linkClass}>Tudástárban</Link>.
+            Vagy nézz körül a <Link prefetch={false} href="/tudastar" className={linkClass}>Tudástárban</Link>.
           </p>
         </div>
       </section>

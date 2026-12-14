@@ -90,7 +90,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Kezdőlap", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 1, name: "Főoldal", item: absoluteUrl("/") },
           { "@type": "ListItem", position: 2, name: "Blog", item: absoluteUrl("/blog") },
           { "@type": "ListItem", position: 3, name: post.title, item: url },
         ],

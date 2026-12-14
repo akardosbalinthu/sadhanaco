@@ -60,7 +60,7 @@ export default async function MythPage({ params }: { params: Promise<{ slug: str
         }}
       />
       <article className="max-w-3xl">
-        <Link href="/tevhitek" className={`${linkClass} inline-flex min-h-11 items-center gap-2 text-sm`}>
+        <Link prefetch={false} href="/tevhitek" className={`${linkClass} inline-flex min-h-11 items-center gap-2 text-sm`}>
           <ArrowLeft className="size-4" aria-hidden /> Tévhitek
         </Link>
         <p className="mt-6 text-xs uppercase tracking-[0.2em] text-gold-ink">Tévhitek · {MYTH_CATEGORIES[m.category]}</p>

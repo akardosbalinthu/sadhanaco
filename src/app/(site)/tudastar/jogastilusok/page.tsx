@@ -62,7 +62,7 @@ export default function YogaStylesPage() {
           <li>Fűtött terem, sok fordított helyzet vagy erőteljes légzés mellett a kockázatok is nagyobbak; ezeket a stílusoknál jelzem.</li>
           <li>
             Az egyes testhelyzetek anatómiáját, kockázatait és változatait az{" "}
-            <Link href="/asanak" className={linkClass}>
+            <Link prefetch={false} href="/asanak" className={linkClass}>
               Ászanák Gyűjteménye
             </Link>{" "}
             írja le.

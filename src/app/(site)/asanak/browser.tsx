@@ -201,7 +201,7 @@ export function AsanaBrowser({ cards }: { cards: AsanaCard[] }) {
             <p className="mt-2">{SEQUENCES[f.sorozat].description}</p>
             {SEQUENCES[f.sorozat].note && <p className="mt-2 text-sm">{SEQUENCES[f.sorozat].note}</p>}
             <p className="mt-2 text-sm">
-              <Link href="/asanak/csoportok#sorozatok" className="text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
+              <Link prefetch={false} href="/asanak/csoportok#sorozatok" className="text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
                 Az összes nevezetes sorozat áttekintése
               </Link>
             </p>

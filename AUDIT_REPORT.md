@@ -1,8 +1,51 @@
 # Weboldal-audit, 5. kör: akardosbalint.hu
 
-**Dátum:** 2026. december 14. · **Mód:** csak olvasás (ezen a fájlon kívül semmi nem változott) · **Ág:** `claude/relaxed-bell-lm2klu` (`1063a49`)
+**Dátum:** 2026. december 14. · **Mód:** a vizsgálat csak olvasással készült, a javítások utána, Bálint kérésére · **Ág:** `claude/relaxed-bell-lm2klu`
 
 > Az előző, 4. kör riportja és a javítások listája a git-előzményben van: `git show a415b32:AUDIT_REPORT.md`. Ez a riport azokat nem ismétli; csak az új vagy a megmaradt problémákat rögzíti.
+
+## Javítások állapota (2026. december 14., Bálint kérésére)
+
+Az összes P1 és P2 tétel javítva, egy kivétellel (6.4, indoklással lent). Az alábbi pontszámok a javítás utáni, újramért állapotot mutatják. A lenti részletes lista az eredeti (javítás előtti) megállapításokat őrzi.
+
+| Pillér | Előtte | Utána | Mi változott |
+|---|---|---|---|
+| Technikai SEO & GEO | 9 | **9,5** | A kutatási címek elején a téma áll. Mindegyik leírás 110 és 160 karakter közé esik. Új séma: `ProfilePage`, `ContactPage`, `contactPoint`. Új fájl: `/llms-full.txt`. |
+| CRO & Copywriting | 8,5 | **9,2** | A gombok dátuma mobilon szándékosan új sorba kerül, pont nélkül. A pontszám mobilon is a nyitásban látszik. A cookie-sáv gombjai egy sorban maradnak. |
+| UI / UX & Reszponzivitás | 9 | **9,4** | A gombfeliratok rendezettek, és a Tudástár keresője betöltési és hibaállapotot is mutat. |
+| Magyar nyelvhelyesség & Lokalizáció | 9,5 | **9,7** | „Főoldal” egységesen (a morzsamenü JSON-LD-jében is). Javítva: „Brook és mtsai, AHA” és „nitrogén-monoxid-tartalma (NO)”. |
+| Teljesítmény & Akadálymentesség | 8 | **9,3** | Az adatlapok előtöltése 1051 KB-ról 77 KB-ra csökkent. A Tudástár HTML-je 505 KB-ról 165 KB-ra csökkent. A gépes portré mobilon nem töltődik le, gépen magas prioritással jön. Új „Ugrás a tartalomra” link. A Rólam oldal CLS-e 0,053-ról 0,009-re csökkent. |
+| Jogi megfelelés & Kódminőség | 8,5 | **9,3** | Kéréskorlát és kitöltésiidő-szűrő a kapcsolati űrlapon. Az Impresszumban szerepel a nyilvántartó hatóság. A build 60 mp-es túllépései megszűntek. |
+
+| # | Tétel | Állapot | Hol |
+|---|---|---|---|
+| 1.1 | A kutatások címében a téma | ✅ 236 rövid magyar témamegjelölés; a cím alakja „Rövid légzőgyakorlatok és hangulat: Balban és mtsai (2023)” | `src/data/research/subjects.ts`, `kutatastar/[slug]/page.tsx`; ellenőrzés: `scripts/check-research.ts` (minden tételnek kell téma, legfeljebb 40 karakter) |
+| 1.2 | Rövid leírások | ✅ Az új `metaDescription()` 110 karakter alatt rövid, tartalomjelző kiegészítést fűz a szöveghez, legfeljebb 160 karakterig. Újramérve: 0 rövid, 0 túl hosszú, 0 duplikált leírás. | `src/lib/seo.ts`, fogalomtár, kutatástár, életmódorvoslás, ászanák |
+| 1.3 | Oldalspecifikus séma | ✅ `ProfilePage` (Rólam), `ContactPage` (Kapcsolatfelvétel), `WebPage` (Sajtó). Az `Organization` megkapta az `email` és a `contactPoint` mezőt. | `rolam`, `kapcsolat`, `sajto`, `src/app/layout.tsx` |
+| 1.4 | `llms-full.txt` | ✅ Tartalma: bemutatkozás, élő események árakkal és helyszínnel, tagsági szintek, az út négy lépése, valamint a Tudástár minden adatlapja egy mondatban (kb. 300 KB). Az `/llms.txt` hivatkozik rá. | `src/app/llms-full.txt/route.ts`, `src/lib/bio.ts` (a Sajtó oldallal közös bemutatkozás) |
+| 2.1 | A gomb dátuma mobilon | ✅ `CtaLabel`: 440 px alatt a dátum a második sorban, kisebb betűvel, pont nélkül; fölötte egy sorban, ponttal | `src/components/path-cta.tsx`, Tréning oldal |
+| 2.2 | Társas bizonyíték mobilon | ✅ A gombok alatt: „Meditációs Estek: 9,89 / 10 a résztvevők értékelése szerint” (csak mobilon) | `src/app/(site)/page.tsx` |
+| 3 | A cookie-sáv gombjai | ✅ Mobilon kisebb belső margó, így a „Csak a szükségesek” 360 px-en is egy sorban marad | `src/components/analytics.tsx` |
+| 4.1–4.3 | Nyelvi javítások | ✅ A javítótábla minden sora. A „Kezdőlap” a blog morzsamenüjének JSON-LD-jében és az időpont-oldalon is „Főoldal” lett. | lásd a 4. pontot |
+| 5.1 | Előtöltés | ✅ A nehéz listaoldalakra mutató 40 link és a fejléc menüpontjai (a Főoldal kivételével) `prefetch={false}` beállítást kaptak. A főoldal csak a nyitás gombjainak céloldalát tölti elő. | 30 fájl |
+| 5.2 | Tudástár-index | ✅ Közös, egyszer letöltött index (`loadSearchIndex`). A Tudástár keresője az első fókuszáláskor tölti le; betöltés közben és hiba esetén jelez, újrapróbálással. | `src/lib/search-index-client.ts`, `tudastar/search.tsx`, `site-search.tsx` |
+| 5.3 | „Ugrás a tartalomra” | ✅ Ez az első Tab-cél minden oldalon, és a `#tartalom` elemre visz. | `site-header.tsx`, `(site)/layout.tsx` |
+| 5.4 | Gépes LCP-kép | ✅ `<picture>` 1024 px-es médiafeltétellel és `fetchPriority="high"`: mobilon nem töltődik le (a főoldal képei 74 KB-ról 13 KB-ra csökkentek), gépen elsőként jön | `src/app/(site)/page.tsx` (`HeroPhoto`) |
+| 6.1 | Kéréskorlát | ✅ Óránként IP-címenként 5, példányonként 40 üzenet. A 3 másodpercen belül beküldött űrlapot a rendszer csendben eldobja. Kipróbálva: az 1. (túl gyors) beküldés kiszűrve, a 2–6. átment, a 7. elutasítva. | `kapcsolat/actions.ts`, `contact-form.tsx` |
+| 6.2 | Nyilvántartó hatóság | ✅ „Nemzeti Adó- és Vámhivatal, egyéni vállalkozók nyilvántartása”. A NAV 2020. július 1. óta vezeti ezt a nyilvántartást (nav.gov.hu). Érdemes egyszer egyeztetni a vállalkozói igazolvánnyal. | `LEGAL.registry`, Impresszum |
+| 6.3 | Build-idő | ✅ A `findResearchHits` gyors előszűrést kapott: évszám és szerzőnév nélkül a reguláris kifejezés le sem fut. Az eredmény azonos (761 hivatkozás). Egy 30 KB-os szövegen 1190 ms helyett 1 ms; a `check-research` 2 perc helyett 2 mp. Tiszta build: 0 túllépés. | `src/data/research/index.ts` |
+| 6.4 | Script-CSP élesítése | ⏸ Szándékosan nem élesítettem. A szabály `'unsafe-inline'`-t tartalmaz, így élesítve kevés védelmet adna. Közben letilthatná a GTM-ben később felvett címkéket (például a Google Ads-et), amelyekről innen nincs jelentés. A clickjacking, a `base` és az `object` elleni rész már élesen fut. Javaslat: legalább két hét éles konzolmegfigyelés után élesíteni. | `next.config.ts` |
+
+**Újramérés (tiszta production build, 999 oldal):**
+- 0 hibás belső link;
+- 0 duplikált cím vagy leírás;
+- 0 cím 60 karakter fölött;
+- 0 leírás 110 karakter alatt vagy 160 fölött;
+- minden oldalon egy `h1` és egy `main`;
+- 0 kép `alt` nélkül;
+- JSON-LD mind a 20 kulcsoldalon értelmezhető;
+- 0 gondolatjel az `llms-full.txt`-ben;
+- ESLint és `tsc` hibátlan; `check-research` 0 hiba.
 
 ## Hogyan készült
 

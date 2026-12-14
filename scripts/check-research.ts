@@ -5,6 +5,7 @@
  * visszavont vagy azonosíthatatlan források nem szerepelhetnek.
  */
 import { RESEARCH, STUDY_TYPES, RESEARCH_TOPICS, findResearchHits } from "../src/data/research";
+import { RESEARCH_SUBJECTS } from "../src/data/research/subjects";
 import { ASANAS } from "../src/data/asanas";
 import { BREATHWORKS } from "../src/data/breathwork";
 import { MEDITATIONS } from "../src/data/meditations";
@@ -131,6 +132,16 @@ for (const c of EVIDENCE_CELLS) for (const s of c.sources) if (cited.has(s)) cit
 
 for (const [slug, count] of cited) if (count === 0) errors.push(`${slug}: egyik adatlap sem idézi`);
 for (const [key, ids] of unmatched) warnings.push(`azonosítatlan hivatkozás: ${key} (${[...new Set(ids)].join(", ")})`);
+
+// Témamegjelölés (a böngészőcím eleje, audit, 5. kör): minden tételhez egy, rövid, a házi szabályok szerint.
+walk(RESEARCH_SUBJECTS, "RESEARCH_SUBJECTS");
+const researchSlugs = new Set(RESEARCH.map((r) => r.slug));
+for (const r of RESEARCH) {
+  const s = RESEARCH_SUBJECTS[r.slug];
+  if (!s) errors.push(`${r.slug}: nincs témamegjelölés (src/data/research/subjects.ts)`);
+  else if (s.length > 40) errors.push(`${r.slug}: túl hosszú témamegjelölés (${s.length} karakter)`);
+}
+for (const k of Object.keys(RESEARCH_SUBJECTS)) if (!researchSlugs.has(k)) errors.push(`RESEARCH_SUBJECTS.${k}: nincs ilyen kutatás`);
 
 for (const w of warnings) console.log(`FIGYELMEZTETÉS ${w}`);
 for (const e of errors) console.log(`HIBA ${e}`);

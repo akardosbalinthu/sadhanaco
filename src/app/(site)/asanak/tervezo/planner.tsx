@@ -75,7 +75,7 @@ export function Planner({ asanas, initial = {} }: { asanas: PlanAsana[]; initial
             <button type="button" onClick={restart} className={buttonSecondary}>
               Újrakezdem
             </button>
-            <Link href="/asanak" className={buttonSecondary}>
+            <Link prefetch={false} href="/asanak" className={buttonSecondary}>
               Vissza a gyűjteményhez
             </Link>
           </div>

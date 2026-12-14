@@ -160,19 +160,19 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
       <nav aria-label="Morzsamenü" className="text-sm text-ink-soft">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <li>
-            <Link href="/tudastar" className={linkClass}>
+            <Link prefetch={false} href="/tudastar" className={linkClass}>
               Tudástár
             </Link>
           </li>
           <li aria-hidden>·</li>
           <li>
-            <Link href="/mantrak" className={linkClass}>
+            <Link prefetch={false} href="/mantrak" className={linkClass}>
               A Mantrák Gyűjteménye
             </Link>
           </li>
           <li aria-hidden>·</li>
           <li>
-            <Link href={`/mantrak/hagyomanyok#${m.tradition}`} className={linkClass}>
+            <Link prefetch={false} href={`/mantrak/hagyomanyok#${m.tradition}`} className={linkClass}>
               {t.short}
             </Link>
           </li>
@@ -250,7 +250,7 @@ export default async function MantraPage({ params }: { params: Promise<{ slug: s
           </dl>
           <p className="text-xs text-ink-soft">
             A kiejtés magyar átírás, a hagyományos ejtés közelítése.{" "}
-            <Link href="/mantrak#kiejtes" className={linkClass}>
+            <Link prefetch={false} href="/mantrak#kiejtes" className={linkClass}>
               Kiejtési kulcs
             </Link>
           </p>

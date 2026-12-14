@@ -3,10 +3,11 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import { RESEARCH, RESEARCH_TOPICS, STUDY_TYPES, citationLabel, getResearch } from "@/data/research";
+import { RESEARCH_SUBJECTS } from "@/data/research/subjects";
 import { linkClass } from "@/components/ornaments";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { researchUsage } from "@/lib/glossary-usage";
-import { absoluteUrl, fitTitle, jsonLd, pageMeta } from "@/lib/seo";
+import { absoluteUrl, fitTitle, jsonLd, metaDescription, pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -18,8 +19,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const r = getResearch((await params).slug);
   if (!r) return {};
   return pageMeta({
-    title: fitTitle([`${citationLabel(r)}: ${STUDY_TYPES[r.type].label.toLowerCase()}`, citationLabel(r)]),
-    description: r.finding.length > 155 ? `${r.finding.slice(0, 152).replace(/\s+\S*$/, "")}…` : r.finding,
+    // A cím elején a téma (audit, 5. kör): erre keresnek, nem a szerzőre.
+    title: fitTitle(
+      RESEARCH_SUBJECTS[r.slug]
+        ? [
+            `${RESEARCH_SUBJECTS[r.slug]}: ${citationLabel(r)}`,
+            `${RESEARCH_SUBJECTS[r.slug]}: ${r.authors.split(/[ ,]/)[0]} (${r.year})`,
+            `${RESEARCH_SUBJECTS[r.slug]} (${r.year})`,
+          ]
+        : [`${citationLabel(r)}: ${STUDY_TYPES[r.type].label.toLowerCase()}`, citationLabel(r)],
+    ),
+    description: metaDescription(r.finding, [`${STUDY_TYPES[r.type].label}, ${r.year}: módszer, eredmény és korlátok magyarul.`, `${STUDY_TYPES[r.type].label}, ${r.year}, magyar összefoglaló.`, `${STUDY_TYPES[r.type].label}, ${r.year}.`]),
     path: `/kutatastar/${r.slug}`,
     shareTitle: `${citationLabel(r)} · Kutatástár`,
   });
@@ -73,7 +83,7 @@ export default async function ResearchEntryPage({ params }: { params: Promise<{ 
         }}
       />
       <article className="max-w-3xl">
-        <Link href="/kutatastar" className={`${linkClass} inline-flex min-h-11 items-center gap-2 text-sm`}>
+        <Link prefetch={false} href="/kutatastar" className={`${linkClass} inline-flex min-h-11 items-center gap-2 text-sm`}>
           <ArrowLeft className="size-4" aria-hidden /> Kutatástár
         </Link>
         <p className="mt-6 text-xs uppercase tracking-[0.2em] text-gold-ink">

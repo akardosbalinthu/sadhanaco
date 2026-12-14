@@ -234,7 +234,7 @@ export default function MethodologyPage() {
             a döntő.
           </p>
           <p className="mt-6">
-            <Link href="/tudastar" className={linkClass}>
+            <Link prefetch={false} href="/tudastar" className={linkClass}>
               Vissza a Tudástárba
             </Link>
           </p>

@@ -7,7 +7,7 @@ import { CompassDivider, CrestMagusok, GildedCard, PageHeader, SectionTitle, lin
 import { Sprout, WindingPath } from "@/components/illustrations";
 import { Portrait } from "@/components/portrait";
 import { VideoEmbed, type Video } from "@/components/video-embed";
-import { pageMeta } from "@/lib/seo";
+import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Rólam · Kardos Bálint, jógaoktató és életmód-tanácsadó",
@@ -258,9 +258,21 @@ const LESSONS = [
   "A chai jó. :)",
 ];
 
+/** Profiloldal (audit, 5. kör): a fő témája a gráf Person csomópontja (a gyökérelrendezésben). */
+const PROFILE_LD = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: absoluteUrl("/rolam"),
+  name: "Rólam · Kardos Bálint",
+  inLanguage: "hu-HU",
+  isPartOf: { "@id": `${absoluteUrl("/")}#website` },
+  mainEntity: { "@id": `${absoluteUrl("/")}#balint` },
+};
+
 export default function AboutPage() {
   return (
     <main className="py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PROFILE_LD) }} />
       <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <PageHeader eyebrow="Rólam" title="A nevem Kardos Bálint.">
           <p className="font-serif text-xl text-ink">

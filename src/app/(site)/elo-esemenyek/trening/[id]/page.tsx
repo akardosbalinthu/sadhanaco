@@ -6,7 +6,7 @@ import { CalendarDays, CalendarPlus, Clock, MapPin, ShieldCheck, Ticket } from "
 import { formatEventDate, formatHuf, resolvedSiteUrl } from "@/lib/site";
 import { OpenEveningForm, TrackPaidRegistration } from "../../../nyilt-estek/[id]/registration-form";
 import { buttonPrimary, CompassDivider, GildedCard } from "@/components/ornaments";
-import { trainingCtaLabel } from "@/components/path-cta";
+import { CtaLabel, trainingCtaLabel } from "@/components/path-cta";
 import { EventDescription } from "@/components/event-description";
 import { Testimonials } from "@/components/testimonials";
 import { jsonLd, openEveningLd, pageMeta, TRAINING_SHARE_IMAGE } from "@/lib/seo";
@@ -127,7 +127,7 @@ export default async function TrainingPage({
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
         {canRegister && (
           <a href="#jelentkezes" className={`${buttonPrimary} w-full min-[440px]:w-auto`} data-track="trening-fent-jelentkezes">
-            {trainingCtaLabel(t.starts_at)}
+            <CtaLabel label={trainingCtaLabel(t.starts_at)} />
           </a>
         )}
         <a href={`${trainingPath(t.id)}/naptar.ics`} className={`${link} text-sm`}>
@@ -219,7 +219,7 @@ export default async function TrainingPage({
       {canRegister && (
         <p className="mt-10">
           <a href="#jelentkezes" className={`${buttonPrimary} w-full min-[440px]:w-auto`} data-track="trening-kozep-jelentkezes">
-            {trainingCtaLabel(t.starts_at)}
+            <CtaLabel label={trainingCtaLabel(t.starts_at)} />
           </a>
         </p>
       )}

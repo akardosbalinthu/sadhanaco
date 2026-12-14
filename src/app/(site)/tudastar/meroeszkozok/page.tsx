@@ -31,7 +31,7 @@ export default function InstrumentsPage() {
         <p>
           Ha egy kutatás azt írja, hogy a résztvevők „stressze csökkent”, érdemes tudni, mivel mérték. A legtöbbször kérdőívvel: a
           résztvevők a program előtt és után ugyanazokra a kérdésekre válaszolnak. Itt a{" "}
-          <Link href="/kutatastar" className={linkClass}>
+          <Link prefetch={false} href="/kutatastar" className={linkClass}>
             Kutatástár
           </Link>{" "}
           témáiban leggyakrabban használt kérdőíveket mutatom be: mit mérnek, hány kérdésből állnak, és mire figyelj, ha egy

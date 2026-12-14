@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { EmailInput } from "@/components/email-input";
 import { track } from "@/components/analytics";
 import { buttonPrimary, inputClass, linkClass } from "@/components/ornaments";
@@ -26,6 +26,10 @@ export function ContactForm() {
     if (preset && topicRef.current && !topicRef.current.value) topicRef.current.value = preset;
   }, []);
 
+  // A kitöltés kezdete (robotszűrés): a szerver a túl gyorsan, emberi kitöltésnél gyorsabban beküldött üzenetet nem továbbítja.
+  const [startedAt, setStartedAt] = useState("");
+  useEffect(() => setStartedAt(String(Date.now())), []);
+
   if (state.status === "done") {
     return (
       <div role="status" className="space-y-3 leading-relaxed text-forest">
@@ -46,6 +50,7 @@ export function ContactForm() {
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
+      <input type="hidden" name="started" value={startedAt} />
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
           <span className={label}>Neved</span>

@@ -15,7 +15,7 @@ import { PracticeCta } from "@/components/practice-cta";
 import { FromTheBlog } from "@/components/blog-links";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { linkClass } from "@/components/ornaments";
-import { absoluteUrl, fitTitle, jsonLd, nameParts, pageMeta } from "@/lib/seo";
+import { absoluteUrl, fitTitle, jsonLd, metaDescription, nameParts, pageMeta } from "@/lib/seo";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { BREATH_REASON, DRISHTI } from "@/data/asanas/breath-gaze";
 import { articleDates } from "@/data/revisions";
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       a.name,
       nameParts(a.name).base,
     ]),
-    description: a.summary.length > 155 ? `${a.summary.slice(0, 152).replace(/\s+\S*$/, "")}…` : a.summary,
+    description: metaDescription(a.summary, "Anatómia, változatok és ellenjavallatok."),
     path: `/asanak/${a.slug}`,
     shareTitle: `${a.name} · ${ASANA_COLLECTION}`,
   });
@@ -194,19 +194,19 @@ export default async function AsanaDetail({ params }: { params: Promise<{ slug: 
       <nav aria-label="Morzsamenü" className="text-sm text-ink-soft">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <li>
-            <Link href="/tudastar" className={linkClass}>
+            <Link prefetch={false} href="/tudastar" className={linkClass}>
               Tudástár
             </Link>
           </li>
           <li aria-hidden>·</li>
           <li>
-            <Link href="/asanak" className={linkClass}>
+            <Link prefetch={false} href="/asanak" className={linkClass}>
               {ASANA_COLLECTION}
             </Link>
           </li>
           <li aria-hidden>·</li>
           <li>
-            <Link href={`/asanak/csoportok#${a.category}`} className={linkClass}>
+            <Link prefetch={false} href={`/asanak/csoportok#${a.category}`} className={linkClass}>
               {cat.label}
             </Link>
           </li>

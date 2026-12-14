@@ -15,7 +15,6 @@ import { TRADITION_ORDER as MANTRA_TRADITION_ORDER, TRADITIONS as MANTRA_TRADITI
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { KnowledgeSearch } from "./search";
-import { knowledgeItems } from "@/lib/knowledge-index";
 import { StartGuide } from "@/components/start-guide";
 import { GLOSSARY } from "@/data/glossary";
 import { RESEARCH } from "@/data/research";
@@ -142,7 +141,6 @@ const NEEDS = [
 
 export default async function KnowledgePage() {
   const posts = (await blogIndex()).slice(0, 3);
-  const items = knowledgeItems();
 
   const collections = [
     {
@@ -243,7 +241,7 @@ export default async function KnowledgePage() {
       </PageHeader>
 
       <section className="mt-12 max-w-5xl rounded-xl border border-line bg-paper-deep/40 p-5 sm:p-7" aria-label="Közös kereső">
-        <KnowledgeSearch items={items} />
+        <KnowledgeSearch />
       </section>
 
       <StartGuide className="mt-10 max-w-5xl" />
@@ -350,7 +348,7 @@ export default async function KnowledgePage() {
           </h2>
           <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
             A cikkekben a hétköznapi helyzetekből indulok ki, és ide, az adatlapokra linkelek.{" "}
-            <Link href="/blog" className={linkClass}>
+            <Link prefetch={false} href="/blog" className={linkClass}>
               Az összes írás
             </Link>
           </p>

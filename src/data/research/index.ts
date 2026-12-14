@@ -81,6 +81,9 @@ export type ResearchHit = { start: number; end: number; slug: string };
 export function findResearchHits(text: string): ResearchHit[] {
   const bySpan = new Map<string, ResearchHit[]>();
   for (const r of RESEARCH) {
+    // Gyors előszűrés (audit, 5. kör): a minta csak ott illeszkedhet, ahol az évszám és legalább egy szerzőnév első szava
+    // szerepel; ezek nélkül a drága reguláris kifejezést le sem futtatjuk. Az eredmény ugyanaz, a build sokkal gyorsabb.
+    if (!text.includes(String(r.year)) || !r.cite.some((c) => text.includes(c.split(" ")[0]))) continue;
     for (const m of text.matchAll(citeRegex(r))) {
       if (m.index === undefined) continue;
       const h = { start: m.index, end: m.index + m[0].length, slug: r.slug };

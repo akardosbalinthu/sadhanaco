@@ -84,7 +84,7 @@ export const RESEARCH_LEGZES: ResearchEntry[] = [
   },
   {
     slug: "brook-2013",
-    authors: "Brook és mtsai (AHA)",
+    authors: "Brook és mtsai, AHA",
     year: 2013,
     title: "Beyond medications and diet: alternative approaches to lowering blood pressure: a scientific statement from the american heart association",
     journal: "Hypertension",

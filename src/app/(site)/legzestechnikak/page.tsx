@@ -106,7 +106,7 @@ export default function BreathworkPage() {
 
       <p className="mt-16 max-w-3xl text-sm text-ink-soft">
         A meditációs hagyományokról külön gyűjtemény szól:{" "}
-        <Link href="/meditaciok" className={linkClass}>
+        <Link prefetch={false} href="/meditaciok" className={linkClass}>
           A Meditációk Gyűjteménye
         </Link>
         .

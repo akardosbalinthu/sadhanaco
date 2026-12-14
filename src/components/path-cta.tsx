@@ -21,6 +21,27 @@ export const eveningCtaLabel = (startsAt?: string | null) =>
   startsAt ? `Jelentkezem a Meditációs Estre · ${shortDate(startsAt)}` : "Megnézem a Meditációs Esteket";
 
 /**
+ * A gombfelirat tördelése (audit, 5. kör): keskeny kijelzőn a dátum szándékosan a második sorba kerül, pont nélkül,
+ * így nem marad „·” a sor végén; 440 px fölött egy sorban, ponttal elválasztva. A felolvasott szöveg ugyanaz.
+ */
+export function CtaLabel({ label }: { label: string }) {
+  const i = label.lastIndexOf(" · ");
+  if (i < 0) return <>{label}</>;
+  return (
+    <span className="flex flex-col items-center leading-tight min-[440px]:inline min-[440px]:leading-normal">
+      <span>{label.slice(0, i)}</span>
+      <span className="text-[13px] opacity-90 min-[440px]:text-[15px] min-[440px]:opacity-100">
+        <span className="hidden min-[440px]:inline" aria-hidden>
+          {" · "}
+        </span>
+        <span className="sr-only min-[440px]:hidden">, </span>
+        {label.slice(i + 3)}
+      </span>
+    </span>
+  );
+}
+
+/**
  * Egységes felhívás minden oldalon (2026. december 12., Bálint kérése): elsősorban az élő tréning (kitöltött gomb) és a
  * Meditációs Est (aranykeretes), harmadikként szövegesen az Upāya Társaság (Skool). Ugyanaz a sorrend, mint a főoldal nyitásában.
  * Kliens- és szerverkomponensből is használható; a tréning és az est dátumát a `PathCta` (path-cta-server.tsx) tölti be.
@@ -52,18 +73,18 @@ export function PathCtaView({
         <Link
           href={trainingHref}
           data-track={`${event}-trening`}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-forest px-5 min-[440px]:w-auto text-[15px] font-medium text-paper transition-colors duration-300 hover:bg-forest/85"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-forest px-5 py-2 min-[440px]:py-0 min-[440px]:w-auto text-[15px] font-medium text-paper transition-colors duration-300 hover:bg-forest/85"
         >
-          <CalendarDays className="h-4 w-4" aria-hidden />
-          {trainingLabel}
+          <CalendarDays className="h-4 w-4 shrink-0" aria-hidden />
+          <CtaLabel label={trainingLabel} />
         </Link>
         <Link
           href={eveningHref}
           data-track={`${event}-est`}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-gold/70 min-[440px]:w-auto bg-paper-deep px-5 text-[15px] text-forest transition-colors duration-300 hover:border-gold"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-gold/70 py-2 min-[440px]:py-0 min-[440px]:w-auto bg-paper-deep px-5 text-[15px] text-forest transition-colors duration-300 hover:border-gold"
         >
-          <CalendarDays className="h-4 w-4 text-gold-ink" aria-hidden />
-          {eveningLabel}
+          <CalendarDays className="h-4 w-4 shrink-0 text-gold-ink" aria-hidden />
+          <CtaLabel label={eveningLabel} />
         </Link>
       </div>
       <p className={`mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-soft ${center ? "mx-auto" : ""}`}>

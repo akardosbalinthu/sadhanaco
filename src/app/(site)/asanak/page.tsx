@@ -119,11 +119,11 @@ export default function AsanasPage() {
 
       <p className="mt-16 max-w-3xl text-sm text-ink-soft">
         A jóga következő lépcsőiről külön gyűjtemény szól:{" "}
-        <Link href="/legzestechnikak" className={linkClass}>
+        <Link prefetch={false} href="/legzestechnikak" className={linkClass}>
           A Légzéstechnikák Gyűjteménye
         </Link>{" "}
         és{" "}
-        <Link href="/meditaciok" className={linkClass}>
+        <Link prefetch={false} href="/meditaciok" className={linkClass}>
           A Meditációk Gyűjteménye
         </Link>
         .

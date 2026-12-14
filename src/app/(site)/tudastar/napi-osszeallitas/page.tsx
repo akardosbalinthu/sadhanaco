@@ -47,7 +47,7 @@ export default function DailyMixPage() {
       <p className="mt-14 max-w-3xl text-sm leading-relaxed text-ink-soft">
         Az összeállítás ismeretterjesztő jellegű, nem orvosi tanács. Ha egészségi panaszod van, a gyakorlás előtt beszélj
         orvosoddal. Ha nem tudod, hol kezdj, a{" "}
-        <Link href="/tudastar" className={linkClass}>
+        <Link prefetch={false} href="/tudastar" className={linkClass}>
           Tudástár
         </Link>{" "}
         „Hol kezdjem?” kérdései is segítenek.

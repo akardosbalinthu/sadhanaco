@@ -14,7 +14,7 @@ export function MentionedTechniques({ body }: { body: string }) {
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
         Ritmus, élettani háttér és ellenjavallatok az adatlapokon. Az összes technikát a{" "}
-        <Link href="/tudastar" target="_blank" rel="noopener noreferrer" className="underline decoration-gold/50 underline-offset-4 hover:decoration-gold">
+        <Link prefetch={false} href="/tudastar" target="_blank" rel="noopener noreferrer" className="underline decoration-gold/50 underline-offset-4 hover:decoration-gold">
           Tudástárban
           <span className="sr-only"> (új lapon nyílik meg)</span>
         </Link>{" "}

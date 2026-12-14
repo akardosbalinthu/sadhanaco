@@ -389,7 +389,7 @@ const sections: LegalSection[] = [
     title: "Személyes adatok",
     body: (
       <p>
-        A személyes adatok kezeléséről az <Link href="/adatkezeles">adatkezelési tájékoztató</Link> rendelkezik.
+        A személyes adatok kezeléséről az <Link prefetch={false} href="/adatkezeles">adatkezelési tájékoztató</Link> rendelkezik.
       </p>
     ),
   },

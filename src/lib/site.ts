@@ -55,6 +55,8 @@ export const LEGAL = {
   fullName: "Kardos Bálint egyéni vállalkozó",
   address: "1027 Budapest, Bem József utca 6. fsz. 3., Magyarország",
   registrationNumber: "61623820",
+  // Ekertv. 4. § d): a nyilvántartásba vevő hatóság. Az egyéni vállalkozók nyilvántartását 2020. július 1-je óta a NAV vezeti (nav.gov.hu).
+  registry: "Nemzeti Adó- és Vámhivatal, egyéni vállalkozók nyilvántartása",
   taxNumber: "91637778-1-41",
   effectiveFrom: "2026. november 25.",
   // Ekertv. 4. § f): a tárhelyszolgáltató neve, címe és e-mail-címe (a Vercel adatvédelmi tájékoztatója szerint, 2026. december 14.).

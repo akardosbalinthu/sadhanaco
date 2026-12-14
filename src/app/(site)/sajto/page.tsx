@@ -8,9 +8,10 @@ import { MEDITATIONS } from "@/data/meditations";
 import { MANTRAS } from "@/data/mantras";
 import { RESEARCH } from "@/data/research";
 import { GLOSSARY } from "@/data/glossary";
-import { pageMeta } from "@/lib/seo";
+import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { CopyButton } from "./copy-button";
+import { LONG_BIO, SHORT_BIO } from "@/lib/bio";
 
 export const metadata = pageMeta({
   title: "Sajtó és együttműködés · Kardos Bálint",
@@ -18,17 +19,6 @@ export const metadata = pageMeta({
     "Újságíróknak, szerkesztőknek és jógaiskoláknak: bemutatkozás, letölthető fotók, témák a stresszről, az alvásról és a légzésről, és a Tudástár mint forrás.",
   path: "/sajto",
 });
-
-const ENTRIES = ASANAS.length + BREATHWORKS.length + MEDITATIONS.length + MANTRAS.length;
-
-const SHORT_BIO =
-  "Kardos Bálint jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó (LifestylePro Academy). 2009 óta meditál, Budapesten Meditációs Esteket és egynapos Tréningeket tart, és a légzés- és meditációs gyakorlatokat az életmódorvoslás szemével tanítja.";
-
-const LONG_BIO = [
-  "Kardos Bálint jógaoktató és életmódorvoslás-alapú életmód-tanácsadó. 2009 óta meditál: tizennégy évesen magától kezdte, ha nyugalomra volt szüksége, becsukta a szemét, és a légzésére figyelve elszámolt százig. 2011-ben kezdett el tanulni a buddhizmusról és a keleti hagyományokról, és ekkor kezdte olvasni a szent könyveket is, köztük a Bibliát, a Koránt és a Bhagavad-gítát.",
-  "Az első jógaóráján 2016-ban vett részt. 2021 és 2023 eleje között maga is megküzdött a krónikus álmatlansággal és a pánikbetegséggel: ekkor, 2022-ben végezte el az első kifejezetten légzéstechnikai műhelyfoglalkozást. 2020 óta foglalkozik egészséges életmóddal, elsősorban táplálkozással: néhány évig séfként dolgozott, öt országban, több mint hatvan eseményen, részben jótékonysági vacsorákon főzött több mint ezer embernek. 2023 februárja óta gyakorolja az Energy of Consciousness (ECO) önismereti módszereit.",
-  `2026-ban elvégezte a LifestylePro Academy életmódorvoslás-alapú életmód-tanácsadói képzését, majd Indiában, a rishikeshi Rudra YogPeeth Yoga Ashramban egy 500 órás jógaoktatói képzést (RYT-500). Budapesten Meditációs Esteket és egynapos Tréningeket tart, online pedig az Upāya Társaságban tanít. Ingyenes, magyar nyelvű Tudástárat ír és gondoz ${ENTRIES} ászana-, légzés-, meditáció- és mantra-adatlappal, kutatási háttérrel és ellenjavallatokkal.`,
-];
 
 const PHOTOS = [
   {
@@ -120,9 +110,22 @@ const FACTS: [string, React.ReactNode | React.ReactNode[]][] = [
 ];
 
 /** Sajtó és együttműködés (2026. december 14., Bálint kérése): csak a láblécből és a Kapcsolatfelvétel oldalról érhető el. */
+/** Sajtóoldal (audit, 5. kör): a bemutatkozás a gráf Person csomópontjáról szól. */
+const PRESS_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  url: absoluteUrl("/sajto"),
+  name: "Sajtó és együttműködés",
+  inLanguage: "hu-HU",
+  isPartOf: { "@id": `${absoluteUrl("/")}#website` },
+  about: { "@id": `${absoluteUrl("/")}#balint` },
+  primaryImageOfPage: absoluteUrl("/images/rolam/portre-feher-ing.webp"),
+};
+
 export default function PressPage() {
   return (
     <main className="py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PRESS_LD) }} />
       <PageHeader eyebrow="Sajtó" title="Sajtó és együttműködés">
         <p>
           Újságíróknak, szerkesztőknek és podcastereknek, akik a stresszről, az alvásról, a légzésről vagy a meditációról
@@ -240,7 +243,7 @@ export default function PressPage() {
         <div className="mt-6 max-w-2xl space-y-4 leading-relaxed text-ink-soft">
           <p>
             A{" "}
-            <Link href="/tudastar" className={linkClass}>
+            <Link prefetch={false} href="/tudastar" className={linkClass}>
               Tudástár
             </Link>{" "}
             ingyenes, reklámmentes, magyar nyelvű gyűjtemény: {ASANAS.length} ászana anatómiával és rajzzal,{" "}

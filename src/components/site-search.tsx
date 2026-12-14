@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { KIND, knowledgeHref, searchKnowledge, type KnowledgeItem } from "@/lib/knowledge-search";
 import { sendEvent } from "@/lib/metrics-client";
+import { loadSearchIndex } from "@/lib/search-index-client";
 
 const LIMIT = 10;
 const OPEN_EVENT = "kereses:megnyitas";
@@ -45,9 +46,9 @@ export function SiteSearch({ buttonClassName = "" }: { buttonClassName?: string 
     dialog.current?.showModal();
     input.current?.focus();
     if (!items) {
-      fetch("/api/kereses")
-        .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then((d: KnowledgeItem[]) => setItems(d))
+      setFailed(false);
+      loadSearchIndex()
+        .then((d) => setItems(d))
         .catch(() => setFailed(true));
     }
   }, [items]);
@@ -155,7 +156,7 @@ export function SiteSearch({ buttonClassName = "" }: { buttonClassName?: string 
             </>
           ) : failed ? (
             <p className="px-3 py-4 text-sm text-ink-soft">
-              A kereső most nem érhető el. Próbáld a <Link href="/tudastar" onClick={close} className="text-forest underline">Tudástár</Link> oldalon.
+              A kereső most nem érhető el. Próbáld a <Link prefetch={false} href="/tudastar" onClick={close} className="text-forest underline">Tudástár</Link> oldalon.
             </p>
           ) : !items ? (
             <p className="px-3 py-4 text-sm text-ink-soft">Betöltés…</p>
@@ -178,7 +179,7 @@ export function SiteSearch({ buttonClassName = "" }: { buttonClassName?: string 
               {results.length > LIMIT && (
                 <p className="px-3 pb-2 pt-1 text-sm text-ink-soft">
                   {results.length} találat; a többit a{" "}
-                  <Link href="/tudastar" onClick={close} className="text-forest underline decoration-gold/50 underline-offset-4">
+                  <Link prefetch={false} href="/tudastar" onClick={close} className="text-forest underline decoration-gold/50 underline-offset-4">
                     Tudástár keresőjében
                   </Link>{" "}
                   látod csoportosítva.

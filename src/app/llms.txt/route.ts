@@ -22,6 +22,8 @@ export function GET() {
 
 > Kardos Bálint jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó. Ősi jógikus légző- és meditációs gyakorlatokat tanít modern tudományos alapon: élő eseményeken Budapesten, online pedig az ${COMMUNITY.name}ban. A weboldalon magyar nyelvű, forrásolt, ingyenes Tudástár is van.
 
+Teljes, szöveges összefoglaló (bemutatkozás, élő alkalmak, a Tudástár minden adatlapja egy mondatban): ${u("/llms-full.txt")}
+
 A Tudástár ismeretterjesztő: nem orvosi tanács, gyógyulást nem ígér, és nem ad lépésről lépésre vezetett gyakorlást. Minden adatlapon ellenjavallatok és óvatossági jelölések állnak; a források és a bizonyítékszintek leírása a Módszertan oldalon van.
 
 ## Gyűjtemények

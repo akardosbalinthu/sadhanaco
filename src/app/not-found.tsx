@@ -34,7 +34,7 @@ export default function NotFound() {
         </p>
         <nav className="mt-8 flex flex-wrap gap-x-6 text-sm text-ink-soft" aria-label="További oldalak">
           {[
-            ["/", "Kezdőlap"],
+            ["/", "Főoldal"],
             ["/tudastar", "Tudástár"],
             ["/rolam", "Rólam"],
           ].map(([path, label]) => (

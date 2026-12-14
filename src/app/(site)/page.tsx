@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, Clock, MapPin, ShieldCheck, Star } from "lucide-react";
 import { buttonPrimary, CompassDivider, GildedCard } from "@/components/ornaments";
@@ -182,17 +182,17 @@ export default async function HomePage() {
             eveningHref={nextEvening ? `/nyilt-estek/${nextEvening.id}` : "/elo-esemenyek#nyilt-estek"}
             eveningLabel={eveningCtaLabel(nextEvening?.starts_at)}
           />
+          {/* Mobilon is az első képernyőn a résztvevők értékelése (audit, 5. kör); gépen a fotó alatt áll. */}
+          <p className="mt-5 flex items-center gap-2 text-sm leading-snug text-ink-soft lg:hidden">
+            <Star className="h-4 w-4 shrink-0 text-gold-ink" strokeWidth={1.25} aria-hidden />
+            <span>
+              Meditációs Estek: <span className="score-green font-medium">{fmtScore(FEEDBACK_SUMMARY.average)}</span> / 10 a
+              résztvevők értékelése szerint
+            </span>
+          </p>
         </div>
         <figure className="hidden lg:block">
-          <Image
-            src="/images/rolam/portre-feher-ing.webp"
-            alt="Kardos Bálint fehér ingben, a szabadban"
-            width={1200}
-            height={1500}
-            sizes="(min-width: 1280px) 320px, 288px"
-            loading="eager"
-            className="aspect-[4/5] w-full rounded-2xl border border-line object-cover object-[50%_20%]"
-          />
+          <HeroPhoto />
           <figcaption className="mt-4 flex items-baseline gap-2 text-[15px] leading-snug text-ink-soft">
             <Star className="h-4 w-4 shrink-0 self-center text-gold-ink" strokeWidth={1.25} aria-hidden />
             <span>
@@ -471,7 +471,7 @@ export default async function HomePage() {
                 A légzésről, a meditációról, a stresszről és az alvásról: mit tanít a hagyomány, és mit mond róla a kutatás. Forrásokkal, gyakorlati tanácsokkal.
               </p>
             </div>
-            <Link href="/blog" className={`${linkArrow} text-sm`}>
+            <Link prefetch={false} href="/blog" className={`${linkArrow} text-sm`}>
               Minden cikk <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
@@ -485,5 +485,36 @@ export default async function HomePage() {
         </section>
       )}
     </main>
+  );
+}
+
+/**
+ * A gépes nyitás fotója (audit, 5. kör): ez az oldal legnagyobb eleme (LCP) gépen, ezért magas letöltési prioritással
+ * töltődik. A <picture> forrása csak 1024 px fölött érvényes, így telefonon (ahol a fotó rejtett) le sem töltődik.
+ */
+const HERO_SIZES = "(min-width: 1280px) 320px, 288px";
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+function HeroPhoto() {
+  const {
+    props: { srcSet, ...rest },
+  } = getImageProps({
+    src: "/images/rolam/portre-feher-ing.webp",
+    alt: "Kardos Bálint fehér ingben, a szabadban",
+    width: 1200,
+    height: 1500,
+    sizes: HERO_SIZES,
+    priority: true,
+  });
+  return (
+    <picture>
+      <source media="(min-width: 1024px)" srcSet={srcSet} sizes={HERO_SIZES} />
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- az alt a getImageProps-ból jön (rest) */}
+      <img
+        {...rest}
+        src={BLANK}
+        fetchPriority="high"
+        className="aspect-[4/5] w-full rounded-2xl border border-line object-cover object-[50%_20%]"
+      />
+    </picture>
   );
 }

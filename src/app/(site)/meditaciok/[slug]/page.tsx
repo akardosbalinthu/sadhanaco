@@ -191,19 +191,19 @@ export default async function MeditationPage({ params }: { params: Promise<{ slu
       <nav aria-label="Morzsamenü" className="text-sm text-ink-soft">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <li>
-            <Link href="/tudastar" className={linkClass}>
+            <Link prefetch={false} href="/tudastar" className={linkClass}>
               Tudástár
             </Link>
           </li>
           <li aria-hidden>·</li>
           <li>
-            <Link href="/meditaciok" className={linkClass}>
+            <Link prefetch={false} href="/meditaciok" className={linkClass}>
               A Meditációk Gyűjteménye
             </Link>
           </li>
           <li aria-hidden>·</li>
           <li>
-            <Link href={`/meditaciok/hagyomanyok#${m.tradition}`} className={linkClass}>
+            <Link prefetch={false} href={`/meditaciok/hagyomanyok#${m.tradition}`} className={linkClass}>
               {t.short}
             </Link>
           </li>

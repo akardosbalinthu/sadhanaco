@@ -28,7 +28,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
           Újrapróbálom
         </button>
         <a href={`${site}/`} className={buttonSecondary}>
-          Vissza a kezdőlapra
+          Vissza a főoldalra
         </a>
       </div>
     </main>

@@ -83,7 +83,7 @@ export default function TimelinePage() {
 
       <p className="mt-14 max-w-3xl text-sm leading-relaxed text-ink-soft">
         A keletkezési időkről és a szövegekről bővebben a{" "}
-        <Link href="/klasszikus-szovegek" className={linkClass}>
+        <Link prefetch={false} href="/klasszikus-szovegek" className={linkClass}>
           Klasszikus szövegek
         </Link>{" "}
         oldalon olvashatsz.
