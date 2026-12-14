@@ -78,10 +78,10 @@ export default async function UtPage() {
       n: 0,
       tag: "Választható · ingyenes · otthon",
       title: "Az alapok",
-      text: `${INTRO.name}: ${INTRO.days} napos e-mailes bevezető, naponta egy rövid levéllel és egy pár perces feladattal. Mellette az Életmód-térkép, a Tudástár és az ászanatervező, a saját tempódban.`,
+      text: `${INTRO.name}: ${INTRO.days} napos e-mailes alapozó, naponta egy rövid levéllel és egy pár perces feladattal. Mellette ingyenes eszközök: az Életmód-térkép, az ászana-gyakorlástervező és a napi összeállítás. A Tudástárban gyűjtemények, útmutatók és kutatások várnak, a saját tempódban.`,
       facts: ["0 Ft", "előképzettség nélkül", "bármikor leiratkozhatsz"],
       href: "/ingyenes",
-      cta: "Kérem az ingyenes bevezetőt",
+      cta: "Kérem az ingyenes alapozót",
       optional: true,
     },
     {

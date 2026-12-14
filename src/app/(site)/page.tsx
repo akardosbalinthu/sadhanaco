@@ -83,7 +83,7 @@ const FREE_TOOLS = [
 
 /** A javasolt út: ingyen kezdeni, egy nap élőben, utána hétről hétre. */
 const PATH_STEPS = [
-  { href: "#ingyenes", title: "Kezdd ingyen", text: "Alapozó, Életmód-térkép, Tudástár és ászanatervező, otthon, a saját tempódban." },
+  { href: "#ingyenes", title: "Kezdd ingyen", text: "14 napos alapozó e-mailben, Életmód-térkép, ászanatervező és napi összeállítás, mellettük a Tudástár gyűjteményei és útmutatói. Otthon, a saját tempódban." },
   { href: "/elo-esemenyek", title: "Meditációs Est", text: "Ha szeretnéd: egy este személyesen, hogy megismerj engem és a közös gyakorlást." },
   { href: "#elo", title: "Egy nap élőben", text: "Ha szeretnéd: Bevezetés a Jelenlétbe, egy nap alatt eszközöket kapsz, amelyekre a későbbi gyakorlásod épülhet." },
   { href: "#tarsasag", title: "Gyakorolj tovább", text: "Az Upāya Társaságban hétről hétre építed be a gyakorlást. Bármelyik lépésből ide léphetsz." },
