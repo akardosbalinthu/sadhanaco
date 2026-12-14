@@ -187,7 +187,8 @@ Bálintot, gyógyulást nem ígérünk. Betegségnél: „egészítse ki, ne hel
 | 1 | Légzőgyakorlatok stressz és szorongás ellen | A pillér | piszkozat az adminban, 2026. december 10-én frissítve az új eszközökkel (az admin és a `docs/` változat azonos), Bálint átnézésére vár |
 | 2 | Hogyan kezdj el meditálni? | B pillér | **közzétéve 2026. december 10.** (Bálint két saját tapasztalatával; borítókép még nincs) |
 | 3 | Krónikus stressz: tünetek és út vissza a nyugalomhoz | C pillér | ugyanígy |
-| 4–30 | lásd a 12. pontot | | tervezett |
+| 4 | Nem tudok elaludni: mit tehetsz ma este | D pillér | piszkozat: `docs/blog-piszkozatok/04-nem-tudok-elaludni.md` (2026. december 14.), Bálint saját tapasztalatára vár (2021–22: krónikus álmatlanság, pánikbetegség) |
+| 5–30 | lásd a 12. pontot | | tervezett |
 
 A cikkek forrásai a szövegek mellett: `docs/blog-piszkozatok/`. A piszkozatok átnézésekor Bálint saját tapasztalattal egészíti ki a `[SAJÁT TAPASZTALAT]` jelölésű helyeket,
 és saját borítóképet tölt fel. Közzététel csak ezután.
