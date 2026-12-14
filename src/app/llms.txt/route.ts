@@ -52,6 +52,7 @@ A Tudástár ismeretterjesztő: nem orvosi tanács, gyógyulást nem ígér, és
 - [${COMMUNITY.program}](${u("/upaya-tarsasag")}): online program az ${COMMUNITY.name}ban, három modulban (Jelenlét, Tudatosság, Szabadság)
 - [Blog](${u("/blog")}): cikkek a légzésről, a meditációról és a stresszről
 - [Rólam](${u("/rolam")}): Kardos Bálint végzettségei és szakmai háttere
+- [Kapcsolatfelvétel](${u("/kapcsolat")}): üzenet Kardos Bálintnak űrlapon vagy e-mailben
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400" } });
 }

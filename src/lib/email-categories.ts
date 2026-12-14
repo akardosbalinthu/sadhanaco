@@ -16,6 +16,7 @@ export const EMAIL_CATEGORIES = {
   belepes: "Admin belépő link",
   admin: "Értesítés nekem (admin)",
   visszajelzes: "Tudástár-visszajelzés",
+  kapcsolat: "Kapcsolatfelvétel (üzenet nekem)",
   egyeb: "Egyéb",
 } as const;
 
@@ -27,6 +28,7 @@ export const categoryLabel = (c: string) => (EMAIL_CATEGORIES as Record<string, 
 export function categoryFromSubject(subject: string, toAdmin = false): EmailCategory {
   const s = subject.toLowerCase();
   if (s.startsWith("gyűjtemény-visszajelzés") || s.startsWith("enciklopédia-visszajelzés")) return "visszajelzes";
+  if (s.startsWith("kapcsolatfelvétel")) return "kapcsolat";
   if (toAdmin) return "admin";
   if (s.includes("erősítsd meg") || s.includes("megerősít")) return "bevezeto_megerosites";
   if (s.includes("ászana-gyakorlásterv")) return "tervezo";

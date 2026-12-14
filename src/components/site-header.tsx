@@ -9,7 +9,7 @@ import { ConsentSettingsButton } from "@/components/analytics";
 import { MobileMenu } from "@/components/mobile-menu";
 import { SiteSearch, SiteSearchRow } from "@/components/site-search";
 
-// A menü (2026. december 10.): az első menüpont a Főoldal (Bálint kérése), a fizetős ajánlat saját menüpontot kapott. Az Élő események a főoldali út sorrendjében az Upāya Társaság előtt áll. 2026. december 12. (Bálint kérése): a fejléc Skool-gombja lekerült, az Upāya Társaság menüpontja „Rendszeres gyakorlás”. Ugyanaznap: „Az út” a Főoldal után.
+// A menü (2026. december 10.): az első menüpont a Főoldal (Bálint kérése), a fizetős ajánlat saját menüpontot kapott. Az Élő események a főoldali út sorrendjében az Upāya Társaság előtt áll. 2026. december 12. (Bálint kérése): a fejléc Skool-gombja lekerült, az Upāya Társaság menüpontja „Rendszeres gyakorlás”. Ugyanaznap: „Az út” a Főoldal után. 2026. december 14. (Bálint kérése): az utolsó menüpont a Kapcsolatfelvétel.
 const nav = [
   { href: "/", label: "Főoldal" },
   { href: "/ut", label: "Az út" },
@@ -19,6 +19,7 @@ const nav = [
   { href: "/upaya-tarsasag", label: "Rendszeres gyakorlás" },
   { href: "/rolam", label: "Rólam" },
   { href: "/blog", label: "Blog" },
+  { href: "/kapcsolat", label: "Kapcsolatfelvétel" },
 ];
 
 const navLink = "transition-colors duration-300 hover:text-gold-ink";
@@ -61,6 +62,7 @@ const FOOTER_GROUPS: { title: string; links: [string, string][] }[] = [
   {
     title: "Jogi és kapcsolat",
     links: [
+      ["/kapcsolat", "Kapcsolatfelvétel"],
       ["/aszf", "ÁSZF"],
       ["/adatkezeles", "Adatkezelés"],
       ["/impresszum", "Impresszum"],
@@ -91,10 +93,10 @@ export function SiteHeader() {
         </div>
         <nav
           aria-label="Fő menü"
-          className="hidden items-center gap-x-0 text-[13px] text-ink-soft lg:order-2 lg:ml-auto lg:flex xl:gap-x-1 xl:text-sm"
+          className="hidden items-center gap-x-0 text-[12.5px] text-ink-soft lg:order-2 lg:ml-auto lg:flex xl:text-sm"
         >
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} className={`${navLink} inline-flex min-h-11 items-center whitespace-nowrap px-1 xl:px-2`}>
+            <Link key={item.href} href={item.href} className={`${navLink} inline-flex min-h-11 items-center whitespace-nowrap px-[3px] xl:px-1.5`}>
               {item.label}
             </Link>
           ))}

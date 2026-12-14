@@ -11,9 +11,9 @@ export const metadata = pageMeta({
 
 /** Jogásszal átnézendő. Az adatkezelő adatai: LEGAL (src/lib/site.ts). */
 
-function Row({ what, why, basis, until }: { what: string; why: string; basis: string; until: string }) {
+function Row({ what, why, basis, until, id }: { what: string; why: string; basis: string; until: string; id?: string }) {
   return (
-    <li>
+    <li id={id} className={id ? "scroll-mt-24" : undefined}>
       <strong>{what}</strong>: {why}. <span className="text-ink-soft">Jogalap: {basis}. Időtartam: {until}.</span>
     </li>
   );
@@ -120,6 +120,7 @@ const sections: LegalSection[] = [
         <Row what="Ászana-gyakorlástervező: a kérdésekre adott válaszaid (szint, idő, cél, és ha megjelölöd, az egészségi panaszok, például térd- vagy derékpanasz, magas vérnyomás), valamint ha a teljes tervet kéred, a keresztneved és az e-mail-címed" why="az egyéni terv összeállítása és elküldése e-mailben, és hogy a tervvel kapcsolatban (például a frissített változatáról) írhassak neked; a válaszokat a böngésződ dolgozza fel, a tervhez tartozó link egy rövid kódban tartalmazza őket. A teljes terv kérésekor megőrzöm a keresztneved, az e-mail-címed, a kérés idejét, hogy kérted-e a bevezetőt, és a válaszaid közül a szintet, az időt, a célt, a testtájat, a napszakot, a tempót és a heti gyakoriságot; a megjelölt panaszokat nem tárolom" basis="hozzájárulásod (6. cikk (1) a)), amelyet az űrlapon adsz meg, és bármikor visszavonhatsz egy e-maillel; az egészségi adatnak számító panaszok esetén kifejezett hozzájárulásod (9. cikk (2) a)), amelyet a megjelölésükkel adsz meg, és a jelölés elhagyásával megtagadhatsz" until="a nevet, az e-mail-címet és a tárolt válaszokat az utolsó tervkérés után 2 évig, illetve a hozzájárulás visszavonásáig; a panaszokat nem tároljuk; a levélküldő naplója a Resend szabályai szerint; ha a bevezetőre is feliratkozol, arra a bevezető sora vonatkozik" />
         <Row what="Ha e-mailben értesítést kérsz a Társaság indulásáról: az e-mail-címed és a neved" why="értesítés a csatlakozás lehetőségéről" basis="hozzájárulásod (6. cikk (1) a)), amely bármikor visszavonható" until="az értesítés elküldéséig, legkésőbb 1 évig" />
         <Row what="A gyűjtemények visszajelző űrlapja: az üzeneted, az oldal címe, és ha megadod, a neved és az e-mail-címed" why="a visszajelzés elolvasása, a jelzett hiány vagy hiba ellenőrzése és javítása, és ha kéred, válasz e-mailben (az űrlap levélként érkezik hozzám, adatbázisban nem tároljuk)" basis="jogos érdek (6. cikk (1) f)); az e-mail-cím esetén hozzájárulásod (6. cikk (1) a)), amely bármikor visszavonható" until="a visszajelzés lezárását követő legfeljebb 1 év" />
+        <Row id="kapcsolat" what="A kapcsolatfelvételi űrlap (Kapcsolatfelvétel oldal): a neved, az e-mail-címed, a választott téma és az üzeneted" why="az üzeneted elolvasása és megválaszolása (az űrlap levélként érkezik hozzám, adatbázisban nem tároljuk, és automatikus levelet sem küldünk a megadott címre)" basis="hozzájárulásod (6. cikk (1) a)), amelyet az űrlapon adsz meg, és bármikor visszavonhatsz egy e-maillel" until="a megkeresés lezárását követő legfeljebb 1 év; a levélküldő naplójára a levélnapló sora vonatkozik" />
         <Row what="Összesített, személyhez nem köthető látogatottsági adatok (süti nélkül; az IP-címet nem tároljuk)" why="annak megértése, hogyan használják a weboldalt" basis="jogos érdek (6. cikk (1) f)); tiltakozhatsz ellene" until="a szolgáltató (Vercel) szabályai szerint" />
         <Row what="Saját, süti nélküli látogatottságmérés: a megtekintett oldal és címe, honnan érkeztél (a hivatkozó oldal címe, kampányjelölés), az ország (az IP-cím alapján becsülve), az eszköz típusa, a böngésző és az operációs rendszer neve, az oldalon töltött idő, a görgetés mélysége, a kattintások (például letöltés, külső link, gomb), a weboldalon belüli keresések szövege, az oldal betöltési sebessége és egy naponta változó, visszafejthetetlen látogatói azonosító, amelyet az IP-címedből és a böngésződ adataiból számolunk, de magát az IP-címet és a böngésző teljes azonosítóját nem tároljuk; az eszközödön semmit nem tárolunk, így napokon át és más oldalakon nem követünk" why="annak megértése, mely oldalak és cikkek hasznosak, honnan érkeznek a látogatók, és hol kell javítani a weboldalt" basis="jogos érdek (6. cikk (1) f)); tiltakozhatsz ellene egy e-maillel" until="25 hónap, utána automatikusan töröljük" />
         <Row what="A weboldalról küldött levelek naplója: a címzett e-mail-címe, a levél tárgya és típusa, a küldés ideje, és a levélküldő (Resend) jelzése alapján, hogy a levél kézbesült-e, visszapattant-e, vagy levélszemétnek jelölted-e (a megnyitást és a linkekre kattintást nem mérem)" why="a levelek kézbesítésének ellenőrzése, a hibák felderítése, és hogy a levélszemétnek jelölő vagy elérhetetlen címekre ne küldjek több levelet" basis="jogos érdek (6. cikk (1) f)); tiltakozhatsz ellene egy e-maillel" until="13 hónap, utána automatikusan töröljük" />
@@ -245,7 +246,7 @@ export default function PrivacyPage() {
       eyebrow="Jogi tudnivalók"
       title="Adatkezelési tájékoztató"
       intro={<p>Röviden: csak a szolgáltatáshoz szükséges adatokat kezeljük, nem adjuk el őket, és nincs követő süti.</p>}
-      meta="Hatályos: 2026. december 12."
+      meta="Hatályos: 2026. december 14."
       sections={sections}
     />
   );

@@ -61,8 +61,9 @@ const PAGES: {
   { path: "/meditaciok/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/mantrak", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-13" },
   { path: "/mantrak/hagyomanyok", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-12-13" },
+  { path: "/kapcsolat", priority: 0.5, changeFrequency: "yearly", lastModified: "2026-12-14" },
   { path: "/aszf", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-12" },
-  { path: "/adatkezeles", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-12" },
+  { path: "/adatkezeles", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-14" },
   { path: "/impresszum", priority: 0.2, changeFrequency: "yearly", lastModified: "2026-12-14" },
 ];
 
