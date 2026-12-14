@@ -530,8 +530,8 @@ Bálint kérésére („Javítsd az összes piros, narancs és citromsárga tét
 | 7 | 1.5 `Course` séma | `upaya-tarsasag/page.tsx`: `Course` + 4 `Offer` (Standard/Premium, havi és éves díj, `UnitPriceSpecification`), a `MEMBERSHIPS`-ből |
 | 8 | 2.2 Élő események gombjai | a bevezető alatt a két gomb a következő Tréninghez és Meditációs Esthez (`PathCtaView`) |
 | 9 | 2.1 Tudástár-kártya | a szövegben a négy gyűjtemény, a többi darabszám tömör, átfutható listában a kártya alján; minden darabszám látható marad (Bálint december 13-i kérése) |
-| 10 | 6.2 `/api/m` kéréskorlát | végpont: percenként 120 kérés látogatónként (példányonként); adatbázis: óránként 300 megtekintés és 600 esemény látogatónként (`20261214120000_site_stats_rate_limit.sql`, **éles alkalmazásra vár**) |
-| 11 | 2.5 Blog | a 4. cikk („Nem tudok elaludni: mit tehetsz ma este”) közzétételi migrációja, a helyőrzők nélkül (`20261214110000_blog_publish_sleep.sql`, **éles alkalmazásra vár**). Borítókép még nincs: saját fotó kell hozzá. |
+| 10 | 6.2 `/api/m` kéréskorlát | végpont: percenként 120 kérés látogatónként (példányonként); adatbázis: óránként 300 megtekintés és 600 esemény látogatónként (`20261214120000_site_stats_rate_limit.sql`, élesen alkalmazva 2026. december 14-én) |
+| 11 | 2.5 Blog | a 4. cikk („Nem tudok elaludni: mit tehetsz ma este”) közzétételi migrációja, a helyőrzők nélkül (`20261214110000_blog_publish_sleep.sql`, élesen alkalmazva 2026. december 14-én). Borítókép még nincs: saját fotó kell hozzá. |
 | 12-13 | 1.1 Címhosszak | `fitTitle` küszöbe 60; a 916 adatlapcím közül 0 hosszabb 60 karakternél; 4 statikus cím rövidítve; a Fogalomtár címe kategória szerinti kontextussal („Tetánia: jelentése és háttere az élettanban”) |
 | 14 | 1.3 `Article` dátumok | `datePublished` és `dateModified` a `REVISIONS`-ből (`articleDates`), 11 oldaltípuson |
 | 15 | 1.6 Sitemap-dátumok | a gyűjtemények és Tudástár-oldalak dátuma a `REVISIONS`-ből (`revisedOn`); a többi oldalé frissítve |
@@ -554,6 +554,19 @@ Bálint kérésére („Javítsd az összes piros, narancs és citromsárga tét
 - Helyi production szerver, 32 kulcsoldal, 360-1280 px és sötét mód: 0 vízszintes túlcsordulás. Az axe csak a beúszó szakaszok animáció közbeni állapotát jelzi (az előző körben is hamis riasztásnak minősítve).
 - `/llms.txt` 200, `/fizetes` és `/egy-kedves-uzenet/megerosites` 308.
 - A sitemap mind a 991 URL-je: 200-as válasz, 0 hibás belső link, 0 cím 60 karakter fölött, minden oldalon egy `h1`, címsorszint-ugrás nincs, a JSON-LD érvényes (az `/upaya-tarsasag` oldalon `Course`, az adatlapokon `Article` dátumokkal).
+
+**Élesítés (2026. december 14., Bálint jóváhagyásával):** a két migráció élesen alkalmazva (a blogcikk szövege ellenőrzőösszeggel egyezik a migrációéval), a `claude/festive-cray-fvoh1p` ág a `9397b45`-re hozva, Vercel production: `dpl_2RutDyp7hxeXp3ficV2sAZcHnRt8` (READY).
+
+**Pontszámok a javítások után (újraértékelés):**
+
+| Terület | Előtte | Utána |
+|---|---|---|
+| Technikai SEO & GEO | 8,5 | **9,5** |
+| CRO & Copywriting | 8 | **8,5** |
+| UI / UX & Reszponzivitás | 8,5 | **9** |
+| Magyar nyelvhelyesség & Lokalizáció | 9 | **9,5** |
+| Teljesítmény (CWV) & Akadálymentesség (A11y) | 8 | **9** |
+| Jogi megfelelés & Kódminőség | 8,5 | **9** |
 
 ---
 
