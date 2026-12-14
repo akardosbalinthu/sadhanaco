@@ -515,6 +515,45 @@ A kutatások angol címe idézőjelben (például „"Thinking about not-thinkin
 | `src/data/evidence-map.ts:241` | a gyártó által támogatott vizsgálatokban | a gyártó támogatta vizsgálatokban | Stílus: szenvedő „által” szerkezet helyett cselekvő |
 | `src/data/research/*` (4 kutatás angol címe) | "Thinking about not-thinking" | „Thinking about not-thinking” | AkH. 12.: magyar szövegben magyar idézőjel |
 
+## Javítások állapota (2026. december 14.)
+
+Bálint kérésére („Javítsd az összes piros, narancs és citromsárga tételt is”) mind a 26 tétel javítva a `claude/relaxed-bell-lm2klu` ágon. Élesítés és éles migráció csak Bálint jóváhagyásával.
+
+| # | Tétel | Javítás |
+|---|---|---|
+| 1 | 6.1 Impresszum | `src/lib/site.ts`: a tárhelyszolgáltató neve, címe és e-mail-címe (Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA, privacy@vercel.com). A címet és az e-mailt másodlagos forrásból vettem (a vercel.com innen nem érhető el), a Vercel adatvédelmi tájékoztatójában érdemes megerősíteni. |
+| 2 | 3.1 Bizonyítéktérkép görgetése | a táblázat saját görgethető régióban; 360-1280 px-en 0 vízszintes túlcsordulás |
+| 3 | 5.2 `/ut` kontraszt | `text-ink-soft/80` helyett `text-ink-soft` (kb. 6,8:1); axe: 0 hiba |
+| 4 | 5.1 Túlméretes listaoldalak | az ászanarajz csak a képernyő közelében készül el (`LazyAsanaFigure`, IntersectionObserver), azonos méretű helyőrzővel, a téma színeivel. `/asanak`: 2,41 MB → 832 kB; ugyanez az `/asanak/csoportok` oldalon (8,48 MB volt). A statikus SVG-fájl helyett ezt választottam, mert a rajzok a téma CSS-változóiból kapják a színt (sötét mód), amit egy `<img>` nem örökölne. |
+| 5 | 5.3 Modális ablakok | `src/lib/use-modal-focus.ts`: fókusz az első elemre, Tab-csapda, fókusz vissza a nyitó gombra; az oklevélgaléria és a légzésütemező esti módja használja |
+| 6 | 1.4 `llms.txt` | `src/app/llms.txt/route.ts` (statikus, az adatból számolt darabszámokkal); `robots.ts`: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Google-Extended kifejezetten engedélyezve |
+| 7 | 1.5 `Course` séma | `upaya-tarsasag/page.tsx`: `Course` + 4 `Offer` (Standard/Premium, havi és éves díj, `UnitPriceSpecification`), a `MEMBERSHIPS`-ből |
+| 8 | 2.2 Élő események gombjai | a bevezető alatt a két gomb a következő Tréninghez és Meditációs Esthez (`PathCtaView`) |
+| 9 | 2.1 Tudástár-kártya | a szövegben a négy gyűjtemény, a többi darabszám tömör, átfutható listában a kártya alján; minden darabszám látható marad (Bálint december 13-i kérése) |
+| 10 | 6.2 `/api/m` kéréskorlát | végpont: percenként 120 kérés látogatónként (példányonként); adatbázis: óránként 300 megtekintés és 600 esemény látogatónként (`20261214120000_site_stats_rate_limit.sql`, **éles alkalmazásra vár**) |
+| 11 | 2.5 Blog | a 4. cikk („Nem tudok elaludni: mit tehetsz ma este”) közzétételi migrációja, a helyőrzők nélkül (`20261214110000_blog_publish_sleep.sql`, **éles alkalmazásra vár**). Borítókép még nincs: saját fotó kell hozzá. |
+| 12-13 | 1.1 Címhosszak | `fitTitle` küszöbe 60; a 916 adatlapcím közül 0 hosszabb 60 karakternél; 4 statikus cím rövidítve; a Fogalomtár címe kategória szerinti kontextussal („Tetánia: jelentése és háttere az élettanban”) |
+| 14 | 1.3 `Article` dátumok | `datePublished` és `dateModified` a `REVISIONS`-ből (`articleDates`), 11 oldaltípuson |
+| 15 | 1.6 Sitemap-dátumok | a gyűjtemények és Tudástár-oldalak dátuma a `REVISIONS`-ből (`revisedOn`); a többi oldalé frissítve |
+| 16 | 2.3 Nyitás gépen | `lg`-től kétoszlopos: jobbra Bálint fotója és a Meditációs Estek átlagpontszáma; mobilon változatlan |
+| 17 | 2.4 Menüpont és cím | az oldal első mondata összeköt: „Rendszeres gyakorlás az Upāya Társaságban: ez a fő programom…” (a menüpont Bálint döntése szerint marad) |
+| 18 | 3.2 Érintési célpontok | jelölőnégyzetek és rádiógombok 20 px, hozzájárulási gombok 44 px, galéria bezárógombja, Fogalomtár-linkek, bizonyítéktérkép sorcímei, az ajánlások forráslinkjei és a Rólam oldal „Mi az ECO?” lenyitója legalább 24 px |
+| 19 | 5.4 Görgethető táblázat | `tabIndex={0}`, `role="region"`, leíró `aria-label` |
+| 20 | 5.5 Blogképek | üres `alt`, ha van képaláírás (nem hangzik el kétszer), méret és lusta betöltés |
+| 21 | 5.6 Jogi oldalak | szóköz a sorszám után |
+| 22 | 1.2 ÁSZF leírás | a Tréninget és a garanciát is említi |
+| 23 | 6.3 Örökölt kód | a használaton kívüli `fizetes` és `egy-kedves-uzenet` műveletek törölve; `/fizetes` → `/ut`, `/egy-kedves-uzenet/megerosites` → `/` (308). Előtte ellenőrizve: nincs nyitott fizetési ajánlat, nincs függő üzenet. |
+| 24 | 6.4 ESLint | 0 hiba, 0 figyelmeztetés |
+| 25 | 6.5 Script-CSP | `Content-Security-Policy-Report-Only`, a mérőkódok engedélyezőlistájával; élesítése, ha a konzol hetekig nem jelez |
+| 26 | Nyelvi tételek | Osho-nevek és három további név kisbetűvel; „energetizál” és „fókuszál” helyett „élénkít”, „összpontosít”, „irányuló figyelem”; „…”; 80 adatlapon nincs ismétlődő nemzetközi név (`extraNames`, szóhatárra, az ékezet számít); 2 „által” és 11 „illetve” átírva; a kutatáscímek idézőjelei „…” |
+
+**Ellenőrzés a javítás után:**
+- `tsc`: 0 hiba; `eslint .`: 0 hiba, 0 figyelmeztetés.
+- `next build`: sikeres, 1029 oldal.
+- Mind a 18 ellenőrző szkript: 0 hiba.
+- Helyi production szerver, 32 kulcsoldal, 360-1280 px és sötét mód: 0 vízszintes túlcsordulás. Az axe csak a beúszó szakaszok animáció közbeni állapotát jelzi (az előző körben is hamis riasztásnak minősítve).
+- `/llms.txt` 200, `/fizetes` és `/egy-kedves-uzenet/megerosites` 308.
+
 ---
 
 ## 6. Következő lépés

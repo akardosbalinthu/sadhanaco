@@ -4,7 +4,7 @@ import { ASANAS, getAsana } from "@/data/asanas";
 import { SEQUENCES, SEQUENCE_GROUPS, SEQUENCE_GROUP_ORDER } from "@/data/asanas/styles";
 import { ASHTANGA } from "@/data/asanas/sources";
 import { ASANA_COLLECTION, CATEGORIES, CATEGORY_ORDER } from "@/data/asanas/taxonomy";
-import { AsanaFigure } from "@/components/asana-figure";
+import { LazyAsanaFigure } from "@/components/lazy-asana-figure";
 import { DifficultyMeter } from "@/components/difficulty-meter";
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { pageMeta } from "@/lib/seo";
@@ -64,7 +64,7 @@ export default function CategoriesPage() {
                   {items.map((a) => (
                     <li key={a.slug}>
                       <Link href={`/asanak/${a.slug}`} className="flex items-center gap-4 px-4 py-2.5 transition-colors duration-300 hover:bg-paper-deep/60">
-                        <AsanaFigure pose={a.pose} title={a.name} size="xs" className="h-12 w-16 shrink-0" />
+                        <LazyAsanaFigure pose={a.pose} title={a.name} size="xs" className="h-12 w-16 shrink-0" />
                         <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                           <span className="text-forest">
                             {a.number}. {a.name}
@@ -120,7 +120,7 @@ export default function CategoriesPage() {
                       return (
                         <li key={slug}>
                           <Link href={`/asanak/${slug}`} className="block h-full rounded-md p-1.5 text-center transition-colors duration-300 hover:bg-paper-deep/60">
-                            <AsanaFigure pose={a.pose} title={a.name} size="xs" className="mx-auto h-14 w-20" />
+                            <LazyAsanaFigure pose={a.pose} title={a.name} size="xs" className="mx-auto h-14 w-20" />
                             <span className="mt-1 block text-xs leading-snug text-ink-soft [overflow-wrap:anywhere]">
                               {i + 1}. {a.name.replace(/\s*\(.*\)$/, "")}
                             </span>

@@ -6,10 +6,20 @@ import { AsanaFigure } from "@/components/asana-figure";
 
 /**
  * Az ászana-rajz csak akkor készül el, amikor a kártya a képernyő közelébe ér (audit, 2026. december 14.).
- * A gyűjtemény listaoldalán így a 164 rajz SVG-je (kb. 1,6 MB) nem kerül a HTML-be; a helyét azonos méretű,
+ * A gyűjtemény listaoldalán (és az ászanacsoportok oldalán) így a sok rajz SVG-je (kb. 1,6, illetve 3,3 MB) nem kerül a HTML-be; a helyét azonos méretű,
  * üres keret tartja, ezért nincs elmozdulás. A téma színei (világos, sötét) változatlanul a CSS-változókból jönnek.
  */
-export function LazyAsanaFigure({ pose, title, className = "" }: { pose: Pose; title: string; className?: string }) {
+export function LazyAsanaFigure({
+  pose,
+  title,
+  className = "",
+  size = "sm",
+}: {
+  pose: Pose;
+  title: string;
+  className?: string;
+  size?: "xs" | "sm";
+}) {
   const box = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
 
@@ -34,7 +44,7 @@ export function LazyAsanaFigure({ pose, title, className = "" }: { pose: Pose; t
   }, [shown]);
 
   return shown ? (
-    <AsanaFigure pose={pose} title={title} size="sm" className={className} />
+    <AsanaFigure pose={pose} title={title} size={size} className={className} />
   ) : (
     <div ref={box} role="img" aria-label={title} className={className} />
   );

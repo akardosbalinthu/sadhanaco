@@ -232,7 +232,7 @@ export default function AboutPage() {
               </div>
               {note && (
                 <details className="group mt-4 max-w-2xl rounded-lg border border-line bg-paper-deep/50 px-4 py-3">
-                  <summary className="cursor-pointer list-none text-sm text-forest marker:hidden">
+                  <summary className="flex min-h-6 cursor-pointer list-none items-center text-sm text-forest marker:hidden">
                     <span className="underline decoration-gold/50 underline-offset-4">{note.summary}</span>
                     <span className="ml-2 inline-block text-gold-ink transition-transform duration-500 group-open:rotate-45" aria-hidden>
                       +

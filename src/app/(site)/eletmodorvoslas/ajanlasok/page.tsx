@@ -85,7 +85,7 @@ export default function GuidelinesPage() {
                       <td className="py-3 pr-4 leading-relaxed text-ink">{g.text}</td>
                       <td className="py-3 text-ink-soft">
                         {g.url ? (
-                          <a href={g.url} className={linkClass} rel="noopener noreferrer" target="_blank">
+                          <a href={g.url} className={`${linkClass} inline-flex min-h-6 items-center`} rel="noopener noreferrer" target="_blank">
                             {g.source}
                           </a>
                         ) : (
