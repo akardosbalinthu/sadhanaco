@@ -131,7 +131,7 @@ export function StartGuide({ className = "" }: { className?: string }) {
   return (
     <section aria-labelledby="hol-kezdjem" className={`rounded-2xl border border-line bg-paper p-6 sm:p-8 ${className}`}>
       <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Hol kezdjem?</p>
-      <h2 id="hol-kezdjem" className="mt-2 font-serif text-2xl leading-snug text-forest sm:text-3xl">
+      <h2 id="hol-kezdjem" className="mt-2 scroll-mt-32 font-serif text-2xl leading-snug text-forest sm:text-3xl">
         Két kérdés, és megmutatom, mivel érdemes indulnod.
       </h2>
 

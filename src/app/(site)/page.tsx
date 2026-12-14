@@ -208,7 +208,16 @@ export default async function HomePage() {
           Kezdd itt, díjmentesen
         </h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
-          Otthon, a saját tempódban: kipróbálhatod, milyen hatással van rád néhány perc tudatos jelenlét.
+          Otthon, a saját tempódban: kipróbálhatod, milyen hatással van rád néhány perc tudatos jelenlét. Nem tudod, melyikkel
+          kezdd? A{" "}
+          <a
+            href="#hol-kezdjem"
+            data-track="fooldal-hol-kezdjem"
+            className="text-forest underline decoration-gold/50 underline-offset-4 hover:decoration-forest"
+          >
+            Hol kezdjem?
+          </a>{" "}
+          két kérdés után megmutatja.
         </p>
         <ul className="mt-8 grid gap-5 sm:grid-cols-2">
           {FREE_TOOLS.map((t) => (
