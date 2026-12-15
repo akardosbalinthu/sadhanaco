@@ -16,7 +16,7 @@ Bálintnak (közzététel előtt töröld):
 - Minden link meglévő oldalra mutat (ellenőrizve 2026. december 15-én).
 -->
 
-Jógát otthon is el lehet kezdeni, kezdőként is. Ehhez nem kell hajlékonynak lenned, és drága felszerelés sem kell: egy csúszásmentes szőnyeg, egy takaró és napi 15 perc elég. Ami igazán számít, az a sorrend, a lassú tempó és egy egyszerű szabály: a nyúlás lehet kellemetlen, a fájdalom soha. Ebben az írásban végigmegyek mindegyiken, és adok egy 15 perces kezdő gyakorlást, amelyet már ma este kipróbálhatsz.
+Jógát otthon is el lehet kezdeni, kezdőként is. Ehhez nem kell hajlékonynak lenned, és drága felszerelés sem kell: egy csúszásmentes szőnyeg, egy takaró és napi 15 perc elég. Ami igazán számít, az a sorrend, a lassú tempó és egy egyszerű szabály: a nyúlás lehet erős, akár kellemetlen is, de fájnia soha nem szabad. Ebben az írásban végigmegyek mindegyiken, és adok egy 15 perces kezdő gyakorlást, amelyet már ma este kipróbálhatsz.
 
 Az én első jógaórám nem így indult. 2016-ban egy multinál dolgoztam, és az egyik kollégám, aki már évek óta jógázott, megkérdezte, nincs-e kedvem elmenni vele. Igent mondtam. Így kerültem életem első hatha jógaórájára.
 
