@@ -179,7 +179,7 @@ Ha előbb csak egy estére jönnél el, havonta van [Meditációs Est](/elo-esem
 
 Ha rendszeres közösségi gyakorlást keresel, az [Upāya Társaságban](/upaya-tarsasag) átmozgató ászana-gyakorlatok videótára vár (reggeli és esti rutinok, 10, 15 és 30 perces gyakorlások), heti élő közös meditációval.
 
-Ha pedig ingyen kezdenéd, a 14 napos [Ingyenes alapozó](/ingyenes) első hete pont a mozgásról szól: néhány perces, széken is végezhető feladatokkal, minden reggel egy levélben.
+Ha pedig ingyen kezdenéd, a 14 napos [Ingyenes alapozó](/ingyenes) első hete nagyrészt a mozgásról szól: néhány perces, széken is végezhető feladatokkal, minden reggel egy levélben.
 
 ## Források
 
