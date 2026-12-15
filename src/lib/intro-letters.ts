@@ -6,6 +6,7 @@ import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
 import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
 import { TRAINING_GUARANTEE, TRAINING_INCLUDES, TRAINING_PRICE_HUF, trainingPath } from "@/lib/training-path";
 import type { TrainingItem } from "@/lib/trainings";
+import { venueFullText } from "@/lib/venues";
 
 /**
  * „A Jelenlét Alapjai”: az ingyenes, 14 napos e-mailes bevezető 16 levele (2026. december 5.; 2026. december 10-től
@@ -67,7 +68,7 @@ function trainingLines(t: TrainingItem | null | undefined) {
   const hm = (iso: string) => formatTime(iso).replace(/^0/, "");
   const lines = [
     `Időpont: ${formatEventDate(t.starts_at)}, ${hm(t.starts_at)}${t.ends_at ? ` és ${hm(t.ends_at)} között` : ""}, ebédszünettel`,
-    ...(t.location ? [`Helyszín: ${t.location}`] : []),
+    ...(t.location ? [`Helyszín: ${venueFullText(t.location)}`] : []),
     `Részvételi díj: ${formatHuf(t.price_external_huf ?? TRAINING_PRICE_HUF)}`,
   ];
   const href = t.id ? `${SITE_BASE}${trainingPath(t.id)}` : training;
@@ -543,11 +544,11 @@ export const INTRO_LETTERS: IntroLetter[] = [
         p: "Két hete kezdtük egy perccel. Ha végigcsináltad a feladatokat, most már van egy helyed, egy ülésed, egy nyugodt légzésed, és egy rövid napi gyakorlásod. Ez komoly alap.",
       },
       {
-        p: "A legtöbben itt, az első hetekben akadnak el, amikor egyedül folytatják. Nem a kitartással van baj: egyedül nehéz észrevenni, ha a légzés megfeszül, ha az ülés kényelmetlen, vagy ha a figyelem mindig ugyanoda szökik el. Ezeket a legkönnyebben személyesen lehet rendbe tenni.",
+        p: "Sokan itt, az első hetekben akadnak el, amikor egyedül folytatják. Nem a kitartással van baj: egyedül nehéz észrevenni, ha a légzés megfeszül, ha az ülés kényelmetlen, vagy ha a figyelem mindig ugyanoda szökik el. Ezeket a legkönnyebben személyesen lehet rendbe tenni.",
       },
       { h: "A következő lépés: Bevezetés a Jelenlétbe" },
       {
-        p: "Ez egy egynapos élő Tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy kíméletes, a legtöbb ember számára biztonságos légzést, amely a stresszes helyzetekben is kéznél van, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.",
+        p: "Ez egy egynapos élő Tréning Budapesten, kis csoportban, ahol az alapokat tanuljuk: egy kíméletes légzést, amely a stresszes helyzetekben is kéznél van, és egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz. A napot egy vezetett mély pihenéssel zárjuk, amelyben a tested mélyen ellazul. Egy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, ott helyben segítek, és minden kérdésedre választ kapsz.",
       },
       { p: "Különösen neked szól, ha:" },
       {

@@ -147,7 +147,7 @@ export default async function TrainingPage({
             szívveréseddel, a légzéseddel, az idegrendszereddel, és miért működik. Nem kell hinned semmiben, elég kipróbálnod.
           </p>
           <p>
-            Az alapokat tanuljuk: egy kíméletes, a legtöbb ember számára biztonságos légzést, amely a stresszes helyzetekben is jól használható, és egy könnyű,
+            Az alapokat tanuljuk: egy kíméletes légzést, amely a stresszes helyzetekben is jól használható, és egy könnyű,
             kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz. A napot egy vezetett mély pihenéssel zárjuk.
             Este úgy mész haza, hogy másnap reggeltől tudod, hogyan kezdj hozzá a rendszeres gyakorláshoz.
           </p>
