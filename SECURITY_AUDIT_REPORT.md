@@ -8,7 +8,7 @@
 
 ## Javítások állapota (2026. december 15.)
 
-Az audit utáni javítási kör a P1 és a P2 tételeket kezeli, ugyanezen az ágon (`claude/exciting-cray-0kqpuw`). **Élesítés nem történt**, és az éles adatbázison sem futott migráció (CLAUDE.md 7.6). Az alábbi „Javítva” állapot a kódra és a helyi adatbázisra vonatkozik.
+Az audit utáni javítási kör a P1 és a P2 tételeket kezeli, ugyanezen az ágon (`claude/exciting-cray-0kqpuw`). **Élesítve: 2026. december 15.**, Bálint kérésére: előbb a migráció az éles adatbázison (ellenőrizve: a bejelentkezett szerepkör pontosan a 10 szükséges függvényt hívhatja, a látogató csak a két nyilvános listát; a kéréskorlát táblája, ütemezett törlése és a foglalási szabály él), utána a kód a Vercel productionben (`f186a59`, `dpl_7ikFXdPw6tohwHCAgijgg1kUWPbq`). Az éles oldalon ellenőrizve: HSTS és CSP-jelentés fejléc, az új megerősítő oldal adatbázis-lekérdezéssel működik, futásidejű hiba nincs.
 
 | Azonosító | Állapot | Mi változott |
 |---|---|---|
@@ -29,8 +29,8 @@ Az audit utáni javítási kör a P1 és a P2 tételeket kezeli, ugyanezen az á
 
 **Ellenőrzés:** `tsc --noEmit` hibátlan, `eslint` hibátlan, `next build` sikeres. pgTAP (helyi Postgres 17, minden migrációval): az új `26_security_hardening.test.sql` 31/31; a többi tesztfájl eredménye azonos a javítások előtti állapottal (a `01`, `06`, `08`, `13`, `20` fájlok korábbi, a javításoktól független hibái megmaradtak). A `tests/webhook.test.ts` PostgREST hiányában helyben nem futott; az ütközéskezelést SQL-ben ellenőriztük.
 
-**Élesítés előtt (sorrendben):**
-1. A `20261215130000_security_hardening.sql` migráció alkalmazása az éles adatbázison (Bálint jóváhagyásával), a kód élesítése előtt.
+**Még hátralévő kézi lépések:**
+1. ~~A migráció az éles adatbázison~~ (kész).
 2. Vercel környezeti változók (Production): `LINK_SIGNING_SECRET`, `ANALYTICS_SALT` (mindkettő `openssl rand -base64 48`), Turnstile esetén `NEXT_PUBLIC_TURNSTILE_SITE_KEY` és `TURNSTILE_SECRET_KEY`.
 3. Stripe: a webhook-végpont eseményei közé a `checkout.session.expired` felvétele.
 4. Supabase: „Allow new users to sign up” ki, „Confirm email” be.
