@@ -31,10 +31,12 @@ function displayName(name: string, address: string) {
 
 export async function forwardInboundEmail(emailId: string): Promise<{ ok: true; id?: string } | { ok: false; error: string; retry: boolean }> {
   const key = process.env.RESEND_API_KEY;
-  if (!key) return { ok: false, error: "RESEND_API_KEY nincs beállítva", retry: false };
+  // A kiküldő kulcs csak küldésre jogosult; a beérkező levél olvasásához teljes jogú kulcs kell (külön változóban).
+  const readKey = process.env.RESEND_INBOUND_API_KEY;
+  if (!key || !readKey) return { ok: false, error: "RESEND_API_KEY vagy RESEND_INBOUND_API_KEY nincs beállítva", retry: true };
   const resend = new Resend(key);
 
-  const { data: email, error } = await resend.emails.receiving.get(emailId);
+  const { data: email, error } = await new Resend(readKey).emails.receiving.get(emailId);
   if (error || !email) return { ok: false, error: error?.message ?? "a levél nem található", retry: true };
 
   const sender = parseAddress(email.from);
