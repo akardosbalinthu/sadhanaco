@@ -97,7 +97,7 @@ Ezt a sorozatot úgy állítottam össze, hogy kezdőként is biztonságos legye
 
 Ha ennél rövidebb időd van, a macska és tehén, a gyermek és a hullapóz együtt is jó, 5 perc alatt.
 
-Ha várandós vagy, ezt a sorozatot ne így végezd: a hason fekvés, a zárt csavarás és a második harmadtól a hosszú hanyatt fekvés nem neked való. Erről lent bővebben.
+Ha várandós vagy, ezt a sorozatot ne így végezd: a hason fekvés, a zárt csavarás és a második trimesztertől a hosszú hanyatt fekvés nem neked való. Erről lent bővebben.
 
 ## A légzés: a jóga másik fele
 
@@ -128,7 +128,7 @@ Egy jó ökölszabály: ha a helyzetben nem tudsz nyugodtan, orron át lélegezn
 
 A legtöbb ember otthon is biztonságosan elkezdheti a jógát. Néhány helyzetben viszont előbb beszélj az orvosoddal, és az első alkalmakat oktatóval végezd:
 
-- **Várandósság:** csak várandósoknak szóló órán vagy erre képzett oktatóval. A hason fekvés, a zárt csavarás, a mély hátrahajlás és a második harmadtól a hosszú hanyatt fekvés kerülendő, és a forró jóga sem ajánlott.
+- **Várandósság:** csak várandósoknak szóló órán vagy erre képzett oktatóval. A hason fekvés, a zárt csavarás, a mély hátrahajlás és a második trimesztertől a hosszú hanyatt fekvés kerülendő, és a forró jóga sem ajánlott.
 - **Friss vagy kisugárzó fájdalmú porckorongsérv, illetve 6 hónapon belüli műtét:** először orvosi vagy gyógytornászi egyeztetés.
 - **Magas vérnyomás, zöldhályog:** a fordított helyzeteket (fejenállás, vállállás) kerüld, és a fej ne kerüljön tartósan a szív alá.
 - **Csontritkulás:** kerüld a mély, kerekített hátú előrehajlást és az erős csavarást.
