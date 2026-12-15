@@ -16,7 +16,7 @@ Bálintnak (közzététel előtt töröld):
 - Minden link meglévő oldalra mutat (ellenőrizve 2026. december 15-én).
 -->
 
-Jógát otthon is el lehet kezdeni, kezdőként is. Ehhez nem kell hajlékonynak lenned, és drága felszerelés sem kell: egy csúszásmentes szőnyeg, egy takaró és napi 15 perc elég. Ami igazán számít, az a sorrend, a lassú tempó és egy egyszerű szabály: a nyúlás lehet erős, akár kellemetlen is, de fájnia soha nem szabad. Ebben az írásban végigmegyek mindegyiken, és adok egy 15 perces kezdő gyakorlást, amelyet már ma este kipróbálhatsz.
+Jógát otthon is el lehet kezdeni, kezdőként is. Ehhez nem kell hajlékonynak lenned, és drága felszerelés sem kell: egy csúszásmentes szőnyeg, egy takaró és napi 15 perc elég. Ami igazán számít, az a sorrend, a lassú tempó és egy egyszerű szabály: a nyújtás lehet erős, akár kellemetlen is, de fájnia soha nem szabad. Ebben az írásban végigmegyek mindegyiken, és adok egy 15 perces kezdő gyakorlást, amelyet már ma este kipróbálhatsz.
 
 Az én első jógaórám nem így indult. 2016-ban egy multinál dolgoztam, és az egyik kollégám, aki már évek óta jógázott, megkérdezte, nincs-e kedvem elmenni vele. Igent mondtam. Így kerültem életem első hatha jógaórájára.
 
@@ -24,7 +24,7 @@ Másfél óra tömény kínszenvedés volt. Másnap olyan helyeken is izomlázam
 
 Ma már tudom, mi volt a baj. Nem a jóga. Túl hamar kerültem a mélyvízbe: egy másfél órás, vegyes szintű csoportba, teljesen kezdőként, merev testtel. Ezt a cikket annak írom, aki okosabban kezdené, mint én.
 
-Azóta jógaoktató lettem, 500 órás képzéssel Rishikeshben, és életmódorvoslás-alapú életmód-tanácsadó. Ezért két irányból nézem ugyanazt: mit tanít a jóga hagyománya a testhelyzetekről, és mit mér róluk a mai kutatás. Ebben a cikkben mindkettő benne van.
+Azóta nemcsak jógaoktató lettem, 500 órás képzéssel Rishikeshben, de életmódorvoslás-alapú életmód-tanácsadó is. Ezért két irányból nézem ugyanazt: mit tanít a jóga hagyománya a testhelyzetekről, és mit mér róluk a mai kutatás. Ebben a cikkben mindkettő benne van.
 
 ## Mire jó a jóga, és mit mond róla a kutatás?
 
@@ -112,7 +112,7 @@ Ez a sorrend a jóga felépítése kicsiben: előbb a test, utána a légzés, v
 
 ## Mikor állj meg?
 
-A jógában a nyúlás érzése lehet erős, akár kellemetlen is. A fájdalom viszont soha nem része a gyakorlásnak.
+A jógában a nyújtás érzése lehet erős, akár kellemetlen is. A fájdalom viszont soha nem része a gyakorlásnak.
 
 **Állj meg azonnal, ha:**
 - éles, szúró fájdalmat érzel, főleg az ízületeidben (térd, derék, nyak, váll, csukló);
@@ -122,7 +122,7 @@ A jógában a nyúlás érzése lehet erős, akár kellemetlen is. A fájdalom v
 
 Egy jó ökölszabály: ha a helyzetben nem tudsz nyugodtan, orron át lélegezni, akkor túl mélyre mentél. Lépj vissza egy kicsit.
 
-És még valami: ne a melletted gyakorlóhoz mérd magad. Én évekig ezt csináltam. Vegyes csoportokban mindenki ügyesebb volt nálam, és folyton hozzájuk hasonlítottam magam. Ettől minden órán egy kicsit mélyebbre akartam menni, mint ahová a testem aznap engedett, és észrevétlenül az önbizalmam is fogyott. A nyúlás határa a tiéd. Nem a szomszédé, és nem a videóban látott oktatóé.
+És még valami: ne a melletted gyakorlóhoz mérd magad. Én évekig ezt csináltam. Vegyes csoportokban mindenki ügyesebb volt nálam, és folyton hozzájuk hasonlítottam magam. Ettől minden órán egy kicsit mélyebbre akartam menni, mint ahová a testem aznap engedett, és észrevétlenül az önbizalmam is fogyott. A nyújtás határa a tiéd. Nem a szomszédé, és nem a videóban látott oktatóé.
 
 ## Kinek kell óvatosabban kezdenie?
 
