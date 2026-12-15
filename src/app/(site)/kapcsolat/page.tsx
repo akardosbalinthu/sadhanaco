@@ -16,7 +16,7 @@ export const metadata = pageMeta({
 const SHORTCUTS: [string, string][] = [
   ["/elo-esemenyek", "Időpontok, helyszín és árak: Élő események"],
   ["/ut", "Melyik lehetőség való nekem? Az út négy lépésben"],
-  ["/upaya-tarsasag#tagsag", "A tagság részletei: Rendszeres gyakorlás"],
+  ["/upaya-tarsasag#tagsag", "A tagság részletei: Upāya Társaság"],
   ["/ingyenes", "Az ingyenes bevezető levelek: Ingyenes alapozó"],
 ];
 

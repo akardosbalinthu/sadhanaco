@@ -88,7 +88,7 @@ export function IntroSignupForm({ source, onDone }: { source: string; onDone?: (
           {state.message}
         </p>
       )}
-      <button type="submit" disabled={pending} className={buttonPrimary}>
+      <button type="submit" disabled={pending} className={buttonPrimary} data-consent-avoid>
         {pending ? "Küldöm…" : "Kérem az ingyenes 14 napos bevezetőt"}
       </button>
     </form>

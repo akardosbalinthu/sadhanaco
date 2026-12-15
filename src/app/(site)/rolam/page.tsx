@@ -515,6 +515,13 @@ export default function AboutPage() {
           ingyenes eszközökkel, vagy gyere el egy egynapos élő Tréningre Budapesten. Szeretettel várlak.
         </p>
         <PathCta className="mt-8" center event="rolam-zaro" />
+        {/* A Kapcsolatfelvétel 2026. december 15-től nem külön menüpont (hat menüpontos menü), ezért a Rólam oldal végén is elérhető. */}
+        <p className="mt-8 text-sm text-ink-soft">
+          Kérdésed van, vagy szívesen írnál nekem?{" "}
+          <Link prefetch={false} href="/kapcsolat" className={linkClass} data-track="rolam-kapcsolat">
+            Kapcsolatfelvétel
+          </Link>
+        </p>
       </section>
 
       <footer className="mt-20 border-t border-line pt-6 text-xs text-ink-soft">

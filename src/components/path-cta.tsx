@@ -69,7 +69,8 @@ export function PathCtaView({
 }) {
   return (
     <div className={className}>
-      <div className={`flex flex-wrap gap-3 ${center ? "justify-center" : ""}`}>
+      {/* data-consent-avoid: a sütisáv nem jelenik meg e gombok fölött (src/components/analytics.tsx). */}
+      <div data-consent-avoid className={`flex flex-wrap gap-3 ${center ? "justify-center" : ""}`}>
         <Link
           href={trainingHref}
           data-track={`${event}-trening`}

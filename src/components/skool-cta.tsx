@@ -35,6 +35,7 @@ export function SkoolCta({
         href={j.href}
         className={`${variant === "primary" ? buttonPrimary : buttonSecondary}${fullWidth ? " w-full" : ""}${stretched ? " after:absolute after:inset-0 after:rounded-lg" : ""}`}
         data-track={j.open ? event : "ertesites-keres"}
+        data-consent-avoid={variant === "primary" || undefined}
         aria-label={j.open ? ariaLabel : undefined}
         {...(j.open ? { target: "_blank", rel: "noopener" } : {})}
       >

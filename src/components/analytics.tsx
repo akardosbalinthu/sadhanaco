@@ -122,6 +122,10 @@ function loadConsentedTools() {
  */
 export function Analytics() {
   const [consent, setConsent] = useState<Consent | null | undefined>(undefined);
+  // A sáv soha nem takarja el az oldal fő gombjait (Bálint kérése, 2026. december 15.): ha a helyén egy `data-consent-avoid`
+  // jelölésű elem látszik (a nyitó gombpár, a Skool-gomb, a bevezető feliratkozó gombja), a sáv addig vár (láthatatlanul, de lemérve), amíg a látogató el nem görget onnan.
+  const [blocked, setBlocked] = useState(true);
+  const bannerRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const firstPath = useRef(true);
 
@@ -143,6 +147,57 @@ export function Analytics() {
     return () => window.removeEventListener(OPEN_EVENT, open);
   }, []);
 
+  const bannerOpen = consent === null && !isAdminArea(pathname);
+
+  // Ütközésvizsgálat: a láthatatlanul lemért sáv téglalapja metszi-e valamelyik megjelölt gomb téglalapját.
+  // Görgetéskor és átméretezéskor újra; ha egyszer megjelent, a sáv a helyén marad (nem ugrál ki-be).
+  useEffect(() => {
+    if (!bannerOpen) return;
+    setBlocked(true);
+    let shown = false;
+    const check = () => {
+      const el = bannerRef.current;
+      if (!el || shown) return;
+      const b = el.getBoundingClientRect();
+      const covers = [...document.querySelectorAll<HTMLElement>("[data-consent-avoid]")].some((t) => {
+        const r = t.getBoundingClientRect();
+        return r.width > 0 && r.bottom > b.top && r.top < b.bottom && r.right > b.left && r.left < b.right;
+      });
+      if (!covers) {
+        shown = true;
+        setBlocked(false);
+        window.removeEventListener("scroll", check);
+        window.removeEventListener("resize", check);
+      }
+    };
+    const frame = requestAnimationFrame(check);
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [bannerOpen, pathname]);
+
+  const bannerVisible = bannerOpen && !blocked;
+
+  // Amíg a sáv látszik, az oldal alja kap ugyanennyi helyet, így a lábléc utolsó sora is elérhető, nem marad alatta.
+  useEffect(() => {
+    const el = bannerRef.current;
+    if (!bannerVisible || !el) return;
+    const apply = () => {
+      document.body.style.paddingBottom = `${el.offsetHeight + 16}px`;
+    };
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      document.body.style.paddingBottom = "";
+    };
+  }, [bannerVisible]);
+
   const choose = (v: Consent) => {
     const before = readConsent();
     saveConsent(v);
@@ -155,16 +210,18 @@ export function Analytics() {
   return (
     <>
       <SiteTracker />
-      {consent === null && !isAdminArea(pathname) && (
-        // Telefonon kompakt sáv a képernyő alján (a nyitó rész gombjai látszanak mellette); gépen kártya.
+      {bannerOpen && (
+        // Telefonon kompakt sáv a képernyő alján, gépen kártya. Amíg egy fő gomb helyén lenne, láthatatlan és nem fókuszálható.
         <div
+          ref={bannerRef}
           role="dialog"
           aria-label="Süti-beállítások"
-          className="fixed inset-x-2 bottom-2 z-50 mx-auto max-w-xl rounded-lg border border-line bg-paper px-4 py-3 shadow-lg sm:inset-x-6 sm:bottom-4 sm:p-5"
+          aria-hidden={!bannerVisible || undefined}
+          className={`${bannerVisible ? "" : "invisible "}fixed inset-x-2 bottom-2 z-50 mx-auto max-w-xl rounded-lg border border-line bg-paper px-4 py-3 shadow-lg sm:inset-x-6 sm:bottom-4 sm:p-5`}
         >
           <p className="text-[13px] leading-snug text-ink-soft sm:text-sm sm:leading-relaxed">
-            <span className="sm:hidden">Hozzájárulsz, hogy mérő- és hirdetési sütiket (Google Analytics, Clarity, Meta Pixel) használjak?</span>
-            <span className="hidden sm:inline">
+            <span className="sm:hidden [@media(max-height:599px)]:inline">Hozzájárulsz, hogy mérő- és hirdetési sütiket (Google Analytics, Clarity, Meta Pixel) használjak?</span>
+            <span className="hidden sm:inline [@media(max-height:599px)]:hidden">
               Szeretném jobban érteni, hogyan használod az oldalt. Ha hozzájárulsz, sütiket használó mérő- és hirdetési eszközök
               (Google Analytics, Microsoft Clarity, Meta Pixel) is futnak. Ha nem, csak a sütimentes, nem azonosító mérés marad.
             </span>{" "}

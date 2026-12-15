@@ -9,17 +9,16 @@ import { ConsentSettingsButton } from "@/components/analytics";
 import { MobileMenu } from "@/components/mobile-menu";
 import { SiteSearch, SiteSearchRow } from "@/components/site-search";
 
-// A menü (2026. december 10.): az első menüpont a Főoldal (Bálint kérése), a fizetős ajánlat saját menüpontot kapott. Az Élő események a főoldali út sorrendjében az Upāya Társaság előtt áll. 2026. december 12. (Bálint kérése): a fejléc Skool-gombja lekerült, az Upāya Társaság menüpontja „Rendszeres gyakorlás”. Ugyanaznap: „Az út” a Főoldal után. 2026. december 14. (Bálint kérése): az utolsó menüpont a Kapcsolatfelvétel.
+// A menü (2026. december 10.): a fizetős ajánlat saját menüpontot kapott, az Élő események a főoldali út sorrendjében az Upāya Társaság előtt áll.
+// 2026. december 15. (Bálint kérése): hat menüpont. A Főoldalra a név és a jel visz; a Blog a Tudástárban, a Kapcsolatfelvétel a Rólam oldal
+// végén és a láblécben érhető el. Az Upāya Társaság menüpontja a „Rendszeres gyakorlás” helyett a saját nevét viseli.
 const nav = [
-  { href: "/", label: "Főoldal" },
   { href: "/ut", label: "Az út" },
   { href: "/ingyenes", label: "Ingyenes alapozó" },
   { href: "/tudastar", label: "Tudástár" },
   { href: "/elo-esemenyek", label: "Élő események" },
-  { href: "/upaya-tarsasag", label: "Rendszeres gyakorlás" },
+  { href: "/upaya-tarsasag", label: "Upāya Társaság" },
   { href: "/rolam", label: "Rólam" },
-  { href: "/blog", label: "Blog" },
-  { href: "/kapcsolat", label: "Kapcsolatfelvétel" },
 ];
 
 const navLink = "transition-colors duration-300 hover:text-gold-ink";
@@ -31,7 +30,7 @@ const FOOTER_GROUPS: { title: string; links: [string, string][] }[] = [
       ["/ut", "Az út"],
       ["/ingyenes", "Ingyenes alapozó"],
       ["/elo-esemenyek", "Élő események"],
-      ["/upaya-tarsasag", "Rendszeres gyakorlás"],
+      ["/upaya-tarsasag", "Upāya Társaság"],
       ["/rolam", "Rólam"],
       ["/blog", "Blog"],
     ],
@@ -101,11 +100,11 @@ export function SiteHeader() {
         </div>
         <nav
           aria-label="Fő menü"
-          className="hidden items-center gap-x-0 text-[12.5px] text-ink-soft lg:order-2 lg:ml-auto lg:flex xl:text-sm"
+          className="hidden items-center gap-x-1 text-sm text-ink-soft lg:order-2 lg:ml-auto lg:flex xl:gap-x-2"
         >
           {nav.map((item) => (
-            // Előtöltés csak a főoldalra: a nagy listaoldalak (Tudástár, blog) előtöltése oldalanként több száz KB-ot töltene le feleslegesen (audit, 5. kör).
-            <Link key={item.href} href={item.href} prefetch={item.href === "/" ? undefined : false} className={`${navLink} inline-flex min-h-11 items-center whitespace-nowrap px-[3px] xl:px-1.5`}>
+            // Előtöltés nincs: a nagy listaoldalak (pl. Tudástár) előtöltése oldalanként több száz KB-ot töltene le feleslegesen (audit, 5. kör).
+            <Link key={item.href} href={item.href} prefetch={false} className={`${navLink} inline-flex min-h-11 items-center whitespace-nowrap px-2 xl:px-2.5`}>
               {item.label}
             </Link>
           ))}
