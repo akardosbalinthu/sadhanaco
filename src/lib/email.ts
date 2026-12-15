@@ -4,7 +4,12 @@ import { SITE } from "@/lib/site";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { categoryFromSubject, type EmailCategory } from "@/lib/email-categories";
 
-const FROM = process.env.RESEND_FROM_EMAIL || "Kardos Bálint <balint@akardosbalint.hu>";
+const FROM_NAME = "Kardos Bálint";
+/** A feladó mindig névvel megy (név nélkül a Gmail csak a cím elejét, „balint”-ot mutatná). */
+const FROM = (() => {
+  const raw = (process.env.RESEND_FROM_EMAIL || "balint@akardosbalint.hu").trim();
+  return raw.includes("<") ? raw : `${FROM_NAME} <${raw}>`;
+})();
 /** A válaszok ide érkeznek (a feladó a hitelesített domaines cím marad). */
 const REPLY_TO = SITE.email;
 
