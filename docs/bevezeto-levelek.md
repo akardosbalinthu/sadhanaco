@@ -460,9 +460,9 @@ A közösségben ezen felül:
 - egészséges recepttár a hétköznapokra,
 - havi közös túra Magyarországon, és negyedévente személyes Társasági Találkozó Budapesten.
 
-A tagság havonta 27 dollártól (kb. 9 000 Ft), és bármikor lemondható. Éves előfizetéssel 2 hónap ingyen jár, és ajándékba 4×60 perc egyéni konzultáció (csatlakozáskor, majd negyedévente).
+A tagság 7 napig ingyen kipróbálható. Utána havonta 27 dollártól (kb. 9 000 Ft), és bármikor lemondható. Éves előfizetéssel 2 hónap ingyen jár, és ajándékba 4×60 perc egyéni konzultáció (csatlakozáskor, majd negyedévente).
 
-[Csatlakozom az Upāya Társasághoz]
+[Kipróbálom az Upāya Társaságot 7 napig ingyen]
 
 Ha bizonytalan vagy, melyik illik hozzád, írd meg válaszlevélben, hol tartasz most, és segítek dönteni. Ha most egyiket sem érzed időszerűnek, az is rendben van: amit ebben a két hétben felépítettél, az így is a tiéd.
 

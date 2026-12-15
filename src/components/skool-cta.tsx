@@ -38,12 +38,12 @@ export function SkoolCta({
         aria-label={j.open ? ariaLabel : undefined}
         {...(j.open ? { target: "_blank", rel: "noopener" } : {})}
       >
-        {j.open ? (label ?? "Csatlakozom a Skoolon") : "Szólj, amikor indul"}
+        {j.open ? (label ?? "Kipróbálom 7 napig ingyen") : "Szólj, amikor indul"}
       </a>
       {note && (
         <p className="mt-3 text-sm text-ink-soft">
           {j.open
-            ? "A tagság havonta vagy évente megújul, és bármikor lemondható. Éves előfizetéssel 2 hónap ingyen jár."
+            ? "7 napig díjmentesen kipróbálhatod. Utána a tagság havonta vagy évente megújul, és bármikor lemondható. Éves előfizetéssel 2 hónap ingyen jár."
             : `Az ${COMMUNITY.name} hamarosan nyílik a Skoolon. Írj nekem, és szólok, amint csatlakozhatsz.`}
         </p>
       )}

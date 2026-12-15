@@ -156,7 +156,7 @@ Sokaknak segít, de van, akinél a befelé figyelés eleinte felerősíti a nyug
 
 Ha személyesen tanulnád meg az alapokat, gyere el az egynapos élő tréningre: [Bevezetés a Jelenlétbe](/elo-esemenyek). Egy nap alatt megtanulsz egy kezdőbarát meditációt és egy stresszes helyzetekben is jól használható légzést, személyes visszajelzéssel arról, hogyan ülsz és hogyan lélegzel.
 
-Ha előbb csak egy estére jönnél, egy [Meditációs Esten](/elo-esemenyek#nyilt-estek) kis csoportban meditálhatunk együtt Budapesten. Ha rendszeresen folytatnád, az [Upāya Társaságban](/upaya-tarsasag) bármikor csatlakozhatsz, és együtt gyakorolhatunk tovább.
+Ha előbb csak egy estére jönnél, egy [Meditációs Esten](/elo-esemenyek#nyilt-estek) kis csoportban meditálhatunk együtt Budapesten. Ha rendszeresen folytatnád, az [Upāya Társaságban](/upaya-tarsasag) 7 napos próbaidővel csatlakozhatsz, és együtt gyakorolhatunk tovább.
 
 Otthon is elkezdheted: az ingyenes, 14 napos bevezetőben ([A Jelenlét Alapjai](/ingyenes)) naponta küldök egy rövid levelet egy pár perces feladattal: mozgás, légzés, meditáció.
 

@@ -580,9 +580,9 @@ export const INTRO_LETTERS: IntroLetter[] = [
         p: "A közösségben hetente élő közös meditáció, havonta kérdezz-felelek, ászana-videótár és egészséges recepttár vár, valamint havi közös túra és negyedévente személyes társasági találkozó Budapesten.",
       },
       {
-        p: `A tagság havonta ${SKOOL_FROM}, és bármikor lemondható. Éves előfizetéssel 2 hónap ingyen jár, és ajándékba 4 × 60 perc egyéni konzultáció (csatlakozáskor, majd negyedévente).`,
+        p: `A tagság 7 napig ingyen kipróbálható. Utána havonta ${SKOOL_FROM}, és bármikor lemondható. Éves előfizetéssel 2 hónap ingyen jár, és ajándékba 4 × 60 perc egyéni konzultáció (csatlakozáskor, majd negyedévente).`,
       },
-      { button: { label: "Csatlakozom az Upāya Társasághoz", href: skool, secondary: true } },
+      { button: { label: "Kipróbálom az Upāya Társaságot 7 napig ingyen", href: skool, secondary: true } },
       {
         p: "Ha bizonytalan vagy, melyik illik hozzád, írd meg válaszlevélben, hol tartasz most, és segítek dönteni. Ha most egyiket sem érzed időszerűnek, az is rendben van: amit ebben a két hétben felépítettél, az így is a tiéd.",
       },

@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { categoryFromSubject } from "@/lib/email-categories";
 import { SITE } from "@/lib/site";
+import { forwardInboundEmail } from "@/lib/inbound-forward";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +14,7 @@ export const dynamic = "force-dynamic";
  * Aláírás: Svix (svix-id, svix-timestamp, svix-signature), titok: RESEND_WEBHOOK_SECRET (whsec_…).
  * 2026. december 14. (Resend-audit 5.2): spamjelentés, a Resend letiltása (suppressed) és tartós visszapattanás után a
  * bevezető feliratkozója leiratkozottnak számít, így a bevezető és a bevezető utáni levelek is leállnak (p_stop).
+ * 2026. december 15.: a beérkező leveleket (`email.received`) továbbítjuk a Gmail-címre (`src/lib/inbound-forward.ts`).
  */
 const INTRO_EVENTS = new Set(["email.delivered", "email.opened", "email.clicked", "email.bounced", "email.complained", "email.suppressed"]);
 
@@ -69,6 +71,15 @@ export async function POST(req: NextRequest) {
   }
   const type = event.type ?? "";
   const emailId = event.data?.email_id;
+  if (type === "email.received" && emailId) {
+    const result = await forwardInboundEmail(emailId);
+    if (!result.ok) {
+      console.error("Beérkező levél továbbítása sikertelen", emailId, result.error);
+      // Hibánál 500: a Resend újrapróbálja; az idempotenciakulcs miatt nem megy ki kétszer.
+      return NextResponse.json({ error: "forward_failed" }, { status: result.retry ? 500 : 200 });
+    }
+    return NextResponse.json({ ok: true, forwarded: result.id ?? null });
+  }
   if (!EVENTS.has(type) || !emailId) return NextResponse.json({ ignored: true });
 
   const db = createAdminClient();

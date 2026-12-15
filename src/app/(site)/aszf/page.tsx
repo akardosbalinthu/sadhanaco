@@ -17,6 +17,7 @@ export const metadata = pageMeta({
  * 2026-12-10: a VIP szint megszűnt (Standard és Premium marad).
  * 2026-12-10: egynapos tréningek (Bevezetés a Jelenlétbe), online jelentkezés és fizetés.
  * 2026-12-12: a Skoolon megszűnt a 7 napos próbaidő és a Premium saját ritmusú modulnyitása; éves ajándékok.
+ * 2026-12-15: a 7 napos próbaidő visszakapcsolva (Bálint közlése).
  */
 const [standard, premium] = MEMBERSHIPS;
 
@@ -132,6 +133,12 @@ const sections: LegalSection[] = [
           szolgáltató és a tag között a csatlakozással jön létre; a szolgáltatás nyelve magyar.
         </p>
         <p>
+          <strong>7 napos próbaidő:</strong> a Társasághoz mindkét tagsági szinten 7 napos próbaidővel lehet
+          csatlakozni. A próbaidő alatt a választott tagsági szint tartalmai díj nélkül elérhetők. Ha a próbaidő végéig
+          nem mondod le a tagságot a Skoolon, a próbaidő leteltével megkezdődik a választott havi vagy éves díj
+          terhelése.
+        </p>
+        <p>
           A tagsági hozzáférés személyes és nem átruházható. A belépési adatok és a tartalmak továbbadása nem
           megengedett.
         </p>
@@ -170,7 +177,7 @@ const sections: LegalSection[] = [
           ár a Skoolon látható.
         </p>
         <p>
-          A tagsági díj a választott időszaknak megfelelően havonta vagy évente, a csatlakozás napjától számítva
+          A tagsági díj a választott időszaknak megfelelően havonta vagy évente, a próbaidő lejártától számítva
           automatikusan megújul és terhelődik, amíg a tagságot le nem mondod. Sikertelen terhelés esetén a Skool a saját szabályai szerint próbálja újra a terhelést; ha a fizetés
           nem rendeződik, a hozzáférés megszűnhet.
         </p>
@@ -186,7 +193,8 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          A tagságot bármikor lemondhatod a Skool-fiókod beállításaiban. A lemondás a már kifizetett havi vagy éves időszak végén lép életbe; addig a
+          A tagságot bármikor lemondhatod a Skool-fiókod beállításaiban, a próbaidő alatt is. A próbaidő alatti lemondás
+          esetén díjat nem terhelünk. Egyébként a lemondás a már kifizetett havi vagy éves időszak végén lép életbe; addig a
           hozzáférésed megmarad. A megkezdett hónap, illetve év díját nem térítjük vissza, kivéve, ha jogszabály (lásd a
           9. pontot) másként rendelkezik.
         </p>
@@ -416,11 +424,11 @@ export default function TermsPage() {
       intro={
         <p>
           Igyekeztem érthetően fogalmazni. A legfontosabbak röviden: csak magánszemélyek csatlakozhatnak; a tagság
-          mindkét szinten havonta vagy évente megújul és bármikor lemondható; a 2. és a 3.
+          mindkét szinten 7 napos próbaidővel indul, havonta vagy évente megújul és bármikor lemondható; a 2. és a 3.
           modul mindkét szinten közösségi aktivitással nyílik meg, külön díj nélkül; a gyakorlás nem helyettesíti az orvosi kezelést.
         </p>
       }
-      meta="Hatályos: 2026. december 12."
+      meta="Hatályos: 2026. december 15."
       sections={sections}
     />
   );

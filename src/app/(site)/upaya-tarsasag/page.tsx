@@ -13,7 +13,7 @@ import { absoluteUrl, faqLd, jsonLd, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Út a Belső Szabadságig · Upāya Társaság",
   description:
-    "A fő programom három modulban: Jelenlét, Tudatosság, Szabadság, mindegyikhez integrációs programmal. Légzés és meditáció lépésről lépésre, a Skoolon.",
+    "A fő programom három modulban: Jelenlét, Tudatosság, Szabadság, mindegyikhez integrációs programmal. Légzés és meditáció lépésről lépésre, a Skoolon, 7 napig ingyen.",
   path: "/upaya-tarsasag",
 });
 
@@ -87,6 +87,10 @@ const FAQ = [
     a: "Azt, hogy részt veszel a közösség életében: megírod a heti beszámolódat, megosztod, mi működött és min akadtál el, hozzászólsz mások bejegyzéseihez. Nem verseny: a részvétel számít.",
   },
   {
+    q: "Ki lehet próbálni?",
+    a: "Igen, mindkét szint 7 napig díjmentesen kipróbálható. Ha ezalatt lemondod a Skoolon, nem fizetsz semmit.",
+  },
+  {
     q: "Lemondhatom bármikor?",
     a: "Igen, a Skoolon bármikor lemondhatod. A havi tagság a kifizetett hónap végéig, az éves a kifizetett év végéig marad érvényben, utána nem újul meg. A tagsági szintet is bármikor módosíthatod.",
   },
@@ -156,7 +160,7 @@ export default function UpayaTarsasagPage() {
       </PageHeader>
 
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <SkoolCta label="Csatlakozom a Skoolon" note={false} event="skool-csatlakozas-tarsasag-nyito" />
+        <SkoolCta label="Kipróbálom 7 napig ingyen" note={false} event="skool-csatlakozas-tarsasag-nyito" />
         <a href="#tagsag" className="inline-flex min-h-11 items-center text-sm text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink">
           Tagsági szintek és árak
         </a>
@@ -295,8 +299,8 @@ export default function UpayaTarsasagPage() {
                 fullWidth
                 stretched
                 note={false}
-                label="Csatlakozom a Skoolon"
-                ariaLabel={`${m.name} tagság: csatlakozom a Skoolon`}
+                label="Kipróbálom 7 napig ingyen"
+                ariaLabel={`${m.name} tagság: kipróbálom 7 napig ingyen`}
                 event={`skool-csatlakozas-${m.key}`}
               />
             </GildedCard>
@@ -304,7 +308,7 @@ export default function UpayaTarsasagPage() {
         </div>
         <p className="mt-6 max-w-3xl text-sm text-ink-soft">
           A Skoolon dollárban fizetsz; a forintösszeg tájékoztató jellegű, a pontos összeg az árfolyamtól függ. Mindkét szint
-          havonta vagy évente megújul, és bármikor lemondható.
+          7 napig díjmentesen kipróbálható, utána havonta vagy évente megújul, és bármikor lemondható.
         </p>
       </section>
 
@@ -333,7 +337,7 @@ export default function UpayaTarsasagPage() {
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">Gyere, és induljunk el együtt.</p>
         <div className="mt-8 flex justify-center">
-          <SkoolCta label="Csatlakozom a Skoolon" note={false} event="skool-csatlakozas-tarsasag-zaro" />
+          <SkoolCta label="Kipróbálom 7 napig ingyen" note={false} event="skool-csatlakozas-tarsasag-zaro" />
         </div>
         <Link href="/ut" className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm text-forest underline decoration-gold/50 underline-offset-4">
           Vissza az úthoz <ArrowRight className="h-4 w-4" aria-hidden />
