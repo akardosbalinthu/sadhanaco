@@ -9,15 +9,20 @@ Bálintnak (közzététel előtt töröld):
   jóga gyakorlatsor, kezdő jóga, reggeli jóga, esti jóga. A cím 51, a bevezető 147 karakter.
 - Ez a G témakör pillércikke (docs/seo-strategia.md, 3. pont, G). A klaszterek (esti jóga, reggeli jóga,
   ászanasorozat felépítése, irodai jóga, lótuszülés) ide linkelnek majd vissza.
-- A [SAJÁT TAPASZTALAT] helyekre csak valódi részlet kerüljön. Amit biztosan tudok: az első jógaórád 2016-ban
-  volt, 2009 óta meditálsz, RYT-500 képzésed Rishikeshben volt. Ennél többet nem írtam bele.
+- A saját tapasztalatok Bálint 2026. december 15-i megadása alapján kerültek be (első hatha óra a multinál,
+  kipróbált irányzatok, összehasonlítgatás), nyelvileg igazítva, tartalmi kiegészítés nélkül. Az évszám (2016)
+  az első jógaórád ismert dátuma.
 - Borítókép: saját fotó, fekvő, 1600 × 900, otthoni gyakorlás (szőnyeg, takaró, fal), kitöltött képleírással.
 - Minden link meglévő oldalra mutat (ellenőrizve 2026. december 15-én).
 -->
 
 Jógát otthon is el lehet kezdeni, kezdőként is. Ehhez nem kell hajlékonynak lenned, és drága felszerelés sem kell: egy csúszásmentes szőnyeg, egy takaró és napi 15 perc elég. Ami igazán számít, az a sorrend, a lassú tempó és egy egyszerű szabály: a nyúlás lehet kellemetlen, a fájdalom soha. Ebben az írásban végigmegyek mindegyiken, és adok egy 15 perces kezdő gyakorlást, amelyet már ma este kipróbálhatsz.
 
-Az első jógaórámon, 2016-ban, [SAJÁT TAPASZTALAT: egy konkrét pillanat az első óráról vagy az első otthoni próbálkozásról. Mi volt nehéz, mit nem értettél, mi lepett meg. Két-három mondat.]
+Az én első jógaórám nem így indult. 2016-ban egy multinál dolgoztam, és az egyik kollégám, aki már évek óta jógázott, megkérdezte, nincs-e kedvem elmenni vele. Igent mondtam. Így kerültem életem első hatha jógaórájára.
+
+Másfél óra tömény kínszenvedés volt. Másnap olyan helyeken is izomlázam volt, ahol azt sem tudtam, hogy izmaim vannak. A jóga „nem tetszett”, és jó darabig vissza sem mentem.
+
+Ma már tudom, mi volt a baj. Nem a jóga. Túl hamar kerültem a mélyvízbe: egy másfél órás, vegyes szintű csoportba, teljesen kezdőként, merev testtel. Ezt a cikket annak írom, aki okosabban kezdené, mint én.
 
 Azóta jógaoktató lettem, 500 órás képzéssel Rishikeshben, és életmódorvoslás-alapú életmód-tanácsadó. Ezért két irányból nézem ugyanazt: mit tanít a jóga hagyománya a testhelyzetekről, és mit mér róluk a mai kutatás. Ebben a cikkben mindkettő benne van.
 
@@ -117,7 +122,7 @@ A jógában a nyúlás érzése lehet erős, akár kellemetlen is. A fájdalom v
 
 Egy jó ökölszabály: ha a helyzetben nem tudsz nyugodtan, orron át lélegezni, akkor túl mélyre mentél. Lépj vissza egy kicsit.
 
-[SAJÁT TAPASZTALAT: ha volt olyan helyzet, amikor túl sokat akartál, és megérezted (például egy húzódás, egy erőltetett ülés), itt egy-két mondatban. Ha nem volt, a bekezdés kihagyható.]
+És még valami: ne a melletted gyakorlóhoz mérd magad. Én évekig ezt csináltam. Vegyes csoportokban mindenki ügyesebb volt nálam, és folyton hozzájuk hasonlítottam magam. Ettől minden órán egy kicsit mélyebbre akartam menni, mint ahová a testem aznap engedett, és észrevétlenül az önbizalmam is fogyott. A nyúlás határa a tiéd. Nem a szomszédé, és nem a videóban látott oktatóé.
 
 ## Kinek kell óvatosabban kezdenie?
 
@@ -141,7 +146,7 @@ Mindegyiknek megvan a helye.
 
 **Az otthoni gyakorlás** pedig az, ami megmarad. Az órán tanulsz, otthon gyakorolsz.
 
-[SAJÁT TAPASZTALAT: te hogyan kezdted: videóval, órán vagy könyvből? Mi segített a rendszerességben? Két-három mondat.]
+Az első óra után én sem adtam fel végleg. Kipróbáltam több irányzatot is: aerial jógát, bikram (forró) jógát, power jógát és astanga jógát. És mindenhol ugyanazt a hibát követtem el: túl hamar akartam elköteleződni egy olyan irányzat mellett, amely a merev testemnek még túl nehéz volt. Ha ma kezdeném, egy lassú, kezdőknek szóló órával indítanék, rövidebb alkalmakkal, és csak utána választanék irányzatot.
 
 ## Gyakori kérdések
 
