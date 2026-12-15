@@ -188,7 +188,8 @@ Bálintot, gyógyulást nem ígérünk. Betegségnél: „egészítse ki, ne hel
 | 2 | Hogyan kezdj el meditálni? | B pillér | **közzétéve 2026. december 10.** (Bálint két saját tapasztalatával; borítókép még nincs) |
 | 3 | Krónikus stressz: tünetek és út vissza a nyugalomhoz | C pillér | ugyanígy |
 | 4 | Nem tudok elaludni: mit tehetsz ma este | D pillér | piszkozat: `docs/blog-piszkozatok/04-nem-tudok-elaludni.md` (2026. december 14.), Bálint saját tapasztalatára vár (2021–22: krónikus álmatlanság, pánikbetegség) |
-| 5–30 | lásd a 12. pontot | | tervezett |
+| 5 | Jóga otthon kezdőknek: így kezdj hozzá biztonságosan | G pillér | piszkozat: `docs/blog-piszkozatok/05-joga-otthon-kezdoknek.md` (2026. december 15.), Bálint saját tapasztalatára és borítóképére vár |
+| 6–30 | lásd a 12. pontot | | tervezett |
 
 A cikkek forrásai a szövegek mellett: `docs/blog-piszkozatok/`. A piszkozatok átnézésekor Bálint saját tapasztalattal egészíti ki a `[SAJÁT TAPASZTALAT]` jelölésű helyeket,
 és saját borítóképet tölt fel. Közzététel csak ezután.
