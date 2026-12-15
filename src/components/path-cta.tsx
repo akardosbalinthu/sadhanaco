@@ -91,7 +91,7 @@ export function PathCtaView({
         {skoolNote ?? (
           <>
             Évek óta gyakorolsz? <SkoolLink event={event}>Az Upāya Társaságban</SkoolLink> online, hétről hétre haladhatsz
-            tovább.
+            tovább. 7 napig ingyen kipróbálhatod.
           </>
         )}
       </p>
