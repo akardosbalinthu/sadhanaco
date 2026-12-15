@@ -1,7 +1,7 @@
 import "server-only";
 import type Stripe from "stripe";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "@/lib/supabase/database.types";
+import type { Database, Json } from "@/lib/supabase/database.types";
 import { hufFromStripe, isPlanCode, PLANS, type PlanCode } from "./plans";
 import { eventPriceCode } from "@/lib/events";
 
@@ -108,7 +108,8 @@ async function recordInvoice(
       invoice_provider: settings?.invoice_provider ?? "manual",
       billing_entity: settings?.billing_entity ?? {},
     },
-    { onConflict: "stripe_invoice_id", ignoreDuplicates: true },
+    // Egy Stripe-számlára, illetve egy fizetési szándékra csak egy tétel lehet (egyedi indexek; biztonsági audit M-2).
+    { onConflict: row.stripeInvoiceId ? "stripe_invoice_id" : "stripe_payment_intent_id", ignoreDuplicates: true },
   ).select("id");
   if (error) throw new Error(`A számlatétel rögzítése nem sikerült: ${error.message}`);
   return saved?.[0]?.id ?? null;
@@ -199,6 +200,17 @@ async function onProgramPaymentFailed(inv: Stripe.Invoice, d: WebhookDeps) {
     .maybeSingle();
   const p = e?.profiles as unknown as { email: string; first_name: string | null; last_name: string | null } | null;
   if (p?.email) await d.sendProgramPaymentFailed(p.email, [p.last_name, p.first_name].filter(Boolean).join(" ") || p.email);
+}
+
+/**
+ * Lejárt vagy félbehagyott fizetés (biztonsági audit H-1, 2026. december 15.): a fizetésig tartott hely azonnal
+ * felszabadul, nem csak a tartási idő végén. Csak a még fizetésre váró foglalás szabadul fel.
+ */
+async function onCheckoutExpired(s: Stripe.Checkout.Session, d: WebhookDeps) {
+  const kind = s.metadata?.kind;
+  const regId = s.metadata?.registration_id;
+  if (!regId || !(kind === "open_evening_guest" || kind === "training_guest" || kind === "member_event")) return;
+  await rpcOrThrow(d.admin.rpc("release_registration_hold", { p_registration_id: regId }), "A tartott hely felszabadítása");
 }
 
 async function onCheckoutCompleted(s: Stripe.Checkout.Session, d: WebhookDeps) {
@@ -461,12 +473,17 @@ async function onDispute(dispute: Stripe.Dispute, d: WebhookDeps) {
  * Idempotens feldolgozás: minden esemény egyszer fut le sikeresen (stripe_events).
  * Hiba esetén a hibát rögzítjük és továbbdobjuk – a Stripe később újrapróbálja.
  */
-export async function processStripeEvent(event: Stripe.Event, d: WebhookDeps): Promise<"processed" | "duplicate" | "ignored"> {
-  const { data: existing } = await d.admin.from("stripe_events").select("processed_at").eq("id", event.id).maybeSingle();
-  if (existing?.processed_at) return "duplicate";
-  if (!existing) {
-    await d.admin.from("stripe_events").insert({ id: event.id, type: event.type, payload: event as unknown as Database["public"]["Tables"]["stripe_events"]["Insert"]["payload"] });
-  }
+export async function processStripeEvent(event: Stripe.Event, d: WebhookDeps): Promise<"processed" | "duplicate" | "ignored" | "busy"> {
+  // Atomi zárolás (biztonsági audit M-2, 2026. december 15.): ugyanazt az eseményt két párhuzamos kézbesítés nem
+  // dolgozhatja fel egyszerre. „busy” esetén a hívó nem 2xx választ ad, így a Stripe később újrapróbálja.
+  const { data: claim, error: claimError } = await d.admin.rpc("claim_stripe_event", {
+    p_id: event.id,
+    p_type: event.type,
+    p_payload: event as unknown as Json,
+  });
+  if (claimError) throw new Error(`A Stripe-esemény zárolása nem sikerült: ${claimError.message}`);
+  if (claim === "duplicate") return "duplicate";
+  if (claim === "busy") return "busy";
 
   try {
     let handled = true;
@@ -474,6 +491,9 @@ export async function processStripeEvent(event: Stripe.Event, d: WebhookDeps): P
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded":
         await onCheckoutCompleted(event.data.object, d);
+        break;
+      case "checkout.session.expired":
+        await onCheckoutExpired(event.data.object, d);
         break;
       case "invoice.paid":
         await onInvoicePaid(event.data.object, d);
@@ -493,11 +513,11 @@ export async function processStripeEvent(event: Stripe.Event, d: WebhookDeps): P
       default:
         handled = false;
     }
-    await d.admin.from("stripe_events").update({ processed_at: new Date().toISOString(), error: null }).eq("id", event.id);
+    await rpcOrThrow(d.admin.rpc("finish_stripe_event", { p_id: event.id, p_error: null }), "A Stripe-esemény lezárása");
     return handled ? "processed" : "ignored";
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
-    await d.admin.from("stripe_events").update({ error: message }).eq("id", event.id);
+    await d.admin.rpc("finish_stripe_event", { p_id: event.id, p_error: message });
     throw e;
   }
 }

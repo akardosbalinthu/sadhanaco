@@ -6,6 +6,38 @@
 
 ---
 
+## Javítások állapota (2026. december 15.)
+
+Az audit utáni javítási kör a P1 és a P2 tételeket kezeli, ugyanezen az ágon (`claude/exciting-cray-0kqpuw`). **Élesítés nem történt**, és az éles adatbázison sem futott migráció (CLAUDE.md 7.6). Az alábbi „Javítva” állapot a kódra és a helyi adatbázisra vonatkozik.
+
+| Azonosító | Állapot | Mi változott |
+|---|---|---|
+| H-1 | Javítva | Turnstile (ha be van kapcsolva) + adatbázis-alapú korlát a jelentkezésen: IP-címenként óránként 6, e-mail-címenként naponta 6, eseményenként és IP-címenként óránként 3, a webhelyre óránként 120. Adatbázis-szabály: a vendégek fizetésre váró foglalásai együtt legfeljebb a kapacitás felét (legalább 2 helyet) tarthatják (`guard_pending_guest_holds`). A lejárt Stripe-fizetés azonnal felszabadítja a helyet (`checkout.session.expired` → `release_registration_hold`). |
+| H-2 | Javítva | Értesítési lista: dupla megerősítés (`/nyilt-estek/megerosites`, gombnyomásra, 7 napos lejárattal; 10 percen belül nem megy új megerősítő levél ugyanarra a címre). Minden levélküldő űrlapon Turnstile és adatbázis-korlát. A személynév csak betű, szóköz, kötőjel, aposztróf és szó végi pont lehet (`personName`), így link vagy webcím nem kerülhet idegen címre küldött levélbe. |
+| H-3 | Javítva | `safeInternalPath`: csak `/`-rel kezdődő, perjel és visszaperjel nélküli második karakterű, vezérlőkarakter nélküli, saját originre feloldódó és az `/admin` alá eső útvonal fogadható el (14 esettel ellenőrizve, a `/\evil.example` és a tabulátoros alak is). |
+| H-4 | Javítva | A memóriabeli korlátok helyett közös, adatbázisban tárolt korlát (`rate_limit_hit`, `src/lib/rate-limit.ts`) a kapcsolatfelvételen, a visszajelzésen, az alapozón, az Életmód-térképen és az ászanatervezőn; a kulcs titkos sóval képzett kivonat, nyers IP-cím nem kerül az adatbázisba, a sorok 8 nap után törlődnek. Adatbázishibánál a kérés nem megy át (kivéve, ha a függvény még nincs telepítve: akkor naplózunk). |
+| H-5 | Részben (kézi lépés kell) | `config.toml`: `enable_signup = false`, `enable_confirmations = true`. Az éles projektben a Supabase felületén kell beállítani (Authentication → Sign In / Providers). Mélységi védelemként az `authenticated` szerepkör már csak 10 függvényt hívhat (M-6). |
+| M-1 | Javítva (fő weboldalon részben) | Admin aldomain: kikényszerített, kérésenként új nonce-os CSP (`'strict-dynamic'`, a témaváltó szkript SHA-256 kivonattal, `form-action 'self'`), böngészőben ellenőrizve: sértés nélkül fut. Minden válaszon HSTS (`max-age=63072000; includeSubDomains`; preload nélkül, mert az nehezen visszavonható). A jelentések a `/api/csp-report` végponton a Vercel naplójába kerülnek. A fő weboldal szkript-CSP-je szándékosan marad jelentő módban (a nonce minden oldalt dinamikussá tenne, és a GTM miatt előbb a jelentéseket kell figyelni). |
+| M-2 | Javítva | `claim_stripe_event` / `finish_stripe_event`: soronkénti zárral, 5 perces elavulással; párhuzamos kézbesítésnél 409, a Stripe újrapróbálja. Fizetési szándékonként egyetlen számlatétel (egyedi megszorítás; a migráció megáll, ha már van ismétlődés). A visszaigazoló levél atomi zárral megy (`confirmation_sent_at`), hibánál a zár feloldódik. |
+| M-3 | Javítva | Külön titok az eredménylinkekhez (`LINK_SIGNING_SECRET`) és a méréshez/kéréskorláthoz (`ANALYTICS_SALT`). Átmenetileg a service role kulcs a tartalék, és a vele aláírt régi linkek elfogadása `LEGACY_LINK_SIGNATURES=off` értékkel kikapcsolható. Élesben a beégetett fejlesztői kulcs nem használható. |
+| M-4 | Javítva (a kulcs kérdése nyitott) | Csak a legfelső `Authentication-Results` fejléc kifejezett `dmarc=pass` eredménye számít hitelesnek; minden más „[Ellenőrizetlen feladó]” jelölést és figyelmeztetést kap. Napi 500 továbbítás a felső határ. A teljes jogú `RESEND_INBOUND_API_KEY` továbbra is kell (a Resend nem ad csak olvasási jogú kulcsot); javaslat: rendszeres cseréje. |
+| M-5 | Javítva | `/api/m`: csak saját oldalról (`Sec-Fetch-Site`, `Origin`), a gyors korlát IP-címenként (nem látogatónként), és adatbázis-korlát IP-címenként óránként 1500 kérés. |
+| M-6 | Részben | Az `authenticated` szerepkör a 10 szükséges függvényen kívül semmit nem hívhat (az `anon` csak a két nyilvános listát); a régi `/jelentkezes/*` oldalak és műveletek törölve, 308-cal az `/ut`-ra visznek. A régi Stripe-webhookágak maradtak: aláírás-ellenőrzöttek, és egy még élő régi előfizetés vagy vita eseményét nem szabad feldolgozatlanul hagyni; eltávolításuk az éles Stripe-fiók ellenőrzése után javasolt. A régi `applications` adatok törlése Bálint döntése. |
+| M-7 | Javítva | `app_settings`: csak adminnak olvasható. |
+| M-8 | Javítva | `npm audit`: 0 találat (a Next.js saját PostCSS-e `overrides`-szal 8.5.35-re emelve; a build hibátlan). Dependabot hetente, főverzió nélkül; a `dependabot/**` ágakon nincs Vercel-build. A Next.js 16-ra váltás külön, tervezett feladat. |
+| M-9 | Javítva | `.ics`: helyes `\;` escape. Stripe API-verzió rögzítve (`2026-11-18.endive`, a telepített SDK alapértelmezése). A webhook válasza csak `{ "received": true }`. |
+
+**Ellenőrzés:** `tsc --noEmit` hibátlan, `eslint` hibátlan, `next build` sikeres. pgTAP (helyi Postgres 17, minden migrációval): az új `26_security_hardening.test.sql` 31/31; a többi tesztfájl eredménye azonos a javítások előtti állapottal (a `01`, `06`, `08`, `13`, `20` fájlok korábbi, a javításoktól független hibái megmaradtak). A `tests/webhook.test.ts` PostgREST hiányában helyben nem futott; az ütközéskezelést SQL-ben ellenőriztük.
+
+**Élesítés előtt (sorrendben):**
+1. A `20261215130000_security_hardening.sql` migráció alkalmazása az éles adatbázison (Bálint jóváhagyásával), a kód élesítése előtt.
+2. Vercel környezeti változók (Production): `LINK_SIGNING_SECRET`, `ANALYTICS_SALT` (mindkettő `openssl rand -base64 48`), Turnstile esetén `NEXT_PUBLIC_TURNSTILE_SITE_KEY` és `TURNSTILE_SECRET_KEY`.
+3. Stripe: a webhook-végpont eseményei közé a `checkout.session.expired` felvétele.
+4. Supabase: „Allow new users to sign up” ki, „Confirm email” be.
+5. Bálint döntése: a december 15. előtti értesítésilista-feliratkozók megerősítettnek számítanak-e (jelenleg igen), vagy kapjanak megerősítő levelet.
+
+---
+
 ## 1. Vezetői összefoglaló és kockázati értékelés
 
 A kódbázis biztonsági alapjai **erősek**: minden táblán `ENABLE` és `FORCE ROW LEVEL SECURITY` van, a függvényekről következetesen visszavonják a `PUBLIC`/`anon` futtatási jogot, minden `SECURITY DEFINER` függvény rögzített `search_path`-tal fut, az admin műveletek szerveroldali szerepkör-ellenőrzéssel indulnak, a webhookok aláírás-ellenőrzöttek, az árat mindig a szerver határozza meg, a bemeneteket Zod validálja, a HTML-kimenet (levelek, JSON-LD, blog) escape-elt. **Kritikus (P0) sérülékenységet nem találtunk.**

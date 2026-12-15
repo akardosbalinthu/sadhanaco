@@ -1,8 +1,10 @@
 "use server";
 
-import { headers } from "next/headers";
 import { z } from "zod";
 import { sendEmail } from "@/lib/email";
+import { personName } from "@/lib/form-validation";
+import { clientIp, formLimits, TOO_MANY, withinLimits } from "@/lib/rate-limit";
+import { BOT_CHECK_FAILED, verifyTurnstile } from "@/lib/turnstile";
 import { resolvedSiteUrl } from "@/lib/site";
 import { signPlanCode } from "@/lib/plan-link";
 import { requestIntroSubscription } from "@/lib/intro-subscribe";
@@ -16,30 +18,20 @@ export type PlanSendState =
 
 const schema = z.object({
   code: z.string().regex(/^\d{7}-[0-9a-z]{1,3}$/),
-  firstName: z.string().trim().min(1).max(60),
+  firstName: personName(60),
   email: z.string().trim().toLowerCase().email().max(200),
   privacy: z.literal("on"),
   intro: z.literal("on").optional(),
 });
 
 const MESSAGES: Record<string, string> = {
-  firstName: "Kérlek, add meg a keresztneved.",
+  firstName: "Kérlek, add meg a keresztneved (csak betűkkel).",
   email: "Kérlek, adj meg egy érvényes e-mail-címet.",
   privacy: "Kérlek, fogadd el az adatkezelési tájékoztatót.",
   code: "A terv kódja hibás. Kérlek, töltsd ki újra a kérdéseket.",
 };
 
-// Egyszerű, példányonkénti korlát a visszaélés ellen (óránként legfeljebb 5 kérés egy címről).
-const recent = new Map<string, number[]>();
-function allow(ip: string): boolean {
-  const now = Date.now();
-  const list = (recent.get(ip) ?? []).filter((t) => now - t < 3_600_000);
-  if (list.length >= 5) return false;
-  list.push(now);
-  recent.set(ip, list);
-  if (recent.size > 5000) recent.clear();
-  return true;
-}
+// Kéréskorlát: adatbázisban, minden példányra közösen (biztonsági audit H-2, H-4, 2026. december 15.), `src/lib/rate-limit.ts`.
 
 /** A teljes terv elküldése e-mailben; ha kérte, feliratkozás a bevezetőre is (külön megerősítő levéllel). */
 export async function sendPlan(_prev: PlanSendState, fd: FormData): Promise<PlanSendState> {
@@ -59,9 +51,11 @@ export async function sendPlan(_prev: PlanSendState, fd: FormData): Promise<Plan
   const answers = decodeAnswers(d.code);
   if (!answers || answers.flags.includes("varandossag")) return { status: "error", message: MESSAGES.code };
 
-  const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "ismeretlen";
-  if (!allow(ip)) return { status: "error", message: "Túl sok kérés érkezett. Kérlek, próbáld újra egy óra múlva." };
+  const ip = await clientIp();
+  if (!(await verifyTurnstile(fd, ip, "aszanaterv"))) return { status: "error", message: BOT_CHECK_FAILED };
+  if (!(await withinLimits(formLimits("aszanaterv", ip, { email: d.email, perIpHour: 5, perEmailDay: 3, globalHour: 60 })))) {
+    return { status: "error", message: TOO_MANY };
+  }
 
   const link = `${resolvedSiteUrl().replace(/\/$/, "")}/asanak/tervezo/terv?k=${d.code}&s=${signPlanCode(d.code)}`;
   const sent = await sendEmail(

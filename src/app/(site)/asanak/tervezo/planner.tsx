@@ -1,6 +1,7 @@
 "use client";
 
 import { EmailInput } from "@/components/email-input";
+import { Turnstile } from "@/components/turnstile";
 import Link from "next/link";
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Check, Lock } from "lucide-react";
@@ -295,6 +296,7 @@ function PlanGate({ code, sessions }: { code: string; sessions: number }) {
                 {state.message}
               </p>
             )}
+            <Turnstile action="aszanaterv" resetKey={state} />
             <button type="submit" disabled={pending} className={buttonPrimary}>
               {pending ? "Küldöm…" : "Kérem a teljes tervet"}
             </button>

@@ -1,6 +1,7 @@
 "use client";
 
 import { EmailInput } from "@/components/email-input";
+import { Turnstile } from "@/components/turnstile";
 import { PathCtaView, SkoolLink } from "@/components/path-cta";
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Mail } from "lucide-react";
@@ -273,6 +274,7 @@ function ResultGate({ code, weakName, previous }: { code: string; weakName: stri
                 {state.message}
               </p>
             )}
+            <Turnstile action="eletmod_terkep" resetKey={state} />
             <button type="submit" disabled={pending} className={buttonPrimary}>
               {pending ? "Küldöm…" : "Kérem a részletes eredményt"}
             </button>

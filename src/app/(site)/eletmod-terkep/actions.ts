@@ -1,8 +1,10 @@
 "use server";
 
-import { headers } from "next/headers";
 import { z } from "zod";
 import { sendEmail } from "@/lib/email";
+import { personName } from "@/lib/form-validation";
+import { clientIp, formLimits, TOO_MANY, withinLimits } from "@/lib/rate-limit";
+import { BOT_CHECK_FAILED, verifyTurnstile } from "@/lib/turnstile";
 import { resolvedSiteUrl } from "@/lib/site";
 import { signCode, verifyCode } from "@/lib/signed-code";
 import { requestIntroSubscription } from "@/lib/intro-subscribe";
@@ -16,7 +18,7 @@ export type CompassSendState =
 
 const schema = z.object({
   code: z.string().regex(/^\d{14}$/),
-  firstName: z.string().trim().min(1).max(60),
+  firstName: personName(60),
   email: z.string().trim().toLowerCase().email().max(200),
   privacy: z.literal("on"),
   intro: z.literal("on").optional(),
@@ -26,23 +28,13 @@ const schema = z.object({
 });
 
 const MESSAGES: Record<string, string> = {
-  firstName: "Kérlek, add meg a keresztneved.",
+  firstName: "Kérlek, add meg a keresztneved (csak betűkkel).",
   email: "Kérlek, adj meg egy érvényes e-mail-címet.",
   privacy: "Kérlek, fogadd el az adatkezelési tájékoztatót.",
   code: "Az eredmény kódja hibás. Kérlek, töltsd ki újra a kérdéseket.",
 };
 
-// Egyszerű, példányonkénti korlát a visszaélés ellen (óránként legfeljebb 5 kérés egy címről).
-const recent = new Map<string, number[]>();
-function allow(ip: string): boolean {
-  const now = Date.now();
-  const list = (recent.get(ip) ?? []).filter((t) => now - t < 3_600_000);
-  if (list.length >= 5) return false;
-  list.push(now);
-  recent.set(ip, list);
-  if (recent.size > 5000) recent.clear();
-  return true;
-}
+// Kéréskorlát: adatbázisban, minden példányra közösen (biztonsági audit H-2, H-4, 2026. december 15.), `src/lib/rate-limit.ts`.
 
 /** A részletes eredmény elküldése e-mailben; ha kérte, feliratkozás a bevezetőre is (külön megerősítő levéllel). */
 export async function sendCompassResult(_prev: CompassSendState, fd: FormData): Promise<CompassSendState> {
@@ -63,9 +55,11 @@ export async function sendCompassResult(_prev: CompassSendState, fd: FormData): 
   const answers = decodeCompass(d.code);
   if (!answers) return { status: "error", message: MESSAGES.code };
 
-  const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "ismeretlen";
-  if (!allow(ip)) return { status: "error", message: "Túl sok kérés érkezett. Kérlek, próbáld újra egy óra múlva." };
+  const ip = await clientIp();
+  if (!(await verifyTurnstile(fd, ip, "eletmod_terkep"))) return { status: "error", message: BOT_CHECK_FAILED };
+  if (!(await withinLimits(formLimits("eletmod_terkep", ip, { email: d.email, perIpHour: 5, perEmailDay: 3, globalHour: 60 })))) {
+    return { status: "error", message: TOO_MANY };
+  }
 
   const result = scoreCompass(answers);
   const weakest = PILLAR_BY_ID[result.weakest];

@@ -8,18 +8,21 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getStripe } from "@/lib/stripe";
 import { resolvedSiteUrl, SITE } from "@/lib/site";
 import { trainingPath } from "@/lib/training-path";
+import { personName } from "@/lib/form-validation";
+import { clientIp, formLimits, TOO_MANY, withinLimits } from "@/lib/rate-limit";
+import { BOT_CHECK_FAILED, verifyTurnstile } from "@/lib/turnstile";
 
 export type OpenEveningState = { status: "idle" } | { status: "error"; message: string } | { status: "done"; message: string };
 
 const schema = z
   .object({
     eventId: z.string().uuid(),
-    lastName: z.string().trim().min(1).max(60),
-    firstName: z.string().trim().min(1).max(60),
-    email: z.string().trim().toLowerCase().email(),
+    lastName: personName(60),
+    firstName: personName(60),
+    email: z.string().trim().toLowerCase().email().max(200),
     phone: z.string().trim().max(30).regex(/^\+?[0-9 ()/-]{6,30}$/).optional(),
     headcount: z.enum(OPEN_EVENING_HEADCOUNTS).default("1 fő"),
-    companion: z.string().trim().max(120).optional(),
+    companion: personName(120).optional(),
     healthStatus: z.enum(["nincs", "van"]),
     health: z.string().trim().max(1000).optional(),
     healthConsent: z.literal("on").optional(),
@@ -34,8 +37,8 @@ const schema = z
   .transform((d) => ({ ...d, health: d.healthStatus === "nincs" ? "Nincs" : (d.health as string) }));
 
 const MESSAGES: Record<string, string> = {
-  lastName: "Kérlek, add meg a vezetékneved.",
-  firstName: "Kérlek, add meg a keresztneved.",
+  lastName: "Kérlek, add meg a vezetékneved (csak betűk, szóköz és kötőjel).",
+  firstName: "Kérlek, add meg a keresztneved (csak betűk, szóköz és kötőjel).",
   email: "Kérlek, adj meg egy érvényes e-mail-címet.",
   phone: "Kérlek, adj meg egy érvényes telefonszámot, vagy hagyd üresen a mezőt.",
   headcount: "Kérlek, válaszd ki, hány főre jelentkezel.",
@@ -61,6 +64,7 @@ const HINTS: Record<string, string> = {
   NOTE_REQUIRED: MESSAGES.health,
   INVALID_SEATS: "A Tréningre jelentkezésenként egy helyet foglalhatsz. Ha valakivel együtt jönnél, ő is töltse ki az űrlapot.",
   CONSENT_REQUIRED: MESSAGES.healthConsent,
+  TOO_MANY_PENDING: "Most sokan fizetnek egyszerre erre az alkalomra. Kérlek, próbáld újra fél óra múlva, vagy írj nekem.",
 };
 
 /**
@@ -95,6 +99,15 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
     return { status: "error", message: MESSAGES[k] ?? "Kérlek, ellenőrizd a megadott adatokat." };
   }
   const d = parsed.data;
+
+  // Visszaélés ellen (audit H-1): botvédelem és adatbázisban tárolt kéréskorlát. Minden jelentkezés 35 percre helyet tart,
+  // ezért robotokkal egy alkalom „betelt” állapotba hozható lenne; a függő helyek felső határát az adatbázis is őrzi.
+  const ip = await clientIp();
+  if (!(await verifyTurnstile(fd, ip, "jelentkezes"))) return { status: "error", message: BOT_CHECK_FAILED };
+  const limits = formLimits("jelentkezes", ip, { email: d.email, perIpHour: 6, perEmailDay: 6, globalHour: 120 });
+  limits.push({ bucket: "jelentkezes:esemeny-ip", key: `${d.eventId}:${limits[0].key}`, limit: 3, windowSeconds: 3600 });
+  if (!(await withinLimits(limits))) return { status: "error", message: `${TOO_MANY} Ha gond van, írj nekem: ${SITE.email}` };
+
   const seats = d.headcount === "2 fő" ? 2 : 1;
   const fullName = `${d.lastName} ${d.firstName}`;
   const admin = createAdminClient();
@@ -176,7 +189,7 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
       product_code: productCode,
       terms_version: settings?.terms_version ?? "ismeretlen",
       stripe_checkout_session_id: session.id,
-      ip_address: h.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
+      ip_address: ip === "ismeretlen" ? null : ip,
       user_agent: h.get("user-agent"),
     });
     url = session.url;

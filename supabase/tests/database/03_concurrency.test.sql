@@ -22,6 +22,14 @@ select set_config('test.cs',
          host(inet_server_addr()), inet_server_port()), true);
 select extensions.dblink_connect('setup', current_setting('test.cs'));
 
+-- A 20261215130000-s biztonsági migráció a megszűnt tagi funkciók függvényeit bejelentkezett felhasználónak nem engedi.
+-- A dolgozók külön kapcsolatban futnak, ezért a jogot véglegesítve adjuk vissza, és a teszt végén visszavonjuk.
+select extensions.dblink_exec('setup', $q$
+  grant execute on function public.book_event(uuid) to authenticated;
+  grant execute on function public.book_free_consultation(timestamp with time zone,text) to authenticated;
+  grant execute on function public.send_free_kind_message(text,text,text) to authenticated;
+$q$);
+
 -- ---- Takarítás (egy korábbi, félbeszakadt futás után is) + véglegesített adatok --
 create function pg_temp.cleanup() returns void language sql as $f$
   select extensions.dblink_exec('setup', $q$
@@ -137,6 +145,11 @@ select is((select count(*)::int from public.consultations where user_id = '00000
 
 -- ---- Takarítás ----------------------------------------------------------------
 select pg_temp.cleanup();
+select extensions.dblink_exec('setup', $q$
+  revoke execute on function public.book_event(uuid) from authenticated;
+  revoke execute on function public.book_free_consultation(timestamp with time zone,text) from authenticated;
+  revoke execute on function public.send_free_kind_message(text,text,text) from authenticated;
+$q$);
 select extensions.dblink_disconnect('setup');
 
 select * from finish();

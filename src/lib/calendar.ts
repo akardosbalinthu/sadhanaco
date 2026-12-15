@@ -13,7 +13,7 @@ export type CalendarEvent = {
 };
 
 const icsDate = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-const icsText = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+const icsText = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 
 /** Egy kattintás: a Google Naptár eseménylétrehozó oldala előre kitöltve. */
 export function googleCalendarUrl(e: CalendarEvent): string {

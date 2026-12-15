@@ -1,6 +1,7 @@
 "use client";
 
 import { EmailInput } from "@/components/email-input";
+import { Turnstile } from "@/components/turnstile";
 import { useActionState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { track } from "@/components/analytics";
@@ -88,6 +89,7 @@ export function IntroSignupForm({ source, onDone }: { source: string; onDone?: (
           {state.message}
         </p>
       )}
+      <Turnstile action="bevezeto" resetKey={state} />
       <button type="submit" disabled={pending} className={buttonPrimary} data-consent-avoid>
         {pending ? "Küldöm…" : "Kérem az ingyenes 14 napos bevezetőt"}
       </button>

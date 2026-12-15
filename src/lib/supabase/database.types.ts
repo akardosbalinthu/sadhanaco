@@ -877,16 +877,44 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
-                },"stripe_events": {
+                },"open_evening_waitlist": {
                   Row: {
-                    "error": string | null,"id": string,"payload": NonNullable<Json>,"processed_at": string | null,"received_at": string,"type": string
+                    "id": string,"created_at": string,"email": string,"first_name": string,"source": string | null,"privacy_consent_at": string,"unsubscribe_token": string,"unsubscribed_at": string | null,"last_notified_at": string | null,"confirm_token": string,"confirm_sent_at": string | null,"confirmed_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "error"?: string | null,"id": string,"payload": NonNullable<Json>,"processed_at"?: string | null,"received_at"?: string,"type": string
+                    "id"?: string,"created_at"?: string,"email": string,"first_name": string,"source"?: string | null,"privacy_consent_at": string,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null,"last_notified_at"?: string | null,"confirm_token"?: string,"confirm_sent_at"?: string | null,"confirmed_at"?: string | null
                   }
                   Update: {
-                    "error"?: string | null,"id"?: string,"payload"?: NonNullable<Json>,"processed_at"?: string | null,"received_at"?: string,"type"?: string
+                    "id"?: string,"created_at"?: string,"email"?: string,"first_name"?: string,"source"?: string | null,"privacy_consent_at"?: string,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null,"last_notified_at"?: string | null,"confirm_token"?: string,"confirm_sent_at"?: string | null,"confirmed_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"rate_limit_hits": {
+                  Row: {
+                    "bucket": string,"key": string,"window_start": string,"hits": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bucket": string,"key": string,"window_start": string,"hits"?: number
+                  }
+                  Update: {
+                    "bucket"?: string,"key"?: string,"window_start"?: string,"hits"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"stripe_events": {
+                  Row: {
+                    "error": string | null,"id": string,"locked_at": string | null,"payload": NonNullable<Json>,"processed_at": string | null,"received_at": string,"type": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "error"?: string | null,"id": string,"locked_at"?: string | null,"payload": NonNullable<Json>,"processed_at"?: string | null,"received_at"?: string,"type": string
+                  }
+                  Update: {
+                    "error"?: string | null,"id"?: string,"locked_at"?: string | null,"payload"?: NonNullable<Json>,"processed_at"?: string | null,"received_at"?: string,"type"?: string
                   }
                   Relationships: [
                     
@@ -2174,6 +2202,24 @@ isOneToOne: false
                            },
 "claim_open_evening_waitlist":
 { Args: { "p_event": string }; Returns: { "email": string,"first_name": string,"unsubscribe_token": string }[]
+                           },
+"confirm_open_evening_waitlist":
+{ Args: { "p_token": string }; Returns: Json
+                           },
+"rate_limit_hit":
+{ Args: { "p_bucket": string,"p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
+                           },
+"purge_rate_limit_hits":
+{ Args: never; Returns: undefined
+                           },
+"release_registration_hold":
+{ Args: { "p_registration_id": string }; Returns: boolean
+                           },
+"claim_stripe_event":
+{ Args: { "p_id": string,"p_type": string,"p_payload": Json }; Returns: string
+                           },
+"finish_stripe_event":
+{ Args: { "p_id": string,"p_error": string | null }; Returns: undefined
                            }
           }
           Enums: {

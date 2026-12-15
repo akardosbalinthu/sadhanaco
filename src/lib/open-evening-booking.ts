@@ -11,7 +11,7 @@ import { techEntry, techHrefOf, type TechEntry } from "@/lib/blog-links";
 type Admin = SupabaseClient<Database>;
 
 /**
- * Sikeres fizetés után (Stripe webhook): a visszaigazoló levél, legfeljebb egyszer (confirmation_sent_at).
+ * Sikeres fizetés után (Stripe webhook): a visszaigazoló levél, legfeljebb egyszer (confirmation_sent_at, atomi zárral).
  * A jelentkezés az adatbázisban van, az admin felület Meditációs Estek oldalán látszik; külső rendszerbe nem megy.
  */
 export async function finalizeOpenEveningBooking(admin: Admin, registrationId: string): Promise<void> {
@@ -27,6 +27,17 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
   const ev = reg.events as unknown as { id: string; kind: string; description: string | null; title: string; starts_at: string; ends_at: string | null; location: string | null; is_online: boolean; capacity: number | null };
 
   if (!reg.confirmation_sent_at) {
+    // Atomi foglalás (biztonsági audit M-2, 2026. december 15.): két párhuzamos Stripe-esemény (például
+    // checkout.session.completed és async_payment_succeeded) közül csak az egyik küldhet levelet.
+    const { data: claimed, error: claimError } = await admin
+      .from("event_registrations")
+      .update({ confirmation_sent_at: new Date().toISOString() })
+      .eq("id", reg.id)
+      .is("confirmation_sent_at", null)
+      .select("id");
+    if (claimError) throw new Error(`A visszaigazolás zárolása nem sikerült: ${claimError.message}`);
+    if (!claimed?.length) return;
+
     const site = resolvedSiteUrl().replace(/\/$/, "");
     const training = ev.kind === "kepzes";
     const page = `${site}${training ? trainingPath(ev.id) : `/nyilt-estek/${ev.id}`}`;
@@ -43,9 +54,9 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
       ],
       [{ filename: training ? "kepzes.ics" : "nyilt-est.ics", content: buildIcs(cal), contentType: "text/calendar; charset=utf-8; method=PUBLISH" }],
     );
-    if (mail.ok) {
-      await admin.from("event_registrations").update({ confirmation_sent_at: new Date().toISOString() }).eq("id", reg.id);
-    } else {
+    if (!mail.ok) {
+      // A zár feloldása, hogy egy későbbi próbálkozás újra küldhesse.
+      await admin.from("event_registrations").update({ confirmation_sent_at: null }).eq("id", reg.id);
       console.error("A visszaigazoló levél nem ment ki", reg.id, mail.error);
     }
     // Értesítő Bálintnak; ugyanabban az ágban, hogy foglalásonként egyszer menjen (a webhook-újrapróbálkozásnál ne ismétlődjön).

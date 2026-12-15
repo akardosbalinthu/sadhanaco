@@ -1,6 +1,7 @@
 "use client";
 
 import { EmailInput } from "@/components/email-input";
+import { Turnstile } from "@/components/turnstile";
 import { useActionState } from "react";
 import { Check } from "lucide-react";
 import { track } from "@/components/analytics";
@@ -25,7 +26,7 @@ export function OpenEveningWaitlistForm({ source }: { source: string }) {
         <p>
           {state.already
             ? "Ez a cím már a listán van. Amint kiírok egy új estet, szólok."
-            : "Köszönöm! Amint kiírok egy új Meditációs Estet, küldök róla egy rövid levelet."}
+            : "Köszönöm! Küldtem egy levelet a megadott címre. Kattints benne a megerősítő gombra, és onnantól szólok, amikor új Meditációs Estet írok ki."}
         </p>
       </div>
     );
@@ -65,6 +66,7 @@ export function OpenEveningWaitlistForm({ source }: { source: string }) {
           {state.message}
         </p>
       )}
+      <Turnstile action="ertesitesi_lista" resetKey={state} />
       <button type="submit" disabled={pending} className={buttonPrimary}>
         {pending ? "Küldöm…" : "Kérem az értesítést"}
       </button>

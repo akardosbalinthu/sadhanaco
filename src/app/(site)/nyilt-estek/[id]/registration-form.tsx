@@ -1,6 +1,7 @@
 "use client";
 
 import { EmailInput } from "@/components/email-input";
+import { Turnstile } from "@/components/turnstile";
 import { useActionState, useEffect, useState } from "react";
 import { track } from "@/components/analytics";
 import { buttonPrimary, inputClass } from "@/components/ornaments";
@@ -183,6 +184,7 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
         </p>
       )}
 
+      <Turnstile action="jelentkezes" resetKey={state} />
       <button type="submit" disabled={pending} aria-busy={pending} className={`${buttonPrimary} w-full`}>
         {pending ? "Átirányítás a fizetéshez…" : "Tovább a fizetéshez"}
       </button>

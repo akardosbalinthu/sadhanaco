@@ -4,6 +4,9 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { personName } from "@/lib/form-validation";
+import { clientIp, formLimits, TOO_MANY, withinLimits } from "@/lib/rate-limit";
+import { BOT_CHECK_FAILED, verifyTurnstile } from "@/lib/turnstile";
 import { requestIntroSubscription } from "@/lib/intro-subscribe";
 import { sendIntroLetters } from "@/lib/intro-send";
 
@@ -13,7 +16,7 @@ export type IntroState =
   | { status: "done"; email: string; already: boolean };
 
 const schema = z.object({
-  firstName: z.string().trim().min(1).max(60),
+  firstName: personName(60),
   email: z.string().trim().toLowerCase().email().max(200),
   privacy: z.literal("on"),
   source: z.string().max(120).optional(),
@@ -21,7 +24,7 @@ const schema = z.object({
 });
 
 const MESSAGES: Record<string, string> = {
-  firstName: "Kérlek, add meg a keresztneved.",
+  firstName: "Kérlek, add meg a keresztneved (csak betűkkel).",
   email: "Kérlek, adj meg egy érvényes e-mail-címet.",
   privacy: "Kérlek, fogadd el az adatkezelési tájékoztatót.",
 };
@@ -42,6 +45,13 @@ export async function subscribeIntro(_prev: IntroState, fd: FormData): Promise<I
     return { status: "error", message: MESSAGES[k] ?? "Kérlek, ellenőrizd a megadott adatokat." };
   }
   const d = parsed.data;
+
+  // Robotszűrés és kéréskorlát (biztonsági audit H-2, 2026. december 15.): a megerősítő levél idegen címre is mehetne.
+  const ip = await clientIp();
+  if (!(await verifyTurnstile(fd, ip, "bevezeto"))) return { status: "error", message: BOT_CHECK_FAILED };
+  if (!(await withinLimits(formLimits("bevezeto", ip, { email: d.email, perIpHour: 5, perEmailDay: 3, globalHour: 80 })))) {
+    return { status: "error", message: TOO_MANY };
+  }
 
   const r = await requestIntroSubscription({ email: d.email, firstName: d.firstName, source: d.source ?? "", marketing: d.marketing === "on" });
   if (!r.ok) return { status: "error", message: r.message };

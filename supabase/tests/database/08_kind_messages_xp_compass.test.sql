@@ -6,6 +6,18 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(56);
 
+-- A 20261215130000-s biztonsági migráció a megszűnt tagi funkciók függvényeit bejelentkezett felhasználónak nem engedi.
+-- Ez a teszt a régi üzleti logikát ellenőrzi, ezért a tranzakción belül (a végén rollback) visszaadja a jogot.
+grant execute on function public.admin_close_kind_message(uuid,boolean,text) to authenticated;
+grant execute on function public.admin_kind_message_queue() to authenticated;
+grant execute on function public.admin_record_kind_message_attempt(uuid,boolean,text) to authenticated;
+grant execute on function public.budapest_today() to authenticated;
+grant execute on function public.compass_questionnaire() to authenticated;
+grant execute on function public.my_character_card(uuid) to authenticated;
+grant execute on function public.send_free_kind_message(text,text,text) to authenticated;
+grant execute on function public.submit_compass(jsonb,order_key) to authenticated;
+grant execute on function public.superadmin_set_order(uuid,order_key) to authenticated;
+
 -- ---- Teszt-segédek ----------------------------------------------------------
 create function pg_temp.mk_user(
   p_email  text,

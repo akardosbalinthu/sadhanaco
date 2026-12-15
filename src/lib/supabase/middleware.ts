@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { adminCsp, newNonce } from "@/lib/csp";
 
 /** Az admin aldomain belső (átírt) útvonalai közül ezek érhetők el belépés nélkül. */
 const PUBLIC_TARSASAG_PATHS = ["/tarsasag/belepes", "/tarsasag/auth", "/tarsasag/robots.txt"];
@@ -23,8 +24,19 @@ export async function updateSession(
   basePath: string,
   rewriteTo?: URL,
 ) {
-  const makeResponse = () =>
-    rewriteTo ? NextResponse.rewrite(rewriteTo, { request }) : NextResponse.next({ request });
+  // Kikényszerített, nonce-alapú CSP az admin felületen (biztonsági audit M-1, 2026. december 15.).
+  // A Next.js a kérés `content-security-policy` fejlécéből olvassa ki a nonce-ot, és a saját szkriptjeire ráteszi.
+  const csp = await adminCsp(newNonce());
+  const withCsp = <T extends NextResponse>(res: T): T => {
+    res.headers.set("Content-Security-Policy", csp);
+    return res;
+  };
+  const makeResponse = () => {
+    // Minden híváskor frissen, mert a munkamenet-sütik frissítése a kérés fejléceit is módosítja.
+    const headers = new Headers(request.headers);
+    headers.set("content-security-policy", csp);
+    return withCsp(rewriteTo ? NextResponse.rewrite(rewriteTo, { request: { headers } }) : NextResponse.next({ request: { headers } }));
+  };
   let response = makeResponse();
 
   const supabase = createServerClient(
@@ -56,7 +68,7 @@ export async function updateSession(
     url.pathname = `${basePath}/belepes`;
     url.search = "";
     url.searchParams.set("tovabb", request.nextUrl.pathname);
-    return NextResponse.redirect(url);
+    return withCsp(NextResponse.redirect(url));
   }
 
   return response;

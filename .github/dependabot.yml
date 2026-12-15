@@ -1,0 +1,19 @@
+# Függőségfrissítések (biztonsági audit M-8, 2026. december 15.). A Dependabot csak pull requestet nyit, magától
+# semmit nem olvaszt be és nem élesít.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Budapest
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Főverzió-váltás (például Next.js 16) csak tervezetten, kézi átállással.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

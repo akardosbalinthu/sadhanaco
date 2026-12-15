@@ -25,7 +25,10 @@ export async function POST(request: NextRequest) {
 
   try {
     const result = await processStripeEvent(event, liveWebhookDeps());
-    return NextResponse.json({ received: true, result });
+    // Egy másik kézbesítés épp feldolgozza: nem 2xx válasz, a Stripe később újrapróbálja (biztonsági audit M-2).
+    if (result === "busy") return NextResponse.json({ received: false }, { status: 409 });
+    // A válasz nem árul el belső állapotot (biztonsági audit M-9).
+    return NextResponse.json({ received: true });
   } catch (e) {
     console.error("Stripe webhook hiba", event.id, event.type, e);
     return NextResponse.json({ error: "Feldolgozási hiba, a Stripe újrapróbálja." }, { status: 500 });
