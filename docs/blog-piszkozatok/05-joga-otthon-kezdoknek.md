@@ -148,10 +148,16 @@ Mindegyiknek megvan a helye.
 
 Az első óra után én sem adtam fel végleg. Kipróbáltam több irányzatot is: aerial jógát, bikram (forró) jógát, power jógát és astanga jógát. És mindenhol ugyanazt a hibát követtem el: túl hamar akartam elköteleződni egy olyan irányzat mellett, amely a merev testemnek még túl nehéz volt. Ha ma kezdeném, egy lassú, kezdőknek szóló órával indítanék, rövidebb alkalmakkal, és csak utána választanék irányzatot.
 
+A 2026-os indiai jógaoktatói képzésem után már tisztán látom: rossz irányba kerestem. Mivel folyamatosan másokhoz és az ő teljesítményükhöz mértem magam, éppen én vesztem el az egészből. Az, hogy én mit szeretek, mit bír az én testem, és mitől érzem jól magam gyakorlás közben.
+
+Rá kellett jönnöm, hogy az én irányom elsősorban a lassabb, csendesebb, hatha alapú, egyéni [vinjásza](/tudastar/jogastilusok#vinyasza) gyakorlás. Lassú és csendes, a figyelem a légzésen és a gyakorlás meditatív oldalán van. Nem azon, hogy elérem-e a nagylábujjamat.
+
+Neked lehet, hogy egészen más illik. Ezt csak úgy tudod meg, ha a saját testedre figyelsz, és nem a melletted lévő szőnyegre.
+
 ## Gyakori kérdések
 
 ### Elkezdhetem a jógát 50 vagy 60 évesen is?
-Igen. A kutatások szerint épp 60 év felett javul a legtöbbet az egyensúly és a mozgékonyság. Kezdj székes vagy fal melletti változatokkal, és ha krónikus betegséged van, előbb beszélj az orvosoddal.
+Igen. A kutatások szerint 60 év felett is javul a jógával az egyensúly és a mozgékonyság. Kezdj székes vagy fal melletti változatokkal, és ha krónikus betegséged van, előbb beszélj az orvosoddal.
 
 ### Hajlékonynak kell lennem a jógához?
 Nem. A hajlékonyság a gyakorlással jön. Kezdőként hajlítsd be a térded, használj könyvet vagy takarót, és ne hasonlítsd magad videókhoz.
