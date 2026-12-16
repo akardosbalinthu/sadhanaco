@@ -103,3 +103,77 @@ export const EVENT_KIND_LABEL = {
   qa_elo: "Élő kérdezz-felelek",
   tura: "Közös túra",
 } as const;
+
+type AdminClient = Awaited<ReturnType<typeof requireMember>>["supabase"];
+
+/** A Nyílt Est értesítési lista sora. Aktív: megerősítette a címét, és nem iratkozott le. */
+export type WaitlistRow = {
+  id: string;
+  created_at: string;
+  first_name: string;
+  email: string;
+  source: string | null;
+  confirmed_at: string | null;
+  unsubscribed_at: string | null;
+  last_notified_at: string | null;
+};
+
+/** Az értesítési lista (admin RLS: csak olvasás). Hibánál üres lista, hogy az oldal többi része működjön. */
+export async function fetchWaitlist(supabase: AdminClient): Promise<WaitlistRow[]> {
+  const { data, error } = await supabase
+    .from("open_evening_waitlist")
+    .select("id, created_at, first_name, email, source, confirmed_at, unsubscribed_at, last_notified_at")
+    .order("created_at", { ascending: false })
+    .limit(5000);
+  if (error) {
+    console.error("Az értesítési lista nem tölthető be:", error.message);
+    return [];
+  }
+  return data ?? [];
+}
+
+/** A bevezető név nélküli napi összesítőjének egy sora (a 30 napos törlés után is megmarad). */
+export type IntroDailyRow = { day: string; source: string; signups: number; confirmations: number; unsubscribes: number };
+
+/** A bevezető napi összesítője; ha a tábla még nincs élesítve, null (ilyenkor az élő táblából számolunk). */
+export async function fetchIntroDaily(supabase: AdminClient): Promise<IntroDailyRow[] | null> {
+  const { data, error } = await supabase
+    .from("intro_daily_stats")
+    .select("day, source, signups, confirmations, unsubscribes")
+    .order("day")
+    .limit(20000);
+  if (error) {
+    console.error("A bevezető napi összesítője nem tölthető be:", error.message);
+    return null;
+  }
+  return data ?? [];
+}
+
+/** Budapest-idő szerinti nap („ÉÉÉÉ-HH-NN”) egy időpontból, az összesítő napjaihoz. */
+export function budapestDay(iso: string | number | Date) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
+}
+
+/**
+ * Tartalék: ha az összesítő tábla még nincs élesítve, az élő feliratkozókból áll elő ugyanez
+ * (ebben az esetben a 30 napnál régebbi, már törölt feliratkozók hiányoznak).
+ */
+export function introDailyFromLive(
+  subs: { created_at: string; confirmed_at: string | null; unsubscribed_at: string | null; source: string | null }[],
+): IntroDailyRow[] {
+  const map = new Map<string, IntroDailyRow>();
+  const bump = (at: string, source: string | null, k: "signups" | "confirmations" | "unsubscribes") => {
+    const day = budapestDay(at);
+    const src = source ?? "";
+    const key = `${day}|${src}`;
+    const row = map.get(key) ?? { day, source: src, signups: 0, confirmations: 0, unsubscribes: 0 };
+    row[k] += 1;
+    map.set(key, row);
+  };
+  for (const s of subs) {
+    bump(s.created_at, s.source, "signups");
+    if (s.confirmed_at) bump(s.confirmed_at, s.source, "confirmations");
+    if (s.unsubscribed_at) bump(s.unsubscribed_at, s.source, "unsubscribes");
+  }
+  return [...map.values()];
+}

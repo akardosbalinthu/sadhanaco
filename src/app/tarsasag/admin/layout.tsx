@@ -15,7 +15,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     "/blog": drafts.count ?? 0,
   };
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <AdminNav counts={counts} />
       {children}
     </main>

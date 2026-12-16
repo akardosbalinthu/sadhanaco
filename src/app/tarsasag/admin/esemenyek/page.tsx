@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { fmtDateTime, huf, isoToBudapestLocal, requireAdmin } from "@/lib/admin";
+import { fetchWaitlist, fmtDate, fmtDateTime, huf, isoToBudapestLocal, requireAdmin } from "@/lib/admin";
+import { num, sourceLabel } from "@/lib/admin-metrics";
 import { resolvedSiteUrl, tp } from "@/lib/site";
 import { OPEN_EVENING_PRICE_HUF } from "@/lib/open-evening-form";
 import { TRAINING_PRICE_HUF, trainingPath } from "@/lib/training-path";
@@ -7,6 +8,9 @@ import { GildedCard } from "@/components/ornaments";
 import { cancelEvent, createEvent, publishEvent, setDonationBased, setInquiryStatus, unpublishEvent, updateEvent } from "../actions";
 import { Empty, Flash, H2, label, one, smallButton, smallInput, smallPrimary, type SP } from "../ui";
 import { SubmitButton } from "../submit-button";
+import { Meter } from "../charts";
+import { Drawer } from "../drawer";
+import { Timeline, type TimelineItem } from "../timeline";
 
 const REG_STATUS = { pending_payment: "fizetésre vár", confirmed: "fizetve", cancelled: "lemondva" } as const;
 const INQUIRY_STATUS = { uj: "új", folyamatban: "folyamatban", ajanlat_kiment: "ajánlat kiment", megnyert: "megnyert", nem_lett: "nem lett" } as const;
@@ -24,6 +28,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
   const sp = await searchParams;
   const { supabase } = await requireAdmin();
   const eventId = one(sp.esemeny);
+  const regId = one(sp.jelentkezo);
   const since = new Date(Date.now() - 45 * 86400000).toISOString();
 
   const { data: inquiries } = await supabase
@@ -33,16 +38,34 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
     .gte("created_at", "2026-12-10")
     .order("created_at", { ascending: false })
     .limit(50);
-  const [{ data: events }, selected, regs] = await Promise.all([
+  const [{ data: events }, selected, regs, waitlist] = await Promise.all([
     supabase.from("events").select("*").in("kind", ["nyilt_est", "kepzes"]).gte("starts_at", since).order("starts_at"),
     eventId ? supabase.from("events").select("*").eq("id", eventId).maybeSingle() : Promise.resolve({ data: null }),
     eventId
       ? supabase.from("event_registrations").select("*").eq("event_id", eventId).order("created_at")
       : Promise.resolve({ data: [] as never[] }),
+    fetchWaitlist(supabase),
   ]);
   const e = selected.data;
   const registrations = regs.data ?? [];
-  const confirmedSeats = registrations.filter((r) => r.status === "confirmed").reduce((n, r) => n + (r.seats ?? 1), 0);
+  const confirmedRegs = registrations.filter((r) => r.status === "confirmed");
+  const confirmedSeats = confirmedRegs.reduce((n, r) => n + (r.seats ?? 1), 0);
+  const eventRevenue = confirmedRegs.reduce((n, r) => n + r.price_huf, 0);
+  const pendingHolds = registrations.filter((r) => r.status === "pending_payment").length;
+  const waitActive = waitlist.filter((x) => x.confirmed_at && !x.unsubscribed_at);
+  const waitPending = waitlist.filter((x) => !x.confirmed_at && !x.unsubscribed_at);
+
+  // Drill-down: egy jelentkező adatlapja és az összes jelentkezése (e-mail-cím szerint).
+  const reg = regId ? registrations.find((r) => r.id === regId) : undefined;
+  const { data: history } = reg?.guest_email
+    ? await supabase
+        .from("event_registrations")
+        .select("id, event_id, status, seats, price_huf, created_at, events(kind, title, starts_at)")
+        .eq("guest_email", reg.guest_email)
+        .order("created_at", { ascending: false })
+        .limit(50)
+    : { data: [] as never[] };
+  const closeHref = tp(`/admin/esemenyek?esemeny=${eventId}`);
   const site = resolvedSiteUrl().replace(/\/$/, "");
   const isTraining = e?.kind === "kepzes";
   const publicPath = e ? (isTraining ? trainingPath(e.id) : `/nyilt-estek/${e.id}`) : "";
@@ -70,6 +93,13 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
                   {fmtDateTime(e.starts_at)} · {e.is_online ? "online" : e.location ?? "helyszín nincs megadva"} · foglalt hely:{" "}
                   {confirmedSeats}/{e.capacity ?? "korlátlan"}
                 </p>
+                <p className="mt-1 text-sm text-ink-soft">
+                  {num(confirmedRegs.length)} fizetett jelentkezés · bevétel: {huf(eventRevenue)}
+                  {pendingHolds > 0 && ` · ${num(pendingHolds)} fizetésre vár`}
+                </p>
+                <div className="mt-3 max-w-xs">
+                  <Meter used={confirmedSeats} capacity={e.capacity} />
+                </div>
                 <p className="mt-1 text-sm text-ink-soft">
                   {e.donation_based
                     ? "Adomány alapú: a részvétel díjmentes, a helyszínen belátás szerint támogatható"
@@ -168,7 +198,13 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
               <ul className="mt-4 space-y-2 text-sm">
                 {registrations.map((r) => (
                   <li key={r.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line/60 pb-2">
-                    <span className="text-forest">{r.guest_name ?? r.guest_email ?? "névtelen"}</span>
+                    <Link
+                      href={tp(`/admin/esemenyek?esemeny=${e.id}&jelentkezo=${r.id}`)}
+                      scroll={false}
+                      className="text-forest underline decoration-gold/40 underline-offset-4 hover:text-gold-ink"
+                    >
+                      {r.guest_name ?? r.guest_email ?? "névtelen"}
+                    </Link>
                     {r.guest_email && r.guest_name && (
                       <a href={`mailto:${r.guest_email}`} className="text-xs text-ink-soft hover:text-gold-ink">
                         {r.guest_email}
@@ -226,10 +262,10 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
                 <Link href={tp(`/admin/esemenyek?esemeny=${ev.id}`)} className="text-forest hover:text-gold-ink">
                   {ev.title}
                 </Link>
-                <span className="text-ink-soft">
-                  {seatsBy.get(ev.id) ?? 0}/{ev.capacity ?? "∞"} hely
+                <span className="ml-auto">
+                  <Meter used={seatsBy.get(ev.id) ?? 0} capacity={ev.capacity} />
                 </span>
-                <span className={`ml-auto ${ev.is_published && !ev.cancelled_at ? "text-gold-ink" : "text-ink-soft"}`}>
+                <span className={`w-20 text-right ${ev.is_published && !ev.cancelled_at ? "text-gold-ink" : "text-ink-soft"}`}>
                   {ev.cancelled_at ? "lemondva" : ev.is_published ? "közzétéve" : "piszkozat"}
                 </span>
               </li>
@@ -284,6 +320,52 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
         )}
       </section>
 
+      <section id="ertesitesi-lista" className="scroll-mt-24">
+        <H2>Értesítési lista</H2>
+        <p className="mt-2 max-w-2xl text-sm text-ink-soft">
+          Akik levelet kérnek az új Meditációs Estekről: {num(waitActive.length)} megerősített feliratkozó
+          {waitPending.length > 0 && `, ${num(waitPending.length)} megerősítésre vár`}
+          {waitlist.length > waitActive.length + waitPending.length && `, ${num(waitlist.length - waitActive.length - waitPending.length)} leiratkozott`}.
+          Közzétételkor a megerősített feliratkozók kapnak értesítést.
+        </p>
+        {waitlist.length === 0 ? (
+          <Empty>Még senki nem iratkozott fel.</Empty>
+        ) : (
+          <details className="mt-4">
+            <summary className="cursor-pointer text-sm text-forest hover:text-gold-ink">Lista megnyitása</summary>
+            <div className="mt-3 max-h-96 overflow-auto">
+              <table className="w-full min-w-[40rem] text-left text-sm">
+                <thead className="text-xs uppercase tracking-[0.1em] text-ink-soft">
+                  <tr className="border-b border-line">
+                    <th className="py-2 pr-3 font-normal">Név és e-mail</th>
+                    <th className="py-2 pr-3 font-normal">Honnan</th>
+                    <th className="py-2 pr-3 font-normal">Feliratkozott</th>
+                    <th className="py-2 pr-3 font-normal">Állapot</th>
+                    <th className="py-2 font-normal">Utolsó értesítés</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {waitlist.map((x) => (
+                    <tr key={x.id} className={`border-b border-line/60 ${x.unsubscribed_at ? "text-ink-soft line-through" : ""}`}>
+                      <td className="py-2 pr-3">
+                        <span className="block text-forest">{x.first_name}</span>
+                        <span className="text-xs text-ink-soft">{x.email}</span>
+                      </td>
+                      <td className="py-2 pr-3 text-ink-soft">{sourceLabel(x.source)}</td>
+                      <td className="py-2 pr-3 text-ink-soft">{fmtDate(x.created_at)}</td>
+                      <td className="py-2 pr-3 text-ink-soft">
+                        {x.unsubscribed_at ? "leiratkozott" : x.confirmed_at ? "megerősítette" : "megerősítésre vár"}
+                      </td>
+                      <td className="py-2 text-ink-soft">{fmtDate(x.last_notified_at)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        )}
+      </section>
+
       <section>
         <H2>Új egynapos Tréning</H2>
         <p className="mt-2 max-w-2xl text-sm text-ink-soft">
@@ -302,6 +384,24 @@ export default async function AdminEvents({ searchParams }: { searchParams: SP }
         </p>
         <NewEventForm kind="nyilt_est" />
       </section>
+
+      {e && regId && (
+        <Drawer
+          title={reg ? (reg.guest_name ?? reg.guest_email ?? "Névtelen jelentkező") : "Nem található"}
+          subtitle={reg?.guest_name ? (reg.guest_email ?? undefined) : undefined}
+          closeHref={closeHref}
+        >
+          {reg ? (
+            <RegistrationDetail
+              reg={reg}
+              eventTitle={`${KIND_LABEL[e.kind] ?? e.title} · ${fmtDateTime(e.starts_at)}`}
+              history={(history ?? []) as unknown as HistoryRow[]}
+            />
+          ) : (
+            <Empty>Ez a jelentkezés nem ehhez az eseményhez tartozik.</Empty>
+          )}
+        </Drawer>
+      )}
     </div>
   );
 }
@@ -373,5 +473,120 @@ function NewEventForm({ kind }: { kind: "nyilt_est" | "kepzes" }) {
         </div>
       </form>
     </GildedCard>
+  );
+}
+
+type HistoryRow = {
+  id: string;
+  event_id: string;
+  status: keyof typeof REG_STATUS;
+  seats: number;
+  price_huf: number;
+  created_at: string;
+  events: { kind: string; title: string; starts_at: string } | null;
+};
+
+type RegRow = {
+  id: string;
+  status: keyof typeof REG_STATUS;
+  seats: number;
+  price_huf: number;
+  created_at: string;
+  confirmation_sent_at: string | null;
+  cancelled_at: string | null;
+  attended_at: string | null;
+  health_consent_at: string | null;
+  details_purged_at: string | null;
+  hold_expires_at: string | null;
+  companion_name: string | null;
+  phone: string | null;
+  safety_note: string | null;
+};
+
+/** Egy jelentkező teljes adatlapja: tények, idővonal és az összes jelentkezése. */
+function RegistrationDetail({ reg, eventTitle, history }: { reg: RegRow; eventTitle: string; history: HistoryRow[] }) {
+  const items: TimelineItem[] = [{ at: reg.created_at, title: "Jelentkezett, a hely fizetésig tartva" }];
+  if (reg.health_consent_at) items.push({ at: reg.health_consent_at, title: "Elfogadta az egészségügyi nyilatkozatot" });
+  if (reg.confirmation_sent_at) items.push({ at: reg.confirmation_sent_at, title: "Fizetett, visszaigazoló levél kiküldve", tone: "gold" });
+  if (reg.attended_at) items.push({ at: reg.attended_at, title: "Részt vett" });
+  if (reg.cancelled_at) items.push({ at: reg.cancelled_at, title: "Lemondva vagy lejárt a foglalás", tone: "alert" });
+  if (reg.details_purged_at) items.push({ at: reg.details_purged_at, title: "A telefonszám és a megjegyzés törölve" });
+  if (reg.status === "pending_payment" && reg.hold_expires_at) {
+    items.push({ at: reg.hold_expires_at, title: "A helyfoglalás lejár, ha nem fizet", tone: "future" });
+  }
+  items.sort((a, b) => a.at.localeCompare(b.at));
+
+  const safety = reg.safety_note && !/^nincs\.?$/i.test(reg.safety_note.trim()) ? reg.safety_note : null;
+  const facts: [string, React.ReactNode][] = [
+    ["Állapot", REG_STATUS[reg.status]],
+    ["Jegyek", reg.seats === 2 ? `2 jegy${reg.companion_name ? ` (kísérő: ${reg.companion_name})` : ""}` : "1 jegy"],
+    ["Fizetett", reg.price_huf > 0 ? huf(reg.price_huf) : "díjmentes"],
+    [
+      "Telefonszám",
+      reg.phone ? (
+        <a href={`tel:${reg.phone.replace(/[^+0-9]/g, "")}`} className="hover:text-gold-ink">
+          {reg.phone}
+        </a>
+      ) : (
+        "–"
+      ),
+    ],
+  ];
+  const others = history.filter((h) => h.id !== reg.id);
+  const paid = history.filter((h) => h.status === "confirmed");
+  const paidTotal = paid.reduce((n, h) => n + h.price_huf, 0);
+
+  return (
+    <div className="space-y-8">
+      <p className="text-sm text-ink-soft">{eventTitle}</p>
+      <dl className="grid grid-cols-2 gap-3">
+        {facts.map(([k, v]) => (
+          <div key={k} className="rounded-lg bg-paper-deep/70 px-3 py-2.5">
+            <dt className="text-xs uppercase tracking-[0.12em] text-ink-soft">{k}</dt>
+            <dd className="mt-1 text-sm text-forest">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      {safety && (
+        <p className="rounded-lg border border-alert/40 px-3 py-2.5 text-sm text-alert">
+          <span className="block text-xs uppercase tracking-[0.12em]">Biztonsági megjegyzés</span>
+          {safety}
+        </p>
+      )}
+      <div>
+        <h3 className="text-xs uppercase tracking-[0.14em] text-ink-soft">Idővonal</h3>
+        <Timeline items={items} />
+      </div>
+      <div>
+        <h3 className="text-xs uppercase tracking-[0.14em] text-ink-soft">Összes jelentkezése</h3>
+        {others.length === 0 ? (
+          <Empty>Ez az első jelentkezése.</Empty>
+        ) : (
+          <>
+            <p className="mt-2 text-xs text-ink-soft">
+              {num(paid.length)} fizetett jelentkezés, összesen {huf(paidTotal)}
+            </p>
+            <ul className="mt-3 divide-y divide-line/70 text-sm">
+              {others.map((h) => (
+                <li key={h.id}>
+                  <Link
+                    href={tp(`/admin/esemenyek?esemeny=${h.event_id}&jelentkezo=${h.id}`)}
+                    scroll={false}
+                    className="flex justify-between gap-3 py-2 hover:text-gold-ink"
+                  >
+                    <span className="text-forest">
+                      {h.events ? `${KIND_LABEL[h.events.kind] ?? h.events.title} · ${fmtDateTime(h.events.starts_at)}` : "Esemény"}
+                    </span>
+                    <span className="text-xs text-ink-soft">
+                      {REG_STATUS[h.status]} · {h.seats} jegy
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </div>
   );
 }

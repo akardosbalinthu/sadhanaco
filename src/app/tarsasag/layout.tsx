@@ -24,7 +24,7 @@ export default async function AdminShell({ children }: { children: React.ReactNo
   return (
     <>
       <header className="sticky top-0 z-10 border-b border-gold/30 bg-paper/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
           <Link href={tp("/admin")} className="font-serif text-lg text-forest">
             Kardos Bálint <span className="text-ink-soft">· Admin</span>
           </Link>

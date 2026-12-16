@@ -163,6 +163,20 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"intro_daily_stats": {
+                  Row: {
+                    "confirmations": number,"day": string,"signups": number,"source": string,"unsubscribes": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "confirmations"?: number,"day": string,"signups"?: number,"source"?: string,"unsubscribes"?: number
+                  }
+                  Update: {
+                    "confirmations"?: number,"day"?: string,"signups"?: number,"source"?: string,"unsubscribes"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"intro_subscribers": {
                   Row: {
                     "confirm_reminders": number,"last_reminder_at": string | null,"confirm_sent_at": string | null,"confirm_token": string,"confirmed_at": string | null,"created_at": string,"email": string,"first_name": string,"id": string,"last_sent_at": string | null,"marketing_consent_at": string | null,"marketing_consent_source": string | null,"legacy_followup_at": string | null,"send_failures": number,"next_send_at": string | null,"next_step": number | null,"privacy_consent_at": string,"source": string | null,"time_zone": string | null,"unsubscribe_token": string,"unsubscribed_at": string | null

@@ -1,5 +1,5 @@
 import { fmtNum, fmtDuration, countryName, channelOf, eventLabel, daysOf, parsePeriod, type KV } from "@/lib/admin-stats";
-import { huf, requireAdmin } from "@/lib/admin";
+import { budapestDay, fetchIntroDaily, huf, requireAdmin } from "@/lib/admin";
 import { publicEnv } from "@/lib/env";
 import type { SP } from "../ui";
 import { H2 } from "../ui";
@@ -28,6 +28,16 @@ export default async function StatsOverview({ searchParams }: { searchParams: SP
   const count = (q: PromiseLike<{ count: number | null }>) => Promise.resolve(q).then((r) => r.count ?? 0);
   const range = <T extends { gte: (c: string, v: string) => T; lt: (c: string, v: string) => T }>(q: T, col: string, a: string, b: string) => q.gte(col, a).lt(col, b);
 
+  // A bevezető feliratkozásai a név nélküli napi összesítőből (a 30 napos törlés után is pontos);
+  // ha a tábla még nincs élesítve, az élő táblából számolunk.
+  const dailyP = fetchIntroDaily(supabase);
+  const dailySum = async (a: string, b: string, k: "signups" | "confirmations") => {
+    const daily = await dailyP;
+    if (!daily) return null;
+    const [da, db] = [budapestDay(a), budapestDay(b)];
+    return daily.filter((d) => d.day >= da && d.day < db).reduce((n, d) => n + d[k], 0);
+  };
+
   const [{ now, prev, failed }, live, conv] = await Promise.all([
     siteStatsWithPrev(supabase, period),
     supabase.rpc("admin_site_live"),
@@ -37,8 +47,12 @@ export default async function StatsOverview({ searchParams }: { searchParams: SP
         [period.prevFrom, period.prevTo],
       ].map(async ([a, b]) => {
         const [introNew, introConfirmed, plans, compass, regs, mails] = await Promise.all([
-          count(range(supabase.from("intro_subscribers").select("id", { count: "exact", head: true }), "created_at", a, b)),
-          count(range(supabase.from("intro_subscribers").select("id", { count: "exact", head: true }), "confirmed_at", a, b)),
+          dailySum(a, b, "signups").then(
+            (n) => n ?? count(range(supabase.from("intro_subscribers").select("id", { count: "exact", head: true }), "created_at", a, b)),
+          ),
+          dailySum(a, b, "confirmations").then(
+            (n) => n ?? count(range(supabase.from("intro_subscribers").select("id", { count: "exact", head: true }), "confirmed_at", a, b)),
+          ),
           count(range(supabase.from("asana_plan_requests").select("id", { count: "exact", head: true }), "created_at", a, b)),
           count(range(supabase.from("compass_requests").select("id", { count: "exact", head: true }), "created_at", a, b)),
           range(supabase.from("event_registrations").select("seats, price_huf").eq("status", "confirmed"), "created_at", a, b).then((r) => r.data ?? []),
