@@ -1,6 +1,7 @@
 "use client";
 
 import { EmailInput } from "@/components/email-input";
+import { Turnstile } from "@/components/turnstile";
 import { useActionState, useState } from "react";
 import { usePathname } from "next/navigation";
 import { buttonPrimary, inputClass, linkClass } from "@/components/ornaments";
@@ -80,6 +81,7 @@ export function EncyclopediaFeedback({ collection }: { collection: string }) {
               {state.message}
             </p>
           )}
+          <Turnstile action="visszajelzes" resetKey={state} />
           <button type="submit" disabled={pending} className={buttonPrimary}>
             {pending ? "Küldöm…" : "Elküldöm"}
           </button>

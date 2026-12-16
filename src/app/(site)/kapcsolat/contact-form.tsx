@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import { Turnstile } from "@/components/turnstile";
 import { EmailInput } from "@/components/email-input";
 import { track } from "@/components/analytics";
 import { buttonPrimary, inputClass, linkClass } from "@/components/ornaments";
@@ -93,6 +94,7 @@ export function ContactForm() {
           {state.message}
         </p>
       )}
+      <Turnstile action="kapcsolat" resetKey={state} />
       <button type="submit" disabled={pending} className={buttonPrimary}>
         {pending ? "Küldöm…" : "Elküldöm az üzenetem"}
       </button>

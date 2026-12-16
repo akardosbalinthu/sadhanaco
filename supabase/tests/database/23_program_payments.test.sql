@@ -5,6 +5,12 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(14);
 
+-- A 20261215130000-s biztonsági migráció a megszűnt tagi funkciók függvényeit bejelentkezett felhasználónak nem engedi.
+-- Ez a teszt a régi üzleti logikát ellenőrzi, ezért a tranzakción belül (a végén rollback) visszaadja a jogot.
+grant execute on function public.budapest_today() to authenticated;
+grant execute on function public.is_program_participant() to authenticated;
+grant execute on function public.my_program() to authenticated;
+
 create function pg_temp.mk_user(p_email text) returns uuid language plpgsql as $f$
 declare v uuid := gen_random_uuid();
 begin

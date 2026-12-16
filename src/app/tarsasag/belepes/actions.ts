@@ -5,6 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { magicLinkFor } from "@/lib/auth-links";
 import { sendEmail } from "@/lib/email";
 import { tp } from "@/lib/site";
+import { safeInternalPath } from "@/lib/safe-redirect";
 
 export type LoginState =
   | { status: "idle" }
@@ -16,10 +17,9 @@ const schema = z.object({
   tovabb: z.string().optional(),
 });
 
-/** Csak belső, relatív útvonalra engedünk visszairányítani (open redirect ellen). */
+/** Csak az admin felület belső útvonalára engedünk visszairányítani (nyílt átirányítás ellen, audit H-3). */
 function safeNext(next: string | undefined) {
-  if (!next || !next.startsWith("/") || next.startsWith("//")) return tp("/admin");
-  return next;
+  return safeInternalPath(next, tp("/admin"), [tp("/admin")]);
 }
 
 export async function sendMagicLink(_prev: LoginState, formData: FormData): Promise<LoginState> {

@@ -15,6 +15,10 @@ import { faqLd, jsonLd, pageMeta } from "@/lib/seo";
  * Minden lépés választható (az ingyenes alapok is). 0. ingyenes alapok (A Jelenlét Alapjai) → 1. Meditációs Est → 2. egynapos tréning
  * (gyorsan ad eszközöket, amelyekre a későbbi gyakorlás épül; más tananyag, mint a Társaságé, kihagyható)
  * → 3. Upāya Társaság (Skool), ahová bármelyik lépésből, vagy rögtön is lehet lépni.
+ *
+ * Megjelenés (2026. december 14., Bálint kérése egy mintaoldal alapján): függőleges idővonal középen számozott
+ * karikákkal, váltakozva bal és jobb oldali kártyákkal, alattuk kapcsolódó címkékkel; telefonon az idővonal bal oldalra kerül.
+ * Utána kétoszlopos záró sáv („Évek óta gyakorolsz?”).
  */
 export const metadata = pageMeta({
   title: "Az út: hogyan kapcsolódnak egymáshoz a lehetőségek",
@@ -57,17 +61,19 @@ const FAQ = [
   },
 ];
 
+type Chip = { label: string; text: string; href?: string };
+
 type Station = {
   n: number;
+  badge: string;
   tag: string;
   title: string;
   text: string;
   facts: string[];
+  chips: Chip[];
   href: string;
   cta: string;
   optional?: boolean;
-  /** Kiemelő címke a kártya tetején (a minta „Kezdőknek ajánlott” jelölése mintájára). */
-  badge?: string;
 };
 
 export default async function UtPage() {
@@ -78,145 +84,180 @@ export default async function UtPage() {
   const stations: Station[] = [
     {
       n: 0,
-      tag: "Választható · ingyenes · otthon",
+      badge: "Választható",
+      tag: "Ingyenes · otthon",
       title: "Az alapok",
-      text: `${INTRO.name}: ${INTRO.days} napos e-mailes alapozó, naponta egy rövid levéllel és néhány perces feladattal. Mellette ingyenes eszközök: az Életmód-térkép, az ászana-gyakorlástervező és a napi összeállítás. A Tudástárban gyűjtemények, útmutatók és kutatások várnak, a saját tempódban.`,
+      text: `${INTRO.name}: ${INTRO.days} napos e-mailes alapozó, naponta egy rövid levéllel és néhány perces feladattal. Mellette ingyenes eszközök és a Tudástár gyűjteményei, útmutatói, a saját tempódban.`,
       facts: ["0 Ft", "előképzettség nélkül", "bármikor leiratkozhatsz"],
+      chips: [
+        { label: "Eszköz", text: "Életmód-térkép", href: "/eletmod-terkep" },
+        { label: "Eszköz", text: "Ászana-gyakorlástervező", href: "/asanak/tervezo" },
+        { label: "Gyűjtemény", text: "Tudástár", href: "/tudastar" },
+      ],
       href: "/ingyenes",
       cta: "Kérem az ingyenes alapozót",
       optional: true,
-      badge: "Ingyenes kezdés",
     },
     {
       n: 1,
-      tag: "Választható · személyesen",
+      badge: "Választható",
+      tag: "Személyesen · Budapest",
       title: "Meditációs Est",
-      text: "Egy nyugodt este Budapesten, kis csoportban. Minden hónapban más téma és más meditáció, így minden alkalom új. Jó első személyes találkozás: megismersz engem és a közös gyakorlást. Később is bármikor visszajöhetsz, a többi lépés mellett is.",
-      facts: [`${formatHuf(OPEN_EVENING_PRICE_HUF)}/fő`, "havonta más meditáció", evening ? `következő: ${shortDate(evening.starts_at)}` : "Budapest"],
+      text: "Egy nyugodt este kis csoportban. Minden hónapban más téma és más meditáció, így minden alkalom új. Jó első személyes találkozás: megismersz engem és a közös gyakorlást. Később is bármikor visszajöhetsz, a többi lépés mellett is.",
+      facts: [`${formatHuf(OPEN_EVENING_PRICE_HUF)}/fő`, "havonta más meditáció", "kis csoport"],
+      chips: evening ? [{ label: "Következő est", text: shortDate(evening.starts_at), href: `/nyilt-estek/${evening.id}` }] : [],
       href: evening ? `/nyilt-estek/${evening.id}` : "/elo-esemenyek",
       cta: "Megnézem az esteket",
       optional: true,
     },
     {
       n: 2,
-      tag: "Választható · egy teljes nap",
+      badge: "Választható",
+      tag: "Személyesen · egy teljes nap",
       title: "Bevezetés a Jelenlétbe",
-      text: "Egyetlen nap alatt gyorsan kapsz eszközöket, amelyekkel megalapozhatod a későbbi gyakorlásodat, például az Upāya Társaságban: egy stresszes helyzetekben is használható légzést, egy kezdőbarát meditációt, és a nap végén mélyrelaxációt. Hazaviszed, és másnap reggel már önállóan gyakorolhatsz.",
-      facts: [`${formatHuf(TRAINING_PRICE_HUF)}/fő`, "9:00 és 17:00 között", training ? `következő: ${shortDate(training.starts_at)}` : "Budapest"],
+      text: "Egyetlen nap alatt gyorsan kapsz eszközöket, amelyekkel megalapozhatod a későbbi gyakorlásodat, például az Upāya Társaságban. Hazaviszed, és másnap reggel már önállóan gyakorolhatsz.",
+      facts: [`${formatHuf(TRAINING_PRICE_HUF)}/fő`, "9:00 és 17:00 között", ...(training ? [`következő: ${shortDate(training.starts_at)}`] : [])],
+      chips: [
+        { label: "A nap része", text: "Légzés nehéz helyzetekre" },
+        { label: "A nap része", text: "Kezdőbarát meditáció" },
+        { label: "A nap része", text: "Mélyrelaxáció" },
+      ],
       href: training?.id ? trainingPath(training.id) : "/elo-esemenyek",
       cta: "Megnézem a Bevezető Tréninget",
       optional: true,
     },
     {
       n: 3,
+      badge: "Ide vezet az út",
       tag: "Online · hétről hétre",
       title: "Az Upāya Társaság",
-      text: "Rendszeres gyakorlás közösségben, a Skoolon. Itt tanítom a fő programomat, az Út a Belső Szabadságig három egymásra épülő modulját (Jelenlét, Tudatosság, Szabadság), mindegyikhez integrációs programmal. Mellette heti élő közös meditáció, havi kérdezz-felelek. Itt épül be a gyakorlás a hétköznapjaidba.",
+      text: "Rendszeres gyakorlás közösségben, a Skoolon. Itt tanítom a fő programomat, az Út a Belső Szabadságig három egymásra épülő modulját, mindegyikhez integrációs programmal. Mellette heti élő közös meditáció és havi kérdezz-felelek. Itt épül be a gyakorlás a hétköznapjaidba.",
       facts: ["7 napig ingyen", `utána havi ${formatUsd(fromUsd)}-tól (kb. ${formatHuf(approxHuf(fromUsd))})`, "éves előfizetéssel 2 hónap ingyen", "bármikor lemondható"],
+      chips: [
+        { label: "1. modul", text: "Jelenlét", href: "/upaya-tarsasag#modulok" },
+        { label: "2. modul", text: "Tudatosság", href: "/upaya-tarsasag#modulok" },
+        { label: "3. modul", text: "Szabadság", href: "/upaya-tarsasag#modulok" },
+      ],
       href: "/upaya-tarsasag",
       cta: "Megnézem az Upāya Társaságot",
-      badge: "A fő program",
     },
   ];
 
   return (
     <main className="py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqLd(FAQ)) }} />
-      <PageHeader eyebrow="Áttekintés" title="Az út négy lépésben">
+      <PageHeader eyebrow="A gyakorlás útja" title="Az út négy lépésben">
         <p>
           Négy lehetőség, egy irány: hogy a légzés és a meditáció a hétköznapjaid része legyen. A lépések egymásra épülnek, de
-          mindegyik választható: bármelyiket kihagyhatod, és az Upāya Társaságba bármelyik lépésből, akár rögtön is átléphetsz.
+          mindegyik választható.
         </p>
       </PageHeader>
 
-      <aside className="mt-12 max-w-2xl rounded-r-lg border-l-2 border-gold bg-paper-deep/70 px-5 py-4 text-sm leading-relaxed text-ink-soft">
-        A szaggatott keretes számok választható lépést jelölnek. Az Upāya Társaságba bármelyik lépésből, akár rögtön az elején is
+      <p className="mt-8 max-w-2xl rounded-r-lg border-l-2 border-gold bg-gold-soft/25 px-4 py-3 text-sm leading-relaxed text-ink-soft">
+        A szaggatott karikával jelölt lépéseket kihagyhatod. Az Upāya Társaságba bármelyik lépésből, akár rögtön az elején is
         átléphetsz.
-      </aside>
+      </p>
 
-      {/* Idővonal (2026. december 14., Bálint kérése): középvonal számozott körökkel, a kártyák felváltva bal és jobb oldalon;
-          telefonon a vonal bal oldalra kerül, és minden kártya mellette sorakozik. */}
-      <ol className="relative mt-14 space-y-10 before:absolute before:inset-y-6 before:left-6 before:w-px before:bg-line md:space-y-0 md:before:left-1/2">
+      <ol className="relative mt-14">
+        <span aria-hidden className="absolute bottom-6 left-5 top-6 w-px bg-line md:left-1/2 md:-translate-x-1/2" />
         {stations.map((s, i) => {
-          const left = i % 2 === 1;
-          const main = s.n === 3;
+          const right = i % 2 === 0;
+          const main = !s.optional;
           return (
             <li
               key={s.n}
-              className={`relative grid grid-cols-[3rem_1fr] gap-x-4 md:grid-cols-[1fr_5rem_1fr] md:gap-x-0 ${i > 0 ? "md:-mt-10" : ""}`}
+              className={`relative grid grid-cols-[2.5rem_1fr] gap-x-3 pb-12 last:pb-0 sm:gap-x-4 md:grid-cols-[1fr_3.5rem_1fr] md:gap-x-6 ${
+                i > 0 ? "md:-mt-40" : ""
+              }`}
             >
-              <div className="col-start-1 row-start-1 flex justify-center pt-5 md:col-start-2">
-                <span
-                  aria-hidden
-                  className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-paper font-serif text-xl text-gold-ink ${
-                    s.optional ? "border border-dashed border-gold/70" : "border-2 border-gold"
-                  }`}
-                >
-                  {s.n}
-                </span>
-              </div>
-
-              <div className={`col-start-2 row-start-1 ${left ? "md:col-start-1 md:pr-6" : "md:col-start-3 md:pl-6"}`}>
+              <span
+                aria-hidden
+                className={`z-10 col-start-1 row-start-1 flex h-10 w-10 items-center justify-center rounded-full bg-paper font-serif text-lg text-gold-ink md:col-start-2 md:mx-auto md:mt-6 ${
+                  main ? "border-2 border-gold" : "border border-dashed border-gold/80"
+                }`}
+              >
+                {s.n}
+              </span>
+              <div className={`col-start-2 row-start-1 ${right ? "md:col-start-3" : "md:col-start-1"}`}>
                 <section
                   aria-labelledby={`allomas-${s.n}`}
-                  className={`rounded-xl border p-6 ${main ? "border-moss/25 bg-moss-tint/60" : "border-line bg-paper-deep/60"}`}
+                  className={`rounded-xl border p-5 sm:p-6 shadow-[0_1px_2px_rgba(28,37,32,0.04)] ${
+                    main ? "border-gold/60 bg-gold-soft/20" : "border-line bg-paper-deep/40"
+                  }`}
                 >
-                  {s.badge && (
-                    <p
-                      className={`mb-4 inline-flex items-center gap-2 rounded-md border px-2.5 py-1 text-[11px] uppercase tracking-[0.12em] ${
-                        main ? "border-moss/25 bg-paper/70 text-moss" : "border-gold/40 bg-paper/70 text-gold-ink"
-                      }`}
-                    >
-                      <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${main ? "bg-moss" : "bg-gold"}`} />
-                      {s.badge}
-                    </p>
-                  )}
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-gold-ink">
+                  <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-moss-soft">
+                    <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${main ? "bg-gold" : "bg-moss-soft/70"}`} />
+                    {s.badge}
+                  </p>
+                  <p className="mt-3 text-xs uppercase tracking-[0.16em] text-gold-ink">
                     {s.n}. lépés · {s.tag}
                   </p>
-                  <h2 id={`allomas-${s.n}`} className="mt-2 font-serif text-2xl leading-snug text-forest">
+                  <h2 id={`allomas-${s.n}`} className="mt-1.5 font-serif text-2xl text-forest">
                     {s.title}
                   </h2>
-                  <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{s.text}</p>
-                  <p className="mt-4 text-xs text-ink-soft">{s.facts.join(" · ")}</p>
-                </section>
-
-                <div className={`mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 ${left ? "md:justify-end" : ""}`}>
-                  <Link
-                    href={s.href}
-                    className={`inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm transition-colors duration-500 ${
-                      main ? "border-forest bg-forest text-paper hover:bg-forest/85" : "border-line bg-paper text-forest hover:border-forest/50"
-                    }`}
-                    data-track={`ut-${s.n}`}
-                  >
-                    {s.cta} <ArrowRight className="h-4 w-4" aria-hidden />
-                  </Link>
-                  {!main && (
-                    <Link
-                      href="/upaya-tarsasag"
-                      className="inline-flex min-h-11 items-center text-sm text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-300 hover:decoration-forest"
-                      data-track={`ut-${s.n}-tarsasag`}
-                    >
-                      Innen is átléphetsz az Upāya Társaságba
+                  <p className="mt-3 leading-relaxed text-ink-soft">{s.text}</p>
+                  <p className="mt-4 text-sm text-ink-soft">{s.facts.join(" · ")}</p>
+                  <div className="mt-5 flex flex-col items-start gap-3">
+                    <Link href={s.href} className={main ? buttonPrimary : buttonSecondary} data-track={`ut-${s.n}`}>
+                      {s.cta} <ArrowRight className="h-4 w-4" aria-hidden />
                     </Link>
-                  )}
-                </div>
+                    {s.optional && (
+                      <Link
+                        href="/upaya-tarsasag"
+                        className="inline-flex min-h-11 items-center text-sm text-forest underline decoration-gold/50 underline-offset-4 transition-colors duration-300 hover:decoration-forest"
+                        data-track={`ut-${s.n}-tarsasag`}
+                      >
+                        Innen is átléphetsz az Upāya Társaságba
+                      </Link>
+                    )}
+                  </div>
+                </section>
+                {s.chips.length > 0 && (
+                  <ul className={`mt-3 flex flex-col gap-2 ${right ? "items-start" : "items-start md:items-end"}`}>
+                    {s.chips.map((c) => {
+                      const inner = (
+                        <>
+                          <span className="shrink-0 whitespace-nowrap rounded border border-line px-1.5 py-0.5 text-[10px] uppercase tracking-[0.12em] text-ink-soft">
+                            {c.label}
+                          </span>
+                          <span>{c.text}</span>
+                          {c.href && <ArrowRight className="h-3.5 w-3.5 text-gold-ink" aria-hidden />}
+                        </>
+                      );
+                      const cls =
+                        "inline-flex items-center gap-2 rounded-lg border border-line bg-paper px-2.5 py-1.5 text-sm text-forest";
+                      return (
+                        <li key={c.text}>
+                          {c.href ? (
+                            <Link
+                              href={c.href}
+                              className={`${cls} min-h-11 transition-colors duration-300 hover:border-gold/60`}
+                              data-track={`ut-${s.n}-cimke`}
+                            >
+                              {inner}
+                            </Link>
+                          ) : (
+                            <span className={cls}>{inner}</span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
               </div>
             </li>
           );
         })}
       </ol>
 
-      <section
-        aria-labelledby="gyakorlott-cim"
-        className="mt-24 bg-paper-deep py-16 shadow-[0_0_0_100vmax_var(--color-paper-deep)] [clip-path:inset(0_-100vmax)] sm:py-20"
-      >
-        <div className="grid gap-10 md:grid-cols-2 md:items-center">
+      <section aria-labelledby="gyakorlott-cim" className="band mt-20 py-14">
+        <div className="grid gap-8 md:grid-cols-2 md:items-center">
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Ha már gyakorolsz</p>
-            <h2 id="gyakorlott-cim" className="mt-4 font-serif text-4xl leading-tight text-forest sm:text-5xl">
-              Évek óta gyakorolsz?
-              <span className="block italic text-moss">Kezdd a 3. lépéssel.</span>
+            <p className="text-xs uppercase tracking-[0.18em] text-gold-ink">Rögtön a 3. lépés</p>
+            <h2 id="gyakorlott-cim" className="mt-3 font-serif text-4xl leading-tight text-forest">
+              Évek óta
+              <br />
+              <em className="text-moss-soft">gyakorolsz?</em>
             </h2>
           </div>
           <div>

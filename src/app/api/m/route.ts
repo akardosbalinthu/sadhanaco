@@ -2,6 +2,8 @@ import { createHmac } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { parseUserAgent, isBot, cleanReferrer, campaignFrom, cleanPath } from "@/lib/site-metrics";
+import { analyticsSalt } from "@/lib/server-secrets";
+import { limitKey } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -19,35 +21,57 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EVENT_NAME = /^[a-z0-9][a-z0-9:_-]{0,59}$/i;
 
 /**
- * Gyors előszűrés kiszolgálópéldányonként (audit, 2026. december 14.): egy látogatótól percenként legfeljebb 120 kérés
- * jut tovább az adatbázisig. A tartós, minden példányra érvényes korlát az adatbázisban van
- * (`record_page_view`, `record_site_event`: óránként 300 megtekintés és 600 esemény).
+ * Gyors előszűrés kiszolgálópéldányonként (audit, 2026. december 14.; biztonsági audit M-5, 2026. december 15.):
+ * IP-címenként (nem látogatónként, mert a böngészőazonosító szabadon cserélhető) percenként legfeljebb 120 kérés jut
+ * tovább. A minden példányra érvényes korlát az adatbázisban van: IP-címenként óránként 1500 kérés (`rate_limit_hit`),
+ * látogatónként óránként 300 megtekintés és 600 esemény (`record_page_view`, `record_site_event`).
  */
 const PER_MINUTE = 120;
+const PER_IP_HOUR = 1500;
 const recent = new Map<string, { minute: number; count: number }>();
-function overLimit(visitor: string): boolean {
+function overLimit(key: string): boolean {
   const minute = Math.floor(Date.now() / 60000);
   if (recent.size > 5000) for (const [k, v] of recent) if (v.minute !== minute) recent.delete(k);
-  const hit = recent.get(visitor);
+  const hit = recent.get(key);
   if (!hit || hit.minute !== minute) {
-    recent.set(visitor, { minute, count: 1 });
+    recent.set(key, { minute, count: 1 });
     return false;
   }
   hit.count += 1;
   return hit.count > PER_MINUTE;
 }
 
-function visitorId(req: NextRequest, ua: string) {
-  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "";
+function requestIp(req: NextRequest) {
+  return (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "";
+}
+
+function visitorId(ip: string, ua: string) {
   const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Budapest" }).format(new Date());
-  const key = `latogato:${process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.CRON_SECRET ?? "fejlesztoi-kulcs"}`;
-  return createHmac("sha256", key).update(`${day}|${ip}|${ua}`).digest("base64url").slice(0, 16);
+  return createHmac("sha256", `latogato:${analyticsSalt()}`).update(`${day}|${ip}|${ua}`).digest("base64url").slice(0, 16);
+}
+
+/**
+ * Csak a saját oldalainkról jövő mérést fogadjuk (biztonsági audit M-5): a böngésző a `Sec-Fetch-Site` és az
+ * `Origin` fejlécet nem engedi a weboldalnak meghamisítani. A fejléc nélküli (régi böngészős) kérés átmegy.
+ */
+function sameSite(req: NextRequest): boolean {
+  const site = req.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin" && site !== "same-site") return false;
+  const origin = req.headers.get("origin");
+  if (origin) {
+    try {
+      if (new URL(origin).host !== req.headers.get("host")) return false;
+    } catch {
+      return false;
+    }
+  }
+  return true;
 }
 
 export async function POST(req: NextRequest) {
   const ok = new NextResponse(null, { status: 204 });
   const ua = req.headers.get("user-agent") ?? "";
-  if (!ua || isBot(ua) || !process.env.SUPABASE_SERVICE_ROLE_KEY) return ok;
+  if (!ua || isBot(ua) || !process.env.SUPABASE_SERVICE_ROLE_KEY || !sameSite(req)) return ok;
 
   let body: Payload;
   try {
@@ -58,10 +82,20 @@ export async function POST(req: NextRequest) {
     return ok;
   }
 
-  const visitor = visitorId(req, ua);
-  if (overLimit(visitor)) return ok;
+  const ip = requestIp(req);
+  const ipKey = limitKey("ip", ip || "ismeretlen");
+  if (overLimit(ipKey)) return ok;
+  const visitor = visitorId(ip, ua);
   const db = createAdminClient();
   try {
+    const { data: allowed, error: limitError } = await db.rpc("rate_limit_hit", {
+      p_bucket: "meres:ip",
+      p_key: ipKey,
+      p_limit: PER_IP_HOUR,
+      p_window_seconds: 3600,
+    });
+    // A korlát hiánya (például a migráció előtt) nem állítja le a mérést; a túllépés igen.
+    if (!limitError && allowed === false) return ok;
     if (body.t === "v" && UUID.test(body.id)) {
       const path = cleanPath(body.p);
       if (!path) return ok;
