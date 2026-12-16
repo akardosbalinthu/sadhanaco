@@ -95,14 +95,28 @@ export type Database = {
                   ]
                 },"email_log_events": {
                   Row: {
-                    "id": number,"log_id": number,"type": string,"at": string,"link": string | null
+                    "id": number,"log_id": number,"type": string,"at": string,"link": string | null,"detail": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "id"?: number,"log_id": number,"type": string,"at": string,"link"?: string | null
+                    "id"?: number,"log_id": number,"type": string,"at": string,"link"?: string | null,"detail"?: string | null
                   }
                   Update: {
-                    "id"?: number,"log_id"?: number,"type"?: string,"at"?: string,"link"?: string | null
+                    "id"?: number,"log_id"?: number,"type"?: string,"at"?: string,"link"?: string | null,"detail"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"resend_webhook_events": {
+                  Row: {
+                    "event_id": string,"received_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "event_id": string,"received_at"?: string
+                  }
+                  Update: {
+                    "event_id"?: string,"received_at"?: string
                   }
                   Relationships: [
                     
@@ -2132,6 +2146,9 @@ isOneToOne: false
                            },
 "log_emails":
 { Args: { "p_rows": Json }; Returns: undefined
+                           },
+"record_resend_event":
+{ Args: { "p_event_id": string,"p_resend_id": string,"p_type": string,"p_at": string,"p_link": string,"p_detail": string,"p_to": string,"p_subject": string,"p_category": string,"p_intro": boolean,"p_stop": boolean }; Returns: boolean
                            },
 "record_email_event":
 { Args: { "p_at": string,"p_link": string,"p_resend_id": string,"p_type": string,"p_to": string,"p_subject": string,"p_category": string }; Returns: undefined

@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { EMAIL_ENGAGEMENT_TRACKED as TRACKED, NOT_TRACKED } from "@/lib/email-categories";
 import { daysOf, fmtNum, parsePeriod } from "@/lib/admin-stats";
 import { fmtDateTime, requireAdmin } from "@/lib/admin";
-import { EMAIL_CATEGORIES, categoryLabel } from "@/lib/email-categories";
+import { EMAIL_CATEGORIES, NOT_TRACKED, TRACKING_SINCE_LABEL, categoryLabel, isEngagementTracked } from "@/lib/email-categories";
 import { H2, one, smallInput, type SP } from "../../ui";
 import { TrendChart } from "../charts";
 import { BarList, Panel, PeriodPicker, StatTile, StatsNav, base, periodQuery } from "../parts";
@@ -40,15 +39,35 @@ const STATES = {
 
 const pct = (n: number, of: number) => (of ? `${(Math.round((n / of) * 1000) / 10).toLocaleString("hu-HU")}%` : "–");
 
+/**
+ * Összesítés. A megnyitási és kattintási arány nevezője csak a mért (a követés bekapcsolása után kiküldött) és
+ * kézbesített levél; a régebbi levelek nem húzzák le az arányt.
+ */
+/** Arány a mért levelekből; ha nincs mért levél, „nincs mérve”. */
+const rate = (n: number, of: number) => (of ? pct(n, of) : NOT_TRACKED);
+const trackedHint = (n: number, of: number, what: string) =>
+  of ? `${what}: ${fmtNum(n)} / ${fmtNum(of)} mért levél` : `a követés bekapcsolása (${TRACKING_SINCE_LABEL}) előtti leveleknél nincs mérve`;
+
+/** Mennyi idő telt el a kiküldés és az első megnyitás között. */
+const OPEN_DELAYS = [
+  ["1 órán belül", 3600e3],
+  ["1 és 6 óra között", 6 * 3600e3],
+  ["6 és 24 óra között", 24 * 3600e3],
+  ["1 és 3 nap között", 72 * 3600e3],
+  ["3 napnál később", Infinity],
+] as const;
+
 function summarize(rows: Row[]) {
   const sent = rows.filter((r) => !r.failed).length;
   const delivered = rows.filter((r) => r.delivered_at).length;
+  const tracked = rows.filter((r) => isEngagementTracked(r));
   return {
     total: rows.length,
     sent,
     delivered,
-    opened: rows.filter((r) => r.opened_at).length,
-    clicked: rows.filter((r) => r.clicked_at).length,
+    trackedDelivered: tracked.filter((r) => r.delivered_at || r.opened_at || r.clicked_at).length,
+    opened: tracked.filter((r) => r.opened_at).length,
+    clicked: tracked.filter((r) => r.clicked_at).length,
     bounced: rows.filter((r) => r.bounced_at || r.suppressed_at).length,
     complained: rows.filter((r) => r.complained_at).length,
     failed: rows.filter((r) => r.failed).length,
@@ -64,6 +83,7 @@ function StatusBadges({ r }: { r: Row }) {
   else if (r.delivered_at) items.push({ t: "kézbesítve", tone: "ok" });
   else items.push({ t: r.delayed_at ? "késik" : "elküldve", tone: "muted" });
   if (r.opened_at) items.push({ t: r.open_count > 1 ? `megnyitva ×${r.open_count}` : "megnyitva", tone: "ok" });
+  else if (r.delivered_at && isEngagementTracked(r)) items.push({ t: "még nem nyitotta meg", tone: "muted" });
   if (r.clicked_at) items.push({ t: r.click_count > 1 ? `kattintott ×${r.click_count}` : "kattintott", tone: "ok" });
   if (r.complained_at) items.push({ t: "spam", tone: "bad" });
   return (
@@ -112,6 +132,15 @@ export default async function EmailStats({ searchParams }: { searchParams: SP })
     }
   }
 
+  // Mennyi idő után nyitják meg (az első megnyitás a kiküldéshez képest)
+  const delayCounts = new Map<string, number>();
+  for (const r of all) {
+    if (!r.opened_at) continue;
+    const ms = Math.max(0, Date.parse(r.opened_at) - Date.parse(r.sent_at));
+    const k = OPEN_DELAYS.find(([, max]) => ms < max)![0];
+    delayCounts.set(k, (delayCounts.get(k) ?? 0) + 1);
+  }
+
   // Kategóriánként
   const cats = new Map<string, Row[]>();
   for (const r of all) cats.set(r.category, [...(cats.get(r.category) ?? []), r]);
@@ -138,7 +167,7 @@ export default async function EmailStats({ searchParams }: { searchParams: SP })
       case "kezbesitve": return Boolean(r.delivered_at);
       case "megnyitva": return Boolean(r.opened_at);
       case "kattintva": return Boolean(r.clicked_at);
-      case "nem_nyitotta": return Boolean(r.delivered_at) && !r.opened_at;
+      case "nem_nyitotta": return Boolean(r.delivered_at) && !r.opened_at && isEngagementTracked(r);
       case "visszapattant": return Boolean(r.bounced_at || r.suppressed_at);
       case "spam": return Boolean(r.complained_at);
       case "hiba": return r.failed;
@@ -156,7 +185,9 @@ export default async function EmailStats({ searchParams }: { searchParams: SP })
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">
         Minden levél, amit a weboldal küld: bevezető, visszaigazolások, tervek, értesítések. A kézbesítést, a megnyitást és a kattintást a
         levélküldő (Resend) jelzi vissza. A megnyitás tájékoztató jellegű: egyes levelezők (például az Apple Mail) automatikusan megnyitják a
-        leveleket, mások a képeket tiltják, ezért a valós arány ettől eltérhet. A naplót 13 hónapig őrizzük.{TRACKED ? "" : " A megnyitás- és kattintáskövetés 2026. december 14. óta ki van kapcsolva (adatvédelmi okból, és mert a megnyitás amúgy is megbízhatatlan jel); ezért ezek az oszlopok „nincs mérve” feliratot mutatnak. A visszapattanás és a levélszemétnek jelölés továbbra is látszik, és leállítja a további leveleket."}
+        leveleket, mások a képeket tiltják, ezért a valós arány ettől eltérhet. A naplót 13 hónapig őrizzük. A megnyitást és a kattintást {TRACKING_SINCE_LABEL} óta mérjük: az arányok csak az azóta kiküldött
+        leveleket számolják, a korábbiaknál „nincs mérve” áll. A kattintásba beleszámít a leiratkozó link is, és egyes céges levélszűrők
+        a linkeket automatikusan megnyitják, ezért egy-egy kattintás nem mindig emberi.
       </p>
       <div className="mt-8">
         <StatsNav current="/levelek" period={period} />
@@ -168,12 +199,12 @@ export default async function EmailStats({ searchParams }: { searchParams: SP })
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatTile label="Kiküldött levél" value={fmtNum(s.total)} now={s.total} prev={ps.total} />
         <StatTile label="Kézbesítve" value={pct(s.delivered, s.sent)} hint={`${fmtNum(s.delivered)} levél`} />
-        <StatTile label="Megnyitási arány" value={TRACKED ? pct(s.opened, s.delivered) : NOT_TRACKED} hint={TRACKED ? `${fmtNum(s.opened)} megnyitott levél` : "a követés ki van kapcsolva"} />
-        <StatTile label="Kattintási arány" value={TRACKED ? pct(s.clicked, s.delivered) : NOT_TRACKED} hint={TRACKED ? `${fmtNum(s.clicked)} levélben kattintottak` : "a követés ki van kapcsolva"} />
+        <StatTile label="Megnyitási arány" value={rate(s.opened, s.trackedDelivered)} hint={trackedHint(s.opened, s.trackedDelivered, "megnyitva")} />
+        <StatTile label="Kattintási arány" value={rate(s.clicked, s.trackedDelivered)} hint={trackedHint(s.clicked, s.trackedDelivered, "kattintottak")} />
         <StatTile label="Visszapattant vagy letiltva" value={fmtNum(s.bounced)} now={s.bounced} prev={ps.bounced} upGood={false} />
         <StatTile label="Spamnek jelölte" value={fmtNum(s.complained)} now={s.complained} prev={ps.complained} upGood={false} />
         <StatTile label="Nem ment ki (hiba)" value={fmtNum(s.failed)} now={s.failed} prev={ps.failed} upGood={false} />
-        <StatTile label="Kattintás a megnyitottakban" value={TRACKED ? pct(s.clicked, s.opened) : NOT_TRACKED} hint="kattintott / megnyitott" />
+        <StatTile label="Kattintás a megnyitottakban" value={s.opened ? pct(s.clicked, s.opened) : NOT_TRACKED} hint="kattintott / megnyitott" />
       </div>
 
       <Panel title="Napról napra" className="mt-6">
@@ -186,7 +217,7 @@ export default async function EmailStats({ searchParams }: { searchParams: SP })
         />
       </Panel>
 
-      <Panel title="Kategóriánként" className="mt-6" note="Az arányok a kézbesített levelekhez viszonyítanak.">
+      <Panel title="Kategóriánként" className="mt-6" note={`A kézbesítés a kiküldött, a megnyitás és a kattintás a követés bekapcsolása (${TRACKING_SINCE_LABEL}) óta kiküldött, kézbesített levelekhez viszonyít.`}>
         {catRows.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
@@ -210,8 +241,8 @@ export default async function EmailStats({ searchParams }: { searchParams: SP })
                     </td>
                     <td className="py-2 pr-3 text-right">{fmtNum(c.total)}</td>
                     <td className="py-2 pr-3 text-right">{pct(c.delivered, c.sent)}</td>
-                    <td className="py-2 pr-3 text-right">{TRACKED ? pct(c.opened, c.delivered) : NOT_TRACKED}</td>
-                    <td className="py-2 pr-3 text-right">{TRACKED ? pct(c.clicked, c.delivered) : NOT_TRACKED}</td>
+                    <td className="py-2 pr-3 text-right">{rate(c.opened, c.trackedDelivered)}</td>
+                    <td className="py-2 pr-3 text-right">{rate(c.clicked, c.trackedDelivered)}</td>
                     <td className="py-2 text-right">
                       {fmtNum(c.failed)} / {fmtNum(c.bounced)} / {fmtNum(c.complained)}
                     </td>
@@ -223,6 +254,10 @@ export default async function EmailStats({ searchParams }: { searchParams: SP })
         ) : (
           <p className="text-sm text-ink-soft">Ebben az időszakban nem ment ki levél.</p>
         )}
+      </Panel>
+
+      <Panel title="Mennyi idő után nyitják meg?" className="mt-6" note="A kiküldés és az első megnyitás között eltelt idő. A néhány másodpercen belüli megnyitás gyakran a levelezőprogram automatikus letöltése.">
+        <BarList rows={delayCounts.size === 0 ? [] : OPEN_DELAYS.map(([k]) => ({ key: k, label: k, n: delayCounts.get(k) ?? 0 }))} empty="Ebben az időszakban nem nyitottak meg levelet." />
       </Panel>
 
       <Panel title="Legtöbbet kattintott linkek a levelekben" className="mt-6">

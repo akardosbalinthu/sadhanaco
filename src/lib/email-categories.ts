@@ -42,9 +42,24 @@ export function categoryFromSubject(subject: string, toAdmin = false): EmailCate
 }
 
 /**
- * Mérjük-e a levelek megnyitását és a linkekre kattintást (2026. december 14., Resend-audit 4.1): a Resend domainjén a
- * megnyitás- és kattintáskövetés ki van kapcsolva, és az adatkezelési tájékoztató is így írja. Amíg ez `false`, az admin
- * felület a megnyitási és kattintási számok helyett „nincs mérve” feliratot mutat, hogy a 0% ne tűnjön valós eredménynek.
+ * Levélkövetés (2026. december 16.): a Resend domainjén be van kapcsolva a megnyitás- és kattintáskövetés. A Resend
+ * a kiküldéskor teszi a levélbe a követőképet és írja át a linkeket, ezért csak az ezután kiküldött levelekről érkezhet
+ * megnyitás vagy kattintás. A korábbi leveleket kihagyjuk a megnyitási és kattintási arányokból, különben a régi,
+ * nem mérhető levelek 0%-a lehúzná az eredményt.
+ *
+ * A határidő: az első levél, amelyről megnyitás érkezett (2026. december 16., 6:00 budapesti idő szerinti kiküldés).
+ * Az előtte kiküldött levelek közül az számít mértnek, amelyről mégis érkezett megnyitás vagy kattintás.
+ * (2026. december 14. és 16. között a követés ki volt kapcsolva; korábban sem érkezett megnyitási esemény.)
  */
-export const EMAIL_ENGAGEMENT_TRACKED = false;
+export const EMAIL_TRACKING_SINCE = "2026-12-16T05:00:00Z";
+const TRACKING_SINCE_MS = Date.parse(EMAIL_TRACKING_SINCE);
+
+/** Mérhető-e a levél megnyitása és a kattintás (a kiküldés ideje, illetve a beérkezett esemény alapján). */
+export function isEngagementTracked(r: { sent_at: string | null; opened_at?: string | null; clicked_at?: string | null }) {
+  if (r.opened_at || r.clicked_at) return true;
+  return r.sent_at != null && Date.parse(r.sent_at) >= TRACKING_SINCE_MS;
+}
+
 export const NOT_TRACKED = "nincs mérve";
+/** A felületen: mióta mérjük a megnyitást és a kattintást. */
+export const TRACKING_SINCE_LABEL = "2026. december 16.";

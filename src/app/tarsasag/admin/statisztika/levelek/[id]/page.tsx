@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { EMAIL_ENGAGEMENT_TRACKED as TRACKED, NOT_TRACKED } from "@/lib/email-categories";
 import { notFound } from "next/navigation";
 import { fmtDateTime, requireAdmin } from "@/lib/admin";
-import { categoryLabel } from "@/lib/email-categories";
+import { NOT_TRACKED, TRACKING_SINCE_LABEL, categoryLabel, isEngagementTracked } from "@/lib/email-categories";
 import { H2 } from "../../../ui";
 import { base } from "../../parts";
 
@@ -20,6 +19,16 @@ const EVENT: Record<string, string> = {
   "email.failed": "Hiba, nem ment ki",
 };
 
+/** Eltelt idő magyarul (például „12 perccel”, „3 órával”, „2 nappal”). */
+function sinceSend(fromIso: string, toIso: string) {
+  const min = Math.max(0, Math.round((Date.parse(toIso) - Date.parse(fromIso)) / 60000));
+  if (min < 1) return "kevesebb mint egy perccel";
+  if (min < 60) return `${min} perccel`;
+  const h = Math.round(min / 60);
+  if (h < 48) return `${h} órával`;
+  return `${Math.round(h / 24)} nappal`;
+}
+
 /** Egy levél adatai és eseményei időrendben. */
 export default async function EmailDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -28,7 +37,7 @@ export default async function EmailDetail({ params }: { params: Promise<{ id: st
   const { supabase } = await requireAdmin();
   const [{ data: mail }, { data: events }] = await Promise.all([
     supabase.from("email_log").select("*").eq("id", n).maybeSingle(),
-    supabase.from("email_log_events").select("type, at, link").eq("log_id", n).order("at"),
+    supabase.from("email_log_events").select("type, at, link, detail").eq("log_id", n).order("at"),
   ]);
   if (!mail) notFound();
 
@@ -36,14 +45,17 @@ export default async function EmailDetail({ params }: { params: Promise<{ id: st
     ? await supabase.from("email_log").select("id, subject, sent_at, opened_at").eq("to_email", mail.to_email).neq("id", n).order("sent_at", { ascending: false }).limit(20)
     : { data: [] };
 
+  const tracked = isEngagementTracked(mail);
+  const notTracked = `${NOT_TRACKED} (a levél a követés bekapcsolása, ${TRACKING_SINCE_LABEL} előtt ment ki)`;
+  const after = (iso: string | null) => (iso ? ` · ${sinceSend(mail.sent_at, iso)} a kiküldés után` : "");
   const rows: [string, string][] = [
     ["Címzett", mail.to_email || "–"],
     ["Tárgy", mail.subject || "–"],
     ["Kategória", categoryLabel(mail.category)],
     ["Kiküldve", fmtDateTime(mail.sent_at)],
     ["Kézbesítve", fmtDateTime(mail.delivered_at)],
-    ["Első megnyitás", !TRACKED ? NOT_TRACKED : mail.opened_at ? `${fmtDateTime(mail.opened_at)} (összesen ${mail.open_count}×)` : "–"],
-    ["Első kattintás", !TRACKED ? NOT_TRACKED : mail.clicked_at ? `${fmtDateTime(mail.clicked_at)} (összesen ${mail.click_count}×)` : "–"],
+    ["Első megnyitás", !tracked ? notTracked : mail.opened_at ? `${fmtDateTime(mail.opened_at)}${after(mail.opened_at)} (összesen ${mail.open_count}×)` : "még nem nyitotta meg"],
+    ["Első kattintás", !tracked ? notTracked : mail.clicked_at ? `${fmtDateTime(mail.clicked_at)}${after(mail.clicked_at)} (összesen ${mail.click_count}×)` : "még nem kattintott"],
     ["Visszapattant", fmtDateTime(mail.bounced_at)],
     ["Spamnek jelölte", fmtDateTime(mail.complained_at)],
     ["Hiba", mail.failed ? mail.error || "igen" : "–"],
@@ -73,7 +85,13 @@ export default async function EmailDetail({ params }: { params: Promise<{ id: st
           {events.map((e, i) => (
             <li key={i}>
               <span className="tabular-nums text-ink-soft">{fmtDateTime(e.at)}</span> · {EVENT[e.type] ?? e.type}
-              {e.link && <span className="block text-xs text-ink-soft [overflow-wrap:anywhere]">{e.link}</span>}
+              {e.link && (
+                <span className="block text-xs text-ink-soft [overflow-wrap:anywhere]">
+                  {/leiratkozas/.test(e.link) ? "Leiratkozó link: " : ""}
+                  {e.link}
+                </span>
+              )}
+              {e.detail && <span className="block text-xs text-alert [overflow-wrap:anywhere]">{e.detail}</span>}
             </li>
           ))}
         </ol>

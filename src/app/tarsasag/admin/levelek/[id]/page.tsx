@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { EMAIL_ENGAGEMENT_TRACKED as TRACKED, NOT_TRACKED } from "@/lib/email-categories";
+import { NOT_TRACKED, TRACKING_SINCE_LABEL } from "@/lib/email-categories";
+import { isUnsubscribeLink, loadLetterRecipients, shortLink, summarizeRecipients, type LetterRecipient } from "@/lib/followup-stats";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { fmtDateTime, requireAdmin } from "@/lib/admin";
@@ -15,6 +16,21 @@ export const maxDuration = 60;
 
 const pct = (n: number, of: number) => (of > 0 ? `${Math.round((n / of) * 100)}%` : "–");
 
+/** Sorrend a címzettlistában: előbb a gondot jelzők, aztán aki kattintott, aki megnyitotta, végül a többiek. */
+const rank = (r: LetterRecipient) => (r.failed || r.bouncedAt || r.suppressedAt || r.complainedAt ? 4 : r.clickedAt ? 3 : r.openedAt ? 2 : r.deliveredAt ? 1 : 0);
+
+function recipientState(r: LetterRecipient) {
+  if (r.failed) return <span className="text-alert">nem ment ki</span>;
+  if (r.complainedAt) return <span className="text-alert">spamnek jelölte</span>;
+  if (r.bouncedAt) return <span className="text-alert">visszapattant</span>;
+  if (r.suppressedAt) return <span className="text-alert">letiltott cím</span>;
+  const parts = [r.deliveredAt ? "kézbesítve" : r.sentAt ? "elküldve" : "kiküldésre vár"];
+  if (r.clickedAt) parts.push("kattintott");
+  else if (r.openedAt) parts.push("megnyitotta");
+  if (r.unsubscribedAt) parts.push("azóta leiratkozott");
+  return <span className={r.clickedAt || r.openedAt ? "text-moss" : "text-ink-soft"}>{parts.join(", ")}</span>;
+}
+
 export default async function AdminLetterPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: SP }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   if (!z.string().uuid().safeParse(id).success) notFound();
@@ -26,38 +42,20 @@ export default async function AdminLetterPage({ params, searchParams }: { params
   const preview = renderFollowup(letter, "Bálint", `${resolvedSiteUrl().replace(/\/$/, "")}/bevezeto/leiratkozas`).html;
   const { data: count } = await supabase.rpc("followup_recipient_count", { p_only_finished: letter.only_finished });
 
-  // Eredmények a levélnaplóból (a Resend eseményei alapján).
-  let stats: { sent: number; delivered: number; opened: number; clicked: number; bounced: number; complained: number; unsubscribed: number } | null =
-    null;
-  if (locked) {
-    const { data: sends } = await supabase.from("followup_sends").select("subscriber_id, resend_id, sent_at").eq("letter_id", id).not("sent_at", "is", null);
-    const rows = sends ?? [];
-    const ids = rows.map((r) => r.resend_id).filter((x): x is string => Boolean(x));
-    const subs = rows.map((r) => r.subscriber_id);
-    const logs: { delivered_at: string | null; opened_at: string | null; clicked_at: string | null; bounced_at: string | null; complained_at: string | null }[] = [];
-    for (let i = 0; i < ids.length; i += 300) {
-      const { data } = await supabase.from("email_log").select("delivered_at, opened_at, clicked_at, bounced_at, complained_at").in("resend_id", ids.slice(i, i + 300));
-      logs.push(...(data ?? []));
+  // Eredmények a levélnaplóból (a Resend eseményei alapján), címzettenként is.
+  const recipients: LetterRecipient[] = locked ? ((await loadLetterRecipients(supabase, [id])).get(id) ?? []) : [];
+  const stats = locked ? summarizeRecipients(recipients, letter.sending_at) : null;
+  const rate = (n: number) => (stats && stats.tracked ? pct(n, stats.tracked) : "");
+  const linkCounts = new Map<string, { label: string; people: number; unsubscribe: boolean }>();
+  for (const r of recipients)
+    for (const l of new Set(r.links.map(shortLink))) {
+      const v = linkCounts.get(l) ?? { label: l, people: 0, unsubscribe: isUnsubscribeLink(l) };
+      v.people++;
+      linkCounts.set(l, v);
     }
-    let unsubscribed = 0;
-    for (let i = 0; i < subs.length; i += 300) {
-      const { count: n } = await supabase
-        .from("intro_subscribers")
-        .select("id", { count: "exact", head: true })
-        .in("id", subs.slice(i, i + 300))
-        .gte("unsubscribed_at", letter.sending_at!);
-      unsubscribed += n ?? 0;
-    }
-    stats = {
-      sent: rows.length,
-      delivered: logs.filter((l) => l.delivered_at).length,
-      opened: logs.filter((l) => l.opened_at).length,
-      clicked: logs.filter((l) => l.clicked_at).length,
-      bounced: logs.filter((l) => l.bounced_at).length,
-      complained: logs.filter((l) => l.complained_at).length,
-      unsubscribed,
-    };
-  }
+  const sortedRecipients = [...recipients].sort(
+    (x, y) => rank(y) - rank(x) || (y.openedAt ?? "").localeCompare(x.openedAt ?? "") || x.email.localeCompare(y.email),
+  );
 
   return (
     <div>
@@ -83,13 +81,14 @@ export default async function AdminLetterPage({ params, searchParams }: { params
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {(
             [
-              ["Elküldve", stats.sent, ""],
-              ["Kézbesítve", stats.delivered, pct(stats.delivered, stats.sent)],
-              ["Megnyitotta", TRACKED ? stats.opened : NOT_TRACKED, TRACKED ? pct(stats.opened, stats.delivered || stats.sent) : ""],
-              ["Kattintott", TRACKED ? stats.clicked : NOT_TRACKED, TRACKED ? pct(stats.clicked, stats.delivered || stats.sent) : ""],
-              ["Visszapattant", stats.bounced, ""],
-              ["Spamnek jelölte", stats.complained, ""],
-              ["Leiratkozott azóta", stats.unsubscribed, ""],
+              ["Elküldve", String(stats.sent), stats.failed ? `${stats.failed} hiba` : ""],
+              ["Kézbesítve", String(stats.delivered), pct(stats.delivered, stats.sent)],
+              ["Megnyitotta", stats.tracked ? String(stats.opened) : NOT_TRACKED, rate(stats.opened)],
+              ["Kattintott", stats.tracked ? String(stats.clicked) : NOT_TRACKED, rate(stats.clicked)],
+              ["Visszapattant vagy letiltva", String(stats.bounced), ""],
+              ["Spamnek jelölte", String(stats.complained), ""],
+              ["Leiratkozott azóta", String(stats.unsubscribed), ""],
+              ["Kattintott a megnyitók közül", stats.opened ? pct(stats.clicked, stats.opened) : NOT_TRACKED, ""],
             ] as const
           ).map(([k, v, p]) => (
             <div key={k} className="rounded-md border border-line px-4 py-3">
@@ -99,10 +98,69 @@ export default async function AdminLetterPage({ params, searchParams }: { params
               </p>
             </div>
           ))}
-          <p className="col-span-full text-xs text-ink-soft">
-            {TRACKED ? "A megnyitást sok levelezőprogram nem jelzi, ezért a valós szám ennél magasabb lehet." : "A megnyitás- és kattintáskövetés ki van kapcsolva, ezért ezt nem mérjük."}
+          <p className="col-span-full text-xs leading-relaxed text-ink-soft">
+            {stats.tracked
+              ? "A megnyitás és a kattintás aránya a kézbesített levelekhez viszonyít. A megnyitást sok levelezőprogram nem jelzi (a képek letiltásával), mások (például az Apple Mail) magától letöltik, ezért a megnyitás tájékoztató jellegű; a kattintás megbízhatóbb jel."
+              : `A megnyitást és a kattintást ${TRACKING_SINCE_LABEL} óta mérjük; ez a levél előtte ment ki.`}
           </p>
         </div>
+      )}
+
+      {stats && linkCounts.size > 0 && (
+        <section className="mt-8">
+          <h3 className="font-serif text-xl text-forest">Kattintott linkek</h3>
+          <ul className="mt-3 space-y-1 text-sm">
+            {[...linkCounts.values()]
+              .sort((x, y) => y.people - x.people)
+              .map((l) => (
+                <li key={l.label} className="flex justify-between gap-4 border-b border-line py-1.5">
+                  <span className="[overflow-wrap:anywhere]">
+                    {l.unsubscribe ? "Leiratkozó link" : l.label}
+                  </span>
+                  <span className="shrink-0 tabular-nums text-ink-soft">{l.people} címzett</span>
+                </li>
+              ))}
+          </ul>
+        </section>
+      )}
+
+      {stats && recipients.length > 0 && (
+        <details className="mt-8">
+          <summary className="cursor-pointer font-serif text-xl text-forest">Címzettenként ({recipients.length})</summary>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[640px] text-sm">
+              <thead className="text-left text-xs text-ink-soft">
+                <tr>
+                  <th className="py-2 pr-3 font-normal">Címzett</th>
+                  <th className="py-2 pr-3 font-normal">Állapot</th>
+                  <th className="py-2 pr-3 font-normal">Első megnyitás</th>
+                  <th className="py-2 font-normal">Kattintás</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedRecipients.map((r) => (
+                  <tr key={r.subscriberId} className="border-t border-line align-top">
+                    <td className="py-2 pr-3 [overflow-wrap:anywhere]">
+                      {r.name && <span className="block">{r.name}</span>}
+                      <span className="text-xs text-ink-soft">{r.email}</span>
+                    </td>
+                    <td className="py-2 pr-3 text-xs">{recipientState(r)}</td>
+                    <td className="whitespace-nowrap py-2 pr-3 text-xs tabular-nums text-ink-soft">
+                      {!r.tracked ? NOT_TRACKED : r.openedAt ? `${fmtDateTime(r.openedAt)}${r.openCount > 1 ? ` (${r.openCount}×)` : ""}` : "–"}
+                    </td>
+                    <td className="py-2 text-xs text-ink-soft [overflow-wrap:anywhere]">
+                      {!r.tracked
+                        ? NOT_TRACKED
+                        : r.links.length
+                          ? r.links.map((l) => (isUnsubscribeLink(l) ? "Leiratkozó link" : shortLink(l))).join(", ")
+                          : "–"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
       )}
 
       {!locked && (

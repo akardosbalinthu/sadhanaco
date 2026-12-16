@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { fmtDateTime, requireAdmin } from "@/lib/admin";
 import { tp } from "@/lib/site";
+import { loadLetterRecipients, summarizeRecipients } from "@/lib/followup-stats";
 import { GildedCard } from "@/components/ornaments";
 import { createLetter } from "./actions";
 import { Empty, Flash, H2, label, smallInput, smallPrimary, type SP } from "../ui";
@@ -16,6 +17,22 @@ export default async function AdminLettersPage({ searchParams }: { searchParams:
     supabase.rpc("followup_recipient_count", { p_only_finished: true }),
     supabase.rpc("followup_recipient_count", { p_only_finished: false }),
   ]);
+
+  // A kiküldött levelek rövid eredménye (kézbesítés, megnyitás, kattintás) a levélnaplóból.
+  const sentLetters = (letters ?? []).filter((l) => l.sending_at);
+  const recipients = await loadLetterRecipients(supabase, sentLetters.map((l) => l.id));
+  const results = new Map(sentLetters.map((l) => [l.id, summarizeRecipients(recipients.get(l.id) ?? [], l.sending_at)]));
+  const pct = (n: number, of: number) => `${Math.round((n / of) * 100)}%`;
+  const resultLine = (id: string) => {
+    const r = results.get(id);
+    if (!r || !r.sent) return null;
+    const parts = [`kézbesítve ${pct(r.delivered, r.sent)}`];
+    if (r.tracked) parts.push(`megnyitotta ${r.opened} (${pct(r.opened, r.tracked)})`, `kattintott ${r.clicked} (${pct(r.clicked, r.tracked)})`);
+    if (r.bounced) parts.push(`visszapattant ${r.bounced}`);
+    if (r.complained) parts.push(`spam ${r.complained}`);
+    if (r.unsubscribed) parts.push(`leiratkozott ${r.unsubscribed}`);
+    return parts.join(" · ");
+  };
 
   return (
     <div>
@@ -79,6 +96,7 @@ export default async function AdminLettersPage({ searchParams }: { searchParams:
                       ? `A kiküldés nem fejeződött be (${l.sent_count} címzettnek kiment)`
                       : `Piszkozat · utoljára módosítva: ${fmtDateTime(l.updated_at)}`}
                 </p>
+                {resultLine(l.id) && <p className="mt-1 text-xs text-forest">{resultLine(l.id)}</p>}
               </div>
               <Link href={tp(`/admin/levelek/${l.id}`)} className="text-sm text-forest hover:text-gold-ink">
                 {l.sent_at ? "Eredmények" : "Szerkesztés"}

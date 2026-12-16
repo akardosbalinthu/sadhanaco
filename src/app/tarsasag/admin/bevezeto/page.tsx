@@ -1,5 +1,5 @@
 import { fmtDate, fmtDateTime, requireAdmin } from "@/lib/admin";
-import { EMAIL_ENGAGEMENT_TRACKED as TRACKED, NOT_TRACKED } from "@/lib/email-categories";
+import { NOT_TRACKED, TRACKING_SINCE_LABEL, isEngagementTracked } from "@/lib/email-categories";
 import { INTRO } from "@/lib/intro";
 import { INTRO_LETTERS } from "@/lib/intro-letters";
 import { Empty, H2 } from "../ui";
@@ -77,23 +77,30 @@ export default async function AdminIntro() {
   const pending = subs.filter((s) => !s.confirmed_at && !s.unsubscribed_at);
   const skoolClickers = new Set(sends.filter((x) => x.skool_clicked_at && x.subscriber_id).map((x) => x.subscriber_id));
 
-  // Levelenkénti összesítő
+  // Levelenkénti összesítő. A megnyitás és a kattintás aránya csak a mért (a követés bekapcsolása után kiküldött)
+  // és kézbesített levelekből számol, hogy a korábbi, nem mérhető levelek ne húzzák le.
+  const measured = (x: Send) => isEngagementTracked(x) && Boolean(x.delivered_at || x.opened_at || x.clicked_at);
   const perStep = INTRO_LETTERS.map((l, i) => {
     const rows = sends.filter((x) => x.step === i + 1);
+    const m = rows.filter(measured);
     return {
       step: i + 1,
       subject: l.subject,
       sent: rows.length,
       delivered: rows.filter((x) => x.delivered_at).length,
-      opened: rows.filter((x) => x.opened_at).length,
-      clicked: rows.filter((x) => x.clicked_at).length,
+      tracked: m.length,
+      opened: m.filter((x) => x.opened_at).length,
+      clicked: m.filter((x) => x.clicked_at).length,
       skool: rows.filter((x) => x.skool_clicked_at).length,
       bounced: rows.filter((x) => x.bounced_at || x.complained_at).length,
     };
   });
   const totalSent = sends.length;
-  const totalOpened = sends.filter((x) => x.opened_at).length;
-  const totalClicked = sends.filter((x) => x.clicked_at).length;
+  const trackedSends = sends.filter(measured);
+  const totalTracked = trackedSends.length;
+  const totalOpened = trackedSends.filter((x) => x.opened_at).length;
+  const totalClicked = trackedSends.filter((x) => x.clicked_at).length;
+  const rate = (n: number, of: number) => (of ? `${n} (${pct(n, of)})` : NOT_TRACKED);
 
   // Feliratkozónkénti adatok
   const bySub = new Map<string, Send[]>();
@@ -106,8 +113,8 @@ export default async function AdminIntro() {
     ["Befejezte", done.length],
     ["Leiratkozott", unsub.length],
     ["Megerősítésre vár", pending.length],
-    ["Megnyitási arány", TRACKED ? pct(totalOpened, totalSent) : NOT_TRACKED],
-    ["Kattintott a Skoolra", TRACKED ? skoolClickers.size : NOT_TRACKED],
+    ["Megnyitási arány", totalTracked ? pct(totalOpened, totalTracked) : NOT_TRACKED],
+    ["Kattintott a Skoolra", totalTracked ? skoolClickers.size : NOT_TRACKED],
   ];
 
   return (
@@ -116,8 +123,9 @@ export default async function AdminIntro() {
         <H2>{INTRO.name}: ingyenes bevezető</H2>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">
           {INTRO.letters} levél: üdvözlő levél a megerősítéskor, {INTRO.days} napig naponta egy lecke, a {INTRO.days + 1}. napon a továbblépő levél. A megnyitás és a kattintás a levélküldő (Resend) jelzéseiből
-          jön, 2026. december 10. óta. A megnyitás tájékoztató jellegű: egyes levelezők (például az Apple Mail) minden levelet
-          automatikusan „megnyitnak”, mások a képek letiltásával elrejtik a megnyitást.{TRACKED ? "" : " A megnyitás- és kattintáskövetés 2026. december 14. óta ki van kapcsolva (adatvédelmi okból, és mert a megnyitás amúgy is megbízhatatlan jel); ezért ezek az oszlopok „nincs mérve” feliratot mutatnak. A visszapattanás és a levélszemétnek jelölés továbbra is látszik, és leállítja a további leveleket."}
+          jön, {TRACKING_SINCE_LABEL} óta: az arányok csak az azóta kiküldött, kézbesített leveleket számolják (a „mért” levelek). A megnyitás
+          tájékoztató jellegű: egyes levelezők (például az Apple Mail) minden levelet automatikusan „megnyitnak”, mások a képek letiltásával
+          elrejtik a megnyitást. A visszapattanás és a levélszemétnek jelölés leállítja a további leveleket.
         </p>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {cards.map(([k, v]) => (
@@ -142,6 +150,7 @@ export default async function AdminIntro() {
                   <th className="py-2 pr-3 font-normal">Tárgy</th>
                   <th className="py-2 pr-3 text-right font-normal">Kiküldve</th>
                   <th className="py-2 pr-3 text-right font-normal">Kézbesítve</th>
+                  <th className="py-2 pr-3 text-right font-normal">Mért</th>
                   <th className="py-2 pr-3 text-right font-normal">Megnyitva</th>
                   <th className="py-2 pr-3 text-right font-normal">Kattintás</th>
                   <th className="py-2 pr-3 text-right font-normal">Skool</th>
@@ -155,8 +164,9 @@ export default async function AdminIntro() {
                     <td className="py-2 pr-3 text-forest">{r.subject}</td>
                     <td className="py-2 pr-3 text-right">{r.sent || "–"}</td>
                     <td className="py-2 pr-3 text-right">{r.sent ? pct(r.delivered, r.sent) : "–"}</td>
-                    <td className="py-2 pr-3 text-right">{!TRACKED ? NOT_TRACKED : r.sent ? `${r.opened} (${pct(r.opened, r.sent)})` : "–"}</td>
-                    <td className="py-2 pr-3 text-right">{!TRACKED ? NOT_TRACKED : r.sent ? `${r.clicked} (${pct(r.clicked, r.sent)})` : "–"}</td>
+                    <td className="py-2 pr-3 text-right">{r.tracked || "–"}</td>
+                    <td className="py-2 pr-3 text-right">{r.sent ? rate(r.opened, r.tracked) : "–"}</td>
+                    <td className="py-2 pr-3 text-right">{r.sent ? rate(r.clicked, r.tracked) : "–"}</td>
                     <td className="py-2 pr-3 text-right">{r.skool || "–"}</td>
                     <td className={`py-2 text-right ${r.bounced ? "text-alert" : ""}`}>{r.bounced || "–"}</td>
                   </tr>
@@ -166,8 +176,9 @@ export default async function AdminIntro() {
                   <td className="py-2 pr-3">Összesen</td>
                   <td className="py-2 pr-3 text-right">{totalSent}</td>
                   <td className="py-2 pr-3" />
-                  <td className="py-2 pr-3 text-right">{pct(totalOpened, totalSent)}</td>
-                  <td className="py-2 pr-3 text-right">{pct(totalClicked, totalSent)}</td>
+                  <td className="py-2 pr-3 text-right">{totalTracked || "–"}</td>
+                  <td className="py-2 pr-3 text-right">{totalTracked ? pct(totalOpened, totalTracked) : NOT_TRACKED}</td>
+                  <td className="py-2 pr-3 text-right">{totalTracked ? pct(totalClicked, totalTracked) : NOT_TRACKED}</td>
                   <td className="py-2 pr-3 text-right">{skoolClickers.size}</td>
                   <td className="py-2" />
                 </tr>
@@ -199,7 +210,8 @@ export default async function AdminIntro() {
                   const mine = bySub.get(s.id) ?? [];
                   const maxStep = mine.reduce((m, x) => Math.max(m, x.step), 0);
                   const st = status(s, maxStep);
-                  const opened = mine.filter((x) => x.opened_at).length;
+                  const mineTracked = mine.filter(measured);
+                  const opened = mineTracked.filter((x) => x.opened_at).length;
                   const lastOpen = mine.map((x) => x.opened_at).filter(Boolean).sort().pop();
                   const tone = { muted: "text-ink-soft", active: "text-forest", done: "text-gold-ink", off: "text-ink-soft line-through" }[st.tone];
                   return (
@@ -228,7 +240,7 @@ export default async function AdminIntro() {
                         )}
                       </td>
                       <td className="py-2 text-ink-soft">
-                        {!TRACKED ? NOT_TRACKED : mine.length ? `${opened}/${mine.length}` : "–"}
+                        {!mine.length ? "–" : mineTracked.length ? `${opened}/${mineTracked.length}` : NOT_TRACKED}
                         {lastOpen && <span className="block text-xs">utoljára {fmtDate(lastOpen)}</span>}
                       </td>
                     </tr>

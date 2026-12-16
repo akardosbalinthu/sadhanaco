@@ -15,6 +15,9 @@ export const dynamic = "force-dynamic";
  * 2026. december 14. (Resend-audit 5.2): spamjelentés, a Resend letiltása (suppressed) és tartós visszapattanás után a
  * bevezető feliratkozója leiratkozottnak számít, így a bevezető és a bevezető utáni levelek is leállnak (p_stop).
  * 2026. december 15.: a beérkező leveleket (`email.received`) továbbítjuk a Gmail-címre (`src/lib/inbound-forward.ts`).
+ * 2026. december 16. (levélkövetés): egyetlen tranzakció (`record_resend_event`), amely a Resend ismételt kézbesítését
+ * a `svix-id` alapján kiszűri, így a megnyitás- és kattintásszám nem duplázódik; visszapattanásnál, hibánál és
+ * letiltásnál az okot is rögzítjük. IP-címet és böngészőazonosítót nem tárolunk.
  */
 const INTRO_EVENTS = new Set(["email.delivered", "email.opened", "email.clicked", "email.bounced", "email.complained", "email.suppressed"]);
 
@@ -62,7 +65,7 @@ export async function POST(req: NextRequest) {
   let event: {
     type?: string;
     created_at?: string;
-    data?: { email_id?: string; to?: string[] | string; subject?: string; click?: { link?: string }; bounce?: { type?: string } };
+    data?: WebhookData & { email_id?: string; to?: string[] | string; subject?: string };
   };
   try {
     event = JSON.parse(body);
@@ -83,31 +86,47 @@ export async function POST(req: NextRequest) {
   if (!EVENTS.has(type) || !emailId) return NextResponse.json({ ignored: true });
 
   const db = createAdminClient();
-  const at = event.created_at ?? new Date().toISOString();
-  const link = event.data?.click?.link ?? "";
-  const rawTo = event.data?.to;
+  const d = event.data;
+  // A megnyitás és a kattintás saját időbélyeget is hoz; ez a pontos időpont.
+  const at = d?.open?.timestamp ?? d?.click?.timestamp ?? event.created_at ?? new Date().toISOString();
+  const rawTo = d?.to;
   const to = (Array.isArray(rawTo) ? rawTo[0] : rawTo) ?? "";
-  const subject = event.data?.subject ?? "";
-  const [intro, log] = await Promise.all([
-    INTRO_EVENTS.has(type)
-      ? db.rpc("record_intro_email_event", {
-          p_resend_id: emailId,
-          p_type: type,
-          p_at: at,
-          p_link: link,
-          p_stop: stopsSequence(type, event.data?.bounce?.type),
-        })
-      : Promise.resolve({ error: null }),
-    db.rpc("record_email_event", {
-      p_resend_id: emailId,
-      p_type: type,
-      p_at: at,
-      p_link: link,
-      p_to: to,
-      p_subject: subject,
-      p_category: categoryFromSubject(subject, to.toLowerCase() === SITE.adminEmail.toLowerCase()),
-    }),
-  ]);
-  if (intro.error || log.error) return NextResponse.json({ error: "record_failed" }, { status: 500 });
-  return NextResponse.json({ ok: true });
+  const subject = d?.subject ?? "";
+  const { data: processed, error } = await db.rpc("record_resend_event", {
+    p_event_id: id,
+    p_resend_id: emailId,
+    p_type: type,
+    p_at: at,
+    p_link: d?.click?.link ?? "",
+    p_detail: eventDetail(type, d),
+    p_to: to,
+    p_subject: subject,
+    p_category: categoryFromSubject(subject, to.toLowerCase() === SITE.adminEmail.toLowerCase()),
+    p_intro: INTRO_EVENTS.has(type),
+    p_stop: stopsSequence(type, d?.bounce?.type),
+  });
+  if (error) {
+    console.error("Resend-esemény rögzítése sikertelen", type, emailId, error.message);
+    return NextResponse.json({ error: "record_failed" }, { status: 500 });
+  }
+  return NextResponse.json({ ok: true, duplicate: processed === false });
+}
+
+type WebhookData = {
+  click?: { link?: string; timestamp?: string };
+  open?: { timestamp?: string };
+  bounce?: { type?: string; subType?: string; message?: string };
+  failed?: { reason?: string };
+  suppressed?: { type?: string; message?: string };
+};
+
+/** Az esemény rövid oka a naplóba: visszapattanás, hiba, letiltás (a levelezőszerver üzenetével). */
+function eventDetail(type: string, d: WebhookData | undefined): string {
+  if (type === "email.bounced" && d?.bounce) {
+    const kind = [d.bounce.type, d.bounce.subType].filter(Boolean).join(" / ");
+    return [kind, d.bounce.message].filter(Boolean).join(": ");
+  }
+  if (type === "email.failed") return d?.failed?.reason ?? "";
+  if (type === "email.suppressed" && d?.suppressed) return [d.suppressed.type, d.suppressed.message].filter(Boolean).join(": ");
+  return "";
 }
