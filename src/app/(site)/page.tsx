@@ -171,8 +171,9 @@ export default async function HomePage() {
                 Kardos Bálint
               </span>
               . Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. Meditálni tanítok, hogy könnyebben
-              elaludj, ki tudj kapcsolni a stresszből, szilárd alapokat építs, és a gyakorlásod ne maradjon abba. Ha
-              régóta gyakorolsz, abban segítek, hogy felfrissítsd az alapjaidat.
+              elaludj, és kipihenten indulj neki a napnak; hogy a nap végén ki tudj kapcsolni, és tényleg ott legyél
+              azokkal, akik fontosak neked; hogy a gyakorlásod szilárd alapokra épüljön, ne maradjon abba, és évek múlva
+              is megtartson. Ha régóta gyakorolsz, a felfrissített alapokkal újra elmélyülhetnek az üléseid.
             </span>
           </Link>
           <PathCtaView
