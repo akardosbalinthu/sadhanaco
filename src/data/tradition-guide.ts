@@ -2,7 +2,7 @@ import type { TraditionId } from "@/types/meditation";
 import type { MantraTraditionId } from "@/types/mantra";
 import type { BreathSchoolId } from "@/types/breathwork";
 import type { TextTradition } from "@/types/texts";
-import type { TimelineTradition } from "@/data/timeline";
+import type { TimelineEvent, TimelineTradition } from "@/data/timeline";
 import type { GlossaryCategory } from "@/types/glossary";
 
 /**
@@ -18,12 +18,18 @@ export type TraditionFamily = {
   mantras: MantraTraditionId[];
   breath: BreathSchoolId[];
   texts: TextTradition[];
+  /** Idővonal-hagyományok; a `family` jelölésű állomás csak a megjelölt családhoz tartozik. */
   timeline: TimelineTradition[];
   glossary: GlossaryCategory[];
   /** Ászanák: a teljes gyűjtemény (csak a jóga családnál). */
   asanas?: boolean;
   extra: { href: string; label: string }[];
 };
+
+/** Egy idővonal-állomás ehhez a családhoz tartozik-e (a `family` jelölés felülírja a hagyomány szerinti besorolást). */
+export function familyHasEvent(f: TraditionFamily, e: TimelineEvent): boolean {
+  return e.family ? e.family === f.id : f.timeline.includes(e.tradition);
+}
 
 export const TRADITION_FAMILIES: TraditionFamily[] = [
   {
@@ -65,7 +71,8 @@ export const TRADITION_FAMILIES: TraditionFamily[] = [
     mantras: ["dzsain", "szikh"],
     breath: [],
     texts: [],
-    timeline: ["indiai"],
+    /** Az indiai állomások a jógához tartoznak; a dzsain és a szikh állomás a `family` jelöléssel kerül ide. */
+    timeline: [],
     glossary: [],
     extra: [],
   },
@@ -79,7 +86,7 @@ export const TRADITION_FAMILIES: TraditionFamily[] = [
     breath: ["taoista"],
     texts: ["taoista"],
     timeline: ["kinai"],
-    glossary: ["egyeb-hagyomany"],
+    glossary: ["taoista"],
     extra: [],
   },
   {
@@ -92,7 +99,7 @@ export const TRADITION_FAMILIES: TraditionFamily[] = [
     breath: ["szufi"],
     texts: [],
     timeline: ["abrahami"],
-    glossary: ["egyeb-hagyomany"],
+    glossary: ["abrahami"],
     extra: [],
   },
   {

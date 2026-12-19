@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageHeader, linkClass } from "@/components/ornaments";
 import { EncyclopediaFeedback } from "@/components/encyclopedia-feedback";
 import { absoluteUrl, jsonLd, nameParts, pageMeta } from "@/lib/seo";
-import { TRADITION_FAMILIES, type TraditionFamily } from "@/data/tradition-guide";
+import { TRADITION_FAMILIES, familyHasEvent, type TraditionFamily } from "@/data/tradition-guide";
 import { MEDITATIONS } from "@/data/meditations";
 import { TRADITIONS as MED_TRADITIONS } from "@/data/meditations/taxonomy";
 import { MANTRAS } from "@/data/mantras";
@@ -19,7 +19,7 @@ import { PEOPLE } from "@/data/people";
 export const metadata = pageMeta({
   title: "A hagyományok kalauza: jóga, buddhizmus, taoizmus és a többi",
   description:
-    "Hét hagyománycsalád egy helyen: meditációk, légzéstechnikák, mantrák, klasszikus szövegek, fogalmak és történeti állomások, a Tudástár adatlapjaira linkelve.",
+    "Hat hagyománycsalád egy helyen: meditációk, légzéstechnikák, mantrák, klasszikus szövegek, fogalmak és történeti állomások, a Tudástár adatlapjaira linkelve.",
   path: "/tudastar/hagyomanyok",
 });
 
@@ -114,7 +114,7 @@ export default function TraditionGuidePage() {
 
       {TRADITION_FAMILIES.map((f) => {
         const groups = groupsOf(f);
-        const events = TIMELINE.filter((e) => f.timeline.includes(e.tradition)).length;
+        const events = TIMELINE.filter((e) => familyHasEvent(f, e)).length;
         return (
           <section key={f.id} id={f.id} aria-labelledby={`${f.id}-cim`} className="mt-16 max-w-4xl scroll-mt-24">
             <h2 id={`${f.id}-cim`} className="font-serif text-3xl text-forest">

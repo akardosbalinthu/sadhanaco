@@ -15,7 +15,8 @@ export type GlossaryCategory =
   | "eletmod"
   | "joga"
   | "buddhista"
-  | "egyeb-hagyomany";
+  | "taoista"
+  | "abrahami";
 
 export type GlossaryEntry = {
   /** URL-azonosító, ékezet nélkül. */

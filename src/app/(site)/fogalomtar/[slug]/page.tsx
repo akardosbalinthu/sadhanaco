@@ -23,7 +23,8 @@ const TITLE_CONTEXT: Record<GlossaryCategory, string> = {
   eletmod: "az életmódorvoslásban",
   joga: "a jóga hagyományában",
   buddhista: "a buddhista hagyományban",
-  "egyeb-hagyomany": "a meditációs hagyományokban",
+  taoista: "a taoista hagyományban",
+  abrahami: "a keresztény és a szúfi hagyományban",
 };
 
 export function generateStaticParams() {

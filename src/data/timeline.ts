@@ -15,6 +15,8 @@ export type TimelineEvent = {
   title: string;
   body: string;
   tradition: TimelineTradition;
+  /** A hagyományok kalauzában: ha az állomás nem a hagyomány fő családjához tartozik (például dzsain, szikh). */
+  family?: "dzsain-szikh";
   ref: TimelineRef;
 };
 
@@ -41,13 +43,13 @@ const EVENTS: TimelineEvent[] = [
   { year: -1500, label: "Kr. e. 2. évezred", tradition: "indiai", title: "Védikus himnuszok és szent szótagok", body: "A védikus kultúrában kialakul a szent szövegek pontos, ismételt recitálása, a mantrázás és a dzsapa gyökere.", ref: { kind: "meditacio", slug: "japa" } },
   { year: -700, label: "Kr. e. 8-6. század", tradition: "indiai", title: "Az upanisadok: Óm és a légzés", body: "A korai upanisadok az Óm szótagot és a légzést a befelé forduló szemlélődés tárgyaként írják le.", ref: { kind: "legzes", slug: "udgith-pranajama" } },
   { year: -650, label: "Kr. e. 7-6. század", tradition: "indiai", title: "„Nem ez, nem ez”", body: "A Brhadáranjaka-upanisad tagadó módszere (néti néti), amely később a védánta önvizsgálatának alapja lesz.", ref: { kind: "meditacio", slug: "neti-neti" } },
-  { year: -550, label: "Kr. e. 6-5. század", tradition: "indiai", title: "Mahávíra és a dzsain kiegyensúlyozottság", body: "A dzsain hagyomány a lelki kiegyensúlyozottság rendszeres gyakorlását (számájika) a laikusok fogadalmai közé emeli.", ref: { kind: "meditacio", slug: "szamajika" } },
+  { year: -550, label: "Kr. e. 6-5. század", tradition: "indiai", family: "dzsain-szikh", title: "Mahávíra és a dzsain kiegyensúlyozottság", body: "A dzsain hagyomány a lelki kiegyensúlyozottság rendszeres gyakorlását (számájika) a laikusok fogadalmai közé emeli.", ref: { kind: "meditacio", slug: "szamajika" } },
   { year: 0, tradition: "indiai", title: "Bhagavad-gítá", body: "A Mahábhárata részeként megfogalmazódik a cselekvés, a tudás és az odaadás jógája; a hatodik fejezet a meditációs ülést írja le.", ref: { kind: "szoveg", slug: "bhagavad-gita" } },
   { year: 400, tradition: "indiai", title: "Patandzsali Jóga-szútrái", body: "A klasszikus jóga alapszövege; itt jelenik meg a nyolc ág és a jóga mint az elme hullámzásainak megfékezése.", ref: { kind: "szoveg", slug: "joga-szutrak" } },
   { year: 800, label: "7-9. század", tradition: "indiai", title: "Vigjána-bhairava-tantra", body: "A kasmíri tantrikus szöveg 112 rövid figyelemgyakorlatot ír le, köztük a légzés fordulópontjainak észlelését.", ref: { kind: "meditacio", slug: "vigyana-bhairava" } },
   { year: 750, label: "8. század", tradition: "indiai", title: "Sankara és az advaita védánta", body: "Sankara rendszerezi a nem-kettősség tanítását, amelyben a „nem ez, nem ez” vizsgálódás központi szerepet kap.", ref: { kind: "meditacio", slug: "neti-neti" } },
   { year: 1450, tradition: "indiai", title: "Hatha-jóga-pradípiká", body: "Szvátmárama összefoglalja a hatha-jóga ászanáit, kumbhakáit, mudráit és bandháit; a mai légzőgyakorlatok jó része innen ered.", ref: { kind: "szoveg", slug: "hatha-joga-pradipika" } },
-  { year: 1469, tradition: "indiai", title: "Guru Nának születése", body: "A szikh hagyomány alapítója; tanításában az Isten nevére való folyamatos emlékezés (nám szimran) a fő gyakorlat.", ref: { kind: "meditacio", slug: "nam-szimran" } },
+  { year: 1469, tradition: "indiai", family: "dzsain-szikh", title: "Guru Nának születése", body: "A szikh hagyomány alapítója; tanításában az Isten nevére való folyamatos emlékezés (nám szimran) a fő gyakorlat.", ref: { kind: "meditacio", slug: "nam-szimran" } },
   { year: 1577, tradition: "indiai", title: "Satcsakra-nirúpana", body: "A hat csakra részletes leírása, amely a későbbi nyugati csakraelképzelések fő forrása lett.", ref: { kind: "meditacio", slug: "csakra-kundalini" } },
   { year: 1690, tradition: "indiai", title: "Ghéranda-szamhitá", body: "A hatha-jóga hét lépésbe rendezett kézikönyve, 32 ászanával és 25 mudrával.", ref: { kind: "szoveg", slug: "gheranda-szamhita" } },
   { year: 1861, tradition: "indiai", title: "A krija-jóga újjáéledése", body: "Láhiri Mahásaja beavatásával indul a krija-jóga modern vonala, amely 1920-tól nyugaton is ismert lesz.", ref: { kind: "meditacio", slug: "krija-joga" } },
