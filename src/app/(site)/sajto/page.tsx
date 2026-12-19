@@ -12,6 +12,7 @@ import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { CopyButton } from "./copy-button";
 import { LONG_BIO, SHORT_BIO } from "@/lib/bio";
+import { LifestyleProLink, RudraLink } from "@/components/credential-links";
 
 export const metadata = pageMeta({
   title: "Sajtó és együttműködés · Kardos Bálint",
@@ -83,8 +84,12 @@ const FACTS: [string, React.ReactNode | React.ReactNode[]][] = [
   [
     "Végzettség",
     [
-      "Jógaoktató, 500 óra (RYT-500), Rudra YogPeeth Yoga Ashram, Rishikesh, 2026",
-      "Életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant), LifestylePro Academy, 2026",
+      <>
+        Jógaoktató, 500 óra (RYT-500), <RudraLink>Rudra YogPeeth Yoga Ashram, Rishikesh</RudraLink>, 2026
+      </>,
+      <>
+        Életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant), <LifestyleProLink />, 2026
+      </>,
     ],
   ],
   [
@@ -106,7 +111,12 @@ const FACTS: [string, React.ReactNode | React.ReactNode[]][] = [
   ["Élő alkalmak", "Meditációs Estek és egynapos Tréningek Budapesten"],
   ["Online", "Upāya Társaság, rendszeres gyakorlás közösségben"],
   ["Tudástár", `${ASANAS.length} ászana, ${BREATHWORKS.length} légzéstechnika, ${MEDITATIONS.length} meditáció, ${MANTRAS.length} mantra, ${RESEARCH.length} kutatás, ${GLOSSARY.length} fogalom`],
-  ["Javasolt megnevezés", "Kardos Bálint jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant, LifestylePro)"],
+  [
+    "Javasolt megnevezés",
+    <>
+      Kardos Bálint jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant, <LifestyleProLink>LifestylePro</LifestyleProLink>)
+    </>,
+  ],
 ];
 
 /** Sajtó és együttműködés (2026. december 14., Bálint kérése): csak a láblécből és a Kapcsolatfelvétel oldalról érhető el. */

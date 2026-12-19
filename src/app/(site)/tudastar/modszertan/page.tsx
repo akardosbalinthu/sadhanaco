@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import { EVIDENCE as BREATH_EVIDENCE, CAUTION as BREATH_CAUTION } from "@/data/breathwork/taxonomy";
 import { ASANA_CAUTION } from "@/data/asanas/taxonomy";
 import { REVISIONS, huDate } from "@/data/revisions";
+import { LifestyleProLink, RudraLink } from "@/components/credential-links";
 
 /** A Tudástár módszertana (2026. december 10.): hogyan készülnek az adatlapok, mit jelentenek a jelölések, mire nem valók. */
 export const metadata = pageMeta({
@@ -229,8 +230,8 @@ export default function MethodologyPage() {
             Ki írja?
           </h2>
           <p className={p}>
-            A nevem Kardos Bálint. Jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine
-            Consultant, LifestylePro) vagyok. Az adatlapokat én állítom össze és ellenőrzöm; orvos nem vagyok, ezért orvosi kérdésben mindig az orvosod szava
+            A nevem Kardos Bálint. Jógaoktató (RYT-500, <RudraLink>Rishikesh</RudraLink>) és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine
+            Consultant, <LifestyleProLink>LifestylePro</LifestyleProLink>) vagyok. Az adatlapokat én állítom össze és ellenőrzöm; orvos nem vagyok, ezért orvosi kérdésben mindig az orvosod szava
             a döntő.
           </p>
           <p className="mt-6">

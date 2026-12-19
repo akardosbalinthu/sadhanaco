@@ -20,7 +20,7 @@ export function GET() {
   const u = (path: string) => `${base}${path}`;
   const body = `# Kardos Bálint · ${COMMUNITY.name}
 
-> Kardos Bálint jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó. Ősi jógikus légző- és meditációs gyakorlatokat tanít modern tudományos alapon: élő eseményeken Budapesten, online pedig az ${COMMUNITY.name}ban. A weboldalon magyar nyelvű, forrásolt, ingyenes Tudástár is van.
+> Kardos Bálint jógaoktató (RYT-500, [Rudra YogPeeth Yoga Ashram, Rishikesh](https://www.rudrayogpeeth.org)) és életmódorvoslás-alapú életmód-tanácsadó ([LifestylePro Academy](https://lifestylepro.hu)). Ősi jógikus légző- és meditációs gyakorlatokat tanít modern tudományos alapon: élő eseményeken Budapesten, online pedig az ${COMMUNITY.name}ban. A weboldalon magyar nyelvű, forrásolt, ingyenes Tudástár is van.
 
 Teljes, szöveges összefoglaló (bemutatkozás, élő alkalmak, a Tudástár minden adatlapja egy mondatban): ${u("/llms-full.txt")}
 

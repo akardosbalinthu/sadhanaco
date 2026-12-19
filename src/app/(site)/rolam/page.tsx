@@ -8,6 +8,7 @@ import { Sprout, WindingPath } from "@/components/illustrations";
 import { Portrait } from "@/components/portrait";
 import { VideoEmbed, type Video } from "@/components/video-embed";
 import { absoluteUrl, jsonLd, pageMeta } from "@/lib/seo";
+import { LifestyleProLink, RudraLink } from "@/components/credential-links";
 
 export const metadata = pageMeta({
   title: "Rólam · Kardos Bálint, jógaoktató és életmód-tanácsadó",
@@ -17,7 +18,7 @@ export const metadata = pageMeta({
   shareTitle: "A nevem Kardos Bálint · Az utam a légzéstől Rishikeshig",
 });
 
-type Photo = { src: string; alt: string; caption: string; width: number; height: number };
+type Photo = { src: string; alt: string; caption: React.ReactNode; width: number; height: number };
 type Station = {
   when: string;
   title: string;
@@ -169,7 +170,11 @@ const STATIONS: Station[] = [
     ],
     photos: [
       { src: "/images/rolam/nitin.webp", alt: "Kardos Bálint fehér ruhában, mellette Nitin, az első pránájáma-oktatója", caption: "Nitinnel, az első pránájáma-oktatómmal, Rishikeshben", width: 1000, height: 1333 },
-      { src: "/images/rolam/oklevel-200.webp", alt: "Kardos Bálint az oklevelével, tanáraival és társaival egy falfestmény előtt", caption: "A 200 órás képzés oklevelének átadásán, a Rudra YogPeeth Yoga Ashramban. A 300 órás rész oklevelét betegség miatt később, külön vettem át.", width: 1400, height: 1050 },
+      { src: "/images/rolam/oklevel-200.webp", alt: "Kardos Bálint az oklevelével, tanáraival és társaival egy falfestmény előtt", caption: (
+          <>
+            A 200 órás képzés oklevelének átadásán, a <RudraLink>Rudra YogPeeth Yoga Ashramban</RudraLink>. A 300 órás rész oklevelét betegség miatt később, külön vettem át.
+          </>
+        ), width: 1400, height: 1050 },
     ],
   },
 
@@ -276,7 +281,7 @@ export default function AboutPage() {
       <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <PageHeader eyebrow="Rólam" title="A nevem Kardos Bálint.">
           <p className="font-serif text-xl text-ink">
-            Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant, LifestylePro) vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
+            Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant, <LifestyleProLink>LifestylePro</LifestyleProLink>) vagyok. A légzés és a meditáció ősi gyakorlatait tanítom, a jóga
             és a modern életmódorvoslás szemléletét ötvözve.
           </p>
           <p>
@@ -495,8 +500,12 @@ export default function AboutPage() {
         <GildedCard className="bg-paper-deep/60">
           <p className="text-xs uppercase tracking-[0.16em] text-gold-ink">Végzettségeim</p>
           <ul className="mt-3 space-y-1.5 text-[15px] text-ink-soft">
-            <li>Életmódorvoslás-alapú életmód-tanácsadó (LifestylePro Academy, Lifestyle Medicine Consultant)</li>
-            <li>Jógaoktató (RYT-500, Rudra YogPeeth Yoga Ashram, Rishikesh)</li>
+            <li>
+              Életmódorvoslás-alapú életmód-tanácsadó (<LifestyleProLink />, Lifestyle Medicine Consultant)
+            </li>
+            <li>
+              Jógaoktató (RYT-500, <RudraLink>Rudra YogPeeth Yoga Ashram, Rishikesh</RudraLink>)
+            </li>
             <li>2009 óta meditálok, és 2023 óta minden nap gyakorlom az Energy of Consciousness (ECO) módszereit</li>
           </ul>
           <CertificateGallery items={CERTIFICATES} />
