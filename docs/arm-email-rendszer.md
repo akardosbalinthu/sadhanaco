@@ -25,7 +25,7 @@ Belső leírás. Kód: `src/lib/arm/`, migráció: `supabase/migrations/20261219
 | Main SOS (`sos_version` 1 vagy 2) | megerősítéskor | 16 (régi) / 14 (e01–e14, `main-sos.ts`) | napi 6:00 helyi idő |
 | Mellékszál `sub-alvas`, `sub-stressz`, `sub-kezdo`, `sub-abbamarad`, `sub-halado` | a fő sorozat után, az első érdeklődési tag szerint (napi futás) | 3 | 2 naponta |
 | Eseménybevezető `invite:<id>` | admin indítja (Levelek › Sorozatok) | 1, gombbal | |
-| Triád `triad:<id>` | gombnyomás (`/kerem`) | 3 | naponta |
+| Triád `triad:<id>` | gombnyomás (`/kerem`); ha a gombnyomáskor nincs meghirdetett időpont, a visszaigazolás ezt mondja ki (`?kesz=varolista`), és a következő eseménybevezető indításakor a 12 hónapon belül jelzők (`hr:trening` / `hr:est`) kérdező levél helyett rögtön a triádot kapják | 3 | naponta |
 | Újraaktiválás `reengage` | 90 nap aktivitás nélkül (napi futás) | 2, „maradok” gombbal | 4 naponta; utána inaktív, 12 hónap után törlés |
 
 Szabályok: címzettenként naponta legfeljebb egy sorozatlevél (18 óra), a fő sorozat alatt más sorozat nem küld,

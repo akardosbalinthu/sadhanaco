@@ -13,5 +13,7 @@ export async function confirmHandRaise(_prev: KeremState, fd: FormData): Promise
   if (!t) return { status: "error" };
   const r = await applyHandRaise(t);
   if (!r.ok) return { status: r.reason === "closed" ? "closed" : "error" };
-  redirect(`/kerem/${raw}?kesz=1`);
+  // Est vagy Tréning, amelyhez most nincs meghirdetett időpont: a visszaigazolás ezt mondja ki (?kesz=varolista).
+  const waiting = (r.key === "est" || r.key === "trening") && !r.event;
+  redirect(`/kerem/${raw}?kesz=${waiting ? "varolista" : "1"}`);
 }

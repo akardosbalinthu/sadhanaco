@@ -20,7 +20,8 @@ export default async function KeremPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { token } = await params;
-  const done = (await searchParams).kesz === "1";
+  const kesz = (await searchParams).kesz;
+  const done = kesz === "1" || kesz === "varolista";
   const t = verifyToken(token);
 
   if (!t || !isHandRaiseKey(t.k)) {
@@ -44,7 +45,7 @@ export default async function KeremPage({
     return (
       <main className="py-16">
         <PageHeader title="Köszönöm!">
-          <p>{h.done}</p>
+          <p>{kesz === "varolista" && "doneNoEvent" in h ? h.doneNoEvent : h.done}</p>
         </PageHeader>
         <p className="mt-8">
           <Link href="/" className={linkClass}>

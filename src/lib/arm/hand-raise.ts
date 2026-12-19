@@ -21,14 +21,16 @@ export const HAND_RAISES = {
     title: "Szólj a következő Meditációs Estről",
     lead: "Egy gombnyomással jelzed, hogy szeretnéd, ha szólnék, amikor meghirdetem a következő Meditációs Estet.",
     button: "Igen, szólj, amikor lesz",
-    done: "Köszönöm. Amikor meghirdetem a következő Meditációs Estet, írok.",
+    done: "Köszönöm. A következő Meditációs Est részleteit néhány rövid levélben küldöm.",
+    doneNoEvent: "Köszönöm. Most éppen nincs meghirdetett Meditációs Est, de amint kiírom a következőt, néhány rövid levélben elküldöm a részleteit.",
     consent: true,
   },
   trening: {
     title: "Kérem a Bevezető Tréning részleteit",
     lead: "Egy gombnyomással jelzed, hogy szeretnéd megkapni a következő Bevezető Tréning részleteit.",
     button: "Igen, küldd el a részleteket",
-    done: "Köszönöm. A részleteket néhány rövid levélben küldöm, amint a mostani sorozatod véget ért.",
+    done: "Köszönöm. A következő Bevezető Tréning részleteit néhány rövid levélben küldöm.",
+    doneNoEvent: "Köszönöm. Most éppen nincs meghirdetett Bevezető Tréning, de amint kiírom a következő időpontot, néhány rövid levélben elküldöm a részleteit.",
     consent: true,
   },
   esemeny: {

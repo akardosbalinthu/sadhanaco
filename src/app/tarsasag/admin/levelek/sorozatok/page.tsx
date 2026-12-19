@@ -185,7 +185,9 @@ export default async function AdminSequencesPage({ searchParams }: { searchParam
         <h3 className="font-serif text-xl text-forest">Eseménybevezető indítása</h3>
         <p className="mt-2 text-sm text-ink-soft">
           Minden elérhető címzett kap egy rövid levelet az alkalomról, egy gombbal („küldd el a részleteket”). Aki megnyomja, a
-          következő napokban három rövid levelet kap róla. Eseményenként egyszer indítható, legalább 4 nappal a kezdés előtt.
+          következő napokban három rövid levelet kap róla. Aki az elmúlt 12 hónapban már gombbal jelezte, hogy érdekli ez az
+          alkalomtípus (például akkor, amikor éppen nem volt meghirdetett időpont), a kérdező levél helyett rögtön a három
+          levelet kapja. Eseményenként egyszer indítható, legalább 4 nappal a kezdés előtt.
         </p>
         {events.length === 0 ? (
           <Empty>Nincs olyan meghirdetett alkalom, amely 4 napnál később kezdődik.</Empty>

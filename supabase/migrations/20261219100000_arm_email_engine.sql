@@ -953,6 +953,8 @@ declare
   v_n integer := 0;
   v_id uuid;
   v_kind text;
+  v_hr text;
+  v_waiting boolean;
 begin
   if not public.is_admin() then
     raise exception 'Nincs jogosultság.' using errcode = '42501';
@@ -962,11 +964,26 @@ begin
   if v_kind is null or v_kind not in ('nyilt_est', 'kepzes') then
     raise exception 'Az esemény nem található, vagy 4 napon belül kezdődik.' using errcode = 'P0001';
   end if;
-  for v_id in select s.id from public.intro_subscribers s where public._arm_reachable(s) loop
-    insert into public.sequence_enrollments (subscriber_id, sequence, trigger_tag, context, next_send_at)
-    values (v_id, 'invite:' || p_event::text, 'admin', jsonb_build_object('event', p_event),
-            public._intro_next_morning((select time_zone from public.intro_subscribers where id = v_id), now()))
-    on conflict (subscriber_id, sequence) do nothing;
+  v_hr := case v_kind when 'kepzes' then 'hr:trening' else 'hr:est' end;
+  -- Aki az elmúlt 12 hónapban gombbal jelezte, hogy érdekli ez az eseménytípus (például egy mellékszál végén, amikor
+  -- éppen nem volt meghirdetett időpont), annak megígértük a részleteket: ő kérdező meghívó helyett rögtön a triádot
+  -- kapja. A többiek a kérdező meghívót.
+  for v_id, v_waiting in
+    select s.id, exists (select 1 from public.subscriber_tags t
+                          where t.subscriber_id = s.id and t.tag = v_hr and t.last_at > now() - interval '12 months')
+      from public.intro_subscribers s where public._arm_reachable(s)
+  loop
+    if v_waiting then
+      insert into public.sequence_enrollments (subscriber_id, sequence, trigger_tag, context, next_send_at)
+      values (v_id, 'triad:' || p_event::text, v_hr, jsonb_build_object('event', p_event, 'kind', v_kind),
+              public._intro_next_morning((select time_zone from public.intro_subscribers where id = v_id), now()))
+      on conflict (subscriber_id, sequence) do nothing;
+    else
+      insert into public.sequence_enrollments (subscriber_id, sequence, trigger_tag, context, next_send_at)
+      values (v_id, 'invite:' || p_event::text, 'admin', jsonb_build_object('event', p_event),
+              public._intro_next_morning((select time_zone from public.intro_subscribers where id = v_id), now()))
+      on conflict (subscriber_id, sequence) do nothing;
+    end if;
     if found then v_n := v_n + 1; end if;
   end loop;
   return v_n;
