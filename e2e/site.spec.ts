@@ -143,6 +143,7 @@ test.describe("Élő események", () => {
         capacity: 15,
         registration_opens_at: new Date(Date.now() - 86400_000).toISOString(),
         price_external_huf: 3470,
+        members_only: false,
         is_published: true,
       })
       .select("id")
