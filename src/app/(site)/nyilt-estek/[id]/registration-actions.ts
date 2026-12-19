@@ -28,6 +28,7 @@ const schema = z
     healthConsent: z.literal("on").optional(),
     privacy: z.literal("on"),
     terms: z.literal("on"),
+    marketing: z.literal("on").optional(),
   })
   .refine((d) => d.headcount === "1 fő" || (d.companion ?? "").length >= 2, { path: ["companion"] })
   // „Nincs ilyen” választásnál a rögzített válasz „Nincs” (az admin felület és a levelek így változatlanok).
@@ -93,6 +94,7 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
     healthConsent: str("healthConsent"),
     privacy: str("privacy"),
     terms: str("terms"),
+    marketing: str("marketing"),
   });
   if (!parsed.success) {
     const k = String(parsed.error.issues[0]?.path?.[0] ?? "");
@@ -128,7 +130,8 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
   }
 
   // A keresztnév a visszaigazoló levél megszólításához („Szia Anna!”).
-  await admin.from("event_registrations").update({ guest_first_name: d.firstName }).eq("id", reg.id);
+  // Az egységes hozzájárulás a sikeres fizetés után érvényesül (finalizeOpenEveningBooking → arm_add_customer).
+  await admin.from("event_registrations").update({ guest_first_name: d.firstName, marketing_opt_in: d.marketing === "on" }).eq("id", reg.id);
 
   const { data: ev } = await admin.from("events").select("title, kind, price_external_huf").eq("id", d.eventId).single();
   const unit = ev?.price_external_huf ?? 0;

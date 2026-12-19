@@ -1,6 +1,7 @@
 "use client";
 
 import { EmailInput } from "@/components/email-input";
+import { MARKETING_CONSENT_TEXT } from "@/lib/arm/consent";
 import { Turnstile } from "@/components/turnstile";
 import { useActionState, useEffect, useState } from "react";
 import { track } from "@/components/analytics";
@@ -171,6 +172,12 @@ export function OpenEveningForm({ eventId, price, training = false }: { eventId:
             : "A részvételi díjat nem lehet visszakérni, de a jegyem átadhatom valaki másnak."}{" "}
           Ha {training ? "a Tréninget" : "az estet"} a szervező mondja le, a teljes díjat visszakapom.
         </span>
+      </label>
+
+      {/* Egységes hozzájárulás (2026. december 19.): nem kötelező, alapból nincs bejelölve. */}
+      <label className="flex items-start gap-3 text-sm text-ink-soft">
+        <input type="checkbox" name="marketing" className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />
+        <span>{MARKETING_CONSENT_TEXT} (Nem kötelező.)</span>
       </label>
 
       <p className="flex items-baseline justify-between border-t border-line pt-4 text-ink">

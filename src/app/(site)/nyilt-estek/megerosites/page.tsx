@@ -17,7 +17,7 @@ async function lookup(raw: unknown): Promise<State> {
   const token = z.string().uuid().safeParse(raw);
   if (!token.success) return { status: "invalid" };
   const { data, error } = await createAdminClient()
-    .from("open_evening_waitlist")
+    .from("intro_subscribers")
     .select("first_name, confirmed_at, unsubscribed_at, confirm_sent_at")
     .eq("confirm_token", token.data)
     .maybeSingle();

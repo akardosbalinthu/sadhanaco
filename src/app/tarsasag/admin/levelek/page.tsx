@@ -43,6 +43,11 @@ export default async function AdminLettersPage({ searchParams }: { searchParams:
         megerősítette a feliratkozását, nem iratkozott le, és a feliratkozáskor kérte a további leveleket (vagy a jelölőnégyzet
         bevezetése előtt iratkozott fel). Egy levél mindenkinek csak egyszer megy ki.
       </p>
+      <p className="mt-2 text-sm">
+        <Link href={tp("/admin/levelek/sorozatok")} className="text-forest underline">
+          Sorozatok és szegmentálás (tagek, mellékszálak, eseménybevezető) →
+        </Link>
+      </p>
       <p className="mt-3 text-sm text-forest">
         Most {finished.data ?? 0} címzett kapná meg (aki a bevezetőt már befejezte); ha a bevezető közben járókat is beleveszed:{" "}
         {all.data ?? 0}.

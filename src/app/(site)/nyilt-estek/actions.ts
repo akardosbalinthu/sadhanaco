@@ -105,7 +105,7 @@ export async function confirmOpenEveningWaitlist(_prev: WaitlistConfirmState, fd
     await sendEmail(r.email, "Szólok, amikor lesz új Meditációs Est", [
       `Kedves ${r.first_name ?? ""}!`.replace(" !", "!"),
       "Köszönöm, hogy megerősítetted. Amikor kiírok egy új Meditációs Estet, küldök róla egy rövid levelet, hogy időben lefoglalhasd a helyed.",
-      "Más levelet erre a címre nem küldök.",
+      "Időnként más ingyenes anyagaimról, cikkeimről és alkalmaimról is írok; bármelyik levél alján leiratkozhatsz.",
       `Ha mégsem szeretnél értesítést kapni, itt leiratkozhatsz: ${site}/nyilt-estek/leiratkozas?t=${r.unsubscribe_token}`,
       "Bálint",
     ], undefined, undefined, { category: "nyilt_est_ertesito" });

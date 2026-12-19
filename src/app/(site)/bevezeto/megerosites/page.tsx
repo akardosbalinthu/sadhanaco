@@ -8,7 +8,7 @@ import { IntroConfirmForm } from "./confirm-form";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Feliratkozás megerősítése · Kardos Bálint", robots: { index: false, follow: false } };
 
-type State = { status: "pending" | "confirmed" | "invalid"; firstName?: string };
+type State = { status: "pending" | "confirmed" | "invalid"; firstName?: string; intro?: boolean };
 
 /**
  * A megerősítő levél linkje ide visz. Az oldal megnyitása nem módosít semmit (2026. december 14., Resend-audit 5.1): a
@@ -19,11 +19,11 @@ async function lookup(raw: unknown): Promise<State> {
   if (!token.success) return { status: "invalid" };
   const { data, error } = await createAdminClient()
     .from("intro_subscribers")
-    .select("first_name, confirmed_at, unsubscribed_at")
+    .select("first_name, confirmed_at, unsubscribed_at, intro_requested")
     .eq("confirm_token", token.data)
     .maybeSingle();
   if (error || !data || data.unsubscribed_at) return { status: "invalid" };
-  return { status: data.confirmed_at ? "confirmed" : "pending", firstName: data.first_name };
+  return { status: data.confirmed_at ? "confirmed" : "pending", firstName: data.first_name, intro: data.intro_requested };
 }
 
 export default async function IntroConfirmPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -44,6 +44,26 @@ export default async function IntroConfirmPage({ searchParams }: { searchParams:
             , és küldök egy új megerősítő levelet.
           </p>
         </PageHeader>
+      </main>
+    );
+  }
+
+  // Bevezető nélküli névjegy (csak az egységes hozzájárulással kért levelek).
+  if (s.intro === false) {
+    return (
+      <main className="py-16">
+        <PageHeader eyebrow="Levelek" title={s.status === "pending" ? `Még egy kattintás${s.firstName ? `, ${s.firstName}` : ""}.` : `Köszönöm${s.firstName ? `, ${s.firstName}` : ""}!`}>
+          <p>
+            {s.status === "pending"
+              ? "Kattints a gombra, és megerősíted, hogy ez a te e-mail-címed."
+              : "A címed megerősítve. Időnként írok, ha van valami, amit érdemes elmondanom. Bármelyik levél alján leiratkozhatsz."}
+          </p>
+        </PageHeader>
+        {s.status === "pending" && (
+          <GildedCard className="mt-10 max-w-xl p-8">
+            <IntroConfirmForm token={token} label="Megerősítem a címem" />
+          </GildedCard>
+        )}
       </main>
     );
   }

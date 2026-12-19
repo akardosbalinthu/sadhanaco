@@ -18,7 +18,7 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
   const { data: reg, error } = await admin
     .from("event_registrations")
     .select(
-      "id, status, guest_name, guest_first_name, guest_email, seats, companion_name, phone, safety_note, price_huf, confirmation_sent_at, events(id, kind, title, description, starts_at, ends_at, location, is_online, capacity)",
+      "id, status, guest_name, guest_first_name, guest_email, marketing_opt_in, seats, companion_name, phone, safety_note, price_huf, confirmation_sent_at, events(id, kind, title, description, starts_at, ends_at, location, is_online, capacity)",
     )
     .eq("id", registrationId)
     .maybeSingle();
@@ -63,6 +63,16 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
     await notifyAdmin(admin, { ...reg, guest_name: reg.guest_name, guest_email: reg.guest_email }, ev, mail.ok).catch((e) =>
       console.error("Az admin-értesítő nem ment ki", reg.id, e),
     );
+    // Egységes lista (2026. december 19.): aki a jelentkezéskor kérte, a központi listára kerül (a fizetés igazolja a címet).
+    if (reg.marketing_opt_in) {
+      const added = await admin.rpc("arm_add_customer", {
+        p_email: reg.guest_email,
+        p_first_name: reg.guest_first_name ?? reg.guest_name.split(" ").slice(-1)[0] ?? "",
+        p_source: training ? "/elo-esemenyek/trening" : "/nyilt-estek",
+        p_tag: training ? "hr:trening" : "hr:est",
+      });
+      if (added.error) console.error("Központi listára vétel", reg.id, added.error.message);
+    }
   }
 }
 

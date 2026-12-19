@@ -9,6 +9,7 @@ import { clientIp, formLimits, TOO_MANY, withinLimits } from "@/lib/rate-limit";
 import { BOT_CHECK_FAILED, verifyTurnstile } from "@/lib/turnstile";
 import { requestIntroSubscription } from "@/lib/intro-subscribe";
 import { sendIntroLetters } from "@/lib/intro-send";
+import { ACTIVE_SOS_VERSION } from "@/lib/arm/engine";
 
 export type IntroState =
   | { status: "idle" }
@@ -94,12 +95,24 @@ export async function confirmIntro(_prev: IntroConfirmState, fd: FormData): Prom
   const { data, error } = await createAdminClient().rpc("confirm_intro", {
     p_token: token.data,
     p_time_zone: (await visitorTimeZone()) ?? undefined,
+    p_sos_version: ACTIVE_SOS_VERSION,
   });
   if (error || !data) return { status: "error" };
-  const r = data as { status: "confirmed" | "already" | "invalid"; id?: string; email?: string; first_name?: string; unsubscribe_token?: string };
+  const r = data as {
+    status: "confirmed" | "already" | "invalid";
+    id?: string;
+    email?: string;
+    first_name?: string;
+    unsubscribe_token?: string;
+    intro?: boolean;
+    sos_version?: number;
+  };
   if (r.status === "invalid") return { status: "error" };
-  if (r.status === "confirmed" && r.id && r.email && r.first_name && r.unsubscribe_token) {
-    await sendIntroLetters([{ id: r.id, email: r.email, first_name: r.first_name, step: 1, unsubscribe_token: r.unsubscribe_token }]);
+  // Bevezető nélküli névjegynél (például csak a Meditációs Est értesítőjére jelentkezett) nincs első levél.
+  if (r.status === "confirmed" && r.intro !== false && r.id && r.email && r.first_name && r.unsubscribe_token) {
+    await sendIntroLetters([
+      { id: r.id, email: r.email, first_name: r.first_name, step: 1, unsubscribe_token: r.unsubscribe_token, sos_version: r.sos_version ?? 1 },
+    ]);
   }
   redirect(`/bevezeto/megerosites?t=${token.data}&kesz=${r.status === "confirmed" ? "1" : "0"}`);
 }

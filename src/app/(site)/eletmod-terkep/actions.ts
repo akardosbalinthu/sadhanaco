@@ -14,7 +14,7 @@ import { decodeCompass, PILLAR_BY_ID, scoreCompass } from "@/lib/lifestyle-compa
 export type CompassSendState =
   | { status: "idle" }
   | { status: "error"; message: string }
-  | { status: "done"; email: string; intro: "none" | "pending" | "already" | "failed" };
+  | { status: "done"; email: string; intro: "none" | "pending" | "already" | "failed" | "letters" };
 
 const schema = z.object({
   code: z.string().regex(/^\d{14}$/),
@@ -22,6 +22,7 @@ const schema = z.object({
   email: z.string().trim().toLowerCase().email().max(200),
   privacy: z.literal("on"),
   intro: z.literal("on").optional(),
+  marketing: z.literal("on").optional(),
   remind: z.literal("on").optional(),
   prev: z.string().regex(/^\d{14}$/).optional(),
   prevSig: z.string().max(40).optional(),
@@ -45,7 +46,7 @@ export async function sendCompassResult(_prev: CompassSendState, fd: FormData): 
     const v = fd.get(k);
     return typeof v === "string" && v.trim() !== "" ? v : undefined;
   };
-  const parsed = schema.safeParse({ code: str("code"), firstName: str("firstName"), email: str("email"), privacy: str("privacy"), intro: str("intro"),
+  const parsed = schema.safeParse({ code: str("code"), firstName: str("firstName"), email: str("email"), privacy: str("privacy"), intro: str("intro"), marketing: str("marketing"),
     remind: str("remind"), prev: str("prev"), prevSig: str("prevSig") });
   if (!parsed.success) {
     const k = String(parsed.error.issues[0]?.path?.[0] ?? "");
@@ -101,10 +102,16 @@ export async function sendCompassResult(_prev: CompassSendState, fd: FormData): 
   });
   if (recErr) console.error("record_compass_request", recErr.message);
 
-  let intro: "none" | "pending" | "already" | "failed" = "none";
-  if (d.intro) {
-    const r = await requestIntroSubscription({ email: d.email, firstName: d.firstName, source: "/eletmod-terkep" });
-    intro = !r.ok ? "failed" : r.already ? "already" : "pending";
+  let intro: "none" | "pending" | "already" | "failed" | "letters" = "none";
+  if (d.intro || d.marketing) {
+    const r = await requestIntroSubscription({
+      email: d.email,
+      firstName: d.firstName,
+      source: "/eletmod-terkep",
+      intro: Boolean(d.intro),
+      marketing: Boolean(d.marketing),
+    });
+    intro = !r.ok ? "failed" : !d.intro ? (r.already ? "none" : "letters") : r.already ? "already" : "pending";
   }
   return { status: "done", email: d.email, intro };
 }

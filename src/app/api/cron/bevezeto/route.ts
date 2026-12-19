@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { bearerToken, matchesCronSecret } from "@/lib/cron-auth";
 import { sendIntroLetters } from "@/lib/intro-send";
 import { sendCompassReminders } from "@/lib/compass-reminders";
+import { runDailyMaintenance } from "@/lib/arm/engine";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -11,7 +12,8 @@ export const maxDuration = 60;
  * Napi ütemezett feladat (Vercel Cron, vercel.json). A bevezető leveleit 2026. december 10-től a negyedóránkénti
  * /api/cron/reggeli-levelek küldi reggel 6:00-kor (helyi idő); itt csak a lemaradt, már esedékes levelek mennek ki
  * (előretekintés nélkül, hogy egy levél se menjen a reggeli időpont előtt).
- * Ugyanez a futás küldi ki az Életmód-térkép esedékes négyhetes emlékeztetőit is (így nem kell újabb ütemezett feladat).
+ * Ugyanez a futás küldi ki az Életmód-térkép esedékes négyhetes emlékeztetőit is (így nem kell újabb ütemezett feladat),
+ * és itt fut a lista napi karbantartása (mellékszálak indítása, 90 nap utáni újraaktiválás, inaktív állapot).
  */
 export async function GET(req: NextRequest) {
   if (!matchesCronSecret(bearerToken(req))) {
@@ -21,5 +23,6 @@ export async function GET(req: NextRequest) {
   if (error) return NextResponse.json({ error: "claim_failed" }, { status: 500 });
   const result = await sendIntroLetters(data ?? []);
   const compass = await sendCompassReminders();
-  return NextResponse.json({ due: data?.length ?? 0, ...result, ...compass });
+  const arm = await runDailyMaintenance();
+  return NextResponse.json({ due: data?.length ?? 0, ...result, ...compass, ...arm });
 }

@@ -118,18 +118,30 @@ export type WaitlistRow = {
   last_notified_at: string | null;
 };
 
-/** Az értesítési lista (admin RLS: csak olvasás). Hibánál üres lista, hogy az oldal többi része működjön. */
+/**
+ * A Meditációs Est értesítőjét kifejezetten kérők (admin RLS: csak olvasás). 2026. december 19. óta egyetlen központi
+ * lista van (`intro_subscribers`); az értesítőt kérőket az `int:est` tag jelöli. Hibánál üres lista.
+ */
 export async function fetchWaitlist(supabase: AdminClient): Promise<WaitlistRow[]> {
+  const tags = await supabase.from("subscriber_tags").select("subscriber_id").eq("tag", "int:est").limit(5000);
+  if (tags.error) {
+    console.error("Az értesítési lista nem tölthető be:", tags.error.message);
+    return [];
+  }
+  const ids = new Set((tags.data ?? []).map((t) => t.subscriber_id));
+  if (!ids.size) return [];
   const { data, error } = await supabase
-    .from("open_evening_waitlist")
-    .select("id, created_at, first_name, email, source, confirmed_at, unsubscribed_at, last_notified_at")
+    .from("intro_subscribers")
+    .select("id, created_at, first_name, email, source, confirmed_at, unsubscribed_at, last_sent_at")
     .order("created_at", { ascending: false })
     .limit(5000);
   if (error) {
     console.error("Az értesítési lista nem tölthető be:", error.message);
     return [];
   }
-  return data ?? [];
+  return (data ?? [])
+    .filter((r) => ids.has(r.id))
+    .map((r) => ({ ...r, unsubscribed_at: r.unsubscribed_at ?? null, last_notified_at: r.last_sent_at }));
 }
 
 /** A bevezető név nélküli napi összesítőjének egy sora (a 30 napos törlés után is megmarad). */

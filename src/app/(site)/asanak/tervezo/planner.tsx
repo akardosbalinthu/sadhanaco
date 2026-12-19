@@ -1,6 +1,7 @@
 "use client";
 
 import { EmailInput } from "@/components/email-input";
+import { MARKETING_CONSENT_TEXT } from "@/lib/arm/consent";
 import { Turnstile } from "@/components/turnstile";
 import Link from "next/link";
 import { useActionState, useEffect, useMemo, useState } from "react";
@@ -245,6 +246,7 @@ function PlanGate({ code, sessions }: { code: string; sessions: number }) {
               </p>
             )}
             {state.intro === "already" && <p>{INTRO.name}: erre a címre már jönnek a bevezető levelei.</p>}
+            {state.intro === "letters" && <p>A leveleimhez külön levélben kérem, hogy erősítsd meg a címed.</p>}
             {state.intro === "failed" && (
               <p className="text-alert">
                 A bevezetőre most nem sikerült feliratkoznod; később az oldal alján lévő űrlappal megpróbálhatod újra.
@@ -279,6 +281,10 @@ function PlanGate({ code, sessions }: { code: string; sessions: number }) {
                 Két héten át naponta egy rövid levél, néhány perces gyakorlattal: előbb a test átmozgatása, aztán a nyugodt
                 légzés, végül a meditáció alapjai. Bármikor leiratkozhatsz.
               </span>
+            </label>
+            <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
+              <input name="marketing" type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />
+              <span>{MARKETING_CONSENT_TEXT}</span>
             </label>
             <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
               <input name="privacy" type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />

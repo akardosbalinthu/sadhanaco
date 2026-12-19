@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
   let event: {
     type?: string;
     created_at?: string;
-    data?: WebhookData & { email_id?: string; to?: string[] | string; subject?: string };
+    data?: WebhookData & { email_id?: string; to?: string[] | string; subject?: string; from?: string };
   };
   try {
     event = JSON.parse(body);
@@ -80,6 +80,12 @@ export async function POST(req: NextRequest) {
       console.error("Beérkező levél továbbítása sikertelen", emailId, result.error);
       // Hibánál 500: a Resend újrapróbálja; az idempotenciakulcs miatt nem megy ki kétszer.
       return NextResponse.json({ error: "forward_failed" }, { status: result.retry ? 500 : 200 });
+    }
+    // ARM: a válasz a legerősebb aktivitási jel (engaged:reply). Csak a listán már szereplő címnél rögzül valami.
+    const fromAddr = /<([^<>\s]+@[^<>\s]+)>/.exec(event.data?.from ?? "")?.[1] ?? (event.data?.from ?? "").trim();
+    if (/^[^\s@]+@[^\s@]+$/.test(fromAddr)) {
+      const tagged = await createAdminClient().rpc("tag_subscriber_by_email", { p_email: fromAddr.toLowerCase(), p_tag: "engaged:reply", p_via: "valasz" });
+      if (tagged.error) console.error("Válasz tagelése", tagged.error.message);
     }
     return NextResponse.json({ ok: true, forwarded: result.id ?? null });
   }

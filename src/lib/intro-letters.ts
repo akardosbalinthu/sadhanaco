@@ -31,7 +31,7 @@ type Block =
 export type IntroLetter = { subject: string; preview: string; blocks: Block[] };
 
 /** Biztonsági lábléc: minden levél végén megjelenik, hogy a később bekapcsolódó vagy az első levelet kihagyó olvasó is lássa. */
-const SAFETY_NOTE =
+export const SAFETY_NOTE =
   "Ha bármelyik feladat közben fájdalmat érzel, szédülsz, zsibbadást érzel, vagy kellemetlenül érzed magad, hagyd abba, és lélegezz természetesen. Ha a befelé figyelés erős félelmet, régi emlékeket vagy nehéz érzelmeket hoz, nyisd ki a szemed, érezd a talpad, és hagyd abba a mai gyakorlást. Ha várandós vagy, krónikus betegséggel élsz, vagy pszichés kezelés alatt állsz, a feladatok előtt kérdezd meg az orvosodat. Ha lelki krízisben vagy, hívd a 116-123-as lelki elsősegély-vonalat, vagy a 112-t. A levelek nem helyettesítik az orvosi vizsgálatot és kezelést.";
 
 /** „27 dollártól (kb. 9 000 Ft)”: a legolcsóbb havi tagság, a Skool-árazás szerint (`MEMBERSHIPS`). */
@@ -49,7 +49,7 @@ const eveningsUrl = "https://akardosbalint.hu/elo-esemenyek#nyilt-estek";
  * Az 1. levél a megerősítéskor megy, ez a 0. nap, ezért annak a tárgyában nincs jelölés; a 2–15. levél az 1–14. nap.
  */
 /** A légzéses leckék megállási szabálya (a Tudástár légzés-adatlapjainak „Mikor hagyd abba azonnal?” részével összhangban). */
-const STOP_BREATH =
+export const STOP_BREATH =
   "Ha szédülsz, ha zsibbadást vagy bizsergést érzel az ujjaidban vagy a szád körül, vagy ha úgy érzed, nem kapsz elég levegőt, hagyd abba a számolást, és lélegezz természetesen. Ezek a túl mély légzés jelei: ilyenkor lélegezz kisebbeket, ne mélyebbeket. Ha jobban vagy, rövidebb számolással próbáld újra. Ha mellkasi fájdalmat vagy szorítást érzel, ne folytasd, és kérj orvosi segítséget.";
 
 export const introDayLabel = (step: number) =>

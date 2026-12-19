@@ -1,6 +1,7 @@
 "use client";
 
 import { EmailInput } from "@/components/email-input";
+import { MARKETING_CONSENT_TEXT } from "@/lib/arm/consent";
 import { Turnstile } from "@/components/turnstile";
 import { useActionState, useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -79,10 +80,7 @@ export function IntroSignupForm({ source, onDone }: { source: string; onDone?: (
       </label>
       <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
         <input name="marketing" type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-forest" />
-        <span>
-          A bevezető után is kérek leveleket az új Meditációs Estekről, Tréningekről, szakmai cikkekről, egyéb ingyenes
-          anyagokról és az Upāya Társaságról.
-        </span>
+        <span>{MARKETING_CONSENT_TEXT}</span>
       </label>
       {state.status === "error" && (
         <p role="alert" className="text-sm text-alert">

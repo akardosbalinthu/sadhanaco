@@ -179,14 +179,14 @@ export type Database = {
                   ]
                 },"intro_subscribers": {
                   Row: {
-                    "confirm_reminders": number,"last_reminder_at": string | null,"confirm_sent_at": string | null,"confirm_token": string,"confirmed_at": string | null,"created_at": string,"email": string,"first_name": string,"id": string,"last_sent_at": string | null,"marketing_consent_at": string | null,"marketing_consent_source": string | null,"legacy_followup_at": string | null,"send_failures": number,"next_send_at": string | null,"next_step": number | null,"privacy_consent_at": string,"source": string | null,"time_zone": string | null,"unsubscribe_token": string,"unsubscribed_at": string | null
+                    "confirm_reminders": number,"intro_requested": boolean,"sos_version": number,"status": string,"inactive_at": string | null,"last_engaged_at": string | null,"last_reminder_at": string | null,"confirm_sent_at": string | null,"confirm_token": string,"confirmed_at": string | null,"created_at": string,"email": string,"first_name": string,"id": string,"last_sent_at": string | null,"marketing_consent_at": string | null,"marketing_consent_source": string | null,"legacy_followup_at": string | null,"send_failures": number,"next_send_at": string | null,"next_step": number | null,"privacy_consent_at": string,"source": string | null,"time_zone": string | null,"unsubscribe_token": string,"unsubscribed_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"marketing_consent_at"?: string | null,"marketing_consent_source"?: string | null,"legacy_followup_at"?: string | null,"send_failures"?: number,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                    "confirm_reminders"?: number,"intro_requested"?: boolean,"sos_version"?: number,"status"?: string,"inactive_at"?: string | null,"last_engaged_at"?: string | null,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"marketing_consent_at"?: string | null,"marketing_consent_source"?: string | null,"legacy_followup_at"?: string | null,"send_failures"?: number,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
                   }
                   Update: {
-                    "confirm_reminders"?: number,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"marketing_consent_at"?: string | null,"marketing_consent_source"?: string | null,"legacy_followup_at"?: string | null,"send_failures"?: number,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
+                    "confirm_reminders"?: number,"intro_requested"?: boolean,"sos_version"?: number,"status"?: string,"inactive_at"?: string | null,"last_engaged_at"?: string | null,"last_reminder_at"?: string | null,"confirm_sent_at"?: string | null,"confirm_token"?: string,"confirmed_at"?: string | null,"created_at"?: string,"email"?: string,"first_name"?: string,"id"?: string,"last_sent_at"?: string | null,"marketing_consent_at"?: string | null,"marketing_consent_source"?: string | null,"legacy_followup_at"?: string | null,"send_failures"?: number,"next_send_at"?: string | null,"next_step"?: number | null,"privacy_consent_at"?: string,"source"?: string | null,"time_zone"?: string | null,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null
                   }
                   Relationships: [
                     
@@ -485,14 +485,14 @@ isOneToOne: true
                   ]
                 },"event_registrations": {
                   Row: {
-                    "attended_at": string | null,"cancelled_at": string | null,"companion_name": string | null,"confirmation_sent_at": string | null,"created_at": string,"details_purged_at": string | null,"event_id": string,"form_forwarded_at": string | null,"guest_email": string | null,"guest_first_name": string | null,"guest_name": string | null,"health_consent_at": string | null,"hold_expires_at": string | null,"id": string,"is_member_seat": boolean,"phone": string | null,"price_huf": number,"safety_note": string | null,"seats": number,"status": Database["public"]['Enums']["registration_status"],"tier_at_booking": Database["public"]['Enums']["membership_tier"] | null,"user_id": string | null
+                    "attended_at": string | null,"marketing_opt_in": boolean,"cancelled_at": string | null,"companion_name": string | null,"confirmation_sent_at": string | null,"created_at": string,"details_purged_at": string | null,"event_id": string,"form_forwarded_at": string | null,"guest_email": string | null,"guest_first_name": string | null,"guest_name": string | null,"health_consent_at": string | null,"hold_expires_at": string | null,"id": string,"is_member_seat": boolean,"phone": string | null,"price_huf": number,"safety_note": string | null,"seats": number,"status": Database["public"]['Enums']["registration_status"],"tier_at_booking": Database["public"]['Enums']["membership_tier"] | null,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "attended_at"?: string | null,"cancelled_at"?: string | null,"companion_name"?: string | null,"confirmation_sent_at"?: string | null,"created_at"?: string,"details_purged_at"?: string | null,"event_id": string,"form_forwarded_at"?: string | null,"guest_email"?: string | null,"guest_first_name"?: string | null,"guest_name"?: string | null,"health_consent_at"?: string | null,"hold_expires_at"?: string | null,"id"?: string,"is_member_seat": boolean,"phone"?: string | null,"price_huf"?: number,"safety_note"?: string | null,"seats"?: number,"status": Database["public"]['Enums']["registration_status"],"tier_at_booking"?: Database["public"]['Enums']["membership_tier"] | null,"user_id"?: string | null
+                    "attended_at"?: string | null,"marketing_opt_in"?: boolean,"cancelled_at"?: string | null,"companion_name"?: string | null,"confirmation_sent_at"?: string | null,"created_at"?: string,"details_purged_at"?: string | null,"event_id": string,"form_forwarded_at"?: string | null,"guest_email"?: string | null,"guest_first_name"?: string | null,"guest_name"?: string | null,"health_consent_at"?: string | null,"hold_expires_at"?: string | null,"id"?: string,"is_member_seat": boolean,"phone"?: string | null,"price_huf"?: number,"safety_note"?: string | null,"seats"?: number,"status": Database["public"]['Enums']["registration_status"],"tier_at_booking"?: Database["public"]['Enums']["membership_tier"] | null,"user_id"?: string | null
                   }
                   Update: {
-                    "attended_at"?: string | null,"cancelled_at"?: string | null,"companion_name"?: string | null,"confirmation_sent_at"?: string | null,"created_at"?: string,"details_purged_at"?: string | null,"event_id"?: string,"form_forwarded_at"?: string | null,"guest_email"?: string | null,"guest_first_name"?: string | null,"guest_name"?: string | null,"health_consent_at"?: string | null,"hold_expires_at"?: string | null,"id"?: string,"is_member_seat"?: boolean,"phone"?: string | null,"price_huf"?: number,"safety_note"?: string | null,"seats"?: number,"status"?: Database["public"]['Enums']["registration_status"],"tier_at_booking"?: Database["public"]['Enums']["membership_tier"] | null,"user_id"?: string | null
+                    "attended_at"?: string | null,"marketing_opt_in"?: boolean,"cancelled_at"?: string | null,"companion_name"?: string | null,"confirmation_sent_at"?: string | null,"created_at"?: string,"details_purged_at"?: string | null,"event_id"?: string,"form_forwarded_at"?: string | null,"guest_email"?: string | null,"guest_first_name"?: string | null,"guest_name"?: string | null,"health_consent_at"?: string | null,"hold_expires_at"?: string | null,"id"?: string,"is_member_seat"?: boolean,"phone"?: string | null,"price_huf"?: number,"safety_note"?: string | null,"seats"?: number,"status"?: Database["public"]['Enums']["registration_status"],"tier_at_booking"?: Database["public"]['Enums']["membership_tier"] | null,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -915,6 +915,62 @@ isOneToOne: false
                   }
                   Update: {
                     "id"?: string,"created_at"?: string,"email"?: string,"first_name"?: string,"source"?: string | null,"privacy_consent_at"?: string,"unsubscribe_token"?: string,"unsubscribed_at"?: string | null,"last_notified_at"?: string | null,"confirm_token"?: string,"confirm_sent_at"?: string | null,"confirmed_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"subscriber_tags": {
+                  Row: {
+                    "subscriber_id": string,"tag": string,"first_at": string,"last_at": string,"hits": number,"via": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "subscriber_id"?: string,"tag"?: string,"first_at"?: string,"last_at"?: string,"hits"?: number,"via"?: string | null
+                  }
+                  Update: {
+                    "subscriber_id"?: string,"tag"?: string,"first_at"?: string,"last_at"?: string,"hits"?: number,"via"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"sequence_enrollments": {
+                  Row: {
+                    "id": string,"subscriber_id": string,"sequence": string,"step": number,"status": string,"next_send_at": string | null,"locked_until": string | null,"failures": number,"trigger_tag": string | null,"context": Json,"created_at": string,"completed_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"subscriber_id"?: string,"sequence"?: string,"step"?: number,"status"?: string,"next_send_at"?: string | null,"locked_until"?: string | null,"failures"?: number,"trigger_tag"?: string | null,"context"?: Json,"created_at"?: string,"completed_at"?: string | null
+                  }
+                  Update: {
+                    "id"?: string,"subscriber_id"?: string,"sequence"?: string,"step"?: number,"status"?: string,"next_send_at"?: string | null,"locked_until"?: string | null,"failures"?: number,"trigger_tag"?: string | null,"context"?: Json,"created_at"?: string,"completed_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"sequence_sends": {
+                  Row: {
+                    "id": number,"enrollment_id": string | null,"subscriber_id": string | null,"sequence": string,"step": number,"resend_id": string | null,"sent_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: number,"enrollment_id"?: string | null,"subscriber_id"?: string | null,"sequence"?: string,"step"?: number,"resend_id"?: string | null,"sent_at"?: string
+                  }
+                  Update: {
+                    "id"?: number,"enrollment_id"?: string | null,"subscriber_id"?: string | null,"sequence"?: string,"step"?: number,"resend_id"?: string | null,"sent_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"link_clicks": {
+                  Row: {
+                    "id": number,"subscriber_id": string | null,"link_key": string,"letter": string | null,"suspect": boolean,"at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: number,"subscriber_id"?: string | null,"link_key"?: string,"letter"?: string | null,"suspect"?: boolean,"at"?: string
+                  }
+                  Update: {
+                    "id"?: number,"subscriber_id"?: string | null,"link_key"?: string,"letter"?: string | null,"suspect"?: boolean,"at"?: string
                   }
                   Relationships: [
                     
@@ -2178,13 +2234,13 @@ isOneToOne: false
 { Args: { "p_limit": number }; Returns: { "code": string,"email": string,"first_name": string }[]
                            },
 "subscribe_intro":
-{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_marketing"?: boolean,"p_source": string }; Returns: Json
+{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_marketing"?: boolean,"p_source": string,"p_intro"?: boolean }; Returns: Json
                            },
 "confirm_intro":
-{ Args: { "p_time_zone"?: string; "p_token": string }; Returns: Json
+{ Args: { "p_time_zone"?: string; "p_token": string; "p_sos_version"?: number }; Returns: Json
                            },
 "claim_intro_due":
-{ Args: { "p_horizon": string,"p_limit": number }; Returns: { "email": string,"first_name": string,"id": string,"step": number,"unsubscribe_token": string }[]
+{ Args: { "p_horizon": string,"p_limit": number }; Returns: { "email": string,"first_name": string,"id": string,"step": number,"unsubscribe_token": string,"sos_version": number }[]
                            },
 "log_emails":
 { Args: { "p_rows": Json }; Returns: undefined
@@ -2226,7 +2282,7 @@ isOneToOne: false
 { Args: { "p_token": string }; Returns: boolean
                            },
 "subscribe_open_evening_waitlist":
-{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_marketing"?: boolean,"p_source": string }; Returns: Json
+{ Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_source": string }; Returns: Json
                            },
 "unsubscribe_open_evening_waitlist":
 { Args: { "p_token": string }; Returns: boolean
@@ -2236,6 +2292,51 @@ isOneToOne: false
                            },
 "confirm_open_evening_waitlist":
 { Args: { "p_token": string }; Returns: Json
+                           },
+"tag_subscriber":
+{ Args: { "p_subscriber": string,"p_tag": string,"p_via"?: string }; Returns: boolean
+                           },
+"tag_subscriber_by_email":
+{ Args: { "p_email": string,"p_tag": string,"p_via"?: string }; Returns: boolean
+                           },
+"arm_grant_consent":
+{ Args: { "p_subscriber": string,"p_source": string }; Returns: boolean
+                           },
+"arm_subscriber":
+{ Args: { "p_subscriber": string }; Returns: { "id": string,"email": string,"first_name": string,"unsubscribe_token": string,"reachable": boolean,"consented": boolean,"in_main": boolean,"time_zone": string | null }[]
+                           },
+"arm_enroll":
+{ Args: { "p_subscriber": string,"p_sequence": string,"p_trigger"?: string,"p_context"?: Json,"p_delay"?: string }; Returns: boolean
+                           },
+"arm_stop":
+{ Args: { "p_subscriber": string,"p_sequence": string }; Returns: boolean
+                           },
+"claim_sequence_due":
+{ Args: { "p_limit": number }; Returns: { "enrollment_id": string,"subscriber_id": string,"sequence": string,"step": number,"context": Json,"email": string,"first_name": string,"unsubscribe_token": string }[]
+                           },
+"arm_advance":
+{ Args: { "p_enrollment": string,"p_sent": boolean,"p_resend_id"?: string,"p_next_delay"?: string }; Returns: undefined
+                           },
+"arm_record_click":
+{ Args: { "p_subscriber": string,"p_link": string,"p_letter": string,"p_suspect"?: boolean }; Returns: boolean
+                           },
+"arm_enroll_reengagement":
+{ Args: { "p_limit"?: number }; Returns: number
+                           },
+"arm_mark_inactive":
+{ Args: never; Returns: number
+                           },
+"arm_add_customer":
+{ Args: { "p_email": string,"p_first_name": string,"p_source": string,"p_tag": string }; Returns: boolean
+                           },
+"arm_enroll_sub_sos":
+{ Args: { "p_limit"?: number }; Returns: number
+                           },
+"arm_start_event_invite":
+{ Args: { "p_event": string }; Returns: number
+                           },
+"arm_overview":
+{ Args: never; Returns: Json
                            },
 "rate_limit_hit":
 { Args: { "p_bucket": string,"p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean

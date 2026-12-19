@@ -6,8 +6,17 @@ import { renderIntroLetter } from "@/lib/intro-letters";
 import { resolvedSiteUrl } from "@/lib/site";
 import { INTRO } from "@/lib/intro";
 import { loadTrainings, type TrainingItem } from "@/lib/trainings";
+import { renderMainSosV2 } from "@/lib/arm/engine";
 
-export type IntroDue = { id: string; email: string; first_name: string; step: number; unsubscribe_token: string };
+export type IntroDue = {
+  id: string;
+  email: string;
+  first_name: string;
+  step: number;
+  unsubscribe_token: string;
+  /** A fő sorozat változata: 1 = a 16 leveles A Jelenlét Alapjai, 2 = az ARM 3.0 szerinti 14 leveles sorozat. */
+  sos_version?: number | null;
+};
 
 const site = () => resolvedSiteUrl().replace(/\/$/, "");
 
@@ -25,7 +34,7 @@ export async function sendIntroLetters(items: IntroDue[]) {
   let failed = 0;
   // A továbblépő (utolsó) levélbe a legközelebbi egynapos tréning adatai kerülnek.
   let training: TrainingItem | null = null;
-  if (items.some((it) => it.step === INTRO.letters)) {
+  if (items.some((it) => it.step === INTRO.letters && it.sos_version !== 2)) {
     training = (await loadTrainings().catch(() => []))[0] ?? null;
   }
   for (let i = 0; i < items.length; i += 100) {
@@ -33,7 +42,10 @@ export async function sendIntroLetters(items: IntroDue[]) {
     const messages: BulkMessage[] = chunk.map((it) => {
       const page = `${site()}/bevezeto/leiratkozas?t=${it.unsubscribe_token}`;
       const oneClick = `${site()}/api/bevezeto/leiratkozas?t=${it.unsubscribe_token}`;
-      const { subject, html, text } = renderIntroLetter(it.step, it.first_name, page, { training });
+      const { subject, html, text } =
+        it.sos_version === 2
+          ? renderMainSosV2(it.step, { id: it.id, first_name: it.first_name }, page)
+          : renderIntroLetter(it.step, it.first_name, page, { training });
       return {
         to: it.email,
         subject,

@@ -14,7 +14,7 @@ import { decodeAnswers, GOAL_OPTIONS, TIME_OPTIONS } from "@/lib/asana-planner";
 export type PlanSendState =
   | { status: "idle" }
   | { status: "error"; message: string }
-  | { status: "done"; email: string; intro: "none" | "pending" | "already" | "failed" };
+  | { status: "done"; email: string; intro: "none" | "pending" | "already" | "failed" | "letters" };
 
 const schema = z.object({
   code: z.string().regex(/^\d{7}-[0-9a-z]{1,3}$/),
@@ -22,6 +22,7 @@ const schema = z.object({
   email: z.string().trim().toLowerCase().email().max(200),
   privacy: z.literal("on"),
   intro: z.literal("on").optional(),
+  marketing: z.literal("on").optional(),
 });
 
 const MESSAGES: Record<string, string> = {
@@ -42,7 +43,7 @@ export async function sendPlan(_prev: PlanSendState, fd: FormData): Promise<Plan
     const v = fd.get(k);
     return typeof v === "string" && v.trim() !== "" ? v : undefined;
   };
-  const parsed = schema.safeParse({ code: str("code"), firstName: str("firstName"), email: str("email"), privacy: str("privacy"), intro: str("intro") });
+  const parsed = schema.safeParse({ code: str("code"), firstName: str("firstName"), email: str("email"), privacy: str("privacy"), intro: str("intro"), marketing: str("marketing") });
   if (!parsed.success) {
     const k = String(parsed.error.issues[0]?.path?.[0] ?? "");
     return { status: "error", message: MESSAGES[k] ?? "Kérlek, ellenőrizd a megadott adatokat." };
@@ -86,10 +87,16 @@ export async function sendPlan(_prev: PlanSendState, fd: FormData): Promise<Plan
   });
   if (recErr) console.error("record_asana_plan_request", recErr.message);
 
-  let intro: "none" | "pending" | "already" | "failed" = "none";
-  if (d.intro) {
-    const r = await requestIntroSubscription({ email: d.email, firstName: d.firstName, source: "/asanak/tervezo" });
-    intro = !r.ok ? "failed" : r.already ? "already" : "pending";
+  let intro: "none" | "pending" | "already" | "failed" | "letters" = "none";
+  if (d.intro || d.marketing) {
+    const r = await requestIntroSubscription({
+      email: d.email,
+      firstName: d.firstName,
+      source: "/asanak/tervezo",
+      intro: Boolean(d.intro),
+      marketing: Boolean(d.marketing),
+    });
+    intro = !r.ok ? "failed" : !d.intro ? (r.already ? "none" : "letters") : r.already ? "already" : "pending";
   }
   return { status: "done", email: d.email, intro };
 }
