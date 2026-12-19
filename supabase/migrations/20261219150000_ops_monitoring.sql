@@ -170,3 +170,25 @@ as $$
 $$;
 revoke execute on function public.purge_app_errors() from public, anon, authenticated;
 select cron.schedule('purge-app-errors', '19 4 * * *', $$select public.purge_app_errors()$$);
+
+-- -----------------------------------------------------------------------------
+-- 5. Javítás: a visszatérítés rögzíthető a számlatételen (a 2026. december 19-i webhookteszt találta meg).
+--    A számlatétel továbbra sem írható át; csak a sorszám és a visszatérítés adatai változhatnak, a visszatérített
+--    összeg csak nőhet, és nem lehet több a tétel összegénél.
+-- -----------------------------------------------------------------------------
+create or replace function public.guard_invoice_update()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if (to_jsonb(new) - array['provider_invoice_id', 'provider_invoice_number', 'refunded_huf', 'refunded_at'])
+     is distinct from (to_jsonb(old) - array['provider_invoice_id', 'provider_invoice_number', 'refunded_huf', 'refunded_at']) then
+    raise exception 'Rögzített számlatétel nem módosítható; csak a számla sorszáma írható be.' using errcode = '42501';
+  end if;
+  if new.refunded_huf < old.refunded_huf or new.refunded_huf > new.amount_huf then
+    raise exception 'A visszatérített összeg csak nőhet, és nem lehet több a tétel összegénél.' using errcode = '23514';
+  end if;
+  return new;
+end;
+$$;
