@@ -151,11 +151,14 @@ Részletek: `docs/ARCULAT.md`, `docs/hangnem.md`, `docs/stilus-utmutato.md`.
   után 1 év, hibák 30 nap, CSP-jelzések 60 nap, látogatottság 25 hónap, levélnapló 13 hónap.
 - **Tesztek és CI** (`.github/workflows/ci.yml`): minden feltöltésnél típusok, lint, adatellenőrzők; pull requestnél,
   kézi indításra és éjjel (az alapértelmezett ágon) helyi Supabase-szel pgTAP (`supabase/tests/database`), Stripe
-  webhook-teszt (`tests/webhook.test.ts`) és böngészős tesztek (Playwright, `e2e/`, Resend-utánzattal). Ez a
+  webhook-teszt (`tests/webhook.test.ts`) és böngészős tesztek (Playwright, `e2e/`, Resend- és Stripe-utánzattal, a
+  fizetés teljes útjával: `e2e/payment.spec.ts`). Ez a
   költségmentes próbakörnyezet: éles adat, levél és fizetés nem érintett. Új funkcióhoz teszt is jár.
 - **Mentés:** `.github/workflows/backup.yml` naponta titkosított adatbázis-mentés (30 nap), ha a `SUPABASE_DB_URL` és a
   `BACKUP_PASSPHRASE` titok be van állítva. Az ütemezett GitHub-futások csak az alapértelmezett ágon indulnak.
 - **Migrációk:** `supabase/migrations/`, üres adatbázison is le kell futniuk (a CI ellenőrzi).
+- **Régi tagsági rendszer:** táblái a `legacy_archive` sémában (API nem éri el), 2027. január 19-én a
+  `drop-legacy-archive` pg_cron feladat véglegesen törli. Régi függvény, trigger, ütemezés nincs; ezekre nem építünk.
 
 ## 7. Nyitott teendők Bálintnál (2026. december 19.)
 
