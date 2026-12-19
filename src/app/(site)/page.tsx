@@ -170,9 +170,9 @@ export default async function HomePage() {
               <span className="font-medium text-forest underline decoration-gold/40 underline-offset-4 transition-colors duration-300 group-hover:decoration-gold">
                 Kardos Bálint
               </span>
-              . Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. A keleti jóga gyakorlataival, a
-              nyugati kutatásokra építve megtanítom, hogyan ébredhetsz kipihenten, hogyan őrizheted meg a nyugalmad a legfeszültebb helyzetben is, és hogyan válhat ez a
-              hétköznapjaid részévé.
+              . Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. Jógikus gyakorlatokkal, az
+              orvostudományi kutatások eredményeire építve megtanítom, hogyan ébredhetsz kipihenten, őrizheted meg a
+              nyugalmad a leginkább embert próbáló helyzetekben is, és válhat ez a működés a hétköznapjaid részévé.
             </span>
           </Link>
           <PathCtaView
