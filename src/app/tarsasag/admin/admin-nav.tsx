@@ -16,6 +16,7 @@ const ITEMS = [
   { href: "/fiokok", label: "Fiókok" },
   { href: "/adatvedelem", label: "Adatvédelem" },
   { href: "/biztonsag", label: "Biztonság" },
+  { href: "/rendszer", label: "Rendszer" },
 ];
 
 /** Az admin alrészek menüje; a számok csak tájékoztatnak (nincs villogó jelvény). */

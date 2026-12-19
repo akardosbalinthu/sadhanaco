@@ -41,7 +41,7 @@ export function opsAlertParagraphs(a: Alerts): string[] {
   }
   if (a.cron.length) out.push(`Adatbázis-feladat hibával állt le: ${a.cron.slice(0, 5).map((c) => `${c.job} (${fmt(c.at)})`).join(", ")}.`);
   for (const e of a.errors.slice(0, 8)) out.push(`Új hiba itt: ${e.route} (${e.kind}, ${e.hits}×): ${e.message}`);
-  if (a.errors.length > 8) out.push(`És még ${a.errors.length - 8} új hiba (admin › Áttekintés).`);
+  if (a.errors.length > 8) out.push(`És még ${a.errors.length - 8} új hiba (admin › Rendszer).`);
   return out;
 }
 

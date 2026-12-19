@@ -43,7 +43,7 @@ async function newEvent(kind: "nyilt_est" | "kepzes", capacity: number) {
 
 async function reserve(eventId: string, email: string) {
   const { data, error } = await admin.rpc("reserve_open_evening", {
-    p_event_id: eventId, p_name: "Teszt Vendég", p_email: email, p_seats: 1, p_companion: "", p_phone: "", p_health: "", p_consent: true,
+    p_event_id: eventId, p_name: "Teszt Vendég", p_email: email, p_seats: 1, p_companion: "", p_phone: "", p_health: "Nincs", p_consent: true,
   });
   assert.equal(error, null);
   return (data as unknown as { id: string }).id;

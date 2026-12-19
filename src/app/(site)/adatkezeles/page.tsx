@@ -210,8 +210,8 @@ const sections: LegalSection[] = [
       <p>
         Az adatbázisunkban minden táblán sorszintű jogosultság-ellenőrzés működik, a kapcsolat titkosított (HTTPS), a
         hang- és videóanyagok rövid ideig érvényes, aláírt linken érhetők el.
-        A rendszer működési hibáit (például egy sikertelen belső hívás időpontját és
-        hibaüzenetét) 30 napig naplózzuk, hogy a hibákat észrevegyük. Az adatokhoz csak a feladatukhoz szükséges
+        A rendszer működési hibáit (például egy sikertelen belső hívás vagy egy oldal hibájának időpontját és
+        hibaüzenetét, az üzenetben szereplő e-mail-címek nélkül) 30 napig naplózzuk, hogy a hibákat észrevegyük. Az adatokhoz csak a feladatukhoz szükséges
         mértékben férünk hozzá.
       </p>
     ),
