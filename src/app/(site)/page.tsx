@@ -170,10 +170,8 @@ export default async function HomePage() {
               <span className="font-medium text-forest underline decoration-gold/40 underline-offset-4 transition-colors duration-300 group-hover:decoration-gold">
                 Kardos Bálint
               </span>
-              . Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. Meditálni tanítok, hogy könnyebben
-              elaludj, és kipihenten indulj neki a napnak; hogy a nap végén ki tudj kapcsolni, és tényleg ott legyél
-              azokkal, akik fontosak neked; hogy a gyakorlásod szilárd alapokra épüljön, ne maradjon abba, és évek múlva
-              is megtartson. Ha régóta gyakorolsz, a felfrissített alapokkal újra elmélyülhetnek az üléseid.
+              . Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. Meditálni tanítok, hogy kipihenten
+              ébredj, este tényleg jelen legyél a szeretteid mellett, és a gyakorlásod évekig megtartson.
             </span>
           </Link>
           <PathCtaView
