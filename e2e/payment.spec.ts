@@ -26,16 +26,22 @@ async function newEvent(kind: "nyilt_est" | "kepzes", price: number, capacity = 
   return data.id as string;
 }
 
+/** Az oldalon az ingyenes alapozó feliratkozója is ott van (oldalsáv), ezért a jelentkezési űrlapra szűkítünk. */
+function regForm(page: Page) {
+  return page.locator("form").filter({ has: page.getByRole("button", { name: "Tovább a fizetéshez" }) });
+}
+
 async function fillAndPay(page: Page, path: string, email: string, opts: { training?: boolean } = {}) {
   await page.goto(path);
-  await page.locator('input[name="lastName"]').fill("Teszt");
-  await page.locator('input[name="firstName"]').fill("Anna");
-  await page.locator('input[name="email"]').fill(email);
-  if (!opts.training) await page.locator('input[name="headcount"][value="1 fő"]').check();
-  await page.locator('input[name="healthStatus"][value="nincs"]').check();
-  await page.locator('input[name="privacy"]').check();
-  await page.locator('input[name="terms"]').check();
-  await page.getByRole("button", { name: "Tovább a fizetéshez" }).click();
+  const form = regForm(page);
+  await form.locator('input[name="lastName"]').fill("Teszt");
+  await form.locator('input[name="firstName"]').fill("Anna");
+  await form.locator('input[name="email"]').fill(email);
+  if (!opts.training) await form.locator('input[name="headcount"][value="1 fő"]').check();
+  await form.locator('input[name="healthStatus"][value="nincs"]').check();
+  await form.locator('input[name="privacy"]').check();
+  await form.locator('input[name="terms"]').check();
+  await form.getByRole("button", { name: "Tovább a fizetéshez" }).click();
   // A szerver a helyet lefoglalja, majd a Stripe fizetési oldalára irányít.
   await expect(page).toHaveURL(/127\.0\.0\.1:4011\/pay\/cs_test_mock_/);
   const sessionId = new URL(page.url()).pathname.split("/").pop()!;
@@ -158,21 +164,28 @@ test.describe("Fizetés", () => {
     await fillAndPay(page, `/nyilt-estek/${eventId}`, uniqueEmail("ujra"));
   });
 
-  test("betelt esemény: nem indul fizetés", async ({ page }) => {
+  test("betelt esemény: nem indul fizetés", async ({ page, context }) => {
     const eventId = await newEvent("nyilt_est", 3470, 1);
     created.push(eventId);
-    await fillAndPay(page, `/nyilt-estek/${eventId}`, uniqueEmail("elso"));
-    // A második jelentkező ugyanarra az egy helyre: hibaüzenet, átirányítás nélkül.
+    // A második jelentkező már kitöltötte az űrlapot, amikor az egyetlen helyet közben más lefoglalja.
     await page.goto(`/nyilt-estek/${eventId}`);
-    await page.locator('input[name="lastName"]').fill("Teszt");
-    await page.locator('input[name="firstName"]').fill("Béla");
-    await page.locator('input[name="email"]').fill(uniqueEmail("masodik"));
-    await page.locator('input[name="headcount"][value="1 fő"]').check();
-    await page.locator('input[name="healthStatus"][value="nincs"]').check();
-    await page.locator('input[name="privacy"]').check();
-    await page.locator('input[name="terms"]').check();
-    await page.getByRole("button", { name: "Tovább a fizetéshez" }).click();
+    const f = regForm(page);
+    await f.locator('input[name="lastName"]').fill("Teszt");
+    await f.locator('input[name="firstName"]').fill("Béla");
+    await f.locator('input[name="email"]').fill(uniqueEmail("masodik"));
+    await f.locator('input[name="headcount"][value="1 fő"]').check();
+    await f.locator('input[name="healthStatus"][value="nincs"]').check();
+    await f.locator('input[name="privacy"]').check();
+    await f.locator('input[name="terms"]').check();
+    const other = await context.newPage();
+    await other.setExtraHTTPHeaders({ "x-forwarded-for": "198.51.100.251" });
+    await fillAndPay(other, `/nyilt-estek/${eventId}`, uniqueEmail("elso"));
+    await other.close();
+    await f.getByRole("button", { name: "Tovább a fizetéshez" }).click();
     await expect(page.getByRole("alert").first()).toBeVisible();
     await expect(page).toHaveURL(new RegExp(`/nyilt-estek/${eventId}`));
+    // Az oldal újratöltve már a betelt állapotot mutatja, jelentkezési űrlap nélkül.
+    await page.reload();
+    await expect(regForm(page)).toHaveCount(0);
   });
 });
