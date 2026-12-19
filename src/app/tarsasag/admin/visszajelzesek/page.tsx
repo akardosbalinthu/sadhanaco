@@ -5,7 +5,7 @@ import { Empty, H2 } from "../ui";
 /**
  * Résztvevői visszajelzések a Meditációs Est és a Tréning után (2026. december 19., Bálint kérése). A link a másnapi
  * köszönőlevélben érkezik (src/lib/event-feedback.ts). Idézni csak azt a választ szabad, amelynél a résztvevő
- * hozzájárult (névtelenül vagy keresztnévvel), és csak szó szerint (src/lib/testimonials.ts).
+ * hozzájárult (névtelenül vagy keresztnévvel), és csak tartalmi változtatás nélkül (src/lib/testimonials.ts).
  */
 export const dynamic = "force-dynamic";
 
@@ -55,7 +55,7 @@ export default async function AdminFeedback() {
         <H2>Visszajelzések</H2>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">
           A Meditációs Est és a Tréning résztvevői a másnapi köszönőlevélben kapnak egy egyedi linket. Jelentkezésenként egy kitöltés,
-          amelyet 90 napig módosíthatnak. Idézni csak azt a választ szabad, amelynél hozzájárultak, és csak szó szerint. A nem
+          amelyet 90 napig módosíthatnak. Idézni csak azt a választ szabad, amelynél hozzájárultak, és csak tartalmi változtatás nélkül. A nem
           idézhető válaszok 2 év után törlődnek; az idézhetők a hozzájárulás visszavonásáig maradnak.
         </p>
         <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">

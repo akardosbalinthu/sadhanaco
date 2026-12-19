@@ -73,4 +73,4 @@ export type TestimonialChoice = (typeof TESTIMONIAL_OPTIONS)[number]["value"];
 
 /** A hozzájárulás szövege az űrlapon (az adatkezelési tájékoztató #visszajelzes sorával összhangban). */
 export const TESTIMONIAL_NOTE =
-  "Ha igennel válaszolsz, a szöveges válaszaidat és a pontszámaidat szó szerint, változtatás nélkül idézhetem a weboldalamon és a leveleimben. A hozzájárulásodat bármikor visszavonhatod egy e-maillel, és akkor az idézetet leveszem.";
+  "Ha igennel válaszolsz, a szöveges válaszaidat és a pontszámaidat tartalmi változtatás nélkül idézhetem a weboldalamon és a leveleimben. A hozzájárulásodat bármikor visszavonhatod egy e-maillel, és akkor az idézetet leveszem.";
