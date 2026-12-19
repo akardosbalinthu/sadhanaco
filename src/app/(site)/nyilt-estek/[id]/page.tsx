@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createPublicClient } from "@/lib/supabase/public";
 import { formatEventDate, formatHuf, formatTime } from "@/lib/site";
-import { OpenEveningForm, TrackPaidRegistration } from "./registration-form";
+import { Suspense } from "react";
+import { OpenEveningForm, PaymentCancelNotice, PaymentOutcome, TrackPaidRegistration } from "./registration-form";
 import { CompassDivider, GildedCard } from "@/components/ornaments";
 import { EventDescription } from "@/components/event-description";
 import { EVENING_SHARE_IMAGE, jsonLd, openEveningLd, pageMeta } from "@/lib/seo";
@@ -33,15 +34,11 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   });
 }
 
-export default async function OpenEveningPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ fizetes?: string }>;
-}) {
+// Percenként frissül, fizetés és admin-módosítás után azonnal (revalidatePath); a `?fizetes=` jelzést a böngésző kezeli.
+export const revalidate = 60;
+
+export default async function OpenEveningPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { fizetes } = await searchParams;
   const event = await loadEvent(id);
   if (!event) notFound();
   const price = event.price_external_huf ?? 0;
@@ -87,24 +84,24 @@ export default async function OpenEveningPage({
       <CompassDivider className="my-12" />
 
       <GildedCard ornate className="mx-auto max-w-lg p-8">
-        {fizetes === "sikeres" ? (
-          <div role="status" className="space-y-3 leading-relaxed">
-            <TrackPaidRegistration />
-            <p className="font-serif text-2xl text-forest">Köszönöm, megkaptam a jelentkezésed.</p>
-            <p className="text-ink-soft">
-              A fizetés sikeres volt. Néhány percen belül e-mailben is elküldöm a visszaigazolást. Szeretettel várlak!
-            </p>
-          </div>
-        ) : event.seats_left === 0 ? (
+        {(() => {
+          const success = (
+            <div role="status" className="space-y-3 leading-relaxed">
+              <TrackPaidRegistration />
+              <p className="font-serif text-2xl text-forest">Köszönöm, megkaptam a jelentkezésed.</p>
+              <p className="text-ink-soft">
+                A fizetés sikeres volt. Néhány percen belül e-mailben is elküldöm a visszaigazolást. Szeretettel várlak!
+              </p>
+            </div>
+          );
+          const rest = event.seats_left === 0 ? (
           <p className="text-ink-soft">Erre az alkalomra minden hely betelt. A következő estekről a Meditációs Estek oldalán kérhetsz értesítést.</p>
         ) : event.registration_open && paid ? (
           <>
             <h2 className="mb-5 text-center font-serif text-3xl text-forest">Foglald le a helyed</h2>
-            {fizetes === "megszakitva" && (
-              <p role="status" className="mb-6 rounded-md border border-line px-4 py-3 text-sm text-ink-soft">
-                A fizetés nem fejeződött be, ezért a helyed nincs lefoglalva. Ha szeretnél jönni, küldd el újra az űrlapot.
-              </p>
-            )}
+            <Suspense fallback={null}>
+              <PaymentCancelNotice />
+            </Suspense>
             <p className="mb-6 text-sm leading-relaxed text-ink-soft">
               A részvételi díj <span className="text-forest">{formatHuf(price)}/fő</span>, amelyet a jelentkezéskor
               bankkártyával fizetsz (Stripe). Egy jelentkezéssel legfeljebb két jegyet vehetsz. Ha mégsem tudsz eljönni,
@@ -114,7 +111,13 @@ export default async function OpenEveningPage({
           </>
         ) : (
           <p className="text-ink-soft">Erre az alkalomra most nem lehet jelentkezni.</p>
-        )}
+          );
+          return (
+            <Suspense fallback={rest}>
+              <PaymentOutcome success={success}>{rest}</PaymentOutcome>
+            </Suspense>
+          );
+        })()}
       </GildedCard>
     </main>
   );

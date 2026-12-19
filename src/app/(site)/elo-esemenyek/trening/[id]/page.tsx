@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarDays, CalendarPlus, Clock, MapPin, ShieldCheck, Ticket } from "lucide-react";
 import { formatEventDate, formatHuf, resolvedSiteUrl } from "@/lib/site";
-import { OpenEveningForm, TrackPaidRegistration } from "../../../nyilt-estek/[id]/registration-form";
+import { Suspense } from "react";
+import { OpenEveningForm, PaymentCancelNotice, PaymentOutcome, TrackPaidRegistration } from "../../../nyilt-estek/[id]/registration-form";
 import { buttonPrimary, CompassDivider, GildedCard } from "@/components/ornaments";
 import { CtaLabel, trainingCtaLabel } from "@/components/path-cta";
 import { EventDescription } from "@/components/event-description";
@@ -24,7 +25,8 @@ import {
 } from "@/lib/trainings";
 import { venueAddress, venueOf } from "@/lib/venues";
 
-export const dynamic = "force-dynamic"; // a betelt állapot mindig friss legyen
+// Percenként frissül, fizetés és admin-módosítás után azonnal (revalidatePath); a `?fizetes=` jelzést a böngésző kezeli.
+export const revalidate = 60;
 
 /** A tréning adatai; a cache miatt a metaadat és az oldal egyetlen lekérdezésen osztozik. */
 const load = cache(loadTraining);
@@ -43,20 +45,33 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 const link = "inline-flex min-h-10 items-center gap-1.5 text-forest underline decoration-gold/50 underline-offset-4 hover:text-gold-ink";
 
-export default async function TrainingPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ fizetes?: string }>;
-}) {
+export default async function TrainingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { fizetes } = await searchParams;
   const t = await load(id);
   if (!t?.id) notFound();
   const price = t.price_external_huf ?? 0;
   // A jelentkezési űrlap ugyanezzel a feltétellel jelenik meg (lásd lent); a felső és a középső gomb csak ekkor látszik.
   const canRegister = t.seats_left !== 0 && t.registration_open && price > 0;
+  // A jelentkezési rész; a sikeres fizetés utáni köszönetet a böngésző mutatja (`PaymentOutcome`).
+  const registration =
+    t.seats_left === 0 ? (
+      <p className="text-ink-soft">Erre a Tréningre minden hely betelt. Ha szeretnéd, hogy szóljak a következőről, írj nekem.</p>
+    ) : t.registration_open && price > 0 ? (
+      <>
+        <h2 className="mb-5 text-center font-serif text-3xl text-forest">Foglald le a helyed</h2>
+        <Suspense fallback={null}>
+          <PaymentCancelNotice />
+        </Suspense>
+        <p className="mb-6 text-sm leading-relaxed text-ink-soft">
+          A részvételi díj <span className="text-forest">{formatHuf(price)}/fő</span>, amelyet a jelentkezéskor bankkártyával
+          fizetsz (Stripe). Ha valakivel együtt jönnél, ő is töltse ki az űrlapot. Ha úgy érzed, nem érte meg, szólj a Tréning végén,
+          és visszakapod a teljes díjat.
+        </p>
+        <OpenEveningForm eventId={t.id} price={price} training />
+      </>
+    ) : (
+      <p className="text-ink-soft">Erre a Tréningre most nem lehet jelentkezni.</p>
+    );
   const page = `${resolvedSiteUrl().replace(/\/$/, "")}${trainingPath(t.id)}`;
   const cal = trainingCalendar({ ...t, id: t.id }, page);
 
@@ -277,37 +292,23 @@ export default async function TrainingPage({
 
       <GildedCard ornate className="mx-auto max-w-lg p-8">
         <div id="jelentkezes" className="scroll-mt-24">
-          {fizetes === "sikeres" ? (
-            <div role="status" className="space-y-3 leading-relaxed">
-              <TrackPaidRegistration event="trening-jelentkezes" />
-              <p className="font-serif text-2xl text-forest">Köszönöm, megkaptam a jelentkezésed.</p>
-              <p className="text-ink-soft">
-                A fizetés sikeres volt. Néhány percen belül e-mailben is elküldöm a visszaigazolást. Nagyon örülök, hogy jössz!
-              </p>
-            </div>
-          ) : t.seats_left === 0 ? (
-            <p className="text-ink-soft">Erre a Tréningre minden hely betelt. Ha szeretnéd, hogy szóljak a következőről, írj nekem.</p>
-          ) : t.registration_open && price > 0 ? (
-            <>
-              <h2 className="mb-5 text-center font-serif text-3xl text-forest">Foglald le a helyed</h2>
-              {fizetes === "megszakitva" && (
-                <p role="status" className="mb-6 rounded-md border border-line px-4 py-3 text-sm text-ink-soft">
-                  A fizetés nem fejeződött be, ezért a helyed nincs lefoglalva. Ha szeretnél jönni, küldd el újra az űrlapot.
-                </p>
-              )}
-              <p className="mb-6 text-sm leading-relaxed text-ink-soft">
-                A részvételi díj <span className="text-forest">{formatHuf(price)}/fő</span>, amelyet a jelentkezéskor bankkártyával
-                fizetsz (Stripe). Ha valakivel együtt jönnél, ő is töltse ki az űrlapot. Ha úgy érzed, nem érte meg, szólj a Tréning végén,
-                és visszakapod a teljes díjat.
-              </p>
-              <OpenEveningForm eventId={t.id} price={price} training />
-            </>
-          ) : (
-            <p className="text-ink-soft">Erre a Tréningre most nem lehet jelentkezni.</p>
-          )}
+          <Suspense fallback={registration}>
+            <PaymentOutcome success={<TrainingSuccess />}>{registration}</PaymentOutcome>
+          </Suspense>
         </div>
       </GildedCard>
-
     </main>
+  );
+}
+
+function TrainingSuccess() {
+  return (
+    <div role="status" className="space-y-3 leading-relaxed">
+      <TrackPaidRegistration event="trening-jelentkezes" />
+      <p className="font-serif text-2xl text-forest">Köszönöm, megkaptam a jelentkezésed.</p>
+      <p className="text-ink-soft">
+        A fizetés sikeres volt. Néhány percen belül e-mailben is elküldöm a visszaigazolást. Nagyon örülök, hogy jössz!
+      </p>
+    </div>
   );
 }

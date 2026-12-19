@@ -4,6 +4,8 @@ import { bearerToken, matchesCronSecret } from "@/lib/cron-auth";
 import { sendIntroLetters } from "@/lib/intro-send";
 import { runSequences } from "@/lib/arm/engine";
 import { runCustomerLetters } from "@/lib/event-customer-letters";
+import { heartbeat, sendOpsAlerts } from "@/lib/ops-alerts";
+import { recordAppError } from "@/lib/app-errors";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -11,7 +13,7 @@ export const maxDuration = 60;
 /**
  * Negyedóránkénti futás (2026. december 10.): az ingyenes bevezető esedékes levelei, minden feliratkozónak a saját helyi
  * ideje szerinti reggel 6:00-kor (az időpontot az adatbázis számolja: _intro_next_morning). Előretekintés nincs, csak a már
- * esedékes levelek mennek. Utána a többi sorozat (mellékszálak, eseménybevezető, újraaktiválás: src/lib/arm/engine.ts), végül a Meditációs Est és a Tréning résztvevőinek emlékeztetője és köszönőlevele (src/lib/event-customer-letters.ts, csak nappal). Az adatbázis ütemezője hívja (pg_cron + pg_net) a Vaultban tárolt kulccsal; a CRON_SECRET is jó.
+ * esedékes levelek mennek. Utána a többi sorozat (mellékszálak, eseménybevezető, újraaktiválás: src/lib/arm/engine.ts), végül a Meditációs Est és a Tréning résztvevőinek emlékeztetője és köszönőlevele (src/lib/event-customer-letters.ts, csak nappal). Óránként egyszer a gyors riasztás is innen megy (src/lib/ops-alerts.ts). Az adatbázis ütemezője hívja (pg_cron + pg_net) a Vaultban tárolt kulccsal; a CRON_SECRET is jó.
  */
 export async function GET(req: NextRequest) {
   const token = bearerToken(req);
@@ -30,6 +32,7 @@ export async function GET(req: NextRequest) {
     sequences = await runSequences();
   } catch (e) {
     console.error("Sorozatlevelek", e);
+    await recordAppError("/api/cron/reggeli-levelek", `Sorozatlevelek: ${e instanceof Error ? e.message : String(e)}`, "cron");
     sequences = { sequenceError: "failed" };
   }
   let customers: Awaited<ReturnType<typeof runCustomerLetters>> | { customerError: string };
@@ -37,7 +40,11 @@ export async function GET(req: NextRequest) {
     customers = await runCustomerLetters();
   } catch (e) {
     console.error("Résztvevői levelek", e);
+    await recordAppError("/api/cron/reggeli-levelek", `Résztvevői levelek: ${e instanceof Error ? e.message : String(e)}`, "cron");
     customers = { customerError: "failed" };
   }
-  return NextResponse.json({ due: data?.length ?? 0, ...intro, ...sequences, ...customers });
+  // Óránként egyszer (az óra első negyedében) gyors riasztás, ha valami elromlott (src/lib/ops-alerts.ts).
+  const alerts = new Date().getUTCMinutes() < 15 ? await sendOpsAlerts() : { opsAlerts: "skipped" };
+  await heartbeat("reggeli-levelek", 1);
+  return NextResponse.json({ due: data?.length ?? 0, ...intro, ...sequences, ...customers, ...alerts });
 }

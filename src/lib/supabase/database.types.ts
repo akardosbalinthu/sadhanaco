@@ -1037,6 +1037,48 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"app_errors": {
+                  Row: {
+                    "fingerprint": string,"route": string,"message": string,"kind": string,"hits": number,"first_at": string,"last_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "fingerprint": string,"route": string,"message": string,"kind"?: string,"hits"?: number,"first_at"?: string,"last_at"?: string
+                  }
+                  Update: {
+                    "fingerprint"?: string,"route"?: string,"message"?: string,"kind"?: string,"hits"?: number,"first_at"?: string,"last_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"ops_heartbeats": {
+                  Row: {
+                    "name": string,"last_at": string,"max_gap": unknown,"alerted_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "name": string,"last_at"?: string,"max_gap": unknown,"alerted_at"?: string | null
+                  }
+                  Update: {
+                    "name"?: string,"last_at"?: string,"max_gap"?: unknown,"alerted_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"ops_alert_state": {
+                  Row: {
+                    "id": number,"last_at": string,"quota_alert_day": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: number,"last_at"?: string,"quota_alert_day"?: string | null
+                  }
+                  Update: {
+                    "id"?: number,"last_at"?: string,"quota_alert_day"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"stripe_events": {
                   Row: {
                     "error": string | null,"id": string,"locked_at": string | null,"payload": Json | null,"processed_at": string | null,"received_at": string,"type": string
@@ -2427,6 +2469,21 @@ isOneToOne: false
                            },
 "registration_refunded":
 { Args: { "p_registration_id": string }; Returns: boolean
+                           },
+"record_app_error":
+{ Args: { "p_route": string; "p_message": string; "p_kind"?: string }; Returns: undefined
+                           },
+"ops_heartbeat":
+{ Args: { "p_name": string; "p_max_gap": unknown }; Returns: undefined
+                           },
+"claim_ops_alerts":
+{ Args: { "p_email_daily_limit"?: number }; Returns: Json
+                           },
+"ops_usage":
+{ Args: never; Returns: Json
+                           },
+"purge_app_errors":
+{ Args: never; Returns: undefined
                            },
 "ops_daily_report":
 { Args: never; Returns: Json

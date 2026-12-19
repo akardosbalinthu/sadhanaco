@@ -14,9 +14,11 @@ export function liveWebhookDeps(): WebhookDeps {
     admin,
     async finalizeOpenEvening(registrationId) {
       await finalizeOpenEveningBooking(admin, registrationId);
-      // Az Élő események oldal gyorsítótárazott: a fizetés után a betelt állapot azonnal látsszon.
+      // Az eseményoldalak gyorsítótárazottak: a fizetés után a betelt állapot azonnal látsszon.
       try {
         revalidatePath("/elo-esemenyek");
+        revalidatePath("/nyilt-estek/[id]", "page");
+        revalidatePath("/elo-esemenyek/trening/[id]", "page");
       } catch {
         /* teszt vagy kérésen kívüli futás */
       }

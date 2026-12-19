@@ -61,6 +61,33 @@ export function opsReportParagraphs(r: Report): string[] {
   return out;
 }
 
+type Usage = {
+  db_bytes: number;
+  emails_today: number;
+  emails_30d: number;
+  errors_24h: number;
+  error_samples: { route: string; message: string; hits: number }[];
+  stale: { name: string; last_at: string }[];
+};
+
+/** Az ingyenes csomagok korlátai; fizetős csomagnál a Vercelben átállíthatók. */
+const DB_LIMIT_MB = Number(process.env.OPS_DB_LIMIT_MB) || 500;
+const EMAIL_MONTHLY_LIMIT = Number(process.env.OPS_EMAIL_MONTHLY_LIMIT) || 3000;
+
+/** Keretek (80% fölött szól), napi hibák és kimaradt futások. */
+export function usageParagraphs(u: Usage): string[] {
+  const out: string[] = [];
+  const mb = Math.round(u.db_bytes / 1024 / 1024);
+  if (mb >= DB_LIMIT_MB * 0.8) out.push(`Adatbázis: ${mb} MB a ${DB_LIMIT_MB} MB-os keretből. A keret elérésekor a Supabase csak olvasható módba vált.`);
+  if (u.emails_30d >= EMAIL_MONTHLY_LIMIT * 0.8) out.push(`Levelek: az elmúlt 30 napban ${u.emails_30d} levél ment ki a havi ${EMAIL_MONTHLY_LIMIT}-es keretből.`);
+  if (u.errors_24h > 0) {
+    const s = u.error_samples.map((e) => `${e.route} (${e.hits}×): ${e.message.slice(0, 120)}`).join("; ");
+    out.push(`Szerveroldali hibák az elmúlt 24 órában: ${u.errors_24h}. ${s}`);
+  }
+  for (const x of u.stale) out.push(`Kimaradt futás: „${x.name}” utoljára ${fmt(x.last_at)}-kor futott.`);
+  return out;
+}
+
 export async function sendOpsReport(): Promise<{ opsReport: "sent" | "nothing" | "failed" }> {
   const admin = createAdminClient();
   const { data, error } = await admin.rpc("ops_daily_report");
@@ -70,6 +97,8 @@ export async function sendOpsReport(): Promise<{ opsReport: "sent" | "nothing" |
   }
   const report = data as unknown as Report;
   const paragraphs = opsReportParagraphs(report);
+  const { data: usage } = await admin.rpc("ops_usage");
+  if (usage) paragraphs.push(...usageParagraphs(usage as unknown as Usage));
   if (!paragraphs.length) return { opsReport: "nothing" };
   await sendEmail(
     SITE.adminEmail,

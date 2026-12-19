@@ -3,7 +3,8 @@
 import { EmailInput } from "@/components/email-input";
 import { MARKETING_CONSENT_TEXT } from "@/lib/arm/consent";
 import { Turnstile } from "@/components/turnstile";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useState, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
 import { track } from "@/components/analytics";
 import { buttonPrimary, inputClass } from "@/components/ornaments";
 import { keepFields } from "@/lib/keep-fields";
@@ -208,4 +209,24 @@ export function TrackPaidRegistration({ event = "nyilt-est-jelentkezes" }: { eve
     track(event);
   }, [event]);
   return null;
+}
+
+/**
+ * A Stripe-ről visszatérő `?fizetes=` paraméter kezelése a böngészőben (rendszeraudit, 2026. december 19.): így az esemény-
+ * és a Tréning-oldal gyorsítótárból szolgálható ki, nem kell minden kérésnél újra elkészíteni. `<Suspense>` kell köré,
+ * a tartaléka a `children` (a szerveren a jelentkezési rész készül el).
+ */
+export function PaymentOutcome({ success, children }: { success: ReactNode; children: ReactNode }) {
+  const outcome = useSearchParams().get("fizetes");
+  return <>{outcome === "sikeres" ? success : children}</>;
+}
+
+/** „A fizetés nem fejeződött be” jelzés a Stripe-ról megszakítva visszatérőnek. `<Suspense fallback={null}>` kell köré. */
+export function PaymentCancelNotice() {
+  if (useSearchParams().get("fizetes") !== "megszakitva") return null;
+  return (
+    <p role="status" className="mb-6 rounded-md border border-line px-4 py-3 text-sm text-ink-soft">
+      A fizetés nem fejeződött be, ezért a helyed nincs lefoglalva. Ha szeretnél jönni, küldd el újra az űrlapot.
+    </p>
+  );
 }

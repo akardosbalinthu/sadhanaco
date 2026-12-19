@@ -5,7 +5,7 @@ do $$
 declare v text;
 begin
   select body into v from public.blog_posts where slug = 'hogyan-kezdj-el-meditalni';
-  if v is null then raise exception 'A cikk nem található.'; end if;
+  if v is null then raise notice 'A cikk nincs az adatbázisban (például üres teszt-adatbázis), a javítás kimarad.'; return; end if;
   if position($q$Ez egy jól alátámasztott, biztonságos eszköz a figyelem és a stressz kezeléséhez.$q$ in v) = 0 then raise exception 'Hiányzó szöveg: %', left($q$Ez egy jól alátámasztott, biztonságos eszköz a figyelem és a stressz kezeléséhez.$q$, 40); end if;
   v := replace(v, $q$Ez egy jól alátámasztott, biztonságos eszköz a figyelem és a stressz kezeléséhez.$q$, $q$A legtöbb ember számára jól alátámasztott, biztonságos eszköz a figyelem és a stressz kezeléséhez.$q$);
   if position($q$Jó, ha a gondolataid nagyon pörögnek, mert a testérzetek kapaszkodót adnak. Az adatlap:$q$ in v) = 0 then raise exception 'Hiányzó szöveg: %', left($q$Jó, ha a gondolataid nagyon pörögnek, mert a testérzetek kapaszkodót adnak. Az adatlap:$q$, 40); end if;

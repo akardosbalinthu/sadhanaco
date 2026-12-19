@@ -5,6 +5,7 @@ import { sendIntroLetters } from "@/lib/intro-send";
 import { sendCompassReminders } from "@/lib/compass-reminders";
 import { runDailyMaintenance } from "@/lib/arm/engine";
 import { sendOpsReport } from "@/lib/ops-report";
+import { heartbeat, sendOpsAlerts } from "@/lib/ops-alerts";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -27,5 +28,7 @@ export async function GET(req: NextRequest) {
   const compass = await sendCompassReminders();
   const arm = await runDailyMaintenance();
   const ops = await sendOpsReport();
-  return NextResponse.json({ due: data?.length ?? 0, ...result, ...compass, ...arm, ...ops });
+  const alerts = await sendOpsAlerts();
+  await heartbeat("bevezeto", 26);
+  return NextResponse.json({ due: data?.length ?? 0, ...result, ...compass, ...arm, ...ops, ...alerts });
 }
