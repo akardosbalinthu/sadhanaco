@@ -909,7 +909,7 @@ revoke execute on function public.arm_add_customer(text, text, text, text) from 
 grant execute on function public.arm_add_customer(text, text, text, text) to service_role;
 
 -- Mellékszál (sub-SOS) a fő sorozat után: aki hozzájárult, nem fut a fő sorozata, és van érdeklődési tagje
--- (int:alvas, int:stressz, int:kezdo, int:halado), az a legelső érdeklődéséhez tartozó háromleveles mellékszálat kapja.
+-- (int:alvas, int:stressz, int:kezdo, int:abbamarad, int:halado), az a legelső érdeklődéséhez tartozó háromleveles mellékszálat kapja.
 -- Mindenki legfeljebb egy mellékszálat kap. Visszaadja a beiratkozottak számát.
 create or replace function public.arm_enroll_sub_sos(p_limit integer default 200)
 returns integer
@@ -924,7 +924,7 @@ begin
   for v_row in
     select distinct on (s.id) s.id, t.tag
       from public.intro_subscribers s
-      join public.subscriber_tags t on t.subscriber_id = s.id and t.tag in ('int:alvas', 'int:stressz', 'int:kezdo', 'int:halado')
+      join public.subscriber_tags t on t.subscriber_id = s.id and t.tag in ('int:alvas', 'int:stressz', 'int:kezdo', 'int:abbamarad', 'int:halado')
      where public._arm_reachable(s)
        and s.next_step is null
        and s.intro_requested

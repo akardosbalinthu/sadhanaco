@@ -23,7 +23,7 @@ Belső leírás. Kód: `src/lib/arm/`, migráció: `supabase/migrations/20261219
 | Sorozat | Indul | Levél | Ütem |
 |---|---|---|---|
 | Main SOS (`sos_version` 1 vagy 2) | megerősítéskor | 16 (régi) / 14 (e01–e14, `main-sos.ts`) | napi 6:00 helyi idő |
-| Mellékszál `sub-alvas`, `sub-stressz`, `sub-halado` | a fő sorozat után, az első érdeklődési tag szerint (napi futás) | 3 | 2 naponta |
+| Mellékszál `sub-alvas`, `sub-stressz`, `sub-kezdo`, `sub-abbamarad`, `sub-halado` | a fő sorozat után, az első érdeklődési tag szerint (napi futás) | 3 | 2 naponta |
 | Eseménybevezető `invite:<id>` | admin indítja (Levelek › Sorozatok) | 1, gombbal | |
 | Triád `triad:<id>` | gombnyomás (`/kerem`) | 3 | naponta |
 | Újraaktiválás `reengage` | 90 nap aktivitás nélkül (napi futás) | 2, „maradok” gombbal | 4 naponta; utána inaktív, 12 hónap után törlés |

@@ -12,7 +12,8 @@ import type { ArmLetter } from "@/lib/arm/render";
  *   2021–2023, Rishikesh, LifestylePro); gyógyulási ígéret nélkül, a „nem recept” mondattal;
  * - nyitott hurkok (csendes kíváncsiság a következő levélre, nem függővég);
  * - rövid, 1–3 mondatos bekezdések;
- * - kattintásalapú szegmentálás: e01 profilozó kérdés (int:alvas, int:stressz, int:kezdo, int:halado), e06 Meditációs
+ * - kattintásalapú szegmentálás: e01 profilozó kérdés (int:alvas, int:stressz, int:kezdo, int:abbamarad, int:halado),
+ *   e04 Életmód-térkép (int:eletmod) és e05 ászanatervező (int:mozgas) link, e06 Meditációs
  *   Est és e10 Tréning jelentkezés (gombbal, egyben egységes hozzájárulás), e14 „Maradjunk kapcsolatban?”;
  * - a továbblépő ajánlat kikerült a fő sorozatból: a jelentkezőknek az eseménybevezető triád szól (sequences/events.ts);
  * - Ui. (a P.S. módszer): a levél végén egy rövid, személyes vagy kíváncsiságot keltő mondat.
@@ -38,13 +39,14 @@ export const MAIN_SOS_V2: ArmLetter[] = [
         choice: {
           options: [
             { key: "alvas", label: "Nehezen alszom el, vagy éjjel felébredek" },
-            { key: "stressz", label: "Sok a stressz és a feszültség a napjaimban" },
+            { key: "stressz", label: "Sok a stressz, és nehezen kapcsolok ki" },
             { key: "kezdo", label: "Most kezdem a meditációt, és szilárd alapokat szeretnék építeni" },
+            { key: "abbamarad", label: "Belekezdek a gyakorlásba, de mindig abbamarad" },
             { key: "halado", label: "Régóta gyakorlok, és felfrissíteném az alapjaimat" },
           ],
         },
       },
-      { p: "A link egy rövid, a témádhoz illő írásra visz a weboldalamon. Ha egyik válasz sem pontos, írd meg nyugodtan válaszlevélben." },
+      { p: "A link a témádhoz illő oldalra visz a weboldalamon. Ha egyik válasz sem pontos, írd meg nyugodtan válaszlevélben." },
       { h: "Mai feladat (1 perc)" },
       { p: "Ülj le kényelmesen, és állíts be egy egyperces időzítőt. Ne csinálj semmit, csak figyeld meg:" },
       {
@@ -147,7 +149,10 @@ export const MAIN_SOS_V2: ArmLetter[] = [
       { p: "Várandósság alatt a csavarást nyitott irányba végezd: ha jobbra fordulsz, a jobb kezed kerüljön a szék háttámlájára, így a hasad szabad marad." },
       { p: "Melyik irányban érezted magad a legmerevebbnek? Írd meg, ha van kedved." },
       { p: "Bálint" },
-      { ui: "Holnap két gyakorlat jön, amelyek évtizedekre szólnak. Az egyikből az is kiderül, hová kalandozik a figyelmed." },
+      {
+        ui: "Holnap két gyakorlat jön, amelyek évtizedekre szólnak. Az egyikből az is kiderül, hová kalandozik a figyelmed.",
+        link: { key: "terkep", label: "Ha kíváncsi vagy, melyik pilléred erős, és melyik szorul több figyelemre, az ingyenes Életmód-térképen három perc alatt kiderül." },
+      },
     ],
   },
   // e05: erő és egyensúly
@@ -172,7 +177,10 @@ export const MAIN_SOS_V2: ArmLetter[] = [
       { p: "Az egy lábon állásnál gyorsan kiderül, hová kalandozik a figyelmed: ha elgondolkodsz, megbillensz.\nEz már a meditáció előszobája." },
       { p: "Írd meg, melyik lábadon volt könnyebb megtartani az egyensúlyt." },
       { p: "Bálint" },
-      { ui: "Holnap megkeressük a számodra kényelmes ülést. Nem kell hozzá lótuszülés, és hajlékonyság sem." },
+      {
+        ui: "Holnap megkeressük a számodra kényelmes ülést. Nem kell hozzá lótuszülés, és hajlékonyság sem.",
+        link: { key: "tervezo", label: "Ha a sok ülés vagy a merev hát zavar, az ingyenes ászanatervezővel összeállíthatod a saját rövid sorozatodat." },
+      },
     ],
   },
   // e06: az ülés + Meditációs Est jelentkezés
