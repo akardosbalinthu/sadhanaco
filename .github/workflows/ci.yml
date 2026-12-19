@@ -1,0 +1,67 @@
+# Ellenőrzés minden feltöltésnél (rendszeraudit, 2026. december 19.). Semmit nem élesít, és nem fér hozzá titkokhoz.
+# Privát tárolóban a GitHub ingyenes havi keretéből fut; ha az elfogyna, a futás leáll, díj nem keletkezik.
+name: Ellenőrzés
+
+on:
+  push:
+    branches-ignore: ["dependabot/**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kod:
+    name: Típusok, lint, adatellenőrzők
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx eslint
+      - name: Tudástár-adatok ellenőrzése
+        run: |
+          set -e
+          for f in scripts/check-*.ts; do
+            [ "$f" = "scripts/check-arm-letters.ts" ] && continue
+            echo "== $f"
+            npx tsx "$f"
+          done
+      - name: ARM-levelek ellenőrzése
+        env:
+          LINK_SIGNING_SECRET: ci-csak-ellenorzeshez-nem-titok-0123456789
+          NEXT_PUBLIC_SUPABASE_URL: http://localhost
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: x
+          SUPABASE_SERVICE_ROLE_KEY: x
+        run: npx tsx --conditions=react-server scripts/check-arm-letters.ts
+
+  adatbazis:
+    name: Adatbázis-tesztek (pgTAP, webhook)
+    # A helyi Supabase indítása néhány perc: csak pull requestnél és kézi indításra fut.
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase start -x edge-runtime,vector,logflare,studio,imgproxy,inbucket
+      - run: supabase test db
+      - name: Stripe webhook integrációs teszt
+        run: |
+          eval "$(supabase status -o env | sed 's/^/export /')"
+          export NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_ANON_KEY="$ANON_KEY" SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY"
+          npm run test:webhook

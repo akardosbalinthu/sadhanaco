@@ -328,8 +328,9 @@ max_enrolled_factors = 10
 
 # Control MFA via App Authenticator (TOTP)
 [auth.mfa.totp]
-enroll_enabled = false
-verify_enabled = false
+# Az admin kétlépcsős belépéséhez (rendszeraudit SEC-1, 2026. december 19.); a TOTP minden csomagban ingyenes.
+enroll_enabled = true
+verify_enabled = true
 
 # Configure MFA via Phone Messaging
 [auth.mfa.phone]

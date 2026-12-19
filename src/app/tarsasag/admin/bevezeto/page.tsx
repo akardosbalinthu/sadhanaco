@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/all-rows";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { fetchIntroDaily, fmtDate, fmtDateTime, requireAdmin } from "@/lib/admin";
@@ -85,16 +86,22 @@ export default async function AdminIntro({ searchParams }: { searchParams: SP })
 
   const { supabase } = await requireAdmin();
   const [subsRes, sendsRes, daily] = await Promise.all([
-    supabase
-      .from("intro_subscribers")
-      .select("id, first_name, email, source, created_at, confirm_sent_at, confirmed_at, next_step, next_send_at, unsubscribed_at")
-      .order("created_at", { ascending: false })
-      .limit(10000),
-    supabase
-      .from("intro_sends")
-      .select("subscriber_id, step, sent_at, delivered_at, opened_at, open_count, clicked_at, click_count, skool_clicked_at, bounced_at, complained_at")
-      .order("sent_at", { ascending: false })
-      .limit(20000),
+    allRows((a, b) =>
+      supabase
+        .from("intro_subscribers")
+        .select("id, first_name, email, source, created_at, confirm_sent_at, confirmed_at, next_step, next_send_at, unsubscribed_at")
+        .order("created_at", { ascending: false })
+        .order("id")
+        .range(a, b),
+    ),
+    allRows((a, b) =>
+      supabase
+        .from("intro_sends")
+        .select("subscriber_id, step, sent_at, delivered_at, opened_at, open_count, clicked_at, click_count, skool_clicked_at, bounced_at, complained_at")
+        .order("sent_at", { ascending: false })
+        .order("id")
+        .range(a, b),
+    ),
     fetchIntroDaily(supabase),
   ]);
   if (subsRes.error || sendsRes.error) throw new Error(`A bevezető adatai nem tölthetők be: ${(subsRes.error ?? sendsRes.error)!.message}`);

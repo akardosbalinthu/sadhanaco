@@ -95,7 +95,7 @@ const sections: LegalSection[] = [
         </p>
         <ul>
           <Row what="Teljes név, e-mail-cím, a regisztrált létszám (1 vagy 2 fő) és a kísérő neve, a részvételi szándék megerősítése" why="a helyfoglalás és a részvétel szervezése, a visszaigazolás, egy emlékeztető két nappal az esemény előtt, és egy köszönőlevél utána, benne egy egyedi linkkel a visszajelzési űrlapra (lásd a következő sort)" basis="szerződés teljesítése (GDPR 6. cikk (1) b))" until="az esemény után legfeljebb 1 évig, utána töröljük" />
-          <Row what="Fizetés: név, e-mail-cím, számlázási cím, a fizetett összeg és a fizetés azonosítója (a kártyaadatokat csak a Stripe látja), valamint az ÁSZF elfogadásának időpontja, IP-címed és böngésződ" why="a részvételi díj beszedése, a számla kiállítása és a feltételek elfogadásának igazolása" basis="szerződés teljesítése és jogi kötelezettség (számviteli törvény); a számlázási adatokat a Számlázás pont szerint őrizzük" until="a számlázási adatok 8 évig, a többi az esemény után legfeljebb 1 évig" />
+          <Row what="Fizetés: név, e-mail-cím, számlázási cím, a fizetett összeg és a fizetés azonosítója (a kártyaadatokat csak a Stripe látja), valamint az ÁSZF elfogadásának időpontja, IP-címed és böngésződ" why="a részvételi díj beszedése, a számla kiállítása és a feltételek elfogadásának igazolása" basis="szerződés teljesítése és jogi kötelezettség (számviteli törvény); a számlázási adatokat a Számlázás pont szerint őrizzük" until="a számlázási adatok (visszatérítésnél a visszatérített összeg és időpontja is) 8 évig; a Stripe-tól kapott fizetési értesítés tartalma 90 napig; a többi az esemény után legfeljebb 1 évig" />
           <Row id="esemeny-visszajelzes" what="Visszajelzés az alkalom után (nem kötelező): három pontszám 1-től 10-ig (összbenyomás, a vezetett gyakorlás, ajánlanád-e), két szöveges válasz (mi tetszett, min változtatnál), és hogy idézhetem-e a válaszaidat (nem, névtelenül, vagy a keresztneveddel), a kitöltés időpontja; a válasz a jelentkezésedhez kapcsolódik" why="hogy lássam, mi működött és min érdemes változtatni; ha hozzájárulsz, a válaszaidat tartalmi változtatás nélkül idézhetem a weboldalamon és a leveleimben (névtelenül, vagy ha így kérted, a keresztneveddel)" basis="a visszajelzésre jogos érdekem (6. cikk (1) f)), a kitöltés önkéntes; az idézéshez a hozzájárulásod (6. cikk (1) a)), amelyet az űrlapon adsz meg, és bármikor visszavonhatsz egy e-maillel, ilyenkor az idézetet leveszem" until="2 évig; az idézhetőnek jelölt választ a hozzájárulás visszavonásáig őrzöm meg; ha a jelentkezésed törlődik, a visszajelzés e-mail-cím nélkül marad meg (keresztnévvel csak akkor, ha azzal idézhetem)" />
           <Row what="Telefonszám (nem kötelező)" why="gyors kapcsolatfelvétel, ha az utolsó pillanatban változás történik" basis="szerződés teljesítése" until="az esemény után 30 napon belül töröljük" />
           <Row what="Az egészségi állapotodra vonatkozó válaszod (meglévő egészségügyi állapot, krónikus betegség, friss sérülés)" why="hogy a gyakorlást biztonságosan, rád figyelve vezethessük" basis="kifejezett hozzájárulásod (GDPR 9. cikk (2) a)), amelyet a jelentkezéskor külön jelölőnégyzettel adsz meg, és bármikor visszavonhatsz egy e-maillel; ha a kérdésre azt válaszolod, hogy nincs ilyen, csak ezt a választ rögzítjük" until="az esemény után 30 napon belül töröljük; csak a szervező látja" />
@@ -195,7 +195,9 @@ const sections: LegalSection[] = [
         <p>
           <strong>Csak a hozzájárulásoddal:</strong> a Google Tag Manager és a rajta keresztül futó Google Analytics,
           valamint a Microsoft Clarity elemző sütiket, a Meta Pixel pedig hirdetési sütit használ. Ezek csak akkor
-          töltődnek be, ha a sütisávban az „Elfogadom” gombot választod. Döntésedet a lábléc „Süti-beállítások”
+          töltődnek be, ha a sütisávban az „Elfogadom” gombot választod. Ha a „Csak a mérést engedem, hirdetési sütit nem”
+          lehetőséget választod, csak a Google Analytics és a Microsoft Clarity fut, a Meta Pixel nem; a Google címkéi
+          ilyenkor azt a jelzést kapják (Consent Mode), hogy hirdetési célra nem használhatnak sütit. Döntésedet a lábléc „Süti-beállítások”
           gombjával bármikor megváltoztathatod; a visszavonás nem érinti a korábbi adatkezelés jogszerűségét.
         </p>
         <p>A skool.com oldal sütijeire a Skool saját tájékoztatója vonatkozik.</p>
@@ -207,8 +209,10 @@ const sections: LegalSection[] = [
     body: (
       <p>
         Az adatbázisunkban minden táblán sorszintű jogosultság-ellenőrzés működik, a kapcsolat titkosított (HTTPS), a
-        hang- és videóanyagok rövid ideig érvényes, aláírt linken érhetők el. Az adatokhoz csak a feladatukhoz
-        szükséges mértékben férünk hozzá.
+        hang- és videóanyagok rövid ideig érvényes, aláírt linken érhetők el.
+        A rendszer működési hibáit (például egy sikertelen belső hívás időpontját és
+        hibaüzenetét) 30 napig naplózzuk, hogy a hibákat észrevegyük. Az adatokhoz csak a feladatukhoz szükséges
+        mértékben férünk hozzá.
       </p>
     ),
   },
@@ -230,6 +234,12 @@ const sections: LegalSection[] = [
           jogaidat, panaszt tehetsz a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (NAIH, 1055 Budapest, Falk
           Miksa utca 9-11.; postacím: 1363 Budapest, Pf. 9.; ugyfelszolgalat@naih.hu; naih.hu), vagy bírósághoz
           fordulhatsz.
+        </p>
+        <p>
+          Az adatkikérést és a törlést naplózzuk, hogy igazolni tudjuk a kérésed teljesítését: a naplóban az
+          e-mail-címed helyett csak egy vissza nem fejthető kivonat, az időpont és az elvégzett lépések összesítése
+          szerepel, 5 évig. Törléskor a számlához tartozó adatokat a számviteli törvény miatt megőrizzük, a
+          jelentkezéseidet és a levélnaplót pedig álnevesítjük, hogy a létszám és a statisztika ne változzon.
         </p>
       </>
     ),

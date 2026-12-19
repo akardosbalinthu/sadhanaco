@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/all-rows";
 import Link from "next/link";
 import { daysOf, fmtNum, parsePeriod } from "@/lib/admin-stats";
 import { fmtDateTime, requireAdmin } from "@/lib/admin";
@@ -113,8 +114,8 @@ export default async function EmailStats({ searchParams }: { searchParams: SP })
 
   const cols = "id, category, to_email, subject, sent_at, failed, delivered_at, opened_at, open_count, clicked_at, click_count, bounced_at, complained_at, suppressed_at, delayed_at";
   const [{ data: allData, error }, { data: prevData }] = await Promise.all([
-    supabase.from("email_log").select(cols).gte("sent_at", period.from).lt("sent_at", period.to).order("sent_at", { ascending: false }).limit(50000),
-    supabase.from("email_log").select(cols).gte("sent_at", period.prevFrom).lt("sent_at", period.prevTo).limit(50000),
+    allRows((a, b) => supabase.from("email_log").select(cols).gte("sent_at", period.from).lt("sent_at", period.to).order("sent_at", { ascending: false }).order("id").range(a, b)),
+    allRows((a, b) => supabase.from("email_log").select(cols).gte("sent_at", period.prevFrom).lt("sent_at", period.prevTo).order("id").range(a, b)),
   ]);
   const all = (allData ?? []) as Row[];
   const prevAll = (prevData ?? []) as Row[];

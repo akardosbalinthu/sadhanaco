@@ -42,7 +42,9 @@ export const metadata = pageMeta({
   image: TRAINING_SHARE_IMAGE,
 });
 
-export const dynamic = "force-dynamic"; // a betelt állapot mindig friss legyen
+// Percenként frissül (a betelt állapot legfeljebb egy percet késhet; a foglalást az adatbázis úgyis ellenőrzi),
+// sikeres fizetés és admin-módosítás után azonnal (revalidatePath). Rendszeraudit, 2026. december 19.
+export const revalidate = 60;
 
 export default async function LiveEventsPage() {
   const supabase = createPublicClient();

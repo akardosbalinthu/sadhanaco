@@ -14,6 +14,8 @@ const ITEMS = [
   { href: "/tervezo", label: "Tervkérők" },
   { href: "/terkep", label: "Életmód-térkép" },
   { href: "/fiokok", label: "Fiókok" },
+  { href: "/adatvedelem", label: "Adatvédelem" },
+  { href: "/biztonsag", label: "Biztonság" },
 ];
 
 /** Az admin alrészek menüje; a számok csak tájékoztatnak (nincs villogó jelvény). */

@@ -15,7 +15,9 @@ function consentButton(primary: boolean) {
     : `${base} border-forest/40 text-forest hover:border-forest hover:bg-paper-deep`;
 }
 
-type Consent = "granted" | "denied";
+/** granted: minden; analytics: csak a mérés (GTM, Clarity), hirdetési süti (Meta Pixel) nélkül; denied: csak a szükségesek. */
+type Consent = "granted" | "analytics" | "denied";
+const RANK: Record<Consent, number> = { denied: 0, analytics: 1, granted: 2 };
 const OPEN_EVENT = "upaya:open-consent";
 
 declare global {
@@ -50,7 +52,7 @@ export function ConsentSettingsButton({ className = "" }: { className?: string }
 function readConsent(): Consent | null {
   try {
     const v = window.localStorage.getItem(ANALYTICS.consentKey);
-    return v === "granted" || v === "denied" ? v : null;
+    return v === "granted" || v === "analytics" || v === "denied" ? v : null;
   } catch {
     return null;
   }
@@ -69,13 +71,32 @@ function isAdminArea(pathname: string) {
   return pathname.startsWith("/tarsasag") || (typeof window !== "undefined" && window.location.hostname.startsWith("tarsasag."));
 }
 
+/** A Google címkék szabványos parancsformája (Consent Mode v2): `arguments` objektum kerül a dataLayerbe. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function gtag(..._args: unknown[]) {
+  // eslint-disable-next-line prefer-rest-params
+  (window.dataLayer = window.dataLayer || []).push(arguments);
+}
+
 let loaded = false;
-function loadConsentedTools() {
-  if (loaded) return;
+let adsLoaded = false;
+function loadConsentedTools(ads: boolean) {
+  if (loaded) {
+    // Mérés után később a hirdetési sütikhez is hozzájárult: a Pixel most töltődik be.
+    if (ads && !adsLoaded) {
+      gtag("consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
+      loadPixel();
+    }
+    return;
+  }
   loaded = true;
-  // Google Tag Manager (a hozzájárulás ténye a Consent Mode jelzéseként is átadva)
+  // Google Tag Manager, Consent Mode v2 (rendszeraudit, 2026. december 19.): alapból minden tiltva, utána a
+  // látogató döntése szerinti frissítés, így a GTM-ben futó címkék a hirdetési sütiket csak teljes hozzájárulással használják.
   const dl = (window.dataLayer = window.dataLayer || []);
-  dl.push({ event: "consent_granted", analytics_storage: "granted" });
+  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  const ad = ads ? "granted" : "denied";
+  gtag("consent", "update", { analytics_storage: "granted", ad_storage: ad, ad_user_data: ad, ad_personalization: ad });
+  dl.push({ event: "consent_granted", analytics_storage: "granted", ad_storage: ad });
   dl.push({ "gtm.start": Date.now(), event: "gtm.js" });
   const g = document.createElement("script");
   g.async = true;
@@ -94,7 +115,13 @@ function loadConsentedTools() {
   s.src = `https://www.clarity.ms/tag/${ANALYTICS.clarityId}`;
   document.head.appendChild(s);
   c("consent");
-  // Meta (Facebook) Pixel
+  // Meta (Facebook) Pixel: csak a hirdetési sütikhez is hozzájáruló látogatónál
+  if (ads) loadPixel();
+}
+
+function loadPixel() {
+  if (adsLoaded) return;
+  adsLoaded = true;
   if (!window.fbq) {
     const f = ((...args: unknown[]) => {
       if (f.callMethod) f.callMethod(...args);
@@ -135,13 +162,13 @@ export function Analytics() {
       firstPath.current = false;
       return;
     }
-    if (loaded) window.fbq?.("track", "PageView");
+    if (adsLoaded) window.fbq?.("track", "PageView");
   }, [pathname]);
 
   useEffect(() => {
     const c = readConsent();
     setConsent(c);
-    if (c === "granted") loadConsentedTools();
+    if (c === "granted" || c === "analytics") loadConsentedTools(c === "granted");
     const open = () => setConsent(null);
     window.addEventListener(OPEN_EVENT, open);
     return () => window.removeEventListener(OPEN_EVENT, open);
@@ -202,9 +229,12 @@ export function Analytics() {
     const before = readConsent();
     saveConsent(v);
     setConsent(v);
-    if (v === "granted") loadConsentedTools();
     // A már betöltött sütis mérőket csak újratöltéssel lehet leállítani.
-    if (v === "denied" && before === "granted") window.location.reload();
+    if (before && RANK[v] < RANK[before]) {
+      window.location.reload();
+      return;
+    }
+    if (v !== "denied") loadConsentedTools(v === "granted");
   };
 
   return (
@@ -237,6 +267,13 @@ export function Analytics() {
               Csak a szükségesek
             </button>
           </div>
+          <button
+            type="button"
+            onClick={() => choose("analytics")}
+            className="mt-2 inline-flex min-h-11 items-center text-[13px] text-forest underline decoration-gold/50 underline-offset-4 sm:text-sm"
+          >
+            Csak a mérést engedem, hirdetési sütit nem
+          </button>
         </div>
       )}
     </>

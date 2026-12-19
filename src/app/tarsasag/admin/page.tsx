@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/all-rows";
 import Link from "next/link";
 import { BookOpen, CalendarDays, Mail, Ticket } from "lucide-react";
 import { fetchIntroDaily, fetchWaitlist, fmtDateTime, huf, introDailyFromLive, requireAdmin } from "@/lib/admin";
@@ -79,13 +80,16 @@ export default async function AdminHome({ searchParams }: { searchParams: SP }) 
       .eq("status", "confirmed")
       .in("events.kind", [...LIVE_KINDS])
       .order("created_at", { ascending: false })
-      .limit(5000),
-    supabase
-      .from("intro_subscribers")
-      .select("id, first_name, source, created_at, confirmed_at, unsubscribed_at")
-      .order("created_at", { ascending: false })
-      .limit(10000),
-    supabase.from("intro_sends").select("step, sent_at").order("sent_at", { ascending: false }).limit(20000),
+      .limit(1000),
+    allRows((a, b) =>
+      supabase
+        .from("intro_subscribers")
+        .select("id, first_name, source, created_at, confirmed_at, unsubscribed_at")
+        .order("created_at", { ascending: false })
+        .order("id")
+        .range(a, b),
+    ),
+    allRows((a, b) => supabase.from("intro_sends").select("step, sent_at").order("sent_at", { ascending: false }).order("id").range(a, b)),
     supabase.from("blog_posts").select("id, status, published_at").limit(1000),
     fetchWaitlist(supabase),
     fetchIntroDaily(supabase),
@@ -474,8 +478,8 @@ type Admin = Awaited<ReturnType<typeof requireAdmin>>["supabase"];
 async function freeToolsFunnel(supabase: Admin) {
   const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
   const [compass, plans] = await Promise.all([
-    supabase.from("compass_requests").select("created_at, intro_requested, remind_code, reminder_sent_at").limit(10000),
-    supabase.from("asana_plan_requests").select("created_at, intro_requested").limit(10000),
+    allRows((a, b) => supabase.from("compass_requests").select("created_at, intro_requested, remind_code, reminder_sent_at").order("created_at").order("email").range(a, b)),
+    allRows((a, b) => supabase.from("asana_plan_requests").select("created_at, intro_requested").order("created_at").order("email").range(a, b)),
   ]);
   const summarize = (rows: { created_at: string; intro_requested: boolean }[] | null) =>
     rows

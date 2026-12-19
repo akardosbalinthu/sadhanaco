@@ -2,6 +2,7 @@ import "server-only";
 import { notFound, redirect } from "next/navigation";
 import { requireMember } from "@/lib/member";
 import { tp } from "@/lib/site";
+import { allRows } from "@/lib/all-rows";
 
 /**
  * Admin-kapu: csak admin vagy superadmin léphet tovább, mindenki más 404-et kap
@@ -10,6 +11,10 @@ import { tp } from "@/lib/site";
 export async function requireAdmin() {
   const ctx = await requireMember();
   if (ctx.profile.role !== "admin" && ctx.profile.role !== "superadmin") notFound();
+  // Kétlépcsős belépés (rendszeraudit SEC-1, 2026. december 19.): ha van beállított hitelesítő alkalmazás, a belépő
+  // link után a hatjegyű kódot is meg kell adni. Az adatbázis (is_admin) ugyanezt megköveteli.
+  const { data: aal } = await ctx.supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal && aal.nextLevel === "aal2" && aal.currentLevel !== "aal2") redirect(tp("/belepes/ketlepcsos"));
   return { ...ctx, isSuperadmin: ctx.profile.role === "superadmin" };
 }
 
@@ -123,24 +128,31 @@ export type WaitlistRow = {
  * lista van (`intro_subscribers`); az értesítőt kérőket az `int:est` tag jelöli. Hibánál üres lista.
  */
 export async function fetchWaitlist(supabase: AdminClient): Promise<WaitlistRow[]> {
-  const tags = await supabase.from("subscriber_tags").select("subscriber_id").eq("tag", "int:est").limit(5000);
+  const tags = await allRows((a, b) => supabase.from("subscriber_tags").select("subscriber_id").eq("tag", "int:est").order("subscriber_id").range(a, b));
   if (tags.error) {
     console.error("Az értesítési lista nem tölthető be:", tags.error.message);
     return [];
   }
   const ids = new Set((tags.data ?? []).map((t) => t.subscriber_id));
   if (!ids.size) return [];
-  const { data, error } = await supabase
-    .from("intro_subscribers")
-    .select("id, created_at, first_name, email, source, confirmed_at, unsubscribed_at, last_sent_at")
-    .order("created_at", { ascending: false })
-    .limit(5000);
+  // Csak a címkézett feliratkozók (nem az 1000 legújabb, utólag szűrve): 200-as csoportokban az azonosítók szerint.
+  const idList = [...ids];
+  const data: { id: string; created_at: string; first_name: string; email: string; source: string | null; confirmed_at: string | null; unsubscribed_at: string | null; last_sent_at: string | null }[] = [];
+  let error: { message: string } | null = null;
+  for (let i = 0; i < idList.length && !error; i += 200) {
+    const res = await supabase
+      .from("intro_subscribers")
+      .select("id, created_at, first_name, email, source, confirmed_at, unsubscribed_at, last_sent_at")
+      .in("id", idList.slice(i, i + 200));
+    if (res.error) error = res.error;
+    else data.push(...(res.data ?? []));
+  }
+  data.sort((x, y) => (x.created_at < y.created_at ? 1 : -1));
   if (error) {
     console.error("Az értesítési lista nem tölthető be:", error.message);
     return [];
   }
-  return (data ?? [])
-    .filter((r) => ids.has(r.id))
+  return data
     .map((r) => ({ ...r, unsubscribed_at: r.unsubscribed_at ?? null, last_notified_at: r.last_sent_at }));
 }
 
@@ -149,11 +161,9 @@ export type IntroDailyRow = { day: string; source: string; signups: number; conf
 
 /** A bevezető napi összesítője; ha a tábla még nincs élesítve, null (ilyenkor az élő táblából számolunk). */
 export async function fetchIntroDaily(supabase: AdminClient): Promise<IntroDailyRow[] | null> {
-  const { data, error } = await supabase
-    .from("intro_daily_stats")
-    .select("day, source, signups, confirmations, unsubscribes")
-    .order("day")
-    .limit(20000);
+  const { data, error } = await allRows((a, b) =>
+    supabase.from("intro_daily_stats").select("day, source, signups, confirmations, unsubscribes").order("day").order("source").range(a, b),
+  );
   if (error) {
     console.error("A bevezető napi összesítője nem tölthető be:", error.message);
     return null;

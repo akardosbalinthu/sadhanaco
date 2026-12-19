@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/all-rows";
 import { fmtDateTime, requireAdmin } from "@/lib/admin";
 import { tp } from "@/lib/site";
 import { describePlanCode, type PlanRequest } from "@/lib/plan-requests";
@@ -11,11 +12,9 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPlanRequests() {
   const { supabase } = await requireAdmin();
-  const { data } = await supabase
-    .from("asana_plan_requests")
-    .select("first_name, email, plan_code, intro_requested, request_count, created_at, last_requested_at")
-    .order("last_requested_at", { ascending: false })
-    .limit(2000);
+  const { data } = await allRows((a, b) =>
+    supabase.from("asana_plan_requests").select("first_name, email, plan_code, intro_requested, request_count, created_at, last_requested_at").order("last_requested_at", { ascending: false }).order("email").range(a, b),
+  );
   const rows = (data ?? []) as PlanRequest[];
   const intro = rows.filter((r) => r.intro_requested).length;
   const since = Date.now() - 30 * 86_400_000;

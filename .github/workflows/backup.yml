@@ -1,0 +1,65 @@
+# Heti adatbázis-mentés (rendszeraudit L-1, 2026. december 19.). Az ingyenes Supabase-csomagban nincs automatikus mentés,
+# ezért hetente titkosított pg_dump készül, és 30 napig a GitHub Actions mellékleteként marad meg (díjmentes keretben).
+#
+# Beállítás (egyszer, a GitHub tároló Settings › Secrets and variables › Actions oldalán):
+#   SUPABASE_DB_URL     a Supabase › Connect › Session pooler kapcsolati címe, jelszóval (postgresql://...:5432/postgres)
+#   BACKUP_PASSPHRASE   hosszú, véletlen jelszó; jelszókezelőben is őrizd meg, nélküle a mentés nem nyitható ki
+# Visszafejtés: gpg --decrypt mentes.dump.gpg > mentes.dump  ·  visszaállítás: pg_restore -d <cél> mentes.dump
+name: Heti adatbázis-mentés
+
+on:
+  schedule:
+    - cron: "37 2 * * 0" # vasárnap 02:37 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mentes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Titkok megléte
+        id: check
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$DB" ] || [ -z "$PASS" ]; then
+            echo "A SUPABASE_DB_URL vagy a BACKUP_PASSPHRASE nincs beállítva, a mentés kimarad."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: PostgreSQL 17 kliens
+        if: steps.check.outputs.ok == 'true'
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17
+      - name: Mentés és titkosítás
+        if: steps.check.outputs.ok == 'true'
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          umask 077
+          name="akardosbalint-$(date -u +%Y-%m-%d).dump"
+          /usr/lib/postgresql/17/bin/pg_dump "$DB" --format=custom --no-owner --no-privileges \
+            --schema=public --schema=auth --file="$name"
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$PASS" --symmetric --cipher-algo AES256 \
+            --output "$name.gpg" "$name"
+          rm -f "$name"
+          ls -l "$name.gpg"
+          echo "FILE=$name.gpg" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        if: steps.check.outputs.ok == 'true'
+        with:
+          name: adatbazis-mentes
+          path: ${{ env.FILE }}
+          retention-days: 30
+          if-no-files-found: error

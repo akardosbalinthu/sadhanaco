@@ -1,7 +1,7 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendEmail } from "@/lib/email";
-import { resolvedSiteUrl } from "@/lib/site";
+import { resolvedSiteUrl, SITE } from "@/lib/site";
 import { signCode } from "@/lib/signed-code";
 
 /**
@@ -31,6 +31,9 @@ export async function sendCompassReminders(limit = 200) {
         "Bálint",
       ],
       { href: link, label: "Kitöltöm újra, és összevetem" },
+      undefined,
+      // Egyszeri emlékeztető, feliratkozás nélkül: a levelezők leiratkozó gombja e-mailt küld nekem (rendszeraudit E-2).
+      { category: "terkep", headers: { "List-Unsubscribe": `<mailto:${SITE.email}?subject=Leiratkozas>` } },
     );
     if (res.ok) sent++;
     else failed++;

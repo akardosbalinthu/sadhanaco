@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/all-rows";
 import { fmtDateTime, requireAdmin } from "@/lib/admin";
 import { tp } from "@/lib/site";
 import { Empty, H2 } from "../ui";
@@ -12,11 +13,9 @@ type Row = { first_name: string; email: string; intro_requested: boolean; reques
 
 export default async function AdminCompass() {
   const { supabase } = await requireAdmin();
-  const { data } = await supabase
-    .from("compass_requests")
-    .select("first_name, email, intro_requested, request_count, created_at, last_requested_at")
-    .order("last_requested_at", { ascending: false })
-    .limit(2000);
+  const { data } = await allRows((a, b) =>
+    supabase.from("compass_requests").select("first_name, email, intro_requested, request_count, created_at, last_requested_at").order("last_requested_at", { ascending: false }).order("email").range(a, b),
+  );
   const rows = (data ?? []) as Row[];
   const intro = rows.filter((r) => r.intro_requested).length;
   const since = Date.now() - 30 * 86_400_000;

@@ -4,6 +4,7 @@ import { bearerToken, matchesCronSecret } from "@/lib/cron-auth";
 import { sendIntroLetters } from "@/lib/intro-send";
 import { sendCompassReminders } from "@/lib/compass-reminders";
 import { runDailyMaintenance } from "@/lib/arm/engine";
+import { sendOpsReport } from "@/lib/ops-report";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -14,6 +15,7 @@ export const maxDuration = 60;
  * (előretekintés nélkül, hogy egy levél se menjen a reggeli időpont előtt).
  * Ugyanez a futás küldi ki az Életmód-térkép esedékes négyhetes emlékeztetőit is (így nem kell újabb ütemezett feladat),
  * és itt fut a lista napi karbantartása (mellékszálak indítása, 90 nap utáni újraaktiválás, inaktív állapot).
+ * 2026. december 19. (rendszeraudit): a végén a napi rendszerjelentés (src/lib/ops-report.ts), csak ha van mit jelenteni.
  */
 export async function GET(req: NextRequest) {
   if (!matchesCronSecret(bearerToken(req))) {
@@ -24,5 +26,6 @@ export async function GET(req: NextRequest) {
   const result = await sendIntroLetters(data ?? []);
   const compass = await sendCompassReminders();
   const arm = await runDailyMaintenance();
-  return NextResponse.json({ due: data?.length ?? 0, ...result, ...compass, ...arm });
+  const ops = await sendOpsReport();
+  return NextResponse.json({ due: data?.length ?? 0, ...result, ...compass, ...arm, ...ops });
 }

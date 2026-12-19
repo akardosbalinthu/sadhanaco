@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "admin_notifications": {
                   Row: {
-                    "created_at": string,"id": string,"kind": string,"payload": NonNullable<Json>,"read_at": string | null
+                    "created_at": string,"emailed_at": string | null,"id": string,"kind": string,"payload": NonNullable<Json>,"read_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"id"?: string,"kind": string,"payload"?: NonNullable<Json>,"read_at"?: string | null
+                    "created_at"?: string,"emailed_at"?: string | null,"id"?: string,"kind": string,"payload"?: NonNullable<Json>,"read_at"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"id"?: string,"kind"?: string,"payload"?: NonNullable<Json>,"read_at"?: string | null
+                    "created_at"?: string,"emailed_at"?: string | null,"id"?: string,"kind"?: string,"payload"?: NonNullable<Json>,"read_at"?: string | null
                   }
                   Relationships: [
                     
@@ -545,14 +545,14 @@ isOneToOne: false
                   ]
                 },"invoices": {
                   Row: {
-                    "amount_huf": number,"billing_entity": NonNullable<Json>,"country": string,"created_at": string,"currency": string,"description": string,"id": string,"invoice_provider": string,"issued_at": string,"product_code": string | null,"provider_invoice_id": string | null,"provider_invoice_number": string | null,"region": Database["public"]['Enums']["revenue_region"],"stripe_invoice_id": string | null,"stripe_payment_intent_id": string | null,"user_id": string | null
+                    "amount_huf": number,"billing_entity": NonNullable<Json>,"country": string,"created_at": string,"currency": string,"description": string,"id": string,"invoice_provider": string,"issued_at": string,"product_code": string | null,"provider_invoice_id": string | null,"provider_invoice_number": string | null,"refunded_at": string | null,"refunded_huf": number,"region": Database["public"]['Enums']["revenue_region"],"stripe_invoice_id": string | null,"stripe_payment_intent_id": string | null,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount_huf": number,"billing_entity": NonNullable<Json>,"country": string,"created_at"?: string,"currency"?: string,"description": string,"id"?: string,"invoice_provider"?: string,"issued_at"?: string,"product_code"?: string | null,"provider_invoice_id"?: string | null,"provider_invoice_number"?: string | null,"region": Database["public"]['Enums']["revenue_region"],"stripe_invoice_id"?: string | null,"stripe_payment_intent_id"?: string | null,"user_id"?: string | null
+                    "amount_huf": number,"billing_entity": NonNullable<Json>,"country": string,"created_at"?: string,"currency"?: string,"description": string,"id"?: string,"invoice_provider"?: string,"issued_at"?: string,"product_code"?: string | null,"provider_invoice_id"?: string | null,"provider_invoice_number"?: string | null,"refunded_at"?: string | null,"refunded_huf"?: number,"region": Database["public"]['Enums']["revenue_region"],"stripe_invoice_id"?: string | null,"stripe_payment_intent_id"?: string | null,"user_id"?: string | null
                   }
                   Update: {
-                    "amount_huf"?: number,"billing_entity"?: NonNullable<Json>,"country"?: string,"created_at"?: string,"currency"?: string,"description"?: string,"id"?: string,"invoice_provider"?: string,"issued_at"?: string,"product_code"?: string | null,"provider_invoice_id"?: string | null,"provider_invoice_number"?: string | null,"region"?: Database["public"]['Enums']["revenue_region"],"stripe_invoice_id"?: string | null,"stripe_payment_intent_id"?: string | null,"user_id"?: string | null
+                    "amount_huf"?: number,"billing_entity"?: NonNullable<Json>,"country"?: string,"created_at"?: string,"currency"?: string,"description"?: string,"id"?: string,"invoice_provider"?: string,"issued_at"?: string,"product_code"?: string | null,"provider_invoice_id"?: string | null,"provider_invoice_number"?: string | null,"refunded_at"?: string | null,"refunded_huf"?: number,"region"?: Database["public"]['Enums']["revenue_region"],"stripe_invoice_id"?: string | null,"stripe_payment_intent_id"?: string | null,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -1009,16 +1009,44 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
-                },"stripe_events": {
+                },"gdpr_requests": {
                   Row: {
-                    "error": string | null,"id": string,"locked_at": string | null,"payload": NonNullable<Json>,"processed_at": string | null,"received_at": string,"type": string
+                    "created_at": string,"done_by": string | null,"email_sha256": string,"id": string,"kind": string,"summary": NonNullable<Json>
                   }
                   ComputedFields: never
                   Insert: {
-                    "error"?: string | null,"id": string,"locked_at"?: string | null,"payload": NonNullable<Json>,"processed_at"?: string | null,"received_at"?: string,"type": string
+                    "created_at"?: string,"done_by"?: string | null,"email_sha256": string,"id"?: string,"kind": string,"summary"?: NonNullable<Json>
                   }
                   Update: {
-                    "error"?: string | null,"id"?: string,"locked_at"?: string | null,"payload"?: NonNullable<Json>,"processed_at"?: string | null,"received_at"?: string,"type"?: string
+                    "created_at"?: string,"done_by"?: string | null,"email_sha256"?: string,"id"?: string,"kind"?: string,"summary"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"ops_http_failures": {
+                  Row: {
+                    "created_at": string,"error": string | null,"response_id": number,"status_code": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at": string,"error"?: string | null,"response_id": number,"status_code"?: number | null
+                  }
+                  Update: {
+                    "created_at"?: string,"error"?: string | null,"response_id"?: number,"status_code"?: number | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"stripe_events": {
+                  Row: {
+                    "error": string | null,"id": string,"locked_at": string | null,"payload": Json | null,"processed_at": string | null,"received_at": string,"type": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "error"?: string | null,"id": string,"locked_at"?: string | null,"payload": Json | null,"processed_at"?: string | null,"received_at"?: string,"type": string
+                  }
+                  Update: {
+                    "error"?: string | null,"id"?: string,"locked_at"?: string | null,"payload"?: Json | null,"processed_at"?: string | null,"received_at"?: string,"type"?: string
                   }
                   Relationships: [
                     
@@ -2393,6 +2421,24 @@ isOneToOne: false
                            },
 "purge_rate_limit_hits":
 { Args: never; Returns: undefined
+                           },
+"redact_stripe_event":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"registration_refunded":
+{ Args: { "p_registration_id": string }; Returns: boolean
+                           },
+"ops_daily_report":
+{ Args: never; Returns: Json
+                           },
+"mark_notifications_emailed":
+{ Args: { "p_ids": string[] }; Returns: undefined
+                           },
+"admin_export_person":
+{ Args: { "p_email": string }; Returns: Json
+                           },
+"admin_forget_person":
+{ Args: { "p_email": string }; Returns: Json
                            },
 "release_registration_hold":
 { Args: { "p_registration_id": string }; Returns: boolean

@@ -60,7 +60,8 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Minden útvonal, kivéve a statikus fájlokat és képeket.
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    // Minden útvonal, kivéve a statikus fájlokat, a képeket és az API-végpontokat (az API-ra a
+    // middleware mindkét hoszton csak továbbenged, így a mérés és a webhookok kérései nem futtatják le).
+    "/((?!api/|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

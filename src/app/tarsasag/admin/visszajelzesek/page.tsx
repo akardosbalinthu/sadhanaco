@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/all-rows";
 import { fmtDateTime, requireAdmin } from "@/lib/admin";
 import { formatEventDate } from "@/lib/site";
 import { Empty, H2 } from "../ui";
@@ -30,11 +31,14 @@ const TESTIMONIAL: Record<string, string> = { nem: "Nem idézhető", nevtelen: "
 
 export default async function AdminFeedback() {
   const { supabase } = await requireAdmin();
-  const { data } = await supabase
-    .from("event_feedback")
-    .select("id, event_id, event_kind, overall, practice, recommend, liked, improve, testimonial, display_name, created_at, updated_at")
-    .order("created_at", { ascending: false })
-    .limit(2000);
+  const { data } = await allRows((a, b) =>
+    supabase
+      .from("event_feedback")
+      .select("id, event_id, event_kind, overall, practice, recommend, liked, improve, testimonial, display_name, created_at, updated_at")
+      .order("created_at", { ascending: false })
+      .order("id")
+      .range(a, b),
+  );
   const rows = (data ?? []) as Row[];
   const ids = [...new Set(rows.map((r) => r.event_id).filter((x): x is string => !!x))];
   const { data: evs } = ids.length ? await supabase.from("events").select("id, title, kind, starts_at").in("id", ids) : { data: [] };

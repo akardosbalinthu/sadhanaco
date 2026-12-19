@@ -188,7 +188,8 @@ export async function submitOpenEvening(_prev: OpenEveningState, fd: FormData): 
     });
     await admin.from("purchase_consents").insert({
       email: d.email,
-      consent_kind: "date_bound_event_no_withdrawal",
+      // A Tréningnél elégedettségi garancia van, nem „nem kérhető vissza” (rendszeraudit G-4, 2026. december 19.).
+      consent_kind: training ? "training_satisfaction_guarantee" : "date_bound_event_no_withdrawal",
       product_code: productCode,
       terms_version: settings?.terms_version ?? "ismeretlen",
       stripe_checkout_session_id: session.id,
