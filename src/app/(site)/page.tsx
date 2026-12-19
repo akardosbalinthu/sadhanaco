@@ -171,8 +171,8 @@ export default async function HomePage() {
                 Kardos Bálint
               </span>
               . Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. Megtanítom, hogyan ébredhetsz
-              kipihenten, hogyan őrizheted meg a nyugalmad a legfeszültebb helyzetben is, és hogyan válhat ez a békesség
-              a hétköznapjaid részévé.
+              kipihenten, hogyan őrizheted meg a nyugalmad a legfeszültebb helyzetben is, és hogyan válhat ez a belső
+              egyensúly a hétköznapjaid részévé.
             </span>
           </Link>
           <PathCtaView
