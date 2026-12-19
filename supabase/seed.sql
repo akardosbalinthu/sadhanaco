@@ -1,36 +1,9 @@
 -- =============================================================================
--- seed.sql — tananyag-ív (4 lépcső) és árkonstansok (HUF)
+-- seed.sql: árkonstansok (HUF). A régi tananyag-ív (modules) 2026. december 19. óta archív, nem töltjük be.
 -- Idempotens: többször is futtatható (ON CONFLICT ... DO UPDATE).
 -- Forrás: CLAUDE.md 4. és 5. pont.
 -- =============================================================================
 
-insert into public.modules (stage, slug, title, subtitle, description, total_weeks) values
-  (1, 'jelenlet',
-   'Jelenlét',
-   'A program első fele · 1–8. hét',
-   'Online modul a jelenlét alapjairól — a légzés, a paraszimpatikus idegrendszer és a figyelem —, utána nyolc hét reggeli és esti gyakorlás, heti beszámolóval és gyakorlótársakkal.',
-   9),
-  (2, 'tudatossag',
-   'Tudatosság',
-   'A program második fele · 9–16. hét',
-   'A szívritmus-változékonyság stabilizálása, az agyféltekék összehangolása és a belső csend; utána nyolc hét az érzelmi stabilitásért. Admin jóváhagyással nyílik meg.',
-   9),
-  (3, 'ip3',
-   'III. Integrációs Program (IP 3)',
-   'Felkészülés a Szabadság Elvonulásra · 8+1 hét',
-   'A Szabadság Elvonulás előfeltétele. Admin jóváhagyással nyílik meg.',
-   9),
-  (4, 'szabadsag-elvonulas',
-   'III. Modul — Szabadság Elvonulás',
-   'Évente 3 alkalom · kétnapos zárt, élő elvonulás',
-   'Az IP 3 elvégzése és jóváhagyás után válik láthatóvá és foglalhatóvá.',
-   null)
-on conflict (stage) do update set
-  slug = excluded.slug,
-  title = excluded.title,
-  subtitle = excluded.subtitle,
-  description = excluded.description,
-  total_weeks = excluded.total_weeks;
 
 -- stripe_product_id: éles Stripe-termék (akardosbalint.hu fiók). Az árat a Stripe-ban
 -- lookup_key = code alapján keressük, így árváltozáskor csak a Stripe-ot kell frissíteni.
