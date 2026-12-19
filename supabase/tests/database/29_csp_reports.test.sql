@@ -3,7 +3,7 @@
 -- =============================================================================
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(6);
+select plan(11);
 
 create function pg_temp.err(p_sql text) returns text language plpgsql as $f$
 begin
@@ -36,6 +36,13 @@ select is((select count(*)::int from public.csp_reports where blocked = 'cdn.exa
 set local role authenticated;
 select is((select count(*)::int from public.csp_reports), 0, 'nem admin felhasználó nem látja a naplót');
 reset role;
+
+-- Az admin oldalak táblái olvashatók a bejelentkezett szerepkörnek (a sorokat az RLS szűri).
+select ok(has_table_privilege('authenticated', 'public.app_errors', 'select'), 'app_errors: olvasási jog');
+select ok(has_table_privilege('authenticated', 'public.ops_heartbeats', 'select'), 'ops_heartbeats: olvasási jog');
+select ok(has_table_privilege('authenticated', 'public.ops_http_failures', 'select'), 'ops_http_failures: olvasási jog');
+select ok(has_table_privilege('authenticated', 'public.gdpr_requests', 'select'), 'gdpr_requests: olvasási jog');
+select ok(not has_table_privilege('anon', 'public.csp_reports', 'select'), 'névtelen látogató nem olvashatja');
 
 select * from finish();
 rollback;

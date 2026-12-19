@@ -52,3 +52,9 @@ as $$
   delete from public.csp_reports where last_at < now() - interval '60 days';
 $$;
 revoke execute on function public.purge_app_errors() from public, anon, authenticated;
+
+-- Javítás: az admin felület olvasási joga a figyelési táblákra. A biztonsági megerősítés (20261215130000) óta az új
+-- táblák nem kapnak alapértelmezett jogot, ezért az admin › Rendszer és › Adatvédelem oldal üres listát mutatott
+-- („Nem volt hiba”) akkor is, ha volt tétel. A sorokat továbbra is az RLS szűri: csak admin látja őket.
+grant select on public.app_errors, public.ops_heartbeats, public.ops_http_failures, public.gdpr_requests, public.csp_reports
+  to authenticated;
