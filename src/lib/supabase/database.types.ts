@@ -205,6 +205,26 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"event_feedback": {
+                  Row: {
+                    "id": string,"registration_id": string | null,"event_id": string | null,"event_kind": string,"overall": number,"practice": number,"recommend": number,"liked": string | null,"improve": string | null,"testimonial": string,"testimonial_at": string | null,"display_name": string | null,"created_at": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"registration_id"?: string | null,"event_id"?: string | null,"event_kind": string,"overall": number,"practice": number,"recommend": number,"liked"?: string | null,"improve"?: string | null,"testimonial"?: string,"testimonial_at"?: string | null,"display_name"?: string | null,"created_at"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"registration_id"?: string | null,"event_id"?: string | null,"event_kind"?: string,"overall"?: number,"practice"?: number,"recommend"?: number,"liked"?: string | null,"improve"?: string | null,"testimonial"?: string,"testimonial_at"?: string | null,"display_name"?: string | null,"created_at"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "event_feedback_event_id_fkey"
+      columns: ["event_id"]
+isOneToOne: false
+      referencedRelation: "events"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"followup_sends": {
                   Row: {
                     "letter_id": string,"subscriber_id": string,"claimed_at": string,"sent_at": string | null,"resend_id": string | null,"failed": boolean
@@ -2358,6 +2378,15 @@ isOneToOne: false
                            },
 "arm_profiling_count":
 { Args: never; Returns: number
+                           },
+"event_feedback_context":
+{ Args: { "p_registration": string }; Returns: { "event_kind": string,"title": string,"starts_at": string,"first_name": string,"overall": number | null,"practice": number | null,"recommend": number | null,"liked": string | null,"improve": string | null,"testimonial": string | null,"submitted_at": string | null }[]
+                           },
+"submit_event_feedback":
+{ Args: { "p_registration": string,"p_overall": number,"p_practice": number,"p_recommend": number,"p_liked": string,"p_improve": string,"p_testimonial": string }; Returns: boolean
+                           },
+"purge_event_feedback":
+{ Args: never; Returns: undefined
                            },
 "rate_limit_hit":
 { Args: { "p_bucket": string,"p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean

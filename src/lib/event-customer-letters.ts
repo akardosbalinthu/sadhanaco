@@ -6,12 +6,14 @@ import { STOP_BREATH } from "@/lib/intro-letters";
 import { formatEventDate, formatTime, resolvedSiteUrl } from "@/lib/site";
 import { TRAINING_SCHEDULE, trainingPath } from "@/lib/training-path";
 import { placeLine, sectionOf } from "@/lib/open-evening-booking";
+import { feedbackUrl } from "@/lib/event-feedback";
 
 /**
  * Résztvevői levelek (2026. december 19., ARM 3.0: a vásárló útja a fizetés után is folytatódik). Tranzakciós levelek,
  * minden megerősített (kifizetett) jelentkezőnek, a hozzájárulástól függetlenül, mert a megvett alkalomhoz tartoznak:
  * - emlékeztető 48 órával a kezdés előtt (aki 72 órán belül jelentkezett, annak nem, mert a visszaigazolás még friss);
- * - köszönőlevél legalább 12 órával a befejezés után: válaszlevél kérése és egy otthoni gyakorlat, ajánlat nélkül.
+ * - köszönőlevél legalább 12 órával a befejezés után: egyedi link a visszajelzési űrlapra (src/lib/event-feedback.ts,
+ *   /visszajelzes/<token>) és egy otthoni gyakorlat, ajánlat nélkül.
  * A továbblépő levél (6. nap) már sorozatlevél (utan:<esemény>, src/lib/arm/sequences/journey.ts), csak hozzájárulással.
  *
  * Ütemezés: a negyedóránkénti reggeli futás hívja; az adatbázis csak nappal (8 és 20 óra között, budapesti idő szerint)
@@ -89,8 +91,8 @@ export function thanksLetter(r: CustomerRow) {
       training
         ? "Köszönöm, hogy velem töltötted a Tréning napját. Jó volt együtt gyakorolni."
         : "Köszönöm, hogy eljöttél a Meditációs Estre. Jó volt együtt meditálni.",
-      "Kíváncsi vagyok, mi maradt meg benned a legerősebben. Ha van kedved, írd meg néhány mondatban válaszlevélben. Minden levelet elolvasok, és a visszajelzésekből tanulok a következő alkalmakhoz.",
-      "Amit írsz, azt nem teszem közzé. Ha egy mondatodat névtelenül idézném a weboldalon, előtte megkérdezlek.",
+      `Kíváncsi vagyok, hogyan élted meg. Két percet kérnék tőled: öt rövid kérdés a weboldalamon, a linket a levél végén találod. Minden választ elolvasok, és a visszajelzésekből tanulok, hogy a következő ${training ? "Tréning" : "est"} még jobb legyen.`,
+      "A válaszaidat csak akkor idézem, ha az űrlapon külön engedélyt adsz rá. Ha inkább írnál, válaszolj nyugodtan erre a levélre.",
       "Egy gyakorlat a következő napokra:",
       training
         ? "Válassz egy időpontot, reggel ébredés után vagy este lefekvés előtt, és gyakorold minden nap ugyanakkor a Tréningen tanult légzést vagy meditációt. Elég öt perc. Ha egy nap kimarad, nem kell pótolnod, másnap egyszerűen folytasd."
@@ -118,7 +120,7 @@ async function send(kind: "reminder" | "thanks", limit: number) {
             { href: page, label: r.event_kind === "kepzes" ? "A Tréning részletei" : "Az est részletei" },
             { href: googleCalendarUrl(cal), label: "Hozzáadom a Google Naptárhoz" },
           ]
-        : undefined;
+        : [{ href: feedbackUrl(r.registration_id), label: "Kitöltöm a visszajelzést (2 perc)" }];
     const res = await sendEmail(r.email, letter.subject, letter.paragraphs, links, undefined, {
       category: "esemeny_resztvevo",
       preview: letter.preview,

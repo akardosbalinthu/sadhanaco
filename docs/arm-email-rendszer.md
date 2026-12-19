@@ -47,6 +47,14 @@ címzett közben egy következő Tréningre jelentkezett. Az eseménybevezető i
   eseményekre jelentkezők nem kapnak utólag köszönőlevelet.
 Minden megerősített jelentkezőnek megy (a megvett alkalomhoz tartozik). Kategória: `esemeny_resztvevo`.
 
+Visszajelzés (2026. december 19.): a köszönőlevél gombja egyedi, aláírt linkkel a `/visszajelzes/<jelentkezés>.<aláírás>`
+oldalra visz (`src/lib/event-feedback.ts`). Három pontszám 1-10 (összbenyomás, vezetett gyakorlás, ajánlás), két
+szöveges kérdés (mi tetszett, min változtatnál), és külön, nem kötelező hozzájárulás az idézéshez (nem / névtelenül /
+keresztnévvel). Jelentkezésenként egy kitöltés, az esemény kezdete után 90 napig módosítható. Tárolás: `event_feedback`
+(`submit_event_feedback`, `event_feedback_context`); a nem idézhető válaszok 2 év után törlődnek (`purge_event_feedback`,
+pg_cron). Admin: Visszajelzések (eseményenként átlagok és a válaszok, az idézhetőség jelölésével). Migráció:
+`20261219120000_event_feedback.sql`.
+
 ## Kézi levél tag szerint
 
 Admin › Levelek: a levélhez megadható egy tag (`followup_letters.tag`), ilyenkor csak az a csoport kapja (a
