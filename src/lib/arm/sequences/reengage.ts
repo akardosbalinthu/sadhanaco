@@ -17,7 +17,7 @@ export const REENGAGE: ArmLetter[] = [
       { p: "Egy ideje nem kaptam tőled jelet, hogy olvasod a leveleimet. Lehet, hogy egyszerűen nem volt időd, és ez teljesen rendben van." },
       { p: "Nem szeretnélek olyan levelekkel terhelni, amelyek már nem neked szólnak.\nLegyen inkább nyugodtabb a postafiókod." },
       { kerem: { key: "marad", label: "Igen, kérem továbbra is a leveleket", before: "Ha továbbra is szívesen olvasod őket, elég egy gombnyomás: " } },
-      { p: "Ha nem kérsz több levelet, nem kell semmit tenned. Pár nap múlva még egyszer írok, utána nem keresem többet." },
+      { p: "Ha nem kérsz több levelet, nem kell semmit tenned. Pár nap múlva még egyszer írok, és ha akkor sem jelzel, nem küldök több levelet." },
       { p: "Bálint" },
       { ui: "Ha a leveleimből valami beépült a napjaidba, annak örülnék a legjobban. Írd meg válaszlevélben, ha van kedved." },
     ],
