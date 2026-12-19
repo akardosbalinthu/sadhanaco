@@ -45,11 +45,11 @@ jobs:
         run: npx tsx --conditions=react-server scripts/check-arm-letters.ts
 
   adatbazis:
-    name: Adatbázis-tesztek (pgTAP, webhook)
+    name: Adatbázis- és böngészős tesztek (pgTAP, webhook, Playwright)
     # A helyi Supabase indítása néhány perc: pull requestnél, kézi indításra és éjjel fut (a havi ingyenes keret kímélése).
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -65,3 +65,21 @@ jobs:
           eval "$(npx supabase status -o env | sed 's/^/export /')"
           export NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_ANON_KEY="$ANON_KEY" SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY"
           npm run test:webhook
+      # Böngészős tesztek (2026. december 19., 2. kör): a lefordított weboldal a helyi adatbázissal és egy Resend-utánzattal
+      # fut; ez a költségmentes próbakörnyezet. Valódi levél, fizetés vagy éles adat nem érintett.
+      - name: Böngészős tesztek (Playwright)
+        run: |
+          eval "$(npx supabase status -o env | sed 's/^/export /')"
+          export NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_ANON_KEY="$ANON_KEY" SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY"
+          export NEXT_PUBLIC_SITE_URL=http://localhost:3100 NEXT_PUBLIC_TARSASAG_URL=http://localhost:3100/tarsasag
+          export ARM_SOS_VERSION=2
+          npx playwright install --with-deps chromium
+          npm run build
+          npm run e2e
+      - name: Böngészős teszt jelentése (csak hibánál)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
