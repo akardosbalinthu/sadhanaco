@@ -58,7 +58,7 @@ export function OpenEveningWaitlistForm({ source }: { source: string }) {
           <a href="/adatkezeles" className={linkClass} target="_blank" rel="noopener">
             adatkezelési tájékoztatót
           </a>
-          , és kérem, hogy értesíts az új Meditációs Estekről, és időnként írj a Tréningekről, szakmai cikkekről, egyéb
+          . Kérem, hogy értesíts az új Meditációs Estekről, és időnként írj a Tréningekről, szakmai cikkekről, egyéb
           ingyenes anyagokról és az Upāya Társaságról is. Bármikor leiratkozhatok.
         </span>
       </label>

@@ -89,7 +89,7 @@ export const MAIN_SOS_V2: ArmLetter[] = [
       { p: "Ne javíts ki semmit, csak vedd észre.\nHa valahol feszültséget találsz, az nem hiba, hanem jelzés, amelyet most már látsz." },
       { p: "Írd meg válaszlevélben, hol találtad a legtöbb feszültséget. Minden levelet elolvasok." },
       { p: "Bálint" },
-      { ui: "Holnap elmesélem, miért a mozgással kezdünk, és nem rögtön a meditációval, és azt is, hogyan jutottam el az első jógaórámig." },
+      { ui: "Holnap elmesélem, miért a mozgással kezdünk, miért nem rögtön a meditációval, és hogyan jutottam el az első jógaórámig." },
     ],
   },
   // e03: mozgás 1
@@ -101,7 +101,7 @@ export const MAIN_SOS_V2: ArmLetter[] = [
       { p: "Kedves {név}!" },
       { p: "Az első jógaórámra 2016-ban mentem el. Addigra hét éve meditáltam." },
       { p: "Akkor kezdtem a testem felől is közelíteni a gyakorláshoz.\nA jógában ugyanis az ászanák, vagyis a testhelyzetek megelőzik a légzőgyakorlatokat és a meditációt." },
-      { p: "Ennek egyszerű oka van.\nHa a hátad merev, a vállad feszes, és egész nap a gép előtt görnyedtél, nehéz mélyen lélegezni és nyugodtan ülni." },
+      { p: "Ennek egyszerű oka van.\nHa a hátad merev és a vállad feszes, mert egész nap a gép előtt görnyedsz, nehéz mélyen lélegezni és nyugodtan ülni." },
       { p: "Az életmódorvoslásban ez a mozgás pillére.\nAz Egészségügyi Világszervezet felnőtteknek heti 150 és 300 perc közötti, közepes intenzitású mozgást ajánl, és azt javasolja, hogy kerüljük a hosszú, egyhuzamban töltött ülést." },
       { p: "Nagy összefoglaló elemzések szerint a rendszeres mozgás a stressz, a szorongás és a lehangoltság tüneteit is enyhíti." },
       { h: "Mai feladat (3 perc, állva vagy széken ülve)" },
@@ -163,13 +163,13 @@ export const MAIN_SOS_V2: ArmLetter[] = [
     blocks: [
       { p: "Kedves {név}!" },
       { p: "A nyújtás mellett az erő és az egyensúly is fontos.\nAz Egészségügyi Világszervezet a rendszeres mozgás mellé hetente legalább két napon izomerősítő gyakorlatokat is javasol." },
-      { p: "Ha nem használjuk, az izomtömegünk a harmincas, negyvenes éveinktől lassan csökken.\nA jó egyensúly pedig az időskori esések megelőzésének egyik kulcsa." },
+      { p: "Ha nem használjuk az izmainkat, a harmincas, negyvenes éveinktől lassan fogyni kezdenek.\nA jó egyensúly pedig az időskori esések megelőzésének egyik kulcsa." },
       { p: "Ehhez nem kell edzőterem." },
       { h: "Mai feladat (5 perc)" },
       {
         ol: [
           "Felállás a székről: ülj egy stabil, nem gurulós szék elejére, a karodat fond keresztbe a mellkasod előtt. Lassan állj fel, majd ereszkedj vissza úgy, hogy a széket csak finoman érintsd. Ha kéz nélkül nehéz, told el magad a combodról vagy a karfáról. Tízszer ismételd, felálláskor fújd ki a levegőt.",
-          "Egy lábon állás: állj egy fal vagy egy szék mellé, és ha kell, támaszkodj rá egy ujjal. Emeld meg kissé az egyik lábadat, maradj így 20 másodpercig, majd cserélj. Oldalanként kétszer.",
+          "Egy lábon állás: állj egy fal vagy egy szék mellé, és ha kell, támaszkodj rá egy ujjal. Emeld meg kissé az egyik lábadat, maradj így húsz másodpercig, majd cserélj. Oldalanként kétszer.",
           "Végül maradj két lábon, és figyeld egy percig, hogyan vándorol a testsúlyod a talpadon.",
         ],
       },
@@ -233,7 +233,7 @@ export const MAIN_SOS_V2: ArmLetter[] = [
       },
       { p: "Ne akarj semmit elérni. Lehet, hogy az egyik helyen sokat érzel, a másikon szinte semmit. Éppen erre vagyunk kíváncsiak." },
       {
-        p: "Ha várandós vagy, a várandósság második felétől ne feküdj sokáig a hátadon: gyakorolj oldalt fekve, vagy félig ülve, párnákkal megtámasztva. Ha a hanyatt fekvés kényelmetlen, széken ülve is megfigyelheted a légzésed. Refluxnál emeld meg a felsőtested egy párnával, vagy gyakorolj ülve. A végén az oldaladra fordulva, lassan ülj fel.",
+        p: "Ha várandós vagy, a várandósság második felétől ne feküdj sokáig a hátadon: gyakorolj oldalt fekve, vagy félig ülve, párnákkal megtámasztva. Ha a hanyatt fekvés kényelmetlen, széken ülve is megfigyelheted a légzésed. Refluxnál emeld meg a felsőtested egy párnával, vagy gyakorolj ülve. A végén fordulj az oldaladra, és lassan ülj fel.",
       },
       { p: "Írd meg, hol érezted a legtöbb mozgást, és hol a legkevesebbet." },
       { p: "Bálint" },
@@ -249,7 +249,7 @@ export const MAIN_SOS_V2: ArmLetter[] = [
       { p: "Kedves {név}!" },
       { p: "A jógikus légzőgyakorlatokat szinte mindig orron át végezzük, és ennek élettani oka van." },
       { p: "Az orrüreg megszűri, felmelegíti és párásítja a levegőt.\nAz orrmelléküregek nitrogén-monoxidot termelnek, amely orrlégzéskor a tüdőbe jut, és ott a jól szellőző részek vérereinek tágulását segíti." },
-      { p: "Az orrlégzés ráadásul lassabb is, mert az orr nagyobb ellenállást fejt ki.\nStresszes helyzetben pedig sokan észrevétlenül szájlégzésre váltanak, és gyorsabban, felületesebben veszik a levegőt." },
+      { p: "Az orrlégzés ráadásul lassabb is, mert az orr nagyobb ellenállást jelent a levegőnek.\nStresszes helyzetben pedig sokan észrevétlenül szájlégzésre váltanak, és gyorsabban, felületesebben veszik a levegőt." },
       { p: "Ha ezt észreveszed magadon, megtetted az első lépést a stressz kezelése felé." },
       { h: "Mai feladat (3 perc ülve, és figyelem napközben)" },
       {
@@ -258,7 +258,7 @@ export const MAIN_SOS_V2: ArmLetter[] = [
           "Napközben háromszor figyeld meg, hogyan lélegzel: munka közben, egy telefonbeszélgetés után és séta közben.",
         ],
       },
-      { p: "Ha az orrod el van dugulva, vagy nehezen kapsz levegőt, ne erőltesd, lélegezz úgy, ahogy kényelmes." },
+      { p: "Ha eldugult az orrod, vagy nehezen kapsz levegőt, ne erőltesd: lélegezz úgy, ahogy kényelmes." },
       { p: "Írd meg, mikor vetted észre, hogy szájon át lélegzel." },
       { p: "Bálint" },
       { ui: "Holnap folytatom a történetet arról az évről, és jön egy légzés, amely a tested saját fékjét használja." },
@@ -274,7 +274,7 @@ export const MAIN_SOS_V2: ArmLetter[] = [
       { p: "2022 tavaszán részt vettem az első kifejezetten légzéstechnikai műhelyfoglalkozásomon, egy jógastúdióban, ahová akkoriban jártam." },
       { p: "Utána az álmatlanság és a pánik egy időre elmúlt.\nTizenhárom év meditáció után egy légzésről szóló alkalom hozta az első enyhülést." },
       { p: "Fontos, hogy ezt jól értsd: ez az én történetem, nem recept.\nHa álmatlansággal vagy pánikkal küzdesz, kérj orvostól vagy pszichológustól is segítséget." },
-      { p: "A történetnek azonban itt még nincs vége, holnap elmondom, mi jött utána." },
+      { p: "A történetnek azonban még nincs vége: holnap elmondom, mi jött utána." },
       { h: "Ma: a kilégzés, a tested saját fékje" },
       { p: "Lassú légzésnél a pulzusod belégzéskor kissé gyorsul, kilégzéskor lassul.\nEzt főként a bolygóideg (nervus vagus) közvetíti, amely a nyugalmi, regeneráló működés egyik fő idege." },
       { p: "Ha lassan lélegzel, és a kilégzésed valamivel hosszabb a belégzésednél, a tested könnyebben vált nyugalmi működésre.\nVizsgálatokban a lassú légzés növelte a szívfrekvencia-variabilitást, amely a szervezet alkalmazkodóképességének egyik mérhető jele." },
@@ -301,7 +301,7 @@ export const MAIN_SOS_V2: ArmLetter[] = [
     preview: "2022 végén visszatért. Ami akkor segített, nem egyetlen alkalom volt.",
     blocks: [
       { p: "Kedves {név}!" },
-      { p: "2022 végén visszatért az álmatlanság és a pánik, és 2023 elejéig velem is maradt." },
+      { p: "2022 végén visszatért az álmatlanság és a pánik, és 2023 elejéig velem maradt." },
       { p: "A műhelyfoglalkozás egyetlen alkalom volt.\nAmi tartósan segített, később jött, és rendszeres, napi gyakorlásból állt. Erről holnap írok." },
       { h: "Ma: a kutatók kedvenc ritmusa" },
       { p: "Nyugalomban egy felnőtt nagyjából tizenkétszer-hússzor vesz levegőt percenként.\nAz egyik legtöbbet vizsgált ritmus ennél jóval lassabb: percenként körülbelül hat légvétel, öt másodperc belégzéssel és öt másodperc kilégzéssel." },
@@ -378,7 +378,7 @@ export const MAIN_SOS_V2: ArmLetter[] = [
       {
         p: "Ha a légzésre figyelve szorongani kezdesz, vagy pánikrohamaid szoktak lenni, válassz külső kapaszkodót: a talpad érintkezését a földdel, vagy a hangokat. Nyitott szemmel is gyakorolhatsz. Ha erős félelem, régi emlék vagy nehéz érzelem jön elő, nyisd ki a szemed, nézz körül, és hagyd abba a mai gyakorlást. Ez nem kudarc, hanem jó önszabályozás.",
       },
-      { p: "Minden visszatérés egy ismétlés, akár egy guggolás az edzésen. Írd meg, merre kalandozott a legtöbbször a figyelmed." },
+      { p: "Minden visszatérés egy ismétlés, olyan, mint egy guggolás az edzőteremben. Írd meg, merre kalandozott a legtöbbször a figyelmed." },
       { p: "Bálint" },
       {
         ui: "Holnap kicsit tovább ülünk, és sorra veszem, mit kezdj a viszketéssel, a nyugtalansággal és az álmossággal.",
@@ -393,7 +393,7 @@ export const MAIN_SOS_V2: ArmLetter[] = [
     preview: "Mit kezdj a viszketéssel, a nyugtalansággal és az álmossággal?",
     blocks: [
       { p: "Kedves {név}!" },
-      { p: "Az elmélyültebb meditációk gyakran 15 és 30 perc között tartanak.\nMost elkezdjük fokozatosan meghosszabbítani az ülésedet." },
+      { p: "Az elmélyültebb meditációk gyakran tizenöt és harminc perc között tartanak.\nMost elkezdjük fokozatosan meghosszabbítani az ülésedet." },
       { h: "Ami szinte biztosan előjön" },
       {
         ul: [

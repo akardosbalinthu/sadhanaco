@@ -13,5 +13,5 @@ export async function startEventInvite(fd: FormData) {
   const { data, error } = await supabase.rpc("arm_start_event_invite", { p_event: id.data });
   if (error) back("/levelek/sorozatok", { hiba: error.message });
   revalidatePath(tp("/admin/levelek/sorozatok"));
-  back("/levelek/sorozatok", { ok: `Az eseménybevezető elindult: ${data ?? 0} címzett kapja a következő reggel (a fő sorozatban járók a sorozatuk után).` });
+  back("/levelek/sorozatok", { ok: `Az eseménybevezető elindult: ${data ?? 0} címzett kapja meg a következő reggelen (aki még a fő sorozatban jár, a sorozata után).` });
 }

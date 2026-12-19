@@ -89,7 +89,7 @@ export function renderArmLetter(letter: ArmLetter, ctx: RenderContext) {
       html.push(
         `<p style="margin:28px 0 0">Ui. ${esc(fill(b.ui))}${link ? ` ${a(link.href, link.label)}` : ""}</p>`,
       );
-      text.push(`Ui. ${fill(b.ui)}${link ? `\n${link.label}: ${link.href}` : ""}`);
+      text.push(`Ui. ${fill(b.ui)}${link ? `\n${link.label}\n${link.href}` : ""}`);
     } else if ("link" in b) {
       const href = trackedUrl({ ...tok(b.link.key), k: b.link.key });
       html.push(para(`${esc(fill(b.link.before ?? ""))}${a(href, b.link.label)}${esc(fill(b.link.after ?? ""))}`));

@@ -60,7 +60,7 @@ export const TRAINING_PRACTICES_NOTE =
 /** Mit viszel haza ezen a napon (a tréning oldalán és a bevezető továbblépő levelében). */
 export const TRAINING_INCLUDES = [
   "Egy kíméletes légzést, amelyet a legtöbb stresszes helyzetben használhatsz.",
-  "Egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt használhatsz.",
+  "Egy könnyű, kezdőbarát meditációt, amelyet ébredés után és lefekvés előtt is gyakorolhatsz.",
   "A vezetett mély pihenés élményét, amellyel a nap zárul.",
   "Érthető képet arról, mi történik a testedben stressz alatt, és hogyan hozod vissza magad nyugalomba.",
   "Személyes visszajelzést a légzésedről és az ülésedről.",

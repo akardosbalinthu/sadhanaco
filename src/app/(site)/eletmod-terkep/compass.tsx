@@ -213,7 +213,7 @@ function ResultGate({ code, weakName, previous }: { code: string; weakName: stri
               <p>{INTRO.name}: külön levélben kérem, hogy erősítsd meg a feliratkozásod; utána rögtön indul az első nap.</p>
             )}
             {state.intro === "already" && <p>{INTRO.name}: erre a címre már jönnek a bevezető levelei.</p>}
-            {state.intro === "letters" && <p>A leveleimhez külön levélben kérem, hogy erősítsd meg a címed.</p>}
+            {state.intro === "letters" && <p>A leveleimhez még meg kell erősítened a címed: erről külön levelet küldtem.</p>}
             {state.intro === "failed" && (
               <p className="text-alert">A bevezetőre most nem sikerült feliratkoznod; később az oldal alján lévő űrlappal megpróbálhatod újra.</p>
             )}
