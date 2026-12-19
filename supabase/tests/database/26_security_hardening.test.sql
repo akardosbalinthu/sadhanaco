@@ -80,14 +80,14 @@ select is(public.subscribe_open_evening_waitlist('Lista@Example.test', 'Lilla', 
 select is(public.subscribe_open_evening_waitlist('lista@example.test', 'Lilla', '/elo-esemenyek', true) ->> 'status', 'throttled',
           '10 percen belül nem megy új megerősítő levél');
 select is(public.confirm_open_evening_waitlist(gen_random_uuid()) ->> 'status', 'invalid', 'ismeretlen token érvénytelen');
-select is((select count(*)::int from public.open_evening_waitlist where email = 'lista@example.test' and confirmed_at is null), 1,
+select is((select count(*)::int from public.intro_subscribers where email = 'lista@example.test' and confirmed_at is null), 1,
           'megerősítésig nem megerősített');
 update public.events set waitlist_notified_at = null where id = '00000000-0000-0000-0000-0000000ee261';
 select is((select count(*)::int from public.claim_open_evening_waitlist('00000000-0000-0000-0000-0000000ee261')
             where email = 'lista@example.test'), 0, 'meg nem erősített cím nem kap értesítést');
-select is(public.confirm_open_evening_waitlist((select confirm_token from public.open_evening_waitlist where email = 'lista@example.test')) ->> 'status',
+select is(public.confirm_open_evening_waitlist((select confirm_token from public.intro_subscribers where email = 'lista@example.test')) ->> 'status',
           'confirmed', 'megerősítés');
-select is(public.confirm_open_evening_waitlist((select confirm_token from public.open_evening_waitlist where email = 'lista@example.test')) ->> 'status',
+select is(public.confirm_open_evening_waitlist((select confirm_token from public.intro_subscribers where email = 'lista@example.test')) ->> 'status',
           'already', 'ismételt megerősítés: már megerősítve');
 select is(public.subscribe_open_evening_waitlist('lista@example.test', 'Idegen', '/x', true) ->> 'status', 'already',
           'megerősített címet idegen nem írhat felül');

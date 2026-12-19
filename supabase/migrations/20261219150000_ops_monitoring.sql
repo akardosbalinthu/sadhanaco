@@ -81,6 +81,9 @@ create table if not exists public.ops_alert_state (
 alter table public.ops_alert_state enable row level security;
 alter table public.ops_alert_state force row level security;
 insert into public.ops_alert_state (id, last_at) values (1, now()) on conflict do nothing;
+-- Minden táblán legyen házirend (a 01_rls teszt is ezt ellenőrzi): az admin olvashatja, írni csak a szerver tud.
+create policy ops_alert_state_admin on public.ops_alert_state for select to authenticated using (public.is_admin());
+create policy resend_webhook_events_admin on public.resend_webhook_events for select to authenticated using (public.is_admin());
 
 create or replace function public.claim_ops_alerts(p_email_daily_limit integer default 100)
 returns jsonb

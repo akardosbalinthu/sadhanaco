@@ -7,9 +7,11 @@ on:
     branches-ignore: ["dependabot/**"]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "11 3 * * *" # éjjel az adatbázis-tesztek is lefutnak (az alapértelmezett ágon)
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -44,7 +46,7 @@ jobs:
 
   adatbazis:
     name: Adatbázis-tesztek (pgTAP, webhook)
-    # A helyi Supabase indítása néhány perc: csak pull requestnél és kézi indításra fut.
+    # A helyi Supabase indítása néhány perc: pull requestnél, kézi indításra és éjjel fut (a havi ingyenes keret kímélése).
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30

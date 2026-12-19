@@ -130,7 +130,7 @@ values ('nyilt_est', 'Nyílt Est', false, now() + interval '3 days', now() + int
         array['tarsasagi','belso_kor']::public.membership_tier[], now() - interval '1 day', true, 4940, 15)
 returning id as id \gset ev_
 select pg_temp.as_service();
-select is((public.reserve_guest_seat(:'ev_id', 'Résztvevő', 'resztvevo@example.com')).price_huf, 0, 'a résztvevő díjmentesen jön');
+select is((public.reserve_guest_seat(:'ev_id', 'Résztvevő', 'resztvevo@example.com')).price_huf, 4940, 'a Meditációs Est 2026. december 7. óta mindenkinek fizetős');
 select is((public.reserve_guest_seat(:'ev_id', 'Külsős', 'kulsos@example.com')).price_huf, 4940, 'mindenki más 4 940 Ft');
 
 -- 6. Adattakarékosság
