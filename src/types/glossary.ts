@@ -16,7 +16,8 @@ export type GlossaryCategory =
   | "joga"
   | "buddhista"
   | "taoista"
-  | "abrahami";
+  | "abrahami"
+  | "dzsain-szikh";
 
 export type GlossaryEntry = {
   /** URL-azonosító, ékezet nélkül. */

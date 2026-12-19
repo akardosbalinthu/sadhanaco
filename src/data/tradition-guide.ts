@@ -73,7 +73,7 @@ export const TRADITION_FAMILIES: TraditionFamily[] = [
     texts: [],
     /** Az indiai állomások a jógához tartoznak; a dzsain és a szikh állomás a `family` jelöléssel kerül ide. */
     timeline: [],
-    glossary: [],
+    glossary: ["dzsain-szikh"],
     extra: [],
   },
   {

@@ -24,7 +24,8 @@ const TITLE_CONTEXT: Record<GlossaryCategory, string> = {
   joga: "a jóga hagyományában",
   buddhista: "a buddhista hagyományban",
   taoista: "a taoista hagyományban",
-  abrahami: "a keresztény és a szúfi hagyományban",
+  abrahami: "a zsidó, a keresztény és a szúfi hagyományban",
+  "dzsain-szikh": "a dzsain és a szikh hagyományban",
 };
 
 export function generateStaticParams() {

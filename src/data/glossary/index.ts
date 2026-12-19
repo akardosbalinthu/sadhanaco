@@ -22,10 +22,11 @@ export const GLOSSARY_CATEGORIES: Record<GlossaryCategory, { label: string; grou
   joga: { label: "Jóga", group: "hagyomany" },
   buddhista: { label: "Buddhista hagyomány", group: "hagyomany" },
   taoista: { label: "Taoista hagyomány", group: "hagyomany" },
-  abrahami: { label: "Keresztény és szúfi hagyomány", group: "hagyomany" },
+  abrahami: { label: "Zsidó, keresztény és szúfi hagyomány", group: "hagyomany" },
+  "dzsain-szikh": { label: "Dzsain és szikh hagyomány", group: "hagyomany" },
 };
 
-export const GLOSSARY_CATEGORY_ORDER: GlossaryCategory[] = ["elettan", "idegtudomany", "pszichologia", "kutatas", "anatomia", "eletmod", "joga", "buddhista", "taoista", "abrahami"];
+export const GLOSSARY_CATEGORY_ORDER: GlossaryCategory[] = ["elettan", "idegtudomany", "pszichologia", "kutatas", "anatomia", "eletmod", "joga", "buddhista", "dzsain-szikh", "taoista", "abrahami"];
 
 const bySlug = new Map(GLOSSARY.map((g) => [g.slug, g]));
 
