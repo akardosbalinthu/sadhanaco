@@ -8,7 +8,6 @@ const initial: GdprState = { status: "idle" };
 
 const SUMMARY_LABEL: Record<string, string> = {
   feliratkozas: "feliratkozás (címkékkel, sorozatokkal, levélküldésekkel)",
-  est_ertesito: "Meditációs Est értesítő",
   eletmod_terkep: "Életmód-térkép kérés",
   aszanaterv: "ászanaterv-kérés",
   jelentkezes: "jelentkezés (álnevesítve)",

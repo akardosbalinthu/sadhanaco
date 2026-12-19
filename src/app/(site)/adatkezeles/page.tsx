@@ -138,13 +138,14 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Az alábbi, 2026. november 29-ig megszűnt szolgáltatások adatait a korábban közölt ideig őrizzük meg, utána
-          automatikusan töröljük:
+          Az alábbi, 2026. november 29-ig megszűnt szolgáltatások adatait 2026. december 19-én elkülönített archívumba
+          helyeztük, amelyhez a weboldal már nem fér hozzá, és 2027. január 19-én automatikusan, véglegesen töröljük. Kivétel
+          a céges ajánlatkérés és a számlázási adat, ezekre az alábbi idő vonatkozik:
         </p>
         <ul>
-          <Row what="Jelentkezés az egyéni programra (kérdőív válaszai, a „Mi az, amin a legjobban szeretnél változtatni?” válasz, név, e-mail-cím, telefonszám, a lefoglalt konzultáció, a link forrása)" why="a megkezdett ügyintézés lezárása" basis="kifejezett hozzájárulás (9. cikk (2) a)), illetve a szerződés megkötését megelőző lépések" until="a kitöltéstől számított 180 nap; résztvevőnél a program végét követő 1 év" />
-          <Row what="Az egyéni program adatai (alkalmak, heti beszámolók, gyakorlási terv, napló, belső jegyzet)" why="a program lezárása és a résztvevői felület működtetése" basis="szerződés teljesítése" until="a program végét követő 1 év; a gyakorlási terv és a napló a fiók megszűnéséig, kérésre bármikor töröljük" />
-          <Row what="Egy Kedves Üzenet (a küldő és a címzett neve, a címzett telefonszáma, az üzenet)" why="a megkezdett kézbesítések lezárása" basis="szerződés teljesítése, illetve jogos érdek" until="a telefonszám legfeljebb 180 nap, a többi adat a kézbesítés után 1 év" />
+          <Row what="Jelentkezés az egyéni programra (kérdőív válaszai, a „Mi az, amin a legjobban szeretnél változtatni?” válasz, név, e-mail-cím, telefonszám, a lefoglalt konzultáció, a link forrása)" why="a megkezdett ügyintézés lezárása" basis="kifejezett hozzájárulás (9. cikk (2) a)), illetve a szerződés megkötését megelőző lépések" until="2027. január 19." />
+          <Row what="Az egyéni program adatai (alkalmak, heti beszámolók, gyakorlási terv, napló, belső jegyzet)" why="a program lezárása és a résztvevői felület működtetése" basis="szerződés teljesítése" until="2027. január 19." />
+          <Row what="Egy Kedves Üzenet (a küldő és a címzett neve, a címzett telefonszáma, az üzenet)" why="a megkezdett kézbesítések lezárása" basis="szerződés teljesítése, illetve jogos érdek" until="2027. január 19." />
           <Row what="Céges ajánlatkérés" why="a megkezdett egyeztetés lezárása" basis="jogos érdek" until="az ajánlatkéréstől számított 1 év" />
           <Row what="A korábbi Társaság tagsági adatai" why="a korábbi előfizetések lezárása és jogszabályi kötelezettségek" basis="szerződés teljesítése, illetve jogi kötelezettség" until="a tagság megszűnése után 1 év; a számlázási adatok 8 év" />
         </ul>
