@@ -88,3 +88,7 @@ jóváhagyása után kapcsolható be a Vercelben `ARM_SOS_VERSION=2`-vel).
 
 `LINK_SIGNING_SECRET=x NEXT_PUBLIC_SUPABASE_URL=http://x NEXT_PUBLIC_SUPABASE_ANON_KEY=x npx tsx --conditions=react-server scripts/check-arm-letters.ts [mappa]`
 (hangnem, tárgyhossz, bekezdéshossz, megjelenítés, a résztvevői levelek is; mappával a levelek HTML- és szöveges változata kiírva).
+
+## Élesítés
+
+2026. december 19., Bálint jóváhagyásával: a három migráció (`20261219100000`, `20261219110000`, `20261219120000`) az éles adatbázison, `ARM_SOS_VERSION=2` a Vercel Production környezetében, utána a weboldal élesítése. Az új feliratkozók ettől kezdve a 14 leveles fő sorozatot kapják; aki a régi 16 levélben jár, ott folytatja.
