@@ -29,7 +29,7 @@ export const MAIN_SOS_V2: ArmLetter[] = [
     blocks: [
       { p: "Kedves {név}!" },
       { p: "2009-ben, tizennégy évesen ültem le először meditálni, és azóta is velem van ez a gyakorlás." },
-      { p: "Közben jógaoktató lettem (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó.\nA következő tizennégy napban azokat az alapokat adom át, amelyekre minden későbbi gyakorlás épülhet." },
+      { p: "Közben jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant, LifestylePro) lettem.\nA következő tizennégy napban azokat az alapokat adom át, amelyekre minden későbbi gyakorlás épülhet." },
       { p: "Abban a sorrendben haladunk, ahogyan a jóga is felépül:\nelőször a test, utána a légzés, végül a figyelem." },
       { p: "Minden reggel érkezik egy rövid levél, benne egy néhány perces feladattal.\nMindegyik mellé odaírom, mit mond róla a mai tudomány." },
       { h: "Egy kérdés, mielőtt elkezdjük" },
@@ -353,7 +353,7 @@ export const MAIN_SOS_V2: ArmLetter[] = [
     blocks: [
       { p: "Kedves {név}!" },
       { p: "Két irányból közelítek ugyanahhoz." },
-      { p: "Rishikeshben jógaoktatónak tanultam: ez a keleti oldal, ahonnan maguk a gyakorlatok származnak.\nA LifestylePro Academyn életmódorvoslás-alapú életmód-tanácsadó lettem: ez a nyugati, tudományos oldal, amely megmutatja, mi történik közben a testben." },
+      { p: "Rishikeshben jógaoktatónak tanultam: ez a keleti oldal, ahonnan maguk a gyakorlatok származnak.\nEmellett életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant, LifestylePro) lettem: ez a nyugati, tudományos oldal, amely megmutatja, mi történik közben a testben." },
       { p: "A mai levél jól mutatja, hogy a kettő ugyanarra jut." },
       { p: "Egy több mint kétezer ember bevonásával készült vizsgálatban a résztvevők figyelme az ébren töltött idő közel felében nem azon járt, amit éppen csináltak.\nEzekben a pillanatokban általában kevésbé érezték jól magukat." },
       { p: "Ilyenkor az agyban jellemzően az úgynevezett alapértelmezett hálózat aktívabb, amely a tervezéssel, az emlékekkel és a rágódással jár együtt." },

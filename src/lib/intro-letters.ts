@@ -82,7 +82,7 @@ export const INTRO_LETTERS: IntroLetter[] = [
     preview: "14 nap, 14 lecke: mozgás, légzés, figyelem.",
     blocks: [
       { p: "Kedves {név}!" },
-      { p: "Örülök, hogy itt vagy. A nevem Kardos Bálint. Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) vagyok." },
+      { p: "Örülök, hogy itt vagy. A nevem Kardos Bálint. Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant, LifestylePro) vagyok." },
       {
         p: "A következő 14 napban minden nap küldök egy rövid levelet, néhány perces feladattal. Ugyanabban a sorrendben haladunk, ahogy a jóga is felépül: először a tested mozgatásával, utána a légzéssel, végül a figyelemmel, vagyis a meditáció alapjaival.",
       },
