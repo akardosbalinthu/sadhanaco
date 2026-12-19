@@ -113,7 +113,7 @@ reset role;
 set local role authenticated;
 select pg_temp.act_as('00000000-0000-0000-0000-00000000a001');
 select is((select count(*)::int from public.app_settings), 0, 'nem admin nem látja az app_settings sort');
-select is(pg_temp.err($$select public.leaderboard('week')$$), '42501', 'megszűnt tagi függvény nem hívható');
+select is(pg_temp.err($$select public.leaderboard('week')$$), '42883', 'megszűnt tagi függvény már nem is létezik (20261219170000)');
 select pg_temp.act_as('00000000-0000-0000-0000-00000000a002');
 select is((select count(*)::int from public.app_settings), 1, 'admin látja az app_settings sort');
 reset role;
