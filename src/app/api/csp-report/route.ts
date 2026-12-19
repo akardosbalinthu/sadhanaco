@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -8,6 +9,8 @@ export const dynamic = "force-dynamic";
  * összefoglaló sort (adatbázisba nem), személyes adat nélkül: a letiltott forrás címéből csak a gazdanév marad.
  * Ezek alapján dönthető el, mikor kapcsolható élesre a fő weboldal szkriptszabálya.
  * Áradat ellen: legfeljebb 8 KB-os kérés, és azonos jelzés példányonként percenként legfeljebb egyszer kerül a naplóba.
+ * 2026. december 19-től (2. kör) összevonva az adatbázisba is (`csp_reports`, admin › Rendszer), mert a Vercel Hobby
+ * csomag a naplót csak egy óráig őrzi.
  */
 const MAX_BYTES = 8192;
 const seen = new Map<string, number>();
@@ -52,6 +55,7 @@ export async function POST(req: NextRequest) {
   }
   const minute = Math.floor(Date.now() / 60_000);
   if (seen.size > 2000) seen.clear();
+  const rows: { p_directive: string; p_blocked: string; p_page: string; p_disposition: string }[] = [];
   for (const r of reportsFrom(body).slice(0, 5)) {
     if (!r) continue;
     const directive = String(r["effective-directive"] ?? r["effectiveDirective"] ?? r["violated-directive"] ?? "-").slice(0, 40);
@@ -62,6 +66,15 @@ export async function POST(req: NextRequest) {
     if (seen.get(key) === minute) continue;
     seen.set(key, minute);
     console.warn(`CSP-jelentés: ${mode} ${directive} tiltott=${blocked} oldal=${page}`);
+    rows.push({ p_directive: directive, p_blocked: blocked, p_page: page, p_disposition: mode });
+  }
+  if (rows.length) {
+    try {
+      const admin = createAdminClient();
+      await Promise.all(rows.map((r) => admin.rpc("record_csp_report", r)));
+    } catch {
+      // A naplózás hibája nem számít: a böngészőnek mindig 204 megy.
+    }
   }
   return done;
 }

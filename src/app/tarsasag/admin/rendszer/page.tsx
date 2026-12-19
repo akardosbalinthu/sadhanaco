@@ -15,10 +15,11 @@ const HEARTBEAT_LABEL: Record<string, string> = {
 export default async function AdminSystem() {
   const { supabase } = await requireAdmin();
   const weekAgo = new Date(Date.now() - 7 * 86400e3).toISOString();
-  const [errors, beats, http] = await Promise.all([
+  const [errors, beats, http, csp] = await Promise.all([
     supabase.from("app_errors").select("fingerprint, route, message, kind, hits, first_at, last_at").gte("last_at", weekAgo).order("last_at", { ascending: false }).limit(100),
     supabase.from("ops_heartbeats").select("name, last_at, max_gap").order("name"),
     supabase.from("ops_http_failures").select("response_id, status_code, error, created_at").gte("created_at", weekAgo).order("created_at", { ascending: false }).limit(50),
+    supabase.from("csp_reports").select("fingerprint, directive, blocked, page, disposition, hits, first_at, last_at").order("hits", { ascending: false }).limit(50),
   ]);
   return (
     <div className="space-y-10">
@@ -69,6 +70,27 @@ export default async function AdminSystem() {
                 <span className="text-ink-soft">{fmtDateTime(h.created_at)}</span>
                 <span className="text-forest">{h.status_code ?? "nem válaszolt"}</span>
                 <span className="break-words text-ink-soft">{h.error}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <section>
+        <H2>Tartalombiztonsági (CSP) jelzések (60 nap)</H2>
+        <p className="mt-2 max-w-2xl text-sm text-ink-soft">
+          A fő weboldal szkriptszabálya jelentő módban fut („report”): a böngésző nem tilt le semmit, csak jelzi, mit tiltana. Ha
+          két hétig csak ismert forrásból vagy bővítményből érkezik jelzés, a szabály élesíthető.
+        </p>
+        {(csp.data ?? []).length === 0 ? (
+          <Empty>Nem érkezett jelzés.</Empty>
+        ) : (
+          <ul className="mt-4 divide-y divide-line text-sm">
+            {csp.data!.map((c) => (
+              <li key={c.fingerprint} className="flex flex-wrap gap-x-4 py-2">
+                <span className="text-forest">{c.blocked}</span>
+                <span className="text-ink-soft">
+                  {c.directive} · {c.disposition} · {c.page} · {c.hits}× · utoljára: {fmtDateTime(c.last_at)}
+                </span>
               </li>
             ))}
           </ul>

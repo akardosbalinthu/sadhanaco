@@ -1051,6 +1051,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"csp_reports": {
+                  Row: {
+                    "fingerprint": string,"directive": string,"blocked": string,"page": string,"disposition": string,"hits": number,"first_at": string,"last_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "fingerprint": string,"directive": string,"blocked": string,"page": string,"disposition": string,"hits"?: number,"first_at"?: string,"last_at"?: string
+                  }
+                  Update: {
+                    "fingerprint"?: string,"directive"?: string,"blocked"?: string,"page"?: string,"disposition"?: string,"hits"?: number,"first_at"?: string,"last_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"ops_heartbeats": {
                   Row: {
                     "name": string,"last_at": string,"max_gap": unknown,"alerted_at": string | null
@@ -2469,6 +2483,9 @@ isOneToOne: false
                            },
 "registration_refunded":
 { Args: { "p_registration_id": string }; Returns: boolean
+                           },
+"record_csp_report":
+{ Args: { "p_directive": string; "p_blocked": string; "p_page": string; "p_disposition": string }; Returns: undefined
                            },
 "record_app_error":
 { Args: { "p_route": string; "p_message": string; "p_kind"?: string }; Returns: undefined
