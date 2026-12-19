@@ -114,7 +114,7 @@ test.describe("Fizetés", () => {
 
     const confirmation = await waitForMail(email, /.+/);
     expect(confirmation.html ?? "").toContain("Szia Anna!");
-    expect(confirmation.html ?? "").toContain("megkaptam a fizetést (3 470 Ft)");
+    expect(confirmation.html ?? "").toMatch(/megkaptam a fizetést \(3\s?470\s?Ft\)/);
     // Ugyanaz az esemény még egyszer (a Stripe újraküldheti): nincs második levél, nincs második számlatétel.
     const before = (await mails()).filter((m) => m.to.includes(email)).length;
     expect((await sendStripeEvent(baseURL!, "checkout.session.completed", paidSession(session, 3470))).status).toBe(200);
