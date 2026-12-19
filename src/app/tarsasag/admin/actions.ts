@@ -156,7 +156,7 @@ async function announceEvent(supabase: Admin, id: string) {
   announceOpenEveningToWaitlist(id, {
     subject: `Új Meditációs Est: ${whenFmt.format(new Date(e.starts_at))}`,
     paragraphs: [
-      "Kiírtam a következő Meditációs Estet, és ahogy kérted, szólok.",
+      "Kiírtam a következő Meditációs Estet.",
       `Időpont: ${whenFmt.format(new Date(e.starts_at))}. Helyszín: ${where}.`,
       ...(e.price_external_huf && !e.donation_based
         ? [`Részvételi díj: ${formatHuf(e.price_external_huf)} / fő, a jelentkezéskor bankkártyával fizetve.`]

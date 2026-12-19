@@ -17,5 +17,3 @@ export function getStripe(): Stripe {
   return client;
 }
 
-/** Az egyéni program saját ügyfélportálja: csak kártyacsere (a részletek nem mondhatók le a portálon). */
-export const PROGRAM_PORTAL_CONFIGURATION_ID = process.env.STRIPE_PROGRAM_PORTAL_CONFIGURATION_ID || "bpc_1UftgOKKK49wrBvL9wk856Fd";

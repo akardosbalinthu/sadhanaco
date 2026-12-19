@@ -11,8 +11,8 @@ type Admin = SupabaseClient<Database>;
  *
  * Csak a ma árult termékeket kezeli: Meditációs Est és egynapos Tréning (Checkout, `metadata.kind` =
  * `open_evening_guest` / `training_guest`), a lejárt fizetést, a visszatérítést és a vitatott terhelést. A megszűnt
- * tagság, egyéni program, konzultáció és Kedves Üzenet ágai kikerültek. A Stripe-fiókot más termék (Okoskonyha) is
- * használja: minden más eseményt figyelmen kívül hagyunk, és a tartalmát (név, e-mail-cím, cím) nem őrizzük meg.
+ * tagság, egyéni program, konzultáció és Kedves Üzenet ágai kikerültek. A Stripe-fiókot korábban más termék (a 2026 decemberében megszűnt
+ * Okoskonyha) is használta: minden más eseményt figyelmen kívül hagyunk, és a tartalmát (név, e-mail-cím, cím) nem őrizzük meg.
  */
 export interface WebhookDeps {
   admin: Admin;
@@ -211,7 +211,7 @@ export async function processStripeEvent(event: Stripe.Event, d: WebhookDeps): P
         break;
     }
     await rpcOrThrow(d.admin.rpc("finish_stripe_event", { p_id: event.id, p_error: null }), "A Stripe-esemény lezárása");
-    // A nem saját (például Okoskonyha) és a nem kezelt események tartalmát nem őrizzük meg (rendszeraudit L-2).
+    // A nem saját (például a megszűnt Okoskonyha) és a nem kezelt események tartalmát nem őrizzük meg (rendszeraudit L-2).
     if (!handled) await d.admin.rpc("redact_stripe_event", { p_id: event.id });
     return handled ? "processed" : "ignored";
   } catch (e) {

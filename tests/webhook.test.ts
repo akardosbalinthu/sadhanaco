@@ -3,7 +3,7 @@
  * Futtatás: npm run test:webhook (előtte: npx supabase start és npx supabase db reset)
  *
  * 2026. december 19. (rendszeraudit): csak a ma árult termékek (Meditációs Est, Tréning), a lejárt fizetés, a
- * visszatérítés, a vitatott terhelés és a nem saját (például Okoskonyha) események kezelése.
+ * visszatérítés, a vitatott terhelés és a nem saját (például a megszűnt Okoskonyha) események kezelése.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";

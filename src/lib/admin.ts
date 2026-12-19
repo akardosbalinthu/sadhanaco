@@ -77,38 +77,6 @@ export function isoToBudapestLocal(iso: string | null | undefined) {
   return new Date(d.getTime() + budapestOffsetMinutes(d) * 60000).toISOString().slice(0, 16);
 }
 
-/** Egy halmaz tag neve és e-mail-címe azonosító szerint (admin RLS mellett). */
-export async function profilesById(
-  supabase: Awaited<ReturnType<typeof requireMember>>["supabase"],
-  ids: (string | null | undefined)[],
-) {
-  const unique = [...new Set(ids.filter(Boolean))] as string[];
-  if (unique.length === 0) return new Map<string, { display_name: string; email: string }>();
-  const { data } = await supabase.from("profiles").select("id, display_name, email").in("id", unique);
-  return new Map((data ?? []).map((p) => [p.id, { display_name: p.display_name, email: p.email }]));
-}
-
-export const TIER_LABEL = { none: "–", tarsasagi: "A Társaság Tagja", belso_kor: "A Belső Kör Tagja" } as const;
-export const STATUS_LABEL: Record<string, string> = {
-  none: "nincs",
-  trialing: "próbaidő",
-  active: "aktív",
-  past_due: "elmaradt fizetés",
-  canceled: "lemondva",
-  unpaid: "fizetetlen",
-  incomplete: "befejezetlen",
-  incomplete_expired: "lejárt",
-  paused: "szüneteltetve",
-};
-export const EVENT_KIND_LABEL = {
-  nyilt_est: "Meditációs Est",
-  gyakorlonap: "Élő Gyakorlónap",
-  elvonulas: "Szabadság Elvonulás",
-  online_meditacio: "Online közös meditáció",
-  qa_elo: "Élő kérdezz-felelek",
-  tura: "Közös túra",
-} as const;
-
 type AdminClient = Awaited<ReturnType<typeof requireMember>>["supabase"];
 
 /** A Nyílt Est értesítési lista sora. Aktív: megerősítette a címét, és nem iratkozott le. */

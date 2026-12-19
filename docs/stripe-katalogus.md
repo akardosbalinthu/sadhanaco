@@ -36,6 +36,10 @@ IMI Tréning 1. Jelenlét modul, Csoportos Integrációs Program 1, Egyéni IP 1
 Személyes Kalibráció. Bálint döntése alapján **megmaradt**: Okoskonyha Alaptagság (aktív előfizetők)
 és Elsőbbségi Kedves Üzenet (élő fizetési link). Az archivált termékek a Dashboardon visszaállíthatók.
 
+**2026. december 19.:** az Okoskonyha megszűnt (Bálint közlése). Teendő a Stripe-ban: a még aktív Okoskonyha-előfizetések
+lemondása (2026. december 12-én még két megújulás történt), az Okoskonyha Alaptagság és az Elsőbbségi Kedves Üzenet
+fizetési linkjének archiválása. A webhook a nem saját eseményeket ettől függetlenül figyelmen kívül hagyja.
+
 ## Sikertelen terhelés — Dashboard-beállítás (Billing → Revenue recovery → Retries)
 
 Döntés: sikertelen megújításkor azonnali e-mail a tagnak, a hozzáférés **10 napig** megmarad, ezalatt
