@@ -353,3 +353,4 @@ A tananyag négy egymásra épülő lépcsőből áll. A belépő tagok látják
 
 
 - **2026. december 19.:** a CLAUDE.md az aktuális állapotot leíró, tömör változatra cserélve (a fenti szöveg változatlan). Az Okoskonyha megszűnt (Bálint közlése); a Stripe-teendők: `docs/stripe-katalogus.md`. 2. kör: régi kód eltávolítva, böngészős tesztek (Playwright) a CI-ban, CSP-jelentések tartós naplója (`csp_reports`).
+- **2026. december 19.:** javítás: az admin › Rendszer és › Adatvédelem oldal nem tudta olvasni a figyelési táblákat (a 2026. december 15-i megerősítés óta az új táblák nem kapnak alapértelmezett jogot), ezért üres listát mutatott. Migráció: `20261219160000_csp_reports.sql` (a CSP-napló mellett).
