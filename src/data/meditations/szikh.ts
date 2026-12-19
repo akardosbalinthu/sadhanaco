@@ -16,7 +16,7 @@ export const szikh: Meditation[] = [
     goals: ["stressz", "fokusz", "erzelmi", "egzisztencialis"],
     states: ["ragodo", "szetszort", "tulporgott"],
     summary:
-      "Isten nevének, leggyakrabban a „Váhiguru” szónak csendes vagy hangos, folyamatos ismétlése és szívbeli felidézése. A szikh vallás három alappillérének egyike, a becsületes munka és a megosztás mellett; hagyományosan a hajnali órákban (amrit vélá) gyakorolják, de a nap folyamán is.",
+      "Isten nevének, leggyakrabban a „Váhegurú” szónak csendes vagy hangos, folyamatos ismétlése és szívbeli felidézése. A szikh vallás három alappillérének egyike, a becsületes munka és a megosztás mellett; hagyományosan a hajnali órákban (amrit vélá) gyakorolják, de a nap folyamán is.",
     history: {
       period: "15-16. század, Pandzsáb; Guru Nának (1469-1539) tanításától",
       figures: ["Guru Nának (1469-1539)", "Guru Angad (1504-1552)", "Guru Arjan (1563-1606)", "Bháí Gurdász (1551-1636)"],
@@ -25,10 +25,10 @@ export const szikh: Meditation[] = [
         "Szukhmani Száhib (Guru Arjan „Lelki béke zsoltára”, a szimran dicsérete)",
         "Bháí Gurdász Várjai",
       ],
-      body: "Guru Nának tanítása szerint az ember Isten nevének (nám) emlékezetével szabadulhat meg az én-központúságtól (haumai), és élhet harmóniában Isten akaratával (hukam). A szikh életmód hármas alapelve: a Név ismétlése (nám dzsapna), a becsületes munka (kirat karni) és a javak megosztása (vand csakná).\n\nGuru Arjan Szukhmani Száhibja a szimran gyümölcseit sorolja, a hajnali gyakorlás (amrit vélá) pedig a szikh napirend központi része. A „Váhiguru” név, amely csodálatot fejez ki („csodálatos tanító”), a szikhek gurmantarja; a Múl Mantar a Guru Granth Száhib nyitó sora.",
+      body: "Guru Nának tanítása szerint az ember Isten nevének (nám) emlékezetével szabadulhat meg az én-központúságtól (haumai), és élhet harmóniában Isten akaratával (hukam). A szikh életmód hármas alapelve: a Név ismétlése (nám dzsapna), a becsületes munka (kirat karni) és a javak megosztása (vand csakná).\n\nGuru Arjan Szukhmani Száhibja a szimran gyümölcseit sorolja, a hajnali gyakorlás (amrit vélá) pedig a szikh napirend központi része. A „Váhegurú” név, amely csodálatot fejez ki („csodálatos tanító”), a szikhek gurmantarja; a Múl Mantar a Guru Granth Száhib nyitó sora.",
     },
     method: {
-      anchor: "Isten neve (leggyakrabban „Váhiguru”) és a hozzá kapcsolódó szívbeli emlékezés, gyakran a légzés ritmusával összekapcsolva.",
+      anchor: "Isten neve (leggyakrabban „Váhegurú”) és a hozzá kapcsolódó szívbeli emlékezés, gyakran a légzés ritmusával összekapcsolva.",
       body: "A gyakorló hajnalban, fürdés után csendes helyen leül, és a Nevet hangosan, suttogva vagy csak gondolatban ismétli, sokan egy füzéren (mála, szimarni) számolva. Elterjedt mód, hogy a két szótagot a légzéshez kapcsolják: belégzésre a „Váhé”, kilégzésre a „Guru” rész. A közösségi formája a gurdvárákban énekelt kírtan, amelyben a gyülekezet a Név és a szent szövegek énekelt ismétlésében vesz részt.\n\nA szikh felfogás szerint a szimran célja a szív folyamatos emlékezése, ezért a gyakorlás a nap folyamán, munka közben is folytatódik, külső jelek nélkül.",
       handling:
         "A szétszórt gondolatokat a gyakorló észreveszi, és szeretettel visszatér a Névhez. A hagyomány hangsúlyozza, hogy az ismétlés ne gépies legyen, hanem odaadással teli.",

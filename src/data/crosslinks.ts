@@ -159,7 +159,7 @@ export const CROSSLINKS: [CrossRef, CrossRef, string][] = [
   ["b:udgith-pranajama", "t:om", "Az udgíth pránájáma a hosszan zengetett Óm hangra épül."],
   ["m:anusszati", "t:itipiszo", "Az Itipiszó a Buddha kilenc tulajdonságát sorolja: ez a buddhánusszati szövege."],
   ["m:anusszati", "t:buddho", "A thai erdei hagyomány buddhó mantrája a Buddha felidézéséből (buddhánusszati) ered."],
-  ["m:nam-szimran", "t:vahiguru", "A nám szimran leggyakoribb tárgya a Váhiguru név ismétlése."],
+  ["m:nam-szimran", "t:vahiguru", "A nám szimran leggyakoribb tárgya a Váhegurú név ismétlése."],
   ["m:nam-szimran", "t:mul-mantar", "A Múl Mantar, a Guru Granth Száhib nyitó sora, a hajnali szimran része."],
   ["m:szamajika", "t:navkar", "A számájika idején a dzsainok gyakran a Navkár mantrát ismétlik málán."],
   ["m:szamajika", "t:khamemi", "A számájika a megbocsátás és a bocsánatkérés szándékával zárul, ahogy a Khámémi is."],
