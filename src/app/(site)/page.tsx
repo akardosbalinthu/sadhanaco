@@ -170,7 +170,7 @@ export default async function HomePage() {
               <span className="font-medium text-forest underline decoration-gold/40 underline-offset-4 transition-colors duration-300 group-hover:decoration-gold">
                 Kardos Bálint
               </span>
-              . Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó vagyok. Megtanítalak meditálni, hogy a
+              . Jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant, LifestylePro) vagyok. Megtanítalak meditálni, hogy a
               stressz kevésbé sodorjon el, és jobban jelen legyél a saját életedben.
             </span>
           </Link>
@@ -437,7 +437,7 @@ export default async function HomePage() {
               A nevem Kardos Bálint.
             </h2>
             <p className="mt-4 max-w-2xl font-serif text-xl leading-relaxed text-ink">
-              Jógaoktató (RYT-500) és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant) vagyok. 2009 óta meditálok, és megjártam
+              Jógaoktató (RYT-500) és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant, LifestylePro) vagyok. 2009 óta meditálok, és megjártam
               a kiégést, a pánikbetegséget és a krónikus álmatlanságot is.
             </p>
             <h3 className="mt-8 font-serif text-2xl text-forest">Két irányból vizsgálom ugyanazt</h3>

@@ -10,7 +10,7 @@ import { MANTRAS } from "@/data/mantras";
 export const ENTRIES = ASANAS.length + BREATHWORKS.length + MEDITATIONS.length + MANTRAS.length;
 
 export const SHORT_BIO =
-  "Kardos Bálint jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó (LifestylePro Academy). 2009 óta meditál, Budapesten Meditációs Esteket és egynapos Tréningeket tart, és a légzés- és meditációs gyakorlatokat az életmódorvoslás szemével tanítja.";
+  "Kardos Bálint jógaoktató (RYT-500, Rishikesh) és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant, LifestylePro). 2009 óta meditál, Budapesten Meditációs Esteket és egynapos Tréningeket tart, és a légzés- és meditációs gyakorlatokat az életmódorvoslás szemével tanítja.";
 
 export const LONG_BIO = [
   "Kardos Bálint jógaoktató és életmódorvoslás-alapú életmód-tanácsadó. 2009 óta meditál: tizennégy évesen magától kezdte, ha nyugalomra volt szüksége, becsukta a szemét, és a légzésére figyelve elszámolt százig. 2011-ben kezdett el tanulni a buddhizmusról és a keleti hagyományokról, és ekkor kezdte olvasni a szent könyveket is, köztük a Bibliát, a Koránt és a Bhagavad-gítát.",

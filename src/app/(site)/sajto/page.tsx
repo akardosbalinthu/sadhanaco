@@ -106,7 +106,7 @@ const FACTS: [string, React.ReactNode | React.ReactNode[]][] = [
   ["Élő alkalmak", "Meditációs Estek és egynapos Tréningek Budapesten"],
   ["Online", "Upāya Társaság, rendszeres gyakorlás közösségben"],
   ["Tudástár", `${ASANAS.length} ászana, ${BREATHWORKS.length} légzéstechnika, ${MEDITATIONS.length} meditáció, ${MANTRAS.length} mantra, ${RESEARCH.length} kutatás, ${GLOSSARY.length} fogalom`],
-  ["Javasolt megnevezés", "Kardos Bálint jógaoktató és életmódorvoslás-alapú életmód-tanácsadó"],
+  ["Javasolt megnevezés", "Kardos Bálint jógaoktató és életmódorvoslás-alapú életmód-tanácsadó (Lifestyle Medicine Consultant, LifestylePro)"],
 ];
 
 /** Sajtó és együttműködés (2026. december 14., Bálint kérése): csak a láblécből és a Kapcsolatfelvétel oldalról érhető el. */
