@@ -24,6 +24,7 @@ export const LINK_TARGETS = {
   alvas: { href: "/blog/nem-tudok-elaludni", tag: "int:alvas" },
   stressz: { href: "/blog/legzogyakorlatok-stressz-szorongas-ellen", tag: "int:stressz" },
   halado: { href: "/meditaciok", tag: "int:halado" },
+  kezdo: { href: "/blog/hogyan-kezdj-el-meditalni", tag: "int:kezdo" },
   "kronikus-stressz": { href: "/blog/kronikus-stressz-tunetei", tag: "int:stressz" },
   "meditacio-kezdes": { href: "/blog/hogyan-kezdj-el-meditalni" },
   "joga-otthon": { href: "/blog/joga-otthon-kezdoknek", tag: "int:mozgas" },

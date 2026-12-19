@@ -23,19 +23,19 @@ export function inviteLetter(e: ArmEvent): ArmLetter {
   const training = e.kind === "kepzes";
   return {
     id: training ? "invite-trening:1" : "invite-est:1",
-    subject: training ? `Egy teljes nap a jelenlétről, ${when(e)}` : `Meditációs Est, ${when(e)}`,
+    subject: training ? "Egy teljes nap a jelenlétről, Budapesten" : "Újra Meditációs Est Budapesten",
     preview: training ? "Kis csoport, Budapest. Egy kérdés, mielőtt bármit küldenék." : "Egy este együtt, kis csoportban, Budapesten.",
     blocks: [
       { p: "Kedves {név}!" },
       training
-        ? { p: `${when(e)} újra megtartom a Bevezetés a Jelenlétbe egynapos Tréninget Budapesten, kis csoportban.` }
-        : { p: `${when(e)} újra Meditációs Est lesz Budapesten, kis csoportban. Minden hónapban más témával és más meditációval.` },
+        ? { p: `Bevezetés a Jelenlétbe címmel egynapos Tréninget tartok Budapesten, kis csoportban. Az időpont: ${when(e)}.` }
+        : { p: `Újra Meditációs Estet tartok Budapesten, kis csoportban. Az időpont: ${when(e)}.\nMinden hónapban más a téma, és más meditációt gyakorlunk.` },
       training
-        ? { p: "Egy kíméletes légzést és egy kezdőbarát meditációt tanulunk, és a napot egy vezetett mély pihenéssel zárjuk." }
+        ? { p: "Egy kíméletes légzést és egy kezdőbarát meditációt tanulunk, a napot pedig egy vezetett mély pihenéssel zárjuk." }
         : { p: "Tapasztalat nem kell. Bármelyik alkalomhoz csatlakozhatsz." },
-      { p: "Nem akarok mindenkinek három levelet küldeni róla. Ezért egy kérdés:" },
+      { p: "Nem szeretnék mindenkinek több levelet küldeni róla, ezért előbb megkérdezlek:" },
       { kerem: { key: "esemeny", label: "Igen, érdekel, küldd el a részleteket" } },
-      { p: "Ha nem nyomod meg, erről többet nem írok. Ha csak gyorsan megnéznéd, itt van minden:" },
+      { p: "Ha nem nyomod meg, erről többet nem írok. Ha csak gyorsan megnéznéd, itt minden részletet megtalálsz:" },
       { event: true },
       { p: "Bálint" },
     ],
@@ -55,13 +55,13 @@ function trainingTriad(): ArmLetter[] {
       blocks: [
         { p: "Kedves {név}!" },
         { p: "Köszönöm, hogy jelezted: érdekel a Bevezetés a Jelenlétbe. Három rövid levelet küldök róla, ez az első." },
-        { p: "Sokan az első hetekben akadnak el, amikor egyedül gyakorolnak.\nNem a kitartással van baj. Egyedül nehéz észrevenni, ha a légzés megfeszül, ha az ülés kényelmetlen, vagy ha a figyelem mindig ugyanoda szökik." },
+        { p: "Sokan már az első hetekben elakadnak, amikor otthon gyakorolnak.\nNem a kitartással van baj. Magunktól nehéz észrevenni, ha a légzés megfeszül, ha az ülés kényelmetlen, vagy ha a figyelem mindig ugyanoda szökik." },
         { p: "Ezeket a legkönnyebb személyesen rendbe tenni.\nEgy teremben ülünk, látom, hogyan lélegzel és hogyan ülsz, és ott helyben segítek." },
         { p: "Egy teljes nap elmélyülés pedig mást ad, mint napi tíz perc. A csoport is tart: könnyebb együtt csendben maradni." },
         { p: "Különösen neked szól, ha:" },
         {
           ul: [
-            "gyakran feszült vagy szorongó vagy, és a légzésed felületes,",
+            "gyakran érzed magad feszültnek vagy szorongónak, és a légzésed felületes,",
             "nehezen alszol el, vagy reggel sem érzed kipihentnek magad,",
             "a nyakad és a vállad állandóan feszes,",
             "most kezdenél bele a meditációba, és biztos alapokat szeretnél.",
@@ -96,7 +96,7 @@ function trainingTriad(): ArmLetter[] {
       blocks: [
         { p: "Kedves {név}!" },
         { p: "Ez az utolsó levelem a Bevezetés a Jelenlétbe Tréningről." },
-        { p: "Ha most kezdted a meditációt, és biztos alapokat szeretnél, ez a nap erre való.\nEgy nap alatt személyes visszajelzést kapsz mindarra, amit egyedül nehéz észrevenni." },
+        { p: "Ha most kezded a meditációt, és biztos alapokat szeretnél, a Tréning pontosan erre való.\nEgy nap alatt személyes visszajelzést kapsz mindarról, amit egyedül nehéz észrevenni." },
         { event: true },
         { p: "Ha most nem időszerű, az is rendben van. Lesz még alkalom, és a Meditációs Estekre bármikor csatlakozhatsz." },
         { link: { key: "est", label: "Megnézem a Meditációs Esteket" } },
@@ -116,7 +116,7 @@ function eveningTriad(): ArmLetter[] {
         { p: "Kedves {név}!" },
         { p: "Köszönöm, hogy jelezted: érdekel a Meditációs Est. Három rövid levelet küldök róla, ez az első." },
         { p: "Havonta egyszer összegyűlünk Budapesten egy kis csoporttal.\nMinden alkalomnak más a témája, és más meditációt gyakorlunk." },
-        { p: "Egy este elmélyülés egy kis csoportban mást ad, mint egyedül otthon. Könnyebb együtt csendben maradni, és személyesen kérdezhetsz." },
+        { p: "Egy közös este mást ad, mint az otthoni gyakorlás. Együtt könnyebb csendben maradni és elmélyülni." },
         { p: "Tapasztalat nem kell. Bármelyik alkalomhoz csatlakozhatsz." },
         { event: true },
         { p: "Bálint" },
@@ -149,9 +149,9 @@ function eveningTriad(): ArmLetter[] {
       blocks: [
         { p: "Kedves {név}!" },
         { p: "Ez az utolsó levelem erről a Meditációs Estről." },
-        { p: "Ha szeretnél egyszer élőben, egy kis csoporttal gyakorolni, és személyesen megismerni, ez jó alkalom." },
+        { p: "Ha szeretnél egyszer élőben, egy kis csoporttal gyakorolni, és személyesen is megismernél, ez jó alkalom." },
         { event: true },
-        { p: "Ha most nem időszerű, az is rendben van. Havonta van új est." },
+        { p: "Ha most nem időszerű, az is rendben van. Havonta tartok új estet." },
         { p: "Bálint" },
       ],
     },

@@ -3,7 +3,7 @@
  * Az adatbázis a formát ellenőrzi (`^(src|int|hr|engaged|status):[a-z0-9_-]{1,60}$`), a jelentésük itt van.
  *
  * - src:     honnan érkezett (az űrlap útvonalából, például src:meditaciok, src:tervezo);
- * - int:     érdeklődés, egy levélbeli linkre kattintásból (int:alvas, int:stressz, int:halado, int:est, …);
+ * - int:     érdeklődés, egy levélbeli linkre kattintásból (int:alvas, int:stressz, int:kezdo, int:halado, int:est, …);
  * - hr:      jelentkezés (hand-raise) egy gombnyomással a weboldalon (hr:est, hr:trening, hr:e-<esemény>);
  * - engaged: erős aktivitási jel (engaged:reply: válaszolt egy levélre, engaged:kerem: megnyomott egy gombot);
  * - status:  lista-higiénia (status:marad: az újraaktiváló levélben jelezte, hogy marad; status:inaktiv).
@@ -11,7 +11,8 @@
 export const INTEREST_TAGS = {
   "int:alvas": "Alvás, esti megnyugvás",
   "int:stressz": "Stressz, feszültség, légzés",
-  "int:halado": "Régóta gyakorol, elmélyülne",
+  "int:kezdo": "Most kezd, alapokat építene",
+  "int:halado": "Régóta gyakorol, felfrissítené az alapjait",
   "int:est": "Meditációs Est",
   "int:trening": "Bevezető Tréning",
   "int:upaya": "Upāya Társaság",
