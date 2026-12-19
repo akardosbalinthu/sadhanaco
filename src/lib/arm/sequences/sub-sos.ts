@@ -6,50 +6,76 @@ import type { ArmLetter } from "@/lib/arm/render";
 
 /**
  * Mellékszálak (sub-SOS, ARM 3.0): háromleveles minisorozatok a fő érdeklődési körökre. Kiváltó ok: a feliratkozó
- * az e01 profilozó kérdésénél (vagy később egy levélben) a témára kattintott (int:alvas, int:stressz, int:kezdo,
- * int:abbamarad, int:halado). A fő sorozat után indulnak (arm_enroll_sub_sos), csak hozzájárulással, kétnaponta egy levél; mindenki
- * legfeljebb egy mellékszálat kap (a legelső érdeklődéséhez tartozót).
+ * az e01 profilozó kérdésénél a témára kattintott (int:alvas, int:stressz, int:kezdo, int:abbamarad, int:halado).
+ * A fő sorozat után indulnak (arm_enroll_sub_sos), csak hozzájárulással, kétnaponta egy levél; mindenki legfeljebb
+ * egy mellékszálat kap (a legelső érdeklődéséhez tartozót).
  *
- * Felépítés (ARM: context + click = intent): 1. a kattintás felidézése és egy mélyebb magyarázat, 2. egy gyakorlati
- * eszköz a hétköznapokra, 3. a természetes következő lépés (a ház ajánlási sorrendjében: Tréning, Meditációs Est,
- * Upāya Társaság), nyomás nélkül. Aki most kezdi, annak a Tréning a fő ajánlat; a régóta gyakorlóknak az Upāya Társaság.
+ * Felépítés (ARM: context + click = intent), minden szálban ugyanaz:
+ * 1. Kapcsolat: a kattintás felidézése, egy rövid saját történet (kizárólag a CLAUDE.md-ben rögzített tényekből),
+ *    egy átkeretező felismerés, egy apró feladat és egy mélyítő cikk. Nyitott hurok a 2. levélre.
+ * 2. Eszköz: egy azonnal használható gyakorlat a hétköznapokra, a megállási szabállyal, és annak megnevezése, amit
+ *    levélből nehéz megtanulni (ez készíti elő a 3. levelet, eladás nélkül).
+ * 3. Híd: a természetes következő lépés gombos jelentkezéssel (/kerem: hand-raise, utána az eseménytriád jön), mellette
+ *    közvetlen link, és egy őszinte „ha most nem, az is rendben van”. A válaszlevél kérése az utóiratban.
+ *
+ * Fő ajánlat szálanként (a ház ajánlási sorrendjében): alvás, stressz, kezdő: Tréning, utána Meditációs Est;
+ * abbamarad: Meditációs Est, utána Upāya Társaság (a rendszeresség keretét a közösség adja); régóta gyakorló: Upāya
+ * Társaság, utána Meditációs Est.
  */
 
 const SKOOL_FROM_USD = Math.min(...MEMBERSHIPS.map((m) => m.monthlyUsd));
 const SKOOL_FROM = `havi ${SKOOL_FROM_USD} dollártól (kb. ${formatHuf(approxHuf(SKOOL_FROM_USD))})`;
 
+const TRENING_KEREM = {
+  kerem: {
+    key: "trening",
+    label: "Igen, küldd el a Tréning részleteit",
+    before: "Ha szeretnéd, a következő időpont részleteit néhány rövid levélben elküldöm. Ehhez elég egy gombnyomás: ",
+  },
+} as const;
+
+const EST_KEREM = {
+  kerem: {
+    key: "est",
+    label: "Igen, szólj a következő Meditációs Estről",
+    before: "Ha szeretnéd, szólok, amikor meghirdetem a következőt. Ehhez elég egy gombnyomás: ",
+  },
+} as const;
+
 export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-abbamarad" | "sub-halado", ArmLetter[]> = {
   "sub-alvas": [
     {
       id: "sub-alvas:1",
-      subject: "Három levél az alvásról",
-      preview: "Az első levélben az alvásra kattintottál. Ez a három levél neked szól.",
+      subject: "Amikor a test fáradt, a fej mégis ébren van",
+      preview: "Tudom, milyen ez belülről. Erről szól a következő három levél.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Az első levélben azt jelezted, hogy nehezen alszol el, vagy éjjel felébredsz.\nEz a három levél most erről szól." },
-        { p: "Tudom, milyen ez belülről. 2021 késő tavaszától közel egy évig krónikus álmatlansággal éltem, és 2022 végén egy időre vissza is tért." },
-        { p: "A legfontosabbal kezdem: ha már több mint három hónapja, hetente legalább háromszor rosszul alszol, beszélj róla orvossal.\nAz álmatlanságnak gyakran jól kezelhető okai vannak, és létezik hatékony, gyógyszer nélküli kezelése is." },
-        { h: "Az alvás két alapszabálya" },
-        { p: "Az alvásszakmai társaságok felnőtteknek éjszakánként hét és kilenc óra közötti alvást ajánlanak.\nLegalább ennyire számít a rendszeresség: hogy a tested tudja, mire számíthat." },
+        { p: "Az első levélben azt jelezted, hogy nehezen alszol el, vagy éjjel felébredsz.\nA következő három levél erről szól." },
+        { p: "Tudom, milyen ez belülről. 2021 késő tavaszától közel egy évig krónikus álmatlansággal éltem, és 2022 végén egy időre vissza is tért.\nIsmerem azt az éjszakát, amikor a test fáradt, a fej mégis ébren van." },
+        { p: "Ezért a legfontosabbal kezdem: ha már több mint három hónapja, hetente legalább háromszor rosszul alszol, beszélj róla orvossal.\nAz álmatlanságnak gyakran jól kezelhető okai vannak, és létezik hatékony, gyógyszer nélküli kezelése is." },
+        { h: "Amit érdemes tudni" },
+        { p: "Az alvást nem lehet kikényszeríteni. Minél jobban akarjuk, annál éberebbek leszünk.\nAmit tehetünk: megteremtjük a feltételeit, és hagyjuk, hogy magától jöjjön." },
+        { p: "A két legerősebb feltétel meglepően egyszerű:" },
         {
           ul: [
             "Minden nap ugyanakkor kelj, hétvégén is. A belső órádat leginkább a reggeli ébredés és a reggeli fény állítja be.",
             "Az utolsó koffeines italt legalább hat órával lefekvés előtt idd meg.",
           ],
         },
-        { p: "Ma este csak figyeld meg, mikor kezdesz el lelassulni, és mi az utolsó dolog, amit lefekvés előtt csinálsz." },
-        { link: { key: "alvas", label: "Az elalvásról részletesebben ebben a cikkemben írtam.", before: "" } },
+        { h: "Mai feladat" },
+        { p: "Ma este figyeld meg, mi az utolsó három dolog, amit lefekvés előtt csinálsz. Holnap reggel pedig kelj a szokott időben, akármilyen volt az éjszaka." },
+        { link: { key: "alvas", label: "Az elalvásról részletesebben ebben a cikkemben írtam." } },
         { p: "Bálint" },
         { ui: "Két nap múlva arról írok, mit tegyél, ha éjjel felébredsz, és nem jön vissza az álom. Ilyenkor a legtöbben ösztönösen éppen azt tesszük, ami nem segít." },
       ],
     },
     {
       id: "sub-alvas:2",
-      subject: "Ha éjjel felébredsz",
-      preview: "Az ösztönös megoldás ilyenkor ritkán segít.",
+      subject: "Ha hajnali háromkor felébredsz",
+      preview: "Amit ilyenkor ösztönösen teszünk, ritkán segít.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Ha éjjel felébredsz, és nem jön vissza az álom, a legtöbben az ágyban maradunk, és erőnek erejével próbálunk elaludni.\nMinél jobban akarjuk, annál éberebbek leszünk." },
+        { p: "Hajnali három, a szoba sötét, és az álom nem jön vissza.\nA legtöbben ilyenkor az ágyban maradunk, és erőnek erejével próbálunk elaludni." },
         { p: "Az álmatlanság gyógyszer nélküli kezelésének egyik eleme éppen ezt a kört szakítja meg.\nHa nagyjából húsz perc után sem alszol el, kelj fel, menj át egy másik, félhomályos helyre, és csinálj valami nyugodt, unalmas dolgot. Csak akkor feküdj vissza, amikor álmos vagy." },
         { p: "Így az ágy újra az alvással kapcsolódik össze, nem a forgolódással." },
         { h: "Egy eszköz az éjszakához" },
@@ -62,21 +88,24 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
           ],
         },
         { p: STOP_BREATH },
-        { p: "Ne nézd az órát. A „már csak négy órám van” gondolat önmagában is ébren tart." },
+        { p: "És ne nézd az órát. A „már csak négy órám van” gondolat önmagában is ébren tart." },
+        { p: "Egy dolgot viszont levélből nehéz megtanulni: hogy a légzésed lassítás közben ne feszüljön meg. Sokan észre sem veszik, hogy a nyugodt légzés helyett erőlködnek." },
         { p: "Bálint" },
-        { ui: "Az utolsó levélben megírom, mi az a két dolog, amit egyedül a legnehezebb észrevenni, ha a légzésed este nem akar lelassulni." },
+        { ui: "Az utolsó levélben megírom, mi segít ebben a legtöbbet, és miért könnyebb ezt személyesen elsajátítani." },
       ],
     },
     {
       id: "sub-alvas:3",
-      subject: "Amit egyedül nehéz észrevenni",
-      preview: "Az esti lelassulás tanulható. Személyesen gyorsabban megy.",
+      subject: "Ami levélből nem tanulható meg",
+      preview: "Egy nap, amely az estéidre is hat.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Két dolgot a legnehezebb egyedül észrevenni: ha a légzésed lassítás közben megfeszül, és ha ülés vagy fekvés közben öntudatlanul tartod magad valahol." },
-        { p: "Mindkettő apróság, mégis ezen múlik, hogy a gyakorlás este megnyugtat, vagy csak egy újabb feladattá válik." },
-        { p: "Ezeket a legkönnyebb személyesen rendbe tenni.\nA Bevezetés a Jelenlétbe egynapos Tréningen megtanulunk egy kezdőbarát meditációt, amelyet lefekvés előtt is használhatsz, a napot pedig egy vezetett mély pihenéssel zárjuk." },
-        { link: { key: "trening", label: "Megnézem a Bevezető Tréning következő időpontját" } },
+        { p: "Két dolgot a legnehezebb egyedül észrevenni: ha a légzésed lassítás közben megfeszül, és ha fekve is öntudatlanul tartod magad valahol, a válladban, az állkapcsodban vagy a hasadban." },
+        { p: "Mindkettő apróság, mégis ezen múlik, hogy az esti gyakorlás megnyugtat, vagy csak egy újabb feladattá válik." },
+        { p: "Ezeket a legkönnyebb személyesen rendbe tenni.\nA Bevezetés a Jelenlétbe egynapos Tréningen megtanulunk egy kezdőbarát meditációt, amelyet lefekvés előtt is használhatsz, és látom, hogyan lélegzel." },
+        { p: "A napot egy vezetett mély pihenéssel zárjuk. Így a tested egyszer megtapasztalja azt az elengedést, amelyet este keresel, és otthon már tudni fogod, mihez térj vissza." },
+        TRENING_KEREM,
+        { link: { key: "trening", label: "Ha inkább rögtön megnéznéd, itt találod a következő időpontot." } },
         { p: "Ha előbb egy esti alkalmon ismerkednél, havonta tartok Meditációs Estet Budapesten, kis csoportban." },
         { link: { key: "est", label: "Megnézem a Meditációs Esteket" } },
         { p: "Ha most egyiket sem érzed időszerűnek, az is rendben van. A két hét gyakorlása és ez a három levél így is veled marad." },
@@ -88,18 +117,20 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
   "sub-stressz": [
     {
       id: "sub-stressz:1",
-      subject: "Amikor a stressz nem kapcsol ki",
-      preview: "Az első levélben a stresszre kattintottál. Erről szól ez a három levél.",
+      subject: "Amikor a fejedben is folytatódik a nap",
+      preview: "A stressz akkor fáraszt igazán, amikor nem kapcsol ki.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Az első levélben azt jelezted, hogy sok a stressz a napjaidban, és nehezen kapcsolsz ki.\nEz a három levél erről szól." },
-        { p: "A stresszválasz önmagában nem hiba. Rövid távon élesít, felpörget, és segít helytállni." },
-        { p: "A gond akkor kezdődik, amikor nem kapcsol ki.\nHa a tested hetekig, hónapokig készenlétben marad, megsínyli az alvás, az emésztés, a hangulat és a figyelem is." },
-        { p: "A krónikus stressz ezért ritkán jelez egyetlen nagy tünettel.\nInkább sok apró jellel: feszes váll, felületes légzés, fogyó türelem, nehezebb elalvás." },
-        { p: "A nehéz kikapcsolás a fejben is megjelenik.\nEste is a munkán jár az eszed, újra és újra lejátszol egy beszélgetést, vagy előre aggódsz a holnap miatt. Ez a rágódás ugyanannak a készenléti állapotnak a része, és a test felől is lehet rajta lazítani." },
-        { link: { key: "kronikus-stressz", label: "A krónikus stressz jeleiről részletesen ebben a cikkemben írtam." } },
+        { p: "Az első levélben azt jelezted, hogy sok a stressz a napjaidban, és nehezen kapcsolsz ki.\nA következő három levél erről szól." },
+        { p: "Ismerem ezt belülről: 2020-ban, a marketinges éveim alatt kiégtem." },
+        { p: "A stresszválasz önmagában nem hiba. Rövid távon élesít, felpörget, és segít helytállni.\nA gond akkor kezdődik, amikor nem kapcsol ki." },
+        { p: "Ilyenkor a fejben is folytatódik a nap. Este is a munkán jár az eszed, újra és újra lejátszol egy beszélgetést, vagy előre aggódsz a holnap miatt.\nEz a rágódás ugyanannak a készenléti állapotnak a része." },
+        { h: "Amit érdemes tudni" },
+        { p: "A gondolatokat ritkán lehet gondolattal leállítani. Minél jobban próbálod, annál hangosabbak." },
+        { p: "A test felől viszont van út: a lassú légzéssel és az izmok elengedésével jelezheted a szervezetednek, hogy most nincs veszély. A gondolatok ilyenkor gyakran maguktól csendesednek." },
         { h: "Mai feladat" },
         { p: "Írj össze három helyzetet a hétről, amikor a legjobban felhúztad magad, vagy nem tudtál kikapcsolni. Mi történt előtte a testedben: a válladdal, az állkapcsoddal, a légzéseddel?" },
+        { link: { key: "kronikus-stressz", label: "A krónikus stressz jeleiről részletesen ebben a cikkemben írtam." } },
         { p: "Bálint" },
         { ui: "Két nap múlva kapsz egy eszközt, amelyet ilyen helyzetekben, akár munka közben is észrevétlenül használhatsz." },
       ],
@@ -107,38 +138,43 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
     {
       id: "sub-stressz:2",
       subject: "Egy fék, amely mindig nálad van",
-      preview: "Három helyzet, egy eszköz, és senki nem veszi észre.",
+      preview: "Négy helyzet, egy eszköz, és senki nem veszi észre.",
       blocks: [
         { p: "Kedves {név}!" },
         { p: "Emlékszel a hosszabb kilégzésre a két hétből? Most bevisszük a hétköznapjaidba." },
-        { p: "A kilégzés a tested saját fékje. Ha kicsit tovább fújod ki a levegőt, mint ameddig beszívod, a tested könnyebben vált nyugalmi működésre." },
-        { h: "Három helyzet, amelyben kipróbálhatod" },
+        { p: "A kilégzés a tested saját fékje. Kilégzéskor a szívverés kissé lassul, és ha kicsit tovább fújod ki a levegőt, mint ameddig beszívod, a tested könnyebben vált nyugalmi működésre." },
+        { h: "Négy helyzet, amelyben kipróbálhatod" },
         {
           ul: [
             "Egy nehéz beszélgetés előtt: három nyugodt légvétel, négy számolásig be, hatig ki.",
             "Ha egy levél felhúzott, a válasz elküldése előtt: ugyanez.",
             "Dugóban vagy sorban állva: amíg vársz, egy percig.",
+            "Este, ha pörögnek a gondolatok: két percig, fekve vagy ülve, a kezed a hasadon.",
           ],
         },
         { p: "Senki nem veszi észre, és csend sem kell hozzá." },
         { p: STOP_BREATH },
+        { p: "Egy feltétele azonban van annak, hogy működjön: a nehéz pillanatban eszedbe kell jutnia. Ez az, ami egyedül a legnehezebben megy." },
         { link: { key: "stressz", label: "Itt további, stresszes helyzetben is használható légzéstechnikákról írtam, a kockázataikkal együtt." } },
         { p: "Bálint" },
-        { ui: "Az utolsó levélben arról írok, miért megy ez egyedül lassabban, és mi segít, hogy hamarabb a tiéd legyen." },
+        { ui: "Az utolsó levélben arról írok, miért felejtjük el éppen akkor a légzést, amikor a legnagyobb szükség volna rá, és mi segít ezen." },
       ],
     },
     {
       id: "sub-stressz:3",
-      subject: "Hogy stresszben is kéznél legyen",
-      preview: "Egy légzés akkor segít, ha a nehéz pillanatban eszedbe jut.",
+      subject: "Hogy a nehéz pillanatban is eszedbe jusson",
+      preview: "Egy légzés akkor segít, ha a tested már ismeri.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Egy légzéstechnika akkor segít igazán, ha a nehéz pillanatban eszedbe jut, és a tested már ismeri.\nEhhez ismétlés kell, és jó, ha valaki legalább egyszer ránéz, hogyan csinálod." },
-        { p: "A Bevezetés a Jelenlétbe egynapos Tréningen egy kíméletes légzést tanulunk, amelyet a legtöbb stresszes helyzetben használhatsz.\nKis csoportban dolgozunk Budapesten, így látom, hogyan lélegzel, és ott helyben segítek." },
-        { link: { key: "trening", label: "Megnézem a Bevezető Tréning következő időpontját" } },
+        { p: "Stresszben a figyelem beszűkül. Ezért felejtjük el éppen akkor a légzést, amikor a legnagyobb szükség volna rá." },
+        { p: "Egy légzéstechnika akkor segít igazán, ha a tested már ismeri, és szinte magától indul. Ehhez ismétlés kell, és jó, ha valaki legalább egyszer ránéz, hogyan csinálod." },
+        { p: "A Bevezetés a Jelenlétbe egynapos Tréningen egy kíméletes légzést tanulunk, amelyet a legtöbb stresszes helyzetben használhatsz.\nElmagyarázom, mi történik a testedben stressz alatt, és hogyan hozod vissza magad nyugalomba." },
+        { p: "Kis csoportban dolgozunk Budapesten, így látom, hogyan lélegzel, és ott helyben segítek. Hazafelé pedig egy egyszerű tervet viszel magaddal, hogy a gyakorlás otthon is megmaradjon." },
+        TRENING_KEREM,
+        { link: { key: "trening", label: "Ha inkább rögtön megnéznéd, itt találod a következő időpontot." } },
         { p: "Ha előbb egy esti alkalmon ismerkednél, havonta tartok Meditációs Estet Budapesten." },
         { link: { key: "est", label: "Megnézem a Meditációs Esteket" } },
-        { p: "Ha most egyiket sem érzed időszerűnek, az is rendben van." },
+        { p: "Ha most egyiket sem érzed időszerűnek, az is rendben van. A négy helyzet és a hosszabb kilégzés így is veled marad." },
         { p: "Bálint" },
         { ui: "Ha megírod válaszlevélben, melyik helyzet a legnehezebb neked, személyesen válaszolok." },
       ],
@@ -147,12 +183,15 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
   "sub-kezdo": [
     {
       id: "sub-kezdo:1",
-      subject: "Ha most kezded a meditációt",
-      preview: "Három levél azoknak, akik szilárd alapokat szeretnének.",
+      subject: "Így kezdtem én, tizennégy évesen",
+      preview: "Egy ágy, csukott szem, és százig számolás.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Az első levélben azt jelezted, hogy most kezded a meditációt, és szilárd alapokat szeretnél építeni.\nEz a három levél neked szól." },
-        { p: "Az elején a legtöbben ugyanazokba a hibákba esünk. Ha tudsz róluk, könnyebb elkerülni őket." },
+        { p: "Az első levélben azt jelezted, hogy most kezded a meditációt, és szilárd alapokat szeretnél építeni.\nA következő három levél neked szól." },
+        { p: "Elmesélem, hogyan kezdtem én. Két kisebbik testvérem tíz és tizenegy évvel fiatalabb nálam, és sokszor az őrületbe kergettek." },
+        { p: "Tizennégy évesen rájöttem, hogy ha ilyenkor bemegyek a szobámba, leülök az ágyra, becsukom a szemem, és a légzésemre figyelve elszámolok százig, utána megnyugszom, és sokkal kedvesebb tudok lenni velük." },
+        { p: "Évekkel később egy könyvből tudtam meg, hogy ennek neve van: meditáció." },
+        { p: "Azért mesélem el, mert a jó kezdés ilyen egyszerű. Nem kell hozzá különleges hely, eszköz vagy hajlékonyság." },
         { h: "Három gyakori kezdő hiba" },
         {
           ul: [
@@ -161,7 +200,8 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
             "Folyton technikát váltani. Egy egyszerű gyakorlat hetekig ismételve mélyebbre visz, mint ha minden nap újat próbálsz.",
           ],
         },
-        { p: "A mai feladat csak annyi, hogy a két hét napi gyakorlását ugyanabban az időpontban végezd el, ha kell, rövidebb változatban." },
+        { h: "Mai feladat" },
+        { p: "Végezd el a két hét napi gyakorlását ugyanabban az időpontban, mint eddig, ha kell, rövidebb változatban." },
         { link: { key: "kezdo", label: "A kezdésről részletesebben ebben a cikkemben írtam." } },
         { p: "Bálint" },
         { ui: "Két nap múlva arról írok, honnan tudhatod, hogy jó úton jársz, amikor még semmi különöset nem érzel." },
@@ -184,21 +224,25 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
           ],
         },
         { p: "Ezek inkább hetek, mint napok alatt rajzolódnak ki. Ezért fontosabb a rendszeresség annál, hogy egy-egy ülés milyen volt." },
+        { h: "Mikor állj meg?" },
         { p: "Ha a gyakorlás kifejezetten rossz érzést kelt, például szédülsz, szorongani kezdesz, vagy régi, nehéz emlékek jönnek elő, az nem a kitartás próbája. Nyisd ki a szemed, érezd a talpadat, és hagyd abba. Ha ez gyakran előfordul, beszélj róla szakemberrel." },
+        { p: "Van viszont két apróság, amelyet egyedül szinte lehetetlen észrevenni, pedig sokat számít. Ezekről írok legközelebb." },
         { p: "Bálint" },
-        { ui: "Az utolsó levélben megírom, mit tehetsz, ha az alapokat személyesen, biztos kézből szeretnéd elsajátítani." },
+        { ui: "Az utolsó levélben megírom, melyik ez a két apróság, és hogyan sajátíthatod el az alapokat biztos kézből." },
       ],
     },
     {
       id: "sub-kezdo:3",
       subject: "Az alapok személyesen",
-      preview: "Ha szeretnéd, hogy valaki ránézzen, hogyan gyakorolsz.",
+      preview: "Két apróság, amelyet egyedül szinte lehetetlen észrevenni.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Az alapokat levélből is el lehet kezdeni. Két dolgot azonban egyedül nehéz észrevenni: ha a légzésed gyakorlás közben megfeszül, és ha az ülésed kényelmetlen, de már megszoktad." },
-        { p: "Ezeket a legkönnyebb személyesen rendbe tenni.\nA Bevezetés a Jelenlétbe egynapos Tréninget éppen azoknak tartom, akik most kezdenek, és biztos alapokat szeretnének." },
-        { p: "Egy kíméletes légzést és egy kezdőbarát meditációt tanulunk, a napot pedig egy vezetett mély pihenéssel zárjuk.\nKis csoportban dolgozunk, így látom, hogyan ülsz és lélegzel, és ott helyben segítek." },
-        { link: { key: "trening", label: "Megnézem a Bevezető Tréning következő időpontját" } },
+        { p: "Az egyik apróság a légzés: sokan lassítás közben észrevétlenül megfeszítik, és a nyugodt légzés helyett erőlködnek.\nA másik az ülés: ha kényelmetlen, de már megszoktad, a tested a gyakorlás alatt végig tartja magát." },
+        { p: "Mindkettőt egy kívülálló szem egy perc alatt észreveszi, egyedül viszont hónapokig is rejtve maradhat." },
+        { p: "A Bevezetés a Jelenlétbe egynapos Tréninget éppen azoknak tartom, akik most kezdenek, és biztos alapokat szeretnének.\nEgy kíméletes légzést és egy kezdőbarát meditációt tanulunk, a napot pedig egy vezetett mély pihenéssel zárjuk." },
+        { p: "Kis csoportban dolgozunk, így látom, hogyan ülsz és lélegzel, és ott helyben segítek. Meditációs tapasztalat nem kell hozzá." },
+        TRENING_KEREM,
+        { link: { key: "trening", label: "Ha inkább rögtön megnéznéd, itt találod a következő időpontot." } },
         { p: "Ha előbb egy esti alkalmon ismerkednél, havonta tartok Meditációs Estet Budapesten, kis csoportban." },
         { link: { key: "est", label: "Megnézem a Meditációs Esteket" } },
         { p: "Ha most egyiket sem érzed időszerűnek, az is rendben van. Amit a két hét alatt elkezdtél, otthon is folytathatod." },
@@ -214,8 +258,9 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
       preview: "Nem az akaraterődön múlik. Három levél arról, mi segít.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Az első levélben azt jelezted, hogy belekezdesz a gyakorlásba, de mindig abbamarad.\nEz a három levél neked szól." },
-        { p: "Az elején a legfontosabb: ez nem jellemhiba. A legtöbben nem az akaraterő hiánya miatt hagyjuk abba, hanem azért, mert a gyakorlásnak nincs biztos helye a napunkban." },
+        { p: "Az első levélben azt jelezted, hogy belekezdesz a gyakorlásba, de mindig abbamarad.\nA következő három levél neked szól." },
+        { p: "Talán ismerős a minta: az első napokban lelkes vagy, aztán jön egy fárasztó hét, kimarad egy nap, aztán még egy, és egyszer csak azon kapod magad, hogy hetek óta nem gyakoroltál." },
+        { p: "Ez nem jellemhiba. A legtöbben nem az akaraterő hiánya miatt hagyjuk abba, hanem azért, mert a gyakorlásnak nincs biztos helye a napunkban." },
         { h: "Ami a kutatásokból tudható" },
         { p: "Egy londoni vizsgálatban (Lally és munkatársai, 2010) a résztvevők egy új, egyszerű napi szokást vettek fel.\nJellemzően nagyjából két hónap kellett ahhoz, hogy a szokás magától menjen, és egy-egy kimaradt nap nem rontotta el a folyamatot." },
         { p: "Két dolog tűnik a legfontosabbnak: hogy a szokás mindig ugyanabban a helyzetben ismétlődjön, és hogy egy kihagyás után egyszerűen folytasd." },
@@ -246,20 +291,23 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
         { p: STOP_BREATH },
         { p: "Ez kevésnek tűnhet, de a szokás szempontjából többet ér, mint egy kihagyott nap. A helyzet és az időpont ismétlődik, és holnap könnyebb lesz újra leülni." },
         { p: "Ha mégis kimarad egy nap, ne pótold, és ne kezdd elölről. Másnap egyszerűen folytasd ott, ahol tartottál." },
+        { p: "Egy dolgot azonban a legjobb terv sem pótol. Erről szól az utolsó levél." },
         { p: "Bálint" },
-        { ui: "Az utolsó levélben arról írok, mi az, ami egyedül a legnehezebb, és miért könnyebb ez másokkal együtt." },
+        { ui: "Két nap múlva megírom, mi tart meg akkor, amikor a lelkesedés már elfogyott." },
       ],
     },
     {
       id: "sub-abbamarad:3",
-      subject: "Együtt könnyebb",
+      subject: "Amikor a lelkesedés elfogy",
       preview: "Egy közös időpont többet tart meg, mint a legjobb szándék.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "A legjobb szándék is elfogy egyszer. Ilyenkor az tart meg, ha a gyakorlásnak van egy közös időpontja, és mások is számítanak rád." },
-        { p: "Ha személyesen kezdenéd, havonta tartok Meditációs Estet Budapesten, kis csoportban.\nEgy közös este jó újrakezdés, és könnyebb utána otthon is folytatni." },
-        { link: { key: "est", label: "Megnézem a Meditációs Esteket" } },
-        { p: "Ha hosszabb távon keresel keretet, az Upāya Társaság online közösségében hetente van élő közös meditáció.\nA három modul sorrendben vezet végig, így mindig tudod, mi a következő lépés." },
+        { p: "A lelkesedés egyszer elfogy. Ez természetes, és mindenkivel megtörténik." },
+        { p: "Ilyenkor az tart meg, ha a gyakorlásnak van egy közös időpontja, és mások is számítanak rád. Egy megbeszélt alkalmat sokkal nehezebb kihagyni, mint egy magadnak tett ígéretet." },
+        { p: "Ha személyesen kezdenéd újra, havonta tartok Meditációs Estet Budapesten, kis csoportban.\nMinden alkalomnak más a témája, és bármelyikhez csatlakozhatsz. Egy közös este jó újrakezdés, és utána otthon is könnyebb folytatni." },
+        EST_KEREM,
+        { link: { key: "est", label: "Ha inkább rögtön megnéznéd, itt találod a következő estet." } },
+        { p: "Ha hosszabb távon keresel keretet, az Upāya Társaság online közösségében hetente van élő közös meditáció.\nA három modul sorrendben vezet végig, így mindig tudod, mi a következő lépés, és nem kell egyedül kitartanod." },
         { p: `A tagság 7 napig ingyen kipróbálható. Utána ${SKOOL_FROM}, és bármikor lemondható.` },
         { link: { key: "skool", label: "Kipróbálom az Upāya Társaságot 7 napig ingyen" } },
         { p: "Ha most egyiket sem érzed időszerűnek, az is rendben van. A kicsi változat a rossz napokon is veled marad." },
@@ -271,15 +319,19 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
   "sub-halado": [
     {
       id: "sub-halado:1",
-      subject: "Amikor a gyakorlás megakad",
+      subject: "Tizenhárom év után is volt mit tanulnom",
       preview: "Néhány gondolat azoknak, akik már régóta gyakorolnak.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Az első levélben azt jelezted, hogy régóta gyakorolsz, és felfrissítenéd az alapjaidat.\nEz a három levél neked szól." },
-        { p: "Én 2009 óta meditálok. A hosszú gyakorlásnak is megvannak a maga jellegzetes elakadásai." },
+        { p: "Az első levélben azt jelezted, hogy régóta gyakorolsz, és felfrissítenéd az alapjaidat.\nA következő három levél neked szól." },
+        { p: "2009 óta meditálok. 2022 tavaszán, tizenhárom év gyakorlás után vettem részt az első kifejezetten légzéstechnikai műhelyfoglalkozásomon.\nEgy alapokról szóló alkalom hozott változást, amikor a legnagyobb szükségem volt rá." },
+        { p: "Azóta tudom, hogy az alapokat a hosszú gyakorlás után is érdemes újra megnézni." },
+        { h: "Két jellegzetes elakadás" },
         { p: "Az egyik, amikor a gyakorlás rutinná válik.\nLeülsz, letelik az idő, felállsz, és közben semmi új nem történik." },
         { p: "A másik, amikor a párna és a hétköznapok két külön világ maradnak.\nÜlés közben nyugodt vagy, a munkában és a kapcsolataidban viszont ugyanúgy elsodor a stressz." },
         { p: "Mindkettőre ugyanaz a válasz: irány és sorrend. Tudni, mit gyakorolsz, miért, és mi jön utána." },
+        { h: "Mai feladat" },
+        { p: "Írd le egy mondatban, mit adott neked eddig a gyakorlás, és egy másikban, mit szeretnél, hogy a következő évben adjon." },
         { link: { key: "meditaciok", label: "Ha addig böngésznél, a Meditációk Gyűjteményében a világ meditációs hagyományait mutatom be." } },
         { p: "Bálint" },
         { ui: "Két nap múlva megírom, milyen sorrendet követek én: három lépést, amely a jelenléttől a szabadságig vezet." },
@@ -301,6 +353,7 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
         },
         { p: "Mindegyik modulban van egy tréning és egy 8+1 hetes integrációs program.\nAz integráció a lényeg: az, hogy amit megértettél, az életedben is működjön." },
         { p: "A programot a jóga gyakorlataiból és az életmódorvoslás szemléletéből állítottam össze. Két irányból nézem ugyanazt: mi a gyakorlat, és mi történik közben a testben." },
+        { p: "Ha régóta gyakorolsz, valószínűleg az első modul ismerős lesz. Mégis érdemes vele kezdeni: a jelenlét az, amire a másik kettő épül." },
         { link: { key: "upaya", label: "A program részletes leírása itt olvasható." } },
         { p: "Bálint" },
         { ui: "Az utolsó levélben megírom, hol és hogyan járhatod végig, és hogyan próbálhatod ki kötelezettség nélkül." },
@@ -314,6 +367,7 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
         { p: "Kedves {név}!" },
         { p: "Az Út a Belső Szabadságig az Upāya Társaságban, az online közösségemben él, a Skoolon." },
         { p: "Itt a saját tempódban végigjárhatod a három modult.\nMellette heti élő közös meditáció, lótuszülés mesterkurzus, ászana-videótár és egészséges recepttár vár, valamint havi közös túra és negyedévente személyes találkozó Budapesten." },
+        { p: "A hosszú gyakorlásban a közösség is számít: olyanok között, akik ugyanabba az irányba haladnak, könnyebb mélyíteni, és a hétköznapokba is könnyebb átvinni, amit a párnán megtapasztaltál." },
         { p: `A tagság 7 napig ingyen kipróbálható. Utána ${SKOOL_FROM}, és bármikor lemondható.` },
         { link: { key: "skool", label: "Kipróbálom az Upāya Társaságot 7 napig ingyen" } },
         { p: "Ha előbb személyesen találkoznál, havonta tartok Meditációs Estet Budapesten." },
