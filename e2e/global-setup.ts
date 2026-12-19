@@ -1,8 +1,8 @@
-import { startMockResend } from "./mock-resend";
+import { startMocks } from "./mocks";
 
 export default async function globalSetup() {
-  const server = await startMockResend();
+  const servers = await startMocks();
   return async () => {
-    await new Promise((r) => server.close(r));
+    await Promise.all(servers.map((s) => new Promise((r) => s.close(r))));
   };
 }

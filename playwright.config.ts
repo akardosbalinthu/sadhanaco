@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Böngészős (végponttól végpontig tartó) tesztek: a lefordított weboldal a helyi Supabase-szel és egy Resend-utánzattal
+ * Böngészős (végponttól végpontig tartó) tesztek: a lefordított weboldal a helyi Supabase-szel és egy Resend- és Stripe-utánzattal
  * fut, így valódi levél, fizetés vagy éles adat nem érintett. Futtatás: `npm run e2e` (előtte `npm run build`).
  */
 const PORT = 3100;
@@ -32,6 +32,9 @@ export default defineConfig({
     env: {
       RESEND_BASE_URL: "http://127.0.0.1:4010",
       RESEND_API_KEY: "re_e2e_utanzat",
+      STRIPE_TEST_API_BASE: "http://127.0.0.1:4011",
+      STRIPE_SECRET_KEY: "sk_test_e2e_utanzat",
+      STRIPE_WEBHOOK_SECRET: "whsec_e2e_csak_teszthez",
       NEXT_PUBLIC_SITE_URL: `http://localhost:${PORT}`,
       NEXT_PUBLIC_TARSASAG_URL: `http://localhost:${PORT}/tarsasag`,
     },
