@@ -12,10 +12,12 @@ import { MAIN_SOS_V2 } from "@/lib/arm/sequences/main-sos";
 import { isSubSos, SUB_SOS } from "@/lib/arm/sequences/sub-sos";
 import { inviteLetter, triadLetters, TRIAD_GAP_DAYS } from "@/lib/arm/sequences/events";
 import { REENGAGE, REENGAGE_GAP_DAYS } from "@/lib/arm/sequences/reengage";
+import { AFTER_EVENT, PROFILE_LETTER, UPAYA, UPAYA_GAP_DAYS } from "@/lib/arm/sequences/journey";
 
 /**
  * Sorozatmotor (ARM 3.0). A fő sorozat (Main SOS) a bevezető bevált ütemezőjén megy (intro-send.ts, claim_intro_due);
- * ez a modul a többit küldi: mellékszálak (sub-*), eseménybevezető (invite:<id>, triad:<id>) és újraaktiválás (reengage).
+ * ez a modul a többit küldi: mellékszálak (sub-*), eseménybevezető (invite:<id>, triad:<id>), újraaktiválás (reengage),
+ * érdeklődési kérdés (profil), továbblépő levél esemény után (utan:<id>) és az Upāya-sorozat (upaya).
  *
  * Szabályok (az adatbázis kényszeríti, claim_sequence_due): címzettenként naponta legfeljebb egy levél; amíg a fő
  * sorozat fut, más sorozat nem küld; csak elérhető (hozzájárult, aktív, nem leiratkozott) címzettnek.
@@ -31,10 +33,19 @@ export const FOOTER_LETTERS = "Ezt a levelet azért kapod, mert feliratkoztál a
 
 type Resolved = { letters: ArmLetter[]; gapDays: number; category: EmailCategory; event?: ArmEvent | null; safety?: string };
 
-/** Egy sorozat levelei és ütemezése. Null: ismeretlen sorozat, vagy az esemény már nem jelentkezhető. */
-export function resolveSequence(key: string, events: ArmEvent[]): Resolved | null {
+/**
+ * Egy sorozat levelei és ütemezése. Null: ismeretlen sorozat, vagy az esemény már nem jelentkezhető.
+ * A `context` a beiratkozáskor rögzített adat (például az esemény fajtája a továbblépő levélhez).
+ */
+export function resolveSequence(key: string, events: ArmEvent[], context: unknown = {}): Resolved | null {
   if (isSubSos(key)) return { letters: SUB_SOS[key], gapDays: 2, category: "mellekszal", safety: SAFETY_NOTE };
   if (key === "reengage") return { letters: REENGAGE, gapDays: REENGAGE_GAP_DAYS, category: "ujraaktivalas" };
+  if (key === "profil") return { letters: [PROFILE_LETTER], gapDays: 0, category: "profilozas" };
+  if (key === "upaya") return { letters: UPAYA, gapDays: UPAYA_GAP_DAYS, category: "tovabblepes" };
+  if (/^utan:[0-9a-f-]{36}$/.test(key)) {
+    const kind = (context as { kind?: unknown } | null)?.kind;
+    return kind === "kepzes" || kind === "nyilt_est" ? { letters: [AFTER_EVENT[kind]], gapDays: 0, category: "tovabblepes" } : null;
+  }
   const m = /^(invite|triad):([0-9a-f-]{36})$/.exec(key);
   if (m) {
     const event = events.find((e) => e.id === m[2]) ?? null;
@@ -66,6 +77,7 @@ type Due = {
   subscriber_id: string;
   sequence: string;
   step: number;
+  context: unknown;
   email: string;
   first_name: string;
   unsubscribe_token: string;
@@ -85,7 +97,7 @@ export async function runSequences(limit = 300) {
   let stopped = 0;
   const ready: { d: Due; msg: BulkMessage; last: boolean; gapDays: number }[] = [];
   for (const d of due) {
-    const seq = resolveSequence(d.sequence, events);
+    const seq = resolveSequence(d.sequence, events, d.context);
     const letter = seq?.letters[d.step - 1];
     if (!seq || !letter) {
       await admin.rpc("arm_stop", { p_subscriber: d.subscriber_id, p_sequence: d.sequence });
@@ -147,14 +159,22 @@ export async function runSequences(limit = 300) {
   return { sequenceDue: due.length, sequenceSent: sent, sequenceFailed: failed, sequenceStopped: stopped };
 }
 
-/** Napi karbantartás: mellékszálak indítása, újraaktiválás, inaktív állapot. A napi futás hívja. */
+/** Napi karbantartás: mellékszálak és az Upāya-sorozat indítása, újraaktiválás, inaktív állapot. A napi futás hívja. */
 export async function runDailyMaintenance() {
   const admin = createAdminClient();
-  const [sub, re, inactive] = await Promise.all([
-    admin.rpc("arm_enroll_sub_sos", { p_limit: 500 }),
+  // Előbb a mellékszálak, utána az Upāya-sorozat: aki mindkettőre jogosult, annak a mellékszál fut előbb,
+  // az Upāya-sorozat csak akkor indul, ha nincs futó sorozata.
+  const sub = await admin.rpc("arm_enroll_sub_sos", { p_limit: 500 });
+  const upaya = await admin.rpc("arm_enroll_upaya", { p_limit: 500 });
+  const [re, inactive] = await Promise.all([
     admin.rpc("arm_enroll_reengagement", { p_limit: 500 }),
     admin.rpc("arm_mark_inactive"),
   ]);
-  for (const r of [sub, re, inactive]) if (r.error) console.error("ARM napi karbantartás", r.error.message);
-  return { subSosEnrolled: sub.data ?? 0, reengageEnrolled: re.data ?? 0, markedInactive: inactive.data ?? 0 };
+  for (const r of [sub, upaya, re, inactive]) if (r.error) console.error("ARM napi karbantartás", r.error.message);
+  return {
+    subSosEnrolled: sub.data ?? 0,
+    upayaEnrolled: upaya.data ?? 0,
+    reengageEnrolled: re.data ?? 0,
+    markedInactive: inactive.data ?? 0,
+  };
 }

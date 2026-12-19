@@ -23,10 +23,10 @@ import type { ArmLetter } from "@/lib/arm/render";
  * Társaság, utána Meditációs Est.
  */
 
-const SKOOL_FROM_USD = Math.min(...MEMBERSHIPS.map((m) => m.monthlyUsd));
-const SKOOL_FROM = `havi ${SKOOL_FROM_USD} dollártól (kb. ${formatHuf(approxHuf(SKOOL_FROM_USD))})`;
+export const SKOOL_FROM_USD = Math.min(...MEMBERSHIPS.map((m) => m.monthlyUsd));
+export const SKOOL_FROM = `havi ${SKOOL_FROM_USD} dollártól (kb. ${formatHuf(approxHuf(SKOOL_FROM_USD))})`;
 
-const TRENING_KEREM = {
+export const TRENING_KEREM = {
   kerem: {
     key: "trening",
     label: "Igen, küldd el a Tréning részleteit",
@@ -34,7 +34,7 @@ const TRENING_KEREM = {
   },
 } as const;
 
-const EST_KEREM = {
+export const EST_KEREM = {
   kerem: {
     key: "est",
     label: "Igen, szólj a következő Meditációs Estről",
@@ -50,7 +50,7 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
       preview: "Tudom, milyen ez belülről. Erről szól a következő három levél.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Az első levélben azt jelezted, hogy nehezen alszol el, vagy éjjel felébredsz.\nA következő három levél erről szól." },
+        { p: "Nemrég azt jelezted, hogy nehezen alszol el, vagy éjjel felébredsz.\nA következő három levél erről szól." },
         { p: "Tudom, milyen ez belülről. 2021 késő tavaszától közel egy évig krónikus álmatlansággal éltem, és 2022 végén egy időre vissza is tért.\nIsmerem azt az éjszakát, amikor a test fáradt, a fej mégis ébren van." },
         { p: "A legfontosabbal kezdem: ha már több mint három hónapja, hetente legalább háromszor rosszul alszol, beszélj róla orvossal.\nAz álmatlanságnak gyakran jól kezelhető okai vannak, és létezik hatékony, gyógyszer nélküli kezelése is." },
         { h: "Amit érdemes tudni" },
@@ -121,7 +121,7 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
       preview: "A stressz akkor fáraszt igazán, amikor nem kapcsol ki.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Az első levélben azt jelezted, hogy sok a stressz a napjaidban, és nehezen kapcsolsz ki.\nA következő három levél erről szól." },
+        { p: "Nemrég azt jelezted, hogy sok a stressz a napjaidban, és nehezen kapcsolsz ki.\nA következő három levél erről szól." },
         { p: "Ismerem ezt belülről: 2020-ban, a marketinges éveim alatt kiégtem." },
         { p: "A stresszválasz önmagában nem hiba. Rövid távon élesít, felpörget, és segít helytállni.\nA gond akkor kezdődik, amikor nem kapcsol ki." },
         { p: "Ilyenkor a fejben is folytatódik a nap. Este is a munkán jár az eszed, újra és újra lejátszol egy beszélgetést, vagy előre aggódsz a holnap miatt.\nEz a rágódás ugyanannak a készenléti állapotnak a része." },
@@ -187,7 +187,7 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
       preview: "Egy ágy, csukott szem, és százig számolás.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Az első levélben azt jelezted, hogy most kezded a meditációt, és szilárd alapokat szeretnél építeni.\nA következő három levél neked szól." },
+        { p: "Nemrég azt jelezted, hogy most kezded a meditációt, és szilárd alapokat szeretnél építeni.\nA következő három levél neked szól." },
         { p: "Elmesélem, hogyan kezdtem én. Két kisebbik testvérem tíz és tizenegy évvel fiatalabb nálam, és sokszor az őrületbe kergettek." },
         { p: "Tizennégy évesen rájöttem, hogy ha ilyenkor bemegyek a szobámba, leülök az ágyra, becsukom a szemem, és a légzésemre figyelve elszámolok százig, utána megnyugszom, és sokkal kedvesebb tudok lenni velük." },
         { p: "Évekkel később egy könyvből tudtam meg, hogy ennek neve van: meditáció." },
@@ -258,7 +258,7 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
       preview: "Nem az akaraterődön múlik. Három levél arról, mi segít.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Az első levélben azt jelezted, hogy belekezdesz a gyakorlásba, de mindig abbamarad.\nA következő három levél neked szól." },
+        { p: "Nemrég azt jelezted, hogy belekezdesz a gyakorlásba, de mindig abbamarad.\nA következő három levél neked szól." },
         { p: "Talán ismerős a minta: az első napokban lelkes vagy, majd jön egy fárasztó hét, kimarad egy nap, aztán még egy, és egyszer csak azon kapod magad, hogy hetek óta nem gyakoroltál." },
         { p: "Ez nem jellemhiba. A legtöbben nem az akaraterő hiánya miatt hagyjuk abba, hanem azért, mert a gyakorlásnak nincs biztos helye a napunkban." },
         { h: "Ami a kutatásokból tudható" },
@@ -323,7 +323,7 @@ export const SUB_SOS: Record<"sub-alvas" | "sub-stressz" | "sub-kezdo" | "sub-ab
       preview: "Néhány gondolat azoknak, akik már régóta gyakorolnak.",
       blocks: [
         { p: "Kedves {név}!" },
-        { p: "Az első levélben azt jelezted, hogy régóta gyakorolsz, és felfrissítenéd az alapjaidat.\nA következő három levél neked szól." },
+        { p: "Nemrég azt jelezted, hogy régóta gyakorolsz, és felfrissítenéd az alapjaidat.\nA következő három levél neked szól." },
         { p: "2009 óta meditálok. 2022 tavaszán, tizenhárom év gyakorlás után vettem részt az első kifejezetten légzéstechnikai műhelyfoglalkozásomon.\nEgy alapokról szóló alkalom hozott változást, amikor a legnagyobb szükségem volt rá." },
         { p: "Azóta tudom, hogy az alapokat a hosszú gyakorlás után is érdemes újra megnézni." },
         { h: "Két jellegzetes elakadás" },

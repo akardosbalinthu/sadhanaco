@@ -73,6 +73,9 @@ export async function finalizeOpenEveningBooking(admin: Admin, registrationId: s
       });
       if (added.error) console.error("Központi listára vétel", reg.id, added.error.message);
     }
+    // Aki jelentkezett, annak az eseményről szóló bevezető és triád leáll (akkor is, ha a további leveleket nem kérte).
+    const stopped = await admin.rpc("arm_customer_registered", { p_email: reg.guest_email, p_event: ev.id });
+    if (stopped.error) console.error("Eseménysorozat leállítása", reg.id, stopped.error.message);
   }
 }
 
@@ -108,7 +111,7 @@ async function notifyAdmin(
 }
 
 /** A levél helyszínsora: ismert helyszínnél a cím is, például „Udgama ECO Központ (1094 Budapest, Bokréta utca 32-36.)”. */
-function placeLine(place: string): string {
+export function placeLine(place: string): string {
   if (!place) return "Budapest";
   const v = venueOf(place);
   const address = venueAddress(place);
@@ -196,7 +199,7 @@ function encyclopediaEntries(description: string | null): TechEntry[] {
 }
 
 /** Az est leírásából egy címsoros szakasz szövege (például a „Mit hozz magaddal?” rész). */
-function sectionOf(description: string | null, heading: RegExp): string | null {
+export function sectionOf(description: string | null, heading: RegExp): string | null {
   if (!description) return null;
   for (const block of description.replace(/\r\n/g, "\n").split(/\n\s*\n/)) {
     const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);

@@ -11,6 +11,8 @@ import { MAIN_SOS_V2 } from "../src/lib/arm/sequences/main-sos";
 import { SUB_SOS } from "../src/lib/arm/sequences/sub-sos";
 import { REENGAGE } from "../src/lib/arm/sequences/reengage";
 import { inviteLetter, triadLetters } from "../src/lib/arm/sequences/events";
+import { AFTER_EVENT, PROFILE_LETTER, UPAYA } from "../src/lib/arm/sequences/journey";
+import { reminderLetter, thanksLetter, type CustomerRow } from "../src/lib/event-customer-letters";
 import type { ArmEvent } from "../src/lib/arm/events";
 
 const sampleEvent = (kind: ArmEvent["kind"]): ArmEvent => ({
@@ -34,6 +36,10 @@ const groups: [string, ArmLetter[], ArmEvent | null][] = [
   ["invite-est", [inviteLetter(sampleEvent("nyilt_est"))], sampleEvent("nyilt_est")],
   ["triad-trening", triadLetters(sampleEvent("kepzes")), sampleEvent("kepzes")],
   ["triad-est", triadLetters(sampleEvent("nyilt_est")), sampleEvent("nyilt_est")],
+  ["profil", [PROFILE_LETTER], null],
+  ["utan-est", [AFTER_EVENT.nyilt_est], null],
+  ["utan-trening", [AFTER_EVENT.kepzes], null],
+  ["upaya", UPAYA, null],
 ];
 
 const out = process.argv[2];
@@ -65,6 +71,37 @@ for (const [name, letters, event] of groups) {
     }
   });
 }
+// Résztvevői levelek (tranzakciós, a sima levélsablonnal): ugyanazok a hangnemi szabályok.
+const sampleRow = (kind: "kepzes" | "nyilt_est", seats = 1): CustomerRow => ({
+  registration_id: "00000000-0000-4000-8000-000000000003",
+  email: "anna@example.invalid",
+  first_name: "Anna",
+  guest_name: "Kiss Anna",
+  seats,
+  event_id: "00000000-0000-4000-8000-000000000001",
+  event_kind: kind,
+  title: kind === "kepzes" ? "Bevezetés a Jelenlétbe" : "Meditációs Est: a légzés figyelése",
+  description: "Mit hozz magaddal?\nKényelmes ruhát és egy üveg vizet.",
+  starts_at: "2027-01-30T08:00:00Z",
+  ends_at: kind === "kepzes" ? "2027-01-30T16:00:00Z" : "2027-01-30T19:30:00Z",
+  location: "Udgama ECO Központ",
+  is_online: false,
+});
+const customer: [string, { subject: string; preview: string; paragraphs: string[] }][] = [
+  ["emlekezteto-trening", reminderLetter(sampleRow("kepzes"))],
+  ["emlekezteto-est", reminderLetter(sampleRow("nyilt_est"))],
+  ["emlekezteto-est-ket-jegy", reminderLetter(sampleRow("nyilt_est", 2))],
+  ["koszono-trening", thanksLetter(sampleRow("kepzes"))],
+  ["koszono-est", thanksLetter(sampleRow("nyilt_est"))],
+];
+for (const [name, l] of customer) {
+  count++;
+  problems.push(...styleViolations({ id: name, subject: l.subject, preview: l.preview, blocks: l.paragraphs.map((p) => ({ p })) }));
+  if (l.subject.length > 60) problems.push(`${name}: a tárgy ${l.subject.length} karakter (legfeljebb 60)`);
+  if (/undefined|NaN|null/.test(l.paragraphs.join("\n"))) problems.push(`${name}: kitöltetlen érték a levélben`);
+  if (out) writeFileSync(join(out, `${name}.txt`), `${l.subject}\n\n${l.paragraphs.join("\n\n")}`);
+}
+
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);

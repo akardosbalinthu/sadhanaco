@@ -10,6 +10,8 @@ import { GildedCard } from "@/components/ornaments";
 import { deleteLetter, saveLetter, sendLetter, sendTest } from "../actions";
 import { Flash, H2, label, smallButton, smallInput, smallPrimary, type SP } from "../../ui";
 import { SubmitButton } from "../../submit-button";
+import { TagSelect, tagsOf } from "../tag-select";
+import { tagLabel } from "@/lib/arm/tags";
 
 /** A kiküldés 100-as csomagokban fut; nagyobb listánál is beleférjen egy kérésbe. */
 export const maxDuration = 60;
@@ -40,7 +42,11 @@ export default async function AdminLetterPage({ params, searchParams }: { params
 
   const locked = Boolean(letter.sending_at);
   const preview = renderFollowup(letter, "Bálint", `${resolvedSiteUrl().replace(/\/$/, "")}/bevezeto/leiratkozas`).html;
-  const { data: count } = await supabase.rpc("followup_recipient_count", { p_only_finished: letter.only_finished });
+  const [{ data: count }, ov] = await Promise.all([
+    supabase.rpc("followup_recipient_count", { p_only_finished: letter.only_finished, p_tag: letter.tag }),
+    supabase.rpc("arm_overview"),
+  ]);
+  const tags = tagsOf(ov.data);
 
   // Eredmények a levélnaplóból (a Resend eseményei alapján), címzettenként is.
   const recipients: LetterRecipient[] = locked ? ((await loadLetterRecipients(supabase, [id])).get(id) ?? []) : [];
@@ -74,7 +80,7 @@ export default async function AdminLetterPage({ params, searchParams }: { params
           ? `Kiment: ${fmtDateTime(letter.sent_at)} · ${letter.sent_count} címzett`
           : letter.sending_at
             ? `A kiküldés elindult (${fmtDateTime(letter.sending_at)}), de nem fejeződött be.`
-            : `Piszkozat · ${letter.only_finished ? "csak a bevezetőt befejezőknek" : "minden feliratkozónak, aki kéri a leveleket"}`}
+            : `Piszkozat · ${letter.only_finished ? "csak a bevezetőt befejezőknek" : "minden feliratkozónak, aki kéri a leveleket"}${letter.tag ? `, csak: ${tagLabel(letter.tag)}` : ""}`}
       </p>
 
       {stats && (
@@ -188,6 +194,7 @@ export default async function AdminLetterPage({ params, searchParams }: { params
                 <input name="button_href" type="url" maxLength={1000} defaultValue={letter.button_href ?? ""} className={`${smallInput} mt-1 w-full`} />
               </label>
             </div>
+            <TagSelect tags={tags} value={letter.tag} />
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" name="only_finished" defaultChecked={letter.only_finished} />
               Csak annak, aki a bevezetőt már befejezte

@@ -6,10 +6,11 @@ import { tagLabel } from "@/lib/arm/tags";
 import { MAIN_SOS_V2 } from "@/lib/arm/sequences/main-sos";
 import { SUB_SOS } from "@/lib/arm/sequences/sub-sos";
 import { REENGAGE } from "@/lib/arm/sequences/reengage";
+import { AFTER_EVENT, PROFILE_LETTER, UPAYA } from "@/lib/arm/sequences/journey";
 import { ACTIVE_SOS_VERSION } from "@/lib/arm/engine";
 import { Empty, Flash, H2, label, smallInput, smallPrimary, type SP } from "../../ui";
 import { SubmitButton } from "../../submit-button";
-import { startEventInvite } from "./actions";
+import { startEventInvite, startProfiling } from "./actions";
 
 type Overview = {
   list: { total: number; reachable: number; in_main: number; inactive: number; pending: number; v2: number };
@@ -17,23 +18,38 @@ type Overview = {
   sequences: { sequence: string; active: number; completed: number; stopped: number }[];
   sends: { sequence: string; step: number; sent: number; opened: number; clicked: number }[];
   clicks: { letter: string | null; link: string; n: number; suspect: number }[];
+  conversions?: { sequence: string; enrolled: number; trening: number; est: number }[];
 };
 
 const SUBJECTS = new Map<string, string>([
   ...MAIN_SOS_V2.map((l, i) => [`sos2:${i + 1}`, l.subject] as [string, string]),
   ...Object.entries(SUB_SOS).flatMap(([k, ls]) => ls.map((l, i) => [`${k}:${i + 1}`, l.subject] as [string, string])),
   ...REENGAGE.map((l, i) => [`reengage:${i + 1}`, l.subject] as [string, string]),
+  ...UPAYA.map((l, i) => [`upaya:${i + 1}`, l.subject] as [string, string]),
+  ["profil:1", PROFILE_LETTER.subject],
 ]);
+const subjectOf = (sequence: string, step: number) =>
+  sequence.startsWith("utan:") ? `${AFTER_EVENT.nyilt_est.subject} / ${AFTER_EVENT.kepzes.subject}` : (SUBJECTS.get(`${sequence}:${step}`) ?? "");
 
 const seqLabel = (s: string) =>
-  s.startsWith("sub-") ? `Mellékszál: ${s.slice(4)}` : s.startsWith("triad:") ? "Esemény-triád" : s.startsWith("invite:") ? "Eseménybevezető" : s === "reengage" ? "Újraaktiválás" : s;
+  s.startsWith("sub-")
+    ? `Mellékszál: ${s.slice(4)}`
+    : s.startsWith("triad:")
+      ? "Esemény-triád"
+      : s.startsWith("invite:")
+        ? "Eseménybevezető"
+        : s.startsWith("utan:")
+          ? "Továbblépő levél esemény után"
+          : s.startsWith("fo:")
+            ? `Fő sorozat (${s.slice(3)}. változat)`
+            : ({ reengage: "Újraaktiválás", upaya: "Upāya-sorozat", profil: "Érdeklődési kérdés" } as Record<string, string>)[s] ?? s;
 const pct = (n: number, of: number) => (of ? `${Math.round((n / of) * 100)}%` : "–");
 
 /** ARM 3.0 áttekintés: a központi lista, a tagek, a sorozatok és a kattintások (src/lib/arm). */
 export default async function AdminSequencesPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const { supabase } = await requireAdmin();
-  const [ov, evRes] = await Promise.all([
+  const [ov, evRes, prof] = await Promise.all([
     supabase.rpc("arm_overview"),
     supabase
       .from("events")
@@ -43,6 +59,7 @@ export default async function AdminSequencesPage({ searchParams }: { searchParam
       .is("cancelled_at", null)
       .gt("starts_at", new Date(Date.now() + 4 * 86_400_000).toISOString())
       .order("starts_at"),
+    supabase.rpc("arm_profiling_count"),
   ]);
   const o = (ov.data ?? null) as Overview | null;
   const events = evRes.data ?? [];
@@ -141,11 +158,48 @@ export default async function AdminSequencesPage({ searchParams }: { searchParam
                 {o.sends.map((s) => (
                   <tr key={`${s.sequence}:${s.step}`} className="border-t border-gold/20">
                     <td className="py-1">
-                      {seqLabel(s.sequence)} {s.step}. · <span className="text-ink-soft">{SUBJECTS.get(`${s.sequence}:${s.step}`) ?? ""}</span>
+                      {seqLabel(s.sequence)} {s.step}. · <span className="text-ink-soft">{subjectOf(s.sequence, s.step)}</span>
                     </td>
                     <td>{s.sent}</td>
                     <td>{pct(s.opened, s.sent)}</td>
                     <td>{pct(s.clicked, s.sent)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+
+          <h3 className="mt-10 font-serif text-xl text-forest">Konverzió: fizetős jelentkezés a sorozat után</h3>
+          <p className="mt-1 max-w-2xl text-xs text-ink-soft">
+            Sorozatonként hány beiratkozott jelentkezett (és fizetett) Tréningre vagy Meditációs Estre a beiratkozás után 60 napon
+            belül; a fő sorozatnál a megerősítéstől számítva. Ugyanaz a jelentkezés több sorozatnál is számíthat. Az Upāya Társaság
+            csatlakozásait a Skool méri; arra a Skool-linkre kattintók száma utal.
+          </p>
+          {(o.conversions ?? []).length === 0 ? (
+            <Empty>Még nincs adat.</Empty>
+          ) : (
+            <table className="mt-3 w-full text-sm">
+              <thead>
+                <tr className="text-left text-ink-soft">
+                  <th className="py-1">Sorozat</th>
+                  <th>Beiratkozott</th>
+                  <th>Tréning</th>
+                  <th>Meditációs Est</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(o.conversions ?? []).map((c) => (
+                  <tr key={c.sequence} className="border-t border-gold/20">
+                    <td className="py-1" title={c.sequence}>
+                      {seqLabel(c.sequence)}
+                    </td>
+                    <td>{c.enrolled}</td>
+                    <td>
+                      {c.trening} <span className="text-ink-soft">({pct(c.trening, c.enrolled)})</span>
+                    </td>
+                    <td>
+                      {c.est} <span className="text-ink-soft">({pct(c.est, c.enrolled)})</span>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -206,6 +260,19 @@ export default async function AdminSequencesPage({ searchParams }: { searchParam
             <SubmitButton className={smallPrimary}>Indítás</SubmitButton>
           </form>
         )}
+      </GildedCard>
+
+      <GildedCard className="mt-10">
+        <h3 className="font-serif text-xl text-forest">Érdeklődési kérdés a régebbi feliratkozóknak</h3>
+        <p className="mt-2 text-sm text-ink-soft">
+          Egyetlen levél („{PROFILE_LETTER.subject}”) ugyanazzal az öt válasszal, mint a fő sorozat első levele. Azok kapják,
+          akik a bevezetőt kérték, és még nincs érdeklődési tagjük (például az 1. változatú, 16 leveles bevezető feliratkozói). Aki
+          választ, annak a következő napokban a témájához illő háromleveles mellékszál indul. Mindenki legfeljebb egyszer kapja.
+        </p>
+        <form action={startProfiling} className="mt-4 flex flex-wrap items-center gap-3">
+          <span className="text-sm text-forest">Most {prof.data ?? 0} címzett kapná meg.</span>
+          <SubmitButton className={smallPrimary}>Indítás</SubmitButton>
+        </form>
       </GildedCard>
     </div>
   );

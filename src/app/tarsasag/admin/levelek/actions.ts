@@ -16,6 +16,7 @@ const fields = z
     button_label: z.string().max(80, "A gomb felirata legfeljebb 80 karakter."),
     button_href: z.string().max(1000),
     only_finished: z.boolean(),
+    tag: z.string().regex(/^((src|int|hr|engaged|status):[a-z0-9_-]{1,60})?$/, "Ismeretlen tag."),
   })
   .refine((v) => !v.button_href || /^https:\/\/\S+$/.test(v.button_href), { message: "A gomb linkje https:// kezdetű, teljes cím legyen." })
   .refine((v) => !v.button_label === !v.button_href, { message: "A gombhoz felirat és link is kell (vagy egyik sem)." });
@@ -27,6 +28,7 @@ function read(fd: FormData) {
     button_label: str(fd, "button_label"),
     button_href: str(fd, "button_href"),
     only_finished: fd.get("only_finished") === "on",
+    tag: str(fd, "tag"),
   });
 }
 
@@ -44,6 +46,7 @@ export async function createLetter(formData: FormData) {
       button_label: p.data.button_label || null,
       button_href: p.data.button_href || null,
       only_finished: p.data.only_finished,
+      tag: p.data.tag || null,
       created_by: user.id,
     })
     .select("id")
@@ -76,6 +79,7 @@ export async function saveLetter(formData: FormData) {
       button_label: p.data.button_label || null,
       button_href: p.data.button_href || null,
       only_finished: p.data.only_finished,
+      tag: p.data.tag || null,
       updated_at: new Date().toISOString(),
     })
     .eq("id", id.data)

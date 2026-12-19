@@ -6,17 +6,21 @@ import { GildedCard } from "@/components/ornaments";
 import { createLetter } from "./actions";
 import { Empty, Flash, H2, label, smallInput, smallPrimary, type SP } from "../ui";
 import { SubmitButton } from "../submit-button";
+import { TagSelect, tagsOf } from "./tag-select";
+import { tagLabel } from "@/lib/arm/tags";
 
 const DEFAULT_BODY = "Kedves {név}!\n\n";
 
 export default async function AdminLettersPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const { supabase } = await requireAdmin();
-  const [{ data: letters, error }, finished, all] = await Promise.all([
-    supabase.from("followup_letters").select("id, subject, sent_at, sending_at, sent_count, updated_at").order("created_at", { ascending: false }),
+  const [{ data: letters, error }, finished, all, ov] = await Promise.all([
+    supabase.from("followup_letters").select("id, subject, tag, sent_at, sending_at, sent_count, updated_at").order("created_at", { ascending: false }),
     supabase.rpc("followup_recipient_count", { p_only_finished: true }),
     supabase.rpc("followup_recipient_count", { p_only_finished: false }),
+    supabase.rpc("arm_overview"),
   ]);
+  const tags = tagsOf(ov.data);
 
   // A kiküldött levelek rövid eredménye (kézbesítés, megnyitás, kattintás) a levélnaplóból.
   const sentLetters = (letters ?? []).filter((l) => l.sending_at);
@@ -76,6 +80,7 @@ export default async function AdminLettersPage({ searchParams }: { searchParams:
               <input name="button_href" type="url" maxLength={1000} className={`${smallInput} mt-1 w-full`} placeholder="https://akardosbalint.hu/..." />
             </label>
           </div>
+          <TagSelect tags={tags} />
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="only_finished" defaultChecked />
             Csak annak, aki a bevezetőt már befejezte
@@ -100,6 +105,7 @@ export default async function AdminLettersPage({ searchParams }: { searchParams:
                     : l.sending_at
                       ? `A kiküldés nem fejeződött be (${l.sent_count} címzettnek kiment)`
                       : `Piszkozat · utoljára módosítva: ${fmtDateTime(l.updated_at)}`}
+                  {l.tag ? ` · csak: ${tagLabel(l.tag)}` : ""}
                 </p>
                 {resultLine(l.id) && <p className="mt-1 text-xs text-forest">{resultLine(l.id)}</p>}
               </div>

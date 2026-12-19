@@ -15,3 +15,12 @@ export async function startEventInvite(fd: FormData) {
   revalidatePath(tp("/admin/levelek/sorozatok"));
   back("/levelek/sorozatok", { ok: `Az eseménybevezető elindult: ${data ?? 0} címzett kapja meg a következő reggelen (aki még a fő sorozatban jár, a sorozata után).` });
 }
+
+/** Egyszeri érdeklődési kérdés: azoknak, akiknek még nincs érdeklődési tagjük (a válasz után a hozzá illő mellékszál indul). */
+export async function startProfiling() {
+  const { supabase } = await requireAdmin();
+  const { data, error } = await supabase.rpc("arm_start_profiling");
+  if (error) back("/levelek/sorozatok", { hiba: error.message });
+  revalidatePath(tp("/admin/levelek/sorozatok"));
+  back("/levelek/sorozatok", { ok: `Az érdeklődési kérdés elindult: ${data ?? 0} címzett kapja meg a következő reggelen (aki még a fő sorozatban jár, a sorozata után).` });
+}

@@ -193,14 +193,14 @@ export type Database = {
                   ]
                 },"followup_letters": {
                   Row: {
-                    "id": string,"subject": string,"body": string,"button_label": string | null,"button_href": string | null,"only_finished": boolean,"created_by": string | null,"created_at": string,"updated_at": string,"sending_at": string | null,"sent_at": string | null,"recipients": number,"sent_count": number,"failed_count": number
+                    "id": string,"subject": string,"body": string,"button_label": string | null,"button_href": string | null,"only_finished": boolean,"tag": string | null,"created_by": string | null,"created_at": string,"updated_at": string,"sending_at": string | null,"sent_at": string | null,"recipients": number,"sent_count": number,"failed_count": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "id"?: string,"subject": string,"body": string,"button_label"?: string | null,"button_href"?: string | null,"only_finished"?: boolean,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string,"sending_at"?: string | null,"sent_at"?: string | null,"recipients"?: number,"sent_count"?: number,"failed_count"?: number
+                    "id"?: string,"subject": string,"body": string,"button_label"?: string | null,"button_href"?: string | null,"only_finished"?: boolean,"tag"?: string | null,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string,"sending_at"?: string | null,"sent_at"?: string | null,"recipients"?: number,"sent_count"?: number,"failed_count"?: number
                   }
                   Update: {
-                    "id"?: string,"subject"?: string,"body"?: string,"button_label"?: string | null,"button_href"?: string | null,"only_finished"?: boolean,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string,"sending_at"?: string | null,"sent_at"?: string | null,"recipients"?: number,"sent_count"?: number,"failed_count"?: number
+                    "id"?: string,"subject"?: string,"body"?: string,"button_label"?: string | null,"button_href"?: string | null,"only_finished"?: boolean,"tag"?: string | null,"created_by"?: string | null,"created_at"?: string,"updated_at"?: string,"sending_at"?: string | null,"sent_at"?: string | null,"recipients"?: number,"sent_count"?: number,"failed_count"?: number
                   }
                   Relationships: [
                     
@@ -485,14 +485,14 @@ isOneToOne: true
                   ]
                 },"event_registrations": {
                   Row: {
-                    "attended_at": string | null,"marketing_opt_in": boolean,"cancelled_at": string | null,"companion_name": string | null,"confirmation_sent_at": string | null,"created_at": string,"details_purged_at": string | null,"event_id": string,"form_forwarded_at": string | null,"guest_email": string | null,"guest_first_name": string | null,"guest_name": string | null,"health_consent_at": string | null,"hold_expires_at": string | null,"id": string,"is_member_seat": boolean,"phone": string | null,"price_huf": number,"safety_note": string | null,"seats": number,"status": Database["public"]['Enums']["registration_status"],"tier_at_booking": Database["public"]['Enums']["membership_tier"] | null,"user_id": string | null
+                    "attended_at": string | null,"reminder_sent_at": string | null,"thanks_sent_at": string | null,"marketing_opt_in": boolean,"cancelled_at": string | null,"companion_name": string | null,"confirmation_sent_at": string | null,"created_at": string,"details_purged_at": string | null,"event_id": string,"form_forwarded_at": string | null,"guest_email": string | null,"guest_first_name": string | null,"guest_name": string | null,"health_consent_at": string | null,"hold_expires_at": string | null,"id": string,"is_member_seat": boolean,"phone": string | null,"price_huf": number,"safety_note": string | null,"seats": number,"status": Database["public"]['Enums']["registration_status"],"tier_at_booking": Database["public"]['Enums']["membership_tier"] | null,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "attended_at"?: string | null,"marketing_opt_in"?: boolean,"cancelled_at"?: string | null,"companion_name"?: string | null,"confirmation_sent_at"?: string | null,"created_at"?: string,"details_purged_at"?: string | null,"event_id": string,"form_forwarded_at"?: string | null,"guest_email"?: string | null,"guest_first_name"?: string | null,"guest_name"?: string | null,"health_consent_at"?: string | null,"hold_expires_at"?: string | null,"id"?: string,"is_member_seat": boolean,"phone"?: string | null,"price_huf"?: number,"safety_note"?: string | null,"seats"?: number,"status": Database["public"]['Enums']["registration_status"],"tier_at_booking"?: Database["public"]['Enums']["membership_tier"] | null,"user_id"?: string | null
+                    "attended_at"?: string | null,"reminder_sent_at"?: string | null,"thanks_sent_at"?: string | null,"marketing_opt_in"?: boolean,"cancelled_at"?: string | null,"companion_name"?: string | null,"confirmation_sent_at"?: string | null,"created_at"?: string,"details_purged_at"?: string | null,"event_id": string,"form_forwarded_at"?: string | null,"guest_email"?: string | null,"guest_first_name"?: string | null,"guest_name"?: string | null,"health_consent_at"?: string | null,"hold_expires_at"?: string | null,"id"?: string,"is_member_seat": boolean,"phone"?: string | null,"price_huf"?: number,"safety_note"?: string | null,"seats"?: number,"status": Database["public"]['Enums']["registration_status"],"tier_at_booking"?: Database["public"]['Enums']["membership_tier"] | null,"user_id"?: string | null
                   }
                   Update: {
-                    "attended_at"?: string | null,"marketing_opt_in"?: boolean,"cancelled_at"?: string | null,"companion_name"?: string | null,"confirmation_sent_at"?: string | null,"created_at"?: string,"details_purged_at"?: string | null,"event_id"?: string,"form_forwarded_at"?: string | null,"guest_email"?: string | null,"guest_first_name"?: string | null,"guest_name"?: string | null,"health_consent_at"?: string | null,"hold_expires_at"?: string | null,"id"?: string,"is_member_seat"?: boolean,"phone"?: string | null,"price_huf"?: number,"safety_note"?: string | null,"seats"?: number,"status"?: Database["public"]['Enums']["registration_status"],"tier_at_booking"?: Database["public"]['Enums']["membership_tier"] | null,"user_id"?: string | null
+                    "attended_at"?: string | null,"reminder_sent_at"?: string | null,"thanks_sent_at"?: string | null,"marketing_opt_in"?: boolean,"cancelled_at"?: string | null,"companion_name"?: string | null,"confirmation_sent_at"?: string | null,"created_at"?: string,"details_purged_at"?: string | null,"event_id"?: string,"form_forwarded_at"?: string | null,"guest_email"?: string | null,"guest_first_name"?: string | null,"guest_name"?: string | null,"health_consent_at"?: string | null,"hold_expires_at"?: string | null,"id"?: string,"is_member_seat"?: boolean,"phone"?: string | null,"price_huf"?: number,"safety_note"?: string | null,"seats"?: number,"status"?: Database["public"]['Enums']["registration_status"],"tier_at_booking"?: Database["public"]['Enums']["membership_tier"] | null,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -2216,7 +2216,7 @@ isOneToOne: false
 { Args: { "p_consent": boolean,"p_email": string,"p_first_name": string,"p_intro": boolean,"p_remind_code"?: string | null }; Returns: undefined
                            },
 "followup_recipient_count":
-{ Args: { "p_only_finished": boolean }; Returns: number
+{ Args: { "p_only_finished": boolean,"p_tag"?: string | null }; Returns: number
                            },
 "claim_followup_recipients":
 { Args: { "p_letter": string,"p_limit": number }; Returns: { "subscriber_id": string,"email": string,"first_name": string,"unsubscribe_token": string }[]
@@ -2337,6 +2337,27 @@ isOneToOne: false
                            },
 "arm_overview":
 { Args: never; Returns: Json
+                           },
+"arm_customer_registered":
+{ Args: { "p_email": string,"p_event": string }; Returns: number
+                           },
+"claim_event_customer_letters":
+{ Args: { "p_kind": string,"p_limit": number }; Returns: { "registration_id": string,"email": string,"first_name": string,"guest_name": string | null,"seats": number,"event_id": string,"event_kind": string,"title": string,"description": string | null,"starts_at": string,"ends_at": string | null,"location": string | null,"is_online": boolean }[]
+                           },
+"release_event_customer_letter":
+{ Args: { "p_registration": string,"p_kind": string }; Returns: undefined
+                           },
+"arm_enroll_after_event":
+{ Args: { "p_email": string,"p_event": string,"p_kind": string }; Returns: boolean
+                           },
+"arm_enroll_upaya":
+{ Args: { "p_limit"?: number }; Returns: number
+                           },
+"arm_start_profiling":
+{ Args: never; Returns: number
+                           },
+"arm_profiling_count":
+{ Args: never; Returns: number
                            },
 "rate_limit_hit":
 { Args: { "p_bucket": string,"p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
